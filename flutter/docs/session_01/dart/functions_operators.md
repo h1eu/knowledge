@@ -834,7 +834,7 @@ Chia lấy số trang dùng `~/` (hoặc `(totalItems / pageSize).ceil()`); khi 
   - [1.2.4 Collections and Functional APIs](collections_functional.md): `map`, `where`, `fold` nhận chính các function và closure học ở bài này; spread `...`.
   - [1.2.5 Classes, Mixins and Sealed Types](classes_mixins_sealed.md): method, getter/setter, `==`/`hashCode` đầy đủ, constructor dùng tham số named và `this.`.
   - [1.3.1 Futures and Async/Await](../async/futures_async_await.md): hàm `async` và callback bất đồng bộ.
-- **Trong Flutter:** `VoidCallback`, `ValueChanged`, `onPressed`, `builder` ở 3.1 Widget System (chưa có bài); `addListener`/`removeListener` của `ChangeNotifier` ở 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài).
+- **Trong Flutter:** `VoidCallback`, `ValueChanged`, `onPressed`, `builder` ở [3.1 Widget System](../../session_03/index.md); `addListener`/`removeListener` của `ChangeNotifier` ở 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài).
 
 ## Developer Curiosity Checklist
 

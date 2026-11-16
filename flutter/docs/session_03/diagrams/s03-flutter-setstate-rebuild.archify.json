@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "setState: từ một lần chạm tới frame mới",
+    "output": "website/archify/flutter/s03-flutter-setstate-rebuild.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "default": {
+          "label": "lời gọi đồng bộ trong framework"
+        },
+        "emphasis": {
+          "label": "điểm khởi động mỗi pha: chạm và vsync"
+        },
+        "dashed": {
+          "label": "xin frame: trả về ngay, frame tới sau"
+        },
+        "return": {
+          "label": "trả về nơi gọi"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "handler",
+      "type": "external",
+      "label": "onPressed",
+      "sublabel": "handler của nút"
+    },
+    {
+      "id": "state",
+      "type": "frontend",
+      "label": "State",
+      "sublabel": "giữ dữ liệu, có build()"
+    },
+    {
+      "id": "element",
+      "type": "frontend",
+      "label": "StatefulElement",
+      "sublabel": "vị trí trong cây"
+    },
+    {
+      "id": "owner",
+      "type": "backend",
+      "label": "BuildOwner",
+      "sublabel": "dirty list, buildScope"
+    },
+    {
+      "id": "binding",
+      "type": "backend",
+      "label": "WidgetsBinding",
+      "sublabel": "drawFrame mỗi frame"
+    },
+    {
+      "id": "engine",
+      "type": "external",
+      "label": "Engine",
+      "sublabel": "vsync, rasterize"
+    }
+  ],
+  "segments": [
+    {
+      "from": 160,
+      "to": 650,
+      "label": "(1)–(6) Trong handler: đổi dữ liệu, đánh dấu dirty"
+    },
+    {
+      "from": 665,
+      "to": 1005,
+      "label": "(7)–(10) Frame sau: build lại Element dirty"
+    },
+    {
+      "from": 1015,
+      "to": 1260,
+      "label": "(11)–(12) Layout, paint, gửi frame"
+    }
+  ],
+  "messages": [
+    {
+      "id": "s1-setstate",
+      "from": "handler",
+      "to": "state",
+      "y": 180,
+      "label": "(1) setState(fn)",
+      "variant": "emphasis",
+      "note": "(2) fn() chạy đồng bộ: khi setState trả về, dữ liệu đã đổi"
+    },
+    {
+      "id": "s3-mark",
+      "from": "state",
+      "to": "element",
+      "y": 260,
+      "label": "(3) _element!.markNeedsBuild()",
+      "note": "Đã dirty hoặc không còn active thì return ngay"
+    },
+    {
+      "id": "s4-schedule",
+      "from": "element",
+      "to": "owner",
+      "y": 335,
+      "label": "(4) _dirty = true, scheduleBuildFor(element)"
+    },
+    {
+      "id": "s5-on-build-scheduled",
+      "from": "owner",
+      "to": "binding",
+      "y": 370,
+      "label": "(5) onBuildScheduled()",
+      "note": "Chỉ với Element dirty đầu tiên kể từ buildScope trước"
+    },
+    {
+      "id": "s5-schedule-frame",
+      "from": "binding",
+      "to": "engine",
+      "y": 445,
+      "label": "(5) ensureVisualUpdate() → scheduleFrame()",
+      "variant": "dashed",
+      "note": "Xin engine một frame rồi trả về, chưa build gì"
+    },
+    {
+      "id": "s5-dirty-list",
+      "from": "binding",
+      "to": "owner",
+      "y": 510,
+      "label": "(5) quay lại scheduleBuildFor",
+      "variant": "return",
+      "note": "Sau đó mới thêm element vào dirty list (_dirtyElements của BuildScope)"
+    },
+    {
+      "id": "s6-handler-done",
+      "from": "state",
+      "to": "handler",
+      "y": 585,
+      "label": "(6) setState trả về, handler kết thúc",
+      "variant": "return",
+      "note": "setState khác trước frame sau dừng ở bước (3), chỉ gộp vào dirty list"
+    },
+    {
+      "id": "s7-vsync",
+      "from": "engine",
+      "to": "binding",
+      "y": 690,
+      "label": "(7) vsync: handleBeginFrame rồi handleDrawFrame",
+      "variant": "emphasis",
+      "note": "Animation tick trước, sau đó dẫn tới WidgetsBinding.drawFrame()"
+    },
+    {
+      "id": "s8-build-scope",
+      "from": "binding",
+      "to": "owner",
+      "y": 765,
+      "label": "(8) drawFrame() gọi buildScope(rootElement)"
+    },
+    {
+      "id": "s8-rebuild",
+      "from": "owner",
+      "to": "element",
+      "y": 800,
+      "label": "(8) rebuild()",
+      "note": "Dirty list sắp xếp theo depth (cha trước con); chỉ Element còn dirty"
+    },
+    {
+      "id": "s9-build",
+      "from": "element",
+      "to": "state",
+      "y": 870,
+      "label": "(9) performRebuild() gọi build(context)"
+    },
+    {
+      "id": "s9-new-child",
+      "from": "state",
+      "to": "element",
+      "y": 905,
+      "label": "(9) trả về widget con mới",
+      "variant": "return",
+      "note": "(10) updateChild: cùng instance thì bỏ qua; canUpdate (runtimeType + key) thì update Element cũ; sai thì gỡ, tạo mới"
+    },
+    {
+      "id": "s10-scope-done",
+      "from": "owner",
+      "to": "binding",
+      "y": 985,
+      "label": "buildScope xong",
+      "variant": "return"
+    },
+    {
+      "id": "s11-composite",
+      "from": "binding",
+      "to": "engine",
+      "y": 1035,
+      "label": "(11) compositeFrame(): gửi scene",
+      "note": "RendererBinding.drawFrame chạy flushLayout, flushCompositingBits, flushPaint trước"
+    },
+    {
+      "id": "s12-finalize",
+      "from": "binding",
+      "to": "owner",
+      "y": 1110,
+      "label": "(12) finalizeTree()",
+      "note": "Unmount Element bị gỡ ở (10), gọi dispose() cho State của chúng"
+    },
+    {
+      "id": "s12-frame",
+      "from": "binding",
+      "to": "engine",
+      "y": 1185,
+      "label": "(12) handleDrawFrame trả về",
+      "variant": "return",
+      "note": "Engine rasterize scene, frame mới hiện lên"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "handler",
+      "from": 175,
+      "to": 591,
+      "type": "external"
+    },
+    {
+      "participant": "state",
+      "from": 180,
+      "to": 591,
+      "type": "frontend"
+    },
+    {
+      "participant": "element",
+      "from": 255,
+      "to": 516,
+      "type": "frontend"
+    },
+    {
+      "participant": "owner",
+      "from": 330,
+      "to": 516,
+      "type": "backend"
+    },
+    {
+      "participant": "binding",
+      "from": 365,
+      "to": 516,
+      "type": "backend"
+    },
+    {
+      "participant": "engine",
+      "from": 440,
+      "to": 451,
+      "type": "external"
+    },
+    {
+      "participant": "engine",
+      "from": 685,
+      "to": 1191,
+      "type": "external"
+    },
+    {
+      "participant": "binding",
+      "from": 690,
+      "to": 1191,
+      "type": "backend"
+    },
+    {
+      "participant": "owner",
+      "from": 760,
+      "to": 991,
+      "type": "backend"
+    },
+    {
+      "participant": "element",
+      "from": 795,
+      "to": 985,
+      "type": "frontend"
+    },
+    {
+      "participant": "state",
+      "from": 865,
+      "to": 911,
+      "type": "frontend"
+    },
+    {
+      "participant": "owner",
+      "from": 1105,
+      "to": 1116,
+      "type": "backend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Đánh dấu, không vẽ ngay",
+      "items": [
+        "setState chỉ đổi dữ liệu và đưa Element vào dirty list",
+        "Build xảy ra ở frame kế tiếp, khi engine gọi drawFrame",
+        "Nhiều setState trước frame sau chỉ gây một lần build"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Phạm vi rebuild",
+      "items": [
+        "Flutter không theo dõi field nào đổi",
+        "Cả hàm build của State chạy lại, cùng các con không bị cắt",
+        "updateChild giữ Element khi canUpdate đúng"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Khi nào setState sai chỗ",
+      "items": [
+        "Trong lúc build, layout hay paint: debug báo lỗi",
+        "Sau await: kiểm tra mounted, State có thể đã dispose",
+        "Sau dispose, _element là null"
+      ]
+    }
+  ]
+}

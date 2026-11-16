@@ -825,7 +825,7 @@ Với stream trạng thái cho UI, mẫu hay dùng là **biến lỗi thành d�
 
 1. **Ô tìm kiếm có debounce**: chỉ gọi API khi người dùng ngừng gõ, phát trạng thái loading/kết quả/lỗi cho UI (bài toán chính dưới đây).
 2. **Dữ liệu realtime** (WebSocket, Firestore snapshot, GPS): nguồn đã là Stream; việc của bạn là biến đổi và quản lý subscription theo vòng đời màn hình (WebSocket ở 5.1.4 WebSockets and GraphQL (chưa có bài)).
-3. **Hiện Stream lên UI**: widget `StreamBuilder` tự listen và cancel theo vòng đời widget (3.1.1 Stateless and Stateful Widgets (chưa có bài)); tạo Stream một lần, không tạo trong `build`. Kiến trúc BLoC ở 4.2.3 BLoC and Cubit (chưa có bài).
+3. **Hiện Stream lên UI**: widget `StreamBuilder` tự listen và cancel theo vòng đời widget ([3.1.1 Stateless and Stateful Widgets](../../session_03/widgets/stateless_stateful.md)); tạo Stream một lần, không tạo trong `build`. Kiến trúc BLoC ở 4.2.3 BLoC and Cubit (chưa có bài).
 
 ### Ví dụ: ô tìm kiếm sản phẩm có debounce
 
@@ -1102,7 +1102,7 @@ queries.asyncMap(searchProducts);
 
 **Học tiếp:**
 
-- 3.1.1 Stateless and Stateful Widgets (chưa có bài): `StreamBuilder`, `dispose`.
+- [3.1.1 Stateless and Stateful Widgets](../../session_03/widgets/stateless_stateful.md): `StreamBuilder`, `dispose`.
 - 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài): giữ giá trị hiện tại cho UI.
 - 4.2.3 BLoC and Cubit (chưa có bài): kiến trúc state dựa trên Stream.
 - 4.2.4 RxDart and Reactive Streams (chưa có bài): `BehaviorSubject`, `switchMap`, `debounceTime`.

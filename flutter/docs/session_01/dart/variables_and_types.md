@@ -794,7 +794,7 @@ Không truyền cờ thì dùng `defaultValue`; `dart run -DAPI_BASE_URL=https:/
   - [1.2.4 Collections and Functional APIs](collections_functional.md): `List<T>`, `Map<K, V>` là ứng dụng trực tiếp của generics; mutability của collection.
   - [1.2.5 Classes, Mixins and Sealed Types](classes_mixins_sealed.md): const constructor, `==`/`hashCode`, class thay record khi cần tên và hành vi.
   - [1.3.1 Futures and Async/Await](../async/futures_async_await.md): `Future<T>` là một kiểu generic; null safety và promotion áp dụng y nguyên trong code async.
-- **Trong Flutter:** `const` widget và `late` trong `State` ở 3.1.1 Stateless and Stateful Widgets (chưa có bài).
+- **Trong Flutter:** `const` widget và `late` trong `State` ở [3.1.1 Stateless and Stateful Widgets](../../session_03/widgets/stateless_stateful.md).
 
 ## Developer Curiosity Checklist
 

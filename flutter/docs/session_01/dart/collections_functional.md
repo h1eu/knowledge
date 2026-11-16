@@ -825,7 +825,7 @@ Compile qua, crash lúc chạy với `Unsupported operation: Cannot add to an un
   - [1.2.5 Classes, Mixins and Sealed Types](classes_mixins_sealed.md): override `==`/`hashCode` (quyết định phần tử có trùng trong `Set`, key có trùng trong `Map`), immutability và `copyWith`.
   - [1.3.2 Streams](../async/streams.md): `Stream` là phiên bản bất đồng bộ của `Iterable`, `async*` là phiên bản bất đồng bộ của `sync*`, cùng bộ method `map`/`where`/`expand`.
   - [1.1.1 Dart for Kotlin Developers](dart_for_kotlin_devs.md): khác biệt collection Kotlin và Dart ở mức tổng quan.
-- **Học tiếp**: [1.2.5 Classes, Mixins and Sealed Types](classes_mixins_sealed.md) theo thứ tự mục lục. Collection if/for được dùng hằng ngày khi dựng widget tree (3.1.1 Stateless and Stateful Widgets (chưa có bài)); `package:collection` được khai báo qua 2.2.1 pub.dev and Package Management (chưa có bài).
+- **Học tiếp**: [1.2.5 Classes, Mixins and Sealed Types](classes_mixins_sealed.md) theo thứ tự mục lục. Collection if/for được dùng hằng ngày khi dựng widget tree ([3.1.1 Stateless and Stateful Widgets](../../session_03/widgets/stateless_stateful.md)); `package:collection` được khai báo qua 2.2.1 pub.dev and Package Management (chưa có bài).
 
 ## Tham khảo
 
