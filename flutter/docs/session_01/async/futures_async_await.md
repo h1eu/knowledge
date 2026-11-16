@@ -983,7 +983,7 @@ Trên Flutter, đó là không vẽ được frame nào. Việc có thể chờ 
 
 ## Ví dụ thực tế
 
-Trên UI, Flutter có widget `FutureBuilder` vẽ lại theo ba trạng thái của Future; widget và vòng đời thuộc 3.1.1 Stateless and Stateful Widgets (chưa có bài). Điều cần mang theo từ bài này: tạo Future **một lần** (ví dụ trong `initState`), không tạo trong `build`, vì Future bắt đầu chạy ngay khi được tạo còn `build` chạy nhiều lần.
+Trên UI, Flutter có widget `FutureBuilder` vẽ lại theo ba trạng thái của Future; widget và vòng đời thuộc [3.1.1 Stateless and Stateful Widgets](../../session_03/widgets/stateless_stateful.md). Điều cần mang theo từ bài này: tạo Future **một lần** (ví dụ trong `initState`), không tạo trong `build`, vì Future bắt đầu chạy ngay khi được tạo còn `build` chạy nhiều lần.
 
 ### Ví dụ: thử lại request với backoff tăng dần
 
@@ -1170,7 +1170,7 @@ Lint `use_build_context_synchronously` (có trong bộ `flutter` của `flutter_
 
 - [1.3.2 Streams](streams.md): khi cần nhiều giá trị theo thời gian thay vì một.
 - [1.3.3 Isolates](isolates.md): khi việc cần làm là tính toán nặng, không phải chờ.
-- 3.1.1 Stateless and Stateful Widgets (chưa có bài): `FutureBuilder`, `setState` sau `await`.
+- [3.1.1 Stateless and Stateful Widgets](../../session_03/widgets/stateless_stateful.md): `FutureBuilder`, `setState` sau `await`.
 - 5.1.1 REST APIs with http and Dio (chưa có bài): Future trong request thật, `CancelToken`.
 
 ## Tham khảo

@@ -25,7 +25,7 @@ Object.assign(FLUTTER_CONTENT, {
       'Áp dụng được tiêu chí hoàn thành để tự đánh giá mức sẵn sàng sang Session 02.'
     ],
     knowledgeGap: 'Nhảy thẳng vào Widget mà bỏ qua nền tảng ngôn ngữ khiến lập trình viên không giải thích được các bug về state (list `final` vẫn bị sửa, model so sánh `==` sai), về bất đồng bộ (lỗi trong Future bị nuốt, Stream bị listen hai lần) và về hiệu năng (UI giật vì tính toán nặng chạy trên main isolate).',
-    updatedAt: '2026-11-10',
+    updatedAt: '2026-11-17',
     readTime: '5 phút',
     content: `
 <h2>Giới thiệu</h2>
@@ -185,7 +185,7 @@ Object.assign(FLUTTER_CONTENT, {
 
 <h2>Học tiếp</h2>
 
-<p>Session 02 dựng môi trường làm việc: 2.1.1 Flutter CLI and FVM (chưa có bài), 2.1.2 IDEs and Editor Setup (chưa có bài), 2.2.1 pub.dev and Package Management (chưa có bài) và 2.2.2 DevTools and Debugging (chưa có bài). Sau đó Session 03 bắt đầu với 3.1.1 Stateless and Stateful Widgets (chưa có bài), nơi mọi kiến thức Dart của Session 01 được dùng hằng ngày.</p>
+<p>Session 02 dựng môi trường làm việc: 2.1.1 Flutter CLI and FVM (chưa có bài), 2.1.2 IDEs and Editor Setup (chưa có bài), 2.2.1 pub.dev and Package Management (chưa có bài) và 2.2.2 DevTools and Debugging (chưa có bài). Sau đó Session 03 bắt đầu với <a href="../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>, nơi mọi kiến thức Dart của Session 01 được dùng hằng ngày.</p>
     `
   },
 
@@ -1537,7 +1537,7 @@ final apiBaseUrl = 'https://staging.example.com';</code></pre>
       'Nhận diện được các bẫy của kiểu built-in như int trên native và web, độ chính xác của double, String.length theo UTF-16 và việc bool không có truthy/falsy.'
     ],
     knowledgeGap: 'Không nắm hệ thống kiểu của Dart, Kotlin developer thường dùng dynamic để "cho nhanh" khi đọc JSON, rải toán tử ! để tắt lỗi nullable, nhầm final với bất biến, và tin rằng generics bị xoá như trên JVM. Hệ quả là lỗi kiểu bị đẩy từ compile-time sang runtime: NoSuchMethodError, "Null check operator used on a null value" hay TypeError xuất hiện trên máy người dùng thay vì bị analyzer chặn từ lúc viết code.',
-    updatedAt: '2026-11-10',
+    updatedAt: '2026-11-17',
     readTime: '22 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -2489,7 +2489,7 @@ const isProduction = bool.fromEnvironment('PRODUCTION');</code></pre>
   <li><a href="classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>: const constructor, <code>==</code>/<code>hashCode</code>, class thay record khi cần tên và hành vi.</li>
   <li><a href="../async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a>: <code>Future&lt;T&gt;</code> là một kiểu generic; null safety và promotion áp dụng y nguyên trong code async.</li>
 </ul></li>
-  <li><strong>Trong Flutter:</strong> <code>const</code> widget và <code>late</code> trong <code>State</code> ở 3.1.1 Stateless and Stateful Widgets (chưa có bài).</li>
+  <li><strong>Trong Flutter:</strong> <code>const</code> widget và <code>late</code> trong <code>State</code> ở <a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>.</li>
 </ul>
 
 <h2>Developer Curiosity Checklist</h2>
@@ -2536,7 +2536,7 @@ const isProduction = bool.fromEnvironment('PRODUCTION');</code></pre>
       'Triển khai được operator overloading cho kiểu giá trị của domain, giữ == và hashCode nhất quán.'
     ],
     knowledgeGap: 'Flutter dựng UI hoàn toàn bằng lời gọi hàm có tham số named và callback, nên hiểu sai chữ ký hàm thì đọc không nổi widget tree. Thiếu kiến thức này, developer viết onPressed: submit() khiến hàm chạy ngay khi build, để named parameter quan trọng bị bỏ qua vì quên required, huỷ listener bằng một lambda mới nên listener không bao giờ được gỡ, hoặc tin % và / chạy giống Kotlin rồi tính sai phân trang và chỉ số vòng lặp.',
-    updatedAt: '2026-11-10',
+    updatedAt: '2026-11-17',
     readTime: '21 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -3530,7 +3530,7 @@ final index = (current - 1) % length;     // current = 0: Kotlin ra -1, Dart ra 
   <li><a href="classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>: method, getter/setter, <code>==</code>/<code>hashCode</code> đầy đủ, constructor dùng tham số named và <code>this.</code>.</li>
   <li><a href="../async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a>: hàm <code>async</code> và callback bất đồng bộ.</li>
 </ul></li>
-  <li><strong>Trong Flutter:</strong> <code>VoidCallback</code>, <code>ValueChanged</code>, <code>onPressed</code>, <code>builder</code> ở 3.1 Widget System (chưa có bài); <code>addListener</code>/<code>removeListener</code> của <code>ChangeNotifier</code> ở 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài).</li>
+  <li><strong>Trong Flutter:</strong> <code>VoidCallback</code>, <code>ValueChanged</code>, <code>onPressed</code>, <code>builder</code> ở <a href="../../session_03/index.md" target="_blank" rel="noopener">3.1 Widget System</a>; <code>addListener</code>/<code>removeListener</code> của <code>ChangeNotifier</code> ở 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài).</li>
 </ul>
 
 <h2>Developer Curiosity Checklist</h2>
@@ -3580,7 +3580,7 @@ final index = (current - 1) % length;     // current = 0: Kotlin ra -1, Dart ra 
       'Biết khi nào dùng if, if-case, switch statement hay switch expression cho một nhánh rẽ.'
     ],
     knowledgeGap: 'Không nắm pattern và exhaustiveness thì code đọc JSON hay xử lý state thành chuỗi if lồng nhau kèm cast thủ công, và thêm một trạng thái mới là quên xử lý ở vài màn hình mà compiler không báo. Không phân biệt Exception với Error thì catch (e) nuốt luôn bug lập trình, app chạy tiếp với dữ liệu sai thay vì dừng đúng chỗ hỏng.',
-    updatedAt: '2026-11-10',
+    updatedAt: '2026-11-17',
     readTime: '25 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -4654,7 +4654,7 @@ int shippingFee(Zone zone, double kg) =&gt; switch ((zone, kg)) {
   <li><a href="../async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a>: bắt lỗi của <code>Future</code> bằng <code>try</code>/<code>catch</code> cùng <code>await</code>.</li>
   <li><a href="dart_for_kotlin_devs.md" target="_blank" rel="noopener">1.1.1 Dart for Kotlin Developers</a>: ánh xạ <code>when</code>, smart cast, destructuring của Kotlin sang Dart.</li>
 </ul></li>
-  <li><strong>Học tiếp</strong>: <a href="collections_functional.md" target="_blank" rel="noopener">1.2.4 Collections and Functional APIs</a> theo thứ tự mục lục, rồi <a href="classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a> để tự thiết kế state bằng sealed class. Switch expression trên state là cách chọn widget theo state ở 3.1.1 Stateless and Stateful Widgets (chưa có bài).</li>
+  <li><strong>Học tiếp</strong>: <a href="collections_functional.md" target="_blank" rel="noopener">1.2.4 Collections and Functional APIs</a> theo thứ tự mục lục, rồi <a href="classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a> để tự thiết kế state bằng sealed class. Switch expression trên state là cách chọn widget theo state ở <a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>.</li>
 </ul>
 
 <h2>Tham khảo</h2>
@@ -4690,7 +4690,7 @@ int shippingFee(Zone zone, double kg) =&gt; switch ((zone, kg)) {
       'Nhận diện được các bẫy mutability và equality của collection, gồm final list vẫn sửa được, const và List.unmodifiable chỉ chặn sửa lúc chạy, sort sửa tại chỗ và không ổn định, == so sánh identity.'
     ],
     knowledgeGap: 'Không hiểu Iterable lazy thì callback có side effect chạy hai lần, kết quả lọc đổi theo biến đã bị sửa sau đó, và một chuỗi map lặp lại trong build làm UI chậm. Không nắm mutability và equality thì sort làm hỏng dữ liệu gốc mà màn hình khác đang dùng, sửa list const crash lúc chạy dù compile vẫn qua, và so sánh state bằng == luôn ra false khiến UI rebuild thừa hoặc không rebuild khi cần.',
-    updatedAt: '2026-11-10',
+    updatedAt: '2026-11-17',
     readTime: '26 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -5683,7 +5683,7 @@ print(grid); // [[7], [7]]: hai ô là cùng một list</code></pre>
   <li><a href="../async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>: <code>Stream</code> là phiên bản bất đồng bộ của <code>Iterable</code>, <code>async*</code> là phiên bản bất đồng bộ của <code>sync*</code>, cùng bộ method <code>map</code>/<code>where</code>/<code>expand</code>.</li>
   <li><a href="dart_for_kotlin_devs.md" target="_blank" rel="noopener">1.1.1 Dart for Kotlin Developers</a>: khác biệt collection Kotlin và Dart ở mức tổng quan.</li>
 </ul></li>
-  <li><strong>Học tiếp</strong>: <a href="classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a> theo thứ tự mục lục. Collection if/for được dùng hằng ngày khi dựng widget tree (3.1.1 Stateless and Stateful Widgets (chưa có bài)); <code>package:collection</code> được khai báo qua 2.2.1 pub.dev and Package Management (chưa có bài).</li>
+  <li><strong>Học tiếp</strong>: <a href="classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a> theo thứ tự mục lục. Collection if/for được dùng hằng ngày khi dựng widget tree (<a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>); <code>package:collection</code> được khai báo qua 2.2.1 pub.dev and Package Management (chưa có bài).</li>
 </ul>
 
 <h2>Tham khảo</h2>
@@ -5721,7 +5721,7 @@ print(grid); // [[7], [7]]: hai ô là cùng một list</code></pre>
       'Áp dụng được value equality (== và hashCode), immutability và copyWith cho model, và nhận diện được khi nào nên chuyển sang codegen.'
     ],
     knowledgeGap: 'Không nắm mô hình class của Dart, Kotlin developer sẽ để class public mở cho mọi package kế thừa mà không biết (Dart mở mặc định), dùng abstract class kèm nhánh default cho state nên thêm trạng thái mới mà compiler không báo, trộn mixin sai thứ tự làm retry bọc ngoài hoặc bọc trong logging ngoài ý muốn, và viết model thiếu hashCode khiến Set, Map và việc so sánh state trong Flutter hoạt động sai.',
-    updatedAt: '2026-11-10',
+    updatedAt: '2026-11-17',
     readTime: '30 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -7026,7 +7026,7 @@ print(tags.contains(tag)); // false</code></pre>
 <ul>
   <li><strong>Tiên quyết</strong>: <a href="variables_and_types.md" target="_blank" rel="noopener">1.2.1 Variables and Types</a> (<code>final</code>, <code>late</code>, null safety, generics, records) và <a href="functions_operators.md" target="_blank" rel="noopener">1.2.2 Functions and Operators</a> (named parameter, tear-off, operator overloading như <code>operator ==</code>).</li>
   <li><strong>Liên quan</strong>: <a href="control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Patterns</a> giải thích cơ chế exhaustiveness và object pattern dùng với sealed; <a href="collections_functional.md" target="_blank" rel="noopener">1.2.4 Collections and Functional APIs</a> về equality và mutability của <code>List</code>/<code>Map</code> bên trong model; <a href="dart_for_kotlin_devs.md" target="_blank" rel="noopener">1.1.1 Dart for Kotlin Developers</a> có bảng ánh xạ Kotlin → Dart.</li>
-  <li><strong>Học tiếp</strong>: <a href="../async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a> mở đầu phần Asynchronous Dart. Ở các Session sau, kiến thức bài này được dùng trực tiếp trong 3.1.1 Stateless and Stateful Widgets (chưa có bài), 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài), 4.2.3 BLoC and Cubit (chưa có bài), 5.1.2 JSON Serialization and Codegen (chưa có bài) và 11.1.1 Unit Testing and Mocking (chưa có bài).</li>
+  <li><strong>Học tiếp</strong>: <a href="../async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a> mở đầu phần Asynchronous Dart. Ở các Session sau, kiến thức bài này được dùng trực tiếp trong <a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>, 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài), 4.2.3 BLoC and Cubit (chưa có bài), 5.1.2 JSON Serialization and Codegen (chưa có bài) và 11.1.1 Unit Testing and Mocking (chưa có bài).</li>
 </ul>
 
 <h2>Developer Curiosity Checklist</h2>
@@ -7082,7 +7082,7 @@ print(tags.contains(tag)); // false</code></pre>
       'Biết khi nào dùng unawaited một cách có chủ đích, và vì sao async không phải đa luồng.'
     ],
     knowledgeGap: 'Không hiểu event loop khiến lập trình viên tưởng async là "chạy nền" rồi đặt phép tính nặng vào hàm async làm giật UI, quên await khiến try/catch không bắt được lỗi và màn hình báo "Đã lưu" khi việc lưu thất bại, và await tuần tự các request độc lập làm màn hình chậm gấp nhiều lần cần thiết.',
-    updatedAt: '2026-11-10',
+    updatedAt: '2026-11-17',
     readTime: '26 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -8187,7 +8187,7 @@ event: timer (đáng lẽ chạy ngay)</code></pre>
 
 <h2>Ví dụ thực tế</h2>
 
-<p>Trên UI, Flutter có widget <code>FutureBuilder</code> vẽ lại theo ba trạng thái của Future; widget và vòng đời thuộc 3.1.1 Stateless and Stateful Widgets (chưa có bài). Điều cần mang theo từ bài này: tạo Future <strong>một lần</strong> (ví dụ trong <code>initState</code>), không tạo trong <code>build</code>, vì Future bắt đầu chạy ngay khi được tạo còn <code>build</code> chạy nhiều lần.</p>
+<p>Trên UI, Flutter có widget <code>FutureBuilder</code> vẽ lại theo ba trạng thái của Future; widget và vòng đời thuộc <a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>. Điều cần mang theo từ bài này: tạo Future <strong>một lần</strong> (ví dụ trong <code>initState</code>), không tạo trong <code>build</code>, vì Future bắt đầu chạy ngay khi được tạo còn <code>build</code> chạy nhiều lần.</p>
 
 <h3>Ví dụ: thử lại request với backoff tăng dần</h3>
 
@@ -8420,7 +8420,7 @@ Future&lt;void&gt; _onRefresh() async {
 <ul>
   <li><a href="streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>: khi cần nhiều giá trị theo thời gian thay vì một.</li>
   <li><a href="isolates.md" target="_blank" rel="noopener">1.3.3 Isolates</a>: khi việc cần làm là tính toán nặng, không phải chờ.</li>
-  <li>3.1.1 Stateless and Stateful Widgets (chưa có bài): <code>FutureBuilder</code>, <code>setState</code> sau <code>await</code>.</li>
+  <li><a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>: <code>FutureBuilder</code>, <code>setState</code> sau <code>await</code>.</li>
   <li>5.1.1 REST APIs with http and Dio (chưa có bài): Future trong request thật, <code>CancelToken</code>.</li>
 </ul>
 
@@ -8458,7 +8458,7 @@ Future&lt;void&gt; _onRefresh() async {
       'Xử lý được lỗi trong Stream và nhận diện được subscription bị leak khi listen mà không cancel.'
     ],
     knowledgeGap: 'Không hiểu Stream khiến lập trình viên listen một stream hai lần và gặp StateError, quên cancel subscription làm màn hình đã đóng vẫn nhận sự kiện và rò rỉ bộ nhớ, quên close StreamController làm await for treo mãi, và tưởng một lỗi trong stream luôn làm hỏng cả luồng dữ liệu (hoặc ngược lại, tưởng nó không bao giờ dừng await for).',
-    updatedAt: '2026-11-10',
+    updatedAt: '2026-11-17',
     readTime: '23 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -9355,7 +9355,7 @@ failing: done</code></pre>
 <ol>
   <li><strong>Ô tìm kiếm có debounce</strong>: chỉ gọi API khi người dùng ngừng gõ, phát trạng thái loading/kết quả/lỗi cho UI (bài toán chính dưới đây).</li>
   <li><strong>Dữ liệu realtime</strong> (WebSocket, Firestore snapshot, GPS): nguồn đã là Stream; việc của bạn là biến đổi và quản lý subscription theo vòng đời màn hình (WebSocket ở 5.1.4 WebSockets and GraphQL (chưa có bài)).</li>
-  <li><strong>Hiện Stream lên UI</strong>: widget <code>StreamBuilder</code> tự listen và cancel theo vòng đời widget (3.1.1 Stateless and Stateful Widgets (chưa có bài)); tạo Stream một lần, không tạo trong <code>build</code>. Kiến trúc BLoC ở 4.2.3 BLoC and Cubit (chưa có bài).</li>
+  <li><strong>Hiện Stream lên UI</strong>: widget <code>StreamBuilder</code> tự listen và cancel theo vòng đời widget (<a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>); tạo Stream một lần, không tạo trong <code>build</code>. Kiến trúc BLoC ở 4.2.3 BLoC and Cubit (chưa có bài).</li>
 </ol>
 
 <h3>Ví dụ: ô tìm kiếm sản phẩm có debounce</h3>
@@ -9678,7 +9678,7 @@ queries.asyncMap(searchProducts);</code></pre>
 <p><strong>Học tiếp:</strong></p>
 
 <ul>
-  <li>3.1.1 Stateless and Stateful Widgets (chưa có bài): <code>StreamBuilder</code>, <code>dispose</code>.</li>
+  <li><a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>: <code>StreamBuilder</code>, <code>dispose</code>.</li>
   <li>4.1.1 ChangeNotifier and ValueNotifier (chưa có bài): giữ giá trị hiện tại cho UI.</li>
   <li>4.2.3 BLoC and Cubit (chưa có bài): kiến trúc state dựa trên Stream.</li>
   <li>4.2.4 RxDart and Reactive Streams (chưa có bài): <code>BehaviorSubject</code>, <code>switchMap</code>, <code>debounceTime</code>.</li>
@@ -10913,6 +10913,7538 @@ Future&lt;void&gt; main() async {
 </ul>
     `
   },
+  'flutter-session-03-overview': {
+    title: 'Session 03 Overview: Widgets and UI Foundations',
+    summary: 'Tổng quan Session 03 — nền tảng xây giao diện Flutter theo hai trụ cột, hệ thống widget (widget và State, InheritedWidget, layout responsive và adaptive) và styling cùng tài nguyên (theme Material 3 và Cupertino, asset, font, ảnh, đa ngôn ngữ), kèm bản đồ đối chiếu với Jetpack Compose.',
+    status: 'published',
+    difficulty: 'beginner',
+    estimatedReadingTime: '5 phút',
+    depth: 'overview',
+    tags: ['flutter', 'overview', 'session-03', 'widget', 'layout', 'theming', 'localization'],
+    domain: 'Flutter Development',
+    module: 'Session 03: Widgets & UI Foundations',
+    prerequisites: ['flutter.session01.overview'],
+    related: ['flutter.widgets.stateless_stateful', 'flutter.widgets.inherited_widget', 'flutter.widgets.responsive_adaptive_layout', 'flutter.styling.material_cupertino', 'flutter.styling.assets_fonts_images', 'flutter.styling.localization_i18n'],
+    learningOutcomes: [
+      'Giải thích được vì sao trong Flutter "mọi thứ là widget", và vì sao Session 03 học hệ thống widget trước styling và tài nguyên.',
+      'Nhận diện được hai trụ cột của Session 03 và Topic nào sở hữu từng kiến thức (State, InheritedWidget, layout, theme, asset, localization).',
+      'Phân biệt được các khái niệm Flutter với khái niệm gần nghĩa trong Jetpack Compose ở mức bản đồ, để biết chỗ nào dùng lại được trực giác cũ và chỗ nào phải đổi tư duy.',
+      'Áp dụng được tiêu chí hoàn thành để tự đánh giá mức sẵn sàng sang Session 04 State Management.'
+    ],
+    knowledgeGap: 'Học Flutter bằng cách chép widget từ ví dụ mà không nắm nền tảng thì gặp đủ loại lỗi khó hiểu: checkbox lệch dòng khi xoá item trong list, "RenderFlex overflowed" khi bàn phím hiện lên, Theme.of trả về theme sai, ảnh nặng làm app hết bộ nhớ, chuỗi tiếng Việt bị cắt hoặc số tiền hiển thị sai định dạng. Sang Session 04 mà chưa hiểu setState và InheritedWidget thì Provider, Riverpod hay BLoC chỉ là cú pháp học thuộc.',
+    updatedAt: '2026-11-17',
+    readTime: '5 phút',
+    content: `
+<h2>Giới thiệu</h2>
+
+<p>Session 03 trả lời câu hỏi: <strong>giao diện Flutter được mô tả, cập nhật và trang trí thế nào</strong>. Session 01 đã cho bạn ngôn ngữ Dart; từ đây mỗi dòng code UI là một cây widget.</p>
+
+<p>Trong Flutter, <strong>mọi thứ là widget</strong>: nút bấm, khoảng cách (<code>Padding</code>), căn giữa (<code>Center</code>), theme (<code>Theme</code>), cả việc truyền dữ liệu xuống cây (<code>InheritedWidget</code>). Widget là một bản mô tả immutable và nhẹ, được tạo lại liên tục mỗi lần build; framework so bản mô tả mới với bản cũ rồi chỉ cập nhật phần thay đổi. Hiểu đúng ý này thì phần lớn hành vi "lạ" của Flutter trở nên dễ đoán.</p>
+
+<p>Session chia làm hai trụ cột, học theo thứ tự:</p>
+
+<div class="mermaid">
+flowchart LR
+    subgraph W["3.1 Widget System"]
+        A["3.1.1 Stateless and Stateful&lt;br/&gt;widget, BuildContext, setState, Key"]
+        B["3.1.2 InheritedWidget&lt;br/&gt;dữ liệu theo nhánh cây"]
+        C["3.1.3 Responsive and Adaptive Layout&lt;br/&gt;constraints, breakpoint, platform"]
+    end
+    subgraph S["3.2 Styling and Resources"]
+        D["3.2.1 Material 3 and Cupertino&lt;br/&gt;ThemeData, ColorScheme"]
+        E["3.2.2 Assets, Fonts and Images&lt;br/&gt;asset bundle, ImageCache"]
+        F["3.2.3 Localization&lt;br/&gt;gen-l10n, ICU message"]
+    end
+    A --&gt; B
+    A --&gt; C
+    B --&gt; D
+    B --&gt; F
+    A --&gt; E
+    W --&gt; G["Session 04: State Management"]
+    S --&gt; G
+</div>
+
+<h2>Nội dung Session</h2>
+
+<ul>
+  <li><strong>3.1 Widget System</strong>:
+<ul>
+  <li><a href="widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>: widget là cấu hình immutable, <code>build()</code>, <code>BuildContext</code> là vị trí trong cây, <code>State</code> và lifecycle, cơ chế <code>setState</code>, Keys, <code>const</code>, lifting state up.</li>
+  <li><a href="widgets/inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>: giải quyết prop drilling, <code>dependOn</code> và <code>get</code>, luồng notify tới đúng dependent, <code>InheritedNotifier</code>, <code>InheritedModel</code> và <code>MediaQuery.sizeOf</code>, lỗi context.</li>
+  <li><a href="widgets/responsive_adaptive_layout.md" target="_blank" rel="noopener">3.1.3 Responsive and Adaptive Layout</a>: quy tắc "Constraints go down. Sizes go up. Parent sets position.", widget layout cốt lõi, đọc lỗi layout, <code>LayoutBuilder</code> và breakpoint, adaptive theo platform và kiểu nhập liệu.</li>
+</ul></li>
+  <li><strong>3.2 Styling and Resources</strong>:
+<ul>
+  <li><a href="styling/material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>: <code>ThemeData</code> và Material 3, <code>ColorScheme.fromSeed</code>, component theme, <code>ThemeExtension</code> cho design token, dark mode, Cupertino.</li>
+  <li><a href="styling/assets_fonts_images.md" target="_blank" rel="noopener">3.2.2 Assets, Fonts and Images</a>: khai báo asset, ảnh theo mật độ điểm ảnh, font tuỳ chỉnh, <code>Image</code> và <code>ImageProvider</code>, <code>ImageCache</code> và bộ nhớ giải mã ảnh.</li>
+  <li><a href="styling/localization_i18n.md" target="_blank" rel="noopener">3.2.3 Localization and Internationalization</a>: gen-l10n với ARB, <code>AppLocalizations.of(context)</code>, ICU plural/select, định dạng số, ngày, tiền tệ, RTL.</li>
+</ul></li>
+</ul>
+
+<h2>Hai trụ cột cần nắm</h2>
+
+<h3>Hệ thống widget: mô tả, cập nhật, phân phối dữ liệu, bố cục</h3>
+
+<p>Ba Topic của 3.1 trả lời ba câu hỏi nối tiếp: widget là gì và cập nhật thế nào khi state đổi (3.1.1); dữ liệu dùng chung đi xuống cây ra sao mà không truyền qua từng tầng (3.1.2); widget được đặt kích thước, vị trí thế nào trên mọi màn hình (3.1.3). <code>setState</code> và <code>BuildContext</code> của 3.1.1 là nền cho mọi bài sau: <code>Theme.of(context)</code>, <code>MediaQuery.sizeOf(context)</code>, <code>AppLocalizations.of(context)</code> đều tra cứu <code>InheritedWidget</code> theo vị trí trong cây.</p>
+
+<h3>Styling và tài nguyên: giao diện nhất quán, chạy được ở mọi thị trường</h3>
+
+<p>Ba Topic của 3.2 dựng lớp trình bày trên nền widget: theme tập trung màu, kiểu chữ, hình dạng vào một chỗ (3.2.1); asset, font, ảnh được tải đúng mật độ màn hình mà không tốn bộ nhớ vô ích (3.2.2); chuỗi, số, ngày được dịch và định dạng theo ngôn ngữ người dùng (3.2.3). Theme và localization đều được phân phối bằng <code>InheritedWidget</code>, nên đọc 3.1.2 trước sẽ dễ hơn.</p>
+
+<h2>Bản đồ từ Jetpack Compose sang Flutter</h2>
+
+<p>Phần lớn trực giác từ Compose dùng lại được, vì cả hai là UI khai báo (declarative). Bảng dưới chỉ là bản đồ để định hướng; mỗi Topic giải thích chỗ giống tên nhưng khác cơ chế.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Compose / Android</th>
+      <th style="padding:8px 12px;text-align:left;">Flutter</th>
+      <th style="padding:8px 12px;text-align:left;">Học ở</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Hàm <code>@Composable</code></td>
+      <td style="padding:8px 12px;"><code>StatelessWidget</code> / <code>StatefulWidget</code></td>
+      <td style="padding:8px 12px;">3.1.1</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Recomposition</td>
+      <td style="padding:8px 12px;">Rebuild (<code>build</code> chạy lại)</td>
+      <td style="padding:8px 12px;">3.1.1</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>remember { mutableStateOf(...) }</code></td>
+      <td style="padding:8px 12px;"><code>State</code> + <code>setState</code> (gọi tường minh; Flutter không tự theo dõi nơi đọc state)</td>
+      <td style="padding:8px 12px;">3.1.1</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>key(...)</code>, <code>key</code> trong <code>LazyColumn</code></td>
+      <td style="padding:8px 12px;"><code>Key</code> (<code>ValueKey</code>, <code>ObjectKey</code>, <code>GlobalKey</code>)</td>
+      <td style="padding:8px 12px;">3.1.1</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>CompositionLocal</code></td>
+      <td style="padding:8px 12px;"><code>InheritedWidget</code></td>
+      <td style="padding:8px 12px;">3.1.2</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Modifier.padding</code>, <code>Row</code>/<code>Column</code>/<code>Box</code></td>
+      <td style="padding:8px 12px;">Widget <code>Padding</code>, <code>Row</code>/<code>Column</code>/<code>Stack</code>, constraints</td>
+      <td style="padding:8px 12px;">3.1.3</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Window size class</td>
+      <td style="padding:8px 12px;"><code>MediaQuery.sizeOf</code>, <code>LayoutBuilder</code>, breakpoint tự định nghĩa (framework không có sẵn size class)</td>
+      <td style="padding:8px 12px;">3.1.3</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>MaterialTheme</code></td>
+      <td style="padding:8px 12px;"><code>ThemeData</code>, <code>Theme.of(context)</code></td>
+      <td style="padding:8px 12px;">3.2.1</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>res/drawable-xxhdpi</code>, <code>res/font</code></td>
+      <td style="padding:8px 12px;">Asset <code>2.0x/</code>, <code>3.0x/</code>, font khai báo trong <code>pubspec.yaml</code></td>
+      <td style="padding:8px 12px;">3.2.2</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>strings.xml</code>, <code>plurals</code></td>
+      <td style="padding:8px 12px;">File ARB, gen-l10n, ICU plural</td>
+      <td style="padding:8px 12px;">3.2.3</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">Khác biệt dễ vấp nhất: Flutter <strong>không có <code>Modifier</code></strong>. Khoảng cách, căn lề, kích thước, bo góc đều là widget bọc ngoài widget khác, nên cây widget sâu hơn cây composable tương ứng. Đó là cách thiết kế bình thường, không phải dấu hiệu code xấu.</div></div>
+
+<p>Một khác biệt ở mức dự án: từ Flutter 3.47, Material và Cupertino tách khỏi framework thành package <code>material_ui</code> và <code>cupertino_ui</code>, nên code trong Session này import <code>package:material_ui/material_ui.dart</code> thay cho <code>package:flutter/material.dart</code> đã bị deprecate; lý do và cách chuyển dự án cũ ở <a href="styling/material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>.</p>
+
+<h2>Thứ tự học đề xuất</h2>
+
+<ul>
+  <li><strong>Android developer đã quen Compose</strong>: đọc 3.1.1 và 3.1.2 kỹ (cơ chế rebuild khác recomposition ở chỗ nào), 3.1.3 tập trung vào constraints vì đây là phần khác <code>Modifier</code> nhiều nhất, sau đó đọc 3.2.1 → 3.2.3 theo nhu cầu dự án.</li>
+  <li><strong>Đã quen View system (XML)</strong>: đi tuần tự 3.1.1 → 3.2.3; đổi tư duy từ "sửa view có sẵn" sang "mô tả lại UI theo state" ở 3.1.1 trước khi đọc bài khác.</li>
+  <li><strong>Đang làm dự án và cần tra cứu</strong>: 3.2.x đọc độc lập được, chỉ cần nắm <code>of(context)</code> ở 3.1.2.</li>
+</ul>
+
+<h2>Tiêu chí hoàn thành</h2>
+
+<p>Bạn sẵn sàng sang Session 04 khi làm được các việc sau mà không cần tra cứu:</p>
+
+<ul>
+  <li>Giải thích vì sao gọi <code>setState</code> ba lần liên tiếp trong một handler chỉ làm widget build lại một lần, và vì sao phải kiểm tra <code>mounted</code> sau <code>await</code> (3.1.1).</li>
+  <li>Sửa bug checkbox nhảy sang dòng khác khi xoá một item khỏi list bằng <code>Key</code> phù hợp (3.1.1).</li>
+  <li>Viết một <code>InheritedWidget</code> có <code>of</code>/<code>maybeOf</code> và <code>updateShouldNotify</code> đúng, và chỉ ra widget nào build lại khi giá trị đổi (3.1.2).</li>
+  <li>Đọc lỗi "RenderFlex overflowed" hoặc "unbounded height" và sửa bằng widget layout đúng (3.1.3).</li>
+  <li>Chuyển một màn hình danh sách sang bố cục hai cột khi màn hình rộng (3.1.3).</li>
+  <li>Dựng theme sáng/tối từ một màu thương hiệu và thêm token riêng bằng <code>ThemeExtension</code> (3.2.1).</li>
+  <li>Hiển thị danh sách ảnh lớn mà bộ nhớ không tăng vô hạn (3.2.2).</li>
+  <li>Hiển thị "1 sản phẩm" / "3 sản phẩm" và số tiền đúng định dạng ở hai ngôn ngữ (3.2.3).</li>
+</ul>
+
+<h2>Học tiếp</h2>
+
+<p>Session 04 bắt đầu với 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài), rồi tới các giải pháp như 4.2.1 Provider (chưa có bài) và 4.2.2 Riverpod (chưa có bài). Chúng giải quyết bài toán state dùng chung trên nền <code>setState</code> (3.1.1) và <code>InheritedWidget</code> (3.1.2): Provider xây trực tiếp trên <code>InheritedWidget</code>, còn Riverpod chỉ dùng nó để đưa container xuống cây và tự lo việc báo thay đổi. Cơ chế bên trong của ba cây Widget, Element, RenderObject được học sâu ở 10.1.1 Three Trees (chưa có bài).</p>
+    `
+  },
+  'flutter-widgets-stateless-stateful': {
+    title: 'Stateless and Stateful Widgets',
+    summary: 'Widget là mô tả bất biến cho một phần UI, được tạo lại mỗi lần build; StatelessWidget dựng UI chỉ từ cấu hình của nó và dữ liệu đọc qua BuildContext, còn StatefulWidget gắn với một State sống cùng Element ở một vị trí trong cây, giữ dữ liệu thay đổi được và báo framework build lại bằng setState. Bài giải thích BuildContext là Element, vòng đời của State, cơ chế setState qua BuildOwner, Keys và const.',
+    status: 'published',
+    difficulty: 'intermediate',
+    estimatedReadingTime: '30 phút',
+    depth: 'deep-dive',
+    tags: ['flutter', 'session-03', 'widget', 'stateless-widget', 'stateful-widget', 'state-lifecycle', 'set-state', 'build-context', 'keys', 'element-tree'],
+    domain: 'Flutter Development',
+    module: 'Session 03: Widgets & UI Foundations',
+    prerequisites: ['flutter.dart.classes_mixins_sealed', 'flutter.async.futures_async_await'],
+    related: ['flutter.widgets.inherited_widget', 'flutter.widgets.responsive_adaptive_layout', 'flutter.async.streams', 'flutter.dart.dart_for_kotlin_devs'],
+    learningOutcomes: [
+      'Giải thích được vì sao widget là cấu hình bất biến được tạo lại liên tục, BuildContext chính là Element giữ vị trí trong cây, và vì sao StatefulWidget tách thành hai object Widget và State.',
+      'Triển khai được State theo đúng vòng đời, gồm khởi tạo trong initState, phản ứng với cấu hình mới trong didUpdateWidget, giải phóng tài nguyên trong dispose và kiểm tra mounted sau await.',
+      'Giải thích được luồng setState từ markNeedsBuild, dirty list của BuildOwner tới frame tiếp theo, và vì sao nhiều lần setState trong một frame chỉ gây một lần rebuild.',
+      'Debug được lỗi state bị lệch sang item khác khi xoá hoặc sắp xếp danh sách, bằng cách chọn đúng loại Key và đặt Key đúng chỗ.',
+      'Thiết kế được cây widget, gồm chọn Stateless hay Stateful, đặt state ở widget cha chung thấp nhất (lifting state up) và dùng const để cắt phạm vi rebuild.'
+    ],
+    knowledgeGap: 'Không hiểu widget chỉ là cấu hình còn state sống ở Element theo vị trí khiến developer lưu dữ liệu trong field của StatelessWidget rồi thấy UI không đổi, copy widget.x vào State trong initState rồi màn hình hiển thị dữ liệu cũ khi cha truyền giá trị mới, gọi setState sau await khi màn hình đã đóng, quên huỷ Timer hay StreamSubscription trong dispose gây rò rỉ bộ nhớ, và xoá một dòng trong danh sách thì checkbox hay text đang gõ "nhảy" sang dòng khác vì thiếu Key.',
+    updatedAt: '2026-11-17',
+    readTime: '30 phút',
+    content: `
+<h2>Vấn đề cần giải quyết</h2>
+
+<p>UI phải phản ánh dữ liệu đang thay đổi. View system của Android làm việc này theo kiểu <strong>mệnh lệnh</strong> (imperative): giữ tham chiếu <code>TextView</code> rồi gọi <code>setText()</code> ở mọi chỗ dữ liệu đổi, quên một chỗ là UI lệch dữ liệu. Flutter, giống Jetpack Compose, chọn kiểu <strong>khai báo</strong> (declarative): bạn mô tả "với dữ liệu này, UI trông thế này"; dữ liệu đổi thì tạo mô tả mới, framework so với cái đang hiển thị và chỉ sửa phần khác. Cách này đặt ra ba câu hỏi:</p>
+
+<ol>
+  <li>Mô tả UI bị tạo lại liên tục, vậy dữ liệu cần <strong>sống lâu hơn một lần vẽ</strong> (text đang gõ, checkbox đã tích, kết nối realtime) nằm ở đâu?</li>
+  <li>Dữ liệu đổi thì ai quyết định vẽ lại phần nào, lúc nào?</li>
+  <li>Danh sách đổi thứ tự hoặc mất một phần tử thì framework biết dòng nào là dòng nào bằng cách nào?</li>
+</ol>
+
+<p>Hiểu sai sẽ gặp lỗi như đoạn dưới: biên dịch được (analyzer chỉ cảnh báo <code>must_be_immutable</code>), nhưng bấm nút thì con số không bao giờ đổi.</p>
+
+<pre data-lang="dart"><code>// quantity_label.dart: phản ví dụ
+class QuantityLabel extends StatelessWidget {
+  QuantityLabel({super.key});
+
+  int quantity = 1; // field có thể đổi trong một widget
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton(
+      onPressed: () =&gt; quantity++, // dữ liệu đổi, nhưng không ai báo framework build lại
+      child: Text('Số lượng: $quantity'),
+    );
+  }
+}</code></pre>
+
+<h2>Sau khi học xong</h2>
+
+<ul>
+  <li>Giải thích được vì sao widget là cấu hình bất biến được tạo lại liên tục, BuildContext chính là Element giữ vị trí trong cây, và vì sao StatefulWidget tách thành hai object Widget và State.</li>
+  <li>Triển khai được State theo đúng vòng đời, gồm khởi tạo trong initState, phản ứng với cấu hình mới trong didUpdateWidget, giải phóng tài nguyên trong dispose và kiểm tra mounted sau await.</li>
+  <li>Giải thích được luồng setState từ markNeedsBuild, dirty list của BuildOwner tới frame tiếp theo, và vì sao nhiều lần setState trong một frame chỉ gây một lần rebuild.</li>
+  <li>Debug được lỗi state bị lệch sang item khác khi xoá hoặc sắp xếp danh sách, bằng cách chọn đúng loại Key và đặt Key đúng chỗ.</li>
+  <li>Thiết kế được cây widget, gồm chọn Stateless hay Stateful, đặt state ở widget cha chung thấp nhất (lifting state up) và dùng const để cắt phạm vi rebuild.</li>
+</ul>
+
+<h2>Stateless and Stateful Widgets là gì?</h2>
+
+<p><strong>Widget</strong> là một mô tả <strong>bất biến</strong> (immutable) cho một phần UI, được tạo lại mỗi lần build. <code>StatelessWidget</code> dựng UI chỉ từ cấu hình của chính nó và dữ liệu đọc qua <code>BuildContext</code>; <code>StatefulWidget</code> gắn với một object <code>State</code> sống cùng <strong>Element</strong> ở một vị trí trong cây, giữ dữ liệu thay đổi được và báo framework build lại bằng <code>setState</code>.</p>
+
+<p><strong>Mental model: bản vẽ và căn phòng.</strong> Widget là <strong>bản vẽ</strong>: rẻ, vẽ mới mỗi lần build rồi bỏ đi. Element là <strong>căn phòng thật</strong> ở một vị trí cố định; có bản vẽ mới thì phòng chỉ sửa chỗ khác. <code>State</code> là <strong>đồ đạc trong phòng</strong>: đổi bản vẽ không mất đồ đạc, chỉ khi phòng bị phá (Element bị gỡ khỏi cây) đồ đạc mới mất. Key là <strong>số phòng</strong>: khi các phòng đổi chỗ, số phòng cho biết đồ đạc nào thuộc phòng nào.</p>
+
+<h2>Cách hoạt động</h2>
+
+<h3>1. Widget: bản vẽ bất biến và widget tree</h3>
+
+<p>Mọi thứ trên màn hình đều là widget: chữ (<code>Text</code>), khoảng cách (<code>Padding</code>), bố cục (<code>Row</code>), cả màn hình (<code>Scaffold</code>). Widget lồng nhau tạo thành <strong>widget tree (cây widget)</strong>; Flutter ưu tiên <strong>ghép</strong> (composition) widget nhỏ thay vì kế thừa một view lớn.</p>
+
+<ul>
+  <li><strong>Bất biến</strong>: class <code>Widget</code> có annotation <code>@immutable</code>, mọi field phải <code>final</code>. Muốn UI khác thì tạo widget mới.</li>
+  <li><strong>Nhẹ, tạo lại liên tục</strong>: mỗi lần <code>build()</code> chạy, nó trả về cây widget <strong>mới hoàn toàn</strong>; phần đắt là layout và paint, và framework chỉ làm lại phần thật sự đổi.</li>
+  <li><strong>So sánh theo danh tính</strong>: <code>Widget.operator ==</code> bị khoá (<code>@nonVirtual</code>) và là phép so <code>identical</code>; framework không so từng field (mục 8 dựa trên điều này).</li>
+</ul>
+
+<p><code>build()</code> phải gần như một hàm thuần: không gọi API hay ghi dữ liệu, vì framework có thể gọi nó nhiều lần mỗi giây.</p>
+
+<h3>2. Element và BuildContext: vị trí trong cây</h3>
+
+<p>Widget bị bỏ sau mỗi lần build, nên cần thứ sống lâu hơn để giữ cấu trúc UI: <strong>Element</strong>. Widget xuất hiện lần đầu ở một vị trí thì framework gọi <code>widget.createElement()</code> và <code>mount</code> Element đó; Element sống tới khi vị trí ấy bị gỡ khỏi cây và giữ <code>State</code>. Chỉ widget vẽ trực tiếp (<code>RenderObjectWidget</code> như <code>Padding</code>, <code>RichText</code>) mới tạo <strong>RenderObject</strong> (đối tượng đo, đặt vị trí, vẽ); <code>StatelessWidget</code> và <code>StatefulWidget</code> chỉ có Element, và Element đó gọi <code>build()</code> để lấy widget con.</p>
+
+<div class="mermaid">
+flowchart LR
+    subgraph W["Widget tree (tạo lại mỗi build)"]
+        W1["OrderCard"] --&gt; W2["Padding"] --&gt; W3["Text"] --&gt; W4["RichText"]
+    end
+    subgraph E["Element tree (sống lâu)"]
+        E1["StatelessElement"] --&gt; E2["SingleChildRenderObjectElement"] --&gt; E3["StatelessElement"] --&gt; E4["MultiChildRenderObjectElement"]
+    end
+    subgraph R["RenderObject tree"]
+        R2["RenderPadding"] --&gt; R4["RenderParagraph"]
+    end
+    W1 -.-&gt; E1
+    W2 -.-&gt; E2
+    W3 -.-&gt; E3
+    W4 -.-&gt; E4
+    E2 -.-&gt; R2
+    E4 -.-&gt; R4
+</div>
+
+<p><code>Text</code> là <code>StatelessWidget</code> build ra <code>RichText</code>, và <code>RichText</code> mới tạo <code>RenderParagraph</code>.</p>
+
+<p><strong><code>BuildContext</code> chính là Element.</strong> Trong <code>framework.dart</code>, <code>abstract class Element ... implements BuildContext</code>; tham số <code>context</code> của <code>build()</code> là Element của widget đang build, nhìn qua một interface hẹp hơn. Hệ quả:</p>
+
+<ul>
+  <li><code>context</code> là <strong>vị trí của widget này</strong>. <code>Theme.of(context)</code> đi ngược lên từ vị trí đó để tìm tổ tiên gần nhất; cơ chế này thuộc <a href="inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>.</li>
+  <li><code>context</code> của một widget nằm <strong>trên</strong> những widget nó vừa tạo trong <code>build()</code>, nên không tìm thấy chúng khi tra ngược lên (cách lấy context nằm dưới, <code>Builder</code>, cũng ở 3.1.2).</li>
+  <li>Element bị gỡ thì context hết hiệu lực; <code>context.mounted</code> (từ Flutter 3.7) cho biết điều đó.</li>
+</ul>
+
+<p>Chi tiết ba cây thuộc 10.1.1 Three Trees: Widget, Element, RenderObject (chưa có bài).</p>
+
+<h3>3. StatelessWidget: UI là hàm của cấu hình</h3>
+
+<p><code>StatelessWidget</code> không có dữ liệu riêng thay đổi theo thời gian: UI chỉ phụ thuộc field do cha truyền vào và dữ liệu đọc qua <code>context</code>. <code>StatelessElement</code> gọi <code>widget.build(this)</code> khi:</p>
+
+<ol>
+  <li>Widget được chèn vào cây lần đầu.</li>
+  <li>Cha build lại và đưa vào vị trí này một widget <strong>khác instance</strong> (kể cả khi mọi field giống hệt).</li>
+  <li>Một <code>InheritedWidget</code> nó đã đọc qua <code>context</code> thay đổi (3.1.2).</li>
+</ol>
+
+<p>"Stateless" không có nghĩa là không bao giờ build lại, mà là widget <strong>không tự yêu cầu</strong> build lại.</p>
+
+<h4>Ví dụ: huy hiệu trạng thái đơn hàng</h4>
+
+<p><strong>Bài toán:</strong> danh sách đơn hàng cần nhãn trạng thái tô màu theo theme. Trạng thái do cha truyền, màu lấy từ theme: không có dữ liệu riêng, nên là <code>StatelessWidget</code>.</p>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// order_status_badge.dart
+import 'package:material_ui/material_ui.dart';
+
+enum OrderStatus { pending, shipping, delivered, cancelled }
+
+class OrderStatusBadge extends StatelessWidget {
+  const OrderStatusBadge({super.key, required this.status});
+
+  final OrderStatus status; // cấu hình duy nhất, do cha truyền vào
+
+  @override
+  Widget build(BuildContext context) {
+    // Theme.of đọc ColorScheme từ vị trí của widget này trong cây (cơ chế ở 3.1.2)
+    final colors = Theme.of(context).colorScheme;
+    final (label, background) = switch (status) {
+      OrderStatus.pending =&gt; ('Chờ xác nhận', colors.secondaryContainer),
+      OrderStatus.shipping =&gt; ('Đang giao', colors.primaryContainer),
+      OrderStatus.delivered =&gt; ('Đã giao', colors.tertiaryContainer),
+      OrderStatus.cancelled =&gt; ('Đã huỷ', colors.errorContainer),
+    };
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        child: Text(label, style: Theme.of(context).textTheme.labelMedium),
+      ),
+    );
+  }
+}</code></pre>
+
+<p>Từ Flutter 3.50, <code>package:flutter/material.dart</code> bị deprecate; widget Material (<code>Theme</code>, <code>Icons</code>, <code>ListTile</code>…) import từ package <code>material_ui</code> (có từ 3.47). Việc tách này và <code>ThemeData</code> được học ở <a href="../styling/material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>.</p>
+
+<p><strong>Kết quả:</strong> truyền <code>OrderStatus.shipping</code> thì nhãn hiện "Đang giao" trên nền <code>primaryContainer</code>; chuyển app sang dark mode thì nhãn tự đổi màu (trường hợp 3), không cần code thêm.</p>
+
+<h3>4. StatefulWidget và State: vì sao tách hai object</h3>
+
+<p>Dữ liệu <strong>tự thay đổi</strong> (số lượng đang chọn, text đang gõ) không thể nằm trong widget, vì widget bất biến và bị tạo lại mỗi lần cha build. Flutter tách làm hai:</p>
+
+<ul>
+  <li><strong><code>StatefulWidget</code></strong>: vẫn là bản vẽ bất biến chứa cấu hình từ cha; việc duy nhất là <code>createState()</code>.</li>
+  <li><strong><code>State&lt;T&gt;</code></strong>: object có thể thay đổi, chứa dữ liệu cục bộ và hàm <code>build()</code>. Nó được tạo <strong>một lần</strong> cùng Element và sống cùng Element đó.</li>
+</ul>
+
+<p>Constructor của <code>StatefulElement</code> gọi <code>widget.createState()</code> rồi gán <code>state._element = this</code>, <code>state._widget = widget</code>. Từ đó <code>state.widget</code> luôn trỏ tới <strong>widget mới nhất</strong> ở vị trí này (cha build lại chỉ đổi tham chiếu này), <code>state.context</code> là Element, và <code>State</code> chỉ mất khi Element bị gỡ vĩnh viễn.</p>
+
+<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">Compose lưu <code>remember { mutableStateOf(1) }</code> trong slot table theo <strong>vị trí gọi</strong>; Flutter lưu dữ liệu trong <code>State</code> theo <strong>vị trí trong cây</strong>. Cả hai dựa trên vị trí, nên đều cần key khi danh sách đổi thứ tự (mục 7). Khác biệt: Compose tự theo dõi nơi đọc <code>MutableState</code>, còn Flutter chỉ build lại khi bạn gọi <code>setState</code> (mục 6). Xem <a href="../../../../knowledge/android/docs/jetpack_compose_ui/remember_and_recomposition.md" target="_blank" rel="noopener">Remember and Recomposition</a>.</div></div>
+
+<h4>Ví dụ: ô chọn số lượng giữ giá trị khi tồn kho cập nhật</h4>
+
+<p><strong>Bài toán:</strong> trang sản phẩm có ô chọn số lượng "−"/"+". Số tối đa (tồn kho) do trang cha truyền và đổi khi server cập nhật; số người dùng đang chọn phải giữ nguyên khi cha build lại.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Lần đầu, framework tạo <code>StatefulElement</code> và gọi <code>createState()</code>; <code>_quantity</code> bằng 1.</li>
+  <li>Bấm "+": <code>setState</code> tăng <code>_quantity</code>, State build lại.</li>
+  <li>Tồn kho đổi, cha tạo một <code>QuantityStepper</code> <strong>mới</strong> với <code>maxQuantity: 3</code>. Cùng kiểu, cùng key, nên framework giữ Element và <code>State</code> cũ, chỉ gán <code>state.widget</code> mới.</li>
+  <li><code>build()</code> đọc <code>widget.maxQuantity</code> mới và <code>_quantity</code> cũ.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant Page as ProductPage
+    participant El as StatefulElement
+    participant St as _QuantityStepperState
+    Page-&gt;&gt;El: (1) QuantityStepper(maxQuantity: 5) lần đầu
+    El-&gt;&gt;St: (1) createState(), _quantity = 1
+    Note over St: (2) bấm "+" thì setState, _quantity = 2
+    Page-&gt;&gt;El: (3) QuantityStepper(maxQuantity: 3) mới
+    El-&gt;&gt;St: (3) cùng type và key nên giữ State, gán widget mới
+    El-&gt;&gt;St: (4) build() đọc widget.maxQuantity = 3, _quantity = 2
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// quantity_stepper.dart
+import 'package:material_ui/material_ui.dart';
+
+class QuantityStepper extends StatefulWidget {
+  const QuantityStepper({super.key, required this.maxQuantity});
+
+  final int maxQuantity; // cấu hình từ cha, có thể khác ở mỗi lần cha build
+
+  @override
+  State&lt;QuantityStepper&gt; createState() =&gt; _QuantityStepperState(); // (1)
+}
+
+class _QuantityStepperState extends State&lt;QuantityStepper&gt; {
+  int _quantity = 1; // (1) dữ liệu sống cùng Element, không mất khi widget được tạo lại
+
+  void _change(int delta) {
+    setState(() {
+      _quantity = (_quantity + delta).clamp(1, widget.maxQuantity); // (2)
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // (4) widget luôn là cấu hình mới nhất, _quantity là state được giữ lại
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        IconButton(
+          onPressed: _quantity &gt; 1 ? () =&gt; _change(-1) : null,
+          icon: const Icon(Icons.remove),
+        ),
+        Text('$_quantity'),
+        IconButton(
+          onPressed: _quantity &lt; widget.maxQuantity ? () =&gt; _change(1) : null,
+          icon: const Icon(Icons.add),
+        ),
+      ],
+    );
+  }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> bấm "+" lên 2, rồi tồn kho đổi từ 5 xuống 3: ô vẫn hiện 2. Nếu tồn kho giảm <strong>dưới</strong> số đang chọn, <code>_quantity</code> vẫn giữ giá trị cũ; điều chỉnh theo cấu hình mới là việc của <code>didUpdateWidget</code> (mục 5).</p>
+
+<h3>5. Vòng đời của State</h3>
+
+<p>Debug mode theo dõi vòng đời bằng enum <code>_StateLifecycle</code> (<code>created</code>, <code>initialized</code>, <code>ready</code>, <code>defunct</code>) và báo lỗi khi gọi sai thời điểm.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Method</th>
+      <th style="padding:8px 12px;text-align:left;">Framework gọi khi</th>
+      <th style="padding:8px 12px;text-align:left;">Dùng để</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>createState()</code></td>
+      <td style="padding:8px 12px;"><code>StatefulElement</code> được tạo, một lần</td>
+      <td style="padding:8px 12px;">Trả về <code>State</code> mới, không thêm logic (lint <code>no_logic_in_create_state</code>)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>initState()</code></td>
+      <td style="padding:8px 12px;">Ngay sau khi Element mount, một lần</td>
+      <td style="padding:8px 12px;">Tạo controller, subscription, Timer; lấy giá trị ban đầu từ <code>widget</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>didChangeDependencies()</code></td>
+      <td style="padding:8px 12px;">Ngay sau <code>initState</code>, và khi InheritedWidget đã đọc thay đổi</td>
+      <td style="padding:8px 12px;">Việc tốn kém phụ thuộc <code>Theme</code>, <code>MediaQuery</code>, <code>Localizations</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>build()</code></td>
+      <td style="padding:8px 12px;">Lần đầu, sau <code>setState</code>, <code>didUpdateWidget</code>, <code>didChangeDependencies</code></td>
+      <td style="padding:8px 12px;">Trả về cây widget, không side effect</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>didUpdateWidget(old)</code></td>
+      <td style="padding:8px 12px;">Cha đưa widget mới vào cùng vị trí (<code>canUpdate</code> đúng)</td>
+      <td style="padding:8px 12px;">So <code>oldWidget</code> với <code>widget</code>, đổi subscription hay controller nếu cần</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>deactivate()</code></td>
+      <td style="padding:8px 12px;">Element bị gỡ khỏi cây, có thể tạm thời</td>
+      <td style="padding:8px 12px;">Hiếm khi cần</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>activate()</code></td>
+      <td style="padding:8px 12px;">Element bị gỡ rồi gắn lại trong <strong>cùng frame</strong> (nhờ <code>GlobalKey</code>)</td>
+      <td style="padding:8px 12px;">Lấy lại tài nguyên đã nhả trong <code>deactivate</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>dispose()</code></td>
+      <td style="padding:8px 12px;">Element bị gỡ vĩnh viễn, ở <strong>cuối frame</strong></td>
+      <td style="padding:8px 12px;">Huỷ Timer, <code>StreamSubscription</code>, controller, listener</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>reassemble()</code></td>
+      <td style="padding:8px 12px;">Mỗi lần hot reload, chỉ debug</td>
+      <td style="padding:8px 12px;">Hiếm khi cần</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Các quy tắc lấy từ <code>framework.dart</code>:</p>
+
+<ul>
+  <li><strong><code>initState</code> và <code>didUpdateWidget</code> không được <code>async</code></strong>: trả về <code>Future</code> thì debug báo lỗi. Muốn tải dữ liệu, gọi một hàm async riêng mà không <code>await</code>.</li>
+  <li><strong>Không đọc InheritedWidget trong <code>initState</code></strong>: <code>dependOnInheritedWidgetOfExactType</code> khi State còn <code>created</code> sẽ báo lỗi; đọc trong <code>didChangeDependencies</code> hoặc <code>build</code>.</li>
+  <li><strong>Sau <code>didUpdateWidget</code> luôn có <code>build</code></strong>: <code>StatefulElement.update</code> gọi <code>didUpdateWidget</code> rồi <code>rebuild(force: true)</code>, nên <code>setState</code> trong đó là thừa.</li>
+  <li><strong><code>dispose</code> chạy ở cuối frame</strong>: Element bị gỡ vào danh sách inactive (<code>deactivate</code> chạy ngay); <code>BuildOwner.finalizeTree()</code> mới unmount và gọi <code>dispose</code>. Khoảng trễ này cho phép <code>GlobalKey</code> dời subtree mà không mất <code>State</code>.</li>
+  <li><strong><code>mounted</code> là <code>_element != null</code></strong>: sau <code>dispose</code>, <code>mounted</code> là <code>false</code> và <code>context</code> không dùng được nữa.</li>
+  <li><strong>Gọi <code>super</code></strong> (<code>@mustCallSuper</code>): <code>super.initState()</code> ở đầu, <code>super.dispose()</code> ở cuối.</li>
+</ul>
+
+<div class="mermaid">
+stateDiagram-v2
+    [*] --&gt; created: (1) createState()
+    created --&gt; initialized: (2) initState()
+    initialized --&gt; ready: (3) didChangeDependencies() rồi build()
+    ready --&gt; ready: (4) setState, didUpdateWidget, didChangeDependencies rồi build()
+    ready --&gt; inactive: (5) deactivate()
+    inactive --&gt; ready: (6) activate() trong cùng frame
+    inactive --&gt; defunct: (7) dispose() ở cuối frame
+    defunct --&gt; [*]
+</div>
+
+<p><code>inactive</code> là trạng thái của Element, vẽ riêng để thấy khoảng giữa <code>deactivate</code> và <code>dispose</code>.</p>
+
+<h4>Ví dụ: thẻ theo dõi giao hàng realtime</h4>
+
+<p><strong>Bài toán:</strong> thẻ trạng thái giao hàng nhận dữ liệu từ một <code>Stream</code> theo <code>orderId</code>; trên tablet, chọn đơn khác ở danh sách bên trái thì thẻ bên phải nhận <code>orderId</code> mới. Thẻ phải mở kết nối khi xuất hiện, <strong>đổi kết nối</strong> khi <code>orderId</code> đổi, đóng khi biến mất. <code>StreamSubscription</code> được học ở <a href="../../session_01/async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Framework gọi <code>createState()</code>.</li>
+  <li><code>initState()</code> đăng ký stream của <code>widget.orderId</code>.</li>
+  <li><code>build()</code> lần đầu: chưa có dữ liệu, hiện "Đang kết nối…".</li>
+  <li>Mỗi sự kiện: <code>setState</code> lưu trạng thái mới, thẻ build lại.</li>
+  <li>Chọn đơn khác: framework gọi <code>didUpdateWidget(oldWidget)</code>; thẻ huỷ subscription cũ, đăng ký stream mới, rồi framework tự gọi <code>build()</code>.</li>
+  <li>Thẻ bị gỡ: cuối frame, <code>dispose()</code> huỷ subscription.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant Parent as OrderDetailPane
+    participant St as _DeliveryTrackerCardState
+    participant Repo as DeliveryRepository
+    Parent-&gt;&gt;St: (1) createState()
+    St-&gt;&gt;Repo: (2) initState() gọi watchDelivery(A1).listen
+    St-&gt;&gt;St: (3) build() hiện Đang kết nối
+    Repo--&gt;&gt;St: (4) DeliveryStatus thì setState rồi build()
+    Parent-&gt;&gt;St: (5) didUpdateWidget(old) với orderId B7
+    St-&gt;&gt;Repo: (5) cancel subscription A1, listen B7
+    St-&gt;&gt;St: (5) framework gọi build()
+    Parent-&gt;&gt;St: (6) thẻ bị gỡ, cuối frame dispose()
+    St-&gt;&gt;Repo: (6) cancel subscription B7
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// delivery_tracker_card.dart
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+
+class DeliveryStatus {
+  const DeliveryStatus({required this.description, required this.etaMinutes});
+  final String description;
+  final int etaMinutes;
+}
+
+abstract interface class DeliveryRepository {
+  Stream&lt;DeliveryStatus&gt; watchDelivery(String orderId);
+}
+
+class DeliveryTrackerCard extends StatefulWidget {
+  const DeliveryTrackerCard({
+    super.key,
+    required this.orderId,
+    required this.repository,
+  });
+
+  final String orderId;
+  final DeliveryRepository repository;
+
+  @override
+  State&lt;DeliveryTrackerCard&gt; createState() =&gt; _DeliveryTrackerCardState(); // (1)
+}
+
+class _DeliveryTrackerCardState extends State&lt;DeliveryTrackerCard&gt; {
+  StreamSubscription&lt;DeliveryStatus&gt;? _subscription;
+  DeliveryStatus? _status;
+
+  @override
+  void initState() {
+    super.initState();
+    _subscribe(); // (2)
+  }
+
+  @override
+  void didUpdateWidget(DeliveryTrackerCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.orderId != widget.orderId ||
+        oldWidget.repository != widget.repository) {
+      _subscription?.cancel(); // (5) bỏ stream của đơn cũ
+      _status = null; // không cần setState: framework luôn build sau didUpdateWidget
+      _subscribe();
+    }
+  }
+
+  void _subscribe() {
+    _subscription = widget.repository.watchDelivery(widget.orderId).listen(
+      (status) =&gt; setState(() =&gt; _status = status), // (4)
+    );
+  }
+
+  @override
+  void dispose() {
+    _subscription?.cancel(); // (6) không huỷ thì stream còn gọi setState sau khi State đã chết
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final status = _status;
+    if (status == null) {
+      return const ListTile(title: Text('Đang kết nối…')); // (3)
+    }
+    return ListTile(
+      leading: const Icon(Icons.local_shipping),
+      title: Text(status.description),
+      subtitle: Text('Dự kiến còn \${status.etaMinutes} phút'),
+    );
+  }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> chọn B7 thì thẻ về "Đang kết nối…" rồi hiện trạng thái B7, không còn sự kiện nào của A1 lọt vào. Xoá thân <code>didUpdateWidget</code>: thẻ của B7 vẫn hiện trạng thái A1, vì <code>State</code> được giữ lại và <code>initState</code> không chạy lần nữa.</p>
+
+<h3>6. setState: từ một lần chạm tới frame mới</h3>
+
+<p><code>setState</code> không vẽ lại ngay. Nó chạy callback để đổi dữ liệu, rồi <strong>đánh dấu</strong> Element là dirty (cần build lại); việc build xảy ra ở frame kế tiếp. Luồng dưới đây đối chiếu với <code>framework.dart</code> và <code>binding.dart</code> của Flutter 3.50:</p>
+
+<ol>
+  <li>Người dùng chạm nút; <code>onPressed</code> gọi <code>setState(fn)</code>.</li>
+  <li><code>setState</code> chạy <code>fn</code> <strong>đồng bộ, ngay lập tức</strong>: khi <code>setState</code> trả về, dữ liệu đã đổi. Debug mode kiểm tra State đã <code>dispose</code> chưa và <code>fn</code> có trả <code>Future</code> không.</li>
+  <li><code>setState</code> gọi <code>_element!.markNeedsBuild()</code>. Element <strong>đã dirty</strong> (hoặc không còn active) thì hàm này trả về ngay.</li>
+  <li>Nếu chưa, Element đặt <code>_dirty = true</code> và gọi <code>BuildOwner.scheduleBuildFor(element)</code>.</li>
+  <li>Nếu đây là Element dirty đầu tiên kể từ lần <code>buildScope</code> trước, <code>scheduleBuildFor</code> gọi <code>onBuildScheduled</code> (<code>WidgetsBinding._handleBuildScheduled</code> → <code>ensureVisualUpdate()</code> → <code>scheduleFrame()</code> xin engine một frame); sau đó Element được thêm vào <strong>dirty list</strong> (<code>_dirtyElements</code> của <code>BuildScope</code> chứa nó).</li>
+  <li>Handler kết thúc, event loop chạy tiếp; <code>setState</code> khác trước frame sau chỉ gộp vào dirty list.</li>
+  <li>Tới vsync, engine gọi <code>handleBeginFrame</code> (animation tick) rồi <code>handleDrawFrame</code>, dẫn tới <code>WidgetsBinding.drawFrame()</code>.</li>
+  <li><code>drawFrame</code> gọi <code>buildOwner.buildScope(rootElement)</code>: dirty list được <strong>sắp xếp theo độ sâu</strong> (cha trước con), rồi <code>rebuild()</code> từng Element còn dirty.</li>
+  <li><code>StatefulElement.performRebuild()</code> gọi <code>state.build(context)</code>, nhận widget con mới.</li>
+  <li><code>updateChild</code> so widget con mới với Element con hiện tại: cùng instance thì bỏ qua; <code>Widget.canUpdate</code> đúng (cùng <code>runtimeType</code> và <code>key</code>) thì cập nhật Element cũ và đi tiếp xuống (widget vẽ trực tiếp gọi <code>updateRenderObject</code>, đánh dấu cần layout hoặc paint); sai thì gỡ Element cũ, tạo Element mới.</li>
+  <li><code>RendererBinding.drawFrame</code> chạy <code>flushLayout</code>, <code>flushCompositingBits</code>, <code>flushPaint</code>, rồi <code>compositeFrame</code> gửi scene cho engine.</li>
+  <li><code>buildOwner.finalizeTree()</code> unmount Element bị gỡ ở bước 10 và gọi <code>dispose()</code> cho <code>State</code> của chúng; engine rasterize scene và frame hiện lên.</li>
+</ol>
+
+<div class="archify-embed" data-src="archify/flutter/s03-flutter-setstate-rebuild.html" data-title="setState: từ một lần chạm tới frame mới">
+  <a class="archify-full" href="archify/flutter/s03-flutter-setstate-rebuild.html" target="_blank" rel="noopener">Mở toàn màn hình ↗</a>
+</div>
+
+<p>Bốn hệ quả thực tế:</p>
+
+<p><strong>Nhiều <code>setState</code> trong một frame chỉ build một lần.</strong> Lần đầu đưa Element vào dirty list; các lần sau dừng ở bước 3. Ba lời gọi dưới đây gây một lần <code>build</code> (gộp vào một <code>setState</code> vẫn dễ đọc hơn):</p>
+
+<pre data-lang="dart"><code>// checkout_summary.dart: _CheckoutSummaryState
+void _applyCoupon(Coupon coupon) {
+  setState(() =&gt; _coupon = coupon);
+  setState(() =&gt; _discount = coupon.amountOff);
+  setState(() =&gt; _total = _subtotal - _discount); // vẫn chỉ một lần build ở frame sau
+}</code></pre>
+
+<p><strong>Flutter không theo dõi field nào đổi.</strong> <code>setState</code> chỉ nói "build lại State này", nên <strong>phạm vi rebuild là cả hàm <code>build</code></strong> của State đó cùng các con không bị cắt (mục 8). Muốn rebuild hẹp, đẩy state xuống widget nhỏ nhất cần nó; Compose thì tự biết scope nào đọc <code>MutableState</code>.</p>
+
+<p><strong>Không gọi <code>setState</code> trong lúc build, layout hay paint.</strong> Trong lúc build, chỉ được đánh dấu con cháu của Element đang build, ngược lại debug báo "setState() or markNeedsBuild() called during build"; từ callback layout hay paint thì báo "Build scheduled during frame".</p>
+
+<p><strong><code>setState</code> sau <code>await</code> phải kiểm tra <code>mounted</code>.</strong> Trong lúc chờ, <code>State</code> có thể đã <code>dispose</code>: debug báo "setState() called after dispose()", release ném lỗi null check vì <code>_element</code> là <code>null</code>. <code>await</code> và event loop được học ở <a href="../../session_01/async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a>.</p>
+
+<h4>Ví dụ: nút "Thích" cập nhật lạc quan</h4>
+
+<p><strong>Bài toán:</strong> bấm "Thích" thì UI đổi <strong>ngay</strong> (optimistic update), request gửi sau, lỗi thì hoàn tác. Người dùng có thể đóng màn hình trước khi request xong.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Bấm: <code>setState</code> đổi <code>_liked</code> và <code>_count</code> ngay.</li>
+  <li><code>await</code> request; event loop rảnh, UI vẫn vẽ.</li>
+  <li>Trong lúc chờ, người dùng có thể rời màn hình, <code>State</code> bị <code>dispose</code>.</li>
+  <li>Request xong: kiểm tra <code>mounted</code> trước khi đụng tới <code>setState</code> hay <code>context</code>.</li>
+  <li>Lỗi: <code>setState</code> hoàn tác và hiện SnackBar.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant U as Người dùng
+    participant St as _LikeButtonState
+    participant Api as PostApi
+    U-&gt;&gt;St: (1) bấm, setState đổi _liked và _count
+    St-&gt;&gt;Api: (2) await setLiked(postId)
+    Note over U,St: (3) người dùng có thể rời màn hình, State bị dispose
+    Api--&gt;&gt;St: (4) xong, kiểm tra mounted
+    St-&gt;&gt;St: (5) lỗi thì setState hoàn tác và hiện SnackBar
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// like_button.dart
+import 'package:material_ui/material_ui.dart';
+
+abstract interface class PostApi {
+  Future&lt;void&gt; setLiked(String postId, {required bool liked});
+}
+
+class LikeButton extends StatefulWidget {
+  const LikeButton({
+    super.key,
+    required this.postId,
+    required this.initialLiked,
+    required this.initialCount,
+    required this.api,
+  });
+
+  final String postId;
+  final bool initialLiked;
+  final int initialCount;
+  final PostApi api;
+
+  @override
+  State&lt;LikeButton&gt; createState() =&gt; _LikeButtonState();
+}
+
+class _LikeButtonState extends State&lt;LikeButton&gt; {
+  late bool _liked;
+  late int _count;
+  bool _sending = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _liked = widget.initialLiked;
+    _count = widget.initialCount;
+  }
+
+  Future&lt;void&gt; _toggle() async {
+    final wasLiked = _liked;
+    setState(() { // (1) phản hồi ngay, không chờ server
+      _sending = true;
+      _liked = !wasLiked;
+      _count += wasLiked ? -1 : 1;
+    });
+    try {
+      await widget.api.setLiked(widget.postId, liked: !wasLiked); // (2)
+      if (!mounted) return; // (3)(4) màn hình đã đóng: không đụng tới State nữa
+      setState(() =&gt; _sending = false);
+    } on Exception {
+      if (!mounted) return; // (4)
+      setState(() { // (5) hoàn tác
+        _sending = false;
+        _liked = wasLiked;
+        _count += wasLiked ? 1 : -1;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Chưa gửi được, thử lại sau')),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton.icon(
+      onPressed: _sending ? null : _toggle, // chặn bấm liên tục khi đang gửi
+      icon: Icon(_liked ? Icons.favorite : Icons.favorite_border),
+      label: Text('$_count'),
+    );
+  }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> bấm thì icon và số đổi ở frame kế tiếp. Tắt mạng rồi bấm: icon và số trở về như cũ, SnackBar hiện ra. Bấm rồi quay lại ngay: console không có lỗi "setState() called after dispose()". Lint <code>use_build_context_synchronously</code> (trong <code>flutter_lints</code>) cảnh báo khi dùng <code>context</code> sau <code>await</code> mà không kiểm tra <code>mounted</code>.</p>
+
+<h3>7. Keys: số phòng khi danh sách thay đổi</h3>
+
+<p>Ở bước 10 của mục 6, framework quyết định giữ hay thay Element bằng hàm sau:</p>
+
+<pre data-lang="dart"><code>// framework.dart (Flutter 3.50), class Widget
+static bool canUpdate(Widget oldWidget, Widget newWidget) {
+  return oldWidget.runtimeType == newWidget.runtimeType &amp;&amp;
+      oldWidget.key == newWidget.key;
+}</code></pre>
+
+<p>Không có key (<code>null</code>), hai widget cùng kiểu luôn khớp. Widget nhiều con (<code>Column</code>, <code>Row</code>) ghép con cũ với con mới <strong>theo vị trí</strong> trước, và <code>State</code> đi theo Element; danh sách đổi thứ tự hay mất phần tử thì <code>State</code> của dòng này có thể bị gán cho dữ liệu dòng khác. Key gắn <strong>danh tính</strong> để framework ghép theo key thay vì vị trí (thuật toán ở Deep Dive).</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Key</th>
+      <th style="padding:8px 12px;text-align:left;">Bằng nhau khi</th>
+      <th style="padding:8px 12px;text-align:left;">Dùng khi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ValueKey&lt;T&gt;(value)</code></td>
+      <td style="padding:8px 12px;">Cùng kiểu Key và <code>value ==</code></td>
+      <td style="padding:8px 12px;">Item có id ổn định: <code>ValueKey(todo.id)</code>. Lựa chọn mặc định</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ObjectKey(object)</code></td>
+      <td style="padding:8px 12px;">Cùng <strong>instance</strong> (<code>identical</code>)</td>
+      <td style="padding:8px 12px;">Item không có id nhưng chính object ổn định qua các lần build</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>UniqueKey()</code></td>
+      <td style="padding:8px 12px;">Chỉ bằng chính nó</td>
+      <td style="padding:8px 12px;">Muốn <strong>ép tạo State mới</strong>: tạo key mới (lưu trong State) khi cần reset</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>GlobalKey&lt;T&gt;()</code></td>
+      <td style="padding:8px 12px;">Duy nhất trong <strong>toàn app</strong></td>
+      <td style="padding:8px 12px;">Truy cập <code>currentState</code> từ ngoài (<code>GlobalKey&lt;FormState&gt;</code>), hoặc dời subtree mà giữ <code>State</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Ba quy tắc:</p>
+
+<ul>
+  <li><strong>Đặt key trên widget nằm trực tiếp trong danh sách anh em</strong>: việc ghép chỉ so các con của cùng một cha; key ở widget sâu bên trong item không có tác dụng.</li>
+  <li><strong>Key cục bộ (<code>LocalKey</code>) chỉ cần duy nhất giữa anh em</strong>; trùng thì debug báo "Duplicate keys found".</li>
+  <li><strong>Không tạo <code>UniqueKey()</code> hay <code>GlobalKey()</code> trong <code>build()</code></strong>: key mới mỗi lần build làm <code>canUpdate</code> luôn sai, State bị tạo lại, text đang gõ và focus mất.</li>
+</ul>
+
+<h4>Ví dụ: checklist chuyến đi bị lệch checkbox khi xoá dòng</h4>
+
+<p><strong>Bài toán:</strong> checklist "Chuẩn bị chuyến đi" có ba dòng (Hộ chiếu, Sạc điện thoại, Vé máy bay), mỗi dòng tự giữ trạng thái "đã xong" trong <code>State</code> và có nút xoá. Tích "Hộ chiếu" rồi xoá nó: dòng "Sạc điện thoại" bỗng hiện đã tích.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Cha build ba <code>ChecklistTile</code> không key; framework tạo Element E0, E1, E2, mỗi cái có <code>State</code> với <code>_done = false</code>.</li>
+  <li>Tích "Hộ chiếu": State của E0 có <code>_done = true</code>.</li>
+  <li>Xoá "Hộ chiếu": cha <code>setState</code>, <code>build</code> trả về [Sạc điện thoại, Vé máy bay].</li>
+  <li><code>Column</code> ghép từ đầu danh sách: E0 (đang mang "Hộ chiếu") với widget "Sạc điện thoại". <code>canUpdate</code> đúng vì cùng kiểu và hai key đều <code>null</code>.</li>
+  <li>E0 được cập nhật bằng "Sạc điện thoại" và <strong>giữ State cũ</strong> (<code>_done = true</code>); E1 nhận "Vé máy bay"; E2 bị gỡ và <code>dispose</code>.</li>
+  <li>Màn hình: "Sạc điện thoại" đã tích. Dữ liệu đúng, nhưng State lệch một dòng.</li>
+</ol>
+
+<p>Có <code>key: ValueKey(item.id)</code> thì ở bước 4 key <code>passport</code> khác <code>charger</code>, <code>canUpdate</code> sai; framework ghép tiếp từ cuối danh sách và theo key: E1 nhận <code>charger</code>, E2 nhận <code>ticket</code>, E0 không khớp key nào nên bị gỡ cùng State đã tích của nó.</p>
+
+<div class="mermaid">
+flowchart TD
+    A["(3) cha build lại với 2 widget"] --&gt; B{"(4) canUpdate(E0, Sạc điện thoại)?"}
+    B --&gt;|"không key: cùng type, null == null"| C["(5) E0 nhận widget Sạc, giữ State _done = true"]
+    C --&gt; D["(6) Sạc điện thoại hiện đã tích"]
+    B --&gt;|"ValueKey: passport khác charger"| E["ghép từ cuối danh sách, so theo key"]
+    E --&gt; F["E1 nhận charger, E2 nhận ticket, giữ đúng State"]
+    E --&gt; G["E0 không khớp key nào: gỡ và dispose"]
+</div>
+
+<p><strong>Code (phiên bản lỗi, dòng sửa được đánh dấu):</strong></p>
+
+<pre data-lang="dart"><code>// trip_checklist.dart
+import 'package:material_ui/material_ui.dart';
+
+class ChecklistItem {
+  const ChecklistItem({required this.id, required this.title});
+  final String id;
+  final String title;
+}
+
+class ChecklistTile extends StatefulWidget {
+  const ChecklistTile({super.key, required this.title, required this.onDelete});
+
+  final String title;
+  final VoidCallback onDelete;
+
+  @override
+  State&lt;ChecklistTile&gt; createState() =&gt; _ChecklistTileState();
+}
+
+class _ChecklistTileState extends State&lt;ChecklistTile&gt; {
+  bool _done = false; // (1) state cục bộ của từng dòng
+
+  @override
+  Widget build(BuildContext context) {
+    return CheckboxListTile(
+      value: _done,
+      onChanged: (value) =&gt; setState(() =&gt; _done = value ?? false), // (2)
+      title: Text(widget.title),
+      secondary: IconButton(
+        icon: const Icon(Icons.delete_outline),
+        onPressed: widget.onDelete,
+      ),
+    );
+  }
+}
+
+class TripChecklist extends StatefulWidget {
+  const TripChecklist({super.key});
+
+  @override
+  State&lt;TripChecklist&gt; createState() =&gt; _TripChecklistState();
+}
+
+class _TripChecklistState extends State&lt;TripChecklist&gt; {
+  final List&lt;ChecklistItem&gt; _items = [
+    const ChecklistItem(id: 'passport', title: 'Hộ chiếu'),
+    const ChecklistItem(id: 'charger', title: 'Sạc điện thoại'),
+    const ChecklistItem(id: 'ticket', title: 'Vé máy bay'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        for (final item in _items)
+          ChecklistTile(
+            // (4) thiếu dòng dưới: Element được ghép theo vị trí, State lệch dòng
+            // key: ValueKey(item.id), // sửa: ghép theo id
+            title: item.title,
+            onDelete: () =&gt; setState(() =&gt; _items.remove(item)), // (3)
+          ),
+      ],
+    );
+  }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> bỏ comment dòng <code>key</code> thì hai dòng còn lại giữ đúng trạng thái. Sắp xếp lại danh sách khi thiếu key cho cùng lỗi, cùng cách sửa.</p>
+
+<div class="callout callout-tip"><span class="callout-icon">💡</span><div class="callout-body"><code>ValueKey(index)</code> không sửa được lỗi này: sau khi xoá, index của "Sạc điện thoại" là 0, trùng key cũ của "Hộ chiếu". Key phải đi theo <strong>dữ liệu</strong>, không theo vị trí.</div></div>
+
+<p>Danh sách lazy (<code>ListView.builder</code>) có cơ chế ghép riêng nhưng cùng nguyên tắc; phần "Ví dụ thực tế" dùng <code>findChildIndexCallback</code> để giữ <code>State</code> trong trường hợp đó.</p>
+
+<h3>8. const widget: cắt rebuild từ gốc</h3>
+
+<p><code>updateChild</code> kiểm tra <strong>trước tiên</strong> <code>child.widget == newWidget</code>, tức <code>identical</code>. Cùng instance với lần trước thì framework bỏ qua hoàn toàn subtree đó. Instance mới (dù field giống hệt) luôn qua <code>update</code>, và <code>StatelessElement.update</code> gọi <code>rebuild(force: true)</code>: con build lại, rồi cháu, cho tới khi gặp widget cùng instance hoặc khác kiểu.</p>
+
+<p><code>const</code> là cách đơn giản nhất để có cùng instance: lời gọi <code>const</code> với cùng đối số được Dart <strong>canonicalize</strong> thành một instance lúc biên dịch (<a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>). Vì vậy nên tách phần tĩnh thành <code>StatelessWidget</code> có <code>const</code> constructor thay vì hàm helper <code>Widget _buildTerms()</code> (tạo cây mới mỗi lần gọi, không có Element riêng). Widget phụ thuộc dữ liệu runtime thì không <code>const</code> được; khi đó cắt rebuild bằng cách đẩy state xuống thấp hơn. Đo và tối ưu sâu hơn thuộc 10.2.2 Build Cost Optimization and Const (chưa có bài).</p>
+
+<h4>Ví dụ: đồng hồ đếm ngược flash sale</h4>
+
+<p><strong>Bài toán:</strong> đầu trang flash sale có đồng hồ cập nhật mỗi giây, bên dưới là khối điều khoản không đổi; mỗi giây chỉ chữ đếm ngược nên build lại.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>Timer.periodic</code> gọi <code>setState</code> mỗi giây.</li>
+  <li><code>build()</code> trả về cây mới: <code>Text</code> đếm ngược là instance mới, <code>const FlashSaleTerms()</code> là instance cũ.</li>
+  <li><code>updateChild</code> thấy <code>FlashSaleTerms</code> cùng instance nên bỏ qua cả subtree; chỉ <code>Text</code> được cập nhật.</li>
+</ol>
+
+<div class="mermaid">
+flowchart TD
+    A["(1) Timer mỗi giây gọi setState"] --&gt; B["(2) build() trả về cây widget mới"]
+    B --&gt; C{"(3) child.widget == newWidget?"}
+    C --&gt;|"Text mới: khác instance"| D["update, RenderParagraph vẽ lại số giây"]
+    C --&gt;|"const FlashSaleTerms: cùng instance"| E["bỏ qua cả subtree điều khoản"]
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// flash_sale_header.dart
+import 'dart:async';
+
+import 'package:flutter/widgets.dart'; // chỉ dùng widget nền tảng
+
+class FlashSaleHeader extends StatefulWidget {
+  const FlashSaleHeader({super.key, required this.endsAt});
+
+  final DateTime endsAt;
+
+  @override
+  State&lt;FlashSaleHeader&gt; createState() =&gt; _FlashSaleHeaderState();
+}
+
+class _FlashSaleHeaderState extends State&lt;FlashSaleHeader&gt; {
+  late final Timer _ticker;
+  late Duration _remaining;
+
+  @override
+  void initState() {
+    super.initState();
+    _remaining = widget.endsAt.difference(DateTime.now());
+    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
+      setState(() =&gt; _remaining = widget.endsAt.difference(DateTime.now())); // (1)
+    });
+  }
+
+  @override
+  void dispose() {
+    _ticker.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final seconds = _remaining.isNegative ? 0 : _remaining.inSeconds;
+    final mm = (seconds ~/ 60).toString().padLeft(2, '0');
+    final ss = (seconds % 60).toString().padLeft(2, '0');
+    return Column(
+      children: [
+        Text('Kết thúc sau $mm:$ss'), // (2) instance mới mỗi giây
+        const FlashSaleTerms(), // (2)(3) cùng instance: không build lại
+      ],
+    );
+  }
+}
+
+class FlashSaleTerms extends StatelessWidget {
+  const FlashSaleTerms({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const Padding(
+      padding: EdgeInsets.all(16),
+      child: Text(
+        'Mỗi khách hàng mua tối đa 2 sản phẩm. Không áp dụng cùng mã giảm giá khác. '
+        'Đơn huỷ sau khi thanh toán được hoàn tiền trong 7 ngày làm việc.',
+      ),
+    );
+  }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> đặt <code>debugPrint('build FlashSaleTerms')</code> trong <code>FlashSaleTerms.build</code>: log chỉ in một lần. Bỏ <code>const</code> trước <code>FlashSaleTerms()</code>: log in mỗi giây.</p>
+
+<h3>9. Lifting state up và chọn Stateless hay Stateful</h3>
+
+<p>Câu hỏi thiết kế quan trọng nhất là <strong>state nên nằm ở đâu</strong>. Quy tắc (chung với Compose): đặt state ở <strong>widget cha chung thấp nhất</strong> của mọi widget cần đọc hoặc ghi nó. Chuyển state từ con lên cha gọi là <strong>lifting state up (nâng state lên)</strong>: cha giữ state; con thành <code>StatelessWidget</code> nhận <strong>giá trị</strong> và <strong>callback</strong> (<code>ValueChanged&lt;T&gt;</code>, <code>VoidCallback</code>); con gọi callback, cha <code>setState</code> và truyền giá trị mới xuống.</p>
+
+<p>Tài liệu Flutter phân biệt <strong>ephemeral state</strong> (của một widget: tab đang chọn, text đang gõ), hợp với <code>setState</code>, với <strong>app state</strong> (nhiều màn hình cần: giỏ hàng, phiên đăng nhập), thường cần công cụ khác: <a href="inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>, rồi 4.1.1 ChangeNotifier and ValueNotifier, 4.2.1 Provider (chưa có bài).</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Tình huống</th>
+      <th style="padding:8px 12px;text-align:left;">Chọn</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">UI chỉ phụ thuộc cấu hình từ cha và InheritedWidget</td>
+      <td style="padding:8px 12px;"><code>StatelessWidget</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Dữ liệu tự thay đổi mà chỉ widget đó cần</td>
+      <td style="padding:8px 12px;"><code>StatefulWidget</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Sở hữu object có vòng đời: <code>TextEditingController</code>, <code>AnimationController</code>, <code>FocusNode</code>, <code>StreamSubscription</code>, <code>Timer</code></td>
+      <td style="padding:8px 12px;"><code>StatefulWidget</code>, tạo trong <code>initState</code>, huỷ trong <code>dispose</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Nhiều widget anh em hoặc widget cha cần cùng dữ liệu</td>
+      <td style="padding:8px 12px;">Nâng state lên cha chung</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Dữ liệu dùng ở nhiều màn hình hoặc qua nhiều tầng</td>
+      <td style="padding:8px 12px;">State management (3.1.2, Session 04)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4>Ví dụ: checklist hiển thị tiến độ "Đã chuẩn bị 2/3"</h4>
+
+<p><strong>Bài toán:</strong> checklist ở mục 7 cần thêm tiêu đề "Đã chuẩn bị 2/3". Cha không đọc được <code>_done</code> nằm trong State của từng dòng, nên state phải được nâng lên.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>ChecklistTile</code> thành <code>StatelessWidget</code>, nhận <code>item</code> và <code>onChanged</code>.</li>
+  <li>Tích một dòng: <code>CheckboxListTile</code> gọi <code>onChanged(true)</code>, dòng chuyển lên cha.</li>
+  <li>Cha <code>setState</code>, thay item bằng bản sao có <code>done: true</code>.</li>
+  <li>Cha build lại: tiêu đề tính lại tiến độ, các dòng nhận <code>done</code> mới.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant U as Người dùng
+    participant Tile as ChecklistTile
+    participant Parent as _TripChecklistState
+    U-&gt;&gt;Tile: (2) tích "Hộ chiếu"
+    Tile-&gt;&gt;Parent: (2) onChanged(true)
+    Parent-&gt;&gt;Parent: (3) setState, item.copyWith(done: true)
+    Parent-&gt;&gt;Tile: (4) build lại, truyền done = true
+    Parent-&gt;&gt;Parent: (4) tiêu đề "Đã chuẩn bị 1/3"
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// trip_checklist.dart (phiên bản nâng state lên)
+import 'package:material_ui/material_ui.dart';
+
+class ChecklistItem {
+  const ChecklistItem({required this.id, required this.title, this.done = false});
+  final String id;
+  final String title;
+  final bool done;
+
+  ChecklistItem copyWith({bool? done}) =&gt;
+      ChecklistItem(id: id, title: title, done: done ?? this.done);
+}
+
+class ChecklistTile extends StatelessWidget {
+  const ChecklistTile({
+    super.key,
+    required this.item,
+    required this.onChanged,
+    required this.onDelete,
+  });
+
+  final ChecklistItem item; // (1) giá trị từ cha
+  final ValueChanged&lt;bool&gt; onChanged; // (1) callback lên cha
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    return CheckboxListTile(
+      value: item.done,
+      onChanged: (value) =&gt; onChanged(value ?? false), // (2)
+      title: Text(item.title),
+      secondary: IconButton(
+        icon: const Icon(Icons.delete_outline),
+        onPressed: onDelete,
+      ),
+    );
+  }
+}
+
+class TripChecklist extends StatefulWidget {
+  const TripChecklist({super.key});
+
+  @override
+  State&lt;TripChecklist&gt; createState() =&gt; _TripChecklistState();
+}
+
+class _TripChecklistState extends State&lt;TripChecklist&gt; {
+  List&lt;ChecklistItem&gt; _items = const [
+    ChecklistItem(id: 'passport', title: 'Hộ chiếu'),
+    ChecklistItem(id: 'charger', title: 'Sạc điện thoại'),
+    ChecklistItem(id: 'ticket', title: 'Vé máy bay'),
+  ];
+
+  void _setDone(String id, bool done) {
+    setState(() { // (3)
+      _items = [
+        for (final item in _items) item.id == id ? item.copyWith(done: done) : item,
+      ];
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final doneCount = _items.where((item) =&gt; item.done).length;
+    return Column(
+      children: [
+        Text('Đã chuẩn bị $doneCount/\${_items.length}'), // (4)
+        for (final item in _items)
+          ChecklistTile(
+            key: ValueKey(item.id), // vẫn giữ key: danh tính theo dữ liệu
+            item: item,
+            onChanged: (done) =&gt; _setDone(item.id, done),
+            onDelete: () =&gt; setState(() {
+              _items = _items.where((other) =&gt; other.id != item.id).toList();
+            }),
+          ),
+      ],
+    );
+  }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> tích hai dòng thì tiêu đề hiện "Đã chuẩn bị 2/3"; xoá một dòng đã tích thì tiêu đề và các dòng còn lại đều đúng. Key vẫn nên giữ cho dòng có state cục bộ khác (animation, text đang gõ).</p>
+
+<h2>Deep Dive: đọc updateChild và updateChildren trong framework.dart</h2>
+
+<p><strong><code>Element.updateChild</code></strong> đã tóm ở bước 10 mục 6 và mục 8; ngoài ra <code>newWidget</code> là <code>null</code> thì Element con bị <code>deactivateChild</code>.</p>
+
+<p><strong><code>Element.updateChildren</code></strong> ghép con của <code>Row</code>, <code>Column</code>, <code>Stack</code> (<code>MultiChildRenderObjectElement</code> gọi nó). Comment trong source mô tả sáu bước: (1) đi từ đầu hai danh sách, ghép khi <code>canUpdate</code> đúng, dừng ở cặp đầu tiên không khớp; (2) đi từ cuối, chỉ so (chưa ghép) tới cặp không khớp; (3) phần giữa của danh sách cũ lập map key → Element, Element không key bị gỡ; (4) phần giữa danh sách mới: widget có key lấy Element cùng key trong map, widget không key tạo Element mới; (5) ghép phần cuối đã so ở bước 2; (6) Element còn trong map bị gỡ. Source ghi rõ widget có key ở cả hai danh sách sẽ được ghép, còn widget không key "might be synced but there is no guarantee": lỗi ở mục 7 xảy ra ngay ở bước 1.</p>
+
+<p><strong>Sliver tự ghép con.</strong> <code>ListView.builder</code> không dùng <code>updateChildren</code>. <code>SliverMultiBoxAdaptorElement.performRebuild</code> giữ con theo index; với Element cũ có key, nó gọi <code>delegate.findIndexByKey(key)</code> để tìm index mới. <code>SliverChildListDelegate</code> (của <code>ListView(children: ...)</code>) tự lập map key → index; <code>SliverChildBuilderDelegate</code> (của <code>ListView.builder</code>) chỉ tìm được nếu có <code>findChildIndexCallback</code>. Không có callback: khác key thì <code>State</code> bị tạo lại (mất nhưng không lệch), không key thì lệch như mục 7. Với <code>ListView.separated</code>, dùng <code>findItemIndexCallback</code> (<code>findChildIndexCallback</code> của constructor này bị deprecate sau v3.37 vì trả index tính cả separator).</p>
+
+<p><strong>GlobalKey dời subtree.</strong> Widget có <code>GlobalKey</code> xuất hiện ở vị trí mới thì <code>inflateWidget</code> gọi <code>_retakeInactiveElement</code>: lấy Element đang giữ key đó (gỡ khỏi cha cũ nếu cần), gắn vào chỗ mới và gọi <code>activate</code> thay vì tạo <code>State</code> mới. Vì <code>dispose</code> chỉ chạy ở <code>finalizeTree</code>, việc dời phải xảy ra trong cùng frame. Cái giá là registry toàn cục và subtree phải build lại ở chỗ mới, nên tài liệu khuyên dùng GlobalKey tiết kiệm.</p>
+
+<h2>Ví dụ thực tế</h2>
+
+<h3>Ví dụ: giỏ hàng sửa số lượng và vuốt để xoá</h3>
+
+<p><strong>Bài toán:</strong> giỏ hàng có các dòng sản phẩm, mỗi dòng có ô nhập số lượng (có thể đang gõ dở) và vuốt trái để xoá; tổng tiền phải luôn khớp. Ví dụ gom bốn quyết định: nâng danh sách lên <code>_CartScreenState</code>, text đang gõ là ephemeral state trong <code>TextEditingController</code> của từng dòng, controller theo đúng vòng đời, key đặt trên <code>Dismissible</code> (widget trực tiếp do <code>itemBuilder</code> trả về) kèm <code>findChildIndexCallback</code>.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>_CartScreenState</code> giữ <code>_lines</code>, tính <code>_total</code> trong <code>build</code>.</li>
+  <li><code>ListView.builder</code> dựng <code>Dismissible</code> có <code>ValueKey(productId)</code> bọc <code>CartLineTile</code>.</li>
+  <li>Sửa số lượng và bấm xác nhận: <code>_CartLineTileState</code> kiểm tra giá trị, gọi <code>onQuantityChanged</code>; cha <code>setState</code>.</li>
+  <li>Cha build lại: tổng tiền mới; <code>CartLineTile</code> nhận <code>line</code> mới, <code>didUpdateWidget</code> đồng bộ controller nếu số lượng bị đổi từ bên ngoài.</li>
+  <li>Vuốt xoá dòng đầu: <code>onDismissed</code> gọi <code>_remove</code>, cha <code>setState</code>.</li>
+  <li>Sliver gọi <code>findChildIndexCallback</code> với key của từng Element cũ để tìm index mới, nên các dòng còn lại <strong>giữ nguyên</strong> <code>State</code>, kể cả text đang gõ dở.</li>
+  <li>Element của dòng bị xoá bị gỡ; cuối frame, <code>dispose</code> huỷ controller của nó.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant U as Người dùng
+    participant Cart as _CartScreenState
+    participant List as SliverList
+    participant Tile as _CartLineTileState
+    Cart-&gt;&gt;List: (1)(2) build ListView.builder, key = ValueKey(productId)
+    U-&gt;&gt;Tile: (3) nhập số lượng, bấm xác nhận
+    Tile-&gt;&gt;Cart: (3) onQuantityChanged(4), setState
+    Cart-&gt;&gt;Tile: (4) line mới, didUpdateWidget đồng bộ controller
+    U-&gt;&gt;Cart: (5) vuốt xoá dòng đầu, setState
+    Cart-&gt;&gt;List: (6) build lại, findChildIndexCallback(key)
+    List-&gt;&gt;Tile: (6) dòng còn lại giữ State ở index mới
+    List-&gt;&gt;Tile: (7) dòng bị xoá, cuối frame dispose() controller
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// cart_screen.dart
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+class CartLine {
+  const CartLine({
+    required this.productId,
+    required this.name,
+    required this.unitPrice,
+    required this.quantity,
+  });
+
+  final String productId;
+  final String name;
+  final int unitPrice; // VND
+  final int quantity;
+
+  CartLine copyWith({int? quantity}) =&gt; CartLine(
+        productId: productId,
+        name: name,
+        unitPrice: unitPrice,
+        quantity: quantity ?? this.quantity,
+      );
+}
+
+class CartScreen extends StatefulWidget {
+  const CartScreen({super.key, required this.initialLines});
+
+  final List&lt;CartLine&gt; initialLines;
+
+  @override
+  State&lt;CartScreen&gt; createState() =&gt; _CartScreenState();
+}
+
+class _CartScreenState extends State&lt;CartScreen&gt; {
+  late List&lt;CartLine&gt; _lines; // (1) state được nâng lên: tổng tiền cần nó
+
+  @override
+  void initState() {
+    super.initState();
+    _lines = List.of(widget.initialLines);
+  }
+
+  int get _total =&gt;
+      _lines.fold(0, (sum, line) =&gt; sum + line.unitPrice * line.quantity);
+
+  void _updateQuantity(String productId, int quantity) {
+    setState(() { // (3)
+      _lines = [
+        for (final line in _lines)
+          line.productId == productId ? line.copyWith(quantity: quantity) : line,
+      ];
+    });
+  }
+
+  void _remove(String productId) {
+    setState(() { // (5)
+      _lines = _lines.where((line) =&gt; line.productId != productId).toList();
+    });
+  }
+
+  int? _indexOfKey(Key key) { // (6) cho sliver biết Element có key này giờ ở index nào
+    if (key is! ValueKey&lt;String&gt;) return null;
+    final index = _lines.indexWhere((line) =&gt; line.productId == key.value);
+    return index == -1 ? null : index;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Giỏ hàng')),
+      body: ListView.builder(
+        itemCount: _lines.length,
+        findChildIndexCallback: _indexOfKey,
+        itemBuilder: (context, index) {
+          final line = _lines[index];
+          return Dismissible( // (2) widget trực tiếp trong danh sách mang key
+            key: ValueKey(line.productId),
+            direction: DismissDirection.endToStart,
+            background: const ColoredBox(color: Colors.red),
+            onDismissed: (_) =&gt; _remove(line.productId),
+            child: CartLineTile(
+              line: line,
+              onQuantityChanged: (quantity) =&gt;
+                  _updateQuantity(line.productId, quantity),
+            ),
+          );
+        },
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: FilledButton(
+            onPressed: _lines.isEmpty ? null : () {},
+            child: Text('Thanh toán $_total đ'), // (1)(4)
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class CartLineTile extends StatefulWidget {
+  const CartLineTile({
+    super.key,
+    required this.line,
+    required this.onQuantityChanged,
+  });
+
+  final CartLine line;
+  final ValueChanged&lt;int&gt; onQuantityChanged;
+
+  @override
+  State&lt;CartLineTile&gt; createState() =&gt; _CartLineTileState();
+}
+
+class _CartLineTileState extends State&lt;CartLineTile&gt; {
+  late final TextEditingController _quantityController;
+
+  @override
+  void initState() {
+    super.initState();
+    _quantityController = TextEditingController(text: '\${widget.line.quantity}');
+  }
+
+  @override
+  void didUpdateWidget(CartLineTile oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final text = '\${widget.line.quantity}';
+    // (4) số lượng đổi từ bên ngoài (ví dụ server điều chỉnh tồn kho): đồng bộ ô nhập
+    if (oldWidget.line.quantity != widget.line.quantity &amp;&amp;
+        _quantityController.text != text) {
+      _quantityController.text = text;
+    }
+  }
+
+  @override
+  void dispose() {
+    _quantityController.dispose(); // (7)
+    super.dispose();
+  }
+
+  void _submit(String value) { // (3)
+    final quantity = int.tryParse(value);
+    if (quantity == null || quantity &lt; 1) {
+      _quantityController.text = '\${widget.line.quantity}'; // nhập sai: trả lại giá trị cũ
+      return;
+    }
+    widget.onQuantityChanged(quantity);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final line = widget.line;
+    return ListTile(
+      title: Text(line.name),
+      subtitle: Text('\${line.unitPrice} đ x \${line.quantity}'),
+      trailing: SizedBox(
+        width: 56,
+        child: TextField(
+          controller: _quantityController,
+          keyboardType: TextInputType.number,
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+          textAlign: TextAlign.center,
+          onSubmitted: _submit,
+        ),
+      ),
+    );
+  }
+}</code></pre>
+
+<p><strong>Kết quả:</strong></p>
+
+<ul>
+  <li>Sửa số lượng dòng thứ hai thành 4 rồi xác nhận: phụ đề dòng đó và nút "Thanh toán" cập nhật cùng frame.</li>
+  <li>Gõ dở "7" ở dòng thứ hai rồi vuốt xoá dòng đầu: dòng thứ hai trượt lên index 0 và <strong>vẫn giữ</strong> chữ "7".</li>
+  <li>Bỏ <code>findChildIndexCallback</code> rồi lặp lại: dòng thứ hai vẫn đúng sản phẩm (key khác nhau nên không lệch), nhưng chữ "7" mất vì <code>State</code> bị tạo lại.</li>
+</ul>
+
+<p>Định dạng tiền theo locale thuộc <a href="../styling/localization_i18n.md" target="_blank" rel="noopener">3.2.3 Localization and Internationalization</a>; ví dụ dùng số nguyên để tập trung vào widget.</p>
+
+<h3>Ví dụ: reset form khi đổi bản ghi đang sửa</h3>
+
+<p>Màn hình "Sửa địa chỉ giao hàng" dùng chung một form cho nhiều địa chỉ; chọn địa chỉ khác thì toàn bộ state của form (text đã sửa, lỗi validate) phải làm mới. Thay vì reset từng controller trong <code>didUpdateWidget</code>, đặt <code>key: ValueKey(address.id)</code> lên form: id đổi thì <code>canUpdate</code> sai, framework <code>dispose</code> State cũ và tạo State mới. Đây là dùng key <strong>có chủ đích</strong> để ép tạo state mới, chiều ngược lại của lỗi ở mục 7.</p>
+
+<h3>Ví dụ: gọi validate của Form bằng GlobalKey</h3>
+
+<p>Chỗ dùng <code>GlobalKey</code> phổ biến và hợp lý nhất là gọi method của một <code>State</code> bên dưới từ widget bên trên: <code>final _formKey = GlobalKey&lt;FormState&gt;();</code> là <strong>field của State</strong> (tạo một lần), gắn vào <code>Form(key: _formKey, ...)</code>, rồi nút "Đăng nhập" gọi <code>_formKey.currentState!.validate()</code>.</p>
+
+<h2>So sánh với các cách tiếp cận khác</h2>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Khía cạnh</th>
+      <th style="padding:8px 12px;text-align:left;">Flutter</th>
+      <th style="padding:8px 12px;text-align:left;">Jetpack Compose</th>
+      <th style="padding:8px 12px;text-align:left;">Android View system</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Đơn vị mô tả UI</td>
+      <td style="padding:8px 12px;">Widget (object bất biến)</td>
+      <td style="padding:8px 12px;">Hàm <code>@Composable</code></td>
+      <td style="padding:8px 12px;">View (object sửa được)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">State cục bộ sống ở</td>
+      <td style="padding:8px 12px;"><code>State</code> gắn với Element</td>
+      <td style="padding:8px 12px;">Slot table qua <code>remember</code></td>
+      <td style="padding:8px 12px;">Field của View hoặc Fragment</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Kích hoạt cập nhật</td>
+      <td style="padding:8px 12px;">Gọi <code>setState</code> tường minh</td>
+      <td style="padding:8px 12px;">Ghi <code>MutableState</code>, runtime tự theo dõi nơi đọc</td>
+      <td style="padding:8px 12px;">Gọi setter (<code>setText</code>)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Phạm vi chạy lại</td>
+      <td style="padding:8px 12px;">Cả <code>build</code> của State, đi xuống tới widget cùng instance</td>
+      <td style="padding:8px 12px;">Recompose scope đọc state, skipping theo stability</td>
+      <td style="padding:8px 12px;">Chỉ View được gọi setter</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Danh tính trong danh sách</td>
+      <td style="padding:8px 12px;"><code>Key</code>, <code>findChildIndexCallback</code></td>
+      <td style="padding:8px 12px;"><code>key {}</code>, <code>items(key = ...)</code></td>
+      <td style="padding:8px 12px;">Stable id, <code>DiffUtil</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Dọn tài nguyên</td>
+      <td style="padding:8px 12px;"><code>dispose()</code></td>
+      <td style="padding:8px 12px;"><code>DisposableEffect</code></td>
+      <td style="padding:8px 12px;"><code>onDestroyView</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Khi chuyển từ Compose, nhớ rằng Flutter <strong>không tự biết</strong> dữ liệu đổi: quên <code>setState</code> thì UI đứng yên; <code>setState</code> ở widget quá cao thì rebuild rộng vì không có skipping theo stability.</p>
+
+<h2>Khi nào nên và không nên dùng</h2>
+
+<p><code>StatelessWidget</code> là mặc định; <code>StatefulWidget</code> + <code>setState</code> khi có ephemeral state hoặc sở hữu object có vòng đời (bảng ở mục 9). <strong>Không nên, hoặc không đủ, khi:</strong></p>
+
+<ul>
+  <li><strong>Dữ liệu cần ở nhiều màn hình hoặc nhiều tầng</strong> (giỏ hàng, phiên đăng nhập): nâng <code>setState</code> lên gốc làm cả cây build lại và phải truyền callback qua nhiều tầng. Dùng <a href="inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a> và Session 04.</li>
+  <li><strong>Logic nghiệp vụ phức tạp</strong> (gọi API, cache, retry) nằm trong <code>State</code>: khó test và tái sử dụng; tách ra lớp riêng (8.2.1 App Architecture and Layers, chưa có bài).</li>
+  <li><strong>Dùng <code>GlobalKey</code> để với vào state của widget khác</strong> thay vì truyền dữ liệu: tạo phụ thuộc ẩn. Chỉ dùng cho <code>Form</code>, <code>Navigator</code>, <code>ScaffoldMessenger</code> hoặc khi thật sự cần dời subtree.</li>
+</ul>
+
+<h2>Sai lầm thường gặp</h2>
+
+<p><strong>1. Lưu dữ liệu thay đổi trong field của <code>StatelessWidget</code></strong> (phản ví dụ ở phần "Vấn đề"): không ai đánh dấu dirty, và widget tạo lại thì field về giá trị đầu. Sửa: dùng <code>StatefulWidget</code> hoặc nâng dữ liệu lên cha.</p>
+
+<p><strong>2. Copy <code>widget.x</code> vào State rồi quên cấu hình mới.</strong></p>
+
+<pre data-lang="dart"><code>// ❌ initialName chỉ được đọc một lần: cha đổi tên, màn hình vẫn hiện tên cũ
+class _ProfileHeaderState extends State&lt;ProfileHeader&gt; {
+  late String _name = widget.initialName;
+  @override
+  Widget build(BuildContext context) =&gt; Text(_name);
+}
+
+// ✅ không có lý do giữ bản sao thì đọc thẳng widget.name trong build
+@override
+Widget build(BuildContext context) =&gt; Text(widget.name);</code></pre>
+
+<p>Nếu cần bản sao (người dùng sửa được), xử lý cấu hình mới trong <code>didUpdateWidget</code> hoặc đổi Key để tạo State mới.</p>
+
+<p><strong>3. Tạo Future hoặc gọi API trong <code>build</code>.</strong> <code>FutureBuilder(future: api.fetchOrders(), ...)</code> gửi request mỗi lần build, mà build có thể chạy vì bàn phím hiện lên hay cha <code>setState</code>. Sửa: tạo Future một lần trong <code>initState</code>, lưu vào field.</p>
+
+<p><strong>4. Không huỷ tài nguyên trong <code>dispose</code>.</strong> Timer, subscription, listener giữ tham chiếu tới State đã chết (rò rỉ bộ nhớ) và gọi <code>setState</code> sau <code>dispose</code>. Sửa: mọi thứ tạo trong <code>initState</code> huỷ trong <code>dispose</code>; sau mỗi <code>await</code>, <code>if (!mounted) return;</code> (mục 6).</p>
+
+<p><strong>5. Thiếu Key hoặc dùng key sai</strong> (mục 7): <code>ValueKey(index)</code> không sửa được lệch state; <code>UniqueKey()</code> trong <code>build</code> làm <code>TextField</code> mất focus ngay khi gõ. Sửa: <code>ValueKey(item.id)</code> trên widget trực tiếp trong danh sách.</p>
+
+<p><strong>6. <code>setState</code> với callback <code>async</code>.</strong></p>
+
+<pre data-lang="dart"><code>// ❌ debug báo "setState() callback argument returned a Future"
+setState(() async {
+  _orders = await repository.fetchOrders();
+});
+
+// ✅ chờ xong bên ngoài, rồi setState đồng bộ
+final orders = await repository.fetchOrders();
+if (!mounted) return;
+setState(() =&gt; _orders = orders);</code></pre>
+
+<p><code>setState</code> đánh dấu dirty ngay sau khi callback trả về; phần sau <code>await</code> chạy ở một event sau đó, khi frame có thể đã build với dữ liệu cũ.</p>
+
+<p><strong>7. Hot reload không chạy lại <code>initState</code>.</strong> Element và <code>State</code> được giữ qua hot reload (chỉ <code>reassemble</code> và <code>build</code> chạy lại), nên sửa code trong <code>initState</code> rồi hot reload sẽ không thấy gì đổi. Dùng hot restart; hai lệnh này được học ở 2.1.1 Flutter CLI and FVM (chưa có bài).</p>
+
+<h2>Lịch sử phát triển</h2>
+
+<ul>
+  <li><strong>10/2015, framework "fn3"</strong>: commit "Make fn3 the default widget framework" đưa vào kiến trúc hiện tại: widget bất biến tách khỏi <code>Element</code> (<code>Element implements BuildContext</code>), <code>State</code> tách khỏi widget, <code>_canUpdate</code> so <code>runtimeType</code> và <code>key</code>. Nhờ vậy cây mô tả được tạo lại mỗi lần build mà vẫn giữ state và RenderObject.</li>
+  <li><strong>3/2016</strong>: đổi tên <code>StatelessComponent</code>/<code>StatefulComponent</code> thành <code>StatelessWidget</code>/<code>StatefulWidget</code>.</li>
+  <li><strong>5/2016</strong>: <code>setState</code> bắt đầu kiểm tra callback trả về <code>Future</code> (PR #3992), vì lỗi truyền closure <code>async</code> quá phổ biến.</li>
+  <li><strong>12/2018, Flutter 1.0</strong>: bản stable đầu tiên; mô hình Stateless/Stateful/State ổn định từ đó.</li>
+  <li><strong>5/2022, Dart 2.17 (Flutter 3.0)</strong>: super parameters cho phép viết <code>{super.key}</code> thay vì <code>{Key? key} : super(key: key)</code>.</li>
+  <li><strong>1/2023, Flutter 3.7</strong>: thêm <code>BuildContext.mounted</code> (PR #111619). Trước đó chỉ có <code>State.mounted</code>, nên code dùng <code>context</code> sau <code>await</code> bên ngoài <code>State</code> không kiểm tra an toàn được.</li>
+  <li><strong>8/2024, Flutter 3.24</strong>: dirty list chuyển vào <code>BuildScope</code> (PR #147856, reland #149303) để <code>LayoutBuilder</code> không build hai lần; hành vi <code>setState</code> nhìn từ app không đổi.</li>
+  <li><strong><code>flutter_lints</code> 5.0.0</strong>: bỏ <code>prefer_const_constructors</code> và hai lint <code>prefer_const_*</code> khác khỏi bộ mặc định (dart-lang/lints#205), vì cảnh báo tràn lan trong khi lợi ích của từng <code>const</code> lẻ thường nhỏ. <code>const</code> vẫn cắt rebuild (mục 8), chỉ không còn bị ép (11.2.1 Lints, Analysis and Code Style, chưa có bài).</li>
+</ul>
+
+<h2>Kết nối hệ thống</h2>
+
+<p><strong>Tiên quyết:</strong></p>
+
+<ul>
+  <li><a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>: <code>const</code> constructor và canonicalization, super parameters.</li>
+  <li><a href="../../session_01/async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a>: <code>await</code> và event loop, nền của <code>mounted</code>.</li>
+</ul>
+
+<p><strong>Liên quan:</strong></p>
+
+<ul>
+  <li><a href="../../session_01/async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>: <code>StreamSubscription</code> tạo trong <code>initState</code>, huỷ trong <code>dispose</code>.</li>
+  <li><a href="../../session_01/dart/dart_for_kotlin_devs.md" target="_blank" rel="noopener">1.1.1 Dart for Kotlin Developers</a>: một thread của isolate, nơi <code>setState</code> và frame cùng chạy.</li>
+  <li><a href="../../../../knowledge/android/docs/jetpack_compose_ui/remember_and_recomposition.md" target="_blank" rel="noopener">Remember and Recomposition</a> (Android): so <code>remember</code>/<code>key {}</code> với <code>State</code>/<code>Key</code>.</li>
+</ul>
+
+<p><strong>Học tiếp:</strong></p>
+
+<ul>
+  <li><a href="inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>: <code>context</code> tra cứu dữ liệu từ tổ tiên, <code>didChangeDependencies</code>, <code>Builder</code>.</li>
+  <li><a href="responsive_adaptive_layout.md" target="_blank" rel="noopener">3.1.3 Responsive and Adaptive Layout</a>: RenderObject đo và đặt widget ra sao.</li>
+  <li>4.1.1 ChangeNotifier and ValueNotifier (chưa có bài): khi <code>setState</code> không còn đủ để chia sẻ state.</li>
+  <li>9.1.1 Animation Controller, Curves and Ticker (chưa có bài): <code>AnimationController</code> trong <code>State</code>.</li>
+  <li>10.1.1 Three Trees: Widget, Element, RenderObject và 10.1.2 Build, Layout and Paint Pipeline (chưa có bài).</li>
+  <li>10.2.2 Build Cost Optimization and Const (chưa có bài): đo và giảm chi phí build.</li>
+  <li>11.1.2 Widget Testing and Golden Tests (chưa có bài): <code>pump</code> frame để kiểm chứng <code>setState</code> và Key.</li>
+</ul>
+
+<h2>Tham khảo</h2>
+
+<ul>
+  <li>Source Flutter 3.50.0 (đọc trực tiếp tại tag <code>3.50.0</code>): <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/widgets/framework.dart" target="_blank" rel="noopener">framework.dart</a> (<code>Widget.canUpdate</code>, <code>State.setState</code>, <code>Element.markNeedsBuild</code>, <code>BuildOwner.scheduleBuildFor</code>, <code>BuildOwner.buildScope</code>, <code>Element.updateChild</code>, <code>Element.updateChildren</code>, <code>StatefulElement</code>), <code>widgets/binding.dart</code> (<code>WidgetsBinding.drawFrame</code>), <code>rendering/binding.dart</code> (<code>RendererBinding.drawFrame</code>), <code>widgets/sliver.dart</code> (<code>SliverMultiBoxAdaptorElement.performRebuild</code>).</li>
+  <li>API: <a href="https://api.flutter.dev/flutter/widgets/StatelessWidget-class.html" target="_blank" rel="noopener">StatelessWidget</a>, <a href="https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html" target="_blank" rel="noopener">StatefulWidget</a>, <a href="https://api.flutter.dev/flutter/widgets/State-class.html" target="_blank" rel="noopener">State</a>, <a href="https://api.flutter.dev/flutter/widgets/State/setState.html" target="_blank" rel="noopener">State.setState</a>, <a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html" target="_blank" rel="noopener">BuildContext</a>, <a href="https://api.flutter.dev/flutter/widgets/BuildContext/mounted.html" target="_blank" rel="noopener">BuildContext.mounted</a>, <a href="https://api.flutter.dev/flutter/widgets/BuildOwner-class.html" target="_blank" rel="noopener">BuildOwner</a>, <a href="https://api.flutter.dev/flutter/widgets/Widget/canUpdate.html" target="_blank" rel="noopener">Widget.canUpdate</a>, <a href="https://api.flutter.dev/flutter/foundation/Key-class.html" target="_blank" rel="noopener">Key</a>, <a href="https://api.flutter.dev/flutter/widgets/GlobalKey-class.html" target="_blank" rel="noopener">GlobalKey</a>, <a href="https://api.flutter.dev/flutter/widgets/SliverChildBuilderDelegate/findChildIndexCallback.html" target="_blank" rel="noopener">SliverChildBuilderDelegate.findChildIndexCallback</a>.</li>
+  <li>Docs: <a href="https://docs.flutter.dev/ui" target="_blank" rel="noopener">Building user interfaces with Flutter</a>, <a href="https://docs.flutter.dev/ui/interactivity" target="_blank" rel="noopener">Adding interactivity</a> (widget tự quản state, cha quản state), <a href="https://docs.flutter.dev/data-and-backend/state-mgmt/ephemeral-vs-app" target="_blank" rel="noopener">Differentiate between ephemeral state and app state</a>, <a href="https://docs.flutter.dev/resources/architectural-overview" target="_blank" rel="noopener">Flutter architectural overview</a>, <a href="https://docs.flutter.dev/tools/devtools/inspector" target="_blank" rel="noopener">DevTools Inspector</a>.</li>
+  <li>Lint: <a href="https://pub.dev/packages/flutter_lints/changelog" target="_blank" rel="noopener">flutter_lints changelog</a>, <a href="https://dart.dev/tools/linter-rules/use_build_context_synchronously" target="_blank" rel="noopener">use_build_context_synchronously</a>.</li>
+  <li>Lịch sử (repo <a href="https://github.com/flutter/flutter" target="_blank" rel="noopener">flutter/flutter</a>): commit 45c906d "Make fn3 the default widget framework" (10/2015), commit 95fc5ae "[rename fixit] \\*Component\\* -&gt; \\*Widget\\*" (3/2016), <a href="https://github.com/flutter/flutter/pull/3992" target="_blank" rel="noopener">#3992</a>, <a href="https://github.com/flutter/flutter/pull/111619" target="_blank" rel="noopener">#111619</a>, <a href="https://github.com/flutter/flutter/pull/147856" target="_blank" rel="noopener">#147856</a>, <a href="https://github.com/flutter/flutter/pull/149303" target="_blank" rel="noopener">#149303</a>.</li>
+</ul>
+    `
+  },
+  'flutter-inherited-widget': {
+    title: 'InheritedWidget',
+    summary: 'InheritedWidget là widget đặt một giá trị vào một vị trí trong cây để mọi widget con cháu tra cứu theo kiểu trong thời gian O(1); widget nào tra cứu bằng dependOnInheritedWidgetOfExactType được ghi tên làm dependent và chỉ những widget đó được rebuild khi giá trị đổi và updateShouldNotify trả về true. Đây là cơ chế đứng sau Theme.of, MediaQuery.of, Localizations.of và các thư viện như Provider.',
+    status: 'published',
+    difficulty: 'intermediate',
+    estimatedReadingTime: '26 phút',
+    depth: 'deep-dive',
+    tags: ['flutter', 'session-03', 'widget', 'inherited-widget', 'inherited-model', 'inherited-notifier', 'build-context', 'rebuild'],
+    domain: 'Flutter Development',
+    module: 'Session 03: Widgets & UI Foundations',
+    prerequisites: ['flutter.widgets.stateless_stateful'],
+    related: ['flutter.widgets.responsive_adaptive_layout', 'flutter.styling.material_cupertino', 'flutter.styling.localization_i18n', 'flutter.dart.classes_mixins_sealed'],
+    learningOutcomes: [
+      'Giải thích được InheritedWidget giải quyết prop drilling thế nào, và vì sao tra cứu theo kiểu tốn O(1) và luôn trả về widget gần nhất phía trên.',
+      'Phân biệt được dependOnInheritedWidgetOfExactType với getInheritedWidgetOfExactType, và biết khi nào cần đăng ký phụ thuộc.',
+      'Giải thích được luồng notify từ lúc InheritedWidget được thay bằng widget mới, qua updateShouldNotify và notifyClients, tới didChangeDependencies và rebuild đúng các dependent.',
+      'Áp dụng được InheritedNotifier và InheritedModel với aspect (MediaQuery.sizeOf thay cho MediaQuery.of) để giảm rebuild không cần thiết.',
+      'Debug được các lỗi context hay gặp: gọi of() trong initState, context nằm phía trên scope, scope không nhìn thấy được từ route khác.'
+    ],
+    knowledgeGap: 'Không hiểu InheritedWidget thì không giải thích được vì sao Theme.of(context) "tự cập nhật", vì sao gọi of() trong initState báo lỗi, vì sao một màn hình form rebuild liên tục khi bàn phím trượt lên chỉ vì đọc MediaQuery.of(context).size, hay vì sao dữ liệu đặt trong một màn hình lại "biến mất" ở màn hình được push sau đó. Khi lên Provider hoặc Riverpod, lập trình viên chỉ học thuộc watch/read mà không biết hai lệnh đó khác nhau ở việc có đăng ký phụ thuộc hay không.',
+    updatedAt: '2026-11-17',
+    readTime: '26 phút',
+    content: `
+<h2>Vấn đề cần giải quyết</h2>
+
+<p>Ứng dụng nào cũng có những giá trị mà nhiều widget ở nhiều tầng cần đọc: theme, ngôn ngữ, kích thước màn hình, người dùng đang đăng nhập, đơn vị tiền tệ. Cách hiển nhiên nhất là truyền qua constructor, từ gốc xuống tận widget cần dùng:</p>
+
+<pre data-lang="dart"><code>// Mỗi tầng phải nhận và chuyển tiếp currency dù chính nó không dùng tới.
+class CatalogPage extends StatelessWidget {
+  const CatalogPage({super.key, required this.currency});
+  final DisplayCurrency currency;
+
+  @override
+  Widget build(BuildContext context) =&gt; ProductGrid(currency: currency);
+}
+
+class ProductGrid extends StatelessWidget {
+  const ProductGrid({super.key, required this.currency});
+  final DisplayCurrency currency;
+
+  @override
+  Widget build(BuildContext context) =&gt; ProductCard(currency: currency);
+}
+// ... ProductCard lại chuyển tiếp xuống PriceLabel, widget duy nhất thật sự cần currency.</code></pre>
+
+<p>Cách này gọi là <strong>prop drilling</strong> (khoan tham số xuyên tầng). Nó gây ra hai vấn đề:</p>
+
+<ul>
+  <li><strong>Ghép nối sai chỗ</strong>: <code>CatalogPage</code>, <code>ProductGrid</code>, <code>ProductCard</code> phải biết về <code>currency</code> chỉ để chuyển tiếp. Thêm một giá trị dùng chung mới là sửa chữ ký của cả chuỗi widget.</li>
+  <li><strong>Rebuild quá rộng</strong>: khi <code>currency</code> đổi, cách duy nhất để giá trị mới tới được <code>PriceLabel</code> là build lại toàn bộ chuỗi từ widget giữ state trở xuống, kể cả những widget không dùng giá trị đó.</li>
+</ul>
+
+<p>Cần một cơ chế để widget ở sâu <strong>tự tìm</strong> giá trị từ tổ tiên, và khi giá trị đổi thì <strong>chỉ</strong> những widget đã đọc nó build lại. Cơ chế đó là <code>InheritedWidget</code>, đứng sau mọi <code>Theme.of</code>, <code>MediaQuery.of</code>, <code>Localizations.of</code> và cả Provider ở Session 04.</p>
+
+<h2>Sau khi học xong</h2>
+
+<ul>
+  <li>Giải thích được InheritedWidget giải quyết prop drilling thế nào, và vì sao tra cứu theo kiểu tốn O(1) và luôn trả về widget gần nhất phía trên.</li>
+  <li>Phân biệt được dependOnInheritedWidgetOfExactType với getInheritedWidgetOfExactType, và biết khi nào cần đăng ký phụ thuộc.</li>
+  <li>Giải thích được luồng notify từ lúc InheritedWidget được thay bằng widget mới, qua updateShouldNotify và notifyClients, tới didChangeDependencies và rebuild đúng các dependent.</li>
+  <li>Áp dụng được InheritedNotifier và InheritedModel với aspect (MediaQuery.sizeOf thay cho MediaQuery.of) để giảm rebuild không cần thiết.</li>
+  <li>Debug được các lỗi context hay gặp: gọi of() trong initState, context nằm phía trên scope, scope không nhìn thấy được từ route khác.</li>
+</ul>
+
+<h2>InheritedWidget là gì?</h2>
+
+<p><code>InheritedWidget</code> (widget được kế thừa theo cây) là widget đặt một giá trị vào một vị trí trong cây để mọi widget con cháu tra cứu theo kiểu trong thời gian O(1); widget nào tra cứu bằng <code>dependOnInheritedWidgetOfExactType</code> được ghi tên làm <strong>dependent</strong>, và chỉ những dependent đó được rebuild khi <code>InheritedWidget</code> bị thay bằng widget mới mà <code>updateShouldNotify</code> trả về <code>true</code>.</p>
+
+<p><strong>Mental model: bảng tin của một khu, kèm sổ đăng ký.</strong> Mỗi <code>InheritedWidget</code> là một bảng tin treo ở đầu một nhánh cây; chỉ con cháu trong nhánh nhìn thấy, và có hai bảng cùng loại thì thấy bảng gần nhất. Có hai cách đọc: <strong>đọc và ký tên vào sổ</strong> (<code>dependOn...</code>) để được gọi báo khi bảng tin thay nội dung, hoặc <strong>đọc lướt</strong> (<code>get...</code>), không ai báo. Khi bảng tin thay nội dung, người quản lý (<code>updateShouldNotify</code>) quyết định nội dung mới có khác không; nếu có, chỉ những người trong sổ được gọi.</p>
+
+<h2>Cách hoạt động</h2>
+
+<p>Phần này dùng hai khái niệm của <a href="stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>: <code>BuildContext</code> chính là <code>Element</code>, tức vị trí của widget trong cây; và <code>setState</code> đánh dấu element là dirty để frame sau build lại. Cây Element và cách nó đối chiếu widget cũ/mới được học kỹ ở 10.1.1 Three Trees (chưa có bài).</p>
+
+<h3>1. Tra cứu theo kiểu và quy tắc "gần nhất thắng"</h3>
+
+<p>Một lớp con của <code>InheritedWidget</code> gồm ba phần: dữ liệu muốn chia sẻ (field <code>final</code>), <code>child</code> (nhánh cây được nhìn thấy dữ liệu), và <code>updateShouldNotify</code>. Khi lên cây, nó tạo ra một <code>InheritedElement</code>.</p>
+
+<p>Mỗi <code>Element</code> giữ một map <code>_inheritedElements</code> từ <strong>kiểu</strong> (<code>Type</code>) tới <code>InheritedElement</code> gần nhất phía trên. Element mới gắn vào cây nhận lại map của cha; riêng <code>InheritedElement</code> nhận map của cha rồi <strong>thêm chính mình</strong> với key là <code>runtimeType</code> của widget. Vì thế:</p>
+
+<ul>
+  <li>Tra cứu <code>context.dependOnInheritedWidgetOfExactType&lt;T&gt;()</code> chỉ là một lần đọc map, <strong>O(1)</strong>, không phải đi ngược lên từng tổ tiên.</li>
+  <li>Hai <code>InheritedWidget</code> cùng kiểu lồng nhau thì cái ở dưới <strong>ghi đè</strong> key trong map của nhánh con, nên widget con cháu luôn thấy cái <strong>gần nhất</strong>. Đây là cách <code>Theme(data: ..., child: ...)</code> ghi đè theme cho một nhánh.</li>
+  <li>Key là kiểu <strong>chính xác</strong> (<code>ExactType</code>): tra <code>T</code> không tìm thấy một lớp con của <code>T</code>. Muốn có nhiều biến thể thì dùng cùng một class với dữ liệu khác nhau, không kế thừa.</li>
+</ul>
+
+<p>Đối lập với cách này là <code>findAncestorStateOfType</code> (dùng bởi <code>Navigator.of</code>, <code>Scaffold.of</code>): nó đi ngược lên từng element, tốn O(độ sâu), và không đăng ký phụ thuộc.</p>
+
+<h4>Ví dụ: hiển thị hạng thành viên và xem trước giao diện hạng khác</h4>
+
+<p><strong>Bài toán</strong>: nhiều widget ở sâu cần hạng thành viên của người dùng; trang quản trị có thêm khung "xem trước" giao diện hạng Gold mà không đổi hạng thật.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li><code>MembershipScope</code> đặt ở gần gốc chứa hạng thật (<code>silver</code>).</li>
+  <li><code>MemberBadge</code> ở bất kỳ đâu bên dưới gọi <code>MembershipScope.of(context)</code>, tra map theo kiểu, thấy scope gần nhất.</li>
+  <li>Khung xem trước bọc nhánh của nó bằng một <code>MembershipScope</code> khác (<code>gold</code>); <code>MemberBadge</code> trong nhánh đó thấy <code>gold</code>, phần còn lại vẫn thấy <code>silver</code>.</li>
+</ol>
+
+<p>Ví dụ trong bài dùng widget Material (<code>Chip</code>, <code>Card</code>, <code>MaterialApp</code>…) nên import <code>package:material_ui/material_ui.dart</code>; vì sao Material tách khỏi framework và cách chuyển dự án cũ xem <a href="../styling/material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>. Code chỉ dùng widget nền tảng thì import <code>package:flutter/widgets.dart</code>.</p>
+
+<pre data-lang="dart"><code>// lib/membership/membership_scope.dart
+import 'package:material_ui/material_ui.dart'; // các file khác trong ví dụ cũng import dòng này
+
+enum MembershipTier { standard, silver, gold }
+
+class MembershipScope extends InheritedWidget {
+  const MembershipScope({super.key, required this.tier, required super.child});
+
+  final MembershipTier tier;
+
+  // (2) Tra map theo kiểu: O(1), lấy scope gần nhất phía trên context.
+  static MembershipTier of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType&lt;MembershipScope&gt;();
+    assert(scope != null, 'Không tìm thấy MembershipScope phía trên context này.');
+    return scope!.tier;
+  }
+
+  @override
+  bool updateShouldNotify(MembershipScope oldWidget) =&gt; tier != oldWidget.tier;
+}
+
+// lib/membership/member_badge.dart
+class MemberBadge extends StatelessWidget {
+  const MemberBadge({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final tier = MembershipScope.of(context); // (2)
+    return Chip(label: Text('Hạng \${tier.name.toUpperCase()}'));
+  }
+}
+
+// lib/admin/tier_preview_panel.dart
+class TierPreviewPanel extends StatelessWidget {
+  const TierPreviewPanel({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // (3) Scope lồng bên trong ghi đè scope bên ngoài cho riêng nhánh này.
+    return const MembershipScope(
+      tier: MembershipTier.gold,
+      child: Card(child: Padding(padding: EdgeInsets.all(16), child: MemberBadge())),
+    );
+  }
+}
+
+// lib/main.dart
+void main() {
+  runApp(
+    const MembershipScope(
+      tier: MembershipTier.silver, // (1)
+      child: MaterialApp(home: AdminDashboard()), // AdminDashboard chứa MemberBadge và TierPreviewPanel
+    ),
+  );
+}</code></pre>
+
+<p><strong>Kết quả</strong>: huy hiệu ở header hiện "Hạng SILVER", huy hiệu trong khung xem trước hiện "Hạng GOLD". Không widget trung gian nào nhận tham số <code>tier</code>.</p>
+
+<h3>2. dependOn hay get: có đăng ký phụ thuộc hay không</h3>
+
+<p><code>BuildContext</code> có hai cách đọc một <code>InheritedWidget</code>:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;"></th>
+      <th style="padding:8px 12px;text-align:left;"><code>dependOnInheritedWidgetOfExactType&lt;T&gt;()</code></th>
+      <th style="padding:8px 12px;text-align:left;"><code>getInheritedWidgetOfExactType&lt;T&gt;()</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Trả về</td>
+      <td style="padding:8px 12px;">Widget <code>T</code> gần nhất, hoặc <code>null</code></td>
+      <td style="padding:8px 12px;">Widget <code>T</code> gần nhất, hoặc <code>null</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Đăng ký phụ thuộc</td>
+      <td style="padding:8px 12px;">Có: element hiện tại thành dependent của <code>InheritedElement</code></td>
+      <td style="padding:8px 12px;">Không</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Khi giá trị đổi</td>
+      <td style="padding:8px 12px;">Element được báo và build lại</td>
+      <td style="padding:8px 12px;">Không biết gì</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Dùng trong</td>
+      <td style="padding:8px 12px;"><code>build</code>, <code>didChangeDependencies</code>, callback layout/paint</td>
+      <td style="padding:8px 12px;">Callback sự kiện (bấm nút), nơi chỉ cần đọc một lần</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Quy tắc chọn: <strong>giá trị ảnh hưởng tới UI đang vẽ thì phải dependOn</strong>, nếu không UI hiển thị giá trị cũ mãi mãi. <strong>Giá trị chỉ cần đọc lúc một hành động xảy ra</strong> thì dùng <code>get</code>: tra cứu đúng lúc đó nên giá trị vẫn mới, và widget không phải build lại theo giá trị. Gọi <code>dependOn...</code> trong callback vẫn chạy, nhưng element bị ghi vào sổ dependent từ đó. <code>getInheritedWidgetOfExactType</code> có từ Flutter 3.10 để nói đúng ý "đọc mà không phụ thuộc"; trước đó người ta dùng <code>getElementForInheritedWidgetOfExactType&lt;T&gt;()?.widget</code>.</p>
+
+<h4>Ví dụ: nút "Nâng cấp" ghi log hạng hiện tại khi bấm</h4>
+
+<p><strong>Bài toán</strong>: nút "Nâng cấp" có nhãn cố định, khi bấm thì gửi analytics kèm hạng hiện tại; nút không cần build lại khi hạng đổi.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li><code>build</code> của nút không đọc <code>MembershipScope</code>, nên nút không phải dependent.</li>
+  <li>Khi người dùng bấm, callback tra <code>MembershipScope</code> bằng <code>get</code>, nhận hạng <strong>tại thời điểm bấm</strong>.</li>
+  <li>Hạng đổi sau đó không làm nút build lại; lần bấm kế tiếp tra cứu lại nên vẫn đọc được hạng mới.</li>
+</ol>
+
+<pre data-lang="dart"><code>// lib/membership/upgrade_button.dart
+import 'package:material_ui/material_ui.dart';
+
+class UpgradeButton extends StatelessWidget {
+  const UpgradeButton({super.key, required this.analytics});
+
+  final AnalyticsService analytics;
+
+  @override
+  Widget build(BuildContext context) {
+    // (1) build không đọc MembershipScope.
+    return FilledButton(
+      onPressed: () {
+        // (2) Đọc một lần, không ghi tên vào sổ dependent.
+        final scope = context.getInheritedWidgetOfExactType&lt;MembershipScope&gt;();
+        analytics.log('upgrade_tapped', {'tier': scope?.tier.name ?? 'unknown'});
+        // (3) Lần bấm sau tra cứu lại nên luôn thấy hạng mới nhất.
+      },
+      child: const Text('Nâng cấp'),
+    );
+  }
+}</code></pre>
+
+<p><strong>Kết quả</strong>: bật theo dõi rebuild trong DevTools (2.2.2 DevTools and Debugging, chưa có bài): khi hạng đổi, <code>MemberBadge</code> build lại còn <code>UpgradeButton</code> thì không, nhưng sự kiện log vẫn mang hạng đúng.</p>
+
+<h3>3. updateShouldNotify: quyết định có báo hay không</h3>
+
+<p><code>InheritedWidget</code> là immutable như mọi widget, nên "giá trị đổi" thực chất là <strong>widget tổ tiên build lại và tạo ra một <code>InheritedWidget</code> mới</strong> đặt vào đúng vị trí cũ. Lúc đó framework gọi <code>updateShouldNotify(oldWidget)</code> trên widget <strong>mới</strong>, truyền widget <strong>cũ</strong> vào. Trả về <code>true</code> thì mọi dependent được báo; <code>false</code> thì không ai được báo.</p>
+
+<p>Hàm này tồn tại vì tổ tiên có thể build lại vì lý do không liên quan, tạo <code>InheritedWidget</code> mới với dữ liệu <strong>y hệt</strong>; không so sánh thì mọi dependent build lại vô ích. Ba cách viết thường gặp:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Cách viết</th>
+      <th style="padding:8px 12px;text-align:left;">Khi nào đúng</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>value != oldWidget.value</code> với <code>value</code> có <code>==</code> theo giá trị (enum, <code>String</code>, record, class immutable có <code>==</code>)</td>
+      <td style="padding:8px 12px;">Trường hợp phổ biến nhất</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>!identical(controller, oldWidget.controller)</code></td>
+      <td style="padding:8px 12px;">Dữ liệu là một object dịch vụ; chỉ báo khi đổi sang object khác</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>false</code></td>
+      <td style="padding:8px 12px;">Giá trị không bao giờ thay đổi sau khi tạo (ví dụ repository được inject một lần)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code>==</code> mặc định của class Dart so sánh danh tính (identity), nên chất lượng của <code>updateShouldNotify</code> phụ thuộc vào <code>==</code> của dữ liệu (xem <a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>). Hai hướng sai ngược nhau (báo quá nhiều, hoặc không bao giờ báo) được phân tích ở Sai lầm thường gặp số 4 và 5.</p>
+
+<h4>Ví dụ: bộ lọc tìm kiếm dùng record làm dữ liệu</h4>
+
+<p><strong>Bài toán</strong>: bộ lọc tìm kiếm (từ khoá, khoảng giá) được chip bộ lọc và danh sách kết quả đọc. <code>State</code> của màn hình còn giữ trạng thái mở/đóng ngăn kéo bộ lọc; mở ngăn kéo không được làm danh sách build lại.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li>Bộ lọc là một record <code>({String keyword, int? maxPrice})</code>; record có <code>==</code> theo giá trị sẵn.</li>
+  <li>Người dùng mở ngăn kéo: <code>setState</code> đổi <code>_drawerOpen</code>, <code>build</code> tạo <code>SearchFilterScope</code> mới với record <strong>bằng</strong> record cũ.</li>
+  <li><code>updateShouldNotify</code> trả về <code>false</code>, danh sách kết quả không build lại.</li>
+  <li>Người dùng đổi khoảng giá: record mới khác record cũ, <code>updateShouldNotify</code> trả về <code>true</code>, chip và danh sách build lại.</li>
+</ol>
+
+<pre data-lang="dart"><code>// lib/search/search_filter_scope.dart
+import 'package:flutter/widgets.dart';
+
+typedef SearchFilter = ({String keyword, int? maxPrice}); // (1)
+
+class SearchFilterScope extends InheritedWidget {
+  const SearchFilterScope({super.key, required this.filter, required super.child});
+
+  final SearchFilter filter;
+
+  static SearchFilter of(BuildContext context) =&gt;
+      context.dependOnInheritedWidgetOfExactType&lt;SearchFilterScope&gt;()!.filter;
+
+  @override
+  bool updateShouldNotify(SearchFilterScope oldWidget) =&gt;
+      filter != oldWidget.filter; // (3) (4) record so sánh theo giá trị
+}</code></pre>
+
+<p><strong>Kết quả</strong>: mở/đóng ngăn kéo không làm <code>SearchResultList</code> build lại; đổi khoảng giá thì có.</p>
+
+<h3>4. Luồng notify: từ setState phía trên tới rebuild đúng dependent</h3>
+
+<p>Ghép ba phần trên lại thành toàn bộ đường đi khi một giá trị dùng chung thay đổi; đây là lý do <code>InheritedWidget</code> rebuild <strong>hẹp</strong> hơn prop drilling.</p>
+
+<ol>
+  <li>Lần build đầu, <code>PriceLabel</code> gọi <code>CurrencyScope.of(context)</code>.</li>
+  <li><code>of</code> gọi <code>dependOnInheritedWidgetOfExactType</code>, tra map <code>_inheritedElements</code> và tìm thấy <code>InheritedElement</code> của <code>CurrencyScope</code>.</li>
+  <li><code>dependOnInheritedElement</code>: element của <code>PriceLabel</code> thêm <code>InheritedElement</code> vào tập <code>_dependencies</code> của mình; <code>InheritedElement</code> ghi <code>PriceLabel</code> vào map <code>_dependents</code>. Widget được trả về, <code>PriceLabel</code> đọc <code>currency</code>.</li>
+  <li>Người dùng chọn USD. <code>_CurrencyHostState</code> gọi <code>setState</code>, element của host bị đánh dấu dirty.</li>
+  <li>Frame sau, <code>BuildOwner.buildScope</code> build lại host; <code>build</code> trả về một <code>CurrencyScope</code> <strong>mới</strong> (<code>usd</code>) nhưng với <strong>cùng instance</strong> <code>child</code>.</li>
+  <li>Host gọi <code>updateChild</code>; vì cùng kiểu và key (<code>Widget.canUpdate</code>), <code>InheritedElement</code> được giữ lại và nhận <code>update(newWidget)</code>, rồi gọi <code>updated(oldWidget)</code>.</li>
+  <li><code>updated</code> gọi <code>updateShouldNotify(oldWidget)</code>; <code>vnd != usd</code> nên trả về <code>true</code>. Nếu <code>false</code>, luồng dừng ở đây.</li>
+  <li><code>notifyClients</code> duyệt <code>_dependents</code>, gọi <code>notifyDependent</code> cho từng dependent, mặc định là <code>dependent.didChangeDependencies()</code>, tức <code>markNeedsBuild()</code>. Với <code>StatefulElement</code>, <code>State.didChangeDependencies()</code> còn được gọi ngay trước <code>build</code> kế tiếp.</li>
+  <li><code>InheritedElement</code> build lại chính nó (<code>rebuild(force: true)</code>): <code>build()</code> của nó chỉ trả về <code>child</code>, cùng instance với lần trước, nên <code>updateChild</code> dừng ngay (<code>child.widget == newWidget</code>). <code>CatalogPage</code>, <code>ProductCard</code>, <code>ProductImage</code> <strong>không</strong> build lại.</li>
+  <li><code>buildScope</code> tiếp tục với dirty list trong cùng frame: <code>PriceLabel</code> build lại, <code>of(context)</code> trả về <code>usd</code>.</li>
+  <li>Chỉ <code>RenderParagraph</code> của các <code>PriceLabel</code> đổi nội dung, layout và paint cập nhật vùng đó; frame mới hiện giá bằng USD.</li>
+</ol>
+
+<div class="archify-embed" data-src="archify/flutter/s03-flutter-inherited-notify.html" data-title="InheritedWidget: đăng ký phụ thuộc và notify">
+  <a class="archify-full" href="archify/flutter/s03-flutter-inherited-notify.html" target="_blank" rel="noopener">Mở toàn màn hình ↗</a>
+</div>
+
+<pre data-lang="dart"><code>// lib/pricing/currency_scope.dart
+import 'package:material_ui/material_ui.dart'; // các file khác trong ví dụ cũng import dòng này
+
+enum DisplayCurrency { vnd, usd }
+
+class CurrencyScope extends InheritedWidget {
+  const CurrencyScope({
+    super.key,
+    required this.currency,
+    required this.onSelect,
+    required super.child,
+  });
+
+  final DisplayCurrency currency;
+  final ValueChanged&lt;DisplayCurrency&gt; onSelect;
+
+  // (1) (2) (3) Đọc và đăng ký phụ thuộc.
+  static DisplayCurrency of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType&lt;CurrencyScope&gt;();
+    assert(scope != null, 'Thiếu CurrencyHost phía trên context này.');
+    return scope!.currency;
+  }
+
+  // Dùng trong callback: không đăng ký phụ thuộc (phần 2).
+  static void select(BuildContext context, DisplayCurrency next) {
+    context.getInheritedWidgetOfExactType&lt;CurrencyScope&gt;()!.onSelect(next);
+  }
+
+  // (7) Chỉ báo khi đơn vị tiền thật sự đổi.
+  @override
+  bool updateShouldNotify(CurrencyScope oldWidget) =&gt; currency != oldWidget.currency;
+}
+
+// lib/pricing/currency_host.dart
+class CurrencyHost extends StatefulWidget {
+  const CurrencyHost({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State&lt;CurrencyHost&gt; createState() =&gt; _CurrencyHostState();
+}
+
+class _CurrencyHostState extends State&lt;CurrencyHost&gt; {
+  DisplayCurrency _currency = DisplayCurrency.vnd;
+
+  void _select(DisplayCurrency next) {
+    setState(() =&gt; _currency = next); // (4)
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // (5) CurrencyScope mới mỗi lần build, nhưng child là CÙNG instance widget.child.
+    return CurrencyScope(
+      currency: _currency,
+      onSelect: _select,
+      child: widget.child, // (9) nhờ vậy cây bên dưới không build lại
+    );
+  }
+}
+
+// lib/catalog/price_label.dart
+class PriceLabel extends StatelessWidget {
+  const PriceLabel({super.key, required this.amountVnd});
+
+  final int amountVnd;
+  static const _vndPerUsd = 25000; // tỷ giá minh hoạ
+
+  @override
+  Widget build(BuildContext context) {
+    final currency = CurrencyScope.of(context); // (1) (10)
+    final text = switch (currency) {
+      DisplayCurrency.vnd =&gt; '$amountVnd ₫',
+      DisplayCurrency.usd =&gt; '\${(amountVnd / _vndPerUsd).toStringAsFixed(2)} USD',
+    };
+    return Text(text); // (11)
+  }
+}
+
+// lib/catalog/currency_toggle.dart
+class CurrencyToggle extends StatelessWidget {
+  const CurrencyToggle({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final current = CurrencyScope.of(context); // nút cũng hiển thị lựa chọn hiện tại
+    return SegmentedButton&lt;DisplayCurrency&gt;(
+      segments: const [
+        ButtonSegment(value: DisplayCurrency.vnd, label: Text('VND')),
+        ButtonSegment(value: DisplayCurrency.usd, label: Text('USD')),
+      ],
+      selected: {current},
+      onSelectionChanged: (selection) =&gt; CurrencyScope.select(context, selection.first),
+    );
+  }
+}
+
+// lib/main.dart
+void main() {
+  // CurrencyHost bọc ngoài MaterialApp: mọi route đều thấy scope,
+  // và MaterialApp là child cố định nên không build lại khi đổi tiền tệ.
+  runApp(const CurrencyHost(child: MaterialApp(home: CatalogPage())));
+}</code></pre>
+
+<p><strong>Kết quả</strong>: bấm "USD" trên <code>CurrencyToggle</code>, mọi giá trên lưới sản phẩm đổi sang USD trong frame kế tiếp. Với theo dõi rebuild trong DevTools, ngoài <code>CurrencyHost</code> và <code>CurrencyScope</code> (bước 5, 9), chỉ <code>PriceLabel</code> và <code>CurrencyToggle</code> (cùng widget con của chúng) tăng bộ đếm rebuild; <code>ProductCard</code>, ảnh sản phẩm và chính <code>CatalogPage</code> thì không.</p>
+
+<div class="callout callout-important"><span class="callout-icon">🔴</span><div class="callout-body">Bước (9) là lý do pattern "StatefulWidget giữ state, nhận <code>child</code> từ bên ngoài, bọc <code>child</code> trong <code>InheritedWidget</code>" hiệu quả. Nếu <code>_CurrencyHostState.build</code> tự tạo <code>CatalogPage()</code> (không <code>const</code>) thay vì dùng <code>widget.child</code>, mỗi lần đổi tiền tệ cả trang build lại. Cơ chế "cùng instance thì dừng" của <code>updateChild</code> được học ở <a href="stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a> và 10.2.2 Build Cost Optimization and Const (chưa có bài).</div></div>
+
+<h3>5. Quy ước of và maybeOf, và đóng gói InheritedWidget</h3>
+
+<p>Quy ước của framework (ghi trong API docs của <code>InheritedWidget</code>) là cung cấp hai static method thay cho việc gọi <code>dependOn...</code> khắp nơi:</p>
+
+<ul>
+  <li><code>maybeOf(context)</code>: trả về kiểu nullable, <code>null</code> khi không có scope phía trên; dùng khi có giá trị dự phòng.</li>
+  <li><code>of(context)</code>: trả về kiểu non-null, thường gọi <code>maybeOf</code> rồi <code>assert</code> với thông báo lỗi rõ ràng.</li>
+</ul>
+
+<p>Hai method này thường trả về <strong>dữ liệu</strong> chứ không phải widget (<code>Theme.of</code> trả về <code>ThemeData</code>), và <code>InheritedWidget</code> thường là <strong>class private</strong> nằm sau một widget công khai. <code>Theme</code> build ra <code>_InheritedTheme</code>; <code>Form</code> có <code>FormState</code> build ra <code>_FormScope</code>, và <code>Form.of(context)</code> trả về chính <code>FormState</code> để gọi <code>validate()</code>. Pattern này tách hai vai: <code>State</code> sở hữu dữ liệu và vòng đời (tạo, <code>dispose</code>), <code>InheritedWidget</code> private chỉ lo phân phối và báo thay đổi. Phần Ví dụ thực tế dựng một scope đăng nhập theo pattern này.</p>
+
+<h3>6. InheritedNotifier: báo theo Listenable</h3>
+
+<p>Ở phần 4, giá trị đổi phải đi qua <code>setState</code> của tổ tiên. Nhiều khi dữ liệu đã nằm trong một <code>Listenable</code>, object tự phát tín hiệu khi đổi (học ở 4.1.1 ChangeNotifier and ValueNotifier, chưa có bài; ở đây chỉ cần biết <code>ValueNotifier&lt;T&gt;</code> gọi các listener mỗi khi <code>value</code> được gán giá trị khác). <code>InheritedNotifier&lt;T extends Listenable&gt;</code> nối thẳng tín hiệu đó vào cơ chế notify:</p>
+
+<ul>
+  <li>Widget giữ field <code>notifier</code>. <code>updateShouldNotify</code> mặc định chỉ trả về <code>true</code> khi <code>notifier</code> là <strong>object khác</strong> (<code>oldWidget.notifier != notifier</code>).</li>
+  <li>Element của nó (<code>_InheritedNotifierElement</code>) <code>addListener</code> vào <code>notifier</code>. Khi <code>notifier</code> phát tín hiệu, element tự <code>markNeedsBuild()</code> và ghi nhớ "có thay đổi"; ở lần build kế tiếp, nó gọi <code>notifyClients</code> để báo mọi dependent.</li>
+  <li>Nhiều tín hiệu giữa hai frame được gộp lại: dependent chỉ build lại <strong>một lần</strong> mỗi frame.</li>
+  <li>Element tự <code>removeListener</code> khi bị gỡ khỏi cây hoặc khi được thay bằng widget giữ <code>notifier</code> khác.</li>
+</ul>
+
+<h4>Ví dụ: badge số thông báo chưa đọc trên thanh điều hướng</h4>
+
+<p><strong>Bài toán</strong>: số thông báo chưa đọc tăng khi có push message, và được hiển thị ở badge trên <code>NavigationBar</code> cùng tiêu đề màn hình hộp thư.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li><code>_InboxHostState</code> giữ một <code>ValueNotifier&lt;int&gt;</code> làm field và đặt nó vào <code>UnreadCountScope</code>.</li>
+  <li><code>UnreadBadge</code> đọc <code>UnreadCountScope.of(context)</code> và trở thành dependent.</li>
+  <li>Có push message, service gán <code>notifier.value += 1</code>; notifier gọi listener.</li>
+  <li><code>_InheritedNotifierElement</code> đánh dấu chính nó dirty; frame sau nó <code>notifyClients</code>.</li>
+  <li><code>UnreadBadge</code> build lại với số mới; <code>_InboxHostState</code> không build lại.</li>
+  <li>Khi host bị gỡ khỏi cây, <code>dispose</code> giải phóng notifier.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant S as PushService
+    participant N as ValueNotifier của số chưa đọc
+    participant E as Element của UnreadCountScope
+    participant B as UnreadBadge (dependent)
+    B-&gt;&gt;E: (2) of(context), đăng ký phụ thuộc
+    S-&gt;&gt;N: (3) value += 1
+    N-&gt;&gt;E: (4) listener chạy, element tự markNeedsBuild
+    E-&gt;&gt;B: (4) frame sau, build gọi notifyClients
+    B-&gt;&gt;B: (5) build lại với số mới
+</div>
+
+<pre data-lang="dart"><code>// lib/inbox/unread_count_scope.dart
+import 'package:material_ui/material_ui.dart'; // các file khác trong ví dụ cũng import dòng này
+
+class UnreadCountScope extends InheritedNotifier&lt;ValueNotifier&lt;int&gt;&gt; {
+  const UnreadCountScope({super.key, required ValueNotifier&lt;int&gt; counter, required super.child})
+      : super(notifier: counter);
+
+  static int of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType&lt;UnreadCountScope&gt;(); // (2)
+    return scope?.notifier?.value ?? 0;
+  }
+
+  static ValueNotifier&lt;int&gt; counterOf(BuildContext context) =&gt;
+      context.getInheritedWidgetOfExactType&lt;UnreadCountScope&gt;()!.notifier!;
+}
+
+// lib/inbox/inbox_host.dart
+class InboxHost extends StatefulWidget {
+  const InboxHost({super.key, required this.pushService, required this.child});
+
+  final PushService pushService;
+  final Widget child;
+
+  @override
+  State&lt;InboxHost&gt; createState() =&gt; _InboxHostState();
+}
+
+class _InboxHostState extends State&lt;InboxHost&gt; {
+  final _unread = ValueNotifier&lt;int&gt;(0); // (1)
+
+  @override
+  void initState() {
+    super.initState();
+    widget.pushService.onMessage = (_) =&gt; _unread.value += 1; // (3)
+  }
+
+  @override
+  void dispose() {
+    widget.pushService.onMessage = null;
+    _unread.dispose(); // (6)
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return UnreadCountScope(counter: _unread, child: widget.child); // (1)
+  }
+}
+
+// lib/inbox/unread_badge.dart
+class UnreadBadge extends StatelessWidget {
+  const UnreadBadge({super.key, required this.icon});
+
+  final Widget icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final count = UnreadCountScope.of(context); // (5)
+    return Badge(isLabelVisible: count &gt; 0, label: Text('$count'), child: icon);
+  }
+}</code></pre>
+
+<p><strong>Kết quả</strong>: mỗi push message làm số trên badge tăng ngay ở frame kế tiếp; nếu ba message tới trong cùng một frame, badge chỉ build lại một lần với số đã cộng đủ ba. <code>_InboxHostState.build</code> không chạy lại.</p>
+
+<h3>7. InheritedModel và aspect: chỉ báo cho người quan tâm đúng phần đổi</h3>
+
+<p><code>InheritedWidget</code> báo theo kiểu "tất cả hoặc không ai". Với object lớn như <code>MediaQueryData</code> (kích thước, padding, inset bàn phím, độ sáng hệ thống, hệ số chữ…), widget chỉ cần chiều rộng màn hình cũng bị build lại khi bàn phím trượt lên. <code>InheritedModel&lt;T&gt;</code> giải quyết bằng <strong>aspect</strong> (khía cạnh): khi đăng ký phụ thuộc, dependent nói rõ nó quan tâm phần nào.</p>
+
+<ul>
+  <li>Dependent gọi <code>InheritedModel.inheritFrom&lt;M&gt;(context, aspect: x)</code>. Element của model (<code>InheritedModelElement</code>) lưu, cho mỗi dependent, một <code>Set&lt;T&gt;</code> các aspect nó đã đăng ký.</li>
+  <li>Gọi <strong>không có aspect</strong> (qua <code>dependOnInheritedWidgetOfExactType</code> thông thường) thì set rỗng được lưu, nghĩa là "phụ thuộc vào tất cả".</li>
+  <li>Khi model được thay bằng widget mới và <code>updateShouldNotify</code> trả về <code>true</code>, element không báo hết mà gọi <code>updateShouldNotifyDependent(oldWidget, dependencies)</code> cho <strong>từng</strong> dependent có set khác rỗng. Chỉ dependent nào có aspect bị đổi mới được báo.</li>
+</ul>
+
+<p>Ví dụ thật nằm ngay trong framework: từ Flutter 3.10, <code>MediaQuery</code> là <code>InheritedModel&lt;_MediaQueryAspect&gt;</code>. <code>MediaQuery.of(context)</code> đăng ký không aspect (phụ thuộc mọi field), còn <code>sizeOf</code>, <code>paddingOf</code>, <code>viewInsetsOf</code>, <code>platformBrightnessOf</code>, <code>textScalerOf</code>… (từ 3.35 thêm <code>widthOf</code>/<code>heightOf</code> khi chỉ cần một chiều) mỗi hàm đăng ký đúng một aspect, và <code>updateShouldNotifyDependent</code> so sánh field tương ứng.</p>
+
+<h4>Ví dụ: form đăng nhập build lại liên tục khi bàn phím trượt lên</h4>
+
+<p><strong>Bài toán</strong>: logo màn hình đăng nhập cao bằng 25% chiều cao màn hình; màn hình tự đẩy form lên trên bàn phím (<code>Scaffold(resizeToAvoidBottomInset: false)</code> để tự xử lý inset). Khi bàn phím trượt lên, engine gửi metrics mới, <code>MediaQuery</code> gốc của app nhận <code>viewInsets.bottom</code> mới nhiều lần trong lúc bàn phím trượt (số lần tuỳ platform và phiên bản OS, không nên giả định). Logo đọc <code>MediaQuery.of(context).size</code> thì phụ thuộc <strong>mọi</strong> field, nên build lại theo từng lần cập nhật inset dù chiều cao màn hình không đổi.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li><code>LoginHeader</code> gọi <code>MediaQuery.sizeOf(context)</code>, framework lưu set <code>{size}</code> cho nó.</li>
+  <li>Bàn phím trượt lên: widget <code>MediaQuery</code> phía trên được thay bằng widget mới có <code>viewInsets</code> khác; <code>updateShouldNotify</code> (so sánh <code>data</code>) trả về <code>true</code>.</li>
+  <li><code>InheritedModelElement</code> gọi <code>updateShouldNotifyDependent</code> cho <code>LoginHeader</code> với set <code>{size}</code>; <code>size</code> không đổi nên trả về <code>false</code>, <code>LoginHeader</code> không được báo.</li>
+  <li><code>LoginForm</code> cần đẩy nút lên trên bàn phím nên đọc <code>MediaQuery.viewInsetsOf(context)</code>; aspect <code>viewInsets</code> đổi nên nó được báo và build lại.</li>
+</ol>
+
+<div class="mermaid">
+flowchart TD
+    A["(2) MediaQuery mới, viewInsets đổi"] --&gt; B{"updateShouldNotify: data khác?"}
+    B -- "không" --&gt; Z[Không ai được báo]
+    B -- "có" --&gt; C["Duyệt từng dependent"]
+    C --&gt; D{"Set aspect của dependent"}
+    D -- "rỗng, gọi MediaQuery.of" --&gt; R1[Build lại]
+    D -- "size, gọi sizeOf" --&gt; E{"(3) size đổi?"}
+    E -- "không" --&gt; S1[Bỏ qua]
+    D -- "viewInsets, gọi viewInsetsOf" --&gt; F{"(4) viewInsets đổi?"}
+    F -- "có" --&gt; R2[Build lại]
+</div>
+
+<pre data-lang="dart"><code>// lib/auth/login_header.dart
+import 'package:material_ui/material_ui.dart'; // login_form.dart cũng import dòng này
+
+class LoginHeader extends StatelessWidget {
+  const LoginHeader({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // (1) Chỉ phụ thuộc vào size. Viết MediaQuery.of(context).size.height
+    // sẽ phụ thuộc mọi field, kể cả viewInsets.
+    final height = MediaQuery.sizeOf(context).height;
+    return SizedBox(height: height * 0.25, child: const FlutterLogo());
+  }
+}
+
+// lib/auth/login_form.dart
+class LoginForm extends StatelessWidget {
+  const LoginForm({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // (4) Thật sự cần inset bàn phím nên đăng ký đúng aspect viewInsets.
+    final keyboardInset = MediaQuery.viewInsetsOf(context).bottom;
+    return Padding(
+      padding: EdgeInsets.only(bottom: keyboardInset),
+      child: const Column(mainAxisSize: MainAxisSize.min, children: [EmailField(), PasswordField(), SignInButton()]),
+    );
+  }
+}</code></pre>
+
+<p><strong>Kết quả</strong>: trong lúc bàn phím trượt lên, DevTools cho thấy <code>LoginForm</code> build lại theo từng lần inset đổi còn <code>LoginHeader</code> không build lại lần nào.</p>
+
+<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">Với <code>resizeToAvoidBottomInset</code> mặc định (<code>true</code>), <code>Scaffold</code> tự thu nhỏ <code>body</code> và đặt cho <code>body</code> một <code>MediaQuery</code> đã xoá inset đáy (<code>removeViewInsets</code>), nên bên trong <code>body</code>, <code>MediaQuery.viewInsetsOf(context).bottom</code> luôn là <code>0</code> và tự cộng padding như <code>LoginForm</code> là thừa. Đó cũng là ví dụ thật của việc một <code>InheritedWidget</code> cùng kiểu đặt thấp hơn ghi đè giá trị cho nhánh con (phần 1).</div></div>
+
+<p>Cách đọc <code>MediaQuery</code> cho bố cục responsive được học tiếp ở <a href="responsive_adaptive_layout.md" target="_blank" rel="noopener">3.1.3 Responsive and Adaptive Layout</a>.</p>
+
+<p>Tự viết một <code>InheritedModel</code> khi dữ liệu dùng chung có vài phần độc lập, đổi ở tần suất khác nhau; sample chính thức <code>inherited_model.0.dart</code> (<code>LogoModel</code> với hai aspect <code>backgroundColor</code> và <code>large</code>) là mẫu tối giản.</p>
+
+<h3>8. Các InheritedWidget có sẵn trong framework</h3>
+
+<p>Phần lớn "dữ liệu môi trường" trong Flutter được phân phối bằng cơ chế này, nên biết widget đứng sau giúp đoán đúng ai rebuild khi nó đổi.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">API bạn gọi</th>
+      <th style="padding:8px 12px;text-align:left;">Widget đứng sau</th>
+      <th style="padding:8px 12px;text-align:left;">Ghi chú</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Theme.of(context)</code></td>
+      <td style="padding:8px 12px;"><code>_InheritedTheme</code> (private, kế thừa <code>InheritedTheme</code>)</td>
+      <td style="padding:8px 12px;">Báo khi <code>ThemeData</code> khác; chi tiết theme ở <a href="../styling/material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>MediaQuery.of</code> / <code>sizeOf</code> / <code>paddingOf</code>…</td>
+      <td style="padding:8px 12px;"><code>MediaQuery</code> (<code>InheritedModel</code>)</td>
+      <td style="padding:8px 12px;">Ưu tiên các hàm <code>xxxOf</code> theo aspect</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Localizations.of</code>, <code>AppLocalizations.of</code></td>
+      <td style="padding:8px 12px;"><code>_LocalizationsScope</code></td>
+      <td style="padding:8px 12px;">Báo khi bộ tài nguyên ngôn ngữ đổi; xem <a href="../styling/localization_i18n.md" target="_blank" rel="noopener">3.2.3 Localization and Internationalization</a></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>DefaultTextStyle.of</code>, <code>IconTheme.of</code></td>
+      <td style="padding:8px 12px;"><code>DefaultTextStyle</code>, <code>IconTheme</code> (<code>InheritedTheme</code>)</td>
+      <td style="padding:8px 12px;">Kiểu chữ/icon mặc định cho nhánh con</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Directionality.of</code></td>
+      <td style="padding:8px 12px;"><code>Directionality</code></td>
+      <td style="padding:8px 12px;">LTR/RTL; dùng element đặc biệt, xem Deep Dive</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Form.of</code>, <code>ScaffoldMessenger.of</code></td>
+      <td style="padding:8px 12px;"><code>_FormScope</code>, <code>_ScaffoldMessengerScope</code></td>
+      <td style="padding:8px 12px;">Trả về <code>State</code> để gọi hành động</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Navigator.of</code>, <code>Scaffold.of</code></td>
+      <td style="padding:8px 12px;">Không phải <code>InheritedWidget</code></td>
+      <td style="padding:8px 12px;">Đi ngược cây bằng <code>findAncestorStateOfType</code>, không đăng ký phụ thuộc</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code>InheritedTheme</code> là lớp con của <code>InheritedWidget</code> thêm <code>InheritedTheme.capture</code>/<code>wrap</code>: chụp các theme ở một context để bọc vào nội dung hiển thị ở chỗ khác trong cây, nơi không còn nằm dưới các theme gốc.</p>
+
+<h3>9. Context đúng chỗ: initState, context phía trên scope, Builder</h3>
+
+<p>Mọi lỗi khi dùng <code>of(context)</code> quy về một câu hỏi: <strong><code>context</code> này nằm ở đâu trong cây, và lúc gọi nó có đang ở trạng thái được phép tra cứu không?</strong></p>
+
+<ul>
+  <li><strong>Trong <code>initState</code></strong>: gọi <code>dependOn...</code> sẽ assert "dependOnInheritedWidgetOfExactType&lt;X&gt;() or dependOnInheritedElement() was called before X.initState() completed", vì <code>initState</code> chỉ chạy một lần nên giá trị đọc ở đó không bao giờ được cập nhật. Đọc trong <code>build</code> hoặc <code>didChangeDependencies</code> (Sai lầm thường gặp số 1).</li>
+  <li><strong>Trong <code>dispose</code></strong>: cây không còn ổn định; cần gì từ tổ tiên thì lưu tham chiếu từ <code>didChangeDependencies</code>.</li>
+  <li><strong><code>context</code> nằm phía trên scope</strong>: <code>context</code> của một <code>build</code> là vị trí của <strong>widget đang build</strong>, không phải của những widget nó trả về. <code>build</code> vừa tạo scope vừa gọi <code>of(context)</code> thì không tìm thấy.</li>
+  <li><strong>Sau <code>await</code></strong>: widget có thể đã rời cây; kiểm tra <code>context.mounted</code> (học ở <a href="stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>).</li>
+</ul>
+
+<h4>Ví dụ: màn hình checkout tự tạo scope rồi đọc ngay</h4>
+
+<p><strong>Bài toán</strong>: màn hình checkout tạo <code>CheckoutScope</code> cho các bước con, và trong cùng <code>build</code> muốn hiện tổng tiền từ scope đó ở <code>AppBar</code>.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li><code>CheckoutPage.build</code> trả về <code>CheckoutScope(child: Scaffold(...))</code>.</li>
+  <li>Bản sai gọi <code>CheckoutScope.of(context)</code> với <code>context</code> của <code>CheckoutPage</code>, vị trí nằm phía trên <code>CheckoutScope</code>: assert lỗi "Không tìm thấy CheckoutScope".</li>
+  <li>Bản đúng tạo một vị trí mới <strong>bên dưới</strong> scope bằng <code>Builder</code> (hoặc tách phần đó thành một widget riêng); <code>context</code> của <code>Builder</code> nhìn thấy scope.</li>
+</ol>
+
+<pre data-lang="dart"><code>// lib/checkout/checkout_page.dart
+import 'package:material_ui/material_ui.dart';
+
+class CheckoutPage extends StatelessWidget {
+  const CheckoutPage({super.key, required this.order});
+
+  final Order order;
+
+  @override
+  Widget build(BuildContext context) {
+    return CheckoutScope(
+      order: order, // (1)
+      child: Builder(
+        // (3) innerContext là vị trí của Builder, nằm dưới CheckoutScope.
+        builder: (innerContext) =&gt; Scaffold(
+          appBar: AppBar(title: Text('Tổng: \${CheckoutScope.of(innerContext).totalLabel}')),
+          body: const CheckoutSteps(),
+        ),
+      ),
+    );
+    // (2) Bản sai: AppBar(title: Text(CheckoutScope.of(context).totalLabel)),
+    // context ở đây là vị trí của CheckoutPage, phía trên CheckoutScope.
+  }
+}</code></pre>
+
+<p><strong>Kết quả</strong>: bản đúng hiện tổng tiền trên <code>AppBar</code>; bản sai dừng ở assert ngay lần build đầu (debug) hoặc ném lỗi null check (release).</p>
+
+<h2>Deep Dive: InheritedElement bên trong framework</h2>
+
+<p>Phần này đọc trực tiếp <code>packages/flutter/lib/src/widgets/framework.dart</code> (Flutter 3.50; các đoạn được nêu không đổi so với 3.44).</p>
+
+<p><strong>Map tra cứu dùng chung cấu trúc.</strong> Trường thật trên <code>Element</code> là <code>PersistentHashMap&lt;Type, InheritedElement&gt;? _inheritedElements</code>. <code>Element._updateInheritance()</code> (gọi khi <code>mount</code> và <code>activate</code>) chỉ gán lại đúng object map của cha; <code>InheritedElement</code> override thành <code>incomingWidgets.put(widget.runtimeType, this)</code>. <code>PersistentHashMap</code> là cấu trúc bất biến chia sẻ phần lớn nút với bản cũ, nên mỗi lần <code>put</code> chỉ tạo vài nút mới. Trước Flutter 3.7, mỗi <code>InheritedElement</code> sao chép toàn bộ <code>HashMap</code> của cha, chi phí tăng theo bậc hai khi có nhiều <code>InheritedWidget</code> lồng nhau (PR #107068 ghi nhận bộ nhớ cho cây có 150 <code>InheritedWidget</code> giảm từ khoảng 970 KB xuống khoảng 70 KB).</p>
+
+<p><strong>Hai phía của một phụ thuộc.</strong> <code>dependOnInheritedElement(ancestor, aspect:)</code> làm hai việc: thêm <code>ancestor</code> vào <code>Set&lt;InheritedElement&gt;? _dependencies</code> của element đang gọi, và gọi <code>ancestor.updateDependencies(this, aspect)</code>. Mặc định <code>updateDependencies</code> gọi <code>setDependencies(dependent, null)</code>, tức ghi vào <code>Map&lt;Element, Object?&gt; _dependents</code>. Giá trị trong map là chỗ <code>InheritedModelElement</code> cất <code>Set&lt;T&gt;</code> aspect; <code>InheritedElement</code> thường để <code>null</code>.</p>
+
+<p><strong>Ba điểm mở rộng.</strong> Chuỗi ở phần 4 có ba chỗ cho lớp con override: <code>updateDependencies</code> (ghi gì cho dependent), <code>notifyDependent</code> (có báo dependent này không), và thời điểm gọi <code>notifyClients</code>. <code>InheritedModelElement</code> override hai chỗ đầu (phần 7); <code>_InheritedNotifierElement</code> override <code>build</code> để gọi <code>notifyClients</code> khi notifier đã phát tín hiệu (phần 6). <code>notifyClients</code> chỉ được gọi trong build phase (source assert điều này), nên dependent bị đánh dấu dirty ngay trong <code>buildScope</code> đang chạy và được build trong cùng vòng.</p>
+
+<p><strong>State.didChangeDependencies chạy muộn có chủ đích.</strong> <code>StatefulElement.didChangeDependencies()</code> chỉ bật cờ <code>_didChangeDependencies</code>; <code>performRebuild</code> thấy cờ mới gọi <code>state.didChangeDependencies()</code> ngay trước <code>build</code>. Source giải thích: dependent có thể đã rời cây trong cùng frame, khi đó không cần gọi cho một <code>State</code> sẽ không build nữa.</p>
+
+<p><strong>Phụ thuộc chỉ thêm, không tự gỡ.</strong> Không có bước nào xoá một phụ thuộc khi <code>build</code> lần sau không còn gọi <code>of()</code>. Phụ thuộc chỉ bị gỡ khi element bị <code>deactivate</code> (<code>_ensureDeactivated</code> gọi <code>removeDependent</code> trên từng <code>InheritedElement</code>), và tập <code>_dependencies</code> được làm sạch khi element được <code>activate</code> lại. Tài liệu API nói rõ: dependent sẽ build lại theo <code>InheritedWidget</code> "cho tới lần kế tiếp widget đó hoặc một tổ tiên của nó bị di chuyển". Hệ quả thực tế: một widget gọi <code>Theme.of(context)</code> trong một nhánh <code>if</code> dù chỉ một lần thì từ đó vẫn build lại mỗi khi theme đổi.</p>
+
+<p><strong>Directionality đánh đổi theo hướng ngược lại.</strong> Hầu như mọi <code>Text</code> phụ thuộc <code>Directionality</code>, nhưng giá trị này gần như không đổi. Từ Flutter 3.3 (PR #102336), <code>Directionality</code> dùng <code>_UbiquitousInheritedElement</code>: không ghi gì vào <code>_dependents</code>, và khi cần báo thì duyệt toàn bộ cây con để tìm element có <code>doesDependOnInheritedElement(this)</code>. Build nhanh hơn, cập nhật chậm hơn nhưng hiếm khi xảy ra: <code>_dependents</code> không miễn phí, và framework chọn cấu trúc theo tần suất đọc/ghi thực tế.</p>
+
+<h2>Ví dụ thực tế</h2>
+
+<h3>Ví dụ: scope đăng nhập cho toàn app</h3>
+
+<p><strong>Bài toán</strong>: cả app cần biết người dùng đã đăng nhập chưa, và nhiều nơi cần <strong>gọi hành động</strong> đăng nhập/đăng xuất. Chỉ widget hiển thị trạng thái mới được build lại khi trạng thái đổi.</p>
+
+<p>Thiết kế: trạng thái là <code>sealed class AuthState</code> immutable (xem <a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>); <code>AuthController extends ValueNotifier&lt;AuthState&gt;</code> sở hữu logic; <code>AuthScope extends InheritedNotifier&lt;AuthController&gt;</code> phân phối, với <code>stateOf</code> <strong>đăng ký phụ thuộc</strong> để vẽ UI và <code>controllerOf</code> <strong>không đăng ký</strong> để gọi hành động.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li><code>_AppState</code> tạo <code>AuthController</code> và đặt <code>AuthScope</code> bao ngoài <code>MaterialApp</code>.</li>
+  <li><code>AuthGate</code> gọi <code>AuthScope.stateOf(context)</code> trong <code>build</code>, trở thành dependent.</li>
+  <li>Người dùng bấm "Đăng nhập": <code>SignInButton</code> lấy controller bằng <code>controllerOf</code> (không phụ thuộc) và gọi <code>signIn</code>.</li>
+  <li><code>signIn</code> hoàn tất, gán <code>value = SignedIn(...)</code>; <code>ValueNotifier</code> gọi listener.</li>
+  <li><code>AuthScope</code> element đánh dấu chính nó dirty; frame sau <code>notifyClients</code>.</li>
+  <li><code>AuthGate</code> build lại, <code>switch</code> trên <code>AuthState</code> trả về <code>HomePage</code>.</li>
+</ol>
+
+<div class="mermaid">
+flowchart LR
+    A["(1) _AppState tạo AuthController"] --&gt; B["AuthScope bọc MaterialApp"]
+    B --&gt; C["(2) AuthGate gọi stateOf, là dependent"]
+    B --&gt; D["(3) SignInButton gọi controllerOf, không phụ thuộc"]
+    D --&gt; E["(4) signIn xong, value = SignedIn"]
+    E --&gt; F["(5) AuthScope notifyClients"]
+    F --&gt; C
+    C --&gt; G["(6) AuthGate build lại, hiện HomePage"]
+</div>
+
+<pre data-lang="dart"><code>// lib/auth/auth_state.dart
+sealed class AuthState {
+  const AuthState();
+}
+
+final class SignedOut extends AuthState {
+  const SignedOut();
+}
+
+final class SignedIn extends AuthState {
+  const SignedIn({required this.userId, required this.displayName});
+
+  final String userId;
+  final String displayName;
+}
+
+// lib/auth/auth_controller.dart
+import 'package:flutter/foundation.dart'; // ValueNotifier; các file widget bên dưới import material_ui
+
+class AuthController extends ValueNotifier&lt;AuthState&gt; {
+  AuthController(this._api) : super(const SignedOut());
+
+  final AuthApi _api;
+
+  Future&lt;void&gt; signIn(String email, String password) async {
+    final user = await _api.signIn(email: email, password: password);
+    value = SignedIn(userId: user.id, displayName: user.name); // (4)
+  }
+
+  Future&lt;void&gt; signOut() async {
+    await _api.signOut();
+    value = const SignedOut();
+  }
+}
+
+// lib/auth/auth_scope.dart
+class AuthScope extends InheritedNotifier&lt;AuthController&gt; {
+  const AuthScope({super.key, required AuthController controller, required super.child})
+      : super(notifier: controller);
+
+  // (2) Dùng trong build: đăng ký phụ thuộc, build lại khi trạng thái đổi.
+  static AuthState stateOf(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType&lt;AuthScope&gt;();
+    assert(scope != null, 'Thiếu AuthScope. Hãy bọc AuthScope ngoài MaterialApp.');
+    return scope!.notifier!.value;
+  }
+
+  // (3) Dùng trong callback: không đăng ký phụ thuộc.
+  static AuthController controllerOf(BuildContext context) {
+    final scope = context.getInheritedWidgetOfExactType&lt;AuthScope&gt;();
+    assert(scope != null, 'Thiếu AuthScope. Hãy bọc AuthScope ngoài MaterialApp.');
+    return scope!.notifier!;
+  }
+}
+
+// lib/main.dart
+void main() =&gt; runApp(App(authApi: HttpAuthApi()));
+
+class App extends StatefulWidget {
+  const App({super.key, required this.authApi});
+
+  final AuthApi authApi;
+
+  @override
+  State&lt;App&gt; createState() =&gt; _AppState();
+}
+
+class _AppState extends State&lt;App&gt; {
+  late final AuthController _auth = AuthController(widget.authApi); // (1)
+
+  @override
+  void dispose() {
+    _auth.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // (1) Bọc ngoài MaterialApp để route nào cũng thấy AuthScope.
+    return AuthScope(
+      controller: _auth,
+      child: const MaterialApp(home: AuthGate()),
+    );
+  }
+}
+
+// lib/auth/auth_gate.dart
+class AuthGate extends StatelessWidget {
+  const AuthGate({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // (2) (6)
+    return switch (AuthScope.stateOf(context)) {
+      SignedIn(:final displayName) =&gt; HomePage(greeting: 'Xin chào, $displayName'),
+      SignedOut() =&gt; const SignInPage(),
+    };
+  }
+}
+
+// lib/auth/sign_in_button.dart
+class SignInButton extends StatelessWidget {
+  const SignInButton({super.key, required this.email, required this.password});
+
+  final TextEditingController email;
+  final TextEditingController password;
+
+  @override
+  Widget build(BuildContext context) {
+    return FilledButton(
+      onPressed: () async {
+        final auth = AuthScope.controllerOf(context); // (3) lấy trước await
+        try {
+          await auth.signIn(email.text, password.text);
+        } on AuthException catch (e) {
+          if (!context.mounted) return; // widget có thể đã rời cây sau await
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+        }
+      },
+      child: const Text('Đăng nhập'),
+    );
+  }
+}</code></pre>
+
+<p><strong>Kết quả</strong>: đăng nhập thành công thì <code>AuthGate</code> chuyển sang <code>HomePage</code> ngay frame kế tiếp; <code>SignInButton</code> không build lại vì không phải dependent. Đăng xuất từ bất kỳ màn hình nào (<code>AuthScope.controllerOf(context).signOut()</code>) đưa app về <code>SignInPage</code>. Ở app thật, việc chuyển màn hình theo trạng thái đăng nhập thường giao cho redirect của router (8.1.1 GoRouter and Navigator 2.0, chưa có bài); scope vẫn giữ vai trò như trên.</p>
+
+<p>Cặp <code>stateOf</code>/<code>controllerOf</code> chính là ý tưởng của <code>context.watch&lt;T&gt;()</code>/<code>context.read&lt;T&gt;()</code> trong Provider: <code>watch</code> đăng ký phụ thuộc, <code>read</code> thì không. Hiểu điểm này thì Provider ở 4.2.1 Provider (chưa có bài) chỉ còn là cú pháp gọn hơn.</p>
+
+<h3>Ví dụ: inject repository không bao giờ đổi</h3>
+
+<p>App cần đưa <code>OrderRepository</code>, <code>AnalyticsService</code> xuống các màn hình mà không dùng biến global (để test có thể thay bằng bản giả). Một <code>InheritedWidget</code> giữ các object này với <code>updateShouldNotify</code> trả về <code>false</code>, đọc bằng <code>getInheritedWidgetOfExactType</code> vì không cần build lại. Trong widget test (11.1.2 Widget Testing, chưa có bài), chỉ cần bọc widget cần test trong scope chứa bản giả.</p>
+
+<h3>Ví dụ: scope theo luồng nhiều màn hình</h3>
+
+<p>Luồng checkout gồm ba màn hình (địa chỉ, thanh toán, xác nhận) dùng chung một giỏ hàng tạm. Đặt scope ở <code>CheckoutPage</code> đầu tiên rồi <code>Navigator.push</code> màn hình thứ hai thì màn hình thứ hai <strong>không</strong> thấy scope: các route nằm cạnh nhau dưới <code>Navigator</code>, không lồng nhau. Hai cách đúng: đặt scope phía trên <code>Navigator</code> của luồng (một <code>Navigator</code> lồng chỉ cho checkout), hoặc bọc scope quanh widget của route mới khi push (<code>MaterialPageRoute(builder: (_) =&gt; CheckoutScope(order: order, child: const PaymentPage()))</code>).</p>
+
+<h2>So sánh với các cách tiếp cận khác</h2>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Cách</th>
+      <th style="padding:8px 12px;text-align:left;">Ai rebuild khi giá trị đổi</th>
+      <th style="padding:8px 12px;text-align:left;">Phù hợp</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Truyền qua constructor</td>
+      <td style="padding:8px 12px;">Cả chuỗi từ widget giữ state trở xuống (trừ nhánh <code>const</code>)</td>
+      <td style="padding:8px 12px;">Dữ liệu chỉ đi 1–2 tầng</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>InheritedWidget</code> + <code>setState</code> tổ tiên</td>
+      <td style="padding:8px 12px;">Chỉ dependent (nếu <code>child</code> được giữ nguyên instance)</td>
+      <td style="padding:8px 12px;">Dữ liệu môi trường đổi không thường xuyên</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>InheritedNotifier</code></td>
+      <td style="padding:8px 12px;">Chỉ dependent; tổ tiên không build lại</td>
+      <td style="padding:8px 12px;">Dữ liệu nằm trong một <code>Listenable</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>InheritedModel</code></td>
+      <td style="padding:8px 12px;">Chỉ dependent có aspect bị đổi</td>
+      <td style="padding:8px 12px;">Object lớn, nhiều phần đổi độc lập</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Provider (4.2.1, chưa có bài)</td>
+      <td style="padding:8px 12px;">Như <code>InheritedWidget</code>, thêm <code>select</code> theo phần</td>
+      <td style="padding:8px 12px;">Phần lớn app; bọc <code>InheritedWidget</code> sẵn, quản lý <code>dispose</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Riverpod (4.2.2, chưa có bài)</td>
+      <td style="padding:8px 12px;">Widget đang <code>watch</code> provider đó</td>
+      <td style="padding:8px 12px;">State không phụ thuộc vị trí trong cây</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Provider (package <code>provider</code> 6.x) xây trực tiếp trên cơ chế này: <code>InheritedProvider</code> build ra một <code>InheritedWidget</code> private (<code>_InheritedProviderScope</code>) với <code>InheritedElement</code> tự viết; element đó giữ object, gọi <code>dispose</code> khi bị gỡ, và override <code>updateDependencies</code>/<code>notifyDependent</code> để <code>select</code> chỉ báo dependent có phần được chọn đổi, cùng ý tưởng với aspect của <code>InheritedModel</code>. Riverpod (<code>flutter_riverpod</code> 3.x) chỉ dùng <code>InheritedWidget</code> để đưa <code>ProviderContainer</code> xuống cây (<code>ProviderScope</code> → <code>UncontrolledProviderScope</code> → một <code>InheritedWidget</code> private); widget <code>Consumer</code>/<code>ConsumerWidget</code> tự <code>listen</code> provider trên container và gọi <code>markNeedsBuild</code> khi giá trị đổi, nên việc báo thay đổi không đi qua <code>notifyClients</code> và state của Riverpod không gắn vào vị trí trong cây.</p>
+
+<p><strong>So với <code>CompositionLocal</code> của Jetpack Compose</strong> (Android 9.4.2 <a href="../../../../knowledge/android/docs/jetpack_compose_ui/theming/custom_theme.md" target="_blank" rel="noopener">Custom Theme (Dimens, Factories, Data)</a>):</p>
+
+<ul>
+  <li>Giống nhau: truyền giá trị ngầm theo nhánh cây, provider gần nhất thắng, và là cơ chế đứng sau theme (<code>MaterialTheme.colorScheme</code> ↔ <code>Theme.of(context).colorScheme</code>).</li>
+  <li><code>compositionLocalOf</code> gần với <code>dependOnInheritedWidgetOfExactType</code>: chỉ nơi đọc <code>.current</code> bị recompose. <code>staticCompositionLocalOf</code> không theo dõi nơi đọc mà recompose toàn bộ nội dung bên trong provider; Flutter không có biến thể tương đương.</li>
+  <li>Khác nhau: Compose định danh bằng một <strong>object key</strong> có giá trị mặc định và so sánh bằng policy của <code>State</code>; Flutter định danh bằng <strong>kiểu</strong> của widget, không có mặc định (thiếu scope là <code>null</code> hoặc assert), và giao việc so sánh cho <code>updateShouldNotify</code> do bạn viết.</li>
+</ul>
+
+<h2>Khi nào nên và không nên dùng</h2>
+
+<p><strong>Nên dùng</strong> <code>InheritedWidget</code> (hoặc biến thể) khi:</p>
+
+<ul>
+  <li>Dữ liệu mang tính <strong>môi trường</strong> cho cả một nhánh: theme riêng, cấu hình tenant/brand, đơn vị tiền, người dùng hiện tại, quyền truy cập.</li>
+  <li>Nhiều widget ở <strong>nhiều tầng khác nhau</strong> cần đọc, và tầng giữa không quan tâm.</li>
+  <li>Cần <strong>ghi đè cho một nhánh</strong> (xem trước giao diện, một khu vực dùng theme tối).</li>
+  <li>Bạn viết package/widget có thể tái sử dụng và không muốn ép người dùng chọn thư viện state management.</li>
+</ul>
+
+<p><strong>Không nên dùng</strong> khi:</p>
+
+<ul>
+  <li>Dữ liệu chỉ đi qua 1–2 tầng: tham số constructor rõ ràng hơn và dễ đọc khi review.</li>
+  <li>Dữ liệu đổi <strong>liên tục</strong> (vị trí cuộn, tiến trình animation từng frame) và có nhiều dependent: dùng <code>ValueListenableBuilder</code>/<code>AnimatedBuilder</code> đặt sát chỗ cần vẽ, hoặc cơ chế animation ở 9.1.x (chưa có bài).</li>
+  <li>State nghiệp vụ phức tạp (nhiều nguồn, phụ thuộc lẫn nhau, cần cache): dùng giải pháp ở Session 04, vốn đóng gói sẵn những việc tự viết <code>InheritedWidget</code> phải làm tay.</li>
+  <li>Cần đọc giá trị <strong>bên ngoài cây widget</strong> (repository, isolate): <code>InheritedWidget</code> chỉ tra được qua <code>BuildContext</code>.</li>
+</ul>
+
+<h2>Sai lầm thường gặp</h2>
+
+<p><strong>1. Gọi <code>of(context)</code> trong <code>initState</code>.</strong> Assert "was called before initState() completed". Chuyển sang <code>build</code>, hoặc sang <code>didChangeDependencies</code> nếu cần chạy một việc tốn kém (ví dụ tải dữ liệu theo locale) mỗi khi giá trị đổi:</p>
+
+<pre data-lang="dart"><code>@override
+void didChangeDependencies() {
+  super.didChangeDependencies();
+  final locale = Localizations.localeOf(context);
+  if (locale != _loadedLocale) {
+    _loadedLocale = locale;
+    _loadCategories(locale); // chỉ chạy lại khi locale thật sự đổi
+  }
+}</code></pre>
+
+<p><strong>2. <code>context</code> nằm phía trên scope.</strong> Assert "không tìm thấy" dù scope nằm ngay trong code của <code>build</code>; cũng là nguyên nhân của lỗi <code>Scaffold.of() called with a context that does not contain a Scaffold</code>. Sửa bằng <code>Builder</code> hoặc tách widget con (phần 9).</p>
+
+<p><strong>3. Đặt scope trong một route rồi đọc ở route được push sau.</strong> Route mới nằm cạnh, không nằm dưới route cũ; xem ví dụ "scope theo luồng nhiều màn hình" ở trên.</p>
+
+<p><strong>4. Sửa object mutable tại chỗ rồi <code>setState</code>.</strong></p>
+
+<pre data-lang="dart"><code>// Sai: _cart là cùng một object, widget cũ và mới cùng trỏ vào nó.
+setState(() =&gt; _cart.items.add(item));
+// updateShouldNotify: cart != oldWidget.cart  → false, không dependent nào được báo.</code></pre>
+
+<p>Giỏ hàng trên header không cập nhật dù dữ liệu đã đổi. Sửa: tạo object mới (<code>_cart = _cart.copyWith(items: [..._cart.items, item])</code>), hoặc chuyển sang <code>InheritedNotifier</code> để notifier tự phát tín hiệu.</p>
+
+<p><strong>5. <code>updateShouldNotify</code> luôn đúng vì dữ liệu là object mới mỗi lần build.</strong> Ví dụ <code>CurrencyScope(config: CurrencyConfig(currency: _currency), ...)</code> với <code>CurrencyConfig</code> không override <code>==</code>: mọi lần tổ tiên build đều làm mọi dependent build lại. Override <code>==</code>/<code>hashCode</code>, dùng record, hoặc so sánh từng field.</p>
+
+<p><strong>6. Đọc <code>MediaQuery.of(context).size</code> thay cho <code>MediaQuery.sizeOf(context)</code>.</strong> Widget build lại theo mọi thay đổi của <code>MediaQueryData</code> (phần 7). Thay bằng các hàm <code>xxxOf</code> theo aspect.</p>
+
+<p><strong>7. Tạo object có vòng đời (controller, notifier) ngay trong <code>build</code> rồi đưa vào scope.</strong> Mỗi lần build tạo notifier mới, <code>InheritedNotifier</code> thấy <code>notifier</code> khác và báo hết dependent, còn notifier cũ không được <code>dispose</code>. Tạo trong <code>State</code> (field hoặc <code>initState</code>) và <code>dispose</code> trong <code>dispose</code>, như <code>_AppState</code> ở phần Ví dụ thực tế.</p>
+
+<h2>Lịch sử phát triển</h2>
+
+<ul>
+  <li><strong>Trước Flutter 1.0</strong>: <code>InheritedWidget</code> có từ những phiên bản đầu của framework, với API tra cứu <code>context.inheritFromWidgetOfExactType(Type)</code> nhận <code>Type</code> làm tham số và trả về <code>InheritedWidget</code> cần ép kiểu.</li>
+  <li><strong>2018</strong>: thêm <code>InheritedModel</code> (PR #19739, 9/2018) để báo theo aspect, và <code>InheritedNotifier</code> (PR #23393, 10/2018) để nối <code>Listenable</code> vào cơ chế notify, hai nhu cầu lặp lại nhiều và tự cài đặt dễ sai.</li>
+  <li><strong>Cuối 2019</strong> (PR #44189): API chuyển sang generic <code>dependOnInheritedWidgetOfExactType&lt;T&gt;()</code>, <code>dependOnInheritedElement</code>, <code>getElementForInheritedWidgetOfExactType&lt;T&gt;()</code>. Generic cho kiểu trả về đúng mà không cần ép kiểu, và tên mới nói rõ việc <strong>tạo phụ thuộc</strong>, điều mà tên cũ "inheritFrom" che mất. Các API <code>inheritFrom...</code> bị deprecate, rồi bị xoá ở <strong>Flutter 2.0</strong> (3/2021, PR #69620, kèm <code>dart fix</code> để tự chuyển code).</li>
+  <li><strong>Flutter 3.3</strong> (8/2022): <code>Directionality</code> bỏ theo dõi dependent (PR #102336) để tăng tốc build, vì gần như mọi <code>Text</code> phụ thuộc nó mà nó hiếm khi đổi.</li>
+  <li><strong>Flutter 3.7</strong> (1/2023): map <code>_inheritedElements</code> chuyển sang <code>PersistentHashMap</code> (PR #107068), loại bỏ chi phí sao chép map theo bậc hai.</li>
+  <li><strong>Flutter 3.10</strong> (5/2023): <code>MediaQuery</code> trở thành <code>InheritedModel</code> với các hàm <code>sizeOf</code>, <code>paddingOf</code>, <code>viewInsetsOf</code>… (PR #114459), và <code>BuildContext</code> có thêm <code>getInheritedWidgetOfExactType</code> (PR #121276). Cả hai cùng hướng tới một mục tiêu: giảm rebuild bằng cách để widget nói chính xác nó phụ thuộc vào cái gì, hoặc không phụ thuộc.</li>
+</ul>
+
+<h2>Kết nối hệ thống</h2>
+
+<p><strong>Tiên quyết:</strong></p>
+
+<ul>
+  <li><a href="stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>: <code>BuildContext</code> là <code>Element</code>, <code>setState</code> và dirty list, lifecycle <code>State</code> (<code>initState</code>, <code>didChangeDependencies</code>, <code>dispose</code>), <code>mounted</code>.</li>
+</ul>
+
+<p><strong>Liên quan:</strong></p>
+
+<ul>
+  <li><a href="responsive_adaptive_layout.md" target="_blank" rel="noopener">3.1.3 Responsive and Adaptive Layout</a>: dùng <code>MediaQuery.sizeOf</code>, <code>LayoutBuilder</code> cho bố cục theo kích thước.</li>
+  <li><a href="../styling/material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>: <code>Theme</code>, <code>ThemeData</code>, <code>ThemeExtension</code>, ghi đè theme cục bộ.</li>
+  <li><a href="../styling/localization_i18n.md" target="_blank" rel="noopener">3.2.3 Localization and Internationalization</a>: <code>Localizations</code> và <code>AppLocalizations.of(context)</code>.</li>
+  <li><a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>: <code>==</code>/<code>hashCode</code> và immutability, quyết định <code>updateShouldNotify</code> đúng hay sai.</li>
+  <li>Android 9.4.2 <a href="../../../../knowledge/android/docs/jetpack_compose_ui/theming/custom_theme.md" target="_blank" rel="noopener">Custom Theme (Dimens, Factories, Data)</a>: <code>CompositionLocal</code> trong Compose.</li>
+</ul>
+
+<p><strong>Học tiếp:</strong></p>
+
+<ul>
+  <li>4.1.1 ChangeNotifier and ValueNotifier (chưa có bài): <code>Listenable</code> dùng với <code>InheritedNotifier</code>.</li>
+  <li>4.2.1 Provider (chưa có bài) và 4.2.2 Riverpod (chưa có bài): giải pháp state management xây trên (hoặc đi qua) cơ chế này.</li>
+  <li>10.1.1 Three Trees (chưa có bài): cây Element, <code>mount</code>/<code>activate</code>/<code>deactivate</code>, nơi <code>_inheritedElements</code> được dựng.</li>
+  <li>10.2.2 Build Cost Optimization and Const (chưa có bài): đo và giảm rebuild.</li>
+</ul>
+
+<h2>Developer Curiosity Checklist</h2>
+
+<ul>
+  <li>Vì sao tra cứu <code>Theme.of(context)</code> không phải đi ngược lên từng tầng cây, còn <code>Navigator.of(context)</code> thì có?</li>
+  <li><code>updateShouldNotify</code> được gọi trên widget cũ hay mới, và nếu nó trả về <code>false</code> thì chuyện gì không xảy ra?</li>
+  <li>Trong luồng notify, vì sao <code>ProductCard</code> không build lại dù <code>CurrencyScope</code> (cha của nó) vừa build lại?</li>
+  <li>Viết <code>InheritedNotifier</code> mà tạo <code>ValueNotifier</code> mới trong <code>build</code> thì hậu quả là gì?</li>
+</ul>
+
+<h2>Tham khảo</h2>
+
+<ul>
+  <li><a href="https://api.flutter.dev/flutter/widgets/InheritedWidget-class.html" target="_blank" rel="noopener">InheritedWidget class</a>: quy ước <code>of</code>/<code>maybeOf</code>, ví dụ <code>FrogColor</code>, lỗi context phía trên scope.</li>
+  <li><a href="https://api.flutter.dev/flutter/widgets/BuildContext/dependOnInheritedWidgetOfExactType.html" target="_blank" rel="noopener">BuildContext.dependOnInheritedWidgetOfExactType</a>, <a href="https://api.flutter.dev/flutter/widgets/BuildContext/getInheritedWidgetOfExactType.html" target="_blank" rel="noopener">BuildContext.getInheritedWidgetOfExactType</a>.</li>
+  <li><a href="https://api.flutter.dev/flutter/widgets/InheritedNotifier-class.html" target="_blank" rel="noopener">InheritedNotifier class</a>, <a href="https://api.flutter.dev/flutter/widgets/InheritedModel-class.html" target="_blank" rel="noopener">InheritedModel class</a>, <a href="https://api.flutter.dev/flutter/widgets/MediaQuery/sizeOf.html" target="_blank" rel="noopener">MediaQuery.sizeOf</a>.</li>
+  <li>Source framework (Flutter 3.50): <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/lib/src/widgets/framework.dart" target="_blank" rel="noopener">framework.dart</a> (<code>Element._updateInheritance</code>, <code>dependOnInheritedElement</code>, <code>ProxyElement.update</code>, <code>InheritedElement.updated</code>/<code>notifyClients</code>, <code>StatefulElement.performRebuild</code>), <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/lib/src/widgets/inherited_model.dart" target="_blank" rel="noopener">inherited_model.dart</a>, <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/lib/src/widgets/inherited_notifier.dart" target="_blank" rel="noopener">inherited_notifier.dart</a>, <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/lib/src/widgets/media_query.dart" target="_blank" rel="noopener">media_query.dart</a>, <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/lib/src/widgets/basic.dart" target="_blank" rel="noopener">basic.dart</a> (<code>_UbiquitousInheritedElement</code>).</li>
+  <li>Sample chính thức trong <code>examples/api</code>: <a href="https://github.com/flutter/flutter/blob/master/examples/api/lib/widgets/inherited_model/inherited_model.0.dart" target="_blank" rel="noopener">inherited_model.0.dart</a>, <a href="https://github.com/flutter/flutter/blob/master/examples/api/lib/widgets/inherited_notifier/inherited_notifier.0.dart" target="_blank" rel="noopener">inherited_notifier.0.dart</a>.</li>
+  <li><a href="https://docs.flutter.dev/data-and-backend/state-mgmt/simple" target="_blank" rel="noopener">Simple app state management</a>: vị trí của <code>InheritedWidget</code>, <code>InheritedNotifier</code>, <code>InheritedModel</code> so với <code>provider</code>.</li>
+  <li><a href="https://docs.flutter.dev/release/release-notes/release-notes-3.10.0" target="_blank" rel="noopener">Flutter 3.10.0 release notes</a>: "MediaQuery as InheritedModel" (#114459), "Add getInheritedWidgetOfExactType to BuildContext" (#121276).</li>
+  <li>Pull request: <a href="https://github.com/flutter/flutter/pull/107068" target="_blank" rel="noopener">#107068</a> (PersistentHashMap), <a href="https://github.com/flutter/flutter/pull/102336" target="_blank" rel="noopener">#102336</a> (Directionality), <a href="https://github.com/flutter/flutter/pull/44189" target="_blank" rel="noopener">#44189</a> (đổi sang dependOn generic), <a href="https://github.com/flutter/flutter/pull/69620" target="_blank" rel="noopener">#69620</a> (xoá API inheritFrom).</li>
+  <li><a href="https://developer.android.com/develop/ui/compose/compositionlocal" target="_blank" rel="noopener">Locally scoped data with CompositionLocal</a>: đối chiếu với Compose.</li>
+</ul>
+    `
+  },
+  'flutter-responsive-adaptive-layout': {
+    title: 'Responsive and Adaptive Layout',
+    summary: 'Layout trong Flutter là một lượt đi qua cây render, trong đó constraints đi xuống, kích thước đi lên và cha đặt vị trí cho con. Responsive layout là điều chỉnh kích thước và cách xếp phần tử theo constraints được cấp; adaptive layout là chọn cấu trúc UI và cách tương tác hợp với không gian cửa sổ, thiết bị nhập và platform.',
+    status: 'published',
+    difficulty: 'intermediate',
+    estimatedReadingTime: '32 phút',
+    depth: 'deep-dive',
+    tags: ['flutter', 'session-03', 'layout', 'constraints', 'flex', 'responsive', 'adaptive', 'mediaquery', 'layoutbuilder', 'master-detail'],
+    domain: 'Flutter Development',
+    module: 'Session 03: Widgets & UI Foundations',
+    prerequisites: ['flutter.widgets.stateless_stateful', 'flutter.widgets.inherited_widget'],
+    related: ['flutter.styling.material_cupertino', 'flutter.dart.control_flow_patterns', 'flutter.styling.localization_i18n'],
+    learningOutcomes: [
+      'Giải thích được quy tắc "constraints go down, sizes go up, parent sets position" và dự đoán được kích thước của một widget từ loại BoxConstraints (tight, loose, unbounded) mà nó nhận.',
+      'Áp dụng được các widget layout cốt lõi (Padding, Align, SizedBox, ConstrainedBox, Container, Row/Column với Expanded/Flexible, Stack, Wrap, AspectRatio, FittedBox) để dựng bố cục đúng ý định.',
+      'Debug được các lỗi layout thường gặp như RenderFlex overflowed, viewport nhận chiều cao không giới hạn, Expanded đặt sai chỗ và TextField trong Row.',
+      'Phân biệt được responsive và adaptive, và biết khi nào dùng MediaQuery.sizeOf (quyết định cấp cửa sổ) hay LayoutBuilder (quyết định cấp component) với breakpoint theo window size class của Material.',
+      'Thiết kế được màn hình chuyển từ danh sách sang master-detail khi cửa sổ rộng, có xử lý SafeArea, text scaling, input chuột và bàn phím, foldable.'
+    ],
+    knowledgeGap: 'Không hiểu constraints khiến developer đặt width: 100 rồi ngạc nhiên khi widget phủ cả màn hình, rải SizedBox và shrinkWrap khắp nơi để "chữa" lỗi overflow, và để chữ tràn khỏi màn hình mà bản release không báo gì khi người dùng phóng cỡ chữ. Không phân biệt responsive và adaptive dẫn tới logic "isTablet" theo loại thiết bị, vỡ giao diện khi chia đôi màn hình hoặc mở foldable, khoá dọc màn hình làm app bị letterbox trên tablet, và màn master-detail mất mục đang chọn khi xoay máy.',
+    updatedAt: '2026-11-17',
+    readTime: '32 phút',
+    content: `
+<h2>Vấn đề cần giải quyết</h2>
+
+<p>Cùng một codebase Flutter chạy trên điện thoại rộng 360 logical pixel, tablet 1280, foldable lúc gập lúc mở, cửa sổ desktop bị kéo giãn liên tục và trình duyệt; người dùng còn phóng cỡ chữ lên 200%, xoay máy, chia đôi màn hình. Giao diện phải đúng trong mọi trường hợp mà không viết lại màn hình cho từng thiết bị.</p>
+
+<p>Muốn vậy, trước hết phải hiểu Flutter <strong>quyết định kích thước và vị trí</strong> của widget thế nào. Developer đến từ XML hay Compose thường gặp những tình huống "vô lý" ngay tuần đầu:</p>
+
+<pre data-lang="dart"><code>// Mong muốn: một dòng giao dịch gồm icon, tên giao dịch và số tiền.
+Row(
+  children: [
+    const Icon(Icons.shopping_bag),
+    Text(transaction.title), // tên dài -&gt; sọc vàng đen bên phải
+    Text(transaction.amount),
+  ],
+)</code></pre>
+
+<p>Trên máy dev tên ngắn nên mọi thứ ổn. Với tên dài, debug build hiện dải sọc vàng đen và log <code>A RenderFlex overflowed by 42 pixels on the right.</code>; bản release không sọc, không log, số tiền <strong>bị đẩy ra ngoài mép màn hình</strong> mà không ai biết. Tương tự, <code>Container(width: 100)</code> đặt thẳng dưới gốc app vẫn phủ kín màn hình, còn <code>ListView</code> trong <code>Column</code> làm app báo <code>Vertical viewport was given unbounded height.</code></p>
+
+<p>Tầng thứ hai là <strong>thích ứng</strong>: trên tablet, một cột danh sách rộng 1280 pixel trống trải và khó đọc. App cần biết khi nào hiện hai pane, khi nào chuyển thanh điều hướng sang bên cạnh, dựa trên <strong>không gian cửa sổ</strong> chứ không phải "đây là tablet".</p>
+
+<h2>Sau khi học xong</h2>
+
+<ul>
+  <li>Giải thích được quy tắc "constraints go down, sizes go up, parent sets position" và dự đoán được kích thước của một widget từ loại BoxConstraints (tight, loose, unbounded) mà nó nhận.</li>
+  <li>Áp dụng được các widget layout cốt lõi (Padding, Align, SizedBox, ConstrainedBox, Container, Row/Column với Expanded/Flexible, Stack, Wrap, AspectRatio, FittedBox) để dựng bố cục đúng ý định.</li>
+  <li>Debug được các lỗi layout thường gặp như RenderFlex overflowed, viewport nhận chiều cao không giới hạn, Expanded đặt sai chỗ và TextField trong Row.</li>
+  <li>Phân biệt được responsive và adaptive, và biết khi nào dùng MediaQuery.sizeOf (quyết định cấp cửa sổ) hay LayoutBuilder (quyết định cấp component) với breakpoint theo window size class của Material.</li>
+  <li>Thiết kế được màn hình chuyển từ danh sách sang master-detail khi cửa sổ rộng, có xử lý SafeArea, text scaling, input chuột và bàn phím, foldable.</li>
+</ul>
+
+<h2>Responsive và adaptive layout là gì?</h2>
+
+<p><strong>Layout</strong> trong Flutter là một lượt đi qua cây render, trong đó mỗi node nhận <strong>constraints</strong> (giới hạn kích thước) từ cha, tự chọn kích thước trong giới hạn đó và báo lên, còn <strong>cha đặt vị trí</strong> cho con. Trên nền đó, <strong>responsive layout</strong> là điều chỉnh kích thước và cách xếp phần tử theo constraints được cấp, còn <strong>adaptive layout</strong> là chọn cấu trúc UI và cách tương tác hợp với không gian cửa sổ, thiết bị nhập và platform.</p>
+
+<p><strong>Mental model: cha giao khung, con chọn cỡ, cha đặt chỗ</strong>, docs Flutter gọi là quy tắc "Constraints go down. Sizes go up. Parent sets position." Cha nói "con được rộng từ 0 đến 358, cao tuỳ ý"; con trả lời "con rộng 120, cao 40", bắt buộc nằm trong khung; vị trí của con do cha quyết. Responsive là con chọn cỡ và cách xếp tuỳ theo khung; adaptive là khi khung đủ lớn thì dựng hẳn một bố cục khác.</p>
+
+<h2>Cách hoạt động</h2>
+
+<h3>1. Quy tắc nền: constraints xuống, kích thước lên, cha đặt vị trí</h3>
+
+<p>Widget chỉ là cấu hình (xem <a href="stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>); việc đo và đặt do <strong>RenderObject</strong> làm, phần lớn là <code>RenderBox</code>. Trong phase layout của mỗi frame, mỗi <code>RenderBox</code>:</p>
+
+<ol>
+  <li>Nhận constraints từ cha.</li>
+  <li>Với từng con: tính constraints cho con, gọi con layout, nhận lại kích thước của con.</li>
+  <li>Chọn kích thước của chính mình, <strong>trong</strong> constraints đã nhận.</li>
+  <li>Đặt vị trí từng con (offset so với góc trên trái của mình).</li>
+</ol>
+
+<p>Hệ quả: widget <strong>không có kích thước tuỳ ý</strong> (<code>width: 100</code> chỉ là mong muốn; khung chặt 390×844 thì con buộc 390×844), <strong>không biết vị trí</strong> của mình, và kích thước của nó phụ thuộc cả cây chứ không nhìn riêng một widget mà biết được. Mỗi con thường chỉ được layout <strong>một lần</strong> mỗi frame (one pass), nên lồng <code>Row</code>, <code>Column</code> sâu không chậm theo cấp số nhân như View system, nơi <code>RelativeLayout</code> hay <code>LinearLayout</code> có weight đo con hai lần. Compose dùng cùng mô hình (xem <a href="../../../../knowledge/android/docs/jetpack_compose_ui/layout_and_view.md" target="_blank" rel="noopener">Layout and View</a> bên Android).</p>
+
+<h4>Ví dụ: ô 100×100 trên màn hình chào lại phủ cả màn hình</h4>
+
+<p><strong>Bài toán:</strong> muốn một ô vuông 100×100 ở giữa màn hình chào. <code>Container(width: 100, height: 100)</code> làm widget gốc thì phủ kín cửa sổ; bọc trong <code>Center</code> thì đúng 100×100.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>RenderView</code> ở gốc giao cho widget gốc constraints <strong>chặt</strong> bằng kích thước cửa sổ, ví dụ 390×844.</li>
+  <li>Nếu <code>Container</code> là con trực tiếp, yêu cầu 100×100 của nó không nới được khung chặt của cha, nên <code>Container</code> thành 390×844.</li>
+  <li>Có <code>Center</code> ở giữa thì <code>Center</code> nhận khung chặt và chọn 390×844 cho mình.</li>
+  <li><code>Center</code> giao cho con constraints <strong>lỏng</strong>: rộng 0–390, cao 0–844.</li>
+  <li><code>Container</code> chọn 100×100, nằm trong khung lỏng, và báo lên.</li>
+  <li><code>Center</code> đặt con ở offset (145, 372), tức chính giữa.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant V as RenderView
+    participant C as Center
+    participant B as Container
+    V-&gt;&gt;C: (1) constraints chặt 390x844
+    Note over B: (2) nếu không có Center, Container buộc thành 390x844
+    Note over C: (3) Center chọn 390x844
+    C-&gt;&gt;B: (4) constraints lỏng 0-390 x 0-844
+    B--&gt;&gt;C: (5) kích thước 100x100
+    Note over C: (6) đặt con ở offset 145, 372
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// main.dart
+import 'package:flutter/widgets.dart';
+
+void main() {
+  // (1) runApp gắn widget gốc vào RenderView với constraints chặt bằng cửa sổ.
+  // (2) Nếu viết runApp(Container(width: 100, ...)) thì Container phủ cả màn hình.
+  runApp(
+    // (3) Center nhận khung chặt, tự chọn kích thước bằng cửa sổ
+    // (4) và trao cho con khung lỏng.
+    Center(
+      child: Container(
+        width: 100, // (5) mong muốn 100x100 nằm trong khung lỏng nên được chấp nhận
+        height: 100,
+        color: const Color(0xFFE53935),
+      ),
+    ), // (6) Center đặt con vào giữa
+  );
+}</code></pre>
+
+<p><strong>Kết quả:</strong> có <code>Center</code>, ô đỏ 100×100 nằm giữa màn hình; bỏ <code>Center</code>, ô đỏ phủ toàn màn hình. Layout Explorer trong DevTools (2.2.2 DevTools and Debugging (chưa có bài)) hiện constraints mà <code>Container</code> nhận ở cả hai trường hợp.</p>
+
+<h3>2. BoxConstraints: tight, loose, unbounded</h3>
+
+<p><code>BoxConstraints</code> là bốn số <code>minWidth</code>, <code>maxWidth</code>, <code>minHeight</code>, <code>maxHeight</code>, tính bằng <strong>logical pixel</strong> (tương tự <code>dp</code> của Android); con phải chọn <code>Size</code> thoả <code>min ≤ size ≤ max</code> trên mỗi trục. Ba dạng cần thuộc:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Dạng</th>
+      <th style="padding:8px 12px;text-align:left;">Điều kiện</th>
+      <th style="padding:8px 12px;text-align:left;">Nơi thường gặp</th>
+      <th style="padding:8px 12px;text-align:left;">Con chọn được gì</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><strong>Tight</strong> (chặt)</td>
+      <td style="padding:8px 12px;"><code>min == max</code> trên trục đó</td>
+      <td style="padding:8px 12px;">Gốc app (<code>RenderView</code>), <code>SizedBox</code>, <code>SizedBox.expand</code>, con <code>Expanded</code> theo trục chính</td>
+      <td style="padding:8px 12px;">Đúng một kích thước</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><strong>Loose</strong> (lỏng)</td>
+      <td style="padding:8px 12px;"><code>min == 0</code>, <code>max</code> hữu hạn</td>
+      <td style="padding:8px 12px;"><code>Center</code>, <code>Align</code>, body của <code>Scaffold</code>, con không định vị của <code>Stack</code></td>
+      <td style="padding:8px 12px;">Từ 0 tới <code>max</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><strong>Unbounded</strong> (không giới hạn)</td>
+      <td style="padding:8px 12px;"><code>max == double.infinity</code></td>
+      <td style="padding:8px 12px;">Trục cuộn của <code>ListView</code>, <code>SingleChildScrollView</code>; trục chính của <code>Row</code>/<code>Column</code> khi đo con không flex; <code>UnconstrainedBox</code></td>
+      <td style="padding:8px 12px;">Bất kỳ, nhưng phải hữu hạn</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Hai trục độc lập: <code>ListView</code> dọc giao cho item chiều rộng <strong>chặt</strong> và chiều cao <strong>không giới hạn</strong>. API hay gặp: <code>BoxConstraints.tight(size)</code>, <code>tightFor(width: ...)</code>, <code>loose(size)</code>, <code>expand()</code>, <code>isTight</code>, <code>hasBoundedWidth</code>, <code>biggest</code>, <code>constrain(size)</code>.</p>
+
+<p>Constraints không giới hạn là nguồn của nhiều lỗi nhất, vì mỗi widget "to nhất có thể" xử lý <code>max = infinity</code> theo cách riêng: <code>Center</code>/<code>Align</code> chuyển sang co bằng con, <code>Container</code> không có con co về 0 (bên trong nó là <code>LimitedBox</code>), còn viewport như <code>ListView</code> theo trục cuộn không có phương án nào nên báo lỗi. Khung <strong>chặt</strong> vô hạn (<code>min = infinity</code>) thì luôn là lỗi, vì không kích thước hữu hạn nào thoả.</p>
+
+<p>So với View system: <code>MeasureSpec.EXACTLY</code> ứng với tight, <code>AT_MOST</code> với loose, <code>UNSPECIFIED</code> với unbounded; Flutter có thêm <code>min</code> riêng nên diễn đạt được "rộng ít nhất 70, nhiều nhất 150".</p>
+
+<p>Bốn widget chuyên "sửa khung":</p>
+
+<ul>
+  <li><code>ConstrainedBox</code> <strong>chỉ thêm</strong> ràng buộc (giao của khung cha và khung mình), không nới được khung chặt của cha; đó là lý do ví dụ trên bỏ qua <code>width: 100</code>.</li>
+  <li><code>LimitedBox</code> chỉ có tác dụng <strong>khi khung cha không giới hạn</strong>: cho widget "to nhất có thể" một kích thước mặc định trong <code>ListView</code> hay <code>Row</code>.</li>
+  <li><code>UnconstrainedBox</code> bỏ khung của cha cho con tự chọn; con to hơn chỗ thì báo overflow.</li>
+  <li><code>OverflowBox</code> giống <code>UnconstrainedBox</code> nhưng không báo overflow, dùng khi cố ý vẽ tràn.</li>
+</ul>
+
+<h3>3. Các widget layout cốt lõi</h3>
+
+<p>Bảng dưới tóm từng widget theo mental model: giao khung gì cho con, chọn cỡ gì cho mình.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Widget</th>
+      <th style="padding:8px 12px;text-align:left;">Khung giao cho con</th>
+      <th style="padding:8px 12px;text-align:left;">Kích thước của chính nó</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Padding</code></td>
+      <td style="padding:8px 12px;">Khung cha trừ phần đệm</td>
+      <td style="padding:8px 12px;">Con cộng phần đệm</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Align</code> / <code>Center</code></td>
+      <td style="padding:8px 12px;">Khung <strong>lỏng</strong></td>
+      <td style="padding:8px 12px;">To nhất có thể (nếu khung bị giới hạn); <code>widthFactor</code>/<code>heightFactor</code> để bằng bội số của con</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>SizedBox</code></td>
+      <td style="padding:8px 12px;">Khung <strong>chặt</strong> theo <code>width</code>/<code>height</code> đã đặt (kẹp trong khung cha; chiều không đặt thì giữ khung cha)</td>
+      <td style="padding:8px 12px;">Bằng <code>width</code>/<code>height</code>; <code>SizedBox.expand</code> lấy hết, <code>SizedBox.shrink</code> là 0</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ConstrainedBox</code></td>
+      <td style="padding:8px 12px;">Giao của khung cha và <code>constraints</code></td>
+      <td style="padding:8px 12px;">Bằng con</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>AspectRatio</code></td>
+      <td style="padding:8px 12px;">Khung chặt theo tỉ lệ, chọn chiều rộng lớn nhất có thể</td>
+      <td style="padding:8px 12px;">Theo tỉ lệ</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>FittedBox</code> (số lớn trên dashboard)</td>
+      <td style="padding:8px 12px;">Không giới hạn (con tự chọn cỡ tự nhiên, phải hữu hạn), rồi <strong>co giãn</strong> con khi vẽ theo <code>BoxFit</code></td>
+      <td style="padding:8px 12px;">Cỡ của con, kẹp vào khung cha mà giữ tỉ lệ</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Row</code> / <code>Column</code> (<code>Flex</code>)</td>
+      <td style="padding:8px 12px;">Xem mục 4</td>
+      <td style="padding:8px 12px;">Trục chính: hết chỗ (<code>MainAxisSize.max</code>) hoặc bằng tổng con (<code>min</code>)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Stack</code></td>
+      <td style="padding:8px 12px;">Con không định vị: khung lỏng (<code>StackFit.loose</code>); con <code>Positioned</code>: chặt theo chiều có đủ hai cạnh hoặc có <code>width</code>/<code>height</code>, không giới hạn ở chiều còn lại</td>
+      <td style="padding:8px 12px;">Bằng con không định vị lớn nhất (không có thì to nhất có thể)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Wrap</code> (tag, chip lọc)</td>
+      <td style="padding:8px 12px;">Trục chính tối đa bằng khung cha, trục phụ không giới hạn</td>
+      <td style="padding:8px 12px;">Co theo các dòng (run): rộng bằng run dài nhất, cao bằng tổng các run</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code>Container</code> là <strong>widget hợp thành</strong>: tuỳ tham số, bên trong nó là <code>Padding</code>, <code>ConstrainedBox</code>, <code>Align</code>, <code>DecoratedBox</code>…, nên hành vi thay đổi: không có con thì to nhất có thể; có con thì bằng con (cộng padding); có <code>alignment</code> thì to ra để căn con. Khi chỉ cần một việc, widget chuyên trách (<code>Padding</code>, <code>SizedBox</code>, <code>ColoredBox</code>) cho ý định rõ hơn.</p>
+
+<p><strong><code>Row</code> và <code>Column</code></strong> là hai hướng của <code>Flex</code>: <strong>trục chính</strong> (main axis) là hướng xếp con, <strong>trục phụ</strong> (cross axis) vuông góc với nó.</p>
+
+<ul>
+  <li><code>mainAxisAlignment</code> chia chỗ trống còn lại theo trục chính: <code>start</code>, <code>end</code>, <code>center</code>, <code>spaceBetween</code>, <code>spaceAround</code>, <code>spaceEvenly</code>.</li>
+  <li><code>crossAxisAlignment</code> căn con theo trục phụ: <code>start</code>, <code>center</code>, <code>end</code>, <code>stretch</code> (ép con bằng chiều trục phụ của Flex), <code>baseline</code> (cần <code>textBaseline</code>).</li>
+  <li><code>mainAxisSize</code>: <code>max</code> (mặc định) chiếm hết trục chính nếu khung giới hạn; <code>min</code> co lại bằng tổng con.</li>
+  <li><code>spacing</code> (từ Flutter 3.27) chèn khoảng cách cố định giữa các con, thay cho rải <code>SizedBox(width: 12)</code>.</li>
+</ul>
+
+<p><strong><code>Expanded</code>, <code>Flexible</code>, <code>Spacer</code></strong> là widget <strong>ParentData</strong>: không tự layout mà gắn <code>flex</code> và <code>fit</code> lên con để <code>Flex</code> cha đọc. <code>Expanded</code> chính là <code>Flexible(fit: FlexFit.tight)</code> (con buộc lấp đầy phần được chia); <code>Flexible</code> mặc định <code>FlexFit.loose</code> (con được nhỏ hơn); <code>Spacer</code> là <code>Expanded</code> bọc ô rỗng để đẩy các con ra hai phía. <code>Positioned</code> là ParentData của <code>Stack</code>. Widget ParentData phải là <strong>con trực tiếp</strong> của <code>Flex</code>/<code>Stack</code> tương ứng; ở giữa chỉ được có widget không tạo RenderObject (như một <code>StatelessWidget</code>).</p>
+
+<h4>Ví dụ: ảnh bìa bài viết không bị kéo giãn trên tablet</h4>
+
+<p><strong>Bài toán:</strong> màn đọc tin có ảnh bìa 16:9, góc trên trái có nhãn "Video". Trên tablet, ảnh rộng hết màn sẽ cao gần nửa màn hình, nên cần giới hạn bề rộng 720 mà vẫn giữ tỉ lệ.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>Align</code> (căn trên giữa) giao cho con khung lỏng rộng 0–W (W là bề rộng body).</li>
+  <li><code>ConstrainedBox(maxWidth: 720)</code> lấy giao: rộng 0–min(W, 720).</li>
+  <li><code>AspectRatio(16 / 9)</code> chọn chiều rộng lớn nhất được phép, cao bằng rộng chia 16/9, rồi giao cho <code>Stack</code> khung <strong>chặt</strong> đúng kích thước đó.</li>
+  <li><code>Stack</code> giao cho <code>Image</code> (bọc <code>Positioned.fill</code>) khung chặt bằng chính nó. Nhãn <code>Positioned(top: 12, left: 12)</code> chỉ neo hai cạnh, không có <code>width</code>/<code>height</code>, nên nhận khung <strong>không giới hạn</strong> và tự chọn cỡ theo chữ.</li>
+  <li>Kích thước đi lên <code>Stack</code> → <code>AspectRatio</code> → <code>ConstrainedBox</code> → <code>Align</code>; <code>Align</code> đặt khối ảnh giữa theo chiều ngang.</li>
+</ol>
+
+<div class="mermaid">
+flowchart TD
+    A["(1) Align: khung lỏng 0-W"] --&gt; B["(2) ConstrainedBox: rộng 0-min(W, 720)"]
+    B --&gt; C["(3) AspectRatio 16/9: khung chặt rộng x rộng/1.78"]
+    C --&gt; D["(4) Stack"]
+    D --&gt; E["Positioned.fill: Image chặt bằng Stack"]
+    D --&gt; F["Positioned top-left: nhãn Video, khung không giới hạn"]
+    D -.-&gt;|"(5) kích thước đi lên, Align đặt vị trí"| A
+</div>
+
+<p><strong>Code</strong> (<code>Colors</code> và widget Material đến từ package <code>material_ui</code>, xem <a href="../styling/material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>; widget layout nằm trong <code>package:flutter/widgets.dart</code>):</p>
+
+<pre data-lang="dart"><code>// article_cover.dart
+import 'package:material_ui/material_ui.dart';
+
+class ArticleCover extends StatelessWidget {
+  const ArticleCover({super.key, required this.imageUrl, required this.isVideo});
+
+  final String imageUrl;
+  final bool isVideo;
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.topCenter, // (1) khung lỏng cho con, (5) đặt khối ảnh ở giữa
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 720), // (2) giới hạn bề rộng
+        child: AspectRatio(
+          aspectRatio: 16 / 9, // (3) khung chặt theo tỉ lệ
+          child: Stack(
+            children: [
+              Positioned.fill( // (4) ảnh lấp đầy Stack
+                child: Image.network(imageUrl, fit: BoxFit.cover),
+              ),
+              if (isVideo)
+                const Positioned( // (4) nhãn neo góc trên trái
+                  top: 12,
+                  left: 12,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: Colors.black54,
+                      borderRadius: BorderRadius.all(Radius.circular(4)),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      child: Text('Video', style: TextStyle(color: Colors.white)),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> điện thoại 390 pixel: ảnh 390×219. Tablet 1280: ảnh dừng ở 720×405, nằm giữa. Nhãn "Video" luôn cách góc 12 pixel.</p>
+
+<h3>4. Một lượt layout của Row có Expanded</h3>
+
+<p><code>Row</code> (thực chất là <code>RenderFlex</code>) layout con theo <strong>hai lượt</strong> trong một lần layout của nó:</p>
+
+<ul>
+  <li><strong>Lượt 1, con không flex:</strong> đo với trục chính <strong>không giới hạn</strong>, tức hỏi "nếu tự do thì con cần rộng bao nhiêu?". Một <code>Text</code> dài trả lời bằng độ dài cả câu, không xuống dòng.</li>
+  <li><strong>Lượt 2, con flex:</strong> chia chỗ còn lại theo <code>flex</code>; <code>Expanded</code> nhận khung chặt, <code>Flexible</code> nhận khung lỏng.</li>
+</ul>
+
+<p>Theo trục phụ, con nhận <code>0..max</code> của <code>Row</code>, trừ khi <code>crossAxisAlignment: stretch</code> (khung chặt). Tổng con vượt chỗ có thì chỗ trống âm, và phần âm đó là con số trong <code>RenderFlex overflowed by N pixels</code>: <strong>con nào có nội dung dài theo trục chính mà không bọc <code>Expanded</code>/<code>Flexible</code> đều có thể overflow</strong>.</p>
+
+<h4>Ví dụ: dòng giao dịch trong lịch sử ví điện tử</h4>
+
+<p><strong>Bài toán:</strong> mỗi dòng gồm icon 40×40, cột chữ (tên và ghi chú, mỗi thứ một dòng, dài thì "…") và số tiền canh phải. Tên dài không được đẩy mất số tiền.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>Row</code> nhận từ <code>Padding</code> (trong item của <code>ListView</code>) khung rộng <strong>chặt</strong> 358, cao 0–∞.</li>
+  <li>Lượt 1: đo con không flex với rộng 0–∞. Icon trả 40×40, số tiền <code>-125.000 đ</code> trả khoảng 96×20.</li>
+  <li>Cộng dồn trục chính: 40 + 96 + <code>spacing</code> 2×12 = 160. Chỗ còn lại cho flex: 358 − 160 = 198.</li>
+  <li>Lượt 2: tổng <code>flex</code> là 1, nên <code>Expanded</code> nhận khung rộng <strong>chặt</strong> 198. <code>Column</code> bên trong giao cho hai <code>Text</code> rộng tối đa 198; chữ dài bị cắt bằng <code>TextOverflow.ellipsis</code>.</li>
+  <li><code>Row</code> chọn kích thước: <code>mainAxisSize.max</code> và khung giới hạn nên rộng 358; cao bằng con cao nhất (40).</li>
+  <li>Đặt vị trí: <code>mainAxisAlignment.start</code> nên con đầu ở x = 0, các con cách nhau 12; <code>crossAxisAlignment.center</code> căn giữa theo chiều dọc.</li>
+  <li>Bỏ <code>Expanded</code> thì cột chữ được đo ở lượt 1 với rộng vô hạn, tổng vượt 358, chỗ trống âm: debug báo overflow, release im lặng để số tiền tràn ra ngoài mép.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant P as Padding
+    participant R as "Row (RenderFlex)"
+    participant I as Icon 40x40
+    participant A as Số tiền
+    participant E as Expanded Column
+    P-&gt;&gt;R: (1) rộng chặt 358, cao 0-vô hạn
+    R-&gt;&gt;I: (2) lượt 1, rộng 0-vô hạn
+    I--&gt;&gt;R: 40x40
+    R-&gt;&gt;A: (2) lượt 1, rộng 0-vô hạn
+    A--&gt;&gt;R: 96x20
+    Note over R: (3) 40 + 96 + 2x12 = 160, còn 198 cho flex
+    R-&gt;&gt;E: (4) lượt 2, rộng chặt 198
+    E--&gt;&gt;R: 198x38
+    Note over R: (5) Row chọn 358x40
+    Note over R: (6) đặt con theo start và center
+    Note over R,E: (7) không có Expanded thì chỗ trống âm, báo overflow
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// transaction_tile.dart
+import 'package:material_ui/material_ui.dart';
+
+class Transaction {
+  const Transaction({required this.title, required this.note, required this.amount});
+  final String title;
+  final String note;
+  final String amount; // đã format sẵn, vd "-125.000 đ"
+}
+
+class TransactionTile extends StatelessWidget {
+  const TransactionTile({super.key, required this.transaction});
+
+  final Transaction transaction;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      // (1) Row nhận rộng chặt (bề rộng item trừ padding), cao không giới hạn
+      child: Row(
+        spacing: 12, // (3) khoảng cách giữa các con, được tính trước khi chia flex
+        crossAxisAlignment: CrossAxisAlignment.center, // (6)
+        children: [
+          // (2) con không flex: đo với rộng không giới hạn
+          const SizedBox.square(dimension: 40, child: Icon(Icons.shopping_bag_outlined)),
+          // (4) con flex: nhận rộng chặt bằng phần còn lại
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  transaction.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.titleSmall,
+                ),
+                Text(
+                  transaction.note,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.bodySmall,
+                ),
+              ],
+            ),
+          ),
+          // (2) con không flex: số tiền luôn hiện đủ
+          Text(transaction.amount, style: textTheme.titleSmall),
+        ],
+      ), // (5) Row rộng hết khung, cao bằng con cao nhất
+    );
+  }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> tên "Thanh toán hoá đơn điện tháng 11 tại cửa hàng tiện lợi" bị rút gọn bằng "…", số tiền hiện đủ. Xoá <code>Expanded</code> sẽ thấy lỗi ở bước 7 trên debug build.</p>
+
+<div class="callout callout-tip"><span class="callout-icon">💡</span><div class="callout-body">Quy tắc nhanh khi viết <code>Row</code>: phần tử có nội dung <strong>thay đổi độ dài</strong> (tên, địa chỉ, mô tả) thì bọc <code>Expanded</code>/<code>Flexible</code>; phần tử <strong>cố định</strong> (icon, avatar, số tiền, nút) để trần. Số phần tử thay đổi và phải xuống dòng thì dùng <code>Wrap</code>.</div></div>
+
+<h3>5. Lỗi layout hay gặp và cách đọc</h3>
+
+<p>Lỗi layout của Flutter dài nhưng có cấu trúc: dòng tóm tắt, gợi ý sửa, dòng <code>The relevant error-causing widget was:</code> trỏ tới file và dòng code, rồi thông tin RenderObject (constraints, size). Đọc theo thứ tự tóm tắt → widget gây lỗi → constraints nó nhận; mọi lỗi dưới đây đều quy về "khung không như mình nghĩ".</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Thông báo</th>
+      <th style="padding:8px 12px;text-align:left;">Nguyên nhân theo constraints</th>
+      <th style="padding:8px 12px;text-align:left;">Cách sửa đúng</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>A RenderFlex overflowed by N pixels on the right.</code> (hoặc <code>bottom</code>)</td>
+      <td style="padding:8px 12px;">Tổng con không flex vượt chỗ trên trục chính</td>
+      <td style="padding:8px 12px;">Bọc phần dài bằng <code>Expanded</code>/<code>Flexible</code> kèm <code>maxLines</code>/<code>overflow</code>; dùng <code>Wrap</code>; hoặc cho cuộn</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Vertical viewport was given unbounded height.</code></td>
+      <td style="padding:8px 12px;"><code>ListView</code> trong <code>Column</code> nhận chiều cao vô hạn</td>
+      <td style="padding:8px 12px;">Bọc <code>ListView</code> bằng <code>Expanded</code>, hoặc cho chiều cao cố định</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>RenderFlex children have non-zero flex but incoming height constraints are unbounded.</code></td>
+      <td style="padding:8px 12px;"><code>Column</code> có con <code>Expanded</code> nằm trong vùng cuộn dọc: không có "phần còn lại" để chia</td>
+      <td style="padding:8px 12px;">Bỏ <code>Expanded</code>, hoặc đổi cấu trúc (mục 6)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Incorrect use of ParentDataWidget.</code></td>
+      <td style="padding:8px 12px;"><code>Expanded</code>/<code>Flexible</code> không là con trực tiếp của <code>Flex</code>, hoặc <code>Positioned</code> không trực tiếp trong <code>Stack</code></td>
+      <td style="padding:8px 12px;">Đưa widget ParentData lên làm con trực tiếp</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>An InputDecorator, which is typically created by a TextField, cannot have an unbounded width.</code></td>
+      <td style="padding:8px 12px;"><code>TextField</code> đặt trần trong <code>Row</code>, nhận rộng vô hạn ở lượt 1</td>
+      <td style="padding:8px 12px;">Bọc <code>TextField</code> bằng <code>Expanded</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>BoxConstraints forces an infinite width.</code> (hoặc <code>height</code>)</td>
+      <td style="padding:8px 12px;">Con bị ép khung chặt vô hạn: <code>width: double.infinity</code> trong <code>UnconstrainedBox</code>, hay <code>crossAxisAlignment: stretch</code> khi trục phụ không giới hạn</td>
+      <td style="padding:8px 12px;">Cho khung hữu hạn, hoặc bỏ yêu cầu "lấp đầy"</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Thông báo overflow và dải sọc vàng đen chỉ có ở <strong>debug mode</strong>. Trong release, <code>RenderFlex</code> vẫn tính ra overflow nhưng im lặng; <code>clipBehavior</code> mặc định là <code>Clip.none</code> nên phần tràn vẽ ra ngoài biên của <code>Row</code>, ra khỏi màn hình hoặc đè lên widget bên cạnh. Vì vậy overflow phải bắt bằng kiểm thử với chữ dài, cỡ chữ lớn, màn hình hẹp. Để thấy khung: Layout Explorer của DevTools (2.2.2 DevTools and Debugging (chưa có bài)), hoặc tạm đặt <code>debugPaintSizeEnabled = true</code> (<code>package:flutter/rendering.dart</code>).</p>
+
+<h3>6. Cuộn ở mức layout</h3>
+
+<p>Vùng cuộn (<code>ListView</code>, <code>SingleChildScrollView</code>, <code>GridView</code>) giao cho nội dung khung <strong>không giới hạn theo trục cuộn</strong>; mọi tổ hợp suy ra từ quy tắc đó. Màn cài đặt có khối hồ sơ cố định và danh sách tuỳ chọn cuộn bên dưới viết <code>Column(children: [ProfileHeader(), Expanded(child: ListView(...))])</code>: <code>Column</code> đo <code>ProfileHeader</code> trước (mục 4) rồi giao cho <code>ListView</code> chiều cao chặt bằng chỗ còn lại.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Tổ hợp</th>
+      <th style="padding:8px 12px;text-align:left;">Có chạy không</th>
+      <th style="padding:8px 12px;text-align:left;">Vì sao</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Column</code> chứa <code>Expanded(ListView)</code></td>
+      <td style="padding:8px 12px;">Chạy</td>
+      <td style="padding:8px 12px;"><code>ListView</code> nhận cao chặt</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Column</code> chứa <code>ListView</code> trần</td>
+      <td style="padding:8px 12px;">Lỗi viewport</td>
+      <td style="padding:8px 12px;"><code>ListView</code> nhận cao vô hạn và muốn to nhất có thể</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>SingleChildScrollView</code> chứa <code>Column</code></td>
+      <td style="padding:8px 12px;">Chạy</td>
+      <td style="padding:8px 12px;"><code>Column</code> nhận cao vô hạn nên co bằng tổng con</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>SingleChildScrollView</code> chứa <code>Column</code> có <code>Expanded</code></td>
+      <td style="padding:8px 12px;">Lỗi flex</td>
+      <td style="padding:8px 12px;">Không có "phần còn lại" khi cao vô hạn</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ListView</code> chứa <code>ListView</code> cùng chiều</td>
+      <td style="padding:8px 12px;">Lỗi viewport</td>
+      <td style="padding:8px 12px;">Con nhận cao vô hạn</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ListView(shrinkWrap: true)</code> trong <code>Column</code></td>
+      <td style="padding:8px 12px;">Chạy nhưng tốn</td>
+      <td style="padding:8px 12px;"><code>ListView</code> phải layout <strong>mọi</strong> item để biết tổng chiều cao, mất lợi ích lazy</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code>shrinkWrap: true</code> là cách "chữa cháy" phổ biến và đắt nhất: biến danh sách lazy thành danh sách dựng hết. Trộn header, lưới, danh sách trong một vùng cuộn thì dùng <code>CustomScrollView</code> với sliver; <code>SingleChildScrollView</code> hợp với nội dung ít (form), <code>ListView.builder</code> hợp với danh sách dài vì chỉ dựng item đang thấy.</p>
+
+<h3>7. Responsive: đo không gian bằng MediaQuery và LayoutBuilder</h3>
+
+<p>Có hai câu hỏi khác nhau, và hai công cụ tương ứng:</p>
+
+<ul>
+  <li><strong>"Cửa sổ app rộng bao nhiêu?"</strong> → <code>MediaQuery.sizeOf(context)</code>: <code>Size</code> của <strong>cửa sổ</strong> (không phải màn hình vật lý) theo logical pixel. Dùng cho quyết định <strong>cấp cửa sổ</strong> (bố cục toàn màn hình, loại thanh điều hướng).</li>
+  <li><strong>"Chỗ cha cấp cho widget này rộng bao nhiêu?"</strong> → <code>LayoutBuilder</code>: <code>BoxConstraints</code> tại đúng vị trí đó trong cây. Dùng cho quyết định <strong>cấp component</strong> (thẻ sản phẩm ngang hay dọc tuỳ ô của nó).</li>
+</ul>
+
+<p><strong><code>MediaQuery</code></strong> là một <code>InheritedModel</code> do widget <code>View</code> đặt ở gốc cây (<code>runApp</code> tự bọc <code>View</code>; <code>WidgetsApp</code>/<code>MaterialApp</code> không tạo <code>MediaQuery</code> riêng), chứa <code>MediaQueryData</code> của cửa sổ (<code>size</code>, <code>padding</code>, <code>viewInsets</code>, <code>textScaler</code>, <code>displayFeatures</code>…). Luôn đọc qua accessor theo khía cạnh: <code>sizeOf</code> (từ Flutter 3.10), <code>widthOf</code>/<code>heightOf</code> (từ 3.35), <code>paddingOf</code>, <code>viewInsetsOf</code>, <code>textScalerOf</code>, <code>displayFeaturesOf</code>…, vì <code>MediaQuery.of</code> phụ thuộc <strong>mọi</strong> thuộc tính và rebuild cả khi bàn phím trượt lên (cơ chế aspect ở <a href="inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>).</p>
+
+<p><strong><code>LayoutBuilder</code></strong> khác <code>Builder</code> ở <strong>thời điểm</strong> gọi: builder chạy <strong>trong phase layout</strong>, khi đã biết constraints, và chỉ chạy lại khi constraints đổi, khi widget cha dựng lại nó, hoặc khi dependency của builder đổi. Nhờ vậy nó đọc được <code>constraints.maxWidth</code> thật của vị trí đó, kể cả trong một pane hẹp của màn hình rộng. Compose có <code>BoxWithConstraints</code> với vai trò tương tự.</p>
+
+<p><strong>Breakpoint.</strong> Flutter không có class "window size class" dựng sẵn; tự định nghĩa theo mốc chiều rộng của Material 3:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Window size class</th>
+      <th style="padding:8px 12px;text-align:left;">Chiều rộng cửa sổ</th>
+      <th style="padding:8px 12px;text-align:left;">Gợi ý bố cục</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Compact</td>
+      <td style="padding:8px 12px;">&lt; 600</td>
+      <td style="padding:8px 12px;">Một pane, <code>NavigationBar</code> ở dưới</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Medium</td>
+      <td style="padding:8px 12px;">600–839</td>
+      <td style="padding:8px 12px;">Một pane (có thể hai pane hẹp), <code>NavigationRail</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Expanded</td>
+      <td style="padding:8px 12px;">840–1199</td>
+      <td style="padding:8px 12px;">Hai pane (list-detail), <code>NavigationRail</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Large</td>
+      <td style="padding:8px 12px;">1200–1599</td>
+      <td style="padding:8px 12px;">Hai pane, có thể navigation drawer</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Extra-large</td>
+      <td style="padding:8px 12px;">≥ 1600</td>
+      <td style="padding:8px 12px;">Hai pane rộng hoặc ba pane</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Ánh xạ bề rộng sang nhóm là một <code>switch</code> expression với relational pattern (<a href="../../session_01/dart/control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Patterns</a>). Các mốc là gợi ý (sample <code>material_3_demo</code> dùng 450, 1000, 1500); điều quan trọng là mốc dựa trên <strong>cửa sổ</strong>, đặt ở một chỗ và dùng chung.</p>
+
+<p><strong><code>OrientationBuilder</code></strong> <strong>không</strong> đọc hướng thiết bị mà so <code>maxWidth &gt; maxHeight</code> của constraints cha. Docs khuyên không đổi bố cục lớn theo hướng: điện thoại xoay ngang (844×390) và tablet dọc (800×1280) cần bố cục ngược với điều "ngang/dọc" gợi ý.</p>
+
+<h4>Ví dụ: lưới sản phẩm tự đổi số cột theo độ rộng</h4>
+
+<p><strong>Bài toán:</strong> trang danh mục hiện lưới sản phẩm, càng rộng càng nhiều cột, mỗi thẻ không rộng quá khoảng 220. Không cần breakpoint: <code>SliverGridDelegateWithMaxCrossAxisExtent</code> tự tính số cột từ bề rộng nhận được, thay cho gán cứng số cột theo "có phải tablet".</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>Center</code> + <code>ConstrainedBox(maxWidth: 1200)</code> giới hạn bề rộng nội dung trên màn rất rộng.</li>
+  <li><code>GridView</code> nhận bề rộng W (≤ 1200) và hỏi delegate cách chia.</li>
+  <li>Số cột = làm tròn lên của W chia (220 + <code>crossAxisSpacing</code>).</li>
+  <li>Rộng thẻ = (W trừ khoảng cách giữa các cột) chia số cột; cao = rộng chia <code>childAspectRatio</code>.</li>
+  <li>Cửa sổ đổi kích thước → constraints mới → <code>GridView</code> layout lại với số cột mới, không cần rebuild cả màn.</li>
+</ol>
+
+<div class="mermaid">
+flowchart TD
+    A["(1) Center + ConstrainedBox maxWidth 1200"] --&gt; B["(2) GridView nhận bề rộng W"]
+    B --&gt; C["(3) số cột = ceil(W / (220 + 12)), tối thiểu 1"]
+    C --&gt; D["(4) rộng thẻ = (W - 12 x (cột - 1)) / cột"]
+    D --&gt; E["Vẽ lưới"]
+    F["(5) cửa sổ đổi kích thước"] --&gt;|"constraints mới"| B
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// product_grid.dart
+import 'package:material_ui/material_ui.dart';
+
+class ProductGrid extends StatelessWidget {
+  const ProductGrid({super.key, required this.products});
+
+  final List&lt;Product&gt; products;
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 1200), // (1)
+        child: GridView.builder(
+          padding: const EdgeInsets.all(16),
+          // (2) GridView nhận bề rộng W và giao cho delegate
+          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+            maxCrossAxisExtent: 220, // (3) mỗi thẻ rộng tối đa khoảng 220
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 12,
+            childAspectRatio: 3 / 4, // (4) cao = rộng / 0.75
+          ),
+          itemCount: products.length,
+          itemBuilder: (context, index) =&gt; ProductCard(product: products[index]),
+        ),
+      ),
+    ); // (5) đổi kích thước cửa sổ chỉ làm GridView layout lại
+  }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> điện thoại 390 (W = 358 sau padding) cho 2 cột rộng khoảng 173; cửa sổ 1000 (W = 968) cho 5 cột rộng khoảng 184; màn 1600 bị giới hạn ở 1200. Kéo cửa sổ desktop sẽ thấy số cột tăng dần mà thẻ không vượt 220.</p>
+
+<h3>8. SafeArea, insets và text scaling</h3>
+
+<p>Không gian của cửa sổ không phải lúc nào cũng dùng được hết. <code>MediaQueryData</code> phân biệt ba loại phần bị che:</p>
+
+<ul>
+  <li><code>viewPadding</code>: phần bị che <strong>vật lý</strong> hoặc bởi system UI (tai thỏ, camera đục lỗ, thanh trạng thái, thanh cử chỉ); không đổi khi bàn phím mở.</li>
+  <li><code>viewInsets</code>: phần bị <strong>che hoàn toàn</strong>, thường là bàn phím ảo.</li>
+  <li><code>padding</code>: <code>viewPadding</code> trừ phần đã bị <code>viewInsets</code> che (bàn phím mở thì padding đáy thường về 0).</li>
+</ul>
+
+<p><code>SafeArea</code> đọc <code>MediaQuery</code> để đệm con tránh các vùng đó, cho phép tắt từng cạnh (<code>left</code>, <code>top</code>, <code>right</code>, <code>bottom</code>), đặt <code>minimum</code> (lấy giá trị lớn hơn giữa <code>minimum</code> và vùng che) và <code>maintainBottomViewPadding</code>. Nó <strong>xoá phần padding đã dùng</strong> khỏi <code>MediaQuery</code> của con, nên <code>SafeArea</code> lồng nhau không đệm hai lần. Docs khuyên bọc <strong>body</strong> của <code>Scaffold</code> thay vì cả <code>Scaffold</code>, vì <code>AppBar</code>, <code>NavigationBar</code> tự xử lý vùng an toàn. Thanh tự dựng ở đáy (tổng tiền và nút "Thanh toán" của giỏ hàng) đặt vào <code>bottomNavigationBar</code> thì bọc <code>SafeArea(top: false, minimum: EdgeInsets.all(16))</code>: tránh thanh cử chỉ, home indicator, và vẫn đệm 16 trên máy không có vùng che. Từ Android 15, app target SDK 35 bị buộc vẽ tràn viền (edge-to-edge), nên quên vùng an toàn lộ lỗi cả trên Android.</p>
+
+<p><strong>Text scaling.</strong> Cỡ chữ hệ thống đến qua <code>MediaQuery.textScalerOf(context)</code>, kiểu <code>TextScaler</code> (từ Flutter 3.16, thay <code>textScaleFactor</code> để hỗ trợ phóng chữ phi tuyến của Android 14). Với layout: để chiều cao đi lên từ chữ thay vì cố định, mọi <code>Row</code> có chữ cần phương án khi chữ to gấp đôi (<code>Expanded</code> + <code>maxLines</code>, hoặc <code>Wrap</code>), và chỉ dùng <code>MediaQuery.withClampedTextScaling(maxScaleFactor: ...)</code> khi thật sự không còn cách, vì nó giảm khả năng tiếp cận.</p>
+
+<h3>9. Adaptive: cấu trúc UI theo không gian, input và platform</h3>
+
+<p>Responsive trả lời "xếp các phần tử thế nào cho vừa"; adaptive trả lời "với không gian và cách tương tác này, <strong>bố cục nào</strong> tốt nhất". Docs Flutter đề xuất ba bước: <strong>Abstract</strong> (tách dữ liệu dùng chung khỏi widget cụ thể), <strong>Measure</strong> (<code>MediaQuery.sizeOf</code> hoặc <code>LayoutBuilder</code>, mục 7), <strong>Branch</strong> (chọn breakpoint, dựng phiên bản UI tương ứng). Rẽ nhánh theo <strong>kích thước cửa sổ</strong>, không theo <strong>loại thiết bị</strong>: tablet chia đôi màn hình có cửa sổ hẹp hơn điện thoại, foldable mở ra khi app đang chạy, cửa sổ desktop bị kéo về 400 pixel.</p>
+
+<p>Ví dụ thường gặp nhất là <strong>thanh điều hướng</strong>: khai báo danh sách đích một lần; đọc <code>MediaQuery.sizeOf(context).width</code>; dưới 600 dựng <code>Scaffold(bottomNavigationBar: NavigationBar(...))</code>, từ 600 dựng <code>Row</code> gồm <code>NavigationRail</code>, <code>VerticalDivider(width: 1)</code> và <code>Expanded</code> chứa trang. Tab đang chọn nằm trong <code>State</code> <strong>trên</strong> chỗ rẽ nhánh nên không mất khi mở foldable hay kéo cửa sổ qua mốc (sample <code>material_3_demo</code> làm như vậy với mốc riêng).</p>
+
+<p><strong>Input.</strong> Widget Material đã hỗ trợ hover, focus, con trỏ chuột, điều hướng bằng Tab; widget tự vẽ thì tự thêm <code>MouseRegion</code> (con trỏ, hover), <code>FocusableActionDetector</code> (gộp focus, hover, phím tắt), <code>Shortcuts</code> + <code>Actions</code> + <code>Intent</code> cho phím tắt của một nhánh cây (vd <code>SingleActivator(LogicalKeyboardKey.keyN, control: true)</code>, chỉ chạy khi nhánh có focus); <code>VisualDensity</code> trong <code>ThemeData</code> làm control gọn hơn khi dùng chuột. Docs khuyên <strong>làm tốt cảm ứng trước</strong>, rồi thêm chuột và bàn phím như phần tăng tốc.</p>
+
+<p><strong>Platform.</strong> Flutter tự điều chỉnh hiệu ứng chuyển trang, vật lý cuộn, font mặc định, hành vi chọn chữ theo platform. Constructor <code>.adaptive</code> của widget Material hiện bản Cupertino trên iOS và macOS (theo <code>Theme.of(context).platform</code>): <code>Switch</code>, <code>Slider</code>, <code>Checkbox</code>, <code>Radio</code>, <code>CircularProgressIndicator</code>, <code>RefreshIndicator</code>, <code>AlertDialog</code> (cùng <code>showAdaptiveDialog</code>). Logic thật sự khác theo platform thì gom vào lớp <code>Capability</code> (thiết bị <strong>làm được</strong> gì) và <code>Policy</code> (app <strong>nên</strong> làm gì), method đặt tên theo hành vi (<code>shouldAllowPurchaseClick()</code>), thay vì rải <code>Platform.isIOS</code> trong UI.</p>
+
+<p><strong>Foldable.</strong> <code>MediaQuery.displayFeaturesOf(context)</code> trả về các <code>DisplayFeature</code> (<code>dart:ui</code>) với <code>bounds</code>, <code>type</code> (<code>fold</code>, <code>hinge</code>, <code>cutout</code>) và <code>state</code> (<code>postureFlat</code>, <code>postureHalfOpened</code>). Không đặt nút hay chữ đè lên bản lề; <code>DisplayFeatureSubScreen</code> (dialog Material dùng sẵn) chọn một nửa màn hình để hiện nội dung. Khoá hướng dọc bằng <code>SystemChrome.setPreferredOrientations</code> dễ làm app bị <strong>letterbox</strong> (đóng khung giữa viền đen) khi mở máy; từ Android 16, app target SDK 36 trên màn hình smallest width ≥ 600dp bị bỏ qua khai báo khoá hướng và giới hạn đổi kích thước.</p>
+
+<p><strong>Desktop và web.</strong> Cửa sổ đổi kích thước <strong>liên tục</strong>, nên bố cục phải đúng ở mọi giá trị giữa các breakpoint; giới hạn bề rộng nội dung, hỗ trợ phím tắt, cân nhắc <code>SelectionArea</code> cho chữ cần sao chép.</p>
+
+<h2>Deep Dive: đọc RenderFlex và LayoutBuilder trong source framework</h2>
+
+<p>Muốn biết chính xác một widget layout thế nào thì đọc <code>performLayout()</code> của RenderObject tương ứng. Đường đi cho <code>Row</code>: <code>Flex</code> trong <code>widgets/basic.dart</code> → <code>createRenderObject()</code> trả về <code>RenderFlex</code> → <code>rendering/flex.dart</code>. Đoạn dưới theo source Flutter 3.50.0.</p>
+
+<p><strong>Constraints cho con không flex</strong> (<code>_constraintsForNonFlexChild</code>): với <code>Row</code>, <code>crossAxisAlignment: stretch</code> thì trả <code>BoxConstraints.tightFor(height: constraints.maxHeight)</code>, còn lại trả <code>BoxConstraints(maxHeight: constraints.maxHeight)</code>. Chiều rộng không được nhắc tới, tức <code>maxWidth</code> mặc định vô hạn: đây là dòng code đứng sau mọi lỗi overflow của <code>Row</code>.</p>
+
+<p><strong>Hai lượt trong <code>_computeSizes</code>:</strong> <code>accumulatedSize</code> khởi đầu bằng <code>spacing * (childCount - 1)</code>, nên <code>spacing</code> bị trừ <strong>trước</strong> khi chia flex. Lượt 1 layout con không flex và cộng dồn; con có <code>flex &gt; 0</code> (khi trục chính hữu hạn) chỉ cộng vào <code>totalFlex</code>. Sau đó <code>spacePerFlex = max(0, maxMainSize - accumulated) / totalFlex</code>, và lượt 2 (<code>_constraintsForFlexChild</code>) giao <code>maxWidth = spacePerFlex * flex</code>, <code>minWidth</code> bằng chính số đó nếu <code>FlexFit.tight</code> (<code>Expanded</code>), bằng 0 nếu <code>FlexFit.loose</code> (<code>Flexible</code>). Kích thước <code>Row</code>: <code>MainAxisSize.max</code> khi trục chính hữu hạn thì lấy <code>maxMainSize</code>, ngược lại lấy tổng con, rồi kẹp vào constraints của cha.</p>
+
+<p><strong>Nguồn của overflow:</strong> <code>performLayout</code> gán <code>_overflow = max(0, -mainAxisFreeSpace)</code>. Khi có overflow, <code>paint</code> gọi <code>pushClipRect</code> với <code>clipBehavior</code>; mặc định <code>Clip.none</code> nên không cắt gì. Dải sọc và lỗi <code>A RenderFlex overflowed by ...</code> (<code>DebugOverflowIndicatorMixin</code>) nằm trong khối <code>assert</code>, nên release không còn dấu hiệu nào.</p>
+
+<p><strong>Nguồn của lỗi flex trong vùng cuộn:</strong> <code>_debugCheckConstraints</code> ném lỗi khi trục chính không hữu hạn mà có con <code>flex &gt; 0</code> cùng <code>mainAxisSize.max</code> hoặc <code>FlexFit.tight</code>.</p>
+
+<p><strong>LayoutBuilder chạy build trong layout:</strong> <code>_RenderLayoutBuilder.performLayout()</code> gọi <code>runLayoutCallback()</code> trước, rồi mới layout con với chính constraints nhận được. Callback (<code>_rebuildWithConstraints</code> trong <code>widgets/layout_builder.dart</code>) chỉ gọi <code>builder(context, constraints)</code> khi constraints khác lần trước hoặc element bị đánh dấu cần build, rồi cập nhật cây con trong <code>buildScope</code>. Build chen vào giữa layout như vậy làm <code>LayoutBuilder</code> đắt hơn widget thường; đừng đặt cho từng item của danh sách dài khi một breakpoint cấp màn hình là đủ.</p>
+
+<h2>Ví dụ thực tế</h2>
+
+<p>Ba bài toán production hay gặp:</p>
+
+<ol>
+  <li><strong>Danh sách đơn hàng chuyển sang master-detail trên cửa sổ rộng</strong> (bài toán chính, code bên dưới).</li>
+  <li><strong>Form đăng nhập cuộn được khi bàn phím mở:</strong> <code>LayoutBuilder</code> → <code>SingleChildScrollView</code> → <code>ConstrainedBox(constraints: BoxConstraints(minHeight: constraints.maxHeight))</code>. Đủ chỗ thì form cao bằng màn, nút ở đáy; bàn phím mở thì cuộn thay vì overflow (pattern trong API docs của <code>SingleChildScrollView</code>).</li>
+  <li><strong>Foldable mở dạng sách:</strong> có <code>hinge</code>/<code>fold</code> dọc trong <code>MediaQuery.displayFeaturesOf</code> thì đặt hai pane hai bên <code>bounds</code> của nó thay vì chia đôi theo tỉ lệ.</li>
+</ol>
+
+<h3>Ví dụ: danh sách đơn hàng chuyển sang master-detail khi cửa sổ rộng</h3>
+
+<p><strong>Bài toán:</strong> màn "Đơn hàng" của app quản lý cửa hàng. Cửa sổ hẹp: chỉ danh sách, chạm một đơn thì chi tiết thay chỗ, back quay lại. Từ 840 (Expanded): danh sách rộng 360 bên trái, chi tiết bên phải. Đơn đang chọn <strong>không mất</strong> khi xoay máy, mở foldable, kéo cửa sổ qua mốc 840; giữ vị trí cuộn; pane chi tiết tự chọn một hay hai cột theo <strong>chỗ được cấp cho nó</strong>; back hệ thống đóng chi tiết trước khi thoát màn.</p>
+
+<p><strong>Thiết kế:</strong> một hay hai pane là quyết định <strong>cấp cửa sổ</strong> (<code>MediaQuery.sizeOf</code>); bố cục trong pane chi tiết là quyết định <strong>cấp component</strong> (<code>LayoutBuilder</code>). <code>selectedOrderId</code> nằm trong <code>State</code> của <code>OrdersScreen</code>, <strong>trên</strong> chỗ rẽ nhánh, và bố cục suy ra từ nó; không <code>Navigator.push</code> cho chi tiết, vì route đã push không tự biến mất khi cửa sổ rộng ra.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>OrdersScreen.build</code> đọc <code>MediaQuery.sizeOf(context).width</code> và phân loại thành <code>WindowWidthClass</code>.</li>
+  <li>Rẽ nhánh: <code>expanded</code> trở lên → hai pane; còn lại → một pane.</li>
+  <li>Hai pane: <code>Row</code> gồm <code>SizedBox(width: 360)</code> chứa danh sách (con không flex), đường kẻ dọc, <code>Expanded</code> chứa chi tiết. <code>crossAxisAlignment: stretch</code> cho hai pane chiều cao chặt bằng <code>Row</code>; thiếu nó, chi tiết ngắn trong <code>SingleChildScrollView</code> co theo nội dung và bị căn giữa theo chiều dọc.</li>
+  <li>Chạm một đơn → <code>setState</code> gán <code>_selectedOrderId</code>; danh sách tô sáng đơn đó, pane phải hiện chi tiết.</li>
+  <li><code>OrderDetailPane</code> dùng <code>LayoutBuilder</code>: chỗ được cấp từ 600 trở lên → bảng sản phẩm và khối tổng tiền đặt cạnh nhau; hẹp hơn → xếp dọc.</li>
+  <li>Cửa sổ thu hẹp dưới 840 → <code>OrdersScreen</code> rebuild ở nhánh một pane; <code>_selectedOrderId</code> vẫn còn nên chi tiết hiện ngay.</li>
+  <li>Ở một pane, <code>PopScope(canPop: false)</code> chặn back khi đang xem chi tiết; <code>onPopInvokedWithResult</code> xoá <code>_selectedOrderId</code>, danh sách hiện lại với vị trí cuộn cũ nhờ <code>PageStorageKey</code>.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant W as Cửa sổ (MediaQuery)
+    participant S as OrdersScreen State
+    participant L as OrderListPane
+    participant D as OrderDetailPane
+    W-&gt;&gt;S: (1) sizeOf, width 1024
+    Note over S: (2) expanded, dựng hai pane
+    S-&gt;&gt;L: (3) rộng chặt 360
+    S-&gt;&gt;D: (3) Expanded, rộng chặt 663
+    L-&gt;&gt;S: (4) chạm đơn, setState selectedOrderId
+    Note over D: (5) LayoutBuilder thấy 663, xếp hai cột
+    W-&gt;&gt;S: (6) width 700, rebuild nhánh một pane
+    S-&gt;&gt;D: (6) selectedOrderId còn, hiện chi tiết
+    Note over S,L: (7) back xoá selectedOrderId, danh sách hiện lại đúng vị trí cuộn
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// lib/orders/window_width_class.dart
+import 'package:flutter/widgets.dart';
+
+/// Mốc chiều rộng theo window size class của Material 3.
+enum WindowWidthClass {
+  compact,
+  medium,
+  expanded,
+  large,
+  extraLarge;
+
+  static WindowWidthClass fromWidth(double width) =&gt; switch (width) {
+        &lt; 600 =&gt; compact,
+        &lt; 840 =&gt; medium,
+        &lt; 1200 =&gt; expanded,
+        &lt; 1600 =&gt; large,
+        _ =&gt; extraLarge,
+      };
+
+  /// (1) Chỉ rebuild khi kích thước cửa sổ đổi, không rebuild khi bàn phím bật.
+  static WindowWidthClass of(BuildContext context) =&gt;
+      fromWidth(MediaQuery.sizeOf(context).width);
+
+  bool get showsTwoPanes =&gt; index &gt;= expanded.index;
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/orders/order.dart
+class OrderLine {
+  const OrderLine({required this.productName, required this.quantity, required this.lineTotal});
+  final String productName;
+  final int quantity;
+  final String lineTotal; // đã format theo locale, xem 3.2.3
+}
+
+class Order {
+  const Order({
+    required this.id,
+    required this.code,
+    required this.customerName,
+    required this.status,
+    required this.total,
+    required this.lines,
+  });
+  final String id;
+  final String code;
+  final String customerName;
+  final String status;
+  final String total;
+  final List&lt;OrderLine&gt; lines;
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/orders/orders_screen.dart
+import 'package:material_ui/material_ui.dart';
+
+import 'order.dart';
+import 'order_detail_pane.dart';
+import 'order_list_pane.dart';
+import 'window_width_class.dart';
+
+class OrdersScreen extends StatefulWidget {
+  const OrdersScreen({super.key, required this.orders});
+
+  final List&lt;Order&gt; orders;
+
+  @override
+  State&lt;OrdersScreen&gt; createState() =&gt; _OrdersScreenState();
+}
+
+class _OrdersScreenState extends State&lt;OrdersScreen&gt; {
+  // Nằm trên chỗ rẽ nhánh: đổi bố cục không làm mất đơn đang chọn.
+  String? _selectedOrderId;
+
+  Order? get _selectedOrder {
+    for (final order in widget.orders) {
+      if (order.id == _selectedOrderId) return order;
+    }
+    return null; // đơn đã bị xoá khỏi danh sách thì coi như chưa chọn
+  }
+
+  void _select(Order order) =&gt; setState(() =&gt; _selectedOrderId = order.id); // (4)
+
+  void _clearSelection() =&gt; setState(() =&gt; _selectedOrderId = null);
+
+  @override
+  Widget build(BuildContext context) {
+    final twoPanes = WindowWidthClass.of(context).showsTwoPanes; // (1)
+    final selected = _selectedOrder;
+
+    final list = OrderListPane(
+      orders: widget.orders,
+      // Chỉ tô sáng khi hai pane cùng hiện; ở một pane, danh sách không hiện cùng chi tiết.
+      selectedOrderId: twoPanes ? _selectedOrderId : null,
+      onSelect: _select,
+    );
+
+    if (twoPanes) {
+      // (2) nhánh hai pane
+      return Scaffold(
+        appBar: AppBar(title: const Text('Đơn hàng')),
+        body: SafeArea(
+          child: Row(
+            // stretch: hai pane cao bằng nhau, chi tiết ngắn không bị căn giữa theo chiều dọc
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(width: 360, child: list), // (3) con không flex, rộng cố định
+              const VerticalDivider(width: 1),
+              Expanded(
+                // (3) con flex: nhận toàn bộ phần còn lại
+                child: selected == null
+                    ? const Center(child: Text('Chọn một đơn hàng để xem chi tiết'))
+                    : OrderDetailPane(order: selected),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    // (2) nhánh một pane; (6) khi cửa sổ thu hẹp, selection vẫn còn nên hiện chi tiết
+    return PopScope(
+      canPop: selected == null, // (7) đang xem chi tiết thì back chỉ đóng chi tiết
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) _clearSelection(); // (7)
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(selected?.code ?? 'Đơn hàng'),
+          leading: selected == null
+              ? null
+              : BackButton(onPressed: _clearSelection),
+        ),
+        body: SafeArea(
+          child: selected == null ? list : OrderDetailPane(order: selected),
+        ),
+      ),
+    );
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/orders/order_list_pane.dart
+import 'package:material_ui/material_ui.dart';
+
+import 'order.dart';
+
+class OrderListPane extends StatelessWidget {
+  const OrderListPane({
+    super.key,
+    required this.orders,
+    required this.selectedOrderId,
+    required this.onSelect,
+  });
+
+  final List&lt;Order&gt; orders;
+  final String? selectedOrderId;
+  final ValueChanged&lt;Order&gt; onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      // (7) cùng PageStorageKey ở cả hai bố cục nên vị trí cuộn được khôi phục
+      key: const PageStorageKey('orders-list'),
+      itemCount: orders.length,
+      itemBuilder: (context, index) {
+        final order = orders[index];
+        return ListTile(
+          selected: order.id == selectedOrderId, // (4) tô sáng ở chế độ hai pane
+          title: Text(order.code),
+          subtitle: Text(order.customerName, maxLines: 1, overflow: TextOverflow.ellipsis),
+          trailing: Text(order.total),
+          onTap: () =&gt; onSelect(order), // (4)
+        );
+      },
+    );
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/orders/order_detail_pane.dart
+import 'package:material_ui/material_ui.dart';
+
+import 'order.dart';
+
+class OrderDetailPane extends StatelessWidget {
+  const OrderDetailPane({super.key, required this.order});
+
+  final Order order;
+
+  @override
+  Widget build(BuildContext context) {
+    // (5) quyết định cấp component: dựa trên chỗ được cấp cho pane, không dựa trên cửa sổ
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final lines = _OrderLines(lines: order.lines);
+        final summary = _OrderSummary(order: order);
+
+        if (constraints.maxWidth &gt;= 600) {
+          // (5) đủ rộng: bảng sản phẩm và khối tổng tiền đặt cạnh nhau
+          return SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 24,
+              children: [
+                Expanded(flex: 3, child: lines),
+                Expanded(flex: 2, child: summary),
+              ],
+            ),
+          );
+        }
+
+        // (5) hẹp: xếp dọc, khối tổng tiền ở trên cho dễ thấy
+        return ListView(
+          padding: const EdgeInsets.all(16),
+          children: [summary, const SizedBox(height: 16), lines],
+        );
+      },
+    );
+  }
+}
+
+class _OrderLines extends StatelessWidget {
+  const _OrderLines({required this.lines});
+
+  final List&lt;OrderLine&gt; lines;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Column(
+        children: [
+          for (final line in lines)
+            ListTile(
+              title: Text(line.productName),
+              subtitle: Text('Số lượng: \${line.quantity}'),
+              trailing: Text(line.lineTotal),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _OrderSummary extends StatelessWidget {
+  const _OrderSummary({required this.order});
+
+  final Order order;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 8,
+          children: [
+            Text(order.code, style: textTheme.titleLarge),
+            Text('Khách hàng: \${order.customerName}'),
+            Text('Trạng thái: \${order.status}'),
+            const Divider(),
+            Text('Tổng cộng: \${order.total}', style: textTheme.titleMedium),
+          ],
+        ),
+      ),
+    );
+  }
+}</code></pre>
+
+<p><strong>Kết quả:</strong></p>
+
+<ul>
+  <li>Điện thoại (390): chỉ danh sách; chạm đơn → chi tiết xếp dọc thay chỗ; back quay về danh sách đúng vị trí cuộn.</li>
+  <li>Cửa sổ 1024: danh sách 360 bên trái, chi tiết rộng 663 xếp hai cột.</li>
+  <li>Kéo cửa sổ từ 1024 về 700 khi đang chọn đơn: chuyển sang một pane và hiện ngay chi tiết đơn đó; kéo ngược lại, đơn vẫn được tô sáng.</li>
+  <li>Tablet dọc (800): nhóm medium nên một pane, nhưng pane chi tiết rộng 800 nên vẫn hai cột; đây là lý do tách quyết định cửa sổ và quyết định component.</li>
+</ul>
+
+<div class="callout callout-important"><span class="callout-icon">🔴</span><div class="callout-body">Số tiền, ngày tháng trong app thật phải format theo locale (<a href="../styling/localization_i18n.md" target="_blank" rel="noopener">3.2.3 Localization and Internationalization</a>). Khi đơn đang chọn cần dùng ở nhiều màn hoặc giữ qua khi process bị huỷ, nó chuyển lên tầng state management (4.2.x, chưa có bài) và restoration; URL cho từng đơn trên web thuộc 8.1.1 GoRouter and Navigator 2.0 (chưa có bài).</div></div>
+
+<h2>So sánh với các cách tiếp cận khác</h2>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Khía cạnh</th>
+      <th style="padding:8px 12px;text-align:left;">Flutter</th>
+      <th style="padding:8px 12px;text-align:left;">Jetpack Compose</th>
+      <th style="padding:8px 12px;text-align:left;">View system (XML)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Mô hình đo</td>
+      <td style="padding:8px 12px;">Constraints xuống, kích thước lên, một lượt</td>
+      <td style="padding:8px 12px;">Giống Flutter, cấm đo con hai lần</td>
+      <td style="padding:8px 12px;"><code>onMeasure</code> với <code>MeasureSpec</code>, có layout đo con nhiều lần</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Chia phần còn lại</td>
+      <td style="padding:8px 12px;"><code>Expanded</code>/<code>Flexible</code> (<code>flex</code>, <code>fit</code>)</td>
+      <td style="padding:8px 12px;"><code>Modifier.weight(fill = ...)</code></td>
+      <td style="padding:8px 12px;"><code>layout_weight</code> của <code>LinearLayout</code>, chain của <code>ConstraintLayout</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Căn và giới hạn</td>
+      <td style="padding:8px 12px;">Widget riêng: <code>Align</code>, <code>ConstrainedBox</code>, <code>SizedBox</code></td>
+      <td style="padding:8px 12px;">Chuỗi <code>Modifier</code>: <code>wrapContentSize</code>, <code>widthIn</code>, <code>size</code></td>
+      <td style="padding:8px 12px;">Thuộc tính XML: <code>layout_gravity</code>, <code>maxWidth</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Đo chỗ cấp cho component</td>
+      <td style="padding:8px 12px;"><code>LayoutBuilder</code></td>
+      <td style="padding:8px 12px;"><code>BoxWithConstraints</code></td>
+      <td style="padding:8px 12px;">Custom <code>View</code>/<code>onSizeChanged</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Cấp cửa sổ</td>
+      <td style="padding:8px 12px;"><code>MediaQuery.sizeOf</code> + mốc tự định nghĩa</td>
+      <td style="padding:8px 12px;"><code>currentWindowAdaptiveInfo().windowSizeClass</code></td>
+      <td style="padding:8px 12px;"><code>WindowMetricsCalculator</code>, thư mục <code>res/layout-sw600dp</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Scaffold list-detail dựng sẵn</td>
+      <td style="padding:8px 12px;">Không có trong framework (<code>flutter_adaptive_scaffold</code> đã ngừng phát triển)</td>
+      <td style="padding:8px 12px;"><code>ListDetailPaneScaffold</code></td>
+      <td style="padding:8px 12px;"><code>SlidingPaneLayout</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Khác biệt lớn nhất so với Compose: mỗi ràng buộc là <strong>một widget bọc ngoài</strong> thay vì một mắt xích <code>Modifier</code>; thứ tự lồng widget đóng vai trò thứ tự <code>Modifier</code>.</p>
+
+<h2>Khi nào nên và không nên dùng</h2>
+
+<p><strong>Nên:</strong></p>
+
+<ul>
+  <li>Dùng widget tự co giãn (<code>Expanded</code>/<code>Flexible</code>, <code>Wrap</code>, <code>GridView</code> với <code>MaxCrossAxisExtent</code>) trước khi nghĩ tới breakpoint; breakpoint chỉ cần khi <strong>cấu trúc</strong> đổi.</li>
+  <li>Dùng <code>MediaQuery.sizeOf</code> (hoặc <code>widthOf</code>) ở widget gốc của màn hình cho quyết định một/hai pane, loại thanh điều hướng.</li>
+  <li>Dùng <code>LayoutBuilder</code> cho component tái sử dụng ở nhiều chỗ có độ rộng khác nhau.</li>
+  <li>Giới hạn bề rộng nội dung đọc (văn bản, form) trên màn rộng bằng <code>ConstrainedBox</code>.</li>
+</ul>
+
+<p><strong>Không nên:</strong></p>
+
+<ul>
+  <li>Dùng <code>LayoutBuilder</code> cho quyết định cấp cửa sổ: nó chạy build trong layout và phụ thuộc vị trí đặt.</li>
+  <li>Dùng <code>OrientationBuilder</code> để đổi bố cục cả màn hình, hoặc khoá hướng để khỏi làm bố cục ngang.</li>
+  <li>Rải <code>shrinkWrap: true</code>, <code>SizedBox(height: ...)</code> cố định để chặn lỗi mà không hiểu constraints.</li>
+</ul>
+
+<h2>Sai lầm thường gặp</h2>
+
+<p><strong>1. Kiểm tra "tablet" theo thiết bị thay vì theo cửa sổ.</strong></p>
+
+<pre data-lang="dart"><code>// Sai: dựa vào kích thước màn hình vật lý
+final view = View.of(context);
+final isTablet = view.physicalSize.shortestSide / view.devicePixelRatio &gt;= 600;</code></pre>
+
+<p>Tablet chia đôi màn hình: cửa sổ chỉ rộng 500 nhưng app vẫn dựng hai pane hẹp và overflow. Sửa: phân loại theo <code>MediaQuery.sizeOf(context).width</code> như <code>WindowWidthClass.of</code>; chỉ app buộc khoá hướng dọc trên foldable mới đọc kích thước vật lý qua <code>View.of(context).display</code>.</p>
+
+<p><strong>2. Dùng <code>MediaQuery.of(context)</code> chỉ để lấy kích thước.</strong></p>
+
+<p>Màn có ô tìm kiếm: bàn phím trượt lên làm <code>viewInsets</code> đổi gần như mỗi frame, cả màn rebuild theo, gây giật. Sửa: <code>sizeOf</code>, <code>widthOf</code>, <code>viewInsetsOf</code> đúng thứ cần.</p>
+
+<p><strong>3. Đặt state chọn ở dưới chỗ rẽ nhánh.</strong></p>
+
+<pre data-lang="dart"><code>// Sai: mỗi nhánh tự giữ selection riêng
+twoPanes ? const TwoPaneOrders() : const SinglePaneOrders();</code></pre>
+
+<p>Hai widget khác kiểu nên khi đổi nhánh, <code>State</code> của nhánh cũ bị <code>dispose</code>: xoay tablet là mất đơn đang chọn. Sửa: nâng state lên widget nằm trên chỗ rẽ nhánh (lifting state up ở <a href="stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>).</p>
+
+<p><strong>4. Push route chi tiết ở chế độ một pane.</strong></p>
+
+<p>Mở foldable khi đang xem chi tiết: route đã push vẫn phủ toàn màn hình, che mất bố cục hai pane bên dưới. Sửa: để bố cục suy ra từ selection như ví dụ thực tế.</p>
+
+<p><strong>5. Bọc cả <code>Scaffold</code> trong <code>SafeArea</code>.</strong></p>
+
+<p>Cả <code>Scaffold</code> bị thu vào trong vùng an toàn: dải phía trên <code>AppBar</code> và phía dưới <code>NavigationBar</code> nằm ngoài <code>Scaffold</code> nên lộ nền phía sau thay vì màu của thanh. Sửa: bọc <code>body</code>, để <code>AppBar</code>, <code>NavigationBar</code> tự xử lý vùng an toàn.</p>
+
+<p><strong>6. Cố định chiều cao khối có chữ.</strong></p>
+
+<pre data-lang="dart"><code>// Sai: chữ phóng 200% bị cắt
+SizedBox(height: 48, child: Text(product.name));</code></pre>
+
+<p>Sửa: bỏ chiều cao cố định, dùng <code>ConstrainedBox(constraints: BoxConstraints(minHeight: 48))</code> nếu cần vùng chạm tối thiểu, và kiểm thử với cỡ chữ lớn nhất.</p>
+
+<h2>Lịch sử phát triển</h2>
+
+<ul>
+  <li><strong>Flutter 1.0 (12/2018):</strong> box constraints, <code>Flex</code> với <code>Expanded</code>/<code>Flexible</code>, <code>Stack</code>, <code>Wrap</code>, <code>LayoutBuilder</code>, <code>MediaQuery</code>, <code>SafeArea</code> đã có; mô hình một lượt được chọn từ đầu để layout nhanh với cây sâu.</li>
+  <li><strong>Flutter 2.0 (3/2021) và 2.10 (2/2022):</strong> web rồi Windows lên stable (macOS, Linux ở 3.0, 5/2022), nên adaptive thành yêu cầu thật. 2.10 cũng thêm <code>MediaQueryData.displayFeatures</code> (PR flutter/flutter#92906) cho bản lề và nếp gập; 3.0 có <code>DisplayFeatureSubScreen</code> để dialog tránh bản lề.</li>
+  <li><strong>Flutter 3.10 (5/2023):</strong> <code>MediaQuery</code> thành <code>InheritedModel</code> với accessor theo khía cạnh (<code>sizeOf</code>, <code>paddingOf</code>…), vì <code>MediaQuery.of</code> làm cả cây rebuild mỗi khi bàn phím bật hay bất kỳ thuộc tính nào đổi.</li>
+  <li><strong>Flutter 3.16 (11/2023):</strong> <code>TextScaler</code> thay <code>textScaleFactor</code> (deprecated) để chuẩn bị cho phóng chữ phi tuyến của Android 14.</li>
+  <li><strong>Flutter 3.27 (12/2024):</strong> <code>Row</code>, <code>Column</code>, <code>Flex</code> có tham số <code>spacing</code>, thay pattern chèn <code>SizedBox</code> giữa các con.</li>
+  <li><strong>2025:</strong> package <code>flutter_adaptive_scaffold</code> (publisher flutter.dev) bị đánh dấu discontinued; hướng còn lại là tự dựng bằng <code>MediaQuery</code>, <code>LayoutBuilder</code> và widget Material.</li>
+  <li><strong>Flutter 3.35 (8/2025):</strong> thêm <code>MediaQuery.widthOf</code>/<code>heightOf</code>, để widget chỉ phụ thuộc chiều rộng không rebuild khi chiều cao đổi (vd thanh hệ thống ẩn hiện).</li>
+  <li><strong>Flutter 3.47 (8/2026) và 3.50 (11/2026):</strong> 3.47 phát hành package <code>material_ui</code>, <code>cupertino_ui</code>; 3.50 stable gắn <code>@Deprecated</code> cho <code>package:flutter/material.dart</code> và <code>package:flutter/cupertino.dart</code>. Widget layout nền tảng ở lại <code>package:flutter/widgets.dart</code>; chi tiết ở <a href="../styling/material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>.</li>
+</ul>
+
+<h2>Kết nối hệ thống</h2>
+
+<p><strong>Tiên quyết:</strong></p>
+
+<ul>
+  <li><a href="stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>: widget là cấu hình, lifting state up.</li>
+  <li><a href="inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>: vì sao <code>MediaQuery.sizeOf</code> rebuild ít hơn <code>of</code>.</li>
+</ul>
+
+<p><strong>Liên quan:</strong></p>
+
+<ul>
+  <li><a href="../../session_01/dart/control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Patterns</a>: <code>switch</code> expression với relational pattern để phân loại breakpoint.</li>
+  <li><a href="../styling/material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>: phong cách theo platform, <code>VisualDensity</code> trong <code>ThemeData</code>.</li>
+  <li><a href="../styling/localization_i18n.md" target="_blank" rel="noopener">3.2.3 Localization and Internationalization</a>: RTL đảo trục chính của <code>Row</code>, chữ dài hơn khi dịch làm lộ lỗi overflow.</li>
+  <li><a href="../../../../knowledge/android/docs/jetpack_compose_ui/layout_and_view.md" target="_blank" rel="noopener">Layout and View</a> (Android): constraints, window size class và <code>BoxWithConstraints</code> trong Compose.</li>
+</ul>
+
+<p><strong>Học tiếp:</strong></p>
+
+<ul>
+  <li>2.2.2 DevTools and Debugging (chưa có bài): Layout Explorer để xem constraints.</li>
+  <li>8.1.1 GoRouter and Navigator 2.0 (chưa có bài): URL và deep link cho màn master-detail.</li>
+  <li>10.1.2 Build, Layout and Paint Pipeline (chưa có bài): RenderObject, relayout boundary, intrinsic.</li>
+  <li>11.1.2 Widget Testing (chưa có bài): kiểm thử bố cục ở nhiều kích thước và cỡ chữ.</li>
+</ul>
+
+<h2>Developer Curiosity Checklist</h2>
+
+<ul>
+  <li>Một <code>Text</code> dài trong <code>Row</code> được đo với constraints gì ở lượt đầu, và tại sao điều đó gây overflow?</li>
+  <li><code>Expanded</code> và <code>Flexible</code> khác nhau ở dòng nào trong <code>_constraintsForFlexChild</code>?</li>
+  <li>Khi nào <code>LayoutBuilder</code> và <code>MediaQuery.sizeOf</code> cho hai con số khác nhau, và bạn tin con số nào cho quyết định nào?</li>
+  <li>Trong ví dụ master-detail, điều gì xảy ra với đơn đang chọn nếu <code>_selectedOrderId</code> nằm trong <code>OrderListPane</code>?</li>
+</ul>
+
+<h2>Tham khảo</h2>
+
+<ul>
+  <li><a href="https://docs.flutter.dev/ui/layout/constraints" target="_blank" rel="noopener">Understanding constraints</a>: quy tắc constraints, tight/loose/unbounded, 29 ví dụ, cách đọc <code>performLayout</code>.</li>
+  <li><a href="https://docs.flutter.dev/ui/adaptive-responsive" target="_blank" rel="noopener">Adaptive and responsive design</a>, <a href="https://docs.flutter.dev/ui/adaptive-responsive/general" target="_blank" rel="noopener">General approach</a>, <a href="https://docs.flutter.dev/ui/adaptive-responsive/safearea-mediaquery" target="_blank" rel="noopener">SafeArea and MediaQuery</a>, <a href="https://docs.flutter.dev/ui/adaptive-responsive/large-screens" target="_blank" rel="noopener">Large screens and foldables</a>, <a href="https://docs.flutter.dev/ui/adaptive-responsive/input" target="_blank" rel="noopener">User input and accessibility</a>, <a href="https://docs.flutter.dev/ui/adaptive-responsive/capabilities" target="_blank" rel="noopener">Capabilities and policies</a>, <a href="https://docs.flutter.dev/ui/adaptive-responsive/platform-adaptations" target="_blank" rel="noopener">Automatic platform adaptations</a>, <a href="https://docs.flutter.dev/ui/adaptive-responsive/best-practices" target="_blank" rel="noopener">Best practices</a>.</li>
+  <li>API: <a href="https://api.flutter.dev/flutter/rendering/BoxConstraints-class.html" target="_blank" rel="noopener">BoxConstraints</a>, <a href="https://api.flutter.dev/flutter/widgets/Flex-class.html" target="_blank" rel="noopener">Flex</a>, <a href="https://api.flutter.dev/flutter/widgets/Expanded-class.html" target="_blank" rel="noopener">Expanded</a>, <a href="https://api.flutter.dev/flutter/widgets/Flexible-class.html" target="_blank" rel="noopener">Flexible</a>, <a href="https://api.flutter.dev/flutter/widgets/LayoutBuilder-class.html" target="_blank" rel="noopener">LayoutBuilder</a>, <a href="https://api.flutter.dev/flutter/widgets/MediaQuery-class.html" target="_blank" rel="noopener">MediaQuery</a>, <a href="https://api.flutter.dev/flutter/widgets/SafeArea-class.html" target="_blank" rel="noopener">SafeArea</a>, <a href="https://api.flutter.dev/flutter/widgets/SingleChildScrollView-class.html" target="_blank" rel="noopener">SingleChildScrollView</a>, <a href="https://api.flutter.dev/flutter/rendering/SliverGridDelegateWithMaxCrossAxisExtent-class.html" target="_blank" rel="noopener">SliverGridDelegateWithMaxCrossAxisExtent</a>, <a href="https://api.flutter.dev/flutter/painting/TextScaler-class.html" target="_blank" rel="noopener">TextScaler</a>, <a href="https://api.flutter.dev/flutter/widgets/DisplayFeatureSubScreen-class.html" target="_blank" rel="noopener">DisplayFeatureSubScreen</a>, <a href="https://api.flutter.dev/flutter/widgets/PopScope-class.html" target="_blank" rel="noopener">PopScope</a>.</li>
+  <li>Source framework (Flutter 3.50.0): <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/rendering/flex.dart" target="_blank" rel="noopener">rendering/flex.dart</a> (<code>_computeSizes</code>, <code>_constraintsForNonFlexChild</code>, <code>_debugCheckConstraints</code>), <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/widgets/layout_builder.dart" target="_blank" rel="noopener">widgets/layout_builder.dart</a>, <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/widgets/media_query.dart" target="_blank" rel="noopener">widgets/media_query.dart</a>.</li>
+  <li>Sample chính chủ: <a href="https://github.com/flutter/flutter/blob/3.50.0/examples/api/lib/widgets/layout_builder/layout_builder.0.dart" target="_blank" rel="noopener">examples/api LayoutBuilder</a>; trong <a href="https://github.com/flutter/samples" target="_blank" rel="noopener">flutter/samples</a>: <code>material_3_demo</code> (đổi <code>NavigationBar</code> sang <code>NavigationRail</code> theo mốc chiều rộng, <code>lib/src/constants.dart</code>), <code>compass_app</code> (<code>Dimens.of</code> chọn kích thước theo <code>MediaQuery.sizeOf</code>), <code>platform_design</code> (<code>Switch.adaptive</code>), <code>navigation_and_routing</code> (scaffold điều hướng adaptive bằng package <code>adaptive_navigation</code>, kết hợp go_router).</li>
+  <li><a href="https://m3.material.io/foundations/layout/applying-layout/window-size-classes" target="_blank" rel="noopener">Material 3: window size classes</a>.</li>
+  <li><a href="https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui" target="_blank" rel="noopener">Migrate to standalone material_ui and cupertino_ui packages</a>.</li>
+  <li><a href="https://pub.dev/packages/flutter_adaptive_scaffold" target="_blank" rel="noopener">flutter_adaptive_scaffold (discontinued)</a>.</li>
+  <li><a href="https://developer.android.com/about/versions/16/behavior-changes-16" target="_blank" rel="noopener">Android 16 behavior changes: large screen orientation and resizability</a>.</li>
+</ul>
+    `
+  },
+  'flutter-material-cupertino-styling': {
+    title: 'Material 3 and Cupertino Styling',
+    summary: 'Theme là một object cấu hình bất biến (ThemeData cho Material, CupertinoThemeData cho Cupertino) chứa các quyết định thị giác của app theo vai trò, gồm vai trò màu, thang chữ, style mặc định của component và token riêng, được đặt vào cây widget để mọi widget bên dưới tra cứu bằng Theme.of(context) thay vì tự giữ giá trị. Bài giải thích ColorScheme Material 3 sinh từ seed, TextTheme, component theme, ThemeExtension, dark mode, override cục bộ, Cupertino và phong cách adaptive, cùng việc Material và Cupertino tách thành package material_ui và cupertino_ui từ Flutter 3.47.',
+    status: 'published',
+    difficulty: 'intermediate',
+    estimatedReadingTime: '26 phút',
+    depth: 'standard',
+    tags: ['flutter', 'session-03', 'theming', 'material3', 'cupertino', 'color-scheme', 'theme-extension', 'dark-mode', 'design-system', 'material-ui'],
+    domain: 'Flutter Development',
+    module: 'Session 03: Widgets & UI Foundations',
+    prerequisites: ['flutter.widgets.stateless_stateful', 'flutter.widgets.inherited_widget'],
+    related: ['flutter.widgets.responsive_adaptive_layout', 'flutter.styling.assets_fonts_images', 'flutter.styling.localization_i18n', 'flutter.dart.classes_mixins_sealed'],
+    learningOutcomes: [
+      'Giải thích được một widget lấy màu, kiểu chữ và style component từ ThemeData qua Theme.of(context) thế nào, và thứ tự ưu tiên tham số widget, component theme, mặc định Material 3.',
+      'Phân biệt được các vai trò màu của ColorScheme Material 3 (primary và on-color, container, surface và surfaceContainer, error) và chọn đúng cách sinh ColorScheme bằng fromSeed, DynamicSchemeVariant hoặc dynamic color.',
+      'Thiết kế được design system của app trên ThemeData gồm ColorScheme, TextTheme, component theme và ThemeExtension cho token riêng, có light theme, dark theme và themeMode.',
+      'Áp dụng được override cục bộ bằng Theme với copyWith, CupertinoThemeData và các constructor .adaptive để giao diện đúng với từng vùng màn hình và từng nền tảng.',
+      'Xử lý được việc chuyển app từ package:flutter/material.dart và cupertino.dart sang package material_ui và cupertino_ui sau khi Material và Cupertino tách khỏi framework.'
+    ],
+    knowledgeGap: 'Không hiểu theme, developer viết Color(0xFF...) và fontSize thẳng vào từng widget nên bật dark mode thì chữ tối nằm trên nền tối, đổi màu thương hiệu phải sửa hàng trăm chỗ, nút Material vẫn mang màu tím mặc định vì ColorScheme chưa bao giờ được truyền vào MaterialApp, còn màu trạng thái đơn hàng bị nhét vào một vai trò Material không liên quan nên sai khi chuyển sáng tối. Không theo dõi việc tách Material khỏi framework thì nâng Flutter lên 3.50 sẽ gặp hàng loạt cảnh báo deprecated, và trộn hai import cũ mới làm lỗi kiểu khó hiểu như ColorScheme không gán được cho ColorScheme.',
+    updatedAt: '2026-11-17',
+    readTime: '26 phút',
+    content: `
+<h2>Vấn đề cần giải quyết</h2>
+
+<p>Mọi màn hình của app đều phải trả lời cùng một nhóm câu hỏi: nút chính màu gì, tiêu đề cỡ bao nhiêu, nền thẻ khác nền trang thế nào. Nếu mỗi widget tự trả lời bằng một hằng số:</p>
+
+<ul>
+  <li><strong>Không đổi được toàn cục.</strong> Đổi màu thương hiệu là đi sửa từng <code>Color(0xFF00897B)</code> rải khắp code.</li>
+  <li><strong>Dark mode vỡ.</strong> Chữ <code>Colors.black87</code> ổn trên nền sáng, nhưng gần như biến mất khi nền chuyển tối.</li>
+  <li><strong>Component không theo app.</strong> <code>FilledButton</code>, <code>TextField</code>, <code>Switch</code> không được khai báo gì sẽ mang màu tím mặc định của Material 3.</li>
+</ul>
+
+<pre data-lang="dart"><code>// order_badge.dart: mỗi widget tự giữ màu và cỡ chữ
+Container(
+  color: const Color(0xFFE0F2F1), // sáng thì đẹp, tối thì thành mảng sáng chói
+  child: const Text(
+    'Đang giao',
+    style: TextStyle(fontSize: 12, color: Colors.black87), // tối: chữ đen trên nền tối
+  ),
+);</code></pre>
+
+<p>Thứ cần có là <strong>một nơi duy nhất</strong> giữ các quyết định thị giác, và một cơ chế để widget hỏi "màu cho vai trò X ở đây là gì" thay vì tự quyết. Trong Flutter, nơi đó là theme. Bài này giải thích theme của Material 3 và Cupertino, cách dựng design system của công ty trên nó, và trạng thái hiện tại (11/2026) của hai thư viện này sau khi tách khỏi framework.</p>
+
+<h2>Sau khi học xong</h2>
+
+<ul>
+  <li>Giải thích được một widget lấy màu, kiểu chữ và style component từ ThemeData qua Theme.of(context) thế nào, và thứ tự ưu tiên tham số widget, component theme, mặc định Material 3.</li>
+  <li>Phân biệt được các vai trò màu của ColorScheme Material 3 (primary và on-color, container, surface và surfaceContainer, error) và chọn đúng cách sinh ColorScheme bằng fromSeed, DynamicSchemeVariant hoặc dynamic color.</li>
+  <li>Thiết kế được design system của app trên ThemeData gồm ColorScheme, TextTheme, component theme và ThemeExtension cho token riêng, có light theme, dark theme và themeMode.</li>
+  <li>Áp dụng được override cục bộ bằng Theme với copyWith, CupertinoThemeData và các constructor .adaptive để giao diện đúng với từng vùng màn hình và từng nền tảng.</li>
+  <li>Xử lý được việc chuyển app từ package:flutter/material.dart và cupertino.dart sang package material_ui và cupertino_ui sau khi Material và Cupertino tách khỏi framework.</li>
+</ul>
+
+<h2>Theme là gì?</h2>
+
+<p><strong>Theme</strong> là một object cấu hình bất biến (<code>ThemeData</code> cho Material, <code>CupertinoThemeData</code> cho Cupertino) chứa các quyết định thị giác của app <strong>theo vai trò</strong>: vai trò màu, thang chữ, style mặc định của từng component và token riêng của app. Object này được đặt vào cây widget bằng widget <code>Theme</code> (một <code>InheritedWidget</code>), để mọi widget bên dưới tra cứu bằng <code>Theme.of(context)</code> thay vì tự giữ giá trị.</p>
+
+<p><strong>Mental model: widget hỏi vai trò, theme trả giá trị.</strong> Widget không biết "xanh <code>#00897B</code>", chỉ biết "màu <code>primary</code>" hay "chữ <code>titleMedium</code>"; câu trả lời đến từ theme gần nhất phía trên nó. Đổi dark mode, đổi brand hay tô tối một vùng màn hình đều là <strong>thay bảng trả lời</strong>, code widget giữ nguyên.</p>
+
+<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">Cơ chế "tra ngược lên cây và đăng ký phụ thuộc" của <code>Theme.of</code> là cơ chế của <a href="../widgets/inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>. Bài này chỉ dùng kết quả: widget gọi <code>Theme.of(context)</code> tự build lại khi theme đổi.</div></div>
+
+<h2>Cách hoạt động</h2>
+
+<h3>1. MaterialApp, CupertinoApp và cấu trúc của ThemeData</h3>
+
+<p>Theme đi vào cây qua widget gốc: <code>MaterialApp</code> nhận <code>theme</code>, <code>darkTheme</code>, <code>highContrastTheme</code>, <code>highContrastDarkTheme</code> (đều là <code>ThemeData</code>) và <code>themeMode</code>, chọn một <code>ThemeData</code> rồi bọc cây con bằng <code>AnimatedTheme</code> (bên trong là <code>Theme</code>); <code>CupertinoApp</code> nhận <code>theme</code> kiểu <code>CupertinoThemeData</code> và bọc cây bằng <code>CupertinoTheme</code>. Một <code>ThemeData</code> gom các nhóm quyết định sau (chia theo section của <code>theme_data.dart</code>):</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Nhóm</th>
+      <th style="padding:8px 12px;text-align:left;">Field chính</th>
+      <th style="padding:8px 12px;text-align:left;">Vai trò</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Màu</td>
+      <td style="padding:8px 12px;"><code>colorScheme</code> (hoặc <code>colorSchemeSeed</code>)</td>
+      <td style="padding:8px 12px;">Toàn bộ vai trò màu Material 3</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Chữ và icon</td>
+      <td style="padding:8px 12px;"><code>textTheme</code>, <code>typography</code>, <code>fontFamily</code>, <code>iconTheme</code></td>
+      <td style="padding:8px 12px;">Thang chữ 15 kiểu, font, icon mặc định</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Component theme</td>
+      <td style="padding:8px 12px;"><code>filledButtonTheme</code>, <code>inputDecorationTheme</code>, <code>cardTheme</code>, <code>appBarTheme</code>…</td>
+      <td style="padding:8px 12px;">Style mặc định cho từng loại component</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Cấu hình chung</td>
+      <td style="padding:8px 12px;"><code>platform</code>, <code>visualDensity</code>, <code>materialTapTargetSize</code>, <code>pageTransitionsTheme</code>, <code>splashFactory</code></td>
+      <td style="padding:8px 12px;">Hành vi khác nhau theo nền tảng</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Mở rộng</td>
+      <td style="padding:8px 12px;"><code>extensions</code>, <code>adaptations</code>, <code>cupertinoOverrideTheme</code></td>
+      <td style="padding:8px 12px;">Token riêng của app, tuỳ biến adaptive, theme Cupertino trong app Material</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Các field màu rời (<code>primaryColor</code>, <code>canvasColor</code>, <code>cardColor</code>) vẫn còn, nhưng source ghi chúng "sẽ dần bị loại bỏ" (flutter/flutter#91772); component Material 3 đọc màu từ <code>colorScheme</code>. <strong>Material 3 là mặc định từ Flutter 3.16</strong> (<code>useMaterial3</code> mặc định <code>true</code>; theo doc của field, cờ này về lâu dài sẽ bị deprecate và chỉ còn M3). <strong><code>ThemeData</code> là immutable</strong>: muốn biến thể thì <code>copyWith</code> ra object mới; <code>operator ==</code> so từng field.</p>
+
+<pre data-lang="dart"><code>// lib/main.dart
+import 'package:material_ui/material_ui.dart'; // dự án dưới Flutter 3.47: package:flutter/material.dart
+
+void main() =&gt; runApp(const BookingApp());
+
+class BookingApp extends StatelessWidget {
+  const BookingApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Đặt lịch khám',
+      theme: ThemeData(colorSchemeSeed: const Color(0xFF1565C0)), // cách ngắn nhất để có theme M3 theo màu thương hiệu
+      home: const Scaffold(body: Center(child: Text('Chọn bác sĩ'))),
+    );
+  }
+}</code></pre>
+
+<div class="callout callout-important"><span class="callout-icon">🔴</span><div class="callout-body">Bài nhắm Flutter 3.50 stable. Code import <code>package:material_ui/material_ui.dart</code> (Cupertino: <code>package:cupertino_ui/cupertino_ui.dart</code>) vì từ 3.50 <code>package:flutter/material.dart</code> mang <code>@Deprecated</code> và <code>flutter create</code> thêm sẵn <code>material_ui</code> vào pubspec (mục 11). Tên class và API giữ nguyên; dự án dưới Flutter 3.47 chỉ cần đổi dòng import về <code>package:flutter/material.dart</code>.</div></div>
+
+<h3>2. ColorScheme Material 3: vai trò màu và sinh màu từ seed</h3>
+
+<p><code>ColorScheme</code> là tập <strong>vai trò màu</strong> (color role) mà mọi component Material 3 dùng, thiết kế theo <strong>cặp nền và nội dung</strong>: mỗi màu nền có một màu <code>on…</code> cho chữ hoặc icon đặt lên trên, đủ tương phản.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Nhóm vai trò</th>
+      <th style="padding:8px 12px;text-align:left;">Vai trò</th>
+      <th style="padding:8px 12px;text-align:left;">Dùng cho</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Accent</td>
+      <td style="padding:8px 12px;"><code>primary</code> / <code>onPrimary</code>, <code>secondary</code> / <code>onSecondary</code>, <code>tertiary</code> / <code>onTertiary</code></td>
+      <td style="padding:8px 12px;">Hành động chính (nút "Đặt hàng"), điểm nhấn phụ, điểm nhấn tương phản</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Container</td>
+      <td style="padding:8px 12px;"><code>primaryContainer</code> / <code>onPrimaryContainer</code> (tương tự cho secondary, tertiary)</td>
+      <td style="padding:8px 12px;">Thành phần cần nổi nhưng ít gắt hơn: chip đã chọn, FAB, thẻ được nhấn mạnh</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Error</td>
+      <td style="padding:8px 12px;"><code>error</code> / <code>onError</code>, <code>errorContainer</code> / <code>onErrorContainer</code></td>
+      <td style="padding:8px 12px;">Lỗi, hành động phá huỷ</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Surface</td>
+      <td style="padding:8px 12px;"><code>surface</code>, <code>onSurface</code>, <code>onSurfaceVariant</code></td>
+      <td style="padding:8px 12px;">Nền màn hình, chữ chính, chữ phụ</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Surface container</td>
+      <td style="padding:8px 12px;"><code>surfaceContainerLowest</code> → <code>surfaceContainerLow</code> → <code>surfaceContainer</code> → <code>surfaceContainerHigh</code> → <code>surfaceContainerHighest</code>, <code>surfaceDim</code>, <code>surfaceBright</code></td>
+      <td style="padding:8px 12px;">Các lớp nền chồng nhau: thẻ, bottom sheet, thanh điều hướng, ô nhập</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Viền và đảo</td>
+      <td style="padding:8px 12px;"><code>outline</code>, <code>outlineVariant</code>, <code>inverseSurface</code>, <code>onInverseSurface</code>, <code>inversePrimary</code></td>
+      <td style="padding:8px 12px;">Viền, đường chia, SnackBar nổi trên nền ngược màu</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Fixed</td>
+      <td style="padding:8px 12px;"><code>primaryFixed</code>, <code>onPrimaryFixed</code>…</td>
+      <td style="padding:8px 12px;">Màu giữ nguyên giữa sáng và tối</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Từ Flutter 3.22, <code>background</code>, <code>onBackground</code>, <code>surfaceVariant</code> bị deprecate (thay bằng <code>surface</code>, <code>onSurface</code>, <code>surfaceContainerHighest</code>), và M3 bỏ cách "phủ lớp primary mờ theo elevation": các lớp nền giờ là vai trò <code>surfaceContainer*</code> có tone khác nhau.</p>
+
+<p><strong>ColorScheme.fromSeed sinh cả bảng từ một màu.</strong> Từ một <strong>seed color</strong>, <code>material_color_utilities</code> dựng các <strong>tonal palette</strong> (primary, secondary, tertiary, neutral, neutral variant, error), mỗi palette là dải tone từ 0 (đen) đến 100 (trắng). Mỗi vai trò lấy một tone, khác nhau giữa sáng và tối: với scheme mặc định, <code>primary</code> lấy tone khoảng 40 ở chế độ sáng và khoảng 80 ở chế độ tối, <code>onPrimary</code> ở đầu kia của dải. Nhờ vậy cùng seed sinh được cả hai chế độ mà vẫn giữ tương phản. Tham số chính:</p>
+
+<ul>
+  <li><code>brightness</code>: sáng hoặc tối; tạo hai scheme từ cùng seed.</li>
+  <li><code>dynamicSchemeVariant</code> (từ Flutter 3.24): cách diễn giải seed. Mặc định <code>tonalSpot</code> (dịu, sắc độ thấp); <code>fidelity</code> và <code>content</code> giữ màu gần seed; ngoài ra <code>monochrome</code>, <code>neutral</code>, <code>vibrant</code>, <code>expressive</code>, <code>rainbow</code>, <code>fruitSalad</code>.</li>
+  <li><code>contrastLevel</code>: <code>-1.0</code> đến <code>1.0</code>; <code>0</code> chuẩn, <code>0.5</code> trung bình, <code>1.0</code> tương phản cao (dùng cho <code>highContrastTheme</code>).</li>
+  <li>Mọi vai trò (<code>primary</code>, <code>onPrimary</code>…) truyền được để ghi đè sau khi sinh.</li>
+</ul>
+
+<p>Hai nguồn màu khác: <strong>dynamic color</strong> (Android 12+, bảng màu sinh từ hình nền) không được framework tự đọc, mà qua package <code>dynamic_color</code> (bản 2.x phụ thuộc <code>material_ui</code>): <code>DynamicColorBuilder</code> trả <code>ColorScheme?</code> sáng và tối, <code>null</code> trên nền tảng không hỗ trợ để bạn rơi về scheme từ seed. <strong>Màu từ ảnh</strong>: <code>ColorScheme.fromImageProvider(provider: …)</code> (async) trích màu chủ đạo từ ảnh bìa, ảnh sản phẩm.</p>
+
+<h4>Ví dụ: giữ đúng màu thương hiệu khi sinh scheme từ seed</h4>
+
+<p><strong>Bài toán:</strong> màu thương hiệu của một app ví điện tử là cam rực <code>#FF6D00</code>. Dùng <code>fromSeed</code> mặc định, đội thiết kế phàn nàn nút "Nạp tiền" ra màu cam nâu, không giống logo.</p>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// lib/design_system/wallet_colors.dart
+import 'package:material_ui/material_ui.dart';
+
+const Color walletOrange = Color(0xFFFF6D00);
+
+// tonalSpot (mặc định): bảng màu dịu; primary là một tone đậm, sắc độ thấp của cam, trông ngả nâu.
+final ColorScheme defaultScheme = ColorScheme.fromSeed(seedColor: walletOrange);
+
+// fidelity: palette bám theo sắc độ của seed, nên primary vẫn là cam rực nhưng đã chỉnh tone cho đủ tương phản.
+final ColorScheme brandScheme = ColorScheme.fromSeed(
+  seedColor: walletOrange,
+  dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
+);
+
+// Bắt buộc đúng mã màu logo: ghi đè primary, và tự chịu trách nhiệm về onPrimary.
+final ColorScheme exactBrandScheme = ColorScheme.fromSeed(
+  seedColor: walletOrange,
+  dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
+  primary: walletOrange,
+  onPrimary: Colors.black, // chữ trắng trên cam rực không đủ tương phản cho chữ nhỏ
+);</code></pre>
+
+<p><strong>Kết quả:</strong> đặt ba scheme vào ba <code>Theme</code> cạnh nhau với cùng một <code>FilledButton</code>: <code>tonalSpot</code> cho nút cam trầm, <code>fidelity</code> cho cam sáng gần logo, bản ghi đè đúng <code>#FF6D00</code>. Ghi đè <code>primary</code> là rời khỏi bảo đảm tương phản của thuật toán, nên phải tự đo contrast cặp <code>primary</code>/<code>onPrimary</code>. Material Theme Builder (m3.material.io/theme-builder) giúp đội thiết kế và developer xem cùng một bảng trước khi chốt variant.</p>
+
+<h3>3. TextTheme và typography</h3>
+
+<p><code>TextTheme</code> là thang chữ Material 3 gồm 15 kiểu, chia năm nhóm, mỗi nhóm ba cỡ <code>Large</code>, <code>Medium</code>, <code>Small</code>:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Nhóm</th>
+      <th style="padding:8px 12px;text-align:left;">Cỡ Large / Medium / Small (logical pixel)</th>
+      <th style="padding:8px 12px;text-align:left;">Dùng cho</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>display</code></td>
+      <td style="padding:8px 12px;">57 / 45 / 36</td>
+      <td style="padding:8px 12px;">Con số lớn, màn hình chào</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>headline</code></td>
+      <td style="padding:8px 12px;">32 / 28 / 24</td>
+      <td style="padding:8px 12px;">Tiêu đề màn hình, tổng tiền</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>title</code></td>
+      <td style="padding:8px 12px;">22 / 16 / 14</td>
+      <td style="padding:8px 12px;">Tiêu đề thẻ, AppBar, mục danh sách</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>body</code></td>
+      <td style="padding:8px 12px;">16 / 14 / 12</td>
+      <td style="padding:8px 12px;">Nội dung; <code>bodyMedium</code> là chữ mặc định</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>label</code></td>
+      <td style="padding:8px 12px;">14 / 12 / 11</td>
+      <td style="padding:8px 12px;">Chữ trên nút, chip, nhãn nhỏ</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Cỡ chữ lấy từ <code>Typography.englishLike2021</code>. <code>TextTheme</code> trong <code>ThemeData</code> ghép từ hai phần: <strong>màu và font theo nền tảng</strong> (Roboto trên Android, font hệ thống Apple <code>CupertinoSystemText</code>/<code>CupertinoSystemDisplay</code> trên iOS và macOS; màu theo <code>colorScheme</code>), và <strong>phần hình học</strong> (cỡ, độ cao dòng, khoảng cách chữ) theo nhóm chữ viết <code>englishLike</code>, <code>dense</code> (Trung, Nhật, Hàn) hay <code>tall</code>, được ghép <strong>lúc <code>Theme.of</code> chạy</strong> theo <code>MaterialLocalizations</code> hiện tại (mục 4). Đặt font thương hiệu và chỉnh vài kiểu chữ:</p>
+
+<pre data-lang="dart"><code>// lib/design_system/app_text_theme.dart
+ThemeData base = ThemeData(
+  colorScheme: brandScheme,
+  fontFamily: 'BeVietnamPro', // áp font cho toàn bộ 15 kiểu; khai báo font trong pubspec học ở 3.2.2
+  textTheme: const TextTheme(
+    headlineSmall: TextStyle(fontWeight: FontWeight.w700), // chỉ đổi độ đậm, phần còn lại merge từ mặc định
+  ),
+);</code></pre>
+
+<p><code>textTheme</code> truyền vào <strong>được merge</strong> với thang mặc định, nên chỉ khai báo thuộc tính muốn đổi. Khai báo font thuộc <a href="assets_fonts_images.md" target="_blank" rel="noopener">3.2.2 Assets, Fonts and Images</a>; cỡ chữ theo trợ năng (<code>TextScaler</code>) thuộc <a href="../widgets/responsive_adaptive_layout.md" target="_blank" rel="noopener">3.1.3 Responsive and Adaptive Layout</a>.</p>
+
+<p><code>Text</code> không khai báo <code>style</code> vẫn có kiểu vì widget <code>Material</code> (trong <code>Scaffold</code>, <code>Card</code>, <code>Dialog</code>…) bọc nội dung bằng <code>AnimatedDefaultTextStyle</code> với <code>textTheme.bodyMedium</code>. <code>Text</code> nằm ngoài mọi <code>Material</code> hiện chữ đỏ gạch chân kép vàng: style báo lỗi <code>_errorTextStyle</code> mà <code>MaterialApp</code> cố ý đặt.</p>
+
+<h3>4. Một widget lấy màu và chữ từ theme thế nào</h3>
+
+<p>Luồng trung tâm của bài: từ lúc <code>MaterialApp</code> chọn theme đến lúc một nút đổi màu khi người dùng bật dark mode.</p>
+
+<h4>Ví dụ: thẻ tóm tắt đơn hàng tự đổi màu theo dark mode</h4>
+
+<p><strong>Bài toán:</strong> thẻ tóm tắt giỏ hàng (số sản phẩm, tổng tiền, nút "Thanh toán") không được chứa màu cố định nào, và phải tự chuyển tối khi người dùng bật dark mode trong cài đặt hệ thống.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>MaterialApp</code> chọn <code>ThemeData</code> theo <code>themeMode</code> và <code>MediaQuery.platformBrightnessOf</code>, rồi bọc cây con bằng <code>AnimatedTheme</code> → <code>Theme</code> → <code>_InheritedTheme</code>.</li>
+  <li><code>OrderSummaryCard.build</code> gọi <code>Theme.of(context)</code>: tìm <code>_InheritedTheme</code> gần nhất và đăng ký thẻ làm dependent (cơ chế ở 3.1.2).</li>
+  <li><code>Theme.of</code> trả bản đã localize: ghép phần hình học <code>TextTheme</code> theo <code>scriptCategory</code> của <code>MaterialLocalizations</code> (<code>ThemeData.localize</code>, có cache 5 phần tử).</li>
+  <li>Thẻ đọc vai trò: <code>Card</code> tự lấy nền <code>surfaceContainerLow</code>, số sản phẩm dùng <code>bodyMedium</code> màu <code>onSurfaceVariant</code>, tổng tiền dùng <code>headlineSmall</code> màu <code>primary</code>.</li>
+  <li><code>FilledButton</code> tìm style cho từng thuộc tính: <code>style</code> của nó, rồi <code>FilledButtonTheme.of(context)</code>, cuối cùng mặc định M3 (nền <code>colorScheme.primary</code>, chữ <code>labelLarge</code>). Các bước này cũng gọi <code>Theme.of</code>, nên nút cũng là dependent.</li>
+  <li>Người dùng bật dark mode. <code>platformBrightness</code> trong <code>MediaQuery</code> đổi; phần builder của <code>MaterialApp</code> (nằm dưới <code>MediaQuery</code> và đã đọc nó) build lại và chọn <code>darkTheme</code>.</li>
+  <li><code>AnimatedTheme</code> nội suy bằng <code>ThemeData.lerp</code> trong <code>kThemeAnimationDuration</code> (200 ms), mỗi frame một <code>ThemeData</code> trung gian.</li>
+  <li><code>updateShouldNotify</code> thấy <code>data</code> khác nên thẻ và nút build lại với màu mới; widget không gọi <code>Theme.of</code> thì không build lại vì theme.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant OS as Hệ điều hành
+    participant App as MaterialApp
+    participant T as AnimatedTheme và Theme
+    participant Card as OrderSummaryCard
+    participant Btn as FilledButton
+    App-&gt;&gt;T: (1) chọn ThemeData theo themeMode, bọc cây con
+    Card-&gt;&gt;T: (2) Theme.of(context), đăng ký dependent
+    T--&gt;&gt;Card: (3) ThemeData đã localize TextTheme
+    Note over Card: (4) đọc surfaceContainerLow, bodyMedium, headlineSmall, primary
+    Btn-&gt;&gt;T: (5) style widget, rồi FilledButtonTheme, rồi mặc định M3
+    OS-&gt;&gt;App: (6) bật dark mode, platformBrightness đổi
+    App-&gt;&gt;T: (7) chọn darkTheme, lerp trong 200 ms
+    T-&gt;&gt;Card: (8) updateShouldNotify true, build lại
+    T-&gt;&gt;Btn: (8) build lại với primary mới
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// lib/main.dart
+import 'package:material_ui/material_ui.dart';
+
+import 'cart/order_summary_card.dart';
+
+void main() =&gt; runApp(const ShopApp());
+
+class ShopApp extends StatelessWidget {
+  const ShopApp({super.key});
+
+  // Tạo ThemeData một lần: fromSeed tính toán màu, không nên chạy lại mỗi lần build.
+  static final ThemeData _light = ThemeData(
+    colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF00897B)),
+  );
+  static final ThemeData _dark = ThemeData(
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: const Color(0xFF00897B),
+      brightness: Brightness.dark,
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      theme: _light, // (1)
+      darkTheme: _dark, // (6) được chọn khi hệ thống ở chế độ tối
+      themeMode: ThemeMode.system, // (1) (6) mặc định, ghi rõ cho dễ đọc
+      home: Scaffold(
+        body: Center(
+          child: OrderSummaryCard(
+            itemCount: 3,
+            totalText: '1.250.000 ₫',
+            onCheckout: () {},
+          ),
+        ),
+      ),
+    );
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/cart/order_summary_card.dart
+import 'package:material_ui/material_ui.dart';
+
+class OrderSummaryCard extends StatelessWidget {
+  const OrderSummaryCard({
+    super.key,
+    required this.itemCount,
+    required this.totalText,
+    required this.onCheckout,
+  });
+
+  final int itemCount;
+  final String totalText;
+  final VoidCallback onCheckout;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context); // (2) (3) đăng ký phụ thuộc, nhận ThemeData đã localize
+    final ColorScheme colors = theme.colorScheme;
+    final TextTheme text = theme.textTheme;
+
+    return Card(
+      // (4) không truyền color: Card tự lấy surfaceContainerLow từ theme
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '$itemCount sản phẩm',
+              style: text.bodyMedium?.copyWith(color: colors.onSurfaceVariant), // (4)
+            ),
+            Text(
+              totalText,
+              style: text.headlineSmall?.copyWith(color: colors.primary), // (4)
+            ),
+            const SizedBox(height: 12),
+            FilledButton(
+              onPressed: onCheckout, // (5) không truyền style: dùng component theme hoặc mặc định M3
+              child: const Text('Thanh toán'),
+            ),
+          ],
+        ),
+      ),
+    );
+    // (7) (8) không cần code: đổi theme thì AnimatedTheme và InheritedWidget tự build lại thẻ và nút
+  }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> ở chế độ sáng, thẻ nền gần trắng ngả xanh ngọc, tổng tiền xanh ngọc đậm, nút xanh ngọc chữ trắng. Bật dark mode trong cài đặt (không khởi động lại app): trong khoảng 200 ms nền thẻ chuyển xám tối, tổng tiền và nút chuyển xanh ngọc nhạt chữ tối, dù code thẻ không có dòng nào về dark mode. Thuộc tính <code>TextTheme</code> có kiểu <code>TextStyle?</code>, nên code viết <code>text.bodyMedium?.copyWith(...)</code>; với <code>ThemeData</code> tạo bằng constructor chuẩn, 15 kiểu luôn có giá trị.</p>
+
+<h3>5. Component theme: style mặc định cho từng loại component</h3>
+
+<p>Mỗi component Material có một lớp <code>…ThemeData</code> nằm trong <code>ThemeData</code> (<code>filledButtonTheme</code>, <code>inputDecorationTheme</code>, <code>cardTheme</code>…), và nhiều component có thêm widget <code>…Theme</code> (một <code>InheritedTheme</code>) để đổi style cho một nhánh cây. Đây là cách <strong>đổi mặc định của cả app</strong> mà không bọc từng nút. Thứ tự tìm giá trị cho <strong>từng thuộc tính</strong> (theo <code>ButtonStyleButton</code>):</p>
+
+<ol>
+  <li>Tham số trực tiếp trên widget (<code>style:</code> của <code>FilledButton</code>).</li>
+  <li>Widget <code>FilledButtonTheme</code> gần nhất phía trên, nếu có.</li>
+  <li>Nếu không có widget đó: <code>ThemeData.filledButtonTheme</code>.</li>
+  <li>Mặc định Material 3, tính từ <code>colorScheme</code> và <code>textTheme</code>.</li>
+</ol>
+
+<div class="mermaid">
+flowchart TD
+    W{"(1) style của widget có giá trị?"} --&gt;|có| R["Dùng giá trị đó"]
+    W --&gt;|không| T{"(2) có FilledButtonTheme phía trên?"}
+    T --&gt;|có| TS["Lấy style của FilledButtonTheme đó"]
+    T --&gt;|không| AT["(3) Lấy ThemeData.filledButtonTheme"]
+    TS --&gt; TV{"Thuộc tính có giá trị?"}
+    AT --&gt; TV
+    TV --&gt;|có| R
+    TV --&gt;|không| D["(4) Mặc định M3 từ colorScheme và textTheme"]
+</div>
+
+<p>Hai điểm dễ hiểu sai:</p>
+
+<ul>
+  <li>Bước 2 và 3 <strong>thay thế nhau, không merge</strong>: <code>FilledButtonTheme.of</code> trả style của widget <code>FilledButtonTheme</code> gần nhất, không có mới lấy <code>ThemeData.filledButtonTheme</code>. Một <code>FilledButtonTheme</code> cục bộ chỉ đặt <code>minimumSize</code> sẽ làm mất <code>shape</code> cấp app trong nhánh đó, trừ khi tự <code>merge</code>.</li>
+  <li>Style là <code>WidgetStateProperty</code> (tên cũ <code>MaterialStateProperty</code>, đổi ở 3.22): giá trị có thể khác theo trạng thái <code>pressed</code>, <code>hovered</code>, <code>disabled</code>…; <code>FilledButton.styleFrom(...)</code> tạo sẵn property cho các trạng thái đó.</li>
+</ul>
+
+<p><code>ThemeData.cardTheme</code>, <code>dialogTheme</code>, <code>tabBarTheme</code> nhận <code>CardThemeData</code>, <code>DialogThemeData</code>, <code>TabBarThemeData</code> (chuẩn hoá trong khoảng 3.27–3.35).</p>
+
+<h4>Ví dụ: chuẩn hoá nút và ô nhập cho toàn app đặt lịch</h4>
+
+<p><strong>Bài toán:</strong> đội thiết kế yêu cầu mọi nút chính cao 48, bo góc 12, chữ đậm; mọi ô nhập có nền đặc, không viền. Nút "Huỷ lịch" là ngoại lệ màu đỏ, và thanh công cụ nhỏ trong màn lịch dùng nút thấp hơn.</p>
+
+<p><strong>Luồng chạy:</strong> (3) component theme cấp app khai báo một lần trong <code>ThemeData</code>; nút bình thường không truyền gì nên đi tới (3) hoặc (4); (1) nút "Huỷ lịch" ghi đè màu bằng <code>style:</code>; (2) thanh công cụ bọc <code>FilledButtonTheme</code> nhưng <strong>merge</strong> với style cấp app để giữ bo góc.</p>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// lib/design_system/component_themes.dart
+import 'package:material_ui/material_ui.dart';
+
+ThemeData withComponentThemes(ThemeData base) {
+  final ColorScheme colors = base.colorScheme;
+  return base.copyWith(
+    filledButtonTheme: FilledButtonThemeData( // (3) mặc định cấp app
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(64, 48),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        textStyle: base.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
+      ),
+    ),
+    inputDecorationTheme: InputDecorationThemeData(
+      filled: true,
+      fillColor: colors.surfaceContainerHighest,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide.none,
+      ),
+    ),
+  );
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/appointment/appointment_actions.dart
+import 'package:material_ui/material_ui.dart';
+
+class AppointmentActions extends StatelessWidget {
+  const AppointmentActions({super.key, required this.onReschedule, required this.onCancel});
+
+  final VoidCallback onReschedule;
+  final VoidCallback onCancel;
+
+  @override
+  Widget build(BuildContext context) {
+    final ColorScheme colors = Theme.of(context).colorScheme;
+    // (2) theme cục bộ cho thanh công cụ: lấy style cấp app làm nền rồi chỉ đổi chiều cao
+    final ButtonStyle compact = FilledButton.styleFrom(minimumSize: const Size(48, 36))
+        .merge(FilledButtonTheme.of(context).style);
+
+    return FilledButtonTheme(
+      data: FilledButtonThemeData(style: compact),
+      child: Row(
+        children: [
+          FilledButton(onPressed: onReschedule, child: const Text('Đổi giờ')), // (2) (4)
+          const SizedBox(width: 8),
+          FilledButton(
+            style: FilledButton.styleFrom( // (1) ngoại lệ tại chỗ
+              backgroundColor: colors.error,
+              foregroundColor: colors.onError,
+            ),
+            onPressed: onCancel,
+            child: const Text('Huỷ lịch'),
+          ),
+        ],
+      ),
+    );
+  }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> mọi <code>FilledButton</code> bo góc 12 mà không ai truyền <code>shape</code>. Trong thanh công cụ, hai nút cao 36 vẫn bo góc 12 nhờ <code>merge</code>; bỏ <code>.merge(...)</code> thì chúng quay về hình viên thuốc mặc định của M3. Nút "Huỷ lịch" màu <code>error</code>, vẫn đúng trong dark mode vì dùng vai trò.</p>
+
+<h3>6. ThemeExtension: token riêng của design system</h3>
+
+<p>Material 3 không có vai trò cho mọi thứ app cần (màu trạng thái đơn hàng, thang khoảng cách, màu biểu đồ). Nhét chúng vào vai trò không liên quan (dùng <code>tertiary</code> làm "đã giao") làm sai nghĩa và vỡ khi scheme đổi. <code>ThemeExtension</code> (từ Flutter 3.0) là chỗ chính thức cho các token này:</p>
+
+<pre data-lang="dart"><code>// Chữ ký trong theme_data.dart
+abstract class ThemeExtension&lt;T extends ThemeExtension&lt;T&gt;&gt; {
+  const ThemeExtension();
+  Object get type =&gt; T;
+  ThemeExtension&lt;T&gt; copyWith();
+  ThemeExtension&lt;T&gt; lerp(covariant ThemeExtension&lt;T&gt;? other, double t);
+}</code></pre>
+
+<ul>
+  <li><code>ThemeData(extensions: [...])</code> lưu extension vào map <strong>khoá theo <code>Type</code></strong>, mỗi kiểu một instance; <code>Theme.of(context).extension&lt;T&gt;()</code> trả <code>T?</code>, <code>null</code> nếu theme hiện tại không đăng ký kiểu đó.</li>
+  <li><code>ThemeData.lerp</code> gọi <code>lerp</code> của từng extension khi <code>AnimatedTheme</code> chuyển theme, nên token riêng chuyển mượt cùng màu Material (extension chỉ có ở theme đích thì được thêm thẳng). <code>copyWith</code> tạo biến thể.</li>
+</ul>
+
+<p>Widget đọc extension đi qua <code>Theme.of</code> nên cũng tự build lại khi theme đổi. Generic tự tham chiếu <code>T extends ThemeExtension&lt;T&gt;</code> và <code>covariant</code> xem <a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>.</p>
+
+<h4>Ví dụ: nhãn trạng thái đơn hàng có màu riêng cho sáng và tối</h4>
+
+<p><strong>Bài toán:</strong> nhãn trạng thái đơn hàng có cặp màu nền và chữ do đội thiết kế chọn, khác nhau giữa sáng và tối, và phải chuyển mượt cùng phần còn lại khi đổi chế độ.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>OrderStatusColors extends ThemeExtension&lt;OrderStatusColors&gt;</code> có hai instance hằng <code>light</code>, <code>dark</code>, cài <code>copyWith</code> và <code>lerp</code>.</li>
+  <li>Đăng ký <code>light</code> vào <code>theme</code>, <code>dark</code> vào <code>darkTheme</code>.</li>
+  <li><code>OrderStatusChip</code> gọi <code>Theme.of(context).extension&lt;OrderStatusColors&gt;()</code>: lấy instance theo kiểu và đăng ký phụ thuộc theme.</li>
+  <li>Khi đổi chế độ, mỗi frame <code>ThemeData.lerp</code> gọi <code>OrderStatusColors.lerp(dark, t)</code>, chip build lại với màu trung gian.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant Def as OrderStatusColors
+    participant TD as ThemeData
+    participant AT as AnimatedTheme
+    participant Chip as OrderStatusChip
+    Def-&gt;&gt;TD: (1) light và dark, có copyWith và lerp
+    TD-&gt;&gt;TD: (2) extensions của theme và darkTheme
+    Chip-&gt;&gt;TD: (3) extension của OrderStatusColors
+    TD--&gt;&gt;Chip: (3) instance theo Type, có thể null
+    AT-&gt;&gt;TD: (4) ThemeData.lerp mỗi frame
+    TD-&gt;&gt;Def: (4) OrderStatusColors.lerp(other, t)
+    AT-&gt;&gt;Chip: (4) build lại với màu trung gian
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// lib/design_system/order_status_colors.dart
+import 'package:material_ui/material_ui.dart';
+
+enum OrderStatus { pending, shipping, delivered, cancelled }
+
+/// Cặp màu nền và chữ cho một nhãn.
+@immutable
+class StatusTone {
+  const StatusTone(this.container, this.onContainer);
+
+  final Color container;
+  final Color onContainer;
+
+  static StatusTone lerp(StatusTone a, StatusTone b, double t) =&gt; StatusTone(
+        Color.lerp(a.container, b.container, t)!,
+        Color.lerp(a.onContainer, b.onContainer, t)!,
+      );
+}
+
+@immutable
+class OrderStatusColors extends ThemeExtension&lt;OrderStatusColors&gt; { // (1)
+  const OrderStatusColors({
+    required this.pending,
+    required this.shipping,
+    required this.delivered,
+    required this.cancelled,
+  });
+
+  final StatusTone pending;
+  final StatusTone shipping;
+  final StatusTone delivered;
+  final StatusTone cancelled;
+
+  static const OrderStatusColors light = OrderStatusColors( // (1)
+    pending: StatusTone(Color(0xFFFFE08A), Color(0xFF3E2E00)),
+    shipping: StatusTone(Color(0xFFD3E4FF), Color(0xFF001C3A)),
+    delivered: StatusTone(Color(0xFFB7F1B9), Color(0xFF002107)),
+    cancelled: StatusTone(Color(0xFFFFDAD6), Color(0xFF410002)),
+  );
+
+  static const OrderStatusColors dark = OrderStatusColors( // (1)
+    pending: StatusTone(Color(0xFF594400), Color(0xFFFFE08A)),
+    shipping: StatusTone(Color(0xFF00468A), Color(0xFFD3E4FF)),
+    delivered: StatusTone(Color(0xFF0B5222), Color(0xFFB7F1B9)),
+    cancelled: StatusTone(Color(0xFF93000A), Color(0xFFFFDAD6)),
+  );
+
+  StatusTone of(OrderStatus status) =&gt; switch (status) {
+        OrderStatus.pending =&gt; pending,
+        OrderStatus.shipping =&gt; shipping,
+        OrderStatus.delivered =&gt; delivered,
+        OrderStatus.cancelled =&gt; cancelled,
+      };
+
+  @override
+  OrderStatusColors copyWith({
+    StatusTone? pending,
+    StatusTone? shipping,
+    StatusTone? delivered,
+    StatusTone? cancelled,
+  }) {
+    return OrderStatusColors(
+      pending: pending ?? this.pending,
+      shipping: shipping ?? this.shipping,
+      delivered: delivered ?? this.delivered,
+      cancelled: cancelled ?? this.cancelled,
+    );
+  }
+
+  @override
+  OrderStatusColors lerp(OrderStatusColors? other, double t) { // (4)
+    if (other == null) return this;
+    return OrderStatusColors(
+      pending: StatusTone.lerp(pending, other.pending, t),
+      shipping: StatusTone.lerp(shipping, other.shipping, t),
+      delivered: StatusTone.lerp(delivered, other.delivered, t),
+      cancelled: StatusTone.lerp(cancelled, other.cancelled, t),
+    );
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/orders/order_status_chip.dart
+import 'package:material_ui/material_ui.dart';
+
+import '../design_system/order_status_colors.dart';
+
+class OrderStatusChip extends StatelessWidget {
+  const OrderStatusChip({super.key, required this.status, required this.label});
+
+  final OrderStatus status;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final StatusTone tone = theme.extension&lt;OrderStatusColors&gt;()!.of(status); // (3)
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: tone.container,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        child: Text(
+          label,
+          style: theme.textTheme.labelMedium?.copyWith(color: tone.onContainer),
+        ),
+      ),
+    );
+  }
+}</code></pre>
+
+<p>Đăng ký (bước 2) là một dòng trong mỗi theme: <code>ThemeData(colorScheme: …, extensions: const [OrderStatusColors.light])</code> và tương tự với <code>OrderStatusColors.dark</code> cho <code>darkTheme</code>.</p>
+
+<p><strong>Kết quả:</strong> chế độ sáng, nhãn "Đã giao" nền xanh lá nhạt chữ xanh lá rất đậm; bật dark mode, nhãn chuyển dần sang nền đậm chữ nhạt cùng lúc với nền màn hình. Quên đăng ký extension vào <code>darkTheme</code> thì <code>extension&lt;OrderStatusColors&gt;()</code> trả <code>null</code> và <code>!</code> ném lỗi khi chuyển tối: lỗi cấu hình lộ ra sớm thay vì âm thầm sai màu.</p>
+
+<h3>7. Dark mode: theme, darkTheme và themeMode</h3>
+
+<p>Dark mode <strong>không phải</strong> "đảo màu" theme sáng: bạn cung cấp hai <code>ThemeData</code> độc lập (thường cùng seed, khác <code>brightness</code>) và <code>MaterialApp</code> chọn một trong <code>_themeBuilder</code>:</p>
+
+<ul>
+  <li>Cần tối khi <code>themeMode</code> (mặc định <code>ThemeMode.system</code>) là <code>dark</code>, hoặc là <code>system</code> và <code>MediaQuery.platformBrightnessOf(context)</code> tối.</li>
+  <li>Thứ tự: cần tối và đang tương phản cao (<code>MediaQuery.highContrastOf</code>; theo doc 3.50 chỉ được cập nhật trên iOS 13+ và Android API 34+) thì <code>highContrastDarkTheme</code>; cần tối thì <code>darkTheme</code>; tương phản cao thì <code>highContrastTheme</code>; còn lại <code>theme</code>, cuối cùng <code>ThemeData()</code>. Theme nào <code>null</code> thì bỏ qua.</li>
+  <li><code>MaterialApp</code> cũng đặt <code>SystemUiOverlayStyle</code> cho thanh trạng thái theo brightness của theme được chọn.</li>
+</ul>
+
+<p>Phần chọn theme đọc <code>MediaQuery</code> nên chế độ <code>system</code> tự theo hệ điều hành. Muốn người dùng tự chọn thì giữ <code>ThemeMode</code> ở state phía trên <code>MaterialApp</code>.</p>
+
+<h4>Ví dụ: người dùng chọn Sáng, Tối hoặc Theo hệ thống trong Cài đặt</h4>
+
+<p><strong>Bài toán:</strong> màn Cài đặt có ba lựa chọn giao diện. Chọn xong, toàn app đổi ngay, không cần khởi động lại.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>State</code> của widget gốc giữ <code>ThemeMode</code>, khởi tạo <code>ThemeMode.system</code>.</li>
+  <li>Người dùng chọn "Tối" trong <code>SegmentedButton</code>, <code>onThemeModeChanged(ThemeMode.dark)</code> được gọi.</li>
+  <li>Widget gốc <code>setState</code>, <code>MaterialApp</code> build lại với <code>themeMode</code> mới.</li>
+  <li><code>_themeBuilder</code> chọn theme như trên.</li>
+  <li><code>AnimatedTheme</code> chuyển dần, các dependent build lại như mục 4.</li>
+</ol>
+
+<div class="mermaid">
+flowchart TD
+    S1["(1) State giữ ThemeMode.system"] --&gt; U["(2) Người dùng chọn Tối"]
+    U --&gt; SS["(3) setState, MaterialApp build lại"]
+    SS --&gt; M{"(4) themeMode?"}
+    M --&gt;|light| L["Dùng theme"]
+    M --&gt;|dark| D["Dùng darkTheme, null thì theme"]
+    M --&gt;|system| P{"platformBrightness tối?"}
+    P --&gt;|có| D
+    P --&gt;|không| L
+    L --&gt; A["(5) AnimatedTheme chuyển dần, dependent build lại"]
+    D --&gt; A
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// lib/app.dart
+import 'package:material_ui/material_ui.dart';
+
+import 'design_system/app_theme.dart';
+import 'settings/appearance_settings_screen.dart';
+
+class ShopApp extends StatefulWidget {
+  const ShopApp({super.key});
+
+  @override
+  State&lt;ShopApp&gt; createState() =&gt; _ShopAppState();
+}
+
+class _ShopAppState extends State&lt;ShopApp&gt; {
+  ThemeMode _themeMode = ThemeMode.system; // (1)
+
+  void _changeThemeMode(ThemeMode mode) {
+    setState(() =&gt; _themeMode = mode); // (3)
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      theme: AppTheme.light, // ThemeData tạo sẵn một lần, xem Ví dụ thực tế
+      darkTheme: AppTheme.dark,
+      themeMode: _themeMode, // (4) MaterialApp tự chọn theme theo giá trị này
+      home: AppearanceSettingsScreen(
+        themeMode: _themeMode,
+        onThemeModeChanged: _changeThemeMode,
+      ),
+    );
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/settings/appearance_settings_screen.dart
+import 'package:material_ui/material_ui.dart';
+
+class AppearanceSettingsScreen extends StatelessWidget {
+  const AppearanceSettingsScreen({
+    super.key,
+    required this.themeMode,
+    required this.onThemeModeChanged,
+  });
+
+  final ThemeMode themeMode;
+  final ValueChanged&lt;ThemeMode&gt; onThemeModeChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Giao diện')),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: SegmentedButton&lt;ThemeMode&gt;(
+          segments: const [
+            ButtonSegment(value: ThemeMode.system, label: Text('Theo hệ thống')),
+            ButtonSegment(value: ThemeMode.light, label: Text('Sáng')),
+            ButtonSegment(value: ThemeMode.dark, label: Text('Tối')),
+          ],
+          selected: {themeMode},
+          onSelectionChanged: (selection) =&gt; onThemeModeChanged(selection.first), // (2)
+        ),
+      ),
+    ); // (5) không cần code: AnimatedTheme lo phần chuyển
+  }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> chọn "Tối" thì cả màn Cài đặt chuyển tối trong khoảng 200 ms; chọn "Theo hệ thống" thì app theo cài đặt máy, kể cả khi đổi lúc app đang mở. Lựa chọn mất khi tắt app: lưu xuống máy là việc của 6.1.1 SharedPreferences and Secure Storage (chưa có bài), đưa <code>ThemeMode</code> vào lớp state riêng là của 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài).</p>
+
+<h3>8. Override cục bộ: Theme với copyWith</h3>
+
+<p>Một vùng màn hình cần theme khác (banner nền tối trong màn hình sáng): bọc vùng đó bằng <code>Theme(data: …)</code>, widget bên trong gọi <code>Theme.of</code> sẽ gặp <code>Theme</code> này trước.</p>
+
+<ul>
+  <li><strong>Mở rộng theme cha</strong> bằng <code>Theme.of(context).copyWith(...)</code>: giữ font, component theme, extension, chỉ đổi phần cần đổi. Cách tài liệu chính thức khuyên dùng.</li>
+  <li><strong>Theme độc lập</strong> bằng <code>ThemeData(...)</code> mới: bỏ qua hoàn toàn theme app, kể cả font và extension; hiếm khi là điều bạn muốn.</li>
+  <li><strong>Chỉ một loại component</strong>: dùng widget component theme (<code>FilledButtonTheme</code>…) như mục 5.</li>
+</ul>
+
+<p>Trong <code>build</code>, widget <code>Theme</code> còn bọc <code>CupertinoTheme</code> (dựng từ theme Material nếu không có theme Cupertino riêng), <code>IconTheme</code> và <code>DefaultSelectionStyle</code>, nên icon và widget Cupertino bên trong cũng đổi theo.</p>
+
+<h4>Ví dụ: banner khuyến mãi nền tối trong màn hình chủ sáng</h4>
+
+<p><strong>Bài toán:</strong> màn hình chủ app đặt đồ ăn dùng theme sáng, nhưng banner "Giảm 50% cuối tuần" phải nền tối, và nút, chữ trong banner phải tự đúng màu mà không truyền màu tay.</p>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// lib/home/weekend_promo_banner.dart
+import 'package:material_ui/material_ui.dart';
+
+class WeekendPromoBanner extends StatelessWidget {
+  const WeekendPromoBanner({super.key, required this.onOpenDeals});
+
+  final VoidCallback onOpenDeals;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData appTheme = Theme.of(context);
+    final ColorScheme darkScheme = ColorScheme.fromSeed(
+      seedColor: appTheme.colorScheme.primary,
+      brightness: Brightness.dark,
+    );
+
+    return Theme(
+      data: appTheme.copyWith(colorScheme: darkScheme), // giữ font, component theme, extension
+      child: Builder( // context mới nằm DƯỚI Theme vừa tạo
+        builder: (context) {
+          final ThemeData promo = Theme.of(context); // trả theme tối của banner
+          return Container(
+            color: promo.colorScheme.surface,
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Giảm 50% cuối tuần',
+                    style: promo.textTheme.titleMedium?.copyWith(color: promo.colorScheme.onSurface),
+                  ),
+                ),
+                FilledButton(onPressed: onOpenDeals, child: const Text('Xem ưu đãi')),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> banner nền tối chữ sáng, nút "Xem ưu đãi" màu primary nhạt của scheme tối, giữa màn hình chủ sáng. Bỏ <code>Builder</code> và dùng <code>appTheme</code> để tô <code>Container</code> thì nền là <code>surface</code> <strong>sáng</strong> của theme cha, vì <code>context</code> của <code>WeekendPromoBanner</code> nằm trên <code>Theme</code> vừa tạo (lỗi context phân tích ở <a href="../widgets/inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>). Gọi <code>fromSeed</code> trong <code>build</code> chấp nhận được vì banner ít build lại; vùng build thường xuyên thì tính sẵn scheme.</p>
+
+<h3>9. Cupertino: CupertinoApp, CupertinoThemeData và màu động</h3>
+
+<p>Cupertino là bộ widget theo Human Interface Guidelines của Apple. Theme của nó nhỏ hơn Material nhiều:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;"><code>CupertinoThemeData</code></th>
+      <th style="padding:8px 12px;text-align:left;">Ý nghĩa</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>brightness</code></td>
+      <td style="padding:8px 12px;"><code>null</code> thì theo độ sáng hệ thống</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>primaryColor</code>, <code>primaryContrastingColor</code></td>
+      <td style="padding:8px 12px;">Màu nhấn (nút, link, tab đang chọn) và màu tương phản với nó</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>textTheme</code> (<code>CupertinoTextThemeData</code>)</td>
+      <td style="padding:8px 12px;"><code>textStyle</code>, <code>actionTextStyle</code>, <code>navTitleTextStyle</code>, <code>navLargeTitleTextStyle</code>, <code>tabLabelTextStyle</code>, <code>pickerTextStyle</code>…</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>barBackgroundColor</code>, <code>scaffoldBackgroundColor</code></td>
+      <td style="padding:8px 12px;">Nền thanh điều hướng và nền trang</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>applyThemeToAll</code></td>
+      <td style="padding:8px 12px;">Áp <code>primaryColor</code> cho cả những chỗ mặc định dùng màu hệ thống</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Không có <code>ColorScheme</code>, thang chữ 15 kiểu, component theme hay <code>ThemeExtension</code>. Đổi lại có <strong>màu động</strong>: <code>CupertinoColors.label</code>, <code>CupertinoColors.systemBlue</code>… là <code>CupertinoDynamicColor</code>, chứa sẵn biến thể sáng, tối, tương phản cao và nền nâng (elevated). <code>CupertinoTheme.of(context)</code> trả theme đã <code>resolveFrom(context)</code>; màu tự lấy từ <code>CupertinoColors</code> thì gọi <code>CupertinoDynamicColor.resolve(color, context)</code>. Vì vậy <code>CupertinoApp</code> không có <code>darkTheme</code>.</p>
+
+<p>Hai hệ theme nối nhau: trong <code>MaterialApp</code>, <code>Theme</code> đặt sẵn <code>CupertinoTheme</code> dựng từ theme Material, nên <code>CupertinoSwitch</code>, <code>CupertinoDatePicker</code> lấy primary của Material (muốn khác thì dùng <code>ThemeData.cupertinoOverrideTheme</code>); ngược lại, <code>Theme.of</code> trong <code>CupertinoApp</code> trả <code>ThemeData</code> dựng từ theme Cupertino, nên widget Material lẻ không mang màu tím mặc định.</p>
+
+<pre data-lang="dart"><code>// lib/ios_app.dart: app chỉ nhắm iOS, dùng Cupertino toàn bộ
+import 'package:cupertino_ui/cupertino_ui.dart'; // dự án dưới Flutter 3.47: package:flutter/cupertino.dart
+
+class ClinicIosApp extends StatelessWidget {
+  const ClinicIosApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const CupertinoApp(
+      theme: CupertinoThemeData(
+        primaryColor: CupertinoColors.systemTeal, // màu động: tự đổi biến thể sáng và tối
+      ),
+      home: CupertinoPageScaffold(
+        navigationBar: CupertinoNavigationBar(middle: Text('Lịch khám')),
+        child: Center(child: Text('Chưa có lịch khám nào')),
+      ),
+    );
+  }
+}</code></pre>
+
+<h3>10. Phong cách adaptive theo nền tảng</h3>
+
+<p>"Adaptive" ở mức styling là trông và cư xử đúng thói quen từng nền tảng; bố cục theo kích thước và kiểu input thuộc <a href="../widgets/responsive_adaptive_layout.md" target="_blank" rel="noopener">3.1.3 Responsive and Adaptive Layout</a>.</p>
+
+<p><strong>Material tự thích nghi một phần qua <code>ThemeData.platform</code></strong> (mặc định <code>defaultTargetPlatform</code>), theo source 3.50:</p>
+
+<ul>
+  <li>Typography: font hệ thống Apple trên iOS và macOS, Roboto trên Android.</li>
+  <li>Chuyển trang: Android dùng <code>PredictiveBackPageTransitionsBuilder</code>; iOS, macOS dùng <code>CupertinoPageTransitionsBuilder</code> (trượt từ phải, vuốt cạnh để quay lại); Windows, Linux dùng <code>ZoomPageTransitionsBuilder</code>.</li>
+  <li>Hiệu ứng chạm: <code>InkSparkle</code> trên Android (không phải web), <code>InkRipple</code> nơi khác. Desktop dùng <code>visualDensity</code> gọn hơn và <code>MaterialTapTargetSize.shrinkWrap</code>.</li>
+</ul>
+
+<p><strong>Constructor <code>.adaptive</code></strong> chọn widget Cupertino trên iOS và macOS, Material ở nơi khác: <code>Switch.adaptive</code>, <code>Slider.adaptive</code>, <code>Checkbox.adaptive</code>, <code>Radio.adaptive</code>, <code>CircularProgressIndicator.adaptive</code>, <code>AlertDialog.adaptive</code> (kèm <code>showAdaptiveDialog</code>), <code>Icons.adaptive.share</code>… Riêng <code>Switch</code> tuỳ biến được thêm qua <code>ThemeData.adaptations</code> (<code>Adaptation&lt;SwitchThemeData&gt;</code>).</p>
+
+<p>Ba chiến lược, chi phí tăng dần:</p>
+
+<ol>
+  <li><strong>Material ở mọi nơi, chỉnh theo nền tảng</strong>: một <code>MaterialApp</code>, <code>.adaptive</code> cho switch, dialog, loading; phần lớn app thương mại chọn cách này.</li>
+  <li><strong>Design system riêng của công ty</strong> trên <code>ThemeData</code> (như Ví dụ thực tế): giống nhau mọi nền tảng, chỉ chuyển trang và cử chỉ back theo nền tảng.</li>
+  <li><strong>Hai cây UI</strong> (<code>MaterialApp</code> cho Android, <code>CupertinoApp</code> cho iOS): "native" nhất nhưng gần gấp đôi chi phí UI và test.</li>
+</ol>
+
+<p>Muốn xem giao diện iOS khi chạy trên Android, đặt <code>ThemeData(platform: TargetPlatform.iOS)</code> lúc phát triển.</p>
+
+<h3>11. Material và Cupertino tách khỏi framework: material_ui và cupertino_ui</h3>
+
+<p>Material và Cupertino từng nằm trong framework (<code>package:flutter/material.dart</code>, <code>package:flutter/cupertino.dart</code>), nên mọi bản sửa hay component mới phải chờ bản stable (khoảng 3 tháng một lần), và nâng SDK cũng kéo theo thay đổi giao diện. Issue tổng flutter/flutter#101479 "Move the material and cupertino packages outside of Flutter" mở từ 4/2022. Trạng thái tính đến 11/2026:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Thời điểm</th>
+      <th style="padding:8px 12px;text-align:left;">Sự kiện</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">7/4/2026</td>
+      <td style="padding:8px 12px;">Đóng băng mọi đóng góp vào Material và Cupertino trong repo flutter/flutter</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Flutter 3.44 (5/2026)</td>
+      <td style="padding:8px 12px;">Bản stable đầu tiên mang code Material và Cupertino đã đóng băng</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Flutter 3.47 (8/2026)</td>
+      <td style="padding:8px 12px;"><code>material_ui</code> và <code>cupertino_ui</code> 1.0.0 lên pub.dev ngày 12/8/2026, là bản sao đúng code đã đóng băng; app tự chọn chuyển (opt-in) bằng <code>dart fix</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Flutter 3.50 (11/2026)</td>
+      <td style="padding:8px 12px;"><code>package:flutter/material.dart</code>, <code>package:flutter/cupertino.dart</code> và các delegate Material/Cupertino của <code>flutter_localizations</code> mang <code>@Deprecated</code> (thông điệp ghi "deprecated after v3.47.0-0.0.pre", nhưng các bản stable 3.47.x chưa có annotation); template <code>flutter create</code> thêm <code>material_ui: ^1.1.0</code> vào pubspec và import <code>material_ui</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Chưa công bố</td>
+      <td style="padding:8px 12px;">Ngày gỡ hẳn hai thư viện khỏi framework</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Hai package theo semantic versioning, phát hành theo nhịp riêng (dự kiến hằng tuần) và yêu cầu Flutter 3.47 trở lên. Chúng đã đi xa hơn bản đóng băng: changelog <code>material_ui</code> có enum <code>StyleVariant</code> cho Material 3 và Material 3 Expressive (1.2.0), Expressive cho <code>IconButton</code> (1.5.0) và <code>ElevatedButton</code> (1.11.0). <strong>Tính năng Material mới chỉ có trong <code>material_ui</code>.</strong></p>
+
+<p>Ảnh hưởng tới app:</p>
+
+<ul>
+  <li><strong>Thêm dependency, đổi import, API giữ nguyên.</strong> Thêm <code>material_ui</code> (và <code>cupertino_ui</code> nếu dùng widget Cupertino) vào <code>dependencies</code>. Theo hướng dẫn migrate chính thức, tên symbol và class không đổi, chỉ khác thư viện chứa chúng. Template 3.50 vẫn giữ <code>uses-material-design: true</code> (đóng gói font Material Icons).</li>
+  <li><strong>Widget nền tảng không đổi.</strong> <code>package:flutter/widgets.dart</code> vẫn trong framework; code chỉ dùng widget nền tảng không cần <code>material_ui</code>.</li>
+  <li><strong>Hai thư viện là hai kiểu khác nhau.</strong> <code>ColorScheme</code> của <code>package:flutter/material.dart</code> và của <code>package:material_ui</code> là hai class khác nhau. Trộn import, hoặc dùng package chưa migrate có API công khai nhận <code>ThemeData</code>, <code>ColorScheme</code>, <code>TextTheme</code>, sẽ gây lỗi kiểu.</li>
+  <li><strong>Localization có bẫy.</strong> Delegate Material và Cupertino chuyển vào package mới (<code>GlobalMaterialLocalizations.delegates</code> của <code>material_ui</code> gồm cả Cupertino và Widgets). Bản cùng tên trong <code>flutter_localizations</code> bị deprecate ở 3.50 và phục vụ kiểu <code>MaterialLocalizations</code> cũ, còn hằng <code>AppLocalizations.localizationsDelegates</code> do gen-l10n 3.50 sinh ra vẫn trỏ bản cũ, nên dùng nó trong app đã migrate có thể làm date picker quay về tiếng Anh. Cách khai báo đúng ở <a href="localization_i18n.md" target="_blank" rel="noopener">3.2.3 Localization and Internationalization</a>.</li>
+  <li><strong>Package chưa migrate</strong> nhưng chỉ đọc theme lúc chạy (<code>Theme.of</code>, <code>MaterialLocalizations.of</code>) dùng được nhờ <code>MaterialUiCompatibilityBridge</code> đặt trong <code>MaterialApp.builder</code>: nó dựng <code>ThemeData</code> và localization kiểu cũ cho cây con. Bridge không sửa được lỗi kiểu ở chữ ký API, và bản thân nó cũng mang <code>@Deprecated</code> vì chỉ là công cụ tạm thời.</li>
+  <li><strong>Dự án dưới Flutter 3.47</strong> không dùng được <code>material_ui</code> và không nhận cảnh báo deprecated: giữ <code>package:flutter/material.dart</code>, migrate khi nâng SDK.</li>
+  <li><strong>Tác giả package</strong>: hướng dẫn chính thức khuyên coi việc chuyển sang thư viện mới là tăng major version, vì với người dùng đó là thay đổi phá vỡ.</li>
+</ul>
+
+<p>Cách migrate một app:</p>
+
+<pre data-lang="yaml"><code># pubspec.yaml (Flutter 3.47 trở lên)
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0 # template flutter create 3.50 thêm sẵn
+  cupertino_ui: ^1.1.0 # chỉ khi dùng widget Cupertino
+
+flutter:
+  uses-material-design: true</code></pre>
+
+<pre data-lang="bash"><code># Flutter 3.47 trở lên
+dart fix --apply --code=migrate_design_widgets
+# Nếu dart fix không tự thêm package vào pubspec:
+flutter pub add material_ui
+flutter pub add cupertino_ui
+dart fix --apply</code></pre>
+
+<pre data-lang="dart"><code>// Trước
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+// Sau
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';</code></pre>
+
+<pre data-lang="dart"><code>// lib/main.dart: còn dependency chưa migrate, chỉ đọc Theme.of lúc chạy
+MaterialApp(
+  theme: AppTheme.light,
+  builder: (context, child) =&gt; MaterialUiCompatibilityBridge(child: child!),
+  home: const HomeScreen(),
+);</code></pre>
+
+<div class="callout callout-warn"><span class="callout-icon">⚠️</span><div class="callout-body">Lộ trình cho team dưới Flutter 3.47: nâng SDK lên 3.50, chạy <code>dart fix</code>, rà package bên thứ ba chưa migrate, dùng bridge trong thời gian chờ. Đừng đợi tới khi framework gỡ hẳn thư viện cũ, lúc đó mọi package chưa migrate sẽ hỏng cùng lúc.</div></div>
+
+<h2>Ví dụ thực tế</h2>
+
+<h3>Design system của công ty trên ThemeData</h3>
+
+<p><strong>Bài toán:</strong> design system của một công ty thương mại điện tử gồm màu thương hiệu xanh ngọc, font Be Vietnam Pro, nút bo góc 12, ô nhập nền đặc, bốn màu trạng thái đơn hàng, thang khoảng cách 4/8/16/24/32; app có sáng, tối và tương phản cao, và developer viết màn hình mới không phải nhớ mã màu hay số pixel nào.</p>
+
+<p><strong>Luồng dựng theme:</strong></p>
+
+<ol>
+  <li><code>Brand</code> giữ token gốc (seed, font) ở một chỗ.</li>
+  <li><code>AppTheme._build</code> sinh <code>ColorScheme.fromSeed</code> với <code>fidelity</code> để màu chính bám logo.</li>
+  <li>Áp font thương hiệu qua <code>fontFamily</code>.</li>
+  <li>Thêm component theme bằng <code>withComponentThemes</code> (mục 5) và <code>cardTheme</code>.</li>
+  <li>Gắn <code>ThemeExtension</code>: <code>OrderStatusColors</code> (mục 6) và <code>AppSpacing</code>, chọn instance theo brightness.</li>
+  <li><code>MaterialApp</code> nhận bốn <code>ThemeData</code> (sáng, tối, hai bản tương phản cao), mỗi cái tính một lần.</li>
+  <li>Widget đọc qua extension trên <code>BuildContext</code> (<code>context.colors</code>, <code>context.spacing</code>).</li>
+</ol>
+
+<div class="mermaid">
+flowchart LR
+    B["(1) Brand: seed, font"] --&gt; CS["(2) ColorScheme.fromSeed fidelity"]
+    CS --&gt; TT["(3) TextTheme với font thương hiệu"]
+    TT --&gt; CT["(4) Component themes"]
+    CT --&gt; EX["(5) ThemeExtension: trạng thái, spacing"]
+    EX --&gt; APP["(6) MaterialApp: light, dark, high contrast"]
+    APP --&gt; W["(7) Widget đọc qua context.colors, context.spacing"]
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// lib/design_system/brand.dart
+import 'package:material_ui/material_ui.dart';
+
+abstract final class Brand { // (1) token gốc duy nhất
+  static const Color seed = Color(0xFF00897B);
+  static const String fontFamily = 'BeVietnamPro'; // khai báo trong pubspec, xem 3.2.2
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/design_system/app_spacing.dart
+import 'dart:ui' show lerpDouble;
+
+import 'package:material_ui/material_ui.dart';
+
+@immutable
+class AppSpacing extends ThemeExtension&lt;AppSpacing&gt; {
+  const AppSpacing({
+    required this.xs,
+    required this.sm,
+    required this.md,
+    required this.lg,
+    required this.xl,
+  });
+
+  final double xs;
+  final double sm;
+  final double md;
+  final double lg;
+  final double xl;
+
+  static const AppSpacing regular = AppSpacing(xs: 4, sm: 8, md: 16, lg: 24, xl: 32);
+
+  @override
+  AppSpacing copyWith({double? xs, double? sm, double? md, double? lg, double? xl}) {
+    return AppSpacing(
+      xs: xs ?? this.xs,
+      sm: sm ?? this.sm,
+      md: md ?? this.md,
+      lg: lg ?? this.lg,
+      xl: xl ?? this.xl,
+    );
+  }
+
+  @override
+  AppSpacing lerp(AppSpacing? other, double t) {
+    if (other == null) return this;
+    return AppSpacing(
+      xs: lerpDouble(xs, other.xs, t)!,
+      sm: lerpDouble(sm, other.sm, t)!,
+      md: lerpDouble(md, other.md, t)!,
+      lg: lerpDouble(lg, other.lg, t)!,
+      xl: lerpDouble(xl, other.xl, t)!,
+    );
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/design_system/app_theme.dart
+import 'package:material_ui/material_ui.dart';
+
+import 'app_spacing.dart';
+import 'brand.dart';
+import 'component_themes.dart';
+import 'order_status_colors.dart';
+
+abstract final class AppTheme {
+  // (6) static final: mỗi ThemeData được tính đúng một lần, lần đầu được đọc
+  static final ThemeData light = _build(Brightness.light);
+  static final ThemeData dark = _build(Brightness.dark);
+  static final ThemeData highContrastLight = _build(Brightness.light, contrastLevel: 1.0);
+  static final ThemeData highContrastDark = _build(Brightness.dark, contrastLevel: 1.0);
+
+  static ThemeData _build(Brightness brightness, {double contrastLevel = 0.0}) {
+    final ColorScheme colorScheme = ColorScheme.fromSeed( // (2)
+      seedColor: Brand.seed,
+      brightness: brightness,
+      dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
+      contrastLevel: contrastLevel,
+    );
+
+    final ThemeData base = ThemeData(
+      colorScheme: colorScheme,
+      fontFamily: Brand.fontFamily, // (3)
+      extensions: &lt;ThemeExtension&lt;dynamic&gt;&gt;[ // (5)
+        brightness == Brightness.dark ? OrderStatusColors.dark : OrderStatusColors.light,
+        AppSpacing.regular,
+      ],
+    );
+
+    return withComponentThemes(base).copyWith( // (4) nút, ô nhập từ mục 5
+      cardTheme: CardThemeData(
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: colorScheme.outlineVariant),
+        ),
+      ),
+    );
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/design_system/theme_context.dart
+import 'package:material_ui/material_ui.dart';
+
+import 'app_spacing.dart';
+import 'order_status_colors.dart';
+
+/// (7) Một điểm truy cập ngắn gọn; vẫn đi qua Theme.of nên vẫn đăng ký phụ thuộc.
+extension AppThemeContext on BuildContext {
+  ThemeData get theme =&gt; Theme.of(this);
+  ColorScheme get colors =&gt; Theme.of(this).colorScheme;
+  TextTheme get textStyles =&gt; Theme.of(this).textTheme;
+  AppSpacing get spacing =&gt; Theme.of(this).extension&lt;AppSpacing&gt;()!;
+  OrderStatusColors get statusColors =&gt; Theme.of(this).extension&lt;OrderStatusColors&gt;()!;
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/orders/order_tile.dart
+import 'package:material_ui/material_ui.dart';
+
+import '../design_system/order_status_colors.dart';
+import '../design_system/theme_context.dart';
+import 'order_status_chip.dart';
+
+class OrderTile extends StatelessWidget {
+  const OrderTile({
+    super.key,
+    required this.orderCode,
+    required this.totalText,
+    required this.status,
+    required this.statusLabel,
+  });
+
+  final String orderCode;
+  final String totalText;
+  final OrderStatus status;
+  final String statusLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final spacing = context.spacing; // (7)
+    return Card(
+      child: Padding(
+        padding: EdgeInsets.all(spacing.md),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Đơn $orderCode', style: context.textStyles.titleMedium),
+                  SizedBox(height: spacing.xs),
+                  Text(
+                    totalText,
+                    style: context.textStyles.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
+                  ),
+                ],
+              ),
+            ),
+            OrderStatusChip(status: status, label: statusLabel),
+          ],
+        ),
+      ),
+    );
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/app.dart (phần MaterialApp)
+MaterialApp(
+  theme: AppTheme.light, // (6)
+  darkTheme: AppTheme.dark,
+  highContrastTheme: AppTheme.highContrastLight,
+  highContrastDarkTheme: AppTheme.highContrastDark,
+  themeMode: _themeMode, // giữ ở state như mục 7
+  home: const OrderHistoryScreen(),
+);</code></pre>
+
+<p><strong>Kết quả:</strong> màn lịch sử đơn hàng hiện các thẻ viền mảnh, tiêu đề Be Vietnam Pro, khoảng cách 16, nhãn trạng thái đúng màu; chuyển tối thì mọi thứ, kể cả nhãn, chuyển mượt cùng nhau. Bật Increase Contrast trong cài đặt trợ năng (iOS 13+, Android API 34+), app chọn theme <code>contrastLevel: 1.0</code>. Đổi màu thương hiệu chỉ cần sửa <code>Brand.seed</code>. Luật code review: trong <code>lib/</code> ngoài <code>design_system/</code> không có <code>Color(0x</code> hay số pixel khoảng cách viết tay. Nếu thang khoảng cách không bao giờ đổi theo theme, một class hằng (<code>abstract final class Spacing { static const md = 16.0; }</code>) đơn giản hơn <code>ThemeExtension</code>.</p>
+
+<h3>Các bài toán thường gặp khác</h3>
+
+<ul>
+  <li><strong>White-label nhiều brand.</strong> Đổi <code>Brand</code> thành <code>BrandConfig</code> (seed, font, <code>OrderStatusColors</code> riêng) và <code>AppTheme.forBrand(config, brightness)</code>; brand do flavor quyết định (12.1.1 Flavors and Environments, chưa có bài). Widget không đổi vì chỉ đọc vai trò.</li>
+  <li><strong>Dynamic color có fallback.</strong> Bọc <code>MaterialApp</code> bằng <code>DynamicColorBuilder</code>: có scheme động (Android 12+) thì dùng <code>lightDynamic.harmonized()</code>, không thì scheme từ seed. Màu trạng thái nên <code>harmonizeWith(colorScheme.primary)</code> để không lạc tông mà vẫn giữ nghĩa.</li>
+  <li><strong>App lớn chuyển sang material_ui.</strong> Chạy <code>dart fix</code> (mục 11) trong PR riêng, không trộn thay đổi giao diện; liệt kê dependency còn import <code>package:flutter/material.dart</code>, dùng bridge cho package chỉ đọc theme lúc chạy, thay hoặc chờ package có API công khai nhận <code>ThemeData</code>.</li>
+</ul>
+
+<h2>So sánh với các cách tiếp cận khác</h2>
+
+<p><strong>So với <code>MaterialTheme</code> của Jetpack Compose.</strong> Cùng hiện thực Material 3 nên khái niệm gần như trùng, khác ở cơ chế và mức "tự động". Đối chiếu với <a href="../../../../knowledge/android/docs/jetpack_compose_ui/theming/material_design_theme.md" target="_blank" rel="noopener">9.4.1 Material Design Theme</a> và <a href="../../../../knowledge/android/docs/jetpack_compose_ui/theming/custom_theme.md" target="_blank" rel="noopener">9.4.2 Custom Theme</a>:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Khía cạnh</th>
+      <th style="padding:8px 12px;text-align:left;">Compose</th>
+      <th style="padding:8px 12px;text-align:left;">Flutter</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Đặt theme vào cây</td>
+      <td style="padding:8px 12px;">Composable <code>MaterialTheme(colorScheme, typography, shapes)</code></td>
+      <td style="padding:8px 12px;"><code>MaterialApp(theme: ThemeData)</code> hoặc widget <code>Theme</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Đọc theme</td>
+      <td style="padding:8px 12px;"><code>MaterialTheme.colorScheme.primary</code> (CompositionLocal)</td>
+      <td style="padding:8px 12px;"><code>Theme.of(context).colorScheme.primary</code> (InheritedWidget)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Dark mode</td>
+      <td style="padding:8px 12px;">Tự chọn scheme với <code>isSystemInDarkTheme()</code></td>
+      <td style="padding:8px 12px;"><code>theme</code>, <code>darkTheme</code>, <code>themeMode</code>; <code>MaterialApp</code> tự chọn</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Chuyển theme</td>
+      <td style="padding:8px 12px;">Đổi ngay, muốn mượt phải tự animate</td>
+      <td style="padding:8px 12px;"><code>AnimatedTheme</code> tự nội suy 200 ms</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Dynamic color</td>
+      <td style="padding:8px 12px;"><code>dynamicLightColorScheme(context)</code> có sẵn</td>
+      <td style="padding:8px 12px;">Package <code>dynamic_color</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Shape</td>
+      <td style="padding:8px 12px;">Có <code>Shapes</code> scale</td>
+      <td style="padding:8px 12px;">Không có shape scale; shape đặt trong từng component theme</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Style mặc định cho mọi nút</td>
+      <td style="padding:8px 12px;">Không có component theme; viết composable bọc hoặc truyền <code>ButtonDefaults</code></td>
+      <td style="padding:8px 12px;"><code>filledButtonTheme</code> và các component theme khác trong <code>ThemeData</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Token riêng</td>
+      <td style="padding:8px 12px;">Data class + <code>CompositionLocal</code> riêng</td>
+      <td style="padding:8px 12px;"><code>ThemeExtension</code> (có <code>lerp</code>) hoặc <code>InheritedWidget</code> riêng</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Điểm dễ vấp cho dev Compose: Flutter <strong>có</strong> component theme toàn cục, nên đừng vội viết <code>AppPrimaryButton</code> bọc <code>FilledButton</code> chỉ để đặt bo góc; ngược lại, không có shape scale nên bo góc thống nhất phải đặt ở từng component theme hoặc một extension.</p>
+
+<p><strong>So với package dựng theme.</strong> <code>flex_color_scheme</code> (bản 9.x yêu cầu <code>material_ui</code>) sinh <code>ThemeData</code> và component theme nhất quán từ vài tham số; đổi lại thêm một tầng trừu tượng và phụ thuộc nhịp cập nhật của package. Design system lớn thường tự viết <code>AppTheme</code> để kiểm soát từng token.</p>
+
+<p><strong>So với design system không dựa Material</strong> (<code>fluent_ui</code>, <code>macos_ui</code>): tự dựng widget trên <code>widgets</code> với <code>InheritedWidget</code> theme riêng, cái giá là tự viết lại mọi component, trợ năng và trạng thái tương tác.</p>
+
+<h2>Khi nào nên và không nên dùng</h2>
+
+<p><strong>Nên đưa vào theme:</strong></p>
+
+<ul>
+  <li>Giá trị thị giác lặp lại ở hai nơi trở lên, hoặc đổi theo sáng tối, brand, tương phản.</li>
+  <li>Token nghiệp vụ không có vai trò Material tương ứng (trạng thái đơn hàng, màu biểu đồ): <code>ThemeExtension</code>.</li>
+  <li>Style mặc định của component: component theme thay cho widget bọc.</li>
+</ul>
+
+<p><strong>Không nên:</strong></p>
+
+<ul>
+  <li>Đưa dữ liệu hay state nghiệp vụ (người dùng hiện tại, giỏ hàng, cờ tính năng) vào <code>ThemeExtension</code>; đó là việc của state management (4.2.x, chưa có bài).</li>
+  <li>Tạo token cho giá trị chỉ một widget dùng: để nó là hằng cục bộ.</li>
+  <li>Bọc <code>Theme</code> quanh một nút đơn lẻ để đổi một màu: dùng tham số <code>style:</code> của chính nút đó.</li>
+  <li>Tạo <code>ThemeData</code> hay gọi <code>ColorScheme.fromSeed</code> trong <code>build</code> của widget build thường xuyên.</li>
+</ul>
+
+<p>Chọn Material, Cupertino hay hai cây UI theo ba chiến lược ở mục 10; chỉ tự dựng trên <code>widgets</code> khi design system khác Material tới mức ghi đè tốn hơn viết lại.</p>
+
+<h2>Sai lầm thường gặp</h2>
+
+<p><strong>1. Hardcode màu và chữ thay vì đọc vai trò.</strong></p>
+
+<pre data-lang="dart"><code>// Sai: tối thì chữ đen trên nền tối
+Text('Tổng cộng', style: TextStyle(color: Colors.black87, fontSize: 16));
+
+// Đúng: vai trò và kiểu chữ từ theme
+Text('Tổng cộng', style: Theme.of(context).textTheme.bodyLarge);</code></pre>
+
+<p>Phát hiện sớm: tìm <code>Colors.</code> và <code>Color(0x</code> ngoài thư mục design system khi review, hoặc golden test cả hai chế độ (11.1.2 Widget Testing and Golden Tests, chưa có bài).</p>
+
+<p><strong>2. Ghép sai cặp nền và nội dung.</strong> Chữ <code>onSurface</code> trên nền <code>primary</code>, hay <code>onPrimary</code> trên <code>primaryContainer</code>: seed hiện tại có thể vẫn đọc được, đổi seed hoặc dynamic color là mất tương phản. Quy tắc: nền <code>X</code> thì chữ <code>onX</code>.</p>
+
+<p><strong>3. Gọi <code>Theme.of(context)</code> bằng context nằm trên theme.</strong></p>
+
+<pre data-lang="dart"><code>// Sai: context này nằm TRÊN MaterialApp, Theme.of trả ThemeData.fallback() màu tím
+@override
+Widget build(BuildContext context) {
+  return MaterialApp(
+    theme: AppTheme.light,
+    home: Scaffold(backgroundColor: Theme.of(context).colorScheme.surface),
+  );
+}</code></pre>
+
+<p>Sửa: đọc theme trong widget con (<code>home: const HomeScreen()</code>) hoặc bọc <code>Builder</code>, cùng loại lỗi với banner ở mục 8.</p>
+
+<p><strong>4. <code>copyWith(extensions: ...)</code> làm mất extension khác.</strong></p>
+
+<pre data-lang="dart"><code>// Sai: OrderStatusColors biến mất trong nhánh này
+Theme.of(context).copyWith(extensions: [AppSpacing.regular.copyWith(md: 12)]);</code></pre>
+
+<p><code>copyWith</code> <strong>thay cả map</strong> extension, không merge, nên <code>extension&lt;OrderStatusColors&gt;()!</code> ném lỗi trong nhánh đó. Sửa: truyền đủ, ví dụ <code>extensions: [...Theme.of(context).extensions.values, AppSpacing.regular.copyWith(md: 12)]</code> (map khoá theo kiểu nên phần tử cùng kiểu đứng sau thay phần tử trước).</p>
+
+<p><strong>5. Quên đăng ký extension ở <code>darkTheme</code>, hoặc <code>lerp</code> trả <code>this</code>.</strong> Thiếu ở <code>darkTheme</code> thì crash khi chuyển tối. <code>lerp</code> qua loa (<code>return this;</code>) làm token riêng "nhảy" ở cuối chuyển cảnh trong khi màu Material chuyển mượt. Viết <code>lerp</code> thật bằng <code>Color.lerp</code>, <code>lerpDouble</code>.</p>
+
+<p><strong>6. Dùng API deprecated vì copy code cũ.</strong> <code>colorScheme.background</code>, <code>surfaceVariant</code> (từ 3.22), <code>color.withOpacity(0.5)</code> (thay bằng <code>withValues(alpha: 0.5)</code> từ 3.27), <code>ThemeData.dialogBackgroundColor</code> (3.29), <code>indicatorColor</code> (3.32); <code>ThemeData(primarySwatch: …)</code> không ảnh hưởng component M3. Bật <code>flutter analyze</code> trong CI để cảnh báo không tích tụ.</p>
+
+<p><strong>7. Trộn import cũ và mới.</strong></p>
+
+<pre data-lang="text"><code>The argument type 'ColorScheme (where ColorScheme is defined in .../flutter/lib/src/material/color_scheme.dart)'
+can't be assigned to the parameter type 'ColorScheme (where ColorScheme is defined in .../material_ui/lib/src/color_scheme.dart)'.</code></pre>
+
+<p>Cùng tên nhưng là hai class ở hai thư viện (đường dẫn trong thông báo chỉ minh hoạ). Sửa: đưa cả app về một thư viện bằng <code>dart fix</code>, nâng package bên thứ ba lên bản đã migrate.</p>
+
+<p><strong>8. Widget Cupertino trong app Material không ra màu mong muốn.</strong> Chúng đọc <code>CupertinoTheme</code> dựng từ theme Material (mục 9); muốn màu khác thì đặt <code>ThemeData.cupertinoOverrideTheme</code>.</p>
+
+<h2>Lịch sử phát triển</h2>
+
+<ul>
+  <li><strong>Flutter 1.0 (12/2018):</strong> Material và Cupertino là thư viện của chính package <code>flutter</code>; <code>ThemeData</code> xoay quanh field màu rời (<code>primaryColor</code>, <code>accentColor</code>, <code>primarySwatch</code>).</li>
+  <li><strong>Flutter 1.22 tới 2.5 (2020 tới 2021):</strong> <code>TextButton</code>, <code>ElevatedButton</code>, <code>OutlinedButton</code> cùng <code>ButtonStyle</code> và component theme riêng từng loại nút (1.22) thay <code>FlatButton</code>, <code>RaisedButton</code>, <code>ButtonTheme</code>; component dần đọc <code>ColorScheme</code>, các field <code>accent…</code> bị deprecate ở 2.5 vì field rời không mô tả được quan hệ nền và nội dung.</li>
+  <li><strong>Flutter 2.10 và 3.0 (2022):</strong> Material 3 opt-in qua <code>useMaterial3</code>; <code>ColorScheme.fromSeed</code> và các vai trò M3 (2.10); <code>ThemeExtension</code> (3.0, PR flutter/flutter#98033) cho token riêng mà không phải fork <code>ThemeData</code>.</li>
+  <li><strong>Flutter 3.16 (11/2023):</strong> <code>useMaterial3</code> mặc định <code>true</code>.</li>
+  <li><strong>Flutter 3.22 tới 3.24 (2024):</strong> vai trò <code>surfaceContainer*</code>, <code>surfaceDim</code>, <code>surfaceBright</code> thay lớp phủ mờ theo elevation; deprecate <code>background</code>, <code>onBackground</code>, <code>surfaceVariant</code>; <code>fromSeed</code> dùng thuật toán <code>DynamicScheme</code> mới; <code>MaterialState</code> đổi tên <code>WidgetState</code> vì cơ chế trạng thái thuộc lớp <code>widgets</code> (3.22). <code>dynamicSchemeVariant</code> có từ 3.24.</li>
+  <li><strong>Flutter 3.27 tới 3.35 (12/2024 tới 2025):</strong> <code>Color</code> hỗ trợ wide gamut (<code>withValues</code>, deprecate <code>withOpacity</code>); chuẩn hoá component theme sang lớp <code>…ThemeData</code>, đưa <code>dialogBackgroundColor</code>, <code>indicatorColor</code> về component theme tương ứng.</li>
+  <li><strong>Flutter 3.41 (2/2026):</strong> <code>material_color_utilities</code> 0.13 đổi tone của bốn vai trò <code>on…Container</code> theo bản cập nhật token M3, nên scheme từ seed có thể khác bản cũ ở các vai trò này.</li>
+  <li><strong>4/2026 tới 11/2026:</strong> tách Material và Cupertino thành <code>material_ui</code>, <code>cupertino_ui</code> (mốc ở mục 11). Lý do: thư viện thiết kế có nhịp phát hành riêng, nâng SDK không kéo theo thay đổi giao diện, mở đường cho Material 3 Expressive.</li>
+</ul>
+
+<h2>Kết nối hệ thống</h2>
+
+<p><strong>Tiên quyết:</strong></p>
+
+<ul>
+  <li><a href="../widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>: <code>build</code>, <code>setState</code> trong ví dụ đổi <code>ThemeMode</code>.</li>
+  <li><a href="../widgets/inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>: cơ chế của <code>Theme.of</code> và lỗi context nằm trên provider.</li>
+</ul>
+
+<p><strong>Liên quan:</strong></p>
+
+<ul>
+  <li><a href="../widgets/responsive_adaptive_layout.md" target="_blank" rel="noopener">3.1.3 Responsive and Adaptive Layout</a>: adaptive theo kích thước và input, <code>TextScaler</code>.</li>
+  <li><a href="assets_fonts_images.md" target="_blank" rel="noopener">3.2.2 Assets, Fonts and Images</a>: khai báo font thương hiệu dùng trong <code>fontFamily</code>.</li>
+  <li><a href="localization_i18n.md" target="_blank" rel="noopener">3.2.3 Localization and Internationalization</a>: khai báo delegate sau khi tách package.</li>
+  <li><a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>: generic tự tham chiếu và <code>covariant</code> trong <code>ThemeExtension</code>.</li>
+  <li>Android: <a href="../../../../knowledge/android/docs/jetpack_compose_ui/theming/material_design_theme.md" target="_blank" rel="noopener">9.4.1 Material Design Theme</a> và <a href="../../../../knowledge/android/docs/jetpack_compose_ui/theming/custom_theme.md" target="_blank" rel="noopener">9.4.2 Custom Theme</a> (Compose).</li>
+</ul>
+
+<p><strong>Học tiếp:</strong></p>
+
+<ul>
+  <li>2.2.1 pub.dev and Package Management (chưa có bài): thêm <code>material_ui</code>, <code>dynamic_color</code> và quản lý version.</li>
+  <li>4.1.1 ChangeNotifier and ValueNotifier (chưa có bài): đưa <code>ThemeMode</code> ra khỏi widget gốc.</li>
+  <li>6.1.1 SharedPreferences and Secure Storage (chưa có bài): lưu lựa chọn giao diện.</li>
+  <li>9.1.2 Implicit and Explicit Animated Widgets (chưa có bài): <code>AnimatedTheme</code> là một implicit animated widget.</li>
+  <li>11.1.2 Widget Testing and Golden Tests (chưa có bài): golden test cho cả sáng và tối.</li>
+  <li>12.1.1 Flavors and Environments (chưa có bài): theme theo brand khi build white-label.</li>
+</ul>
+
+<h2>Developer Curiosity Checklist</h2>
+
+<ul>
+  <li>Vì sao widget không gọi <code>Theme.of</code> thì không build lại khi đổi dark mode, còn <code>FilledButton</code> không truyền <code>style</code> vẫn build lại?</li>
+  <li>Một <code>FilledButtonTheme</code> cục bộ chỉ đặt <code>minimumSize</code> làm mất bo góc cấp app. Vì sao, và sửa bằng gì?</li>
+  <li>Cùng seed <code>#FF6D00</code>, vì sao <code>tonalSpot</code> cho nút cam nâu còn <code>fidelity</code> cho cam rực? Khi nào nên ghi đè thẳng <code>primary</code>?</li>
+  <li>Điều gì xảy ra với nhãn trạng thái nếu <code>OrderStatusColors.lerp</code> trả <code>this</code>?</li>
+  <li>App của bạn đang ở Flutter nào, và còn package nào import <code>package:flutter/material.dart</code>?</li>
+</ul>
+
+<h2>Tham khảo</h2>
+
+<ul>
+  <li><a href="https://docs.flutter.dev/cookbook/design/themes" target="_blank" rel="noopener">Use themes to share colors and font styles</a>: theme cấp app, override bằng <code>Theme</code> và <code>copyWith</code>, thứ tự ưu tiên style.</li>
+  <li>API: <a href="https://api.flutter.dev/flutter/material/ThemeData-class.html" target="_blank" rel="noopener">ThemeData</a>, <a href="https://api.flutter.dev/flutter/material/Theme/of.html" target="_blank" rel="noopener">Theme.of</a>, <a href="https://api.flutter.dev/flutter/material/ColorScheme/ColorScheme.fromSeed.html" target="_blank" rel="noopener">ColorScheme.fromSeed</a>, <a href="https://api.flutter.dev/flutter/material/DynamicSchemeVariant.html" target="_blank" rel="noopener">DynamicSchemeVariant</a>, <a href="https://api.flutter.dev/flutter/material/ThemeExtension-class.html" target="_blank" rel="noopener">ThemeExtension</a>, <a href="https://api.flutter.dev/flutter/material/TextTheme-class.html" target="_blank" rel="noopener">TextTheme</a>, <a href="https://api.flutter.dev/flutter/material/MaterialApp/themeMode.html" target="_blank" rel="noopener">MaterialApp.themeMode</a>, <a href="https://api.flutter.dev/flutter/cupertino/CupertinoThemeData-class.html" target="_blank" rel="noopener">CupertinoThemeData</a>, <a href="https://api.flutter.dev/flutter/cupertino/CupertinoDynamicColor-class.html" target="_blank" rel="noopener">CupertinoDynamicColor</a>.</li>
+  <li>Source framework (Flutter 3.50.0; <code>material_ui</code> 1.0.0 là bản sao của code này, các bản sau có thể khác): <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/material/theme.dart" target="_blank" rel="noopener">material/theme.dart</a> (<code>Theme.of</code>, <code>_InheritedTheme</code>), <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/material/theme_data.dart" target="_blank" rel="noopener">material/theme_data.dart</a> (<code>ThemeExtension</code>, <code>localize</code>, <code>lerp</code>), <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/material/app.dart" target="_blank" rel="noopener">material/app.dart</a> (<code>_themeBuilder</code>, <code>AnimatedTheme</code>), <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/material/button_style_button.dart" target="_blank" rel="noopener">material/button_style_button.dart</a> (thứ tự tìm style), <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/material/typography.dart" target="_blank" rel="noopener">material/typography.dart</a>.</li>
+  <li>Breaking changes: <a href="https://docs.flutter.dev/release/breaking-changes/material-3-default" target="_blank" rel="noopener">Material 3 by default</a>, <a href="https://docs.flutter.dev/release/breaking-changes/new-color-scheme-roles" target="_blank" rel="noopener">New ColorScheme roles</a>, <a href="https://docs.flutter.dev/release/breaking-changes/material-color-utilities" target="_blank" rel="noopener">material_color_utilities update</a>, <a href="https://docs.flutter.dev/release/breaking-changes" target="_blank" rel="noopener">danh sách breaking changes</a>.</li>
+  <li>Tách Material và Cupertino: <a href="https://flutter.dev/blog/flutters-material-and-cupertino-code-freeze" target="_blank" rel="noopener">Flutter's Material and Cupertino code freeze</a>, <a href="https://flutter.dev/blog/decoupling-material-cupertino" target="_blank" rel="noopener">Material and Cupertino decoupling are here</a>, <a href="https://flutter.dev/blog/whats-new-in-flutter-3-47" target="_blank" rel="noopener">What's new in Flutter 3.47</a>, <a href="https://flutter.dev/blog/whats-new-in-flutter-3-50" target="_blank" rel="noopener">What's new in Flutter 3.50</a>, <a href="https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui" target="_blank" rel="noopener">Migrate to standalone material_ui and cupertino_ui packages</a>, issue <a href="https://github.com/flutter/flutter/issues/101479" target="_blank" rel="noopener">flutter/flutter#101479</a>, PR deprecate <a href="https://github.com/flutter/flutter/pull/192957" target="_blank" rel="noopener">flutter/flutter#192957</a>.</li>
+  <li>Package: <a href="https://pub.dev/packages/material_ui" target="_blank" rel="noopener">material_ui</a> (và <a href="https://pub.dev/packages/material_ui/changelog" target="_blank" rel="noopener">changelog</a>), <a href="https://pub.dev/packages/cupertino_ui" target="_blank" rel="noopener">cupertino_ui</a>, <a href="https://pub.dev/packages/dynamic_color" target="_blank" rel="noopener">dynamic_color</a>.</li>
+  <li><a href="https://github.com/flutter/flutter/pull/98033" target="_blank" rel="noopener">Introduce Theme extensions (flutter/flutter#98033)</a>.</li>
+  <li>Material Design 3: <a href="https://m3.material.io/styles/color/roles" target="_blank" rel="noopener">Color roles</a>, <a href="https://m3.material.io/theme-builder" target="_blank" rel="noopener">Material Theme Builder</a>.</li>
+</ul>
+    `
+  },
+  'flutter-assets-fonts-images': {
+    title: 'Assets, Fonts and Images',
+    summary: 'Asset là file tĩnh được đóng gói cùng app, khai báo trong pubspec.yaml và đọc theo key qua AssetBundle; font là asset được engine đăng ký theo family, còn ảnh (từ asset, mạng, file hay bộ nhớ) đi qua ImageProvider để được tìm key, tra ImageCache, giải mã thành bitmap rồi phát qua ImageStream. Bitmap đã giải mã tốn chiều rộng × chiều cao × 4 byte bất kể file nén nhỏ cỡ nào, nên kích thước giải mã phải được giới hạn theo ô hiển thị.',
+    status: 'published',
+    difficulty: 'intermediate',
+    estimatedReadingTime: '25 phút',
+    depth: 'deep-dive',
+    tags: ['flutter', 'session-03', 'assets', 'fonts', 'images', 'image-cache', 'memory'],
+    domain: 'Flutter Development',
+    module: 'Session 03: Widgets & UI Foundations',
+    prerequisites: ['flutter.widgets.stateless_stateful', 'flutter.async.futures_async_await'],
+    related: ['flutter.widgets.inherited_widget', 'flutter.widgets.responsive_adaptive_layout', 'flutter.styling.material_cupertino', 'flutter.async.isolates'],
+    learningOutcomes: [
+      'Giải thích được cách Flutter đóng gói asset khai báo trong pubspec.yaml vào AssetManifest và chọn biến thể ảnh theo devicePixelRatio.',
+      'Triển khai được việc đọc asset văn bản và JSON qua DefaultAssetBundle, dùng asset trong package và khai báo font tuỳ chỉnh (weight, style, variable font, google_fonts đóng gói sẵn).',
+      'Giải thích được luồng Image → ImageProvider.resolve → ImageCache → giải mã → ImageStream, và vì sao cache key quyết định ảnh có được dùng lại hay không.',
+      'Tối ưu được bộ nhớ giải mã ảnh bằng cacheWidth, cacheHeight hoặc ResizeImage theo kích thước ô hiển thị và devicePixelRatio.',
+      'Xử lý được trạng thái tải, lỗi và tải trước của ảnh bằng loadingBuilder, frameBuilder, errorBuilder và precacheImage, và biết khi nào cần flutter_svg hoặc cached_network_image.'
+    ],
+    knowledgeGap: 'Không hiểu bộ nhớ giải mã khiến lập trình viên hiển thị ảnh gốc 4000×3000 trong ô 180 dp: mỗi ảnh tốn khoảng 46 MiB RAM, lưới sản phẩm cuộn giật rồi app bị hệ điều hành kill trên máy RAM thấp mà Dart heap trong DevTools vẫn trông bình thường. Không hiểu cache key khiến ảnh đại diện vừa đổi vẫn hiện ảnh cũ, hoặc precacheImage không có tác dụng vì widget hiển thị dùng key khác.',
+    updatedAt: '2026-11-17',
+    readTime: '25 phút',
+    content: `
+<h2>Vấn đề cần giải quyết</h2>
+
+<p>Mọi app đều có tài nguyên không phải code (logo, icon, font thương hiệu, JSON dữ liệu tĩnh) và ảnh đến lúc chạy (ảnh sản phẩm từ CDN, ảnh người dùng chụp, byte từ API). Framework phải trả lời bốn câu hỏi:</p>
+
+<ul>
+  <li><strong>Đóng gói thế nào?</strong> File nào vào app, tra bằng tên gì, theo cùng một cách trên Android, iOS, web, desktop.</li>
+  <li><strong>Chọn bản nào?</strong> Icon 24 dp cần 24, 48 hay 72 pixel thật tuỳ mật độ màn hình.</li>
+  <li><strong>Font hiển thị ra sao?</strong> Xin độ đậm 700 mà chỉ có file Regular thì sao, font biến thiên dùng thế nào.</li>
+  <li><strong>Ảnh tốn bao nhiêu bộ nhớ?</strong> Câu dễ sai nhất: file JPEG 1,5 MB trên đĩa không có nghĩa ảnh tốn 1,5 MB RAM.</li>
+</ul>
+
+<p>Một dòng code vô hại là nguyên nhân phổ biến của danh sách giật và app bị kill trên máy yếu:</p>
+
+<pre data-lang="dart"><code>// Ô sản phẩm rộng khoảng 180 dp, nhưng ảnh gốc trên CDN là 4000×3000
+Image.network(product.imageUrl, width: 180, height: 180, fit: BoxFit.cover)</code></pre>
+
+<p><code>width: 180</code> chỉ quyết định kích thước <strong>vẽ</strong>. Ảnh vẫn được giải mã đủ 4000×3000 pixel, khoảng 46 MiB cho <strong>một</strong> ô.</p>
+
+<h2>Sau khi học xong</h2>
+
+<ul>
+  <li>Giải thích được cách Flutter đóng gói asset khai báo trong pubspec.yaml vào AssetManifest và chọn biến thể ảnh theo devicePixelRatio.</li>
+  <li>Triển khai được việc đọc asset văn bản và JSON qua DefaultAssetBundle, dùng asset trong package và khai báo font tuỳ chỉnh (weight, style, variable font, google_fonts đóng gói sẵn).</li>
+  <li>Giải thích được luồng Image → ImageProvider.resolve → ImageCache → giải mã → ImageStream, và vì sao cache key quyết định ảnh có được dùng lại hay không.</li>
+  <li>Tối ưu được bộ nhớ giải mã ảnh bằng cacheWidth, cacheHeight hoặc ResizeImage theo kích thước ô hiển thị và devicePixelRatio.</li>
+  <li>Xử lý được trạng thái tải, lỗi và tải trước của ảnh bằng loadingBuilder, frameBuilder, errorBuilder và precacheImage, và biết khi nào cần flutter_svg hoặc cached_network_image.</li>
+</ul>
+
+<h2>Assets, Fonts and Images là gì?</h2>
+
+<p><strong>Asset</strong> là file tĩnh được đóng gói cùng app, khai báo trong <code>pubspec.yaml</code> và đọc theo <strong>key</strong> (đường dẫn khai báo) qua <code>AssetBundle</code>. <strong>Font</strong> là asset được engine đăng ký theo tên family; <strong>ảnh</strong>, dù đến từ asset, mạng, file hay bộ nhớ, đi qua một <code>ImageProvider</code> để được tìm key, tra <code>ImageCache</code>, <strong>giải mã</strong> thành bitmap rồi phát tới widget qua <code>ImageStream</code>.</p>
+
+<p><strong>Mental model: hộp nén và hàng đã mở hộp.</strong> Bundle, ổ đĩa hay CDN chứa <strong>hộp nén</strong> (PNG, JPEG, WebP): nhỏ, rẻ để cất. Muốn vẽ, engine phải <strong>mở hộp</strong> thành bitmap 4 byte mỗi pixel, và cỡ "hàng đã mở" chỉ phụ thuộc số pixel. <code>ImageCache</code> là kệ trưng bày hàng đã mở. Phần lớn kỹ thuật trong bài là: chọn đúng hộp (biến thể theo mật độ), chỉ mở một lần (cache key), và chỉ mở đúng cỡ cần dùng (<code>cacheWidth</code>).</p>
+
+<h2>Cách hoạt động</h2>
+
+<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">Bài mô tả API theo Flutter 3.50 stable. Ví dụ chỉ import <code>package:flutter/widgets.dart</code> (và <code>services.dart</code> khi cần); app dùng widget Material thì import <code>package:material_ui/material_ui.dart</code> (xem <a href="material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>).</div></div>
+
+<h3>1. Khai báo asset trong pubspec.yaml</h3>
+
+<p>Asset chỉ vào app khi được liệt kê trong <code>flutter: assets:</code> của <code>pubspec.yaml</code> (cấu trúc file ở 2.2.1 pub.dev and Package Management (chưa có bài)). Đường dẫn tính từ thư mục chứa <code>pubspec.yaml</code> và chính là <strong>key</strong> lúc chạy. Hai cách khai báo:</p>
+
+<ul>
+  <li><strong>Một file</strong>: <code>- assets/images/logo.png</code>.</li>
+  <li><strong>Một thư mục</strong> (kết thúc bằng <code>/</code>): chỉ lấy file nằm <strong>trực tiếp</strong> trong đó, <strong>không đệ quy</strong>; mỗi thư mục con cần một dòng riêng. Ngoại lệ là thư mục biến thể mật độ (<code>2.0x/</code>, <code>3.0x/</code>, mục 3), được đóng gói tự động theo file chính.</li>
+</ul>
+
+<p>Khi build, <code>flutter</code> tool chép file vào bundle của từng nền tảng (<code>flutter_assets</code> trong APK/IPA) và sinh <strong><code>AssetManifest.bin</code></strong> liệt kê mọi key cùng biến thể (Deep Dive).</p>
+
+<p>Một asset cũng có thể khai báo dạng map với <code>path</code> và điều kiện: <code>flavors</code> (chỉ đóng gói cho flavor đó, từ Flutter 3.19; flavor ở 12.1.1 Flavors and Environments (chưa có bài)), <code>platforms</code> (chỉ đóng gói cho một số nền tảng, từ 3.41), <code>transformers</code> (chạy một Dart package biến đổi file lúc build, từ 3.22, ví dụ ở mục 10).</p>
+
+<h4>Ví dụ: tài nguyên của một app thương mại điện tử</h4>
+
+<p><strong>Bài toán:</strong> app cần logo, ảnh minh hoạ màn trống, dữ liệu tỉnh/thành dạng JSON và một banner chỉ dùng cho bản staging. Đây là cấu hình, không có luồng chạy.</p>
+
+<pre data-lang="yaml"><code># pubspec.yaml
+flutter:
+  assets:
+    - assets/images/                 # chỉ file nằm trực tiếp trong images/
+    - assets/images/empty_states/    # thư mục con phải khai báo riêng
+    - assets/data/provinces.json
+    - path: assets/banners/staging_banner.png
+      flavors:
+        - staging</code></pre>
+
+<p><strong>Kết quả:</strong> <code>Image.asset('assets/images/logo.png')</code> chạy được; file trong <code>assets/images/promo/</code> mà quên khai báo <code>promo/</code> sẽ ném <code>Unable to load asset</code> lúc chạy, không phải lúc build.</p>
+
+<h3>2. AssetBundle: đọc asset theo key</h3>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Phương thức</th>
+      <th style="padding:8px 12px;text-align:left;">Trả về</th>
+      <th style="padding:8px 12px;text-align:left;">Ghi chú</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>load(key)</code></td>
+      <td style="padding:8px 12px;"><code>Future&lt;ByteData&gt;</code></td>
+      <td style="padding:8px 12px;">Byte thô</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>loadString(key, {cache = true})</code></td>
+      <td style="padding:8px 12px;"><code>Future&lt;String&gt;</code></td>
+      <td style="padding:8px 12px;">Giải mã UTF-8; từ 50 KB trở lên được giải mã bằng <code>compute</code> ở isolate khác (trừ web)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>loadStructuredData(key, parser)</code></td>
+      <td style="padding:8px 12px;"><code>Future&lt;T&gt;</code></td>
+      <td style="padding:8px 12px;">Đọc chuỗi rồi chạy <code>parser</code>; bản có cache giữ lại <strong>kết quả đã parse</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code>rootBundle</code> là bundle toàn cục của app; trên thiết bị nó là <code>PlatformAssetBundle</code>, kế thừa <code>CachingAssetBundle</code> nên chuỗi và dữ liệu đã parse nằm trong một map <strong>không tự xoá</strong>. File lớn chỉ đọc một lần thì truyền <code>cache: false</code>.</p>
+
+<p>Trong widget, docs khuyên dùng <code>DefaultAssetBundle.of(context)</code>, một InheritedWidget (<a href="../widgets/inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>): cây không có nó thì trả về <code>rootBundle</code>, còn widget cha có thể thay bundle giả cho widget test (11.1.2 Widget Testing and Golden Tests (chưa có bài)). Vì <code>of</code> đăng ký phụ thuộc, gọi nó trong <code>didChangeDependencies</code> hoặc <code>build</code>, không trong <code>initState</code> (<a href="../widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>).</p>
+
+<p><code>loadString</code> chỉ đẩy phần <strong>giải mã UTF-8</strong> sang isolate khác; <code>jsonDecode</code> vẫn chạy trên UI isolate, nên JSON vài MB cần <code>Isolate.run</code> (<a href="../../session_01/async/isolates.md" target="_blank" rel="noopener">1.3.3 Isolates</a>).</p>
+
+<h4>Ví dụ: form địa chỉ đọc danh sách tỉnh/thành từ asset</h4>
+
+<p><strong>Bài toán:</strong> form địa chỉ cần danh sách tỉnh/thành, phường/xã đóng gói sẵn dạng JSON khoảng 2 MB để dùng offline; parse trên UI isolate làm màn hình đứng hình.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>didChangeDependencies</code> lấy bundle bằng <code>DefaultAssetBundle.of(context)</code>, để test thay được bundle giả.</li>
+  <li><code>loadString(..., cache: false)</code> đọc byte; vì lớn hơn 50 KB, UTF-8 được giải mã ở isolate phụ.</li>
+  <li>Chuỗi JSON được đưa vào <code>Isolate.run</code>, nơi <code>jsonDecode</code> và việc tạo <code>Province</code> chạy mà không chặn UI.</li>
+  <li>Kết quả về UI isolate; kiểm tra <code>mounted</code> (màn hình có thể đã đóng) rồi <code>setState</code>.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant W as AddressFormState
+    participant R as ProvinceRepository
+    participant B as AssetBundle
+    participant I as Isolate.run
+    W-&gt;&gt;W: (1) DefaultAssetBundle.of(context)
+    W-&gt;&gt;R: load()
+    R-&gt;&gt;B: (2) loadString(cache false)
+    B--&gt;&gt;R: chuỗi JSON, UTF-8 giải mã ở isolate phụ
+    R-&gt;&gt;I: (3) jsonDecode và map sang Province
+    I--&gt;&gt;R: List Province
+    R--&gt;&gt;W: (4) kiểm tra mounted rồi setState
+</div>
+
+<pre data-lang="dart"><code>// lib/address/province_repository.dart
+import 'dart:convert';
+import 'dart:isolate';
+
+import 'package:flutter/services.dart';
+
+class Province {
+  const Province({required this.code, required this.name});
+  final String code;
+  final String name;
+}
+
+class ProvinceRepository {
+  ProvinceRepository(this._bundle);
+  final AssetBundle _bundle;
+
+  Future&lt;List&lt;Province&gt;&gt; load() async {
+    // (2) không giữ chuỗi 2 MB trong cache của bundle sau khi parse xong
+    final raw = await _bundle.loadString('assets/data/provinces.json', cache: false);
+    // (3) jsonDecode chạy ở isolate khác, UI isolate vẫn vẽ frame
+    return Isolate.run(() {
+      final list = jsonDecode(raw) as List&lt;Object?&gt;;
+      return [
+        for (final item in list.cast&lt;Map&lt;String, Object?&gt;&gt;())
+          Province(code: item['code']! as String, name: item['name']! as String),
+      ];
+    });
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/address/address_form.dart
+import 'package:flutter/widgets.dart';
+
+import 'province_repository.dart';
+
+class AddressForm extends StatefulWidget {
+  const AddressForm({super.key});
+
+  @override
+  State&lt;AddressForm&gt; createState() =&gt; _AddressFormState();
+}
+
+class _AddressFormState extends State&lt;AddressForm&gt; {
+  List&lt;Province&gt;? _provinces;
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    // (1) lấy bundle từ cây widget, không dùng rootBundle trực tiếp
+    final repository = ProvinceRepository(DefaultAssetBundle.of(context));
+    repository.load().then((provinces) {
+      if (!mounted) return; // (4)
+      setState(() =&gt; _provinces = provinces);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final provinces = _provinces;
+    if (provinces == null) return const Center(child: Text('Đang tải danh sách tỉnh/thành...'));
+    return ListView.builder(
+      itemCount: provinces.length,
+      itemBuilder: (context, index) =&gt; Text(provinces[index].name),
+    );
+  }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> dòng "Đang tải..." hiện ngay, không frame nào bị đứng, danh sách xuất hiện khi isolate xong. Widget test bọc <code>AddressForm</code> bằng <code>DefaultAssetBundle(bundle: fakeBundle, child: ...)</code>.</p>
+
+<h3>3. Resolution-aware assets: chọn biến thể theo devicePixelRatio</h3>
+
+<p>Flutter đo kích thước bằng <strong>logical pixel</strong> (tương đương dp của Android). Số <strong>physical pixel</strong> trên một logical pixel là <strong><code>devicePixelRatio</code></strong> (dpr): khoảng 1,0 ở mdpi, 2,0 ở xhdpi, 3,0 ở xxhdpi.</p>
+
+<p><strong>Resolution-aware assets</strong>: file chính coi như dành cho dpr 1,0; biến thể cho dpr N đặt trong thư mục con <code>Nx</code> <strong>cạnh</strong> file chính. Chỉ cần khai báo file chính; <code>flutter</code> tool tự tìm các thư mục <code>Nx</code> và ghi vào manifest.</p>
+
+<pre data-lang="text"><code>assets/icons/cart.png          (24×24, dpr 1.0, file chính)
+assets/icons/2.0x/cart.png     (48×48)
+assets/icons/3.0x/cart.png     (72×72)</code></pre>
+
+<p>Lúc chạy, <code>AssetImage</code> (provider của <code>Image.asset</code>) lấy dpr từ <code>ImageConfiguration</code> (đến từ <code>MediaQuery</code>; không có <code>MediaQuery</code> thì là 1,0) và chọn biến thể:</p>
+
+<ol>
+  <li>Có biến thể khớp <strong>chính xác</strong> thì chọn nó.</li>
+  <li>dpr nhỏ hơn mọi biến thể: chọn biến thể nhỏ nhất.</li>
+  <li>dpr lớn hơn mọi biến thể: chọn biến thể lớn nhất.</li>
+  <li>dpr nằm giữa <code>lower</code> và <code>upper</code>: chọn <code>upper</code> nếu dpr &lt; 2,0 (pixel to, ảnh phóng lên mờ rõ) hoặc dpr vượt điểm giữa <code>(lower + upper) / 2</code>.</li>
+  <li>Còn lại chọn <code>lower</code>: trên màn mật độ cao, phóng nhẹ không thấy khác mà tiết kiệm bộ nhớ.</li>
+</ol>
+
+<div class="mermaid">
+flowchart TD
+    A["dpr từ MediaQuery"] --&gt; B{"(1) có biến thể khớp đúng?"}
+    B --&gt;|có| R1["chọn biến thể đó"]
+    B --&gt;|không| C{"(2) nhỏ hơn mọi biến thể?"}
+    C --&gt;|có| R2["chọn biến thể nhỏ nhất"]
+    C --&gt;|không| D{"(3) lớn hơn mọi biến thể?"}
+    D --&gt;|có| R3["chọn biến thể lớn nhất"]
+    D --&gt;|không| E{"(4) dpr nhỏ hơn 2 hoặc vượt điểm giữa?"}
+    E --&gt;|có| R4["chọn upper"]
+    E --&gt;|không| R5["(5) chọn lower"]
+</div>
+
+<pre data-lang="dart"><code>// Rút gọn từ AssetImage._findBestVariant (packages/flutter/lib/src/painting/image_resolution.dart)
+AssetMetadata findBestVariant(SplayTreeMap&lt;double, AssetMetadata&gt; byDpr, double dpr) {
+  if (byDpr.containsKey(dpr)) return byDpr[dpr]!; // (1) khớp chính xác
+  final lower = byDpr.lastKeyBefore(dpr);
+  final upper = byDpr.firstKeyAfter(dpr);
+  if (lower == null) return byDpr[upper]!; // (2) nhỏ hơn mọi biến thể
+  if (upper == null) return byDpr[lower]!; // (3) lớn hơn mọi biến thể
+  if (dpr &lt; 2.0 || dpr &gt; (lower + upper) / 2) {
+    return byDpr[upper]!; // (4) màn mật độ thấp, hoặc gần upper hơn
+  }
+  return byDpr[lower]!; // (5) gần lower hơn, hoặc nằm đúng điểm giữa
+}</code></pre>
+
+<p>Với ba biến thể 1.0, 2.0, 3.0: dpr 1,5 chọn 2.0 (bước 4, mật độ thấp); dpr 2,5 chọn 2.0 (bước 5, đúng điểm giữa); dpr 2,625 chọn 3.0 (bước 4, vượt điểm giữa).</p>
+
+<p>Biến thể được chọn quyết định cả <strong>scale</strong>: ảnh được vẽ với kích thước pixel chia cho dpr của biến thể, nên <code>3.0x/cart.png</code> 72×72 vẽ ra đúng 24×24 logical pixel; layout không đổi giữa các máy, chỉ độ nét đổi. <code>Image.asset(name, scale: 2.0)</code> dùng <code>ExactAssetImage</code>, bỏ qua bước chọn.</p>
+
+<p><strong>Asset trong package.</strong> Asset khai báo trong <code>pubspec.yaml</code> của package (ví dụ design system của công ty) được đóng gói tự động; dùng với tham số <code>package</code>, key thật là <code>packages/&lt;tên package&gt;/&lt;đường dẫn&gt;</code>.</p>
+
+<pre data-lang="dart"><code>// Ảnh trong package brand_kit, khai báo ở pubspec.yaml của brand_kit
+Image.asset('icons/cart.png', package: 'brand_kit')
+// Key thật trong manifest: packages/brand_kit/icons/cart.png</code></pre>
+
+<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">Android <code>res/drawable-xxhdpi</code> cùng ý tưởng nhưng chọn theo <strong>bucket</strong>, và Google Play có thể chỉ giao bucket hợp với máy khi dùng AAB (<a href="../../../../knowledge/android/docs/session_01/output_packages/aab_files.md" target="_blank" rel="noopener">Android 1.2.2 AAB</a>). Asset Flutter thì mọi biến thể đi theo app: thêm biến thể làm app nặng hơn trên mọi máy.</div></div>
+
+<h3>4. Font tuỳ chỉnh</h3>
+
+<p>Font khai báo trong <code>flutter: fonts:</code> theo <strong>family</strong>. Mỗi family gồm một hoặc nhiều file, mỗi file có thể kèm <code>weight</code> (bội số của 100, từ 100 đến 900) và <code>style: italic</code>. Định dạng hỗ trợ: <code>.ttf</code>, <code>.otf</code>, <code>.ttc</code>; docs ghi <code>.woff</code>/<code>.woff2</code> không được hỗ trợ trên desktop.</p>
+
+<p>Engine chọn file trong family có <code>weight</code>/<code>style</code> gần nhất với <code>TextStyle</code>. Flutter <strong>không đoán weight từ tên file</strong>: <code>BeVietnamPro-Bold.ttf</code> không khai báo <code>weight: 700</code> thì bị coi là 400, và <code>weight</code> khai báo chỉ ảnh hưởng việc chọn file, không đổi nét chữ. Không có file đậm hoặc nghiêng phù hợp, engine <strong>giả lập</strong> (synthesize) bằng cách làm dày hoặc nghiêng nét, khác hẳn font thiết kế thật.</p>
+
+<p><strong>Variable font</strong> (font biến thiên) chứa nhiều trục (axis) như độ đậm <code>wght</code>, độ rộng <code>wdth</code> trong <strong>một</strong> file. Từ Flutter 3.41, <code>FontWeight</code> nhận giá trị tuỳ ý từ 1 đến 1000 (<code>FontWeight(650)</code>) và engine tự đặt trục <code>wght</code> khi font là variable font. Trục khác (hoặc <code>wght</code> trên bản cũ hơn 3.41) đặt bằng <code>TextStyle.fontVariations</code>, ví dụ <code>FontVariation.width(90)</code>.</p>
+
+<p><strong>Font trong package</strong>: <code>TextStyle(fontFamily: 'BeVietnamPro', package: 'brand_kit')</code>, tương đương family <code>packages/brand_kit/BeVietnamPro</code>. Font mặc định cho cả app đặt qua <code>ThemeData</code>, thuộc <a href="material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>.</p>
+
+<p><strong><code>google_fonts</code></strong> mặc định <strong>tải font qua HTTP lúc chạy</strong> và cache trên đĩa: lần mở đầu cần mạng, chữ hiện bằng font dự phòng rồi đổi khi tải xong. Cho production, đặt file font (giữ tên gốc, ví dụ <code>Lato-Bold.ttf</code>) vào thư mục asset đã khai báo, vì package <strong>ưu tiên file trong asset</strong>; <code>GoogleFonts.config.allowRuntimeFetching = false</code> lộ ra font còn thiếu file; giấy phép (<code>OFL.txt</code>) đăng ký vào <code>LicenseRegistry</code>.</p>
+
+<p>Font icon (<code>uses-material-design: true</code> đóng gói MaterialIcons) được <strong>tree-shake</strong> khi build release, chỉ giữ glyph dùng qua <code>IconData</code> hằng; <code>IconData</code> tạo từ giá trị động làm build release báo lỗi, trừ khi dùng <code>--no-tree-shake-icons</code>.</p>
+
+<h4>Ví dụ: font thương hiệu nhiều weight và font số dạng variable</h4>
+
+<p><strong>Bài toán:</strong> design system dùng Be Vietnam Pro (bốn file tĩnh) cho nội dung và Inter variable cho giá tiền, với độ đậm 650 không có ở font tĩnh. Đây là khai báo, không có luồng.</p>
+
+<pre data-lang="yaml"><code># pubspec.yaml
+flutter:
+  fonts:
+    - family: BeVietnamPro
+      fonts:
+        - asset: assets/fonts/BeVietnamPro-Regular.ttf
+        - asset: assets/fonts/BeVietnamPro-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/BeVietnamPro-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/BeVietnamPro-Italic.ttf
+          style: italic
+    - family: InterVariable
+      fonts:
+        - asset: assets/fonts/Inter-Variable.ttf</code></pre>
+
+<pre data-lang="dart"><code>// lib/design/text_styles.dart
+import 'package:flutter/widgets.dart';
+
+abstract final class AppTextStyles {
+  static const body = TextStyle(fontFamily: 'BeVietnamPro', fontSize: 15);
+  static const bodyStrong = TextStyle(
+    fontFamily: 'BeVietnamPro',
+    fontSize: 15,
+    fontWeight: FontWeight.w700, // chọn file khai báo weight: 700
+  );
+  static const price = TextStyle(
+    fontFamily: 'InterVariable',
+    fontSize: 20,
+    // Flutter 3.41+: đặt trục wght của variable font.
+    // Bản cũ hơn: fontVariations: [FontVariation.weight(650)]
+    fontWeight: FontWeight(650),
+  );
+}</code></pre>
+
+<p><strong>Kết quả:</strong> chữ đậm dùng đúng file Bold (xoá dòng <code>weight: 700</code> thì thành Regular làm dày giả); giá tiền có độ đậm 650.</p>
+
+<h3>5. Image và ImageProvider: ảnh đến từ đâu</h3>
+
+<p><code>Image</code> là một <code>StatefulWidget</code> không tự biết tải ảnh: nó nhận một <strong><code>ImageProvider</code></strong> và lắng nghe kết quả. Các constructor tiện lợi chỉ là cách tạo provider:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Constructor</th>
+      <th style="padding:8px 12px;text-align:left;">Provider bên trong</th>
+      <th style="padding:8px 12px;text-align:left;">Cache key (quyết định "cùng một ảnh")</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Image.asset(name)</code></td>
+      <td style="padding:8px 12px;"><code>AssetImage</code> (<code>ExactAssetImage</code> khi truyền <code>scale</code>)</td>
+      <td style="padding:8px 12px;"><code>AssetBundleImageKey</code>: bundle, tên <strong>biến thể đã chọn</strong>, scale</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Image.network(url)</code></td>
+      <td style="padding:8px 12px;"><code>NetworkImage</code></td>
+      <td style="padding:8px 12px;">chính provider: <code>url</code>, <code>scale</code>, <code>headers</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Image.file(file)</code></td>
+      <td style="padding:8px 12px;"><code>FileImage</code></td>
+      <td style="padding:8px 12px;"><strong>đường dẫn</strong> file và <code>scale</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Image.memory(bytes)</code></td>
+      <td style="padding:8px 12px;"><code>MemoryImage</code></td>
+      <td style="padding:8px 12px;"><strong>danh tính</strong> của <code>Uint8List</code> (cùng object, không phải cùng nội dung) và <code>scale</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">bất kỳ, có <code>cacheWidth</code>/<code>cacheHeight</code></td>
+      <td style="padding:8px 12px;"><code>ResizeImage</code> bọc provider trên</td>
+      <td style="padding:8px 12px;">key của provider gốc cộng kích thước giải mã</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Mỗi provider cài đặt hai việc: <strong><code>obtainKey(configuration)</code></strong> tính ra key (so sánh bằng <code>==</code>, là định danh trong <code>ImageCache</code>) từ dpr, bundle, locale...; <strong><code>loadImage(key, decode)</code></strong> lấy byte nén rồi gọi <code>decode</code> để engine giải mã, trả về một <code>ImageStreamCompleter</code>.</p>
+
+<p>Bảng này giải thích nhiều lỗi thực tế: <code>Image.file</code> giữ ảnh cũ sau khi ghi đè cùng đường dẫn, <code>Image.memory</code> giải mã lại mỗi lần <code>build</code> nếu <code>bytes</code> được tạo mới. <code>Image.network</code> dùng <code>HttpClient</code> của <code>dart:io</code> (mobile/desktop) và <strong>không có cache trên đĩa</strong>.</p>
+
+<h3>6. Luồng tải một ảnh: resolve, ImageCache, giải mã, ImageStream</h3>
+
+<p>Luồng chung cho mọi provider, đọc từ <code>widgets/image.dart</code> và <code>painting/image_provider.dart</code>:</p>
+
+<ol>
+  <li><code>_ImageState.didChangeDependencies</code> bọc provider trong <code>ScrollAwareImageProvider</code> và dựng <code>ImageConfiguration</code> bằng <code>createLocalImageConfiguration(context)</code> (bundle, dpr, locale, text direction, platform). Việc đọc này đăng ký phụ thuộc, nên khi dpr đổi ảnh được resolve lại.</li>
+  <li><code>provider.resolve(configuration)</code> trả về ngay một <code>ImageStream</code> rỗng rồi gọi <code>obtainKey</code>; key có thể có đồng bộ (<code>SynchronousFuture</code>) hoặc sau một nhịp async.</li>
+  <li>Danh sách đang cuộn quá nhanh (<code>Scrollable.recommendDeferredLoadingForContext</code>) thì việc tải <strong>hoãn sang frame sau</strong>.</li>
+  <li><code>imageCache.putIfAbsent(key, loader)</code>: key đang tải dở, đang hiển thị hoặc còn trong cache thì trả về <strong>completer có sẵn</strong>.</li>
+  <li>Không có thì <code>provider.loadImage(key, decode)</code> lấy byte nén (bundle, HTTP GET, file).</li>
+  <li><code>decode</code> gọi xuống engine; engine giải mã ngoài UI isolate, ở kích thước đích nếu có <code>getTargetSize</code> (do <code>ResizeImage</code> cung cấp), trả về <code>ui.Image</code>.</li>
+  <li>Completer phát <code>ImageInfo</code> tới mọi listener, mỗi listener nhận một bản clone. Listener của <code>ImageCache</code> ghi <code>sizeBytes = width × height × 4</code> và chuyển ảnh từ pending sang keepAlive.</li>
+  <li><code>_ImageState</code> gọi <code>setState</code>; <code>build</code> trả về <code>RawImage</code>, ảnh được vẽ ở frame kế tiếp.</li>
+  <li><code>Image</code> bị dispose thì gỡ listener: ảnh hết "live" nhưng bitmap còn trong keepAlive tới khi bị đẩy ra theo LRU.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant S as _ImageState
+    participant P as ImageProvider
+    participant C as ImageCache
+    participant L as Nguồn byte
+    participant E as Engine codec
+    S-&gt;&gt;P: (1) resolve(ImageConfiguration)
+    P-&gt;&gt;P: (2) obtainKey trả về key
+    P-&gt;&gt;P: (3) ScrollAware hoãn nếu cuộn nhanh
+    P-&gt;&gt;C: (4) putIfAbsent(key, loader)
+    C--&gt;&gt;S: có sẵn thì trả completer cũ
+    C-&gt;&gt;L: (5) loadImage đọc byte nén
+    L-&gt;&gt;E: (6) giải mã ở kích thước đích
+    E--&gt;&gt;C: (7) ImageInfo, ghi sizeBytes
+    C--&gt;&gt;S: (8) listener nhận ảnh rồi setState
+    S-&gt;&gt;C: (9) dispose gỡ listener, ảnh vào keepAlive
+</div>
+
+<h4>Ví dụ: đọc tỉ lệ thật của ảnh bìa mà không tải hai lần</h4>
+
+<p><strong>Bài toán:</strong> màn chi tiết bài viết hiển thị ảnh bìa từ CDN theo tỉ lệ thật; cần biết kích thước ảnh để dựng khung mà không tải hai lần.</p>
+
+<p><strong>Luồng chạy:</strong> widget tự resolve cùng provider mà <code>Image</code> bên trong dùng; cùng key nên <code>ImageCache</code> trả về cùng một completer.</p>
+
+<ol>
+  <li><code>didChangeDependencies</code> dựng <code>ImageConfiguration</code> từ context.</li>
+  <li><code>provider.resolve(configuration)</code> trả về <code>ImageStream</code>.</li>
+  <li>Key của stream mới khác stream cũ thì chuyển listener sang stream mới.</li>
+  <li>Listener nhận <code>ImageInfo</code>, đọc <code>width</code>/<code>height</code> để tính tỉ lệ.</li>
+  <li>Listener <strong>dispose</strong> <code>ImageInfo</code> (bản clone dành riêng cho nó), rồi <code>setState</code>.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant W as _CoverImageState
+    participant P as NetworkImage
+    participant C as ImageCache
+    participant I as Image widget
+    W-&gt;&gt;P: (1)(2) resolve(configuration)
+    P-&gt;&gt;C: putIfAbsent(key) - miss, bắt đầu tải
+    W-&gt;&gt;W: (3) addListener vào stream
+    I-&gt;&gt;P: resolve cùng key
+    P-&gt;&gt;C: putIfAbsent(key) - pending, dùng chung completer
+    C--&gt;&gt;W: (4) ImageInfo, đọc width và height
+    W-&gt;&gt;W: (5) dispose ImageInfo rồi setState tỉ lệ
+    C--&gt;&gt;I: cùng bitmap, vẽ trong khung đúng tỉ lệ
+</div>
+
+<pre data-lang="dart"><code>// lib/article/cover_image.dart
+import 'package:flutter/widgets.dart';
+
+class CoverImage extends StatefulWidget {
+  const CoverImage({super.key, required this.url});
+  final String url;
+
+  @override
+  State&lt;CoverImage&gt; createState() =&gt; _CoverImageState();
+}
+
+class _CoverImageState extends State&lt;CoverImage&gt; {
+  ImageStream? _stream;
+  double? _aspectRatio;
+  late final ImageStreamListener _listener = ImageStreamListener(_onImage);
+
+  ImageProvider get _provider =&gt; NetworkImage(widget.url);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _resolve();
+  }
+
+  @override
+  void didUpdateWidget(CoverImage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.url != oldWidget.url) _resolve();
+  }
+
+  void _resolve() {
+    final configuration = createLocalImageConfiguration(context); // (1)
+    final newStream = _provider.resolve(configuration); // (2)
+    if (newStream.key == _stream?.key) return; // (3) cùng ảnh, giữ listener cũ
+    _stream?.removeListener(_listener);
+    _stream = newStream..addListener(_listener);
+  }
+
+  void _onImage(ImageInfo info, bool synchronousCall) {
+    final ratio = info.image.width / info.image.height; // (4)
+    info.dispose(); // (5) bản clone của listener, không dispose là rò bộ nhớ
+    if (!mounted) return;
+    setState(() =&gt; _aspectRatio = ratio);
+  }
+
+  @override
+  void dispose() {
+    _stream?.removeListener(_listener);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AspectRatio(
+      aspectRatio: _aspectRatio ?? 16 / 9, // khung tạm trong lúc chờ
+      child: Image(image: _provider, fit: BoxFit.cover),
+    );
+  }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> tab Network của DevTools chỉ có <strong>một</strong> request; khung 16:9 tạm đổi sang tỉ lệ thật ngay khi ảnh có.</p>
+
+<h3>7. ImageCache: pending, live và keepAlive</h3>
+
+<p><code>ImageCache</code> là instance dùng chung, giữ bởi <code>PaintingBinding.instance.imageCache</code>, theo dõi ảnh theo ba nhóm: <strong>pending</strong> (đang tải hoặc giải mã), <strong>live</strong> (completer còn ít nhất một listener, tức đang có widget dùng) và <strong>keepAlive</strong> (đã giải mã, nằm trong danh sách LRU, Least Recently Used).</p>
+
+<p>Giới hạn mặc định <strong>1000 ảnh</strong> và <strong>100 MiB</strong> chỉ áp dụng cho keepAlive; ảnh <strong>live không bị đẩy ra</strong> dù tổng vượt giới hạn.</p>
+
+<ol>
+  <li><code>putIfAbsent</code> không thấy key: ảnh ở pending.</li>
+  <li>Giải mã xong: vào keepAlive, đồng thời live nếu có widget đang nghe; ảnh lớn hơn <code>maximumSizeBytes</code> thì chỉ live.</li>
+  <li>Listener cuối bị gỡ: hết live, còn trong keepAlive (ảnh chỉ live thì bị giải phóng).</li>
+  <li>Resolve lại cùng key: lấy từ keepAlive, không giải mã lại.</li>
+  <li>LRU vượt giới hạn, <code>evict</code>/<code>clear</code>, hoặc memory pressure (<code>PaintingBinding.handleMemoryPressure</code> gọi <code>imageCache.clear()</code>): rời keepAlive; đang hiển thị thì chỉ còn live.</li>
+</ol>
+
+<div class="mermaid">
+stateDiagram-v2
+    state "Pending" as Pending
+    state "Live và keepAlive" as LiveKeep
+    state "Chỉ keepAlive" as KeepOnly
+    state "Chỉ live" as LiveOnly
+    [*] --&gt; Pending: (1) putIfAbsent miss
+    Pending --&gt; LiveKeep: (2) giải mã xong, vừa giới hạn
+    Pending --&gt; LiveOnly: (2) ảnh lớn hơn maximumSizeBytes
+    LiveKeep --&gt; KeepOnly: (3) gỡ listener cuối
+    KeepOnly --&gt; LiveKeep: (4) resolve lại cùng key
+    LiveKeep --&gt; LiveOnly: (5) bị đẩy khỏi LRU khi đang hiển thị
+    KeepOnly --&gt; [*]: (5) LRU, evict hoặc memory pressure
+    LiveOnly --&gt; [*]: (3) gỡ listener cuối, giải phóng bitmap
+</div>
+
+<pre data-lang="dart"><code>// lib/main.dart — chỉnh giới hạn trước runApp (chỉ khi đã đo và có lý do)
+import 'package:flutter/widgets.dart';
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  PaintingBinding.instance.imageCache.maximumSizeBytes = 60 &lt;&lt; 20; // 60 MiB cho máy RAM thấp
+  runApp(const ShopApp());
+}
+
+// Xoá một ảnh cụ thể khỏi cache (ví dụ ảnh đại diện vừa đổi):
+// await NetworkImage(avatarUrl).evict();</code></pre>
+
+<p>Giới hạn cache <strong>không</strong> bảo vệ bạn khỏi OOM: 20 ảnh live, mỗi ảnh 46 MiB, vẫn là 920 MiB. Thứ bảo vệ bạn là kích thước giải mã.</p>
+
+<h3>8. Bộ nhớ giải mã: cacheWidth, cacheHeight và ResizeImage</h3>
+
+<p>Bitmap đã giải mã dùng RGBA, <strong>4 byte mỗi pixel</strong> (<code>ImageInfo.sizeBytes = width × height × 4</code>). Ảnh chụp 4000×3000:</p>
+
+<pre data-lang="text"><code>4000 × 3000 = 12.000.000 pixel
+12.000.000 × 4 byte = 48.000.000 byte ≈ 45,8 MiB</code></pre>
+
+<p>File JPEG của nó có thể chỉ 1,5 MB. Bitmap nằm ở phía engine (native), <strong>ngoài Dart heap</strong>, nên Dart heap trong DevTools trông bình thường trong khi RAM của process tăng vọt và hệ điều hành kill app (low memory killer trên Android, jetsam trên iOS).</p>
+
+<p><strong><code>cacheWidth</code>/<code>cacheHeight</code></strong> bảo engine <strong>giải mã ở kích thước nhỏ hơn</strong>: constructor bọc provider bằng <code>ResizeImage</code>, và <code>ResizeImage</code> truyền <code>getTargetSize</code> xuống engine ở bước (6) của mục 6. Các quy tắc:</p>
+
+<ul>
+  <li><strong>Cơ chế</strong>: engine giải mã theo <strong>physical pixel</strong>; ô 180 logical pixel trên máy dpr 3 cần 540 px, giải mã 180 px thì ảnh mờ. Mặc định (để tương thích ngược) <code>cacheWidth</code> là physical pixel, nên phải tự nhân dpr.</li>
+  <li><strong>Cách nên dùng từ Flutter 3.50</strong>: thêm <code>useLogicalCacheSize: true</code> (trên <code>ResizeImage</code> là <code>useLogicalSize</code>) và truyền kích thước logical của ô; <code>ResizeImage.obtainKey</code> tự nhân dpr của <code>ImageConfiguration</code> rồi làm tròn lên.</li>
+  <li>Chỉ đặt <strong>một</strong> chiều thì chiều kia theo tỉ lệ gốc. Đặt cả hai với chính sách mặc định <code>ResizeImagePolicy.exact</code> thì ảnh bị <strong>kéo méo</strong>; <code>ResizeImagePolicy.fit</code> giữ tỉ lệ. Mặc định <strong>không phóng to</strong> (<code>allowUpscaling: false</code>).</li>
+  <li>Kích thước giải mã thuộc <strong>cache key</strong>: cùng URL ở hai <code>cacheWidth</code> là hai bitmap, với <code>Image.network</code> là hai lần tải.</li>
+  <li>Trên web, <code>Image.network</code> bỏ qua <code>cacheWidth</code>/<code>cacheHeight</code> vì trình duyệt tự giải mã.</li>
+</ul>
+
+<p>Dùng <code>ResizeImage</code> trực tiếp khi cần <code>policy</code> hoặc truyền provider vào <code>DecorationImage</code>.</p>
+
+<div class="callout callout-warn"><span class="callout-icon">⚠️</span><div class="callout-body">Với <code>BoxFit.cover</code>, ảnh phải phủ kín ô theo <strong>cả hai</strong> chiều. Ô vuông 540×540 px chứa ảnh ngang 4:3 mà chỉ đặt <code>cacheWidth: 540</code> thì ảnh giải mã còn 540×405, bị phóng lên để phủ chiều cao và trông mờ. Khi ảnh và ô khác tỉ lệ, giới hạn theo <strong>chiều ngắn</strong> của ảnh, hoặc xin CDN cắt sẵn đúng tỉ lệ ô.</div></div>
+
+<p><code>debugInvertOversizedImages = true</code> (chỉ có tác dụng khi bật assert) đảo màu và lật ngang ảnh giải mã to hơn mức cần vẽ từ 128 KB trở lên, kèm log gợi ý <code>cacheWidth</code>; nút <strong>Highlight Oversized Images</strong> của DevTools bật đúng cờ này (2.2.2 DevTools and Debugging (chưa có bài)).</p>
+
+<h4>Ví dụ: ảnh đại diện 40 dp từ ảnh gốc 1024 px</h4>
+
+<p><strong>Bài toán:</strong> danh sách bình luận hiển thị ảnh đại diện tròn 40×40 dp; API trả ảnh vuông 1024×1024. Không giới hạn: 1024 × 1024 × 4 = 4 MiB mỗi ảnh. Giới hạn trên máy dpr 3: 120 × 120 × 4 ≈ 56 KiB, nhỏ hơn khoảng 73 lần. Đây là một lời gọi constructor, không có luồng nhiều bước.</p>
+
+<pre data-lang="dart"><code>// lib/comments/comment_avatar.dart
+import 'package:flutter/widgets.dart';
+
+class CommentAvatar extends StatelessWidget {
+  const CommentAvatar({super.key, required this.url});
+  final String url;
+  static const double size = 40;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipOval(
+      child: Image.network(
+        url,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        cacheWidth: size.ceil(), // ảnh vuông nên một chiều là đủ
+        // Flutter 3.50+: 40 được hiểu là logical pixel, framework nhân dpr (120 px trên máy dpr 3).
+        // Bản cũ hơn: bỏ dòng dưới và truyền (size * MediaQuery.devicePixelRatioOf(context)).ceil().
+        useLogicalCacheSize: true,
+      ),
+    );
+  }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> Highlight Oversized Images không còn đảo màu ảnh đại diện; RAM của process thấp hơn rõ khi cuộn danh sách dài.</p>
+
+<h3>9. Trạng thái tải, lỗi và tải trước</h3>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Builder</th>
+      <th style="padding:8px 12px;text-align:left;">Có ở</th>
+      <th style="padding:8px 12px;text-align:left;">Dùng cho</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>loadingBuilder(context, child, ImageChunkEvent? progress)</code></td>
+      <td style="padding:8px 12px;"><code>Image.network</code> và constructor mặc định <code>Image(...)</code></td>
+      <td style="padding:8px 12px;">Tiến độ tải theo byte; <code>progress == null</code> nghĩa là xong</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>frameBuilder(context, child, int? frame, bool wasSynchronouslyLoaded)</code></td>
+      <td style="padding:8px 12px;">mọi constructor</td>
+      <td style="padding:8px 12px;">Placeholder, hiệu ứng hiện dần; <code>frame == null</code> là chưa có frame nào</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>errorBuilder(context, error, stackTrace)</code></td>
+      <td style="padding:8px 12px;">mọi constructor</td>
+      <td style="padding:8px 12px;">Widget thay thế khi tải hoặc giải mã lỗi; có nó thì lỗi không bị báo lên <code>FlutterError</code> như lỗi chưa xử lý</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code>wasSynchronouslyLoaded</code> là <code>true</code> khi ảnh trúng cache ngay lúc resolve: khi đó đừng chạy hiệu ứng hiện dần, kẻo ảnh "nháy". <code>gaplessPlayback: true</code> giữ ảnh cũ trong lúc provider mới đang tải.</p>
+
+<p><strong><code>precacheImage(provider, context)</code></strong> resolve provider với cấu hình của context, trả về <code>Future</code> hoàn thành khi ảnh đã giải mã (hoặc lỗi), giữ listener tới hết frame rồi gỡ, nên ảnh nằm lại trong keepAlive. Widget hiển thị sau đó phải dùng <strong>cùng key</strong> (cùng provider, URL/tên, <code>cacheWidth</code>).</p>
+
+<h4>Ví dụ: onboarding lướt sang trang sau không bị trống ảnh</h4>
+
+<p><strong>Bài toán:</strong> màn onboarding có ba trang, mỗi trang một ảnh minh hoạ lớn trong asset. Lướt sang trang mới, ảnh hiện trễ một nhịp sau chữ.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>didChangeDependencies</code> gọi <code>precacheImage(AssetImage(path), context)</code> cho từng ảnh.</li>
+  <li>Mỗi lần gọi đi qua <code>resolve</code> → <code>putIfAbsent</code> → giải mã như mục 6.</li>
+  <li>Hết frame, <code>precacheImage</code> gỡ listener; ảnh nằm trong keepAlive.</li>
+  <li>Khi trang được dựng, <code>Image.asset(path)</code> resolve <strong>cùng key</strong> (cùng tên, cùng dpr nên cùng biến thể), cache trả ảnh có sẵn, <code>wasSynchronouslyLoaded</code> là <code>true</code>, ảnh vẽ ngay trong frame đầu của trang.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant O as OnboardingFlowState
+    participant C as ImageCache
+    participant E as Engine codec
+    participant I as Image.asset trang 2
+    O-&gt;&gt;C: (1)(2) precacheImage, putIfAbsent miss
+    C-&gt;&gt;E: giải mã ảnh trang 2
+    E--&gt;&gt;C: ảnh đã giải mã
+    O-&gt;&gt;C: (3) hết frame, gỡ listener, ảnh vào keepAlive
+    I-&gt;&gt;C: (4) putIfAbsent cùng key - hit
+    C--&gt;&gt;I: ảnh có ngay, vẽ trong frame đầu
+</div>
+
+<pre data-lang="dart"><code>// lib/onboarding/onboarding_flow.dart
+import 'package:flutter/widgets.dart';
+
+class OnboardingFlow extends StatefulWidget {
+  const OnboardingFlow({super.key});
+
+  @override
+  State&lt;OnboardingFlow&gt; createState() =&gt; _OnboardingFlowState();
+}
+
+class _OnboardingFlowState extends State&lt;OnboardingFlow&gt; {
+  static const _illustrations = [
+    'assets/onboarding/browse_products.png',
+    'assets/onboarding/track_orders.png',
+    'assets/onboarding/pay_safely.png',
+  ];
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    for (final path in _illustrations) {
+      // (1)(2) cùng provider và cấu hình mà Image.asset bên dưới sẽ dùng
+      precacheImage(AssetImage(path), context); // (3) tự gỡ listener sau frame
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PageView(
+      children: [
+        for (final path in _illustrations)
+          Image.asset(path, fit: BoxFit.contain), // (4) cùng key nên trúng cache
+      ],
+    );
+  }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> lướt sang trang 2 và 3, ảnh xuất hiện cùng lúc với chữ. Đổi lại ba ảnh chiếm RAM từ đầu; danh sách dài thì chỉ tải trước trang kế tiếp.</p>
+
+<h3>10. SVG và đồ hoạ vector</h3>
+
+<p><code>Image</code> chỉ giải mã ảnh raster (PNG, JPEG, WebP, GIF, BMP, và định dạng khác tuỳ nền tảng); framework <strong>không</strong> hiển thị SVG. Ba lựa chọn cho vector:</p>
+
+<ul>
+  <li><strong>Font icon</strong> (<code>Icon</code> với MaterialIcons hoặc font icon riêng): nhẹ nhất cho icon một màu, đổi màu theo <code>IconTheme</code>.</li>
+  <li><strong><code>flutter_svg</code></strong>: <code>SvgPicture.asset</code>, <code>SvgPicture.network</code>, đổi màu bằng <code>colorFilter</code>; parse SVG lúc chạy, CSS chưa được hỗ trợ đầy đủ.</li>
+  <li><strong>Biên dịch trước bằng asset transformer</strong>: <code>vector_graphics_compiler</code> chuyển SVG sang định dạng nhị phân lúc build, hiển thị bằng <code>VectorGraphic</code> (package <code>vector_graphics</code>), không parse XML lúc chạy.</li>
+</ul>
+
+<pre data-lang="yaml"><code># pubspec.yaml — biên dịch SVG lúc build (asset transformer, từ Flutter 3.22)
+flutter:
+  assets:
+    - path: assets/illustrations/empty_cart.svg
+      transformers:
+        - package: vector_graphics_compiler</code></pre>
+
+<pre data-lang="dart"><code>// lib/cart/empty_cart_view.dart
+import 'package:flutter/widgets.dart';
+import 'package:vector_graphics/vector_graphics.dart';
+
+class EmptyCartIllustration extends StatelessWidget {
+  const EmptyCartIllustration({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const VectorGraphic(
+      loader: AssetBytesLoader('assets/illustrations/empty_cart.svg'),
+      width: 160,
+      semanticsLabel: 'Giỏ hàng trống',
+    );
+  }
+}</code></pre>
+
+<p>Vector không thay được ảnh chụp, và SVG quá nhiều path (bản đồ, minh hoạ chi tiết) có thể vẽ chậm hơn một PNG đã thu nhỏ đúng cỡ.</p>
+
+<h2>Deep Dive: AssetManifest.bin và đường đi đồng bộ của AssetImage</h2>
+
+<p>Phần này đọc từ <code>services/asset_manifest.dart</code>, <code>services/asset_bundle.dart</code> và <code>painting/image_resolution.dart</code>.</p>
+
+<p><strong>Định dạng manifest.</strong> <code>AssetManifest.bin</code> là một map mã hoá bằng <code>StandardMessageCodec</code> (codec nhị phân của platform channel), từ key asset chính sang danh sách biến thể <code>{asset, dpr}</code>. Trên web, cùng dữ liệu đó được bọc base64 trong JSON (<code>AssetManifest.bin.json</code>). <code>AssetManifest.loadFromAssetBundle(bundle)</code> nạp file hợp với nền tảng; <code>listAssets()</code> trả về mọi key chính, <code>getAssetVariants(key)</code> trả về danh sách <code>AssetMetadata</code> (<code>key</code>, <code>targetDevicePixelRatio</code>, <code>main</code>). Việc ép kiểu được làm <strong>lười</strong> theo từng key, để manifest lớn không làm chậm lần tải asset đầu.</p>
+
+<p>Trước Flutter 3.10, framework đọc <code>AssetManifest.json</code> (không được document) và nhiều app tự đọc nó để liệt kê asset. Từ 3.10 framework chuyển sang file nhị phân và API <code>AssetManifest</code>; <code>AssetManifest.json</code> bị deprecate và <strong>không còn được sinh ra từ Flutter 3.38</strong>. Code tự <code>loadString('AssetManifest.json')</code> sẽ lỗi; thay bằng:</p>
+
+<pre data-lang="dart"><code>// Liệt kê mọi sticker đã khai báo trong thư mục assets/stickers/
+final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+final stickers = manifest
+    .listAssets()
+    .where((key) =&gt; key.startsWith('assets/stickers/'))
+    .toList();</code></pre>
+
+<p><strong>Vì sao ảnh asset có thể hiện ngay trong frame đầu.</strong> <code>CachingAssetBundle.loadStructuredBinaryData</code> cache manifest đã parse và từ lần thứ hai trả về <code>SynchronousFuture</code>, nên callback <code>then</code> trong <code>AssetImage.obtainKey</code> chạy <strong>đồng bộ</strong> và <code>obtainKey</code> cũng trả về <code>SynchronousFuture</code>. Comment trong source giải thích: với Future thường, <code>then</code> chỉ chạy ở microtask sau khi frame hiện tại xong, nên hiện ảnh luôn tốn ít nhất một frame. Khi ảnh còn trong <code>ImageCache</code>, cả chuỗi resolve chạy đồng bộ và listener nhận <code>synchronousCall: true</code>, chính là <code>wasSynchronouslyLoaded</code> của <code>frameBuilder</code>.</p>
+
+<h2>Ví dụ thực tế</h2>
+
+<h3>Lưới ảnh sản phẩm từ mạng bị giật và bị kill trên máy RAM thấp</h3>
+
+<p><strong>Bài toán:</strong> màn danh mục hiển thị lưới sản phẩm 2 cột trên điện thoại, nhiều cột hơn trên tablet. Ảnh gốc do người bán tải lên, thường 3000 đến 4000 px. Code ban đầu:</p>
+
+<pre data-lang="dart"><code>// ❌ lib/catalog/product_grid.dart (bản lỗi)
+GridView.count(
+  crossAxisCount: 2,
+  children: [
+    for (final product in products) // dựng toàn bộ ô ngay từ đầu
+      Image.network(product.imageUrl, fit: BoxFit.cover), // giải mã đủ 4000×3000
+  ],
+)</code></pre>
+
+<p>Triệu chứng trên máy Android RAM 3 GB, dpr 2,625, rộng 411 dp: cuộn giật, sau vài lần cuộn app bị đóng mà Dart không có crash log; Highlight Oversized Images đảo màu mọi ảnh. Nguyên nhân: <code>children</code> dựng <strong>mọi</strong> ô ngay; mỗi ảnh giải mã 45,8 MiB, 10 ảnh live đã khoảng 458 MiB (giới hạn 100 MiB không áp dụng cho ảnh live); mỗi ô tải 1,5 MB cho vài trăm pixel hiển thị.</p>
+
+<p><strong>Cách sửa, theo thứ tự tác động:</strong></p>
+
+<ol>
+  <li><code>GridView.builder</code> chỉ dựng ô trong viewport và vùng cache.</li>
+  <li>Mỗi ô đo chiều rộng bằng <code>LayoutBuilder</code> (<a href="../widgets/responsive_adaptive_layout.md" target="_blank" rel="noopener">3.1.3 Responsive and Adaptive Layout</a>) và tự nhân dpr, vì CDN cần số pixel thật trong URL.</li>
+  <li>Làm tròn lên theo bậc 128 px để các cỡ ô gần nhau dùng chung cache key khi xoay màn hay đổi cỡ cửa sổ.</li>
+  <li>Xin CDN ảnh thu nhỏ <strong>và cắt vuông</strong> đúng cỡ đó: bớt băng thông, bớt thời gian giải mã, tránh lỗi mờ của <code>BoxFit.cover</code>.</li>
+  <li>Đặt <code>cacheWidth</code> bằng cùng số physical pixel (không bật <code>useLogicalCacheSize</code> vì số đã nhân dpr), để vẫn an toàn khi CDN trả ảnh gốc.</li>
+  <li>Cuộn rất nhanh thì <code>ScrollAwareImageProvider</code> có sẵn trong <code>Image</code> hoãn việc tải.</li>
+  <li><code>frameBuilder</code> hiện dần ảnh, bỏ hiệu ứng nếu ảnh có sẵn trong cache.</li>
+  <li><code>errorBuilder</code> hiện ô thay thế.</li>
+</ol>
+
+<div class="mermaid">
+flowchart TD
+    A["(1) GridView.builder dựng ô gần viewport"] --&gt; B["(2) LayoutBuilder đo rộng, nhân dpr"]
+    B --&gt; C["(3) làm tròn lên bậc 128 px"]
+    C --&gt; D["(4) URL thumbnail vuông từ CDN"]
+    D --&gt; E["(5) Image.network với cacheWidth"]
+    E --&gt; F{"(6) đang cuộn rất nhanh?"}
+    F --&gt;|có| G["hoãn sang frame sau"]
+    G --&gt; F
+    F --&gt;|không| H{"tải và giải mã thành công?"}
+    H --&gt;|có| I["(7) frameBuilder hiện dần ảnh"]
+    H --&gt;|không| J["(8) errorBuilder hiện ô thay thế"]
+</div>
+
+<pre data-lang="dart"><code>// lib/catalog/product.dart
+class Product {
+  const Product({required this.id, required this.name, required this.imageUrl});
+  final String id;
+  final String name;
+  final String imageUrl;
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/catalog/thumbnail_url.dart
+/// Giả định của dự án: CDN ảnh nhận w, h và fit=crop để trả ảnh đã thu nhỏ và cắt sẵn.
+String squareThumbnailUrl(String originalUrl, int sizePx) {
+  final uri = Uri.parse(originalUrl);
+  return uri.replace(queryParameters: {
+    ...uri.queryParameters,
+    'w': '$sizePx',
+    'h': '$sizePx',
+    'fit': 'crop',
+  }).toString();
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/catalog/product_grid.dart
+import 'package:flutter/widgets.dart';
+
+import 'product.dart';
+import 'product_image.dart';
+
+class ProductGrid extends StatelessWidget {
+  const ProductGrid({super.key, required this.products});
+  final List&lt;Product&gt; products;
+
+  @override
+  Widget build(BuildContext context) {
+    // (1) chỉ dựng ô nằm trong viewport và vùng cache
+    return GridView.builder(
+      padding: const EdgeInsets.all(12),
+      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 220, // 2 cột trên điện thoại, nhiều hơn trên tablet
+        mainAxisSpacing: 12,
+        crossAxisSpacing: 12,
+        childAspectRatio: 0.72,
+      ),
+      itemCount: products.length,
+      itemBuilder: (context, index) =&gt; ProductTile(product: products[index]),
+    );
+  }
+}
+
+class ProductTile extends StatelessWidget {
+  const ProductTile({super.key, required this.product});
+  final Product product;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AspectRatio(aspectRatio: 1, child: ProductImage(url: product.imageUrl)),
+        const SizedBox(height: 8),
+        Text(product.name, maxLines: 2, overflow: TextOverflow.ellipsis),
+      ],
+    );
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/catalog/product_image.dart
+import 'package:flutter/widgets.dart';
+
+import 'thumbnail_url.dart';
+
+class ProductImage extends StatelessWidget {
+  const ProductImage({super.key, required this.url});
+  final String url;
+
+  static const int _bucketPx = 128;
+  static const Color _placeholderColor = Color(0xFFEFEFEF);
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final dpr = MediaQuery.devicePixelRatioOf(context);
+        final physicalWidth = constraints.maxWidth * dpr; // (2)
+        final sizePx = (physicalWidth / _bucketPx).ceil() * _bucketPx; // (3)
+
+        return ColoredBox(
+          color: _placeholderColor,
+          child: Image.network(
+            squareThumbnailUrl(url, sizePx), // (4)
+            cacheWidth: sizePx, // (5) physical pixel; ảnh đã vuông nên một chiều là đủ
+            fit: BoxFit.cover,
+            // (6) ScrollAwareImageProvider được Image tự áp dụng, không cần code
+            frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
+              if (wasSynchronouslyLoaded) return child; // (7) có sẵn trong cache
+              return AnimatedOpacity(
+                opacity: frame == null ? 0 : 1,
+                duration: const Duration(milliseconds: 200),
+                curve: Curves.easeOut,
+                child: child,
+              );
+            },
+            errorBuilder: (context, error, stackTrace) {
+              return const Center(child: Text('Không tải được ảnh')); // (8)
+            },
+          ),
+        );
+      },
+    );
+  }
+}</code></pre>
+
+<p><code>AnimatedOpacity</code> chỉ dùng để làm mờ dần; animation học ở 9.1.2 Implicit and Explicit Animated Widgets (chưa có bài).</p>
+
+<p><strong>Kết quả:</strong> máy rộng 411 dp, dpr 2,625: lưới 2 cột, ô rộng (411 − 24 − 12) / 2 = 187,5 dp, tức 492 pixel thật, làm tròn lên 512. Mỗi ảnh giải mã 512 × 512 × 4 = 1 MiB thay vì 45,8 MiB, ảnh tải về chỉ vài chục KB. Cuộn mượt, quay lại đầu danh sách thì ảnh hiện ngay (trúng keepAlive, không nháy).</p>
+
+<p><strong>Thêm cache trên đĩa khi cần.</strong> Ảnh bị đẩy khỏi <code>ImageCache</code> hoặc mở app lần sau thì <code>Image.network</code> tải lại. Danh mục người dùng xem đi xem lại thì dùng <code>cached_network_image</code> (lưu file qua <code>flutter_cache_manager</code>); <code>memCacheWidth</code> đóng vai trò như <code>cacheWidth</code>, và <code>CachedNetworkImageProvider</code> dùng được ở mọi nơi nhận <code>ImageProvider</code>:</p>
+
+<pre data-lang="dart"><code>// Thay Image.network trong ProductImage khi cần cache trên đĩa
+CachedNetworkImage(
+  imageUrl: squareThumbnailUrl(url, sizePx),
+  memCacheWidth: sizePx,
+  fit: BoxFit.cover,
+  errorWidget: (context, url, error) =&gt; const Center(child: Text('Không tải được ảnh')),
+)</code></pre>
+
+<h3>Ảnh đại diện vừa đổi nhưng vẫn hiện ảnh cũ</h3>
+
+<p>Server ghi đè ảnh đại diện mới vào cùng URL <code>.../avatars/42.jpg</code>; màn hồ sơ vẫn hiện ảnh cũ tới khi khởi động lại app, vì key của <code>NetworkImage</code> là URL nên <code>putIfAbsent</code> trả về bitmap cũ. Hai cách sửa:</p>
+
+<ul>
+  <li><strong>Đổi key</strong> (nên dùng): thêm phiên bản từ API, <code>.../avatars/42.jpg?v=1731830400</code>. Ảnh cũ tự bị đẩy ra theo LRU, và cách này vượt qua luôn cache HTTP lẫn cache trên đĩa.</li>
+  <li><strong>Xoá key cũ</strong>: <code>await NetworkImage(url).evict()</code>. Widget dùng <code>cacheWidth</code> thì key thật là <code>ResizeImageKey</code>, nên phải evict đúng provider: <code>ResizeImage(NetworkImage(url), width: cachePx).evict()</code>. Nếu bật <code>useLogicalSize</code>, truyền thêm <code>configuration: createLocalImageConfiguration(context)</code>: <code>evict</code> mặc định dùng <code>ImageConfiguration.empty</code> (dpr coi là 1,0) nên tính ra kích thước khác và không trúng key.</li>
+</ul>
+
+<p>Với <code>Image.file</code> cũng vậy: ghi đè file cùng đường dẫn không làm ảnh đổi; gọi <code>FileImage(file).evict()</code> hoặc lưu sang tên file mới.</p>
+
+<h3>Font thương hiệu và chế độ offline với google_fonts</h3>
+
+<p>App dùng <code>GoogleFonts.beVietnamPro()</code>; mở lần đầu khi offline, chữ hiện bằng font hệ thống rồi "nhảy" sang font thương hiệu khi có mạng. Sửa theo mục 4: đặt các file weight thật sự dùng vào <code>assets/google_fonts/</code> với tên gốc, <code>allowRuntimeFetching = false</code> trong <code>main</code>, đăng ký <code>OFL.txt</code>; đổi lại app nặng thêm dung lượng font.</p>
+
+<h2>So sánh với các cách tiếp cận khác</h2>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Khía cạnh</th>
+      <th style="padding:8px 12px;text-align:left;">Android (View/Compose)</th>
+      <th style="padding:8px 12px;text-align:left;">Flutter</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Tài nguyên theo mật độ</td>
+      <td style="padding:8px 12px;"><code>res/drawable-xxhdpi</code>, chọn theo bucket; AAB có thể chỉ giao bucket của máy</td>
+      <td style="padding:8px 12px;">Thư mục <code>2.0x/</code>, <code>3.0x/</code>, chọn lúc chạy theo dpr; mọi biến thể đi theo app</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Truy cập tài nguyên</td>
+      <td style="padding:8px 12px;"><code>R.drawable.x</code>, <code>R.raw.x</code> kiểm tra lúc compile</td>
+      <td style="padding:8px 12px;">Key chuỗi, sai tên chỉ lỗi lúc chạy</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Ảnh vector</td>
+      <td style="padding:8px 12px;"><code>VectorDrawable</code> có sẵn</td>
+      <td style="padding:8px 12px;">Cần <code>flutter_svg</code> hoặc <code>vector_graphics</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Tải ảnh mạng</td>
+      <td style="padding:8px 12px;">Coil/Glide: memory cache, disk cache, tự giải mã theo kích thước đích</td>
+      <td style="padding:8px 12px;"><code>Image.network</code>: memory cache, <strong>không</strong> disk cache, <strong>không</strong> tự thu nhỏ</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Font</td>
+      <td style="padding:8px 12px;"><code>res/font</code>, font family XML, downloadable fonts</td>
+      <td style="padding:8px 12px;"><code>pubspec.yaml</code> <code>fonts:</code>, <code>google_fonts</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Khác biệt lớn nhất: Coil tự đo kích thước đích để giải mã đúng cỡ (<a href="../../../../knowledge/android/docs/session_08/loading_image/coil.md" target="_blank" rel="noopener">Android 8.2.4 Coil</a>); trong Flutter đó là trách nhiệm của bạn qua <code>cacheWidth</code>/<code>ResizeImage</code>.</p>
+
+<h2>Khi nào nên và không nên dùng</h2>
+
+<p><strong>Asset nên dùng cho:</strong> icon và ảnh minh hoạ cố định, font, dữ liệu tĩnh nhỏ hoặc vừa, file cần có ngay khi offline. <strong>Không nên</strong> đóng gói nội dung thay đổi theo thời gian hoặc theo người dùng (banner khuyến mãi, ảnh sản phẩm: mỗi lần đổi phải phát hành bản mới), dữ liệu rất lớn chỉ một phần người dùng cần, hay biến thể <code>4.0x/</code> cho mọi ảnh "cho chắc".</p>
+
+<p><strong><code>cacheWidth</code>/<code>cacheHeight</code>:</strong> cho mọi ảnh có cỡ gốc lớn hơn rõ rệt ô hiển thị (ảnh người dùng tải lên, ảnh camera, thumbnail). Không cần với asset đã đúng cỡ qua thư mục <code>Nx</code>; không đặt giá trị thay đổi liên tục theo animation, vì mỗi giá trị là một lần giải mã mới.</p>
+
+<p><strong><code>precacheImage</code>:</strong> cho ảnh chắc chắn sắp hiện (trang kế tiếp, ảnh hero của màn sắp mở), không cho cả danh sách.</p>
+
+<p><strong><code>cached_network_image</code>:</strong> khi người dùng xem lại cùng ảnh nhiều lần hoặc qua nhiều phiên. Không cần cho ảnh chỉ xem một lần, hay trên web, nơi docs của package ghi chưa có cache.</p>
+
+<h2>Sai lầm thường gặp</h2>
+
+<p><strong>1. Tin rằng <code>width</code>/<code>height</code> làm ảnh nhẹ đi.</strong> Chúng chỉ quyết định kích thước vẽ. Sửa: <code>cacheWidth</code>/<code>cacheHeight</code> hoặc <code>ResizeImage</code> (mục 8).</p>
+
+<p><strong>2. Nhầm đơn vị của <code>cacheWidth</code>.</strong> <code>cacheWidth: 180</code> cho ô 180 dp trên máy dpr 3 mà không bật <code>useLogicalCacheSize</code> làm ảnh mờ; bật cờ này với số đã nhân dpr thì ảnh to gấp dpr lần. Sửa: chọn một trong hai cách ở mục 8.</p>
+
+<p><strong>3. Đặt cả <code>cacheWidth</code> lẫn <code>cacheHeight</code> khác tỉ lệ ảnh.</strong> Chính sách mặc định <code>exact</code> kéo méo ảnh. Sửa: chỉ đặt một chiều, hoặc <code>ResizeImage</code> với <code>ResizeImagePolicy.fit</code>.</p>
+
+<p><strong>4. Tạo <code>Uint8List</code> mới trong <code>build</code> cho <code>Image.memory</code>.</strong> Key của <code>MemoryImage</code> so sánh <strong>danh tính</strong> của list (mục 5).</p>
+
+<pre data-lang="dart"><code>// ❌ mỗi lần build tạo bytes mới → key mới → giải mã lại, ảnh nháy
+Image.memory(base64Decode(user.avatarBase64))
+
+// ✅ giải mã base64 một lần (trong State, model hoặc repository) rồi giữ lại
+late final Uint8List _avatarBytes = base64Decode(widget.user.avatarBase64);
+// ...
+Image.memory(_avatarBytes, cacheWidth: avatarPx)</code></pre>
+
+<p><strong>5. <code>precacheImage</code> khác key với widget hiển thị.</strong> <code>precacheImage(NetworkImage(url), context)</code> trong khi widget dùng <code>Image.network(url, cacheWidth: 512)</code>: hai key, ảnh bị tải và giải mã hai lần. Sửa: precache đúng <code>ResizeImage(NetworkImage(url), width: 512)</code>.</p>
+
+<p><strong>6. Khai báo thư mục và tưởng là đệ quy.</strong> Lỗi chỉ lộ ra lúc chạy, thường ở màn ít được test. Sửa: khai báo từng thư mục con; cân nhắc sinh hằng số key bằng code generator.</p>
+
+<p><strong>7. Tự đọc <code>AssetManifest.json</code>.</strong> Từ Flutter 3.38 file này không còn. Sửa: API <code>AssetManifest</code> (Deep Dive).</p>
+
+<p><strong>8. Gọi <code>DefaultAssetBundle.of(context)</code> hoặc <code>precacheImage</code> trong <code>initState</code>.</strong> Cả hai đọc InheritedWidget nên báo lỗi. Sửa: chuyển sang <code>didChangeDependencies</code>.</p>
+
+<p><strong>9. Giữ <code>ImageInfo</code> từ listener tự viết mà không dispose.</strong> Bản clone của <code>ui.Image</code> không được giải phóng dù cache đã xoá (ví dụ ở mục 6).</p>
+
+<h2>Lịch sử phát triển</h2>
+
+<ul>
+  <li><strong>Trước Flutter 1.0 (12/2018)</strong>: <code>AssetBundle</code>, <code>AssetImage</code> với thư mục <code>Nx</code>, <code>ImageCache</code>, <code>precacheImage</code> đã có: một cơ chế tài nguyên chung cho mọi nền tảng, không phụ thuộc <code>res/</code> của Android hay asset catalog của iOS.</li>
+  <li><strong>Flutter 1.12 (12/2019)</strong>: <code>cacheWidth</code>/<code>cacheHeight</code> và <code>ResizeImage</code> (PR #41415, reland #42785), vì trước đó không có cách bảo engine giải mã nhỏ hơn.</li>
+  <li><strong>Flutter 1.17 (5/2020)</strong>: <code>ScrollAwareImageProvider</code> hoãn tải ảnh khi cuộn nhanh (PR #49389).</li>
+  <li><strong>Flutter 1.22 (10/2020)</strong>: <code>debugInvertOversizedImages</code> (PR #61209) để lộ ảnh giải mã quá cỡ ngay khi phát triển.</li>
+  <li><strong>Flutter 3.10 (5/2023)</strong>: API <code>AssetManifest</code> và <code>AssetManifest.bin</code> thay việc đọc <code>AssetManifest.json</code>, giúp lần tải asset đầu nhanh hơn (PR #119277, #122505); cùng bản có <code>ImageProvider.loadImage</code> với <code>ImageDecoderCallback</code>/<code>getTargetSize</code> và <code>ResizeImagePolicy</code>.</li>
+  <li><strong>Flutter 3.16 (11/2023)</strong>: web dùng <code>AssetManifest.bin.json</code> (PR #131382).</li>
+  <li><strong>Flutter 3.19 (2/2024)</strong>: asset theo flavor (PR #132985); <code>AssetManifest.json</code> được công bố là sẽ bị xoá.</li>
+  <li><strong>Flutter 3.22 (5/2024)</strong>: asset transformers (PR #143557), biến đổi asset lúc build mà không cần script ngoài.</li>
+  <li><strong>Flutter 3.38 (11/2025)</strong>: <code>AssetManifest.json</code> không còn được sinh ra (PR #172594).</li>
+  <li><strong>Flutter 3.41 (2/2026)</strong>: asset theo nền tảng (PR #176393); <code>FontWeight</code> nhận giá trị tuỳ ý và đặt trục <code>wght</code> (PR #175771), để <code>fontWeight</code> cho kết quả như nhau với font tĩnh và variable font.</li>
+  <li><strong>Flutter 3.50 (11/2026)</strong>: <code>useLogicalCacheSize</code> trên các constructor của <code>Image</code> và <code>ResizeImage.useLogicalSize</code> (PR #184549), vì việc tự nhân devicePixelRatio là nguồn lỗi ảnh mờ phổ biến; mặc định vẫn là physical pixel để tương thích ngược.</li>
+</ul>
+
+<h2>Kết nối hệ thống</h2>
+
+<p><strong>Tiên quyết:</strong></p>
+
+<ul>
+  <li><a href="../widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>: <code>Image</code> là StatefulWidget; <code>didChangeDependencies</code>, <code>setState</code>, <code>mounted</code> dùng xuyên suốt bài.</li>
+  <li><a href="../../session_01/async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a>: <code>loadString</code>, <code>precacheImage</code>, <code>evict</code> trả về Future; <code>SynchronousFuture</code> trong Deep Dive.</li>
+</ul>
+
+<p><strong>Liên quan:</strong></p>
+
+<ul>
+  <li><a href="../widgets/inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>: <code>DefaultAssetBundle</code> và <code>MediaQuery</code> (nguồn của devicePixelRatio) là InheritedWidget.</li>
+  <li><a href="../widgets/responsive_adaptive_layout.md" target="_blank" rel="noopener">3.1.3 Responsive and Adaptive Layout</a>: <code>LayoutBuilder</code>, logical pixel, kích thước ô để tính <code>cacheWidth</code>.</li>
+  <li><a href="material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>: font mặc định và typography qua <code>ThemeData</code>.</li>
+  <li><a href="../../session_01/async/isolates.md" target="_blank" rel="noopener">1.3.3 Isolates</a>: parse JSON lớn từ asset ngoài UI isolate.</li>
+  <li><a href="../../../../knowledge/android/docs/session_08/loading_image/coil.md" target="_blank" rel="noopener">Android 8.2.4 Coil</a>: thư viện Android tự giải mã theo kích thước đích.</li>
+</ul>
+
+<p><strong>Học tiếp:</strong></p>
+
+<ul>
+  <li>2.2.1 pub.dev and Package Management (chưa có bài): cấu trúc <code>pubspec.yaml</code>, thêm <code>flutter_svg</code>, <code>cached_network_image</code>, <code>google_fonts</code>.</li>
+  <li>2.2.2 DevTools and Debugging (chưa có bài): Flutter Inspector, Highlight Oversized Images.</li>
+  <li>6.1.3 File System and Path Provider (chưa có bài): nguồn file cho <code>Image.file</code>.</li>
+  <li>10.2.1 Memory Management and Profiling (chưa có bài): đo bộ nhớ native của ảnh, phân biệt Dart heap và RAM của process.</li>
+  <li>12.1.1 Flavors and Environments (chưa có bài): asset theo flavor.</li>
+</ul>
+
+<h2>Tham khảo</h2>
+
+<ul>
+  <li><a href="https://docs.flutter.dev/ui/assets/assets-and-images" target="_blank" rel="noopener">Adding assets and images</a>: khai báo asset, resolution-aware images, asset trong package, <code>DefaultAssetBundle</code>.</li>
+  <li><a href="https://docs.flutter.dev/ui/assets/asset-transformation" target="_blank" rel="noopener">Transforming assets at build time</a>: cú pháp <code>transformers</code>, <code>vector_graphics_compiler</code>.</li>
+  <li><a href="https://docs.flutter.dev/cookbook/design/fonts" target="_blank" rel="noopener">Use a custom font</a>: khai báo font, weight/style và việc giả lập đậm/nghiêng.</li>
+  <li><a href="https://docs.flutter.dev/release/breaking-changes/asset-manifest-dot-json" target="_blank" rel="noopener">AssetManifest.json breaking change</a>: chuyển sang API <code>AssetManifest</code>.</li>
+  <li>API: <a href="https://api.flutter.dev/flutter/widgets/Image-class.html" target="_blank" rel="noopener">Image</a>, <a href="https://api.flutter.dev/flutter/painting/ImageProvider-class.html" target="_blank" rel="noopener">ImageProvider</a>, <a href="https://api.flutter.dev/flutter/painting/ImageCache-class.html" target="_blank" rel="noopener">ImageCache</a>, <a href="https://api.flutter.dev/flutter/painting/ResizeImage-class.html" target="_blank" rel="noopener">ResizeImage</a>, <a href="https://api.flutter.dev/flutter/painting/AssetImage-class.html" target="_blank" rel="noopener">AssetImage</a>, <a href="https://api.flutter.dev/flutter/services/AssetManifest-class.html" target="_blank" rel="noopener">AssetManifest</a>, <a href="https://api.flutter.dev/flutter/services/AssetBundle-class.html" target="_blank" rel="noopener">AssetBundle</a>, <a href="https://api.flutter.dev/flutter/widgets/precacheImage.html" target="_blank" rel="noopener">precacheImage</a>, <a href="https://api.flutter.dev/flutter/painting/debugInvertOversizedImages.html" target="_blank" rel="noopener">debugInvertOversizedImages</a>, <a href="https://api.flutter.dev/flutter/dart-ui/FontWeight-class.html" target="_blank" rel="noopener">FontWeight</a>, <a href="https://api.flutter.dev/flutter/dart-ui/FontVariation-class.html" target="_blank" rel="noopener">FontVariation</a>.</li>
+  <li>Source framework (tag 3.50.0): <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/widgets/image.dart" target="_blank" rel="noopener">widgets/image.dart</a>, <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/painting/image_provider.dart" target="_blank" rel="noopener">painting/image_provider.dart</a>, <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/painting/image_cache.dart" target="_blank" rel="noopener">painting/image_cache.dart</a>, <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/painting/image_resolution.dart" target="_blank" rel="noopener">painting/image_resolution.dart</a>, <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/services/asset_manifest.dart" target="_blank" rel="noopener">services/asset_manifest.dart</a>, <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/services/asset_bundle.dart" target="_blank" rel="noopener">services/asset_bundle.dart</a>.</li>
+  <li>PR: <a href="https://github.com/flutter/flutter/pull/42785" target="_blank" rel="noopener">#42785 cacheWidth/ResizeImage</a>, <a href="https://github.com/flutter/flutter/pull/49389" target="_blank" rel="noopener">#49389 ScrollAwareImageProvider</a>, <a href="https://github.com/flutter/flutter/pull/122505" target="_blank" rel="noopener">#122505 binary asset manifest</a>, <a href="https://github.com/flutter/flutter/pull/172594" target="_blank" rel="noopener">#172594 xoá AssetManifest.json</a>, <a href="https://github.com/flutter/flutter/pull/175771" target="_blank" rel="noopener">#175771 FontWeight và trục wght</a>, <a href="https://github.com/flutter/flutter/pull/184549" target="_blank" rel="noopener">#184549 useLogicalSize</a>.</li>
+  <li>Package: <a href="https://pub.dev/packages/google_fonts" target="_blank" rel="noopener">google_fonts</a>, <a href="https://pub.dev/packages/cached_network_image" target="_blank" rel="noopener">cached_network_image</a>, <a href="https://pub.dev/packages/flutter_svg" target="_blank" rel="noopener">flutter_svg</a>, <a href="https://pub.dev/packages/vector_graphics" target="_blank" rel="noopener">vector_graphics</a>.</li>
+  <li>Sample: <a href="https://github.com/flutter/samples/tree/main/asset_transformation" target="_blank" rel="noopener">asset_transformation</a> trong flutter/samples.</li>
+</ul>
+    `
+  },
+  'flutter-localization-i18n': {
+    title: 'Localization and Internationalization',
+    summary: 'Internationalization (i18n) là thiết kế app sao cho chuỗi, số nhiều, số, tiền, ngày giờ và hướng chữ không nằm cứng trong code mà được tra theo locale; localization (l10n) là cung cấp dữ liệu cho từng locale cụ thể. Trong Flutter, widget Localizations giữ locale đã chọn và bộ tài nguyên của locale đó trên cây widget, còn gen-l10n sinh class AppLocalizations từ file ARB để widget tra chuỗi qua AppLocalizations.of(context).',
+    status: 'published',
+    difficulty: 'intermediate',
+    estimatedReadingTime: '25 phút',
+    depth: 'deep-dive',
+    tags: ['flutter', 'session-03', 'localization', 'i18n', 'l10n', 'intl', 'arb', 'gen-l10n'],
+    domain: 'Flutter Development',
+    module: 'Session 03: Widgets & UI Foundations',
+    prerequisites: ['flutter.widgets.inherited_widget', 'flutter.widgets.stateless_stateful'],
+    related: ['flutter.styling.material_cupertino', 'flutter.widgets.responsive_adaptive_layout', 'flutter.async.futures_async_await', 'flutter.dart.classes_mixins_sealed'],
+    learningOutcomes: [
+      'Phân biệt được internationalization và localization, và vai trò của flutter_localizations, intl và gen-l10n trên đường đi từ file ARB tới chuỗi hiển thị.',
+      'Triển khai được gen-l10n theo cấu hình hiện tại (l10n.yaml, flutter generate, file sinh trong lib, không còn package:flutter_gen) và viết đúng cú pháp ICU cho placeholder có format, plural và select.',
+      'Giải thích được cách Flutter chọn locale từ danh sách ngôn ngữ của thiết bị và supportedLocales, và cách AppLocalizations.of(context) lấy chuỗi qua InheritedWidget của Localizations.',
+      'Áp dụng được NumberFormat và DateFormat theo locale cho tiền tệ, số và ngày giờ, và đổi ngôn ngữ trong app lúc đang chạy mà không mất state.',
+      'Nhận diện được các lỗi localization hay gặp ở production (ghép chuỗi, suy tiền tệ từ locale, thiếu key, quên cấu hình iOS, layout không theo hướng chữ) và kiểm tra chúng trong quy trình làm việc với translator.'
+    ],
+    knowledgeGap: 'Không hiểu cơ chế localization khiến app ghép chuỗi bằng tay và sai số nhiều ở ngôn ngữ thứ ba, hiển thị giá VND kèm hai chữ số thập phân hoặc đổi ký hiệu tiền theo ngôn ngữ giao diện, để lọt key chưa dịch ra production mà không ai biết, date picker vẫn hiện tiếng Anh dù app đã dịch, và kẹt ở import package:flutter_gen không còn tồn tại khi nâng Flutter.',
+    updatedAt: '2026-11-17',
+    readTime: '25 phút',
+    content: `
+<h2>Vấn đề cần giải quyết</h2>
+
+<p>Một màn hình đơn hàng chứa nhiều thứ phụ thuộc vào ngôn ngữ và vùng của người dùng:</p>
+
+<ul>
+  <li><strong>Chuỗi</strong>: "Đang giao" hay "On the way".</li>
+  <li><strong>Số nhiều</strong>: tiếng Anh "1 item" nhưng "3 items"; tiếng Việt chỉ có một dạng; tiếng Nga có bốn dạng, tiếng Ả Rập có sáu.</li>
+  <li><strong>Số và tiền</strong>: người Việt đọc <code>1.250.000 ₫</code>, người Mỹ đọc <code>₫1,250,000</code>. Dấu chấm và dấu phẩy đổi vai, ký hiệu đổi chỗ, VND không có phần lẻ còn USD có hai chữ số thập phân.</li>
+  <li><strong>Ngày giờ</strong>: <code>17/11/2026 14:30</code> hay <code>11/17/2026 2:30 PM</code>.</li>
+  <li><strong>Hướng chữ</strong>: tiếng Ả Rập và tiếng Do Thái viết từ phải sang trái, cả layout phải lật.</li>
+  <li><strong>Widget có sẵn</strong>: nút "OK" của dialog, tooltip "Back", tên tháng trong date picker cũng cần dịch dù ta không tự viết chúng.</li>
+</ul>
+
+<p>Cách làm ngây thơ là ghép chuỗi trong code:</p>
+
+<pre data-lang="dart"><code>// Mọi thứ đều sai khi đổi sang ngôn ngữ khác
+Text('$count sản phẩm - Tổng: \${total.toStringAsFixed(2)} đ - \${date.day}/\${date.month}');</code></pre>
+
+<p>Đoạn này khoá cứng ngôn ngữ và quy tắc số nhiều, in <code>1250000.00 đ</code>, đặt ngày trước tháng cho cả người Mỹ, và translator không làm việc được vì chuỗi nằm rải rác trong file Dart.</p>
+
+<h2>Sau khi học xong</h2>
+
+<ul>
+  <li>Phân biệt được internationalization và localization, và vai trò của flutter_localizations, intl và gen-l10n trên đường đi từ file ARB tới chuỗi hiển thị.</li>
+  <li>Triển khai được gen-l10n theo cấu hình hiện tại (l10n.yaml, flutter generate, file sinh trong lib, không còn package:flutter_gen) và viết đúng cú pháp ICU cho placeholder có format, plural và select.</li>
+  <li>Giải thích được cách Flutter chọn locale từ danh sách ngôn ngữ của thiết bị và supportedLocales, và cách AppLocalizations.of(context) lấy chuỗi qua InheritedWidget của Localizations.</li>
+  <li>Áp dụng được NumberFormat và DateFormat theo locale cho tiền tệ, số và ngày giờ, và đổi ngôn ngữ trong app lúc đang chạy mà không mất state.</li>
+  <li>Nhận diện được các lỗi localization hay gặp ở production (ghép chuỗi, suy tiền tệ từ locale, thiếu key, quên cấu hình iOS, layout không theo hướng chữ) và kiểm tra chúng trong quy trình làm việc với translator.</li>
+</ul>
+
+<h2>Localization và Internationalization là gì?</h2>
+
+<p><strong>Internationalization (i18n, quốc tế hoá)</strong> là thiết kế app sao cho mọi thứ phụ thuộc ngôn ngữ và vùng (chuỗi, số nhiều, số, tiền, ngày giờ, hướng chữ) không nằm cứng trong code mà được <strong>tra theo locale</strong>. <strong>Localization (l10n, bản địa hoá)</strong> là cung cấp dữ liệu cho từng locale cụ thể: bản dịch, quy tắc số nhiều, mẫu định dạng. i18n làm một lần trong code; l10n lặp lại cho mỗi ngôn ngữ thêm vào.</p>
+
+<p><strong>Mental model: bộ từ điển theo locale treo trên cây widget.</strong> Widget <code>Localizations</code> là cái kệ đặt bộ từ điển của locale đang dùng. Widget nào cần chuỗi thì hỏi cái kệ gần nhất phía trên nó. Đổi locale là thay cả bộ từ điển trên kệ, và mọi widget đã từng hỏi được build lại với bộ mới.</p>
+
+<h2>Cách hoạt động</h2>
+
+<h3>1. Locale: ngôn ngữ, chữ viết, vùng</h3>
+
+<p><code>Locale</code> (trong <code>dart:ui</code>) gồm ba phần theo chuẩn BCP 47 / Unicode:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Phần</th>
+      <th style="padding:8px 12px;text-align:left;">Ví dụ</th>
+      <th style="padding:8px 12px;text-align:left;">Ý nghĩa</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>languageCode</code></td>
+      <td style="padding:8px 12px;"><code>vi</code>, <code>en</code>, <code>zh</code></td>
+      <td style="padding:8px 12px;">Ngôn ngữ, bắt buộc</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>scriptCode</code></td>
+      <td style="padding:8px 12px;"><code>Hans</code>, <code>Hant</code></td>
+      <td style="padding:8px 12px;">Hệ chữ viết, cần khi một ngôn ngữ có nhiều hệ chữ</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>countryCode</code></td>
+      <td style="padding:8px 12px;"><code>VN</code>, <code>US</code>, <code>GB</code></td>
+      <td style="padding:8px 12px;">Vùng: chính tả (<code>color</code>/<code>colour</code>), định dạng ngày, tiền mặc định</td>
+    </tr>
+  </tbody>
+</table>
+
+<pre data-lang="dart"><code>const Locale('vi');                 // tiếng Việt, không chỉ định vùng
+const Locale('en', 'US');           // tiếng Anh Mỹ
+const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant', countryCode: 'TW');</code></pre>
+
+<p>Thiết bị có một <strong>danh sách ngôn ngữ ưu tiên</strong> (ví dụ <code>[fr_FR, vi_VN]</code>), Flutter nhận qua <code>PlatformDispatcher.locales</code>; app khai báo <code>supportedLocales</code>. Ghép hai danh sách ra <strong>một</strong> locale gọi là locale resolution (mục 5).</p>
+
+<p>Locale chỉ quyết định <strong>cách viết</strong> (ngôn ngữ, dấu phân cách, thứ tự ngày tháng). <strong>Tiền tệ</strong> là thuộc tính của dữ liệu (giá VND vẫn là VND khi giao diện chuyển sang tiếng Anh), <strong>múi giờ</strong> là thuộc tính của thiết bị hoặc sự kiện; cả hai không suy ra được từ locale.</p>
+
+<h3>2. Các thành phần: flutter_localizations, material_ui, intl và gen-l10n</h3>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Thành phần</th>
+      <th style="padding:8px 12px;text-align:left;">Là gì</th>
+      <th style="padding:8px 12px;text-align:left;">Cung cấp</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>flutter_localizations</code></td>
+      <td style="padding:8px 12px;">Package đi kèm SDK</td>
+      <td style="padding:8px 12px;">Bản dịch cho tầng widgets (<code>GlobalWidgetsLocalizations</code>, gồm hướng chữ) và nạp dữ liệu ngày tháng của <code>intl</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>material_ui</code> / <code>cupertino_ui</code></td>
+      <td style="padding:8px 12px;">Package Material/Cupertino trên pub.dev</td>
+      <td style="padding:8px 12px;"><code>GlobalMaterialLocalizations</code> / <code>GlobalCupertinoLocalizations</code>: chuỗi của widget Material/Cupertino (82 ngôn ngữ ở <code>material_ui</code> 1.2.0)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>intl</code></td>
+      <td style="padding:8px 12px;">Package của Dart team</td>
+      <td style="padding:8px 12px;">Dữ liệu CLDR và <code>NumberFormat</code>, <code>DateFormat</code>, <code>Intl.pluralLogic</code>, <code>Intl.selectLogic</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">gen-l10n</td>
+      <td style="padding:8px 12px;">Lệnh trong <code>flutter</code> tool</td>
+      <td style="padding:8px 12px;">Đọc file ARB, sinh class <code>AppLocalizations</code> với một getter hoặc method cho mỗi chuỗi</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Tất cả gặp nhau ở <code>MaterialApp</code> (hoặc <code>CupertinoApp</code>, <code>WidgetsApp</code>) qua hai tham số:</p>
+
+<ul>
+  <li><code>supportedLocales</code>: các locale app có bản dịch.</li>
+  <li><code>localizationsDelegates</code>: danh sách <strong>delegate</strong>. Mỗi <code>LocalizationsDelegate&lt;T&gt;</code> cho biết nó hỗ trợ locale nào (<code>isSupported</code>) và tạo đối tượng tài nguyên kiểu <code>T</code> cho locale đó (<code>load</code>).</li>
+</ul>
+
+<h4>Ví dụ: date picker vẫn hiện tiếng Anh dù app đã dịch</h4>
+
+<p><strong>Bài toán:</strong> app đặt lịch giao hàng đã dịch chuỗi riêng sang tiếng Việt, nhưng <code>showDatePicker</code> vẫn hiện "Select date", "Cancel" và tên tháng tiếng Anh.</p>
+
+<p><strong>Nguyên nhân và cách sửa:</strong> <code>showDatePicker</code> lấy chuỗi từ <code>MaterialLocalizations.of(context)</code>, không từ bản dịch của app. Không delegate nào hỗ trợ <code>vi</code> cho kiểu <code>MaterialLocalizations</code> thì <code>MaterialApp</code> dùng bản tiếng Anh Mỹ mặc định (<code>DefaultMaterialLocalizations</code>) và ở debug in cảnh báo "Warning: This application's locale, vi, is not supported by all of its localization delegates." Code Material trong bài import <code>package:material_ui/material_ui.dart</code>; vì sao Material tách khỏi framework từ Flutter 3.47 và cách migrate xem ở <a href="material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>.</p>
+
+<pre data-lang="yaml"><code># pubspec.yaml
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations: # GlobalWidgetsLocalizations; code gen-l10n sinh ra cũng import nó
+    sdk: flutter
+  material_ui: ^1.1.0
+  intl: any</code></pre>
+
+<pre data-lang="dart"><code>// main.dart
+import 'package:material_ui/material_ui.dart';
+
+MaterialApp(
+  supportedLocales: const [Locale('en'), Locale('vi')],
+  // Bản của material_ui: gồm delegate Cupertino, Material và Widgets
+  localizationsDelegates: GlobalMaterialLocalizations.delegates,
+  home: const DeliverySchedulePage(),
+);</code></pre>
+
+<p><strong>Kết quả:</strong> khi thiết bị đặt tiếng Việt, date picker hiện "Chọn ngày", nút "Huỷ" và tên tháng tiếng Việt. Lệnh thêm dependency (<code>flutter pub add</code>) học ở 2.2.1 pub.dev and Package Management (chưa có bài).</p>
+
+<div class="callout callout-warn"><span class="callout-icon">⚠️</span><div class="callout-body">Từ Flutter 3.50, <code>GlobalMaterialLocalizations</code>/<code>GlobalCupertinoLocalizations</code> của <code>flutter_localizations</code> bị <code>@Deprecated</code>, thay bằng bản trong <code>material_ui</code>/<code>cupertino_ui</code>. Hai bản phục vụ hai kiểu <code>MaterialLocalizations</code> <strong>khác nhau</strong> (của <code>package:flutter/material.dart</code> cũ và của <code>material_ui</code>), nên delegate bản cũ không cấp chuỗi cho widget <code>material_ui</code>: date picker lại hiện tiếng Anh; import đầy đủ cả hai thư viện thì trùng tên (<code>ambiguous_import</code>). <code>AppLocalizations.localizationsDelegates</code> do gen-l10n 3.50 sinh ra vẫn trỏ tới bản cũ, nên app <code>material_ui</code> tự ghép <code>[AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates]</code>.</div></div>
+
+<p><code>intl: any</code> để pub chọn version thoả ràng buộc của <code>flutter_localizations</code> và <code>material_ui</code> (Flutter 3.50: <code>^0.20.3</code>); ghi version nằm ngoài ràng buộc đó thì <code>pub get</code> thất bại.</p>
+
+<h3>3. gen-l10n: từ file ARB tới class AppLocalizations</h3>
+
+<p>Chuỗi của app nằm trong file <strong>ARB</strong> (Application Resource Bundle): JSON với mỗi key là tên chuỗi, kèm key <code>@&lt;tên&gt;</code> chứa metadata cho translator và generator. <strong>File template</strong> (thường tiếng Anh) định nghĩa đầy đủ key và metadata; file của ngôn ngữ khác chỉ cần key và bản dịch.</p>
+
+<pre data-lang="yaml"><code># pubspec.yaml
+flutter:
+  generate: true # bắt buộc để flutter tool chạy gen-l10n</code></pre>
+
+<pre data-lang="yaml"><code># l10n.yaml (ở thư mục gốc project)
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+nullable-getter: false</code></pre>
+
+<pre data-lang="json"><code>// lib/l10n/app_en.arb
+{
+  "@@locale": "en",
+  "appTitle": "Shop",
+  "@appTitle": {
+    "description": "App name shown in the app bar and the OS task switcher."
+  }
+}</code></pre>
+
+<pre data-lang="json"><code>// lib/l10n/app_vi.arb
+{
+  "@@locale": "vi",
+  "appTitle": "Cửa hàng"
+}</code></pre>
+
+<p>Mỗi lần <code>flutter pub get</code>, <code>flutter run</code> hoặc <code>flutter build</code>, tool đọc <code>l10n.yaml</code> và sinh code; chạy riêng thì gọi <code>flutter gen-l10n</code>. File sinh ra nằm <strong>trong source của app</strong>, tại <code>arb-dir</code> (hoặc <code>output-dir</code>), và được import như mọi file Dart:</p>
+
+<pre data-lang="text"><code>lib/l10n/
+├── app_en.arb
+├── app_vi.arb
+├── app_localizations.dart      ← abstract class AppLocalizations + delegate
+├── app_localizations_en.dart   ← class AppLocalizationsEn
+└── app_localizations_vi.dart   ← class AppLocalizationsVi</code></pre>
+
+<pre data-lang="dart"><code>import 'l10n/app_localizations.dart';
+// hoặc: import 'package:shop/l10n/app_localizations.dart';</code></pre>
+
+<div class="callout callout-important"><span class="callout-icon">🔴</span><div class="callout-body"><strong><code>package:flutter_gen</code> không còn tồn tại.</strong> Bài viết cũ import <code>package:flutter_gen/gen_l10n/app_localizations.dart</code>, một synthetic package mà tool tự tạo (mặc định tới 3.29). Từ 3.32 code sinh vào <code>arb-dir</code>, từ 3.35 synthetic package bị gỡ hẳn: <code>synthetic-package: true</code> trong <code>l10n.yaml</code> làm lệnh dừng với lỗi, <code>false</code> chỉ còn cảnh báo "no longer has any effect" (vẫn vậy ở 3.50). Nâng cấp project cũ: xoá dòng <code>synthetic-package</code>, đổi import sang file trong <code>lib/</code>, giữ <code>flutter: generate: true</code>.</div></div>
+
+<p>Một số tuỳ chọn <code>l10n.yaml</code> đáng biết:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Tuỳ chọn</th>
+      <th style="padding:8px 12px;text-align:left;">Mặc định</th>
+      <th style="padding:8px 12px;text-align:left;">Tác dụng</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>nullable-getter</code></td>
+      <td style="padding:8px 12px;"><code>true</code></td>
+      <td style="padding:8px 12px;"><code>false</code>: <code>AppLocalizations.of(context)</code> trả kiểu non-null, không phải viết <code>!</code> ở mọi chỗ</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>untranslated-messages-file</code></td>
+      <td style="padding:8px 12px;">không có</td>
+      <td style="padding:8px 12px;">Ghi ra JSON các key mà từng ngôn ngữ chưa dịch (mục 11)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>preferred-supported-locales</code></td>
+      <td style="padding:8px 12px;">không có</td>
+      <td style="padding:8px 12px;">Đưa locale này lên đầu <code>supportedLocales</code>; mặc định xếp theo alphabet</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>use-escaping</code></td>
+      <td style="padding:8px 12px;"><code>false</code></td>
+      <td style="padding:8px 12px;">Cho phép viết <code>{</code> <code>}</code> dạng chữ bằng nháy đơn (mục 6)</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout callout-tip"><span class="callout-icon">💡</span><div class="callout-body">File sinh ra nằm trong <code>lib/</code>: hoặc commit chúng, hoặc đưa vào <code>.gitignore</code> và bảo đảm CI chạy <code>flutter gen-l10n</code> trước <code>flutter analyze</code>, nếu không CI sẽ báo lỗi import mà máy dev vẫn chạy.</div></div>
+
+<h3>4. AppLocalizations.of(context): chuỗi đi từ cây widget tới Text</h3>
+
+<p><code>Localizations</code> là widget mà <code>WidgetsApp</code> (bên trong <code>MaterialApp</code>) đặt phía trên <code>Navigator</code>. Nó phân phối tài nguyên bằng một <code>InheritedWidget</code> riêng, đúng cơ chế đăng ký phụ thuộc và notify ở <a href="../widgets/inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>. Từ khi app khởi động tới khi một <code>Text</code> có chuỗi tiếng Việt:</p>
+
+<ol>
+  <li><code>WidgetsApp</code> dựng <code>Localizations(locale: vi, delegates: [...])</code> với locale đã resolve (mục 5), thêm <code>DefaultWidgetsLocalizations.delegate</code> cuối danh sách làm dự phòng.</li>
+  <li><code>_LocalizationsState.load(vi)</code>: với mỗi <strong>kiểu</strong> tài nguyên chỉ lấy delegate <strong>đầu tiên</strong> có <code>isSupported(vi)</code> trả <code>true</code>, rồi gọi <code>load(vi)</code>.</li>
+  <li><code>AppLocalizations.delegate.load(vi)</code> trả <code>AppLocalizationsVi()</code> trong <code>SynchronousFuture</code>: có ngay, không chờ event loop.</li>
+  <li>Kết quả gom thành map <code>Type → tài nguyên</code> (<code>AppLocalizations → AppLocalizationsVi</code>, <code>MaterialLocalizations → MaterialLocalizationVi</code>...). <code>Localizations</code> build <code>_LocalizationsScope</code> (InheritedWidget giữ map) và <code>Directionality</code> lấy hướng chữ từ <code>WidgetsLocalizations</code>.</li>
+  <li><code>AppLocalizations.of(context)</code> gọi <code>Localizations.of&lt;AppLocalizations&gt;</code>, bên trong là <code>dependOnInheritedWidgetOfExactType&lt;_LocalizationsScope&gt;()</code>: widget thành dependent của scope.</li>
+  <li>Scope trả <code>typeToResources[AppLocalizations]</code>, tức <code>AppLocalizationsVi</code>.</li>
+  <li><code>l10n.cartItemCount(3)</code> chạy <code>Intl.pluralLogic</code> với <code>localeName = 'vi'</code>, trả <code>"3 sản phẩm"</code>.</li>
+  <li>Locale đổi: bước 2–4 tạo map mới, <code>updateShouldNotify</code> thấy map khác nên mọi dependent ở bước 5 build lại.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant App as WidgetsApp
+    participant Loc as _LocalizationsState
+    participant Del as AppLocalizations.delegate
+    participant Scope as _LocalizationsScope
+    participant W as OrderSummaryPage
+    App-&gt;&gt;Loc: (1) Localizations(locale vi, delegates)
+    Loc-&gt;&gt;Del: (2) isSupported(vi) rồi load(vi)
+    Del--&gt;&gt;Loc: (3) SynchronousFuture với AppLocalizationsVi
+    Loc-&gt;&gt;Scope: (4) build scope giữ map Type → tài nguyên, kèm Directionality
+    W-&gt;&gt;Scope: (5) AppLocalizations.of(context) đăng ký phụ thuộc
+    Scope--&gt;&gt;W: (6) AppLocalizationsVi
+    W-&gt;&gt;W: (7) cartItemCount(3) trả "3 sản phẩm"
+    Note over Loc,W: (8) locale đổi thì map mới, updateShouldNotify true, W build lại
+</div>
+
+<p>Hệ quả: mọi chỗ gọi <code>of(context)</code> tự rebuild khi đổi ngôn ngữ; context của widget tạo <code>MaterialApp</code> nằm <strong>trên</strong> <code>Localizations</code> nên <code>of</code> trả <code>null</code> ở đó (vì vậy tiêu đề app dùng <code>onGenerateTitle: (context) =&gt; ...</code>, callback nhận context nằm dưới); và không lưu <code>AppLocalizations</code> vào field trong <code>initState</code> (gọi <code>dependOn...</code> ở đó là lỗi, xem 3.1.2, và bản lưu không đổi theo locale).</p>
+
+<h3>5. Locale resolution: chọn một locale từ hai danh sách</h3>
+
+<p><code>LocalizationsResolver</code> mà <code>WidgetsApp</code> dùng chọn đúng <strong>một</strong> locale nằm trong <code>supportedLocales</code>:</p>
+
+<ol>
+  <li>Lấy danh sách ưu tiên của thiết bị từ <code>PlatformDispatcher.instance.locales</code>, ví dụ <code>[fr_FR, vi_VN]</code>.</li>
+  <li>Nếu <code>MaterialApp.locale</code> khác <code>null</code> (người dùng đã chọn ngôn ngữ trong app), danh sách đầu vào được thay bằng <code>[locale]</code>. Locale bị ép này <strong>vẫn đi qua</strong> các bước dưới.</li>
+  <li>Nếu có <code>localeListResolutionCallback</code> và nó trả <code>Locale</code> khác <code>null</code>, dùng kết quả đó.</li>
+  <li>Nếu không, thử <code>localeResolutionCallback</code>, callback cũ chỉ nhận phần tử <strong>đầu</strong> của danh sách.</li>
+  <li>Không có callback hoặc callback trả <code>null</code>: chạy <code>basicLocaleListResolution</code>. Với từng locale ưu tiên theo thứ tự, thử khớp đủ ba phần → <code>languageCode</code> + <code>scriptCode</code> → <code>languageCode</code> + <code>countryCode</code>; khớp là trả ngay. Nếu locale <strong>trước đó</strong> đã khớp chỉ <code>languageCode</code> thì trả kết quả đó. Nếu không, ghi nhận khớp chỉ <code>languageCode</code> của locale hiện tại (trả ngay nếu đây là locale số một) và khớp chỉ <code>countryCode</code> làm dự phòng, rồi sang locale kế.</li>
+  <li>Hết danh sách: dùng khớp <code>languageCode</code> đã ghi nhận, không có thì khớp <code>countryCode</code>, không có nữa thì <code>supportedLocales.first</code>.</li>
+  <li>Locale kết quả đưa vào <code>Localizations</code> (mục 4). Người dùng đổi ngôn ngữ hệ thống thì <code>didChangeLocales</code> chạy lại bước 1–6; kết quả khác locale cũ thì app rebuild.</li>
+</ol>
+
+<div class="mermaid">
+flowchart TD
+    A["(1) PlatformDispatcher.locales"] --&gt; B{"(2) MaterialApp.locale khác null?"}
+    B -- có --&gt; C["Danh sách đầu vào = [locale]"]
+    B -- không --&gt; D
+    C --&gt; D{"(3) localeListResolutionCallback trả Locale?"}
+    D -- có --&gt; R["(7) Localizations nạp tài nguyên cho locale này"]
+    D -- không --&gt; E{"(4) localeResolutionCallback trả Locale?"}
+    E -- có --&gt; R
+    E -- không --&gt; F["(5) basicLocaleListResolution: lấy locale ưu tiên kế tiếp"]
+    F --&gt; G{"Khớp đủ, language+script hoặc language+country?"}
+    G -- có --&gt; R
+    G -- không --&gt; K{"Locale trước đã khớp languageCode?"}
+    K -- có --&gt; R
+    K -- không --&gt; H["Ghi nhận khớp languageCode hoặc countryCode"]
+    H --&gt; I{"Còn locale ưu tiên?"}
+    I -- còn --&gt; F
+    I -- hết --&gt; J["(6) khớp languageCode, rồi countryCode, rồi supportedLocales.first"]
+    J --&gt; R
+</div>
+
+<p>Hai hệ quả. <strong>Thứ tự <code>supportedLocales</code> là quyết định sản phẩm</strong>: phần tử đầu là ngôn ngữ dự phòng; gen-l10n xếp alphabet nên <code>[en, vi]</code>, muốn dự phòng tiếng Việt thì khai báo <code>preferred-supported-locales: [vi]</code>. <strong>Thuật toán mặc định không tính "khoảng cách" ngôn ngữ</strong> theo Unicode TR35: app hỗ trợ <code>zh_Hans</code> và <code>zh_Hant</code>, thiết bị gửi <code>zh_TW</code> không có script thì rơi về khớp <code>languageCode</code> và chọn <code>zh</code> đầu tiên, có thể là chữ giản thể cho người Đài Loan; trường hợp này cần <code>localeListResolutionCallback</code>.</p>
+
+<h4>Ví dụ: người dùng có tiếng Việt ở vị trí thứ hai trong danh sách ngôn ngữ</h4>
+
+<p><strong>Bài toán:</strong> app Việt–Anh muốn chọn tiếng Việt nếu tiếng Việt có <strong>ở bất kỳ đâu</strong> trong danh sách ưu tiên, còn lại tiếng Anh. Thử với <code>[fr_FR, vi_VN]</code> và <code>[ja_JP]</code>.</p>
+
+<p><strong>Luồng chạy với thuật toán mặc định:</strong> <code>fr_FR</code> không khớp gì; <code>vi_VN</code> chỉ khớp <code>languageCode</code> nên được ghi nhận; hết danh sách, trả <code>vi</code> (bước 6). <code>[ja_JP]</code> trả <code>supportedLocales.first</code> là <code>en</code>. Kết quả đúng nhưng chỉ vì thứ tự <code>[en, vi]</code> tình cờ hợp; callback đưa ý định vào code:</p>
+
+<pre data-lang="dart"><code>// main.dart, trong MaterialApp
+localeListResolutionCallback: (deviceLocales, supported) {
+  // (3) Có tiếng Việt ở bất kỳ vị trí nào thì chọn vi, còn lại tiếng Anh
+  final prefersVietnamese =
+      deviceLocales?.any((l) =&gt; l.languageCode == 'vi') ?? false;
+  return prefersVietnamese ? const Locale('vi') : const Locale('en');
+},</code></pre>
+
+<p><strong>Kết quả:</strong> như trên nhưng không phụ thuộc thứ tự <code>supportedLocales</code>. Cái giá: thêm ngôn ngữ phải sửa callback; và vì callback cũng nhận <code>[locale]</code> khi người dùng chọn trong app (bước 2), nó phải trả lại đúng lựa chọn đó.</p>
+
+<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">Locale đang dùng trong widget: <code>Localizations.localeOf(context)</code>. Đã có <code>l10n</code> thì <code>l10n.localeName</code> cho chuỗi locale đã chuẩn hoá (<code>'vi'</code>, <code>'en_US'</code>) để truyền vào <code>intl</code>.</div></div>
+
+<h3>6. ICU message: placeholder, plural, select</h3>
+
+<p>Giá trị trong ARB là <strong>ICU MessageFormat</strong>: cú pháp mô tả chỗ chèn giá trị và các nhánh theo số lượng hoặc lựa chọn. Lợi ích chính: <strong>quyết định ngữ pháp nằm trong bản dịch</strong>, không nằm trong code. Code chỉ truyền <code>count = 3</code>; bản tiếng Anh tự chọn "items", bản tiếng Việt không cần chọn.</p>
+
+<p><strong>Placeholder</strong> đặt trong <code>{}</code>, khai báo trong metadata với <code>type</code> (<code>String</code>, <code>int</code>, <code>double</code>, <code>num</code>, <code>DateTime</code>, <code>Object</code>) và tuỳ chọn <code>format</code>:</p>
+
+<pre data-lang="json"><code>"greeting": "Hello, {userName}!",
+"@greeting": {
+  "description": "Greeting on the home screen.",
+  "placeholders": {
+    "userName": { "type": "String", "example": "Lan" }
+  }
+}</code></pre>
+
+<p><strong>Plural</strong>: <code>{count, plural, =0{...} =1{...} other{...}}</code>. Nhánh hợp lệ gồm <code>=0</code>, <code>=1</code>, <code>=2</code> (khớp đúng số) và các <strong>category</strong> của CLDR: <code>zero</code>, <code>one</code>, <code>two</code>, <code>few</code>, <code>many</code>, <code>other</code>; chỉ <code>other</code> bắt buộc. Mỗi ngôn ngữ dùng một tập category: tiếng Việt chỉ có <code>other</code>, tiếng Anh có <code>one</code> và <code>other</code>, tiếng Nga có <code>one</code>, <code>few</code>, <code>many</code>, <code>other</code>. Translator viết đúng các nhánh ngôn ngữ mình cần, và <code>Intl.pluralLogic</code> chọn nhánh theo quy tắc CLDR của locale lúc chạy.</p>
+
+<p><strong>Select</strong>: <code>{status, select, pending{...} shipping{...} other{...}}</code>. So sánh phân biệt hoa thường, giá trị không khớp rơi vào <code>other</code>; hợp với giá trị enum từ server. Plural và select lồng nhau được (từ Flutter 3.7).</p>
+
+<p><strong>Format</strong> của số dùng tên constructor của <code>NumberFormat</code> (<code>compact</code>, <code>currency</code>, <code>decimalPattern</code>, <code>percentPattern</code>, <code>simpleCurrency</code>...); tham số tên như <code>name</code>, <code>decimalDigits</code> truyền qua <code>optionalParameters</code>. <strong>Format</strong> của <code>DateTime</code> dùng tên skeleton của <code>DateFormat</code> (<code>yMd</code>, <code>yMMMd</code>, <code>jm</code>...), ghép bằng <code>+</code> (<code>"yMMMd+jm"</code> sinh <code>DateFormat.yMMMd(locale).add_jm()</code>), hoặc pattern tự do khi đặt <code>"isCustomDateFormat": "true"</code>.</p>
+
+<h4>Ví dụ: số sản phẩm trong giỏ và trạng thái đơn hàng</h4>
+
+<p><strong>Bài toán:</strong> badge giỏ hàng cần "Your cart is empty" / "1 item" / "3 items" và "Giỏ hàng trống" / "3 sản phẩm"; nhãn trạng thái nhận <code>pending</code>/<code>shipping</code>/<code>delivered</code> từ API; dòng ngày đặt cần cả ngày và giờ.</p>
+
+<pre data-lang="json"><code>// lib/l10n/app_en.arb (trích)
+"cartItemCount": "{count, plural, =0{Your cart is empty} =1{1 item} other{{count} items}}",
+"@cartItemCount": {
+  "description": "Number of products in the cart, shown on the cart badge and summary.",
+  "placeholders": {
+    "count": { "type": "int", "format": "decimalPattern" }
+  }
+},
+"orderStatus": "{status, select, pending{Waiting for confirmation} shipping{On the way} delivered{Delivered} other{Unknown status}}",
+"@orderStatus": {
+  "description": "Order status label. status is one of: pending, shipping, delivered.",
+  "placeholders": {
+    "status": { "type": "String" }
+  }
+},
+"orderPlacedAt": "Ordered on {date}",
+"@orderPlacedAt": {
+  "description": "Order date and time in the order summary.",
+  "placeholders": {
+    "date": { "type": "DateTime", "format": "yMMMd+jm" }
+  }
+}</code></pre>
+
+<pre data-lang="json"><code>// lib/l10n/app_vi.arb (trích)
+"cartItemCount": "{count, plural, =0{Giỏ hàng trống} other{{count} sản phẩm}}",
+"orderStatus": "{status, select, pending{Chờ xác nhận} shipping{Đang giao} delivered{Đã giao} other{Không rõ trạng thái}}",
+"orderPlacedAt": "Đặt lúc {date}"</code></pre>
+
+<p>Bản tiếng Việt không có nhánh <code>=1</code> vì tiếng Việt không đổi dạng theo số. <code>{count}</code> trong nhánh là giá trị <strong>đã format</strong> theo <code>decimalPattern</code>, nên 1200 hiện "1,200 items" và "1.200 sản phẩm".</p>
+
+<pre data-lang="dart"><code>// Trong build của màn hình đơn hàng
+final l10n = AppLocalizations.of(context);
+Text(l10n.cartItemCount(order.itemCount));
+Text(l10n.orderStatus(order.status.name)); // enum OrderStatus { pending, shipping, delivered }
+Text(l10n.orderPlacedAt(order.placedAt));</code></pre>
+
+<p><strong>Kết quả</strong> (<code>intl</code> 0.20.3):</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Gọi</th>
+      <th style="padding:8px 12px;text-align:left;"><code>en</code></th>
+      <th style="padding:8px 12px;text-align:left;"><code>vi</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>cartItemCount(0)</code></td>
+      <td style="padding:8px 12px;">Your cart is empty</td>
+      <td style="padding:8px 12px;">Giỏ hàng trống</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>cartItemCount(1)</code></td>
+      <td style="padding:8px 12px;">1 item</td>
+      <td style="padding:8px 12px;">1 sản phẩm</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>cartItemCount(3)</code></td>
+      <td style="padding:8px 12px;">3 items</td>
+      <td style="padding:8px 12px;">3 sản phẩm</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>orderStatus('shipping')</code></td>
+      <td style="padding:8px 12px;">On the way</td>
+      <td style="padding:8px 12px;">Đang giao</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>orderPlacedAt(DateTime(2026, 11, 17, 14, 30))</code></td>
+      <td style="padding:8px 12px;">Ordered on Nov 17, 2026 2:30 PM</td>
+      <td style="padding:8px 12px;">Đặt lúc 17 thg 11, 2026 14:30</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code>{</code> và <code>}</code> là ký tự điều khiển của ICU. Cần chúng dạng chữ thì bật <code>use-escaping: true</code> và bọc trong nháy đơn (<code>'{'</code>); nháy đơn dạng chữ viết thành hai nháy liền (<code>''</code>).</p>
+
+<h3>7. Số, tiền tệ và ngày giờ theo locale với intl</h3>
+
+<p>ARB hợp khi định dạng là một phần của câu và <strong>cố định</strong> (ngưỡng miễn phí vận chuyển luôn tính bằng VND). Nhưng tiền tệ thường đến từ dữ liệu: cùng một danh sách có sản phẩm giá VND và gói dịch vụ giá USD. Khi đó gọi <code>intl</code> trực tiếp, truyền <strong>locale của giao diện</strong> và <strong>mã tiền tệ của dữ liệu</strong>:</p>
+
+<p><code>NumberFormat.simpleCurrency</code> in ký hiệu ngắn và lấy số chữ số thập phân theo ISO 4217 (VND 0, USD 2); <code>currency</code> mặc định in mã; <code>decimalPattern</code>, <code>compact</code> cho số thường và số rút gọn ("1,25 Tr", "1.25M"). Skeleton của <code>DateFormat</code> (<code>yMd</code>, <code>jm</code>...) chỉ mô tả <strong>thành phần</strong> cần hiện, thứ tự và dấu phân cách do locale quyết định; pattern cứng như <code>'dd/MM/yyyy'</code> bỏ qua quy tắc của locale.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Biểu thức (<code>intl</code> 0.20.3)</th>
+      <th style="padding:8px 12px;text-align:left;"><code>vi</code></th>
+      <th style="padding:8px 12px;text-align:left;"><code>en</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>simpleCurrency(name: 'VND').format(1250000)</code></td>
+      <td style="padding:8px 12px;">1.250.000 ₫</td>
+      <td style="padding:8px 12px;">₫1,250,000</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>simpleCurrency(name: 'USD').format(49.99)</code></td>
+      <td style="padding:8px 12px;">49,99 $</td>
+      <td style="padding:8px 12px;">$49.99</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>currency(name: 'VND').format(1250000)</code></td>
+      <td style="padding:8px 12px;">1.250.000 VND</td>
+      <td style="padding:8px 12px;">VND1,250,000</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>simpleCurrency()</code> không truyền <code>name</code></td>
+      <td style="padding:8px 12px;">1.250.000 ₫ (VND)</td>
+      <td style="padding:8px 12px;">$1,250,000.00 (USD)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>DateFormat.yMd()</code></td>
+      <td style="padding:8px 12px;">17/11/2026</td>
+      <td style="padding:8px 12px;">11/17/2026</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>DateFormat.yMMMMEEEEd()</code></td>
+      <td style="padding:8px 12px;">Thứ Ba, 17 tháng 11, 2026</td>
+      <td style="padding:8px 12px;">Tuesday, November 17, 2026</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Dòng thứ tư là cái bẫy: không truyền <code>name</code> thì <code>intl</code> lấy tiền tệ <strong>mặc định của locale</strong>, nên đổi giao diện sang tiếng Anh biến 1.250.000 đồng thành 1.250.000 đô la.</p>
+
+<h4>Ví dụ: hiển thị giá sản phẩm VND và gói dịch vụ USD</h4>
+
+<p><strong>Bài toán:</strong> màn hình thanh toán hiện giá sản phẩm (VND) và phí giao nhanh quốc tế (USD), đúng cách viết của ngôn ngữ giao diện.</p>
+
+<pre data-lang="dart"><code>// money.dart
+import 'package:intl/intl.dart';
+
+/// Số tiền luôn đi kèm mã tiền tệ của chính nó (ISO 4217), không suy từ locale.
+class Money {
+  const Money(this.amount, this.currencyCode);
+
+  final num amount; // VND: 1250000, USD: 49.99
+  final String currencyCode; // 'VND', 'USD'
+}
+
+/// Locale quyết định dấu phân cách và vị trí ký hiệu,
+/// currencyCode quyết định ký hiệu và số chữ số thập phân.
+String formatMoney(Money money, String localeName) {
+  final format = NumberFormat.simpleCurrency(
+    locale: localeName,
+    name: money.currencyCode,
+  );
+  return format.format(money.amount);
+}</code></pre>
+
+<pre data-lang="dart"><code>// Trong build
+final l10n = AppLocalizations.of(context);
+Text(l10n.orderTotal(formatMoney(const Money(1250000, 'VND'), l10n.localeName)));
+Text(l10n.orderTotal(formatMoney(const Money(49.99, 'USD'), l10n.localeName)));</code></pre>
+
+<p>với <code>"orderTotal": "Total: {amount}"</code>, placeholder <code>amount</code> kiểu <code>String</code>: câu do translator quyết định, con số đã format sẵn.</p>
+
+<p><strong>Kết quả:</strong> tiếng Việt "Tổng cộng: 1.250.000 ₫" và "Tổng cộng: 49,99 $"; tiếng Anh "Total: ₫1,250,000" và "Total: $49.99". Giá trị tiền không đổi, chỉ cách viết đổi; quy đổi tỷ giá là nghiệp vụ, không phải localization.</p>
+
+<div class="callout callout-warn"><span class="callout-icon">⚠️</span><div class="callout-body"><code>DateFormat</code> không đổi múi giờ. Thời điểm từ API thường là UTC; gọi <code>.toLocal()</code> (hoặc chuyển sang múi giờ của cửa hàng nếu nghiệp vụ yêu cầu) <strong>trước</strong> khi format.</div></div>
+
+<h3>8. Hướng chữ: RTL và Directionality</h3>
+
+<p>Ở bước 4 mục 4, <code>Localizations</code> bọc cây con trong <code>Directionality</code> lấy từ <code>WidgetsLocalizations</code> của locale; <code>GlobalWidgetsLocalizations</code> trả <code>TextDirection.rtl</code> cho các ngôn ngữ như <code>ar</code>, <code>he</code>, <code>fa</code>, <code>ur</code>. Widget đọc hướng qua <code>Directionality.of(context)</code>: <code>Row</code> xếp con từ phải sang trái, <code>Text</code> căn theo đầu dòng, <code>ListTile</code> đặt <code>leading</code> bên phải.</p>
+
+<p>Để layout tự lật, code nói theo <strong>đầu/cuối</strong> (start/end) thay vì <strong>trái/phải</strong>:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Theo trái/phải (không lật)</th>
+      <th style="padding:8px 12px;text-align:left;">Theo hướng chữ (tự lật)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>EdgeInsets.only(left: 16)</code></td>
+      <td style="padding:8px 12px;"><code>EdgeInsetsDirectional.only(start: 16)</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Alignment.centerLeft</code></td>
+      <td style="padding:8px 12px;"><code>AlignmentDirectional.centerStart</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Positioned(left: 0)</code></td>
+      <td style="padding:8px 12px;"><code>PositionedDirectional(start: 0)</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>TextAlign.left</code></td>
+      <td style="padding:8px 12px;"><code>TextAlign.start</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Icon như <code>Icons.arrow_back</code> có <code>matchTextDirection: true</code> nên tự lật; ảnh mũi tên tự vẽ thì phải tự xử lý. Viết <code>start</code>/<code>end</code> từ đầu không tốn gì, còn sửa sau khi thêm tiếng Ả Rập thì phải rà toàn bộ layout (bố trí widget thuộc <a href="../widgets/responsive_adaptive_layout.md" target="_blank" rel="noopener">3.1.3 Responsive and Adaptive Layout</a>). Xem nhanh layout RTL: bọc màn hình trong <code>Directionality(textDirection: TextDirection.rtl, child: ...)</code> ở widget test hoặc màn hình debug.</p>
+
+<h3>9. Đổi ngôn ngữ trong app lúc đang chạy</h3>
+
+<p>Mặc định app theo ngôn ngữ thiết bị. Cho người dùng chọn ngôn ngữ riêng: giữ lựa chọn ở <strong>state phía trên <code>MaterialApp</code></strong> và truyền vào <code>MaterialApp.locale</code> (<code>null</code> là theo thiết bị). Ví dụ dùng <code>ValueNotifier</code> (object giữ một giá trị và báo listener khi giá trị đổi, học ở 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài)); app thật đặt state này trong giải pháp state management của Session 04 và lưu bằng 6.1.1 SharedPreferences and Secure Storage (chưa có bài).</p>
+
+<ol>
+  <li>Người dùng chọn "English" trong sheet; <code>onChanged</code> gọi <code>controller.select(Locale('en'))</code>.</li>
+  <li><code>LocaleController</code> (một <code>ValueNotifier&lt;Locale?&gt;</code>) gán <code>value</code> và báo listener.</li>
+  <li><code>ValueListenableBuilder</code> build lại <code>MaterialApp</code> với <code>locale: Locale('en')</code>.</li>
+  <li><code>WidgetsApp</code> resolve <code>[en]</code> (mục 5, bước 2) và build <code>Localizations</code> với locale mới.</li>
+  <li><code>_LocalizationsState.didUpdateWidget</code> thấy locale khác, gọi <code>load(en)</code>, có ngay map tài nguyên mới (<code>SynchronousFuture</code>).</li>
+  <li><code>updateShouldNotify</code> trả <code>true</code>: mọi widget đã gọi <code>AppLocalizations.of</code>, <code>MaterialLocalizations.of</code>, <code>Localizations.localeOf</code> được đánh dấu build lại.</li>
+  <li>Frame kế tiếp hiện tiếng Anh. Navigator stack, text đang gõ, vị trí cuộn và bottom sheet đang mở <strong>giữ nguyên</strong>, vì element và <code>State</code> không bị thay, chỉ build lại.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    actor User as Người dùng
+    participant Sheet as LanguageSettingsSheet
+    participant Ctrl as LocaleController
+    participant App as MaterialApp
+    participant Loc as Localizations
+    participant Dep as Widget gọi of(context)
+    User-&gt;&gt;Sheet: (1) chọn English
+    Sheet-&gt;&gt;Ctrl: (2) select(Locale en), notifyListeners
+    Ctrl-&gt;&gt;App: (3) ValueListenableBuilder build MaterialApp(locale en)
+    App-&gt;&gt;Loc: (4) resolve [en], Localizations(locale en)
+    Loc-&gt;&gt;Loc: (5) didUpdateWidget, load(en), map tài nguyên mới
+    Loc-&gt;&gt;Dep: (6) updateShouldNotify true, đánh dấu dependent
+    Dep--&gt;&gt;User: (7) frame kế tiếp hiện tiếng Anh, state giữ nguyên
+</div>
+
+<p>Code đầy đủ nằm trong phần Ví dụ thực tế (<code>locale_controller.dart</code>, <code>main.dart</code>, <code>language_settings_sheet.dart</code>, comment <code>// (1)</code> tới <code>// (4)</code>).</p>
+
+<p>Trên Android, đổi ngôn ngữ không tạo lại Activity: template <code>flutter create</code> khai báo <code>locale|layoutDirection</code> trong <code>android:configChanges</code> của <code>MainActivity</code>, nên đổi ngôn ngữ hệ thống cũng chỉ đi vào Flutter dưới dạng <code>didChangeLocales</code> (mục 5, bước 7).</p>
+
+<h3>10. Cấu hình nền tảng: iOS và Android</h3>
+
+<p>Bản dịch nằm trong code Dart, nhưng <strong>hệ điều hành</strong> không đọc code Dart; nó cần metadata riêng để biết app hỗ trợ ngôn ngữ nào.</p>
+
+<p><strong>iOS</strong> coi app chỉ có ngôn ngữ phát triển (thường là tiếng Anh) nếu bundle không khai báo thêm: Settings không có mục chọn tiếng Việt cho app, App Store không liệt kê tiếng Việt. Nên làm cả hai cách: thêm ngôn ngữ trong Xcode (project Runner → Info → Localizations → <code>+</code>, cách docs.flutter.dev hướng dẫn; Xcode tạo thư mục <code>vi.lproj</code>), và key <code>CFBundleLocalizations</code> trong <code>Info.plist</code> (cách comment đầu file <code>app_localizations.dart</code> hướng dẫn; Apple mô tả key này là các localization app tự xử lý ngoài <code>.lproj</code>, đúng trường hợp Flutter).</p>
+
+<pre data-lang="xml"><code>&lt;!-- ios/Runner/Info.plist --&gt;
+&lt;key&gt;CFBundleLocalizations&lt;/key&gt;
+&lt;array&gt;
+  &lt;string&gt;en&lt;/string&gt;
+  &lt;string&gt;vi&lt;/string&gt;
+&lt;/array&gt;</code></pre>
+
+<p><strong>Android</strong> không cần khai báo để hiển thị bản dịch. Muốn app có trong mục ngôn ngữ riêng cho từng app (Android 13+), khai báo <code>android:localeConfig="@xml/locales_config"</code> trong thẻ <code>&lt;application&gt;</code> và tạo <code>res/xml/locales_config.xml</code> liệt kê các locale. AGP tự sinh file này dựa vào thư mục <code>res/values-*</code>, thứ app Flutter thường không có, nên hãy viết tay. Khi người dùng chọn ngôn ngữ ở đó, hệ thống đổi locale trong <code>Configuration</code> của app, và engine Android (<code>LocalizationPlugin</code>) gửi <code>Configuration.getLocales()</code> sang Dart, nên lựa chọn hiện ra như ngôn ngữ đầu của <code>PlatformDispatcher.locales</code>. Điều này suy từ source engine, docs Flutter chưa mô tả: kiểm trên thiết bị thật trước khi dựa vào nó.</p>
+
+<p>Mọi danh sách ở đây phải khớp <code>AppLocalizations.supportedLocales</code>.</p>
+
+<h3>11. Làm việc với translator và kiểm tra thiếu key</h3>
+
+<p>Nhiều hệ thống quản lý bản dịch (TMS) đọc và ghi ARB trực tiếp, nên quy trình thường là: developer thêm key vào <strong>file template</strong>, TMS đưa key mới cho translator, bản dịch được kéo về thành các file <code>app_&lt;locale&gt;.arb</code>. Để quy trình không sinh lỗi:</p>
+
+<ul>
+  <li><strong>Metadata là ngữ cảnh</strong>: <code>description</code> nói chuỗi nằm ở đâu, giới hạn độ dài, các giá trị của select; <code>example</code> cho thấy câu hoàn chỉnh.</li>
+  <li><strong>Key đặt theo ý nghĩa</strong> (<code>orderStatusShipping</code>, không phải <code>onTheWay</code>), và không dùng lại một key cho hai ngữ cảnh chỉ vì tiếng Anh trùng chữ ("Order" danh từ và động từ).</li>
+</ul>
+
+<p><strong>Key thiếu không làm build lỗi.</strong> <code>app_vi.arb</code> thiếu key thì gen-l10n dùng chuỗi <strong>của file template</strong> cho key đó và chỉ in tóm tắt trên console: người dùng thấy câu tiếng Anh lạc giữa màn hình, không test nào thất bại.</p>
+
+<h4>Ví dụ: chặn bản dịch thiếu trước khi merge</h4>
+
+<p><strong>Bài toán:</strong> developer thêm key <code>followSystem</code> vào <code>app_en.arb</code> nhưng chưa có bản tiếng Việt; CI phải báo trước khi bản build tới tay người dùng.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>l10n.yaml</code> khai báo <code>untranslated-messages-file</code>, nên mỗi lần sinh code tool ghi JSON các key còn thiếu theo từng locale.</li>
+  <li>CI chạy <code>flutter gen-l10n</code>.</li>
+  <li>Script kiểm tra file: nội dung khác <code>{}</code> nghĩa là còn key thiếu, in danh sách và trả mã lỗi.</li>
+</ol>
+
+<div class="mermaid">
+flowchart LR
+    A["(1) l10n.yaml có untranslated-messages-file"] --&gt; B["(2) CI chạy flutter gen-l10n"]
+    B --&gt; C{"(3) File JSON có key thiếu?"}
+    C -- có --&gt; D["In danh sách, CI thất bại"]
+    C -- không --&gt; E["Tiếp tục analyze và test"]
+</div>
+
+<pre data-lang="yaml"><code># l10n.yaml
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+nullable-getter: false
+untranslated-messages-file: build/l10n_untranslated.json # (1)</code></pre>
+
+<pre data-lang="bash"><code># Bước CI
+flutter gen-l10n                                                    # (2)
+[ "$(tr -d '[:space:]' &lt; build/l10n_untranslated.json)" = "{}" ] \\
+  || { cat build/l10n_untranslated.json; exit 1; }                  # (3)</code></pre>
+
+<p><strong>Kết quả:</strong> thiếu bản dịch thì tool ghi file dạng <code>{"vi": ["followSystem"]}</code> và CI dừng, in đúng key thiếu. Đủ bản dịch thì file vẫn được ghi với nội dung <code>{}</code>, bước kiểm tra đi qua.</p>
+
+<h2>Deep Dive: mã gen-l10n sinh ra</h2>
+
+<p>Đọc file sinh ra cho thấy chính xác điều gì xảy ra khi gọi <code>AppLocalizations.of(context)</code>. Phần cốt lõi của <code>app_localizations.dart</code> và <code>app_localizations_vi.dart</code> sinh từ ARB ở mục 6 (theo template gen-l10n của Flutter 3.50, đã lược comment):</p>
+
+<pre data-lang="dart"><code>// lib/l10n/app_localizations.dart (sinh tự động, không sửa tay)
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of&lt;AppLocalizations&gt;(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate&lt;AppLocalizations&gt; delegate =
+      _AppLocalizationsDelegate();
+
+  // Trỏ tới delegate của flutter_localizations (bản Material/Cupertino đã deprecated ở 3.50)
+  static const List&lt;LocalizationsDelegate&lt;dynamic&gt;&gt; localizationsDelegates = [
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
+
+  static const List&lt;Locale&gt; supportedLocales = &lt;Locale&gt;[Locale('en'), Locale('vi')];
+
+  String get appTitle;
+  String cartItemCount(int count);
+  // ... một khai báo cho mỗi key
+}
+
+class _AppLocalizationsDelegate extends LocalizationsDelegate&lt;AppLocalizations&gt; {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future&lt;AppLocalizations&gt; load(Locale locale) {
+    return SynchronousFuture&lt;AppLocalizations&gt;(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =&gt; &lt;String&gt;['en', 'vi'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) =&gt; false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  switch (locale.languageCode) {
+    case 'en': return AppLocalizationsEn();
+    case 'vi': return AppLocalizationsVi();
+  }
+  throw FlutterError('AppLocalizations.delegate failed to load unsupported locale "$locale". ...');
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/l10n/app_localizations_vi.dart (sinh tự động)
+class AppLocalizationsVi extends AppLocalizations {
+  AppLocalizationsVi([String locale = 'vi']) : super(locale);
+
+  @override
+  String get appTitle =&gt; 'Cửa hàng';
+
+  @override
+  String cartItemCount(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString sản phẩm',
+      zero: 'Giỏ hàng trống',
+    );
+    return '$_temp0';
+  }
+}</code></pre>
+
+<p>Những điểm thiết kế đáng chú ý:</p>
+
+<ul>
+  <li><strong>Mỗi ngôn ngữ là một subclass</strong> của abstract class (<a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>); key thiếu được chép chuỗi template vào để subclass vẫn compile. Gõ sai tên key là lỗi compile, không phải lỗi runtime như tra map theo string.</li>
+  <li><strong><code>isSupported</code> chỉ xét <code>languageCode</code></strong>, nên <code>vi_VN</code> được hỗ trợ dù ARB chỉ có <code>vi</code>. Có ARB theo vùng (<code>app_en_GB.arb</code>) thì generator sinh thêm nhánh <code>switch</code> theo <code>countryCode</code>/<code>scriptCode</code> trước, và <code>AppLocalizationsEnGb</code> kế thừa <code>AppLocalizationsEn</code>, chỉ override key khác biệt.</li>
+  <li><strong><code>load</code> trả <code>SynchronousFuture</code></strong> (<a href="../../session_01/async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a>): mọi delegate đồng bộ thì <code>_loadAll</code> gán tài nguyên ngay trong cùng lần build, không frame nào hiện locale cũ. Có delegate bất đồng bộ (<code>use-deferred-loading</code> trên web, delegate tải bản dịch từ server) thì <code>Localizations</code> giữ locale cũ tới khi tải xong, và lúc khởi động gọi <code>deferFirstFrame()</code> để chưa vẽ frame đầu.</li>
+  <li><strong><code>=0</code>, <code>=1</code> thành tham số <code>zero:</code>, <code>one:</code></strong> của <code>Intl.pluralLogic</code>, hàm này ưu tiên khớp <strong>đúng số</strong> rồi mới áp quy tắc CLDR. Vì <code>=1</code> và <code>one</code> cùng đổ vào <code>one</code>, một message không thể có hai nhánh khác nhau cho chúng (tool cảnh báo nhánh sau đè nhánh trước), và <code>=3</code> trở lên là lỗi cú pháp.</li>
+</ul>
+
+<h2>Ví dụ thực tế</h2>
+
+<h3>Bài toán chính: app bán hàng Việt–Anh có giá, ngày giờ, số nhiều và đổi ngôn ngữ trong app</h3>
+
+<p><strong>Yêu cầu:</strong> app theo ngôn ngữ thiết bị (tiếng Việt nếu có trong danh sách ưu tiên, ngược lại tiếng Anh), cho người dùng ép ngôn ngữ trong app, hiển thị đơn hàng gồm số sản phẩm, tổng tiền VND, ngày giờ đặt, trạng thái từ API, và banner miễn phí vận chuyển với ngưỡng luôn tính bằng VND. Code đã qua <code>flutter analyze</code> với <code>material_ui</code> 1.2.0.</p>
+
+<pre data-lang="text"><code>lib/
+├── l10n/
+│   ├── app_en.arb              ← template, có metadata
+│   ├── app_vi.arb
+│   └── app_localizations*.dart ← sinh bởi gen-l10n
+├── money.dart                  ← Money + formatMoney (mục 7)
+├── locale_controller.dart
+├── main.dart
+├── order_summary_page.dart
+└── language_settings_sheet.dart
+l10n.yaml                       ← như ví dụ mục 11</code></pre>
+
+<pre data-lang="json"><code>// lib/l10n/app_en.arb
+{
+  "@@locale": "en",
+  "appTitle": "Shop",
+  "@appTitle": {
+    "description": "App name shown in the app bar and the OS task switcher."
+  },
+  "greeting": "Hello, {userName}!",
+  "@greeting": {
+    "description": "Greeting on the home screen.",
+    "placeholders": {
+      "userName": { "type": "String", "example": "Lan" }
+    }
+  },
+  "cartItemCount": "{count, plural, =0{Your cart is empty} =1{1 item} other{{count} items}}",
+  "@cartItemCount": {
+    "description": "Number of products in the cart, shown on the cart badge and summary.",
+    "placeholders": {
+      "count": { "type": "int", "format": "decimalPattern" }
+    }
+  },
+  "orderPlacedAt": "Ordered on {date}",
+  "@orderPlacedAt": {
+    "description": "Order date and time in the order summary.",
+    "placeholders": {
+      "date": { "type": "DateTime", "format": "yMMMd+jm" }
+    }
+  },
+  "orderStatus": "{status, select, pending{Waiting for confirmation} shipping{On the way} delivered{Delivered} other{Unknown status}}",
+  "@orderStatus": {
+    "description": "Order status label. status is one of: pending, shipping, delivered.",
+    "placeholders": {
+      "status": { "type": "String" }
+    }
+  },
+  "orderTotal": "Total: {amount}",
+  "@orderTotal": {
+    "description": "Order total. amount is already formatted with its currency, for example $49.99 or 1.250.000 ₫.",
+    "placeholders": {
+      "amount": { "type": "String", "example": "$49.99" }
+    }
+  },
+  "freeShippingThreshold": "Free shipping on orders over {amount}",
+  "@freeShippingThreshold": {
+    "description": "Promotion banner. The threshold is always in VND.",
+    "placeholders": {
+      "amount": {
+        "type": "int",
+        "format": "simpleCurrency",
+        "optionalParameters": { "name": "VND" }
+      }
+    }
+  },
+  "languageSetting": "Language",
+  "@languageSetting": {
+    "description": "Title of the language setting."
+  },
+  "followSystem": "Use device language",
+  "@followSystem": {
+    "description": "Option to follow the device language."
+  }
+}</code></pre>
+
+<pre data-lang="json"><code>// lib/l10n/app_vi.arb
+{
+  "@@locale": "vi",
+  "appTitle": "Cửa hàng",
+  "greeting": "Xin chào, {userName}!",
+  "cartItemCount": "{count, plural, =0{Giỏ hàng trống} other{{count} sản phẩm}}",
+  "orderPlacedAt": "Đặt lúc {date}",
+  "orderStatus": "{status, select, pending{Chờ xác nhận} shipping{Đang giao} delivered{Đã giao} other{Không rõ trạng thái}}",
+  "orderTotal": "Tổng cộng: {amount}",
+  "freeShippingThreshold": "Miễn phí vận chuyển cho đơn từ {amount}",
+  "languageSetting": "Ngôn ngữ",
+  "followSystem": "Theo ngôn ngữ thiết bị"
+}</code></pre>
+
+<pre data-lang="dart"><code>// locale_controller.dart
+import 'package:flutter/widgets.dart';
+
+/// Giữ lựa chọn ngôn ngữ của người dùng. null nghĩa là theo ngôn ngữ thiết bị.
+class LocaleController extends ValueNotifier&lt;Locale?&gt; {
+  LocaleController([super.initial]);
+
+  void select(Locale? locale) {
+    value = locale; // (2) đổi state, ValueNotifier báo cho listener
+    // Lưu lựa chọn để lần mở app sau dùng lại: xem 6.1.1 (chưa có bài).
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// main.dart
+import 'package:material_ui/material_ui.dart';
+
+import 'l10n/app_localizations.dart';
+import 'locale_controller.dart';
+import 'order_summary_page.dart';
+
+void main() {
+  runApp(ShopApp(localeController: LocaleController()));
+}
+
+class ShopApp extends StatelessWidget {
+  const ShopApp({super.key, required this.localeController});
+
+  final LocaleController localeController;
+
+  @override
+  Widget build(BuildContext context) {
+    // (3) MaterialApp được build lại mỗi khi localeController đổi giá trị
+    return ValueListenableBuilder&lt;Locale?&gt;(
+      valueListenable: localeController,
+      builder: (context, selectedLocale, _) {
+        return MaterialApp(
+          // Context của callback nằm dưới Localizations nên of() dùng được
+          onGenerateTitle: (context) =&gt; AppLocalizations.of(context).appTitle,
+          // (4) null: theo thiết bị; khác null: ép locale người dùng chọn
+          locale: selectedLocale,
+          supportedLocales: AppLocalizations.supportedLocales,
+          // Không dùng AppLocalizations.localizationsDelegates: nó trỏ tới
+          // delegate Material cũ của flutter_localizations (mục 2)
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates, // của material_ui
+          ],
+          localeListResolutionCallback: (deviceLocales, supported) {
+            final prefersVietnamese =
+                deviceLocales?.any((l) =&gt; l.languageCode == 'vi') ?? false;
+            return prefersVietnamese ? const Locale('vi') : const Locale('en');
+          },
+          home: OrderSummaryPage(localeController: localeController),
+        );
+      },
+    );
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// order_summary_page.dart
+import 'package:material_ui/material_ui.dart';
+
+import 'l10n/app_localizations.dart';
+import 'language_settings_sheet.dart';
+import 'locale_controller.dart';
+import 'money.dart';
+
+enum OrderStatus { pending, shipping, delivered }
+
+class Order {
+  const Order({
+    required this.itemCount,
+    required this.total,
+    required this.placedAt,
+    required this.status,
+  });
+
+  final int itemCount;
+  final Money total;
+  final DateTime placedAt; // giờ địa phương; dữ liệu UTC từ API thì gọi toLocal() khi parse
+  final OrderStatus status;
+}
+
+class OrderSummaryPage extends StatelessWidget {
+  const OrderSummaryPage({super.key, required this.localeController});
+
+  final LocaleController localeController;
+
+  static final _order = Order(
+    itemCount: 3,
+    total: const Money(1250000, 'VND'),
+    placedAt: DateTime(2026, 11, 17, 14, 30),
+    status: OrderStatus.shipping,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    // Đăng ký phụ thuộc vào Localizations, lấy bộ chuỗi của locale hiện tại
+    final l10n = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.appTitle),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.language),
+            tooltip: l10n.languageSetting,
+            onPressed: () =&gt; showModalBottomSheet&lt;void&gt;(
+              context: context,
+              builder: (_) =&gt; LanguageSettingsSheet(controller: localeController),
+            ),
+          ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsetsDirectional.all(16),
+        children: [
+          Text(l10n.greeting('Lan')),
+          Text(l10n.cartItemCount(_order.itemCount)),
+          Text(l10n.orderPlacedAt(_order.placedAt)),
+          Text(l10n.orderStatus(_order.status.name)),
+          Text(l10n.orderTotal(formatMoney(_order.total, l10n.localeName))),
+          Text(l10n.freeShippingThreshold(500000)),
+        ],
+      ),
+    );
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// language_settings_sheet.dart
+import 'package:material_ui/material_ui.dart';
+
+import 'l10n/app_localizations.dart';
+import 'locale_controller.dart';
+
+class LanguageSettingsSheet extends StatelessWidget {
+  const LanguageSettingsSheet({super.key, required this.controller});
+
+  final LocaleController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return ValueListenableBuilder&lt;Locale?&gt;(
+      valueListenable: controller,
+      builder: (context, selected, _) {
+        return RadioGroup&lt;Locale?&gt;(
+          groupValue: selected,
+          onChanged: controller.select, // (1) người dùng chọn một ngôn ngữ
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(title: Text(l10n.languageSetting)),
+              RadioListTile&lt;Locale?&gt;(value: null, title: Text(l10n.followSystem)),
+              // Tên ngôn ngữ viết bằng chính ngôn ngữ đó, không dịch
+              const RadioListTile&lt;Locale?&gt;(value: Locale('vi'), title: Text('Tiếng Việt')),
+              const RadioListTile&lt;Locale?&gt;(value: Locale('en'), title: Text('English')),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}</code></pre>
+
+<p><strong>Kết quả</strong> (thiết bị đặt <code>[fr_FR, vi_VN]</code>, mở sheet rồi bấm English):</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Dòng</th>
+      <th style="padding:8px 12px;text-align:left;">Theo thiết bị (vi)</th>
+      <th style="padding:8px 12px;text-align:left;">Sau khi chọn English</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Tiêu đề</td>
+      <td style="padding:8px 12px;">Cửa hàng</td>
+      <td style="padding:8px 12px;">Shop</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Lời chào</td>
+      <td style="padding:8px 12px;">Xin chào, Lan!</td>
+      <td style="padding:8px 12px;">Hello, Lan!</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Số sản phẩm</td>
+      <td style="padding:8px 12px;">3 sản phẩm</td>
+      <td style="padding:8px 12px;">3 items</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Ngày đặt</td>
+      <td style="padding:8px 12px;">Đặt lúc 17 thg 11, 2026 14:30</td>
+      <td style="padding:8px 12px;">Ordered on Nov 17, 2026 2:30 PM</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Trạng thái</td>
+      <td style="padding:8px 12px;">Đang giao</td>
+      <td style="padding:8px 12px;">On the way</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Tổng</td>
+      <td style="padding:8px 12px;">Tổng cộng: 1.250.000 ₫</td>
+      <td style="padding:8px 12px;">Total: ₫1,250,000</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Banner</td>
+      <td style="padding:8px 12px;">Miễn phí vận chuyển cho đơn từ 500.000 ₫</td>
+      <td style="padding:8px 12px;">Free shipping on orders over ₫500,000</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Bottom sheet vẫn mở trong lúc đổi ngôn ngữ, chuỗi trong sheet đổi ngay, tổng tiền vẫn là VND.</p>
+
+<h3>Bài toán phụ: nội dung thông báo theo ngôn ngữ của khách, ngoài cây widget</h3>
+
+<p>Handler chạy nền dựng thông báo bằng ngôn ngữ khách chọn khi đặt hàng thì không có <code>BuildContext</code>. Hàm top-level <code>lookupAppLocalizations</code> do gen-l10n sinh ra lấy bộ chuỗi của một locale bất kỳ:</p>
+
+<pre data-lang="dart"><code>// order_notification.dart
+import 'dart:ui';
+
+import 'l10n/app_localizations.dart';
+
+String buildShippedNotification({
+  required String customerLanguageCode,
+  required int itemCount,
+}) {
+  final isSupported = AppLocalizations.supportedLocales
+      .any((l) =&gt; l.languageCode == customerLanguageCode);
+  // lookupAppLocalizations ném FlutterError với locale không hỗ trợ, nên tự dự phòng
+  final l10n = lookupAppLocalizations(Locale(isSupported ? customerLanguageCode : 'en'));
+  return '\${l10n.orderStatus('shipping')}: \${l10n.cartItemCount(itemCount)}';
+}</code></pre>
+
+<p>Kết quả: <code>vi</code> cho "Đang giao: 1 sản phẩm", <code>en</code> cho "On the way: 1 item", <code>ja</code> rơi về tiếng Anh. Ngoài cây widget, dữ liệu ngày tháng của <code>intl</code> chưa chắc đã được nạp (trong app, delegate Material nạp nó), nên message có <code>DateTime</code> cần gọi <code>initializeDateFormatting()</code> từ <code>package:intl/date_symbol_data_local.dart</code> trước.</p>
+
+<h3>Bài toán phụ: một vùng màn hình dùng ngôn ngữ khác phần còn lại</h3>
+
+<p>Nhân viên (giao diện tiếng Việt) xem trước hoá đơn đúng như khách nước ngoài nhận: <code>Localizations.override(context: context, locale: const Locale('en'), child: Builder(builder: (context) =&gt; const InvoicePreview()))</code> tạo một <code>Localizations</code> con chỉ cho cây con đó; <code>Builder</code> để <code>InvoicePreview</code> nhận context nằm <strong>dưới</strong> <code>Localizations</code> mới.</p>
+
+<h2>So sánh với các cách tiếp cận khác</h2>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Khía cạnh</th>
+      <th style="padding:8px 12px;text-align:left;">Android (View và Compose)</th>
+      <th style="padding:8px 12px;text-align:left;">Flutter (gen-l10n)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Nơi chứa chuỗi</td>
+      <td style="padding:8px 12px;"><code>res/values/strings.xml</code>, <code>res/values-vi/strings.xml</code></td>
+      <td style="padding:8px 12px;"><code>lib/l10n/app_en.arb</code>, <code>app_vi.arb</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Truy cập</td>
+      <td style="padding:8px 12px;"><code>getString(R.string.x)</code>, <code>stringResource(R.string.x)</code></td>
+      <td style="padding:8px 12px;"><code>AppLocalizations.of(context).x</code>, an toàn kiểu như <code>R.string</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Số nhiều</td>
+      <td style="padding:8px 12px;"><code>&lt;plurals&gt;</code>, <code>getQuantityString</code>, <code>pluralStringResource</code></td>
+      <td style="padding:8px 12px;">Nhánh <code>plural</code> ngay trong message ICU</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Chọn tài nguyên</td>
+      <td style="padding:8px 12px;">Hệ thống chọn theo qualifier của configuration, fallback về <code>values/</code></td>
+      <td style="padding:8px 12px;">Flutter tự resolve trong Dart (mục 5), fallback về <code>supportedLocales.first</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Key thiếu bản dịch</td>
+      <td style="padding:8px 12px;">Dùng chuỗi trong <code>values/</code>, lint <code>MissingTranslation</code> cảnh báo</td>
+      <td style="padding:8px 12px;">Dùng chuỗi template, chỉ báo qua console hoặc <code>untranslated-messages-file</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Đổi ngôn ngữ trong app</td>
+      <td style="padding:8px 12px;"><code>AppCompatDelegate.setApplicationLocales</code>, mặc định tạo lại Activity</td>
+      <td style="padding:8px 12px;">Đổi <code>MaterialApp.locale</code>, chỉ build lại widget phụ thuộc</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Phạm vi</td>
+      <td style="padding:8px 12px;"><code>Context</code> theo configuration</td>
+      <td style="padding:8px 12px;">Cây con dưới <code>Localizations</code> gần nhất, gần với <code>CompositionLocal</code> của Compose</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Khác biệt bản chất: Android giao việc chọn tài nguyên cho <strong>hệ điều hành</strong> qua configuration, Flutter tự làm <strong>trong Dart</strong> ở tầng widget. Nhờ vậy Flutter làm được việc Android khó làm (<code>Localizations.override</code> cho một cây con), nhưng hệ điều hành không tự biết app hỗ trợ ngôn ngữ nào (mục 10). Package cộng đồng như <code>easy_localization</code>, <code>slang</code> đáng cân nhắc khi bản dịch đã có ở JSON/YAML hoặc cần tải bản dịch từ server; gen-l10n là mặc định vì đi kèm SDK, dùng ARB mà TMS hiểu và sinh code an toàn kiểu.</p>
+
+<h2>Khi nào nên và không nên dùng</h2>
+
+<p><strong>Nên</strong> thiết lập i18n từ đầu khi app có thể hỗ trợ hơn một ngôn ngữ: chi phí ban đầu là một <code>l10n.yaml</code> và một file ARB, còn rút chuỗi cứng ra sau thì tốn công tỷ lệ với số màn hình. <strong>Ngay cả app một ngôn ngữ</strong> cũng nên dùng delegate Material và <code>intl</code>, vì mặc định Material hiện tiếng Anh Mỹ và <code>DateTime.toString()</code> không dành cho người đọc.</p>
+
+<p><strong>Dùng ARB/gen-l10n</strong> cho chuỗi giao diện cố định đi theo bản phát hành. <strong>Không dùng</strong> cho nội dung server quản lý (tên sản phẩm, bài viết, khuyến mãi): server nên trả theo ngôn ngữ (ví dụ header <code>Accept-Language</code> mang <code>localeName</code>), vì sửa chúng không nên cần phát hành app mới.</p>
+
+<p><strong>Không dùng <code>localeListResolutionCallback</code></strong> chỉ để chọn ngôn ngữ dự phòng: <code>preferred-supported-locales</code> làm việc đó mà không có code phải bảo trì.</p>
+
+<h2>Sai lầm thường gặp</h2>
+
+<p><strong>1. Ghép chuỗi hoặc tự viết số nhiều trong code.</strong> <code>l10n.total + ': ' + price</code> khoá thứ tự từ theo tiếng Anh; <code>count == 1 ? l10n.item : l10n.items</code> sai với tiếng Nga, tiếng Ả Rập. Sửa: placeholder (<code>"Total: {amount}"</code>) và nhánh <code>plural</code> trong ARB; code chỉ truyền giá trị.</p>
+
+<p><strong>2. Viết cứng số trong nhánh <code>one</code>.</strong> Vì <code>=1</code> và <code>one</code> cùng là tham số <code>one</code> của <code>Intl.pluralLogic</code>, bản tiếng Nga viết <code>one{1 товар}</code> sẽ hiện "1 товар" khi <code>count</code> là 21 (21 thuộc category <code>one</code> trong tiếng Nga). Sửa: trong nhánh category luôn dùng <code>{count}</code>.</p>
+
+<p><strong>3. Suy tiền tệ từ locale.</strong> <code>NumberFormat.simpleCurrency(locale: localeName)</code> không truyền <code>name</code> làm giá VND hiện "$1,250,000.00" khi giao diện tiếng Anh. Sửa: luôn truyền mã tiền tệ của dữ liệu (mục 7).</p>
+
+<p><strong>4. Thiếu hoặc dùng nhầm delegate Material.</strong> Date picker, menu copy/paste, nút dialog vẫn tiếng Anh, kèm cảnh báo "not supported by all of its localization delegates": quên delegate, hoặc app <code>material_ui</code> lại truyền <code>AppLocalizations.localizationsDelegates</code> (trỏ tới bản cũ, khác kiểu). Sửa: <code>[AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates]</code> của <code>material_ui</code> (mục 2).</p>
+
+<p><strong>5. Giữ import <code>package:flutter_gen</code> sau khi nâng Flutter.</strong> Từ 3.35 import này không resolve được và <code>synthetic-package: true</code> làm lệnh sinh code dừng. Sửa: xoá <code>synthetic-package</code>, import <code>l10n/app_localizations.dart</code> từ <code>lib/</code> (mục 3).</p>
+
+<p><strong>6. Test so chuỗi giờ bằng dấu cách thường.</strong> Với CLDR của <code>intl</code> 0.20, <code>DateFormat.jm('en')</code> chèn U+202F (narrow no-break space) trước "PM", tiền tiếng Việt dùng U+00A0 trước "₫", nên <code>find.text('2:30 PM')</code> gõ tay không tìm thấy. Sửa: so với chuỗi sinh bằng chính <code>DateFormat</code>/<code>NumberFormat</code>, hoặc chuẩn hoá khoảng trắng.</p>
+
+<p><strong>7. Thêm ngôn ngữ trong ARB mà quên nền tảng.</strong> App hiện tiếng Việt đúng nhưng App Store chỉ liệt kê English và Settings của iOS không có mục chọn ngôn ngữ cho app. Sửa: đưa <code>CFBundleLocalizations</code>, Localizations của project Xcode và <code>locales_config.xml</code> của Android vào checklist thêm ngôn ngữ (mục 10).</p>
+
+<p><strong>8. Layout theo trái/phải.</strong> <code>EdgeInsets.only(left: 16)</code> và <code>Alignment.centerLeft</code> không lật khi thêm ngôn ngữ RTL. Sửa: biến thể <code>Directional</code> và <code>start</code>/<code>end</code> (mục 8).</p>
+
+<h2>Lịch sử phát triển</h2>
+
+<ul>
+  <li><strong>8/2017 (trước Flutter 1.0)</strong>: <code>Localizations</code>, <code>LocalizationsDelegate</code> được thiết kế lại thành dạng hiện nay (flutter#11497 "Updated I18N API for Flutter"), tách việc <strong>nạp</strong> tài nguyên (delegate, có thể bất đồng bộ) khỏi việc <strong>phân phối</strong> (InheritedWidget), để app và thư viện cùng thêm bộ tài nguyên riêng mà không đụng nhau.</li>
+  <li><strong>Flutter 1.0 (12/2018)</strong>: chuỗi của app viết thành class Dart bằng tay hoặc qua <code>intl_translation</code> (trích ARB từ code rồi sinh code ngược lại), quy trình hai chiều rườm rà.</li>
+  <li><strong>Flutter 1.22 (10/2020)</strong>: <code>flutter gen-l10n</code> vào flutter tool, sinh code vào synthetic package <code>package:flutter_gen</code>; ARB thành nguồn duy nhất. Các bản sau thêm <code>nullable-getter</code> (2.2) và <code>isCustomDateFormat</code> (2.8).</li>
+  <li><strong>Flutter 3.7 (1/2023)</strong>: viết lại parser ICU: plural và select lồng nhau, báo lỗi cú pháp có vị trí, thêm <code>use-escaping</code>, vì parser cũ chỉ hiểu một tầng và lỗi cú pháp thường im lặng sinh chuỗi sai.</li>
+  <li><strong>Flutter 3.32 (5/2025)</strong>: "explicit package dependencies" bật mặc định, gen-l10n sinh file vào <code>arb-dir</code>/<code>output-dir</code>, <code>package:flutter_gen</code> deprecated, <code>format</code> mặc định <code>true</code>. Lý do: synthetic package phải sửa <code>package_config.json</code> sau mỗi lần <code>pub get</code>, gây lỗi với công cụ không biết tới nó (flutter#73870, flutter#102983).</li>
+  <li><strong>Flutter 3.35 (8/2025)</strong>: synthetic package bị gỡ hẳn; <code>synthetic-package: true</code> thành lỗi, <code>false</code> thành cảnh báo vô tác dụng.</li>
+  <li><strong>Flutter 3.41 (2/2026)</strong>: đổi <code>supportedLocales</code> lúc chạy giờ làm locale được resolve lại (flutter#178526).</li>
+  <li><strong>Flutter 3.50 (11/2026)</strong>: theo việc tách <code>material_ui</code>/<code>cupertino_ui</code> (3.2.1), bản dịch Material/Cupertino trong <code>flutter_localizations</code> bị deprecated, chuyển sang hai package đó (flutter#192954).</li>
+</ul>
+
+<h2>Kết nối hệ thống</h2>
+
+<p><strong>Tiên quyết:</strong></p>
+
+<ul>
+  <li><a href="../widgets/inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>: cơ chế đăng ký phụ thuộc và notify mà <code>Localizations</code> dùng.</li>
+  <li><a href="../widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>: <code>BuildContext</code> là vị trí trong cây, <code>didChangeDependencies</code>.</li>
+</ul>
+
+<p><strong>Liên quan:</strong></p>
+
+<ul>
+  <li><a href="material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>: <code>MaterialApp</code>/<code>CupertinoApp</code> khai báo cả theme lẫn localization; việc tách <code>material_ui</code>/<code>cupertino_ui</code>.</li>
+  <li><a href="assets_fonts_images.md" target="_blank" rel="noopener">3.2.2 Assets, Fonts and Images</a>: font phải có glyph cho mọi ngôn ngữ hỗ trợ.</li>
+  <li><a href="../widgets/responsive_adaptive_layout.md" target="_blank" rel="noopener">3.1.3 Responsive and Adaptive Layout</a>: layout theo <code>start</code>/<code>end</code>, chuỗi dịch dài gây overflow.</li>
+  <li><a href="../../session_01/async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a>: <code>SynchronousFuture</code>.</li>
+</ul>
+
+<p><strong>Học tiếp:</strong></p>
+
+<ul>
+  <li>4.1.1 ChangeNotifier and ValueNotifier (chưa có bài): cơ chế của <code>LocaleController</code>.</li>
+  <li>4.2.1 Provider (chưa có bài), 4.2.2 Riverpod (chưa có bài): đặt state ngôn ngữ trong giải pháp state management.</li>
+  <li>6.1.1 SharedPreferences and Secure Storage (chưa có bài): lưu lựa chọn ngôn ngữ giữa các lần mở app.</li>
+  <li>11.1.2 Widget Testing (chưa có bài): test màn hình với nhiều locale, giả lập <code>PlatformDispatcher.locales</code>.</li>
+</ul>
+
+<h2>Tham khảo</h2>
+
+<ul>
+  <li><a href="https://docs.flutter.dev/ui/accessibility-and-internationalization/internationalization" target="_blank" rel="noopener">Internationalizing Flutter apps</a>: cấu hình gen-l10n, ARB, placeholder, plural, select, định dạng số và ngày, cấu hình iOS bằng Xcode, <code>Localizations.override</code>.</li>
+  <li><a href="https://docs.flutter.dev/release/breaking-changes/flutter-generate-i10n-source" target="_blank" rel="noopener">Breaking change: flutter generate i10n source</a>: bỏ synthetic package <code>package:flutter_gen</code>, cách migrate.</li>
+  <li><a href="https://pub.dev/packages/material_ui" target="_blank" rel="noopener">material_ui</a> (README, mục "Migrate localizations"): dùng <code>GlobalMaterialLocalizations.delegates</code> của <code>material_ui</code>.</li>
+  <li><a href="https://api.flutter.dev/flutter/widgets/basicLocaleListResolution.html" target="_blank" rel="noopener">basicLocaleListResolution</a>, <a href="https://api.flutter.dev/flutter/widgets/Localizations-class.html" target="_blank" rel="noopener">Localizations</a>, <a href="https://api.flutter.dev/flutter/widgets/WidgetsApp/localeListResolutionCallback.html" target="_blank" rel="noopener">WidgetsApp.localeListResolutionCallback</a>.</li>
+  <li>Source framework: <a href="https://github.com/flutter/flutter/blob/stable/packages/flutter/lib/src/widgets/localizations.dart" target="_blank" rel="noopener">widgets/localizations.dart</a> (<code>_loadAll</code>, <code>_LocalizationsState</code>, <code>LocalizationsResolver</code>), <a href="https://github.com/flutter/flutter/blob/stable/packages/flutter/lib/src/widgets/app.dart" target="_blank" rel="noopener">widgets/app.dart</a> (<code>basicLocaleListResolution</code>).</li>
+  <li>Source gen-l10n: <a href="https://github.com/flutter/flutter/tree/stable/packages/flutter_tools/lib/src/localizations" target="_blank" rel="noopener">flutter_tools/lib/src/localizations</a> (<code>gen_l10n_templates.dart</code> cho mã sinh ra, <code>gen_l10n.dart</code> cho nhánh plural, <code>localizations_utils.dart</code> cho <code>l10n.yaml</code> và thông báo về <code>synthetic-package</code>).</li>
+  <li>Engine Android: <a href="https://github.com/flutter/flutter/blob/stable/engine/src/flutter/shell/platform/android/io/flutter/plugin/localization/LocalizationPlugin.java" target="_blank" rel="noopener">LocalizationPlugin.java</a> (<code>sendLocalesToFlutter</code>).</li>
+  <li><a href="https://pub.dev/documentation/intl/latest/intl/NumberFormat-class.html" target="_blank" rel="noopener">NumberFormat</a>, <a href="https://pub.dev/documentation/intl/latest/intl/DateFormat-class.html" target="_blank" rel="noopener">DateFormat</a>, <a href="https://pub.dev/documentation/intl/latest/intl/Intl/pluralLogic.html" target="_blank" rel="noopener">Intl.pluralLogic</a> trong package <code>intl</code>.</li>
+  <li><a href="https://developer.apple.com/documentation/bundleresources/information-property-list/cfbundlelocalizations" target="_blank" rel="noopener">CFBundleLocalizations</a> (Apple).</li>
+  <li><a href="https://developer.android.com/guide/topics/resources/app-languages" target="_blank" rel="noopener">Per-app language preferences</a> (Android): <code>android:localeConfig</code>, <code>AppCompatDelegate.setApplicationLocales</code>.</li>
+  <li><a href="https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html" target="_blank" rel="noopener">Unicode CLDR Language Plural Rules</a>: tập category số nhiều của từng ngôn ngữ.</li>
+</ul>
+    `
+  },
 });
 
 // Frontmatter `id` (profile Android, rule 06) → key entry website cũ. tools/sync_flutter_session.js
@@ -10927,3 +18459,10 @@ FLUTTER_CONTENT['flutter.dart.classes_mixins_sealed'] = FLUTTER_CONTENT['flutter
 FLUTTER_CONTENT['flutter.async.futures_async_await'] = FLUTTER_CONTENT['flutter-language-async-futures'];
 FLUTTER_CONTENT['flutter.async.streams'] = FLUTTER_CONTENT['flutter-language-async-streams'];
 FLUTTER_CONTENT['flutter.async.isolates'] = FLUTTER_CONTENT['flutter-language-async-isolates'];
+FLUTTER_CONTENT['flutter.session03.overview'] = FLUTTER_CONTENT['flutter-session-03-overview'];
+FLUTTER_CONTENT['flutter.widgets.stateless_stateful'] = FLUTTER_CONTENT['flutter-widgets-stateless-stateful'];
+FLUTTER_CONTENT['flutter.widgets.inherited_widget'] = FLUTTER_CONTENT['flutter-inherited-widget'];
+FLUTTER_CONTENT['flutter.widgets.responsive_adaptive_layout'] = FLUTTER_CONTENT['flutter-responsive-adaptive-layout'];
+FLUTTER_CONTENT['flutter.styling.material_cupertino'] = FLUTTER_CONTENT['flutter-material-cupertino-styling'];
+FLUTTER_CONTENT['flutter.styling.assets_fonts_images'] = FLUTTER_CONTENT['flutter-assets-fonts-images'];
+FLUTTER_CONTENT['flutter.styling.localization_i18n'] = FLUTTER_CONTENT['flutter-localization-i18n'];

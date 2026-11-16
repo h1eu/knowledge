@@ -91,4 +91,4 @@ Bạn sẵn sàng sang Session 02 khi làm được các việc sau mà không c
 
 ## Học tiếp
 
-Session 02 dựng môi trường làm việc: 2.1.1 Flutter CLI and FVM (chưa có bài), 2.1.2 IDEs and Editor Setup (chưa có bài), 2.2.1 pub.dev and Package Management (chưa có bài) và 2.2.2 DevTools and Debugging (chưa có bài). Sau đó Session 03 bắt đầu với 3.1.1 Stateless and Stateful Widgets (chưa có bài), nơi mọi kiến thức Dart của Session 01 được dùng hằng ngày.
+Session 02 dựng môi trường làm việc: 2.1.1 Flutter CLI and FVM (chưa có bài), 2.1.2 IDEs and Editor Setup (chưa có bài), 2.2.1 pub.dev and Package Management (chưa có bài) và 2.2.2 DevTools and Debugging (chưa có bài). Sau đó Session 03 bắt đầu với [3.1.1 Stateless and Stateful Widgets](../session_03/widgets/stateless_stateful.md), nơi mọi kiến thức Dart của Session 01 được dùng hằng ngày.

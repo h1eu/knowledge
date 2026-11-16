@@ -888,7 +888,7 @@ Stack trace bắt đầu lại từ dòng `throw e`, báo cáo crash chỉ tới
   - [1.2.5 Classes, Mixins and Sealed Types](classes_mixins_sealed.md): khai báo sealed class, enhanced enum, class modifiers.
   - [1.3.1 Futures and Async/Await](../async/futures_async_await.md): bắt lỗi của `Future` bằng `try`/`catch` cùng `await`.
   - [1.1.1 Dart for Kotlin Developers](dart_for_kotlin_devs.md): ánh xạ `when`, smart cast, destructuring của Kotlin sang Dart.
-- **Học tiếp**: [1.2.4 Collections and Functional APIs](collections_functional.md) theo thứ tự mục lục, rồi [1.2.5 Classes, Mixins and Sealed Types](classes_mixins_sealed.md) để tự thiết kế state bằng sealed class. Switch expression trên state là cách chọn widget theo state ở 3.1.1 Stateless and Stateful Widgets (chưa có bài).
+- **Học tiếp**: [1.2.4 Collections and Functional APIs](collections_functional.md) theo thứ tự mục lục, rồi [1.2.5 Classes, Mixins and Sealed Types](classes_mixins_sealed.md) để tự thiết kế state bằng sealed class. Switch expression trên state là cách chọn widget theo state ở [3.1.1 Stateless and Stateful Widgets](../../session_03/widgets/stateless_stateful.md).
 
 ## Tham khảo
 

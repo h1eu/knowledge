@@ -676,13 +676,13 @@ const KNOWLEDGE_DATA = {
           id: 'flutter-session-03',
           name: 'Session 03: Widgets & UI Foundations',
           topics: [
-            { id: 'flutter-session-03-overview', title: 'Session 03 Overview', status: 'draft', tags: ['flutter', 'overview'] },
-            { id: 'flutter-widgets-stateless-stateful', title: '3.1.1 Stateless and Stateful Widgets', status: 'draft', tags: ['flutter', 'widgets'] },
-            { id: 'flutter-inherited-widget', title: '3.1.2 InheritedWidget', status: 'draft', tags: ['flutter', 'widgets'] },
-            { id: 'flutter-responsive-adaptive-layout', title: '3.1.3 Responsive and Adaptive Layout', status: 'draft', tags: ['flutter', 'layout'] },
-            { id: 'flutter-material-cupertino-styling', title: '3.2.1 Material 3 and Cupertino Styling', status: 'draft', tags: ['flutter', 'styling'] },
-            { id: 'flutter-assets-fonts-images', title: '3.2.2 Assets, Fonts and Images', status: 'draft', tags: ['flutter', 'assets'] },
-            { id: 'flutter-localization-i18n', title: '3.2.3 Localization and Internationalization', status: 'draft', tags: ['flutter', 'i18n'] }
+            { id: 'flutter-session-03-overview', title: 'Session 03 Overview', status: 'published', tags: ['flutter', 'overview'] },
+            { id: 'flutter-widgets-stateless-stateful', title: '3.1.1 Stateless and Stateful Widgets', status: 'published', tags: ['flutter', 'widgets'] },
+            { id: 'flutter-inherited-widget', title: '3.1.2 InheritedWidget', status: 'published', tags: ['flutter', 'widgets'] },
+            { id: 'flutter-responsive-adaptive-layout', title: '3.1.3 Responsive and Adaptive Layout', status: 'published', tags: ['flutter', 'layout'] },
+            { id: 'flutter-material-cupertino-styling', title: '3.2.1 Material 3 and Cupertino Styling', status: 'published', tags: ['flutter', 'styling'] },
+            { id: 'flutter-assets-fonts-images', title: '3.2.2 Assets, Fonts and Images', status: 'published', tags: ['flutter', 'assets'] },
+            { id: 'flutter-localization-i18n', title: '3.2.3 Localization and Internationalization', status: 'published', tags: ['flutter', 'i18n'] }
           ]
         },
         {
