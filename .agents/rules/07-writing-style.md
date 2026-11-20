@@ -62,7 +62,8 @@ Không dùng một thuật ngữ trước khi định nghĩa nó trong bài (ho�
 
 Kiến thức (vấn đề, định nghĩa, cách hoạt động, summary, learning outcomes) viết **tổng quát**, không gắn vào một app cụ thể. Ví dụ code tồn tại để **minh hoạ và giải thích luồng chạy** của kiến thức đó.
 
-- Không dùng một app mẫu chung cho cả domain. Mỗi kiến thức áp dụng được cho nhiều bài toán khác nhau; ví dụ chọn **bài toán thực tế hợp nhất với chính kiến thức đó** (Room transaction → đặt hàng; `PendingIntent` → mở màn hình từ thông báo; JNI → xử lý ảnh). Các phần trong một Topic có thể dùng bài toán khác nhau.
+- Không dùng một app mẫu chung cho cả domain. Mỗi kiến thức áp dụng được cho nhiều bài toán khác nhau; ví dụ chọn **bài toán thực tế hợp nhất với chính kiến thức đó** (Room transaction → chuyển bài hát giữa hai playlist; `PendingIntent` → mở màn hình từ thông báo; JNI → xử lý ảnh). Các phần trong một Topic có thể dùng bài toán khác nhau.
+- Không để ví dụ của cả Session dồn về một loại app (vd đơn hàng, giỏ hàng, sản phẩm): đó là app mẫu chung trá hình. Domain có sample chính chủ (Flutter: flutter/samples, `packages/flutter/examples/api`) thì ví dụ chính lấy hoặc chuyển thể từ sample đó và ghi nguồn. Chi tiết: `.agents/playbooks/write-example.md`.
 - Phần "Vấn đề cần giải quyết" nêu vấn đề **tổng quát** mà kiến thức giải quyết; có thể kèm một đoạn code ngắn cho thấy vấn đề lộ ra thế nào.
 - Sau mỗi phần kiến thức chính có thể có một mục `#### Ví dụ: <bài toán>` minh hoạ đúng phần vừa giải thích: bài toán (1–2 câu) → luồng chạy (các bước đánh số + sơ đồ, khi code có logic) → code với comment `// (n)` → kết quả, cách kiểm chứng.
 - Không ví dụ nào dùng kiến thức ở phần sau của bài (hoặc chưa có trong Topic tiên quyết), trừ trường hợp ở mục "Kiến thức dùng trước".

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "sequence",
   "meta": {
-    "title": "Worker isolate sống lâu: trao đổi hai chiều qua port",
+    "title": "Worker isolate sống lâu: cơ sở dữ liệu nền",
     "output": "website/archify/flutter/s01-flutter-isolate-worker.html",
     "quality_profile": "showcase",
     "legend": {
@@ -26,14 +26,14 @@
     {
       "id": "caller",
       "type": "frontend",
-      "label": "Code gọi search",
-      "sublabel": "màn hình tìm kiếm"
+      "label": "Code gọi database",
+      "sublabel": "ô tìm kiếm, nút thêm"
     },
     {
       "id": "main",
       "type": "backend",
       "label": "Main isolate",
-      "sublabel": "SearchIndexWorker"
+      "sublabel": "SimpleDatabase"
     },
     {
       "id": "responses",
@@ -51,7 +51,7 @@
       "id": "worker",
       "type": "backend",
       "label": "Worker isolate",
-      "sublabel": "giữ index sản phẩm"
+      "sublabel": "_SimpleDatabaseServer"
     }
   ],
   "segments": [
@@ -62,12 +62,12 @@
     },
     {
       "from": 432,
-      "to": 810,
+      "to": 835,
       "label": "(4)–(6) Mỗi request mang một id"
     },
     {
-      "from": 820,
-      "to": 1065,
+      "from": 845,
+      "to": 1090,
       "label": "(7)–(8) Đóng đúng cách"
     }
   ],
@@ -85,9 +85,9 @@
       "from": "main",
       "to": "worker",
       "y": 215,
-      "label": "(1) Isolate.spawn((initPort.sendPort, names))",
+      "label": "(1) Isolate.spawn((initPort.sendPort, path))",
       "variant": "emphasis",
-      "note": "names được copy sang worker đúng một lần"
+      "note": "Chỉ đường dẫn file được copy sang worker"
     },
     {
       "id": "s2-create-inbox",
@@ -96,7 +96,7 @@
       "y": 270,
       "label": "(2) tạo ReceivePort inbox",
       "variant": "dashed",
-      "note": "Trước đó worker dựng index trong bộ nhớ của nó"
+      "note": "Trước đó worker đọc file, nạp mọi entry vào bộ nhớ của nó"
     },
     {
       "id": "s2-send-inbox-port",
@@ -115,59 +115,59 @@
       "note": "Bọc initPort thành ReceivePort responses; kênh hai chiều sẵn sàng"
     },
     {
-      "id": "call-search",
+      "id": "call-db",
       "from": "caller",
       "to": "main",
       "y": 450,
-      "label": "search('trắng'), search('áo')"
+      "label": "find('2026-10-01T09:0'), addEntry(...)"
     },
     {
-      "id": "s4-send-q0",
+      "id": "s4-send-find",
       "from": "main",
       "to": "inbox",
       "y": 485,
-      "label": "(4) send((0, 'trắng'))",
+      "label": "(4) send((0, ('find', query)))",
       "variant": "emphasis",
       "note": "Mỗi request: id mới, Completer lưu vào _pending"
     },
     {
-      "id": "s4-send-q1",
+      "id": "s4-send-add",
       "from": "main",
       "to": "inbox",
       "y": 550,
-      "label": "(4) send((1, 'áo'))",
+      "label": "(4) send((1, ('add', value)))",
       "variant": "emphasis"
     },
     {
-      "id": "s5-receive-query",
+      "id": "s5-receive-command",
       "from": "inbox",
       "to": "worker",
       "y": 585,
-      "label": "(5) listen nhận (id, query)",
-      "note": "Worker tra index cho từng request"
+      "label": "(5) listen nhận (id, lệnh)",
+      "note": "find: lọc entry trong bộ nhớ; add: ghi bản ghi 256 byte vào file"
     },
     {
-      "id": "s5-send-r0",
+      "id": "s5-send-find-result",
       "from": "worker",
       "to": "responses",
-      "y": 640,
-      "label": "(5) send((0, kết quả))",
+      "y": 655,
+      "label": "(5) send((0, danh sách entry))",
       "variant": "emphasis"
     },
     {
-      "id": "s5-send-r1",
+      "id": "s5-send-add-result",
       "from": "worker",
       "to": "responses",
-      "y": 675,
-      "label": "(5) send((1, kết quả))",
+      "y": 690,
+      "label": "(5) send((1, null))",
       "variant": "emphasis",
-      "note": "Request lỗi: gửi (id, RemoteError), worker vẫn sống"
+      "note": "Lệnh lỗi (entry quá 256 byte): gửi (id, RemoteError), worker vẫn sống"
     },
     {
       "id": "s6-handle",
       "from": "responses",
       "to": "main",
-      "y": 735,
+      "y": 760,
       "label": "(6) _handleResponse((id, kết quả))",
       "note": "Lấy đúng Completer theo id trong _pending"
     },
@@ -175,7 +175,7 @@
       "id": "s6-complete",
       "from": "main",
       "to": "caller",
-      "y": 790,
+      "y": 815,
       "label": "(6) complete đúng Future theo id",
       "variant": "return"
     },
@@ -183,30 +183,30 @@
       "id": "call-close",
       "from": "caller",
       "to": "main",
-      "y": 840,
+      "y": 865,
       "label": "close()"
     },
     {
       "id": "s7-shutdown",
       "from": "main",
       "to": "inbox",
-      "y": 875,
+      "y": 900,
       "label": "(7) send('shutdown')",
       "variant": "emphasis",
-      "note": "_closed = true: không nhận search mới"
+      "note": "_closed = true: không nhận lệnh mới"
     },
     {
       "id": "s8a-receive-shutdown",
       "from": "inbox",
       "to": "worker",
-      "y": 930,
+      "y": 955,
       "label": "(8a) listen nhận 'shutdown'"
     },
     {
       "id": "s8a-close-inbox",
       "from": "worker",
       "to": "inbox",
-      "y": 965,
+      "y": 990,
       "label": "(8a) inbox.close()",
       "variant": "dashed",
       "note": "Không còn port nào mở: worker tự kết thúc"
@@ -215,7 +215,7 @@
       "id": "s8b-close-responses",
       "from": "main",
       "to": "responses",
-      "y": 1020,
+      "y": 1045,
       "label": "(8b) responses.close() khi _pending rỗng",
       "variant": "dashed",
       "note": "8a và 8b độc lập, 8b có thể chạy trước 8a"
@@ -237,31 +237,31 @@
     {
       "participant": "main",
       "from": 445,
-      "to": 797,
+      "to": 822,
       "type": "backend"
     },
     {
       "participant": "worker",
       "from": 580,
-      "to": 682,
+      "to": 697,
       "type": "backend"
     },
     {
       "participant": "caller",
       "from": 445,
-      "to": 797,
+      "to": 822,
       "type": "frontend"
     },
     {
       "participant": "main",
-      "from": 835,
-      "to": 1027,
+      "from": 860,
+      "to": 1052,
       "type": "backend"
     },
     {
       "participant": "worker",
-      "from": 925,
-      "to": 971,
+      "from": 950,
+      "to": 996,
       "type": "backend"
     }
   ],
@@ -271,17 +271,17 @@
       "title": "Bốn việc Isolate.run làm hộ",
       "items": [
         "Bắt tay: trao SendPort cho nhau",
-        "Ghép kết quả với request bằng id và Map<int, Completer>",
-        "Báo lỗi từng request bằng RemoteError, không để lỗi giết worker",
+        "Ghép kết quả với lệnh bằng id và Map<int, Completer>",
+        "Báo lỗi từng lệnh bằng RemoteError, không để lỗi giết worker",
         "Đóng port ở cả hai phía"
       ]
     },
     {
       "dot": "emerald",
-      "title": "Dữ liệu lớn ở lại trong worker",
+      "title": "Dữ liệu ở lại trong worker",
       "items": [
-        "names copy một lần lúc spawn, index dựng một lần",
-        "Mỗi lần tìm chỉ copy (id, query) sang và (id, kết quả) về"
+        "Lúc spawn chỉ copy đường dẫn; worker tự đọc file và nạp entry một lần",
+        "Mỗi lệnh chỉ copy (id, lệnh) sang và (id, kết quả) về"
       ]
     },
     {

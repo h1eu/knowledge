@@ -11,7 +11,7 @@
           "label": "lời gọi trong framework"
         },
         "emphasis": {
-          "label": "giá trị mới lan xuống: update rồi notify"
+          "label": "widget mới lan xuống: update rồi notify"
         },
         "dashed": {
           "label": "markNeedsBuild: vào dirty list, build sau"
@@ -27,7 +27,7 @@
       "id": "user",
       "type": "external",
       "label": "Người dùng",
-      "sublabel": "bấm USD trên CurrencyToggle"
+      "sublabel": "công tắc 24-Hour Time"
     },
     {
       "id": "owner",
@@ -38,26 +38,26 @@
     {
       "id": "host",
       "type": "backend",
-      "label": "_CurrencyHostState",
+      "label": "_HourFormatHostState",
       "sublabel": "widget phía trên, giữ state"
     },
     {
       "id": "inherited",
       "type": "messagebus",
       "label": "InheritedElement",
-      "sublabel": "của CurrencyScope"
+      "sublabel": "của HourFormatScope"
     },
     {
       "id": "label",
       "type": "frontend",
-      "label": "PriceLabel",
+      "label": "EventDateLabel",
       "sublabel": "dependent Element"
     },
     {
       "id": "subtree",
       "type": "frontend",
       "label": "Cây con không phụ thuộc",
-      "sublabel": "CatalogPage, ProductCard"
+      "sublabel": "EventList, EventRow"
     }
   ],
   "segments": [
@@ -89,7 +89,7 @@
       "to": "inherited",
       "y": 180,
       "label": "(1)(2) of(context) → dependOnInheritedWidgetOfExactType",
-      "note": "(2) Tra map _inheritedElements kế thừa từ cha, tìm thấy InheritedElement của CurrencyScope"
+      "note": "(2) Tra map _inheritedElements kế thừa từ cha, tìm thấy InheritedElement của HourFormatScope"
     },
     {
       "id": "s3-depend",
@@ -97,14 +97,14 @@
       "to": "inherited",
       "y": 265,
       "label": "(3) dependOnInheritedElement",
-      "note": "PriceLabel thêm IE vào _dependencies; IE ghi PriceLabel vào _dependents"
+      "note": "EventDateLabel thêm IE vào _dependencies; IE ghi EventDateLabel vào _dependents"
     },
     {
       "id": "s3-return",
       "from": "inherited",
       "to": "label",
       "y": 335,
-      "label": "(3) trả về CurrencyScope, đọc currency = vnd",
+      "label": "(3) trả về HourFormatScope, đọc use24HourFormat = true",
       "variant": "return"
     },
     {
@@ -112,7 +112,7 @@
       "from": "user",
       "to": "host",
       "y": 390,
-      "label": "(4) chọn USD: _select gọi setState"
+      "label": "(4) tắt 24-Hour Time: _select gọi setState"
     },
     {
       "id": "s4-dirty",
@@ -129,7 +129,7 @@
       "to": "host",
       "y": 485,
       "label": "(5) buildScope build lại host",
-      "note": "build trả về CurrencyScope mới (usd) nhưng child là cùng instance"
+      "note": "build trả về HourFormatScope mới (false) nhưng child là cùng instance"
     },
     {
       "id": "s6-update",
@@ -138,7 +138,7 @@
       "y": 580,
       "label": "(6) updateChild: canUpdate đúng → update(newWidget)",
       "variant": "emphasis",
-      "note": "(7) updated gọi updateShouldNotify(old): vnd != usd nên true. Nếu false, luồng dừng ở đây"
+      "note": "(7) updated gọi updateShouldNotify(old): false != true nên trả về true. Nếu false, luồng dừng ở đây"
     },
     {
       "id": "s8-notify",
@@ -154,7 +154,7 @@
       "from": "label",
       "to": "owner",
       "y": 745,
-      "label": "(8) markNeedsBuild: PriceLabel vào dirty list",
+      "label": "(8) markNeedsBuild: EventDateLabel vào dirty list",
       "variant": "dashed"
     },
     {
@@ -170,8 +170,8 @@
       "from": "owner",
       "to": "label",
       "y": 875,
-      "label": "(10) buildScope build lại PriceLabel trong cùng frame",
-      "note": "of(context) giờ trả về usd"
+      "label": "(10) buildScope build lại EventDateLabel trong cùng frame",
+      "note": "of(context) giờ trả về false"
     },
     {
       "id": "s11-render",
@@ -180,7 +180,7 @@
       "y": 925,
       "label": "(11) Text mới: RenderParagraph đổi nội dung",
       "variant": "return",
-      "note": "Chỉ vùng này layout và paint lại; frame mới hiện giá USD"
+      "note": "Chỉ vùng này layout và paint lại; frame mới hiện giờ dạng 12 giờ"
     }
   ],
   "activations": [
@@ -247,7 +247,7 @@
       "dot": "emerald",
       "title": "Vì sao rebuild hẹp",
       "items": [
-        "Chỉ dependent (PriceLabel, CurrencyToggle) vào dirty list ở bước (8)",
+        "Chỉ dependent (EventDateLabel, HourFormatSwitch) vào dirty list ở bước (8)",
         "Host truyền cùng instance child nên cây ở giữa dừng ở bước (9)",
         "updateShouldNotify trả về false thì không có bước (8)"
       ]

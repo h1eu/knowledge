@@ -32,8 +32,8 @@ Mọi chương trình đều phải trả lời hai câu hỏi về dữ liệu:
 Dart, ngôn ngữ của Flutter, giải quyết bằng **khai báo thể hiện vòng đời của giá trị** (`var`, `final`, `const`, `late`), **type system tĩnh và sound** kèm type inference, và **sound null safety**. Nếu chỉ học cú pháp mà không hiểu cơ chế, lỗi vẫn lọt qua đúng những chỗ ngôn ngữ cho phép "thoát": `dynamic`, toán tử `!`, phép ép kiểu `as`, và `late`.
 
 ```dart
-dynamic body = {'price': '450000'};  // API trả price dạng String
-int price = body['price'];           // compile được, nhưng TypeError khi chạy
+dynamic body = {'guests': '2'};  // API trả số khách dạng String
+int guests = body['guests'];     // compile được, nhưng TypeError khi chạy
 ```
 
 ## Sau khi học xong
@@ -150,7 +150,7 @@ void addPlaceholder(List<Object> items) {
 }
 
 void main() {
-  final tags = <String>['sale', 'new'];
+  final tags = <String>['Beach', 'Romantic'];
   addPlaceholder(tags);   // compile được, nhưng TypeError:
                           // type 'int' is not a subtype of type 'String' of 'value'
 }
@@ -212,18 +212,18 @@ Quy tắc chọn: giá trị chưa biết kiểu thì dùng `Object?` và kiểm
 
 ```dart
 void main() {
-  int quantity = 3;
-  double weightKg = 2;                    // literal int được đổi thành 2.0 (từ Dart 2.1)
-  num anyNumber = quantity;               // num là supertype của int và double
+  int retries = 3;
+  double delaySeconds = 2;                // literal int được đổi thành 2.0 (từ Dart 2.1)
+  num anyNumber = retries;                // num là supertype của int và double
   anyNumber = 1.5;
   const maxFileSize = 10_000_000;         // digit separator (Dart 3.6)
 
-  print(weightKg);                        // 2.0
+  print(delaySeconds);                    // 2.0
   print(int.parse('42') + 1);             // 43
   print(int.tryParse('4x2'));             // null thay vì ném FormatException
   print(0.1 + 0.2);                       // 0.30000000000000004
   print(9223372036854775807 + 1);         // tràn số trên native: quay về số âm
-  print(quantity.toDouble() * weightKg);  // đổi kiểu phải gọi tường minh
+  print(retries.toDouble() * delaySeconds); // đổi kiểu phải gọi tường minh
   print('$anyNumber $maxFileSize');
 }
 ```
@@ -240,7 +240,7 @@ null
 1.5 10000000
 ```
 
-Literal `2` đổi được thành `double` vì compiler biết context type; nhưng **biến** `int` thì không tự đổi: `double d = quantity;` là lỗi compile, phải viết `quantity.toDouble()`. Dart không có chuyển kiểu số ngầm giữa các biến, giống Kotlin.
+Literal `2` đổi được thành `double` vì compiler biết context type; nhưng **biến** `int` thì không tự đổi: `double d = retries;` là lỗi compile, phải viết `retries.toDouble()`. Dart không có chuyển kiểu số ngầm giữa các biến, giống Kotlin.
 
 > [!WARNING]
 > Đừng lưu tiền bằng `double`. Lưu số nguyên theo đơn vị nhỏ nhất (đồng, cent) bằng `int`, chỉ đổi sang chuỗi hiển thị ở UI.
@@ -250,19 +250,19 @@ Literal `2` đổi được thành `double` vì compiler biết context type; nh
 `String` là chuỗi **bất biến** các UTF-16 code unit. Literal dùng nháy đơn hoặc nháy kép như nhau.
 
 ```dart
-// order_message.dart
+// share_text.dart
 void main() {
-  final customer = 'Lan';
-  final total = 450000;
-  print('Xin chào $customer, tổng kèm ship: ${total + 30000}đ');
-  final sql = 'SELECT * FROM orders '
-      'WHERE status = "paid"';             // hai literal đứng cạnh nhau được nối lại
-  print(sql);
+  final traveler = 'Lan';
+  final nights = 3;
+  print('Xin chào $traveler, chuyến đi kéo dài ${nights + 1} ngày');
+  final shareText = 'Trip to Alaska, '
+      'activities: Dog Sledding Experience';   // hai literal đứng cạnh nhau được nối lại
+  print(shareText);
   print(r'C:\Users\lan\$cache');           // raw string: không xử lý \ và $
-  final receipt = '''
-Cảm ơn $customer
-Tổng: $total đ''';
-  print(receipt);
+  final summary = '''
+Cảm ơn $traveler
+Số đêm: $nights''';
+  print(summary);
   print('Lan' == 'L' + 'an');              // so sánh nội dung
   print('👍'.length);                      // 2: length đếm UTF-16 code unit
 }
@@ -271,16 +271,18 @@ Tổng: $total đ''';
 **Kết quả:**
 
 ```text
-Xin chào Lan, tổng kèm ship: 480000đ
-SELECT * FROM orders WHERE status = "paid"
+Xin chào Lan, chuyến đi kéo dài 4 ngày
+Trip to Alaska, activities: Dog Sledding Experience
 C:\Users\lan\$cache
 Cảm ơn Lan
-Tổng: 450000 đ
+Số đêm: 3
 true
 2
 ```
 
-- `$customer` chèn một identifier; biểu thức phức tạp hơn phải bọc trong cặp ngoặc nhọn ngay sau `$`. Giá trị chèn vào được đổi sang chuỗi bằng `toString()`.
+Cách nối literal đứng cạnh nhau là cách `BookingShareUseCase` của `compass_app` dựng đoạn text chia sẻ chuyến đi (`'Trip to ...'` nối với dòng ngày và danh sách hoạt động), giữ mỗi dòng của chuỗi dài trên một dòng code.
+
+- `$traveler` chèn một identifier; biểu thức phức tạp hơn phải bọc trong cặp ngoặc nhọn ngay sau `$`. Giá trị chèn vào được đổi sang chuỗi bằng `toString()`.
 - `==` trên `String` so **nội dung**, không cần `equals` như Java.
 - `length` đếm code unit chứ không đếm ký tự người dùng thấy. Emoji, chữ có dấu tổ hợp chiếm nhiều code unit; đếm và cắt chuỗi theo ký tự hiển thị thì dùng package `characters` (Flutter export sẵn, dùng qua `text.characters`).
 - Nối nhiều đoạn trong vòng lặp thì dùng `StringBuffer` thay vì `+` liên tục.
@@ -311,7 +313,7 @@ Null safety của Dart là **sound** giống phần còn lại của type system
 
 Cascade null-aware `?..` thuộc cú pháp cascade, được học ở [1.2.2 Functions and Operators](functions_operators.md); null-aware spread `...?` và null-aware element thuộc collection literal ở [1.2.4 Collections and Functional APIs](collections_functional.md).
 
-**Null-shorting**: khi `?.` gặp null, **cả chuỗi phía sau** dừng lại, nên `customer?.address.city.length` chỉ cần một `?.` nếu `address` và `city` là non-nullable.
+**Null-shorting**: khi `?.` gặp null, **cả chuỗi phía sau** dừng lại, nên `user?.address.city.length` chỉ cần một `?.` nếu `address` và `city` là non-nullable.
 
 ```dart
 class Address {
@@ -319,8 +321,8 @@ class Address {
   final String city;
 }
 
-class Customer {
-  Customer({this.address, this.tags});
+class User {
+  User({this.address, this.tags});
   final Address? address;
   final List<String>? tags;
 }
@@ -335,11 +337,11 @@ String readToken() {
   return 'token-123';
 }
 
-Customer? findCustomer(String id) => id == 'c1' ? Customer(address: Address('Huế')) : null;
+User? findUser(String id) => id == 'u1' ? User(address: Address('Huế')) : null;
 
 void main() {
-  final found = findCustomer('c1');
-  final missing = findCustomer('c9');
+  final found = findUser('u1');
+  final missing = findUser('u9');
 
   print(found?.address?.city);         // ?. : receiver null thì trả null, không gọi tiếp
   print(missing?.address?.city.length); // null-shorting: missing null thì cả chuỗi dừng, .length không chạy
@@ -368,7 +370,7 @@ token-123
 Huế
 ```
 
-Class trong ví dụ chỉ ở mức tối thiểu (học đầy đủ ở [1.2.5](classes_mixins_sealed.md)); toán tử điều kiện `cond ? a : b` trong `findCustomer` thuộc [1.2.2](functions_operators.md).
+Class trong ví dụ chỉ ở mức tối thiểu (học đầy đủ ở [1.2.5](classes_mixins_sealed.md)); toán tử điều kiện `cond ? a : b` trong `findUser` thuộc [1.2.2](functions_operators.md).
 
 ### Flow analysis và type promotion
 
@@ -524,12 +526,12 @@ Generics cho phép một class hoặc hàm làm việc với nhiều kiểu mà 
 
 - **Type parameter**: khai báo `class Page<T>`, hàm `T first<T>(List<T> items)`. Khi gọi, Dart thường suy ra `T` từ đối số.
 - **Bound**: `T extends num` giới hạn `T` phải là kiểu con của `num`, nhờ đó trong thân hàm dùng được `+`, `toDouble()`. Không ghi bound thì bound là `Object?`, nghĩa là `T` có thể là kiểu nullable.
-- **Reified**: khác JVM (Java và Kotlin xoá type argument lúc chạy, Kotlin phải dùng `inline` + `reified` mới hỏi được), Dart **giữ type argument ở runtime**. `items is List<Product>` hoạt động thật, và `runtimeType` của một `Page<Product>` in ra đúng `Page<Product>`.
+- **Reified**: khác JVM (Java và Kotlin xoá type argument lúc chạy, Kotlin phải dùng `inline` + `reified` mới hỏi được), Dart **giữ type argument ở runtime**. `items is List<Destination>` hoạt động thật, và `runtimeType` của một `Page<Destination>` in ra đúng `Page<Destination>`.
 - **Raw type**: viết `List` không có type argument thì Dart điền bound đã khai báo của type parameter, hoặc `dynamic` nếu không khai báo bound, nên `List` thành `List<dynamic>`. Luôn ghi type argument hoặc để inference làm.
 
 #### Ví dụ: response phân trang dùng chung cho mọi loại item
 
-**Bài toán:** nhiều API trả về danh sách có phân trang (sản phẩm, từ khoá gợi ý, đơn hàng). Thay vì viết một class cho mỗi loại, dùng một `Page<T>`; thêm một hàm tính trung bình dùng được cho cả list `int` và `double`.
+**Bài toán:** một app du lịch gọi nhiều API trả về danh sách có phân trang (điểm đến, hoạt động, từ khoá gợi ý). Thay vì viết một class cho mỗi loại, dùng một `Page<T>`; thêm một hàm tính trung bình dùng được cho cả list `int` và `double` (vd điểm đánh giá).
 
 ```dart
 // page.dart
@@ -540,8 +542,8 @@ class Page<T> {
   bool get hasMore => nextCursor != null;
 }
 
-class Product {
-  Product(this.name);
+class Destination {
+  Destination(this.name);
   final String name;
 }
 
@@ -555,14 +557,14 @@ double average<T extends num>(List<T> values) {
 }
 
 void main() {
-  final products = Page([Product('Tai nghe'), Product('Sạc nhanh')], nextCursor: 'c2');
-  final keywords = Page(['tai nghe', 'ốp lưng']);  // suy ra Page<String>
+  final destinations = Page([Destination('Alaska'), Destination('Kyoto')], nextCursor: 'c2');
+  final suggestions = Page(['alaska', 'amalfi coast']); // suy ra Page<String>
 
-  print(products.runtimeType);                     // Page<Product>
-  print('${products.hasMore} ${keywords.hasMore}');
+  print(destinations.runtimeType);                 // Page<Destination>
+  print('${destinations.hasMore} ${suggestions.hasMore}');
 
-  final Object data = products.items;              // chỉ còn biết là Object
-  print(data is List<Product>);                    // type argument còn ở runtime
+  final Object data = destinations.items;          // chỉ còn biết là Object
+  print(data is List<Destination>);                // type argument còn ở runtime
   print(data is List<String>);
 
   print(average(<int>[5, 4, 4]));                  // T = int
@@ -574,7 +576,7 @@ void main() {
 **Kết quả:**
 
 ```text
-Page<Product>
+Page<Destination>
 true false
 true
 false
@@ -588,7 +590,7 @@ Dòng `data is List<String>` cho `false` chính là reified generics: trên JVM,
 
 **Record** (từ Dart 3.0) là một giá trị gộp nhiều field, **bất biến**, **ẩn danh** (không cần khai báo class) và có kiểu theo **hình dạng** (shape) của nó.
 
-- Field positional: kiểu `(String, int)`, giá trị `('Bán chạy', 120)`, đọc bằng `$1`, `$2`.
+- Field positional: kiểu `(String, int)`, giá trị `('Europe', 39)`, đọc bằng `$1`, `$2`.
 - Field named: kiểu `({double lat, double lng})`, giá trị `(lat: 10.7, lng: 106.7)`, đọc bằng `.lat`, `.lng`.
 - Hai kiểu record giống nhau khi cùng số field positional với cùng kiểu theo thứ tự, và cùng tập field named. `(int, String)` khác `(String, int)`; `({int a})` khác `({int b})`.
 - **Equality theo cấu trúc**: hai record bằng nhau (`==`) khi cùng shape và từng field bằng nhau; `hashCode` nhất quán theo đó, nên record dùng được làm key của `Map` hay phần tử `Set`.
@@ -597,9 +599,9 @@ Dòng `data is List<String>` cho `false` chính là reified generics: trên JVM,
 
 Record thay cho `Pair`/`Triple` của Kotlin, có thêm field named. Khi cần method, validation hay một tên kiểu trong domain thì dùng class ([1.2.5](classes_mixins_sealed.md)). Tách record ra từng biến (`final (lat, lng) = ...`) là **destructuring**, học ở [1.2.3 Control Flow and Patterns](control_flow_patterns.md).
 
-#### Ví dụ: đọc toạ độ cửa hàng từ link chia sẻ
+#### Ví dụ: đọc toạ độ từ link chia sẻ vị trí
 
-**Bài toán:** link chia sẻ vị trí chứa chuỗi `"10.7769, 106.7009"`. Hàm cần trả về hai số cùng lúc, hoặc null nếu chuỗi sai định dạng; tạo class `LatLng` riêng chỉ cho một hàm parse là thừa.
+**Bài toán:** link chia sẻ vị trí chứa chuỗi `"16.4637, 107.5909"`. Hàm cần trả về hai số cùng lúc, hoặc null nếu chuỗi sai định dạng; tạo class `LatLng` riêng chỉ cho một hàm parse là thừa.
 
 **Luồng chạy:**
 
@@ -622,7 +624,7 @@ flowchart TD
 ```dart
 // location_link.dart
 ({double lat, double lng})? parseLatLng(String raw) {
-  final parts = raw.split(',');                       // (1) tách "10.77,106.70"
+  final parts = raw.split(',');                       // (1) tách "16.46,107.59"
   if (parts.length != 2) return null;                 // (2) sai định dạng
   final lat = double.tryParse(parts[0].trim());       // (3) double? : null nếu không phải số
   final lng = double.tryParse(parts[1].trim());
@@ -631,38 +633,38 @@ flowchart TD
 }
 
 void main() {
-  final shop = parseLatLng('10.7769, 106.7009');
-  final shared = parseLatLng('10.7769,106.7009');
+  final place = parseLatLng('16.4637, 107.5909');
+  final shared = parseLatLng('16.4637,107.5909');
 
-  print(shop);                       // in cả record
-  print(shop?.lat);                  // đọc field tên qua ?. vì kiểu là record?
-  print(shop == shared);             // so theo giá trị từng field
-  print(parseLatLng('Quận 1'));      // null
-  print(parseLatLng('10.7,abc'));    // null
+  print(place);                      // in cả record
+  print(place?.lat);                 // đọc field tên qua ?. vì kiểu là record?
+  print(place == shared);            // so theo giá trị từng field
+  print(parseLatLng('Huế'));         // null
+  print(parseLatLng('16.4,abc'));    // null
 
-  final (String, int) badge = ('Bán chạy', 120);      // record positional
-  print('${badge.$1}: ${badge.$2} đơn');
+  final (String, int) continent = ('Europe', 39);     // record positional
+  print('${continent.$1}: ${continent.$2} điểm đến');
 }
 ```
 
 **Kết quả:**
 
 ```text
-(lat: 10.7769, lng: 106.7009)
-10.7769
+(lat: 16.4637, lng: 107.5909)
+16.4637
 true
 null
 null
-Bán chạy: 120 đơn
+Europe: 39 điểm đến
 ```
 
-`shop == shared` là `true` dù hai record được tạo từ hai chuỗi khác nhau: record so theo giá trị từng field.
+`place == shared` là `true` dù hai record được tạo từ hai chuỗi khác nhau: record so theo giá trị từng field.
 
 ## Ví dụ thực tế
 
 ### Đọc JSON từ API mà không để dynamic lan ra
 
-**Bài toán:** `jsonDecode` (thư viện `dart:convert`) trả về `dynamic`. Nếu gán thẳng `json['price']` vào `int`, API đổi kiểu một field là app crash. Cần đọc response thành object có kiểu: field bắt buộc sai kiểu thì trả null có kiểm soát, field tuỳ chọn thì nullable.
+**Bài toán:** `jsonDecode` (thư viện `dart:convert`) trả về `dynamic`. Nếu gán thẳng `json['name']` vào `String`, server đổi kiểu một field là app crash. Cần đọc response thành object có kiểu: field bắt buộc sai kiểu thì trả null có kiểm soát, field tuỳ chọn thì nullable. Ví dụ dưới đọc một điểm đến (destination) theo định dạng của file `assets/destinations.json` trong `compass_app`: mỗi phần tử có các field `ref`, `name`, `country`, `continent`, `knownFor`, `tags`, `imageUrl`; ví dụ chỉ giữ bốn field, dạng `{"ref": "alaska", "name": "Alaska", "continent": "North America", "knownFor": "..."}`.
 
 **Luồng chạy:**
 
@@ -670,70 +672,74 @@ Bán chạy: 120 đơn
 2. `is! Map<String, Object?>` thì trả null; qua được dòng này `json` được promote thành Map.
 3. Đọc từng field ra biến local, mỗi biến có kiểu `Object?`.
 4. Kiểm tra kiểu các field bắt buộc bằng `is!`; sai một field thì trả null.
-5. Sau bước 4, `id`, `name`, `price` đã được promote; field tuỳ chọn `discount` chỉ nhận khi đúng `int`.
+5. Sau bước 4, `ref`, `name`, `continent` đã được promote thành `String`; field tuỳ chọn `knownFor` chỉ nhận khi đúng `String`.
 
 ```mermaid
 flowchart TD
     A["(1) Object? json = jsonDecode(body)"] --> B{"(2) json is Map?"}
     B -->|"không"| N["trả null"]
-    B -->|"có"| C["(3) đọc id, name, price : Object?"]
+    B -->|"có"| C["(3) đọc ref, name, continent : Object?"]
     C --> D{"(4) đủ field bắt buộc đúng kiểu?"}
     D -->|"không"| N
-    D -->|"có"| E["(5) tạo Product, discount nullable"]
+    D -->|"có"| E["(5) tạo Destination, knownFor nullable"]
 ```
 
 ```dart
-// product_parser.dart
+// destination_parser.dart
 import 'dart:convert';
 
-class Product {
-  Product(this.id, this.name, this.priceVnd, {this.discountVnd});
-  final int id;
+class Destination {
+  Destination(this.ref, this.name, this.continent, {this.knownFor});
+  final String ref;            // khoá định danh, vd 'alaska'
   final String name;
-  final int priceVnd;          // tiền tính bằng int (đồng), không dùng double
-  final int? discountVnd;      // API có thể không gửi field này
+  final String continent;
+  final String? knownFor;      // bản rút gọn coi mô tả là tuỳ chọn
 
-  int get finalPriceVnd => priceVnd - (discountVnd ?? 0);
+  String get label => '$name ($continent)';
 }
 
-Product? parseProduct(String body) {
+Destination? parseDestination(String body) {
   final Object? json = jsonDecode(body);              // (1) nhận kết quả về Object?, không để dynamic lan ra
   if (json is! Map<String, Object?>) return null;     // (2) không phải object JSON: dừng
-  final id = json['id'];                              // (3) mỗi giá trị đều là Object?
+  final ref = json['ref'];                            // (3) mỗi giá trị đều là Object?
   final name = json['name'];
-  final price = json['price'];
-  if (id is! int || name is! String || price is! int) {
+  final continent = json['continent'];
+  if (ref is! String || name is! String || continent is! String) {
     return null;                                      // (4) thiếu hoặc sai kiểu field bắt buộc
   }
-  final discount = json['discount'];
-  return Product(id, name, price,                     // (5) từ đây id, name, price đã có kiểu cụ thể
-      discountVnd: discount is int ? discount : null);
+  final knownFor = json['knownFor'];
+  return Destination(ref, name, continent,            // (5) từ đây ref, name, continent đã là String
+      knownFor: knownFor is String ? knownFor : null);
 }
 
 void main() {
-  final ok = parseProduct('{"id": 7, "name": "Tai nghe", "price": 450000, "discount": 50000}');
-  print('${ok?.name}: ${ok?.finalPriceVnd}');
+  final alaska = parseDestination(
+      '{"ref": "alaska", "name": "Alaska", "continent": "North America", '
+      '"knownFor": "Glaciers, mountains, and wildlife"}');
+  print('${alaska?.label}: ${alaska?.knownFor}');
 
-  final noDiscount = parseProduct('{"id": 8, "name": "Ốp lưng", "price": 90000}');
-  print('${noDiscount?.name}: ${noDiscount?.finalPriceVnd}');
+  final noDescription = parseDestination('{"ref": "kyoto", "name": "Kyoto", "continent": "Asia"}');
+  print('${noDescription?.label}: ${noDescription?.knownFor ?? 'chưa có mô tả'}');
 
-  final wrongType = parseProduct('{"id": "9", "name": "Cáp sạc", "price": 120000}');
-  print(wrongType);                                    // id là String: trả null thay vì crash
+  final wrongType = parseDestination('{"ref": "bali", "name": 42, "continent": "Asia"}');
+  print(wrongType);                                    // name là int: trả null thay vì crash
 
-  print(parseProduct('[1, 2, 3]'));                    // không phải Map
+  print(parseDestination('[1, 2, 3]'));                // không phải Map
 }
 ```
 
-**Kết quả:**
+Chuyển thể từ `compass_app/app/lib/domain/models/destination/destination.dart` và `compass_app/app/assets/destinations.json` (rút gọn còn bốn field, `knownFor` được coi là tuỳ chọn để minh hoạ field nullable).
+
+**Kết quả** (`dart run destination_parser.dart`):
 
 ```text
-Tai nghe: 400000
-Ốp lưng: 90000
+Alaska (North America): Glaciers, mountains, and wildlife
+Kyoto (Asia): chưa có mô tả
 null
 null
 ```
 
-`jsonDecode` thực tế tạo `Map<String, dynamic>`, kiểu này thoả `is Map<String, Object?>` vì `dynamic` và `Object?` là kiểu con của nhau. Cách viết gọn hơn bằng map pattern ở [1.2.3](control_flow_patterns.md); dự án lớn thường sinh code parse bằng `json_serializable` ([1.2.5](classes_mixins_sealed.md)).
+`jsonDecode` thực tế tạo `Map<String, dynamic>`, kiểu này thoả `is Map<String, Object?>` vì `dynamic` và `Object?` là kiểu con của nhau. Cách viết gọn hơn bằng map pattern ở [1.2.3](control_flow_patterns.md). Bản thật trong `compass_app` không viết tay: `Destination` là class `freezed` với `factory Destination.fromJson(Map<String, Object?> json)` do `json_serializable` sinh code ([1.2.5](classes_mixins_sealed.md)); để ý tham số của nó cũng là `Map<String, Object?>` chứ không phải `Map<String, dynamic>`.
 
 ### Cấu hình theo môi trường bằng hằng compile-time
 
@@ -746,6 +752,8 @@ const isProduction = bool.fromEnvironment('PRODUCTION');
 ```
 
 Không truyền cờ thì dùng `defaultValue`; `dart run -DAPI_BASE_URL=https://api.example.com env.dart` (Flutter: `flutter run --dart-define=API_BASE_URL=...`) chốt giá trị khác. API docs chỉ đảm bảo các constructor này hoạt động khi gọi dưới dạng `const`.
+
+`compass_app` dùng cách thứ hai: **mỗi môi trường một entrypoint**. `lib/main_development.dart` dựng app với bộ dependency dùng dữ liệu local, `lib/main_staging.dart` dùng bộ dependency gọi server; chọn môi trường bằng `flutter run --target lib/main_staging.dart`. Entrypoint riêng hợp khi môi trường khác nhau cả cách nối dependency (repository local hay remote); `--dart-define` hợp với giá trị đơn lẻ như URL hay cờ bật tắt, và hai cách dùng chung được.
 
 ## Khi nào nên và không nên dùng
 
@@ -763,13 +771,13 @@ Không truyền cờ thì dùng `defaultValue`; `dart run -DAPI_BASE_URL=https:/
 
 ## Sai lầm thường gặp
 
-1. **Nhầm `final` với bất biến.** `final cart = <String>[]; cart.add('Ốp lưng');` hợp lệ: `final` chỉ khoá nhãn. Cần bất biến thì dùng `const` hoặc `List.unmodifiable` ([1.2.4](collections_functional.md)).
+1. **Nhầm `final` với bất biến.** `final tags = <String>[]; tags.add('Beach');` hợp lệ: `final` chỉ khoá nhãn. Cần bất biến thì dùng `const` hoặc `List.unmodifiable` ([1.2.4](collections_functional.md)).
 2. **Để inference ra `dynamic`.** `var items = [];` là `List<dynamic>`, `var cache;` là `dynamic`. Sửa: `final items = <String>[];`, hoặc khai báo kiểu khi chưa có giá trị. Bật `strict-inference` và `strict-raw-types` trong `analysis_options.yaml` để analyzer báo các chỗ này.
 3. **Dùng `!` để "tắt" lỗi nullable.** `user.avatarUrl!` compile được, nhưng khi API không trả field đó thì runtime ném `Null check operator used on a null value`. Sửa: xử lý null bằng `??`/`if`, hoặc sửa model thành non-null nếu field luôn có.
 4. **Kiểm tra null trên field public rồi dùng luôn.** `if (user.nickname != null) print(user.nickname.length);` là lỗi compile vì field public không promote được. Đừng sửa bằng `!`; chép vào biến local như ví dụ `displayName`.
-5. **Gán `dynamic` thẳng vào kiểu cụ thể.** `int price = json['price'];` compile được nhưng `TypeError` khi API trả `"450000"`. Sửa: nhận về `Object?`, kiểm tra bằng `is` như ví dụ đọc JSON.
+5. **Gán `dynamic` thẳng vào kiểu cụ thể.** `int guests = json['guests'];` compile được nhưng `TypeError` khi API trả `"2"`. Sửa: nhận về `Object?`, kiểm tra bằng `is` như ví dụ đọc JSON.
 6. **Dùng `late` thay cho nullable.** `late User currentUser;` cho người dùng chưa đăng nhập sẽ ném `LateInitializationError` ở màn hình nào đó đọc nó trước khi đăng nhập. "Chưa có" là trạng thái hợp lệ, nên mô hình hoá bằng `User?`.
-7. **Tin rằng generics bị xoá như JVM.** Thói quen Kotlin viết `as List<Product>` "cho qua" không dùng được: Dart kiểm tra thật và ném `TypeError` nếu list thật là `List<dynamic>`. Muốn đổi kiểu phần tử thì tạo list mới (`List<Product>.from(...)`, `cast` ở [1.2.4](collections_functional.md)).
+7. **Tin rằng generics bị xoá như JVM.** Thói quen Kotlin viết `as List<String>` "cho qua" (vd với field `tags` đọc từ JSON) không dùng được: Dart kiểm tra thật và ném `TypeError` vì list `jsonDecode` tạo ra là `List<dynamic>`. Muốn đổi kiểu phần tử thì tạo list mới (`List<String>.from(...)`, `cast` ở [1.2.4](collections_functional.md)).
 8. **Đếm ký tự bằng `String.length`.** Giới hạn "tối đa 20 ký tự" sẽ đếm sai với emoji; dùng `characters.length`.
 
 ## Lịch sử phát triển
@@ -813,3 +821,6 @@ Không truyền cờ thì dùng `defaultValue`; `dart run -DAPI_BASE_URL=https:/
 - [Records](https://dart.dev/language/records), dart.dev
 - [Language evolution](https://dart.dev/resources/language/evolution), dart.dev
 - [int class](https://api.dart.dev/dart-core/int-class.html), api.dart.dev
+- [compass_app/app/assets/destinations.json](https://github.com/flutter/samples/blob/main/compass_app/app/assets/destinations.json) và [compass_app/app/lib/domain/models/destination/destination.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/domain/models/destination/destination.dart), flutter/samples: dữ liệu và model cho ví dụ đọc JSON
+- [compass_app/app/lib/main_development.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/main_development.dart) và [main_staging.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/main_staging.dart), flutter/samples: entrypoint theo môi trường
+- [compass_app/app/lib/domain/use_cases/booking/booking_share_use_case.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/domain/use_cases/booking/booking_share_use_case.dart), flutter/samples: nối literal để dựng text chia sẻ

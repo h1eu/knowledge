@@ -25,7 +25,7 @@ Object.assign(FLUTTER_CONTENT, {
       'Áp dụng được tiêu chí hoàn thành để tự đánh giá mức sẵn sàng sang Session 02.'
     ],
     knowledgeGap: 'Nhảy thẳng vào Widget mà bỏ qua nền tảng ngôn ngữ khiến lập trình viên không giải thích được các bug về state (list `final` vẫn bị sửa, model so sánh `==` sai), về bất đồng bộ (lỗi trong Future bị nuốt, Stream bị listen hai lần) và về hiệu năng (UI giật vì tính toán nặng chạy trên main isolate).',
-    updatedAt: '2026-11-17',
+    updatedAt: '2026-11-21',
     readTime: '5 phút',
     content: `
 <h2>Giới thiệu</h2>
@@ -40,6 +40,8 @@ Object.assign(FLUTTER_CONTENT, {
   <li><strong>Bất đồng bộ nằm ngay Session 01</strong>, trước Networking (Session 05). Gọi API, đọc file, lắng nghe dữ liệu đều đòi hỏi hiểu <code>Future</code>, <code>Stream</code> và event loop trước.</li>
   <li><strong>Session mở đầu bằng một bản đồ chuyển đổi cho Kotlin developer</strong>: người đã biết Kotlin không cần học lại "biến", "hàm", "class" từ đầu, mà cần biết chỗ nào giống, chỗ nào giống tên nhưng khác nghĩa, chỗ nào phải đổi tư duy.</li>
 </ul>
+
+<p>Ví dụ trong các bài ưu tiên lấy hoặc chuyển thể từ sample chính chủ của Flutter team (<a href="https://github.com/flutter/samples" target="_blank" rel="noopener">flutter/samples</a>, vd app lịch trình du lịch <code>compass_app</code>) để bạn tra lại được code gốc; mỗi bài ghi nguồn trong mục "Tham khảo".</p>
 
 <div class="dd-diagram" data-dd="flutter-learning-path">
 <div class="dd-svg dd-svg-dark">
@@ -174,7 +176,7 @@ Object.assign(FLUTTER_CONTENT, {
 <p>Bạn sẵn sàng sang Session 02 khi làm được các việc sau mà không cần tra cứu:</p>
 
 <ul>
-  <li>Giải thích vì sao <code>final cart = &lt;String&gt;[]; cart.add('KB-01');</code> hợp lệ, và cách tạo một list thật sự không sửa được (1.2.1, 1.2.4).</li>
+  <li>Giải thích vì sao <code>final tags = &lt;String&gt;[]; tags.add('Beach');</code> hợp lệ, và cách tạo một list thật sự không sửa được (1.2.1, 1.2.4).</li>
   <li>Khai báo một hàm với named parameter <code>required</code> và giải thích tham số named không <code>required</code> thì người gọi được phép bỏ qua (1.2.2).</li>
   <li>Viết một <code>sealed class</code> cho trạng thái màn hình và một <code>switch</code> expression mà compiler xác nhận đủ nhánh (1.2.3, 1.2.5).</li>
   <li>Viết model có <code>==</code> và <code>hashCode</code> đúng, hoặc chọn record khi chỉ cần nhóm giá trị (1.2.1, 1.2.5).</li>
@@ -194,7 +196,7 @@ Object.assign(FLUTTER_CONTENT, {
     summary: 'Bản đồ chuyển đổi từ Kotlin sang Dart, xếp mỗi khái niệm Kotlin vào một trong ba nhóm (tương đương, false friend giống tên nhưng khác nghĩa, không có tương đương) và chỉ tới Topic dạy chi tiết. Bài giải thích đầy đủ runtime và biên dịch (JIT trên Dart VM khi dev, AOT ra mã máy khi release) cùng hệ sinh thái pub và dart CLI, và nêu tư duy concurrency phải đổi (mỗi isolate một event loop, không chia sẻ memory).',
     status: 'published',
     difficulty: 'beginner',
-    estimatedReadingTime: '24 phút',
+    estimatedReadingTime: '27 phút',
     depth: 'standard',
     tags: ['flutter', 'dart', 'session-01', 'kotlin', 'migration', 'runtime', 'jit-aot', 'pub'],
     domain: 'Flutter Development',
@@ -209,8 +211,8 @@ Object.assign(FLUTTER_CONTENT, {
       'Áp dụng được bảng ánh xạ và bộ công cụ `dart`/pub để dịch một đoạn code Kotlin quen thuộc sang Dart và chạy được nó.'
     ],
     knowledgeGap: 'Kotlin developer dịch Dart từng dòng theo thói quen sẽ tin `final` khoá luôn nội dung list, quên `required` nên tham số bị bỏ qua mà không lỗi, so sánh model bằng `==` khi không có data class, chạy tính toán nặng trên main isolate làm UI giật, đo hiệu năng trên bản debug rồi kết luận sai, và đi tìm reflection vốn không có trong Flutter.',
-    updatedAt: '2026-11-10',
-    readTime: '24 phút',
+    updatedAt: '2026-11-21',
+    readTime: '27 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
 
@@ -970,13 +972,13 @@ void main() {
 <pre data-lang="dart"><code>// mirrors_check.dart — (4) dùng reflection để đọc tên class lúc runtime
 import 'dart:mirrors';
 
-class Product {
-  Product(this.name);
+class Destination {
+  Destination(this.name);
   final String name;
 }
 
 void main() {
-  final mirror = reflect(Product('Bàn phím'));
+  final mirror = reflect(Destination('Alaska'));
   print(mirror.type.simpleName);
 }</code></pre>
 
@@ -994,7 +996,7 @@ Chạy JIT trên Dart VM
 assert: bật
 Chạy AOT: mã máy native
 assert: tắt
-Symbol("Product")
+Symbol("Destination")
 mirrors_check.dart:2:8: Error: Dart library 'dart:mirrors' is not available on this platform.
 Error: AOT compilation failed
 Bad state: Generating AOT kernel dill failed!</code></pre>
@@ -1172,10 +1174,10 @@ Bad state: Generating AOT kernel dill failed!</code></pre>
 
 <p>Khác Gradle, pub không phải hệ thống build có task và plugin; nó chỉ resolve và tải package. <code>dart pub get</code> ghi version chính xác vào <code>pubspec.lock</code>, lưu package vào pub cache dùng chung trên máy, và tạo <code>.dart_tool/package_config.json</code> chỉ cho compiler biết mỗi package nằm ở đâu. Project là ứng dụng thì nên commit <code>pubspec.lock</code>.</p>
 
-<p><code>pubspec.yaml</code> do <code>dart create -t console price_tool</code> sinh ra, sau khi chạy <code>dart pub add collection</code> (đã bỏ comment mẫu, thêm chú thích):</p>
+<p><code>pubspec.yaml</code> do <code>dart create -t console trip_tool</code> sinh ra, sau khi chạy <code>dart pub add collection</code> (đã bỏ comment mẫu, thêm chú thích):</p>
 
 <pre data-lang="yaml"><code># pubspec.yaml
-name: price_tool
+name: trip_tool
 description: A sample command-line application.
 version: 1.0.0
 
@@ -1251,137 +1253,320 @@ dev_dependencies:
 
 <h2>Ví dụ thực tế</h2>
 
-<h3>Dịch một đoạn checkout từ Kotlin sang Dart</h3>
+<h3>Dịch tầng data của compass_app từ Kotlin sang Dart</h3>
 
-<p><strong>Bài toán:</strong> một đoạn Kotlin quen thuộc (giỏ hàng, tổng tiền có giảm giá, kết quả đặt hàng dạng sealed) cần chuyển sang Dart. Đây là việc Kotlin developer làm nhiều nhất trong tuần đầu, và nó chạm vào gần đủ bảy cặp khái niệm.</p>
+<p><strong>Bài toán:</strong> <code>compass_app</code> là app mẫu lên lịch trình du lịch của Flutter team, viết theo hướng dẫn kiến trúc chính thức. Tầng data của nó gồm model <code>Destination</code> (điểm đến), kiểu <code>Result&lt;T&gt;</code> sealed cho thành công hoặc lỗi, và repository đọc danh sách điểm đến từ JSON. Dịch bản Kotlin tương ứng dưới đây sang Dart là việc Kotlin developer làm nhiều nhất trong tuần đầu, và nó chạm vào gần đủ bảy cặp khái niệm.</p>
 
 <p>Bản Kotlin:</p>
 
-<pre data-lang="kotlin"><code>// Checkout.kt
-data class CartItem(val sku: String, val price: Long, val quantity: Int = 1)
+<pre data-lang="kotlin"><code>// DestinationRepository.kt
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
 
-sealed interface CheckoutResult {
-    data class Success(val orderId: String) : CheckoutResult
-    data class Failed(val reason: String) : CheckoutResult
+@Serializable
+data class Destination(
+    val ref: String,
+    val name: String,
+    val country: String,
+    val continent: String,
+)
+
+sealed interface Result&lt;out T&gt; {
+    data class Ok&lt;out T&gt;(val value: T) : Result&lt;T&gt;
+    data class Error(val error: Exception) : Result&lt;Nothing&gt;
 }
 
-fun totalOf(items: List&lt;CartItem&gt;, discount: Long = 0): Long =
-    items.sumOf { it.price * it.quantity } - discount
+interface DestinationRepository {
+    suspend fun getDestinations(): Result&lt;List&lt;Destination&gt;&gt;
+}
 
-fun checkout(items: List&lt;CartItem&gt;): CheckoutResult =
-    if (items.isEmpty()) CheckoutResult.Failed("Giỏ hàng trống")
-    else CheckoutResult.Success("ORD-\${items.size}-\${totalOf(items)}")
+class DestinationRepositoryLocal(private val json: String) : DestinationRepository {
+    private var cachedData: List&lt;Destination&gt;? = null
 
-fun messageOf(result: CheckoutResult): String = when (result) {
-    is CheckoutResult.Success -&gt; "Đặt hàng thành công: \${result.orderId}"
-    is CheckoutResult.Failed -&gt; "Không đặt được: \${result.reason}"
+    override suspend fun getDestinations(): Result&lt;List&lt;Destination&gt;&gt; =
+        try {
+            val destinations = cachedData
+                ?: Json.decodeFromString&lt;List&lt;Destination&gt;&gt;(json).also { cachedData = it }
+            Result.Ok(destinations)
+        } catch (e: SerializationException) {
+            Result.Error(e)
+        }
+}
+
+fun filterByContinent(destinations: List&lt;Destination&gt;, continent: String = "Europe") =
+    destinations.filter { it.continent == continent }
+
+fun messageOf(result: Result&lt;List&lt;Destination&gt;&gt;): String = when (result) {
+    is Result.Ok -&gt; "\${result.value.size} điểm đến: \${result.value.joinToString { it.name }}"
+    is Result.Error -&gt; "Không tải được điểm đến (\${result.error::class.simpleName})"
 }</code></pre>
 
 <p><strong>Luồng dịch:</strong> mỗi construct Kotlin được tra trong bảng ánh xạ, rồi xử lý theo nhóm của nó.</p>
 
 <ol>
-  <li><code>data class CartItem</code> thuộc nhóm ✗: viết class với field <code>final</code>, named parameter, tự viết <code>==</code> và <code>hashCode</code>.</li>
-  <li><code>sealed interface</code> + <code>data class</code> con: dùng <code>sealed class</code> và subclass trong cùng file (cùng library).</li>
-  <li>Tham số mặc định <code>discount</code> thành named parameter có default; <code>sumOf { it… }</code> thành <code>fold</code> với tham số lambda đặt tên.</li>
+  <li><code>data class Destination</code> thuộc nhóm ✗: viết class với field <code>final</code>, named parameter <code>required</code>, tự viết <code>==</code> và <code>hashCode</code>.</li>
+  <li><code>@Serializable</code> sinh serializer lúc biên dịch; Flutter không có reflection, nên <code>Destination.fromJson</code> là factory constructor viết tay (project thật sinh bằng <code>build_runner</code>).</li>
+  <li><code>sealed interface Result</code> + class con: dùng <code>sealed class</code> và subclass trong cùng file (cùng library), như <code>utils/result.dart</code> của compass_app.</li>
+  <li><code>interface</code> + <code>suspend fun</code> thành <code>abstract class</code> (class con <code>implements</code> nó) và hàm <code>async</code> trả <code>Future</code>; <code>catch (e: SerializationException)</code> thành <code>on FormatException catch (error)</code>.</li>
+  <li>Tham số mặc định <code>continent</code> thành named parameter có default; <code>filter { it… }</code> thành <code>where</code> với tham số lambda đặt tên, thêm <code>.toList()</code>.</li>
   <li><code>when</code> với <code>is</code> thành <code>switch</code> expression với object pattern; compiler vẫn kiểm tra đủ nhánh.</li>
-  <li>Kiểm tra false friend: list literal của Dart sửa được dù biến là <code>final</code>.</li>
+  <li>Kiểm tra false friend: list Dart mà repository trả về sửa được, và đó chính là cache của repository.</li>
   <li>Kiểm tra <code>==</code>: so theo giá trị nhờ bước (1); <code>identical</code> thay cho <code>===</code>.</li>
 </ol>
 
 <div class="mermaid">
 flowchart LR
-    A["data class CartItem"] --&gt;|"(1)"| A2["class + == / hashCode"]
-    B["sealed interface"] --&gt;|"(2)"| B2["sealed class, cùng library"]
-    C["discount: Long = 0, sumOf"] --&gt;|"(3)"| C2["named param, fold"]
-    D["when + is"] --&gt;|"(4)"| D2["switch expression + pattern"]
-    E["listOf (read-only)"] --&gt;|"(5)"| E2["list literal mutable"]
-    F["== và ==="] --&gt;|"(6)"| F2["== và identical"]
+    A["data class Destination"] --&gt;|"(1)"| A2["class + == / hashCode"]
+    B["@Serializable"] --&gt;|"(2)"| B2["factory fromJson viết tay"]
+    C["sealed interface Result"] --&gt;|"(3)"| C2["sealed class, cùng library"]
+    D["interface + suspend fun"] --&gt;|"(4)"| D2["abstract class + Future async"]
+    E["continent = Europe, filter"] --&gt;|"(5)"| E2["named param, where"]
+    F["when + is"] --&gt;|"(6)"| F2["switch expression + pattern"]
+    G["List (read-only)"] --&gt;|"(7)"| G2["list trả về vẫn sửa được"]
+    H["== và ==="] --&gt;|"(8)"| H2["== và identical"]
 </div>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// checkout.dart — bản Dart của đoạn Kotlin CartItem / CheckoutResult
-// (1) data class CartItem -&gt; class có ==/hashCode tự viết (Dart không có data class)
-class CartItem {
-  const CartItem({required this.sku, required this.price, this.quantity = 1});
+<pre data-lang="dart"><code>// destination_repository.dart — bản Dart của DestinationRepository.kt
+import 'dart:convert';
 
-  final String sku;
-  final int price; // Kotlin Long -&gt; Dart int (64-bit trên native)
-  final int quantity;
+// (1) data class -&gt; class: field final, named parameter required, ==/hashCode tự viết
+class Destination {
+  const Destination({
+    required this.ref,
+    required this.name,
+    required this.country,
+    required this.continent,
+  });
+
+  // (2) @Serializable -&gt; factory fromJson viết tay (Flutter không có reflection)
+  factory Destination.fromJson(Map&lt;String, Object?&gt; json) =&gt; Destination(
+    ref: json['ref'] as String,
+    name: json['name'] as String,
+    country: json['country'] as String,
+    continent: json['continent'] as String,
+  );
+
+  final String ref;
+  final String name;
+  final String country;
+  final String continent;
 
   @override
   bool operator ==(Object other) =&gt;
-      other is CartItem &amp;&amp;
-      other.sku == sku &amp;&amp;
-      other.price == price &amp;&amp;
-      other.quantity == quantity;
+      other is Destination &amp;&amp;
+      other.ref == ref &amp;&amp;
+      other.name == name &amp;&amp;
+      other.country == country &amp;&amp;
+      other.continent == continent;
 
   @override
-  int get hashCode =&gt; Object.hash(sku, price, quantity);
+  int get hashCode =&gt; Object.hash(ref, name, country, continent);
 }
 
-// (2) sealed interface + data class con -&gt; sealed class + subclass cùng library
-sealed class CheckoutResult {}
-
-class CheckoutSuccess extends CheckoutResult {
-  CheckoutSuccess(this.orderId);
-  final String orderId;
+// (3) sealed interface + data class con -&gt; sealed class + subclass cùng library
+sealed class Result&lt;T&gt; {
+  const Result();
 }
 
-class CheckoutFailed extends CheckoutResult {
-  CheckoutFailed(this.reason);
-  final String reason;
+final class Ok&lt;T&gt; extends Result&lt;T&gt; {
+  const Ok(this.value);
+  final T value;
 }
 
-// (3) Tham số mặc định Kotlin -&gt; named parameter có default; sumOf -&gt; fold
-int totalOf(List&lt;CartItem&gt; items, {int discount = 0}) =&gt;
-    items.fold(0, (sum, item) =&gt; sum + item.price * item.quantity) - discount;
+final class Error&lt;T&gt; extends Result&lt;T&gt; {
+  const Error(this.error);
+  final Exception error;
+}
 
-CheckoutResult checkout(List&lt;CartItem&gt; items) =&gt; items.isEmpty
-    ? CheckoutFailed('Giỏ hàng trống')
-    : CheckoutSuccess('ORD-\${items.length}-\${totalOf(items)}');
+// (4) interface + suspend fun -&gt; abstract class + hàm async trả Future
+abstract class DestinationRepository {
+  Future&lt;Result&lt;List&lt;Destination&gt;&gt;&gt; getDestinations();
+}
 
-// (4) when (r) { is ... } -&gt; switch expression, compiler kiểm tra đủ nhánh
-String messageOf(CheckoutResult result) =&gt; switch (result) {
-      CheckoutSuccess(:final orderId) =&gt; 'Đặt hàng thành công: $orderId',
-      CheckoutFailed(:final reason) =&gt; 'Không đặt được: $reason',
-    };
+class DestinationRepositoryLocal implements DestinationRepository {
+  DestinationRepositoryLocal(this._json);
 
-void main() {
-  final cart = [
-    const CartItem(sku: 'KB-01', price: 890_000),
-    const CartItem(sku: 'MS-02', price: 350_000, quantity: 2),
-  ];
+  final String _json;
+  List&lt;Destination&gt;? _cachedData;
 
-  // (5) Bẫy false friend: final chỉ khoá biến, list vẫn thêm được phần tử
-  cart.add(const CartItem(sku: 'PAD-03', price: 120_000));
+  @override
+  Future&lt;Result&lt;List&lt;Destination&gt;&gt;&gt; getDestinations() async {
+    try {
+      final destinations = _cachedData ??= (jsonDecode(_json) as List)
+          .cast&lt;Map&lt;String, Object?&gt;&gt;()
+          .map(Destination.fromJson)
+          .toList();
+      return Ok(destinations);
+    } on FormatException catch (error) {
+      // catch (e: SerializationException) -&gt; on FormatException catch (error)
+      return Error(error);
+    }
+  }
+}
 
-  print(totalOf(cart, discount: 100_000));
-  print(messageOf(checkout(cart)));
-  print(messageOf(checkout([])));
+// (5) Tham số mặc định Kotlin -&gt; named parameter có default; filter { it } -&gt; where
+List&lt;Destination&gt; filterByContinent(
+  List&lt;Destination&gt; destinations, {
+  String continent = 'Europe',
+}) =&gt; destinations
+    .where((destination) =&gt; destination.continent == continent)
+    .toList();
 
-  // (6) == so theo giá trị nhờ operator == ở bước (1); identical so reference như ===
-  final sameItem = CartItem(sku: 'KB-01', price: 890_000);
-  print('\${sameItem == cart.first} \${identical(sameItem, cart.first)}');
+// (6) when (result) { is ... } -&gt; switch expression, compiler kiểm tra đủ nhánh
+String messageOf(Result&lt;List&lt;Destination&gt;&gt; result) =&gt; switch (result) {
+  Ok(:final value) =&gt;
+    '\${value.length} điểm đến: '
+        '\${value.map((destination) =&gt; destination.name).join(', ')}',
+  Error(:final error) =&gt; 'Không tải được điểm đến (\${error.runtimeType})',
+};
+
+// Rút gọn từ assets/destinations.json của compass_app (bản gốc có thêm knownFor, tags, imageUrl)
+const destinationsJson = '''
+[
+  {"ref": "alaska", "name": "Alaska", "country": "United States", "continent": "North America"},
+  {"ref": "amalfi-coast", "name": "Amalfi Coast", "country": "Italy", "continent": "Europe"},
+  {"ref": "angkor-wat", "name": "Angkor Wat", "country": "Cambodia", "continent": "Asia"},
+  {"ref": "azores", "name": "Azores", "country": "Portugal", "continent": "Europe"},
+  {"ref": "bali", "name": "Bali", "country": "Indonesia", "continent": "Asia"}
+]
+''';
+
+Future&lt;void&gt; main() async {
+  final DestinationRepository repository = DestinationRepositoryLocal(
+    destinationsJson,
+  );
+
+  // (4) await thay cho lời gọi suspend fun trong coroutine
+  final result = await repository.getDestinations();
+  print(messageOf(result));
+  print(
+    messageOf(
+      await DestinationRepositoryLocal('[{"ref": "alaska"').getDestinations(),
+    ),
+  );
+
+  if (result is Ok&lt;List&lt;Destination&gt;&gt;) {
+    final all = result.value; // type promotion, tương tự smart cast
+
+    // (5) Bỏ named argument thì dùng giá trị mặc định 'Europe'
+    print(
+      filterByContinent(all).map((destination) =&gt; destination.name).toList(),
+    );
+    print(filterByContinent(all, continent: 'Asia').length);
+
+    // (7) Bẫy false friend: list trả về vẫn sửa được, và đây chính là cache của repository
+    all.removeWhere((destination) =&gt; destination.continent != 'Europe');
+    print(messageOf(await repository.getDestinations()));
+
+    // (8) == so theo giá trị nhờ operator == ở bước (1); identical so reference như ===
+    const amalfi = Destination(
+      ref: 'amalfi-coast',
+      name: 'Amalfi Coast',
+      country: 'Italy',
+      continent: 'Europe',
+    );
+    print('\${amalfi == all.first} \${identical(amalfi, all.first)}');
+  }
 }</code></pre>
 
-<p><strong>Kết quả</strong> (<code>dart run checkout.dart</code>, Dart 3.12, <code>dart analyze</code> không báo lỗi):</p>
+<p><strong>Kết quả</strong> (<code>dart run destination_repository.dart</code>, Dart 3.12, <code>dart analyze</code> không báo lỗi):</p>
 
-<pre data-lang="text"><code>1610000
-Đặt hàng thành công: ORD-3-1710000
-Không đặt được: Giỏ hàng trống
+<pre data-lang="text"><code>5 điểm đến: Alaska, Amalfi Coast, Angkor Wat, Azores, Bali
+Không tải được điểm đến (FormatException)
+[Amalfi Coast, Azores]
+2
+2 điểm đến: Amalfi Coast, Azores
 true false</code></pre>
 
-<p>Dòng 4 xác nhận <code>==</code> tự viết hoạt động; bỏ <code>operator ==</code> và <code>hashCode</code> ở bước (1) thì dòng này thành <code>false false</code>. Thêm một subclass thứ ba cho <code>CheckoutResult</code> mà không sửa <code>messageOf</code> thì <code>dart analyze</code> báo <code>non_exhaustive_switch_expression</code>, giống <code>when</code> của Kotlin báo thiếu nhánh. Dấu <code>_</code> trong <code>890_000</code> là digit separator (Dart 3.6), giống Kotlin. Trong project thật, model nhiều field thường dùng Freezed để sinh <code>==</code>, <code>hashCode</code>, <code>copyWith</code> (<a href="classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5</a>).</p>
-
-<h3>Dịch ViewModel và parse JSON</h3>
-
-<p>Hai việc dịch hay gặp tiếp theo không dịch từng dòng được, chỉ cần biết hướng:</p>
-
 <ul>
-  <li><strong>ViewModel dùng <code>MutableStateFlow</code> + <code>viewModelScope.launch</code></strong> thường thành class kế thừa <code>ChangeNotifier</code> (hoặc giữ <code>ValueNotifier</code>) với <code>Future&lt;void&gt; load() async</code> gọi <code>notifyListeners()</code>. Không có <code>viewModelScope</code> tự hủy việc đang chạy, nên phải kiểm tra object còn được dùng trước khi cập nhật state. Học ở 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài).</li>
-  <li><strong>Parse JSON bằng Gson/Moshi reflection</strong> thành <code>factory Product.fromJson(Map&lt;String, dynamic&gt; json)</code> viết tay hoặc <code>json_serializable</code> sinh bằng <code>build_runner</code>; JSON lớn thì parse trong <code>Isolate.run</code> (<a href="../async/isolates.md" target="_blank" rel="noopener">1.3.3</a>). Học ở 5.1.2 JSON Serialization and Codegen (chưa có bài).</li>
+  <li>Dòng 2: JSON hỏng thành một <code>Error</code> để UI xử lý bằng <code>switch</code>, không phải exception bay thẳng lên UI; compass_app bọc mọi kết quả của repository trong <code>Result</code> vì lý do này.</li>
+  <li>Dòng 5: <code>removeWhere</code> trong <code>main</code> xoá luôn dữ liệu trong cache, vì <code>all</code> và <code>_cachedData</code> là cùng một list. Bản Kotlin không biên dịch được dòng này vì <code>List</code> chỉ có thao tác đọc. Muốn chặn thì repository trả <code>List.unmodifiable(...)</code> (<a href="collections_functional.md" target="_blank" rel="noopener">1.2.4</a>).</li>
+  <li>Dòng 6 xác nhận <code>==</code> tự viết hoạt động; bỏ <code>operator ==</code> và <code>hashCode</code> ở bước (1) thì dòng này thành <code>false false</code>.</li>
+  <li>Thêm một subclass thứ ba cho <code>Result</code> mà không sửa <code>messageOf</code> thì <code>dart analyze</code> báo <code>non_exhaustive_switch_expression</code>, giống <code>when</code> của Kotlin báo thiếu nhánh.</li>
 </ul>
+
+<p>Subclass tên <code>Error</code> (giống compass_app) che class <code>Error</code> của <code>dart:core</code> trong file này, vì khai báo trong library được ưu tiên hơn tên import. compass_app không viết <code>==</code>, <code>hashCode</code>, <code>fromJson</code> tay như bước (1)–(2) mà khai báo <code>Destination</code> bằng Freezed và <code>json_serializable</code>, để <code>build_runner</code> sinh các hàm đó (<a href="classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5</a>; JSON codegen học ở 5.1.2 JSON Serialization and Codegen (chưa có bài)). JSON lớn thì parse trong <code>Isolate.run</code> thay vì trên main isolate (<a href="../async/isolates.md" target="_blank" rel="noopener">1.3.3</a>).</p>
+
+<p>Chuyển thể từ <code>compass_app/app/lib/utils/result.dart</code>, <code>data/repositories/destination/</code> và <code>domain/models/destination/destination.dart</code> trong flutter/samples. <code>DestinationRepositoryLocal</code> ở đây gộp hai bản của sample: đọc JSON như bản local (bản gốc đọc asset qua <code>LocalDataService</code> và bắt <code>on Exception</code>), giữ cache <code>_cachedData</code> như <code>DestinationRepositoryRemote</code>. <code>Result</code> của sample tạo bằng <code>Result.ok(...)</code> / <code>Result.error(...)</code> (constructor của <code>Ok</code>, <code>Error</code> là private); ví dụ dùng constructor public cho ngắn.</p>
+
+<h3>Dịch ViewModel dùng Command của compass_app</h3>
+
+<p><strong>Bài toán:</strong> <code>ResultsViewModel</code> của compass_app tải danh sách điểm đến khi mở màn hình, hiện loading trong lúc tải và bỏ qua lần bấm tải lại khi đang chạy. Bản Kotlin quen thuộc là <code>@HiltViewModel</code> với <code>MutableStateFlow</code> + <code>viewModelScope.launch</code>. Phần này không dịch từng dòng được, vì Flutter không có lớp <code>ViewModel</code> của Jetpack và Dart không có <code>viewModelScope</code>; chỉ cần biết mỗi vai trò chuyển sang đâu:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Vai trò</th>
+      <th style="padding:8px 12px;text-align:left;">Kotlin (Jetpack)</th>
+      <th style="padding:8px 12px;text-align:left;">Dart (compass_app)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Giữ state, báo UI</td>
+      <td style="padding:8px 12px;"><code>MutableStateFlow</code> + <code>asStateFlow()</code></td>
+      <td style="padding:8px 12px;">field private + getter trong class kế thừa <code>ChangeNotifier</code>, đổi xong gọi <code>notifyListeners()</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Chạy khi mở màn hình</td>
+      <td style="padding:8px 12px;"><code>init { search() }</code></td>
+      <td style="padding:8px 12px;">constructor: <code>search = Command0(_search)..execute()</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Cờ loading, chặn bấm hai lần</td>
+      <td style="padding:8px 12px;"><code>running</code> trong <code>UiState</code>, tự kiểm tra</td>
+      <td style="padding:8px 12px;">class <code>Command</code> (<code>utils/command.dart</code>) giữ <code>running</code>, <code>error</code>, <code>completed</code>; đang chạy thì <code>execute()</code> bỏ qua</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Gọi việc bất đồng bộ</td>
+      <td style="padding:8px 12px;"><code>viewModelScope.launch</code> + <code>suspend fun</code></td>
+      <td style="padding:8px 12px;">hàm <code>async</code> + <code>await</code>, không cần scope hay dispatcher</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Inject dependency</td>
+      <td style="padding:8px 12px;"><code>@HiltViewModel</code> + <code>@Inject constructor</code></td>
+      <td style="padding:8px 12px;">tham số constructor; app tự truyền repository vào</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Hủy khi màn hình đóng</td>
+      <td style="padding:8px 12px;"><code>viewModelScope</code> tự hủy coroutine</td>
+      <td style="padding:8px 12px;">không có: <code>Future</code> vẫn chạy tới cuối sau <code>dispose()</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<pre data-lang="dart"><code>// results_viewmodel.dart — rút gọn từ compass_app (bỏ phần đọc bộ lọc lịch trình)
+import 'package:flutter/foundation.dart'; // ChangeNotifier
+
+class ResultsViewModel extends ChangeNotifier {
+  ResultsViewModel({required DestinationRepository destinationRepository})
+    : _destinationRepository = destinationRepository {
+    search = Command0(_search)..execute(); // thay cho init { search() }
+  }
+
+  final DestinationRepository _destinationRepository;
+
+  List&lt;Destination&gt; _destinations = []; // thay cho MutableStateFlow
+  List&lt;Destination&gt; get destinations =&gt; _destinations;
+
+  late final Command0&lt;void&gt; search; // running / error / completed nằm ở đây
+
+  Future&lt;Result&lt;void&gt;&gt; _search() async {
+    final result = await _destinationRepository.getDestinations(); // thay cho viewModelScope.launch
+    if (result is Ok&lt;List&lt;Destination&gt;&gt;) {
+      _destinations = result.value;
+    }
+    notifyListeners(); // thay cho _uiState.update
+    return result;
+  }
+}</code></pre>
+
+<p>Dòng cuối của bảng là chỗ dễ dính bug nhất: <code>dispose()</code> ViewModel khi <code>_search</code> còn chờ repository thì <code>notifyListeners()</code> sau đó vẫn chạy và báo lỗi ở debug, nên phải kiểm tra object còn được dùng trước khi cập nhật state. Cơ chế <code>ChangeNotifier</code> học ở 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài); Command pattern và cách truyền dependency học ở 8.2.3 Design Patterns in Flutter và 8.2.2 Dependency Injection (chưa có bài).</p>
+
+<p>Chuyển thể từ <code>compass_app/app/lib/ui/results/view_models/results_viewmodel.dart</code> và <code>compass_app/app/lib/utils/command.dart</code> trong flutter/samples.</p>
 
 <h2>Khi nào nên và không nên dùng</h2>
 
@@ -1407,13 +1592,13 @@ true false</code></pre>
 
 <h3>1. Tin <code>final</code> là bất biến</h3>
 
-<p><code>final cart = [...]</code> vẫn <code>add</code>, <code>remove</code>, <code>sort</code> được. Muốn không sửa được thì dùng <code>const [...]</code> hoặc <code>List.unmodifiable(...)</code>. Xem <a href="collections_functional.md" target="_blank" rel="noopener">1.2.4</a>.</p>
+<p><code>final destinations = [...]</code> vẫn <code>add</code>, <code>remove</code>, <code>sort</code> được. Muốn không sửa được thì dùng <code>const [...]</code> hoặc <code>List.unmodifiable(...)</code>. Xem <a href="collections_functional.md" target="_blank" rel="noopener">1.2.4</a>.</p>
 
 <h3>2. Quên <code>required</code> ở named parameter</h3>
 
-<pre data-lang="dart"><code>void sendInvoice({String? email, bool includePdf = false}) {}
+<pre data-lang="dart"><code>void sendFeedback({String? email, bool attachLogs = false}) {}
 
-void main() =&gt; sendInvoice(includePdf: true); // biên dịch được: email bị bỏ qua, nhận null</code></pre>
+void main() =&gt; sendFeedback(attachLogs: true); // biên dịch được: email bị bỏ qua, nhận null</code></pre>
 
 <p>Kotlin buộc truyền tham số không có default; Dart coi named parameter là tuỳ chọn trừ khi có <code>required</code>. Xem <a href="functions_operators.md" target="_blank" rel="noopener">1.2.2</a>.</p>
 
@@ -1423,7 +1608,7 @@ void main() =&gt; sendInvoice(includePdf: true); // biên dịch được: email
 
 <h3>4. Mong smart cast trên field</h3>
 
-<p><code>if (order.note != null) print(order.note.length);</code> không biên dịch được khi <code>note</code> là field public, vì getter có thể trả giá trị khác ở lần đọc thứ hai. Gán ra biến local trước. Xem <a href="variables_and_types.md" target="_blank" rel="noopener">1.2.1</a>.</p>
+<p><code>if (user.nickname != null) print(user.nickname.length);</code> không biên dịch được khi <code>nickname</code> là field public, vì getter có thể trả giá trị khác ở lần đọc thứ hai. Gán ra biến local trước. Xem <a href="variables_and_types.md" target="_blank" rel="noopener">1.2.1</a>.</p>
 
 <h3>5. Chạy tính toán nặng trên main isolate</h3>
 
@@ -1450,7 +1635,7 @@ final apiBaseUrl = 'https://staging.example.com';</code></pre>
 
 <h3>10. Dùng <code>it</code> và trailing lambda theo thói quen</h3>
 
-<p><code>items.map { it.price }</code> không phải cú pháp Dart; viết <code>items.map((item) =&gt; item.price)</code> hoặc tear-off. Xem <a href="functions_operators.md" target="_blank" rel="noopener">1.2.2</a>.</p>
+<p><code>destinations.map { it.name }</code> không phải cú pháp Dart; viết <code>destinations.map((destination) =&gt; destination.name)</code> hoặc tear-off. Xem <a href="functions_operators.md" target="_blank" rel="noopener">1.2.2</a>.</p>
 
 <h2>Lịch sử phát triển</h2>
 
@@ -1502,6 +1687,8 @@ final apiBaseUrl = 'https://staging.example.com';</code></pre>
 <h2>Tham khảo</h2>
 
 <ul>
+  <li><a href="https://github.com/flutter/samples/tree/main/compass_app" target="_blank" rel="noopener">flutter/samples <code>compass_app</code></a>: <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/utils/result.dart" target="_blank" rel="noopener"><code>utils/result.dart</code></a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/utils/command.dart" target="_blank" rel="noopener"><code>utils/command.dart</code></a>, <a href="https://github.com/flutter/samples/tree/main/compass_app/app/lib/data/repositories/destination" target="_blank" rel="noopener"><code>data/repositories/destination/</code></a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/domain/models/destination/destination.dart" target="_blank" rel="noopener"><code>domain/models/destination/destination.dart</code></a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/results/view_models/results_viewmodel.dart" target="_blank" rel="noopener"><code>ui/results/view_models/results_viewmodel.dart</code></a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/assets/destinations.json" target="_blank" rel="noopener"><code>assets/destinations.json</code></a></li>
+  <li><a href="https://docs.flutter.dev/app-architecture/case-study" target="_blank" rel="noopener">Flutter app architecture case study (compass_app)</a>, <a href="https://docs.flutter.dev/app-architecture/design-patterns/command" target="_blank" rel="noopener">Command pattern</a>, <a href="https://docs.flutter.dev/app-architecture/design-patterns/result" target="_blank" rel="noopener">Result pattern</a></li>
   <li><a href="https://dart.dev/overview" target="_blank" rel="noopener">Dart overview: platform, JIT và AOT, runtime</a></li>
   <li><a href="https://dart.dev/libraries" target="_blank" rel="noopener">Dart libraries: nền tảng hỗ trợ <code>dart:mirrors</code></a></li>
   <li><a href="https://dart.dev/language/concurrency" target="_blank" rel="noopener">Concurrency in Dart</a></li>
@@ -1537,7 +1724,7 @@ final apiBaseUrl = 'https://staging.example.com';</code></pre>
       'Nhận diện được các bẫy của kiểu built-in như int trên native và web, độ chính xác của double, String.length theo UTF-16 và việc bool không có truthy/falsy.'
     ],
     knowledgeGap: 'Không nắm hệ thống kiểu của Dart, Kotlin developer thường dùng dynamic để "cho nhanh" khi đọc JSON, rải toán tử ! để tắt lỗi nullable, nhầm final với bất biến, và tin rằng generics bị xoá như trên JVM. Hệ quả là lỗi kiểu bị đẩy từ compile-time sang runtime: NoSuchMethodError, "Null check operator used on a null value" hay TypeError xuất hiện trên máy người dùng thay vì bị analyzer chặn từ lúc viết code.',
-    updatedAt: '2026-11-17',
+    updatedAt: '2026-11-21',
     readTime: '22 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -1552,8 +1739,8 @@ final apiBaseUrl = 'https://staging.example.com';</code></pre>
 
 <p>Dart, ngôn ngữ của Flutter, giải quyết bằng <strong>khai báo thể hiện vòng đời của giá trị</strong> (<code>var</code>, <code>final</code>, <code>const</code>, <code>late</code>), <strong>type system tĩnh và sound</strong> kèm type inference, và <strong>sound null safety</strong>. Nếu chỉ học cú pháp mà không hiểu cơ chế, lỗi vẫn lọt qua đúng những chỗ ngôn ngữ cho phép "thoát": <code>dynamic</code>, toán tử <code>!</code>, phép ép kiểu <code>as</code>, và <code>late</code>.</p>
 
-<pre data-lang="dart"><code>dynamic body = {'price': '450000'};  // API trả price dạng String
-int price = body['price'];           // compile được, nhưng TypeError khi chạy</code></pre>
+<pre data-lang="dart"><code>dynamic body = {'guests': '2'};  // API trả số khách dạng String
+int guests = body['guests'];     // compile được, nhưng TypeError khi chạy</code></pre>
 
 <h2>Sau khi học xong</h2>
 
@@ -1698,7 +1885,7 @@ var items = [];     // không có context: List&lt;dynamic&gt;, không phải Li
 }
 
 void main() {
-  final tags = &lt;String&gt;['sale', 'new'];
+  final tags = &lt;String&gt;['Beach', 'Romantic'];
   addPlaceholder(tags);   // compile được, nhưng TypeError:
                           // type 'int' is not a subtype of type 'String' of 'value'
 }</code></pre>
@@ -1783,18 +1970,18 @@ flowchart TD
 </table>
 
 <pre data-lang="dart"><code>void main() {
-  int quantity = 3;
-  double weightKg = 2;                    // literal int được đổi thành 2.0 (từ Dart 2.1)
-  num anyNumber = quantity;               // num là supertype của int và double
+  int retries = 3;
+  double delaySeconds = 2;                // literal int được đổi thành 2.0 (từ Dart 2.1)
+  num anyNumber = retries;                // num là supertype của int và double
   anyNumber = 1.5;
   const maxFileSize = 10_000_000;         // digit separator (Dart 3.6)
 
-  print(weightKg);                        // 2.0
+  print(delaySeconds);                    // 2.0
   print(int.parse('42') + 1);             // 43
   print(int.tryParse('4x2'));             // null thay vì ném FormatException
   print(0.1 + 0.2);                       // 0.30000000000000004
   print(9223372036854775807 + 1);         // tràn số trên native: quay về số âm
-  print(quantity.toDouble() * weightKg);  // đổi kiểu phải gọi tường minh
+  print(retries.toDouble() * delaySeconds); // đổi kiểu phải gọi tường minh
   print('$anyNumber $maxFileSize');
 }</code></pre>
 
@@ -1808,7 +1995,7 @@ null
 6.0
 1.5 10000000</code></pre>
 
-<p>Literal <code>2</code> đổi được thành <code>double</code> vì compiler biết context type; nhưng <strong>biến</strong> <code>int</code> thì không tự đổi: <code>double d = quantity;</code> là lỗi compile, phải viết <code>quantity.toDouble()</code>. Dart không có chuyển kiểu số ngầm giữa các biến, giống Kotlin.</p>
+<p>Literal <code>2</code> đổi được thành <code>double</code> vì compiler biết context type; nhưng <strong>biến</strong> <code>int</code> thì không tự đổi: <code>double d = retries;</code> là lỗi compile, phải viết <code>retries.toDouble()</code>. Dart không có chuyển kiểu số ngầm giữa các biến, giống Kotlin.</p>
 
 <div class="callout callout-warn"><span class="callout-icon">⚠️</span><div class="callout-body">Đừng lưu tiền bằng <code>double</code>. Lưu số nguyên theo đơn vị nhỏ nhất (đồng, cent) bằng <code>int</code>, chỉ đổi sang chuỗi hiển thị ở UI.</div></div>
 
@@ -1816,35 +2003,37 @@ null
 
 <p><code>String</code> là chuỗi <strong>bất biến</strong> các UTF-16 code unit. Literal dùng nháy đơn hoặc nháy kép như nhau.</p>
 
-<pre data-lang="dart"><code>// order_message.dart
+<pre data-lang="dart"><code>// share_text.dart
 void main() {
-  final customer = 'Lan';
-  final total = 450000;
-  print('Xin chào $customer, tổng kèm ship: \${total + 30000}đ');
-  final sql = 'SELECT * FROM orders '
-      'WHERE status = "paid"';             // hai literal đứng cạnh nhau được nối lại
-  print(sql);
+  final traveler = 'Lan';
+  final nights = 3;
+  print('Xin chào $traveler, chuyến đi kéo dài \${nights + 1} ngày');
+  final shareText = 'Trip to Alaska, '
+      'activities: Dog Sledding Experience';   // hai literal đứng cạnh nhau được nối lại
+  print(shareText);
   print(r'C:\\Users\\lan\\$cache');           // raw string: không xử lý \\ và $
-  final receipt = '''
-Cảm ơn $customer
-Tổng: $total đ''';
-  print(receipt);
+  final summary = '''
+Cảm ơn $traveler
+Số đêm: $nights''';
+  print(summary);
   print('Lan' == 'L' + 'an');              // so sánh nội dung
   print('👍'.length);                      // 2: length đếm UTF-16 code unit
 }</code></pre>
 
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>Xin chào Lan, tổng kèm ship: 480000đ
-SELECT * FROM orders WHERE status = "paid"
+<pre data-lang="text"><code>Xin chào Lan, chuyến đi kéo dài 4 ngày
+Trip to Alaska, activities: Dog Sledding Experience
 C:\\Users\\lan\\$cache
 Cảm ơn Lan
-Tổng: 450000 đ
+Số đêm: 3
 true
 2</code></pre>
 
+<p>Cách nối literal đứng cạnh nhau là cách <code>BookingShareUseCase</code> của <code>compass_app</code> dựng đoạn text chia sẻ chuyến đi (<code>'Trip to ...'</code> nối với dòng ngày và danh sách hoạt động), giữ mỗi dòng của chuỗi dài trên một dòng code.</p>
+
 <ul>
-  <li><code>$customer</code> chèn một identifier; biểu thức phức tạp hơn phải bọc trong cặp ngoặc nhọn ngay sau <code>$</code>. Giá trị chèn vào được đổi sang chuỗi bằng <code>toString()</code>.</li>
+  <li><code>$traveler</code> chèn một identifier; biểu thức phức tạp hơn phải bọc trong cặp ngoặc nhọn ngay sau <code>$</code>. Giá trị chèn vào được đổi sang chuỗi bằng <code>toString()</code>.</li>
   <li><code>==</code> trên <code>String</code> so <strong>nội dung</strong>, không cần <code>equals</code> như Java.</li>
   <li><code>length</code> đếm code unit chứ không đếm ký tự người dùng thấy. Emoji, chữ có dấu tổ hợp chiếm nhiều code unit; đếm và cắt chuỗi theo ký tự hiển thị thì dùng package <code>characters</code> (Flutter export sẵn, dùng qua <code>text.characters</code>).</li>
   <li>Nối nhiều đoạn trong vòng lặp thì dùng <code>StringBuffer</code> thay vì <code>+</code> liên tục.</li>
@@ -1903,15 +2092,15 @@ nickname.length;         // lỗi compile: receiver có thể null</code></pre>
 
 <p>Cascade null-aware <code>?..</code> thuộc cú pháp cascade, được học ở <a href="functions_operators.md" target="_blank" rel="noopener">1.2.2 Functions and Operators</a>; null-aware spread <code>...?</code> và null-aware element thuộc collection literal ở <a href="collections_functional.md" target="_blank" rel="noopener">1.2.4 Collections and Functional APIs</a>.</p>
 
-<p><strong>Null-shorting</strong>: khi <code>?.</code> gặp null, <strong>cả chuỗi phía sau</strong> dừng lại, nên <code>customer?.address.city.length</code> chỉ cần một <code>?.</code> nếu <code>address</code> và <code>city</code> là non-nullable.</p>
+<p><strong>Null-shorting</strong>: khi <code>?.</code> gặp null, <strong>cả chuỗi phía sau</strong> dừng lại, nên <code>user?.address.city.length</code> chỉ cần một <code>?.</code> nếu <code>address</code> và <code>city</code> là non-nullable.</p>
 
 <pre data-lang="dart"><code>class Address {
   Address(this.city);
   final String city;
 }
 
-class Customer {
-  Customer({this.address, this.tags});
+class User {
+  User({this.address, this.tags});
   final Address? address;
   final List&lt;String&gt;? tags;
 }
@@ -1926,11 +2115,11 @@ String readToken() {
   return 'token-123';
 }
 
-Customer? findCustomer(String id) =&gt; id == 'c1' ? Customer(address: Address('Huế')) : null;
+User? findUser(String id) =&gt; id == 'u1' ? User(address: Address('Huế')) : null;
 
 void main() {
-  final found = findCustomer('c1');
-  final missing = findCustomer('c9');
+  final found = findUser('u1');
+  final missing = findUser('u9');
 
   print(found?.address?.city);         // ?. : receiver null thì trả null, không gọi tiếp
   print(missing?.address?.city.length); // null-shorting: missing null thì cả chuỗi dừng, .length không chạy
@@ -1956,7 +2145,7 @@ token-123
 token-123
 Huế</code></pre>
 
-<p>Class trong ví dụ chỉ ở mức tối thiểu (học đầy đủ ở <a href="classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5</a>); toán tử điều kiện <code>cond ? a : b</code> trong <code>findCustomer</code> thuộc <a href="functions_operators.md" target="_blank" rel="noopener">1.2.2</a>.</p>
+<p>Class trong ví dụ chỉ ở mức tối thiểu (học đầy đủ ở <a href="classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5</a>); toán tử điều kiện <code>cond ? a : b</code> trong <code>findUser</code> thuộc <a href="functions_operators.md" target="_blank" rel="noopener">1.2.2</a>.</p>
 
 <h3>Flow analysis và type promotion</h3>
 
@@ -2135,13 +2324,13 @@ LateInitializationError: Field 'selectedCode' has not been initialized.
 <ul>
   <li><strong>Type parameter</strong>: khai báo <code>class Page&lt;T&gt;</code>, hàm <code>T first&lt;T&gt;(List&lt;T&gt; items)</code>. Khi gọi, Dart thường suy ra <code>T</code> từ đối số.</li>
   <li><strong>Bound</strong>: <code>T extends num</code> giới hạn <code>T</code> phải là kiểu con của <code>num</code>, nhờ đó trong thân hàm dùng được <code>+</code>, <code>toDouble()</code>. Không ghi bound thì bound là <code>Object?</code>, nghĩa là <code>T</code> có thể là kiểu nullable.</li>
-  <li><strong>Reified</strong>: khác JVM (Java và Kotlin xoá type argument lúc chạy, Kotlin phải dùng <code>inline</code> + <code>reified</code> mới hỏi được), Dart <strong>giữ type argument ở runtime</strong>. <code>items is List&lt;Product&gt;</code> hoạt động thật, và <code>runtimeType</code> của một <code>Page&lt;Product&gt;</code> in ra đúng <code>Page&lt;Product&gt;</code>.</li>
+  <li><strong>Reified</strong>: khác JVM (Java và Kotlin xoá type argument lúc chạy, Kotlin phải dùng <code>inline</code> + <code>reified</code> mới hỏi được), Dart <strong>giữ type argument ở runtime</strong>. <code>items is List&lt;Destination&gt;</code> hoạt động thật, và <code>runtimeType</code> của một <code>Page&lt;Destination&gt;</code> in ra đúng <code>Page&lt;Destination&gt;</code>.</li>
   <li><strong>Raw type</strong>: viết <code>List</code> không có type argument thì Dart điền bound đã khai báo của type parameter, hoặc <code>dynamic</code> nếu không khai báo bound, nên <code>List</code> thành <code>List&lt;dynamic&gt;</code>. Luôn ghi type argument hoặc để inference làm.</li>
 </ul>
 
 <h4>Ví dụ: response phân trang dùng chung cho mọi loại item</h4>
 
-<p><strong>Bài toán:</strong> nhiều API trả về danh sách có phân trang (sản phẩm, từ khoá gợi ý, đơn hàng). Thay vì viết một class cho mỗi loại, dùng một <code>Page&lt;T&gt;</code>; thêm một hàm tính trung bình dùng được cho cả list <code>int</code> và <code>double</code>.</p>
+<p><strong>Bài toán:</strong> một app du lịch gọi nhiều API trả về danh sách có phân trang (điểm đến, hoạt động, từ khoá gợi ý). Thay vì viết một class cho mỗi loại, dùng một <code>Page&lt;T&gt;</code>; thêm một hàm tính trung bình dùng được cho cả list <code>int</code> và <code>double</code> (vd điểm đánh giá).</p>
 
 <pre data-lang="dart"><code>// page.dart
 class Page&lt;T&gt; {
@@ -2151,8 +2340,8 @@ class Page&lt;T&gt; {
   bool get hasMore =&gt; nextCursor != null;
 }
 
-class Product {
-  Product(this.name);
+class Destination {
+  Destination(this.name);
   final String name;
 }
 
@@ -2166,14 +2355,14 @@ double average&lt;T extends num&gt;(List&lt;T&gt; values) {
 }
 
 void main() {
-  final products = Page([Product('Tai nghe'), Product('Sạc nhanh')], nextCursor: 'c2');
-  final keywords = Page(['tai nghe', 'ốp lưng']);  // suy ra Page&lt;String&gt;
+  final destinations = Page([Destination('Alaska'), Destination('Kyoto')], nextCursor: 'c2');
+  final suggestions = Page(['alaska', 'amalfi coast']); // suy ra Page&lt;String&gt;
 
-  print(products.runtimeType);                     // Page&lt;Product&gt;
-  print('\${products.hasMore} \${keywords.hasMore}');
+  print(destinations.runtimeType);                 // Page&lt;Destination&gt;
+  print('\${destinations.hasMore} \${suggestions.hasMore}');
 
-  final Object data = products.items;              // chỉ còn biết là Object
-  print(data is List&lt;Product&gt;);                    // type argument còn ở runtime
+  final Object data = destinations.items;          // chỉ còn biết là Object
+  print(data is List&lt;Destination&gt;);                // type argument còn ở runtime
   print(data is List&lt;String&gt;);
 
   print(average(&lt;int&gt;[5, 4, 4]));                  // T = int
@@ -2183,7 +2372,7 @@ void main() {
 
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>Page&lt;Product&gt;
+<pre data-lang="text"><code>Page&lt;Destination&gt;
 true false
 true
 false
@@ -2197,7 +2386,7 @@ false
 <p><strong>Record</strong> (từ Dart 3.0) là một giá trị gộp nhiều field, <strong>bất biến</strong>, <strong>ẩn danh</strong> (không cần khai báo class) và có kiểu theo <strong>hình dạng</strong> (shape) của nó.</p>
 
 <ul>
-  <li>Field positional: kiểu <code>(String, int)</code>, giá trị <code>('Bán chạy', 120)</code>, đọc bằng <code>$1</code>, <code>$2</code>.</li>
+  <li>Field positional: kiểu <code>(String, int)</code>, giá trị <code>('Europe', 39)</code>, đọc bằng <code>$1</code>, <code>$2</code>.</li>
   <li>Field named: kiểu <code>({double lat, double lng})</code>, giá trị <code>(lat: 10.7, lng: 106.7)</code>, đọc bằng <code>.lat</code>, <code>.lng</code>.</li>
   <li>Hai kiểu record giống nhau khi cùng số field positional với cùng kiểu theo thứ tự, và cùng tập field named. <code>(int, String)</code> khác <code>(String, int)</code>; <code>({int a})</code> khác <code>({int b})</code>.</li>
   <li><strong>Equality theo cấu trúc</strong>: hai record bằng nhau (<code>==</code>) khi cùng shape và từng field bằng nhau; <code>hashCode</code> nhất quán theo đó, nên record dùng được làm key của <code>Map</code> hay phần tử <code>Set</code>.</li>
@@ -2207,9 +2396,9 @@ false
 
 <p>Record thay cho <code>Pair</code>/<code>Triple</code> của Kotlin, có thêm field named. Khi cần method, validation hay một tên kiểu trong domain thì dùng class (<a href="classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5</a>). Tách record ra từng biến (<code>final (lat, lng) = ...</code>) là <strong>destructuring</strong>, học ở <a href="control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Patterns</a>.</p>
 
-<h4>Ví dụ: đọc toạ độ cửa hàng từ link chia sẻ</h4>
+<h4>Ví dụ: đọc toạ độ từ link chia sẻ vị trí</h4>
 
-<p><strong>Bài toán:</strong> link chia sẻ vị trí chứa chuỗi <code>"10.7769, 106.7009"</code>. Hàm cần trả về hai số cùng lúc, hoặc null nếu chuỗi sai định dạng; tạo class <code>LatLng</code> riêng chỉ cho một hàm parse là thừa.</p>
+<p><strong>Bài toán:</strong> link chia sẻ vị trí chứa chuỗi <code>"16.4637, 107.5909"</code>. Hàm cần trả về hai số cùng lúc, hoặc null nếu chuỗi sai định dạng; tạo class <code>LatLng</code> riêng chỉ cho một hàm parse là thừa.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
@@ -2233,7 +2422,7 @@ flowchart TD
 
 <pre data-lang="dart"><code>// location_link.dart
 ({double lat, double lng})? parseLatLng(String raw) {
-  final parts = raw.split(',');                       // (1) tách "10.77,106.70"
+  final parts = raw.split(',');                       // (1) tách "16.46,107.59"
   if (parts.length != 2) return null;                 // (2) sai định dạng
   final lat = double.tryParse(parts[0].trim());       // (3) double? : null nếu không phải số
   final lng = double.tryParse(parts[1].trim());
@@ -2242,35 +2431,35 @@ flowchart TD
 }
 
 void main() {
-  final shop = parseLatLng('10.7769, 106.7009');
-  final shared = parseLatLng('10.7769,106.7009');
+  final place = parseLatLng('16.4637, 107.5909');
+  final shared = parseLatLng('16.4637,107.5909');
 
-  print(shop);                       // in cả record
-  print(shop?.lat);                  // đọc field tên qua ?. vì kiểu là record?
-  print(shop == shared);             // so theo giá trị từng field
-  print(parseLatLng('Quận 1'));      // null
-  print(parseLatLng('10.7,abc'));    // null
+  print(place);                      // in cả record
+  print(place?.lat);                 // đọc field tên qua ?. vì kiểu là record?
+  print(place == shared);            // so theo giá trị từng field
+  print(parseLatLng('Huế'));         // null
+  print(parseLatLng('16.4,abc'));    // null
 
-  final (String, int) badge = ('Bán chạy', 120);      // record positional
-  print('\${badge.$1}: \${badge.$2} đơn');
+  final (String, int) continent = ('Europe', 39);     // record positional
+  print('\${continent.$1}: \${continent.$2} điểm đến');
 }</code></pre>
 
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>(lat: 10.7769, lng: 106.7009)
-10.7769
+<pre data-lang="text"><code>(lat: 16.4637, lng: 107.5909)
+16.4637
 true
 null
 null
-Bán chạy: 120 đơn</code></pre>
+Europe: 39 điểm đến</code></pre>
 
-<p><code>shop == shared</code> là <code>true</code> dù hai record được tạo từ hai chuỗi khác nhau: record so theo giá trị từng field.</p>
+<p><code>place == shared</code> là <code>true</code> dù hai record được tạo từ hai chuỗi khác nhau: record so theo giá trị từng field.</p>
 
 <h2>Ví dụ thực tế</h2>
 
 <h3>Đọc JSON từ API mà không để dynamic lan ra</h3>
 
-<p><strong>Bài toán:</strong> <code>jsonDecode</code> (thư viện <code>dart:convert</code>) trả về <code>dynamic</code>. Nếu gán thẳng <code>json['price']</code> vào <code>int</code>, API đổi kiểu một field là app crash. Cần đọc response thành object có kiểu: field bắt buộc sai kiểu thì trả null có kiểm soát, field tuỳ chọn thì nullable.</p>
+<p><strong>Bài toán:</strong> <code>jsonDecode</code> (thư viện <code>dart:convert</code>) trả về <code>dynamic</code>. Nếu gán thẳng <code>json['name']</code> vào <code>String</code>, server đổi kiểu một field là app crash. Cần đọc response thành object có kiểu: field bắt buộc sai kiểu thì trả null có kiểm soát, field tuỳ chọn thì nullable. Ví dụ dưới đọc một điểm đến (destination) theo định dạng của file <code>assets/destinations.json</code> trong <code>compass_app</code>: mỗi phần tử có các field <code>ref</code>, <code>name</code>, <code>country</code>, <code>continent</code>, <code>knownFor</code>, <code>tags</code>, <code>imageUrl</code>; ví dụ chỉ giữ bốn field, dạng <code>{"ref": "alaska", "name": "Alaska", "continent": "North America", "knownFor": "..."}</code>.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
@@ -2279,67 +2468,71 @@ Bán chạy: 120 đơn</code></pre>
   <li><code>is! Map&lt;String, Object?&gt;</code> thì trả null; qua được dòng này <code>json</code> được promote thành Map.</li>
   <li>Đọc từng field ra biến local, mỗi biến có kiểu <code>Object?</code>.</li>
   <li>Kiểm tra kiểu các field bắt buộc bằng <code>is!</code>; sai một field thì trả null.</li>
-  <li>Sau bước 4, <code>id</code>, <code>name</code>, <code>price</code> đã được promote; field tuỳ chọn <code>discount</code> chỉ nhận khi đúng <code>int</code>.</li>
+  <li>Sau bước 4, <code>ref</code>, <code>name</code>, <code>continent</code> đã được promote thành <code>String</code>; field tuỳ chọn <code>knownFor</code> chỉ nhận khi đúng <code>String</code>.</li>
 </ol>
 
 <div class="mermaid">
 flowchart TD
     A["(1) Object? json = jsonDecode(body)"] --&gt; B{"(2) json is Map?"}
     B --&gt;|"không"| N["trả null"]
-    B --&gt;|"có"| C["(3) đọc id, name, price : Object?"]
+    B --&gt;|"có"| C["(3) đọc ref, name, continent : Object?"]
     C --&gt; D{"(4) đủ field bắt buộc đúng kiểu?"}
     D --&gt;|"không"| N
-    D --&gt;|"có"| E["(5) tạo Product, discount nullable"]
+    D --&gt;|"có"| E["(5) tạo Destination, knownFor nullable"]
 </div>
 
-<pre data-lang="dart"><code>// product_parser.dart
+<pre data-lang="dart"><code>// destination_parser.dart
 import 'dart:convert';
 
-class Product {
-  Product(this.id, this.name, this.priceVnd, {this.discountVnd});
-  final int id;
+class Destination {
+  Destination(this.ref, this.name, this.continent, {this.knownFor});
+  final String ref;            // khoá định danh, vd 'alaska'
   final String name;
-  final int priceVnd;          // tiền tính bằng int (đồng), không dùng double
-  final int? discountVnd;      // API có thể không gửi field này
+  final String continent;
+  final String? knownFor;      // bản rút gọn coi mô tả là tuỳ chọn
 
-  int get finalPriceVnd =&gt; priceVnd - (discountVnd ?? 0);
+  String get label =&gt; '$name ($continent)';
 }
 
-Product? parseProduct(String body) {
+Destination? parseDestination(String body) {
   final Object? json = jsonDecode(body);              // (1) nhận kết quả về Object?, không để dynamic lan ra
   if (json is! Map&lt;String, Object?&gt;) return null;     // (2) không phải object JSON: dừng
-  final id = json['id'];                              // (3) mỗi giá trị đều là Object?
+  final ref = json['ref'];                            // (3) mỗi giá trị đều là Object?
   final name = json['name'];
-  final price = json['price'];
-  if (id is! int || name is! String || price is! int) {
+  final continent = json['continent'];
+  if (ref is! String || name is! String || continent is! String) {
     return null;                                      // (4) thiếu hoặc sai kiểu field bắt buộc
   }
-  final discount = json['discount'];
-  return Product(id, name, price,                     // (5) từ đây id, name, price đã có kiểu cụ thể
-      discountVnd: discount is int ? discount : null);
+  final knownFor = json['knownFor'];
+  return Destination(ref, name, continent,            // (5) từ đây ref, name, continent đã là String
+      knownFor: knownFor is String ? knownFor : null);
 }
 
 void main() {
-  final ok = parseProduct('{"id": 7, "name": "Tai nghe", "price": 450000, "discount": 50000}');
-  print('\${ok?.name}: \${ok?.finalPriceVnd}');
+  final alaska = parseDestination(
+      '{"ref": "alaska", "name": "Alaska", "continent": "North America", '
+      '"knownFor": "Glaciers, mountains, and wildlife"}');
+  print('\${alaska?.label}: \${alaska?.knownFor}');
 
-  final noDiscount = parseProduct('{"id": 8, "name": "Ốp lưng", "price": 90000}');
-  print('\${noDiscount?.name}: \${noDiscount?.finalPriceVnd}');
+  final noDescription = parseDestination('{"ref": "kyoto", "name": "Kyoto", "continent": "Asia"}');
+  print('\${noDescription?.label}: \${noDescription?.knownFor ?? 'chưa có mô tả'}');
 
-  final wrongType = parseProduct('{"id": "9", "name": "Cáp sạc", "price": 120000}');
-  print(wrongType);                                    // id là String: trả null thay vì crash
+  final wrongType = parseDestination('{"ref": "bali", "name": 42, "continent": "Asia"}');
+  print(wrongType);                                    // name là int: trả null thay vì crash
 
-  print(parseProduct('[1, 2, 3]'));                    // không phải Map
+  print(parseDestination('[1, 2, 3]'));                // không phải Map
 }</code></pre>
 
-<p><strong>Kết quả:</strong></p>
+<p>Chuyển thể từ <code>compass_app/app/lib/domain/models/destination/destination.dart</code> và <code>compass_app/app/assets/destinations.json</code> (rút gọn còn bốn field, <code>knownFor</code> được coi là tuỳ chọn để minh hoạ field nullable).</p>
 
-<pre data-lang="text"><code>Tai nghe: 400000
-Ốp lưng: 90000
+<p><strong>Kết quả</strong> (<code>dart run destination_parser.dart</code>):</p>
+
+<pre data-lang="text"><code>Alaska (North America): Glaciers, mountains, and wildlife
+Kyoto (Asia): chưa có mô tả
 null
 null</code></pre>
 
-<p><code>jsonDecode</code> thực tế tạo <code>Map&lt;String, dynamic&gt;</code>, kiểu này thoả <code>is Map&lt;String, Object?&gt;</code> vì <code>dynamic</code> và <code>Object?</code> là kiểu con của nhau. Cách viết gọn hơn bằng map pattern ở <a href="control_flow_patterns.md" target="_blank" rel="noopener">1.2.3</a>; dự án lớn thường sinh code parse bằng <code>json_serializable</code> (<a href="classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5</a>).</p>
+<p><code>jsonDecode</code> thực tế tạo <code>Map&lt;String, dynamic&gt;</code>, kiểu này thoả <code>is Map&lt;String, Object?&gt;</code> vì <code>dynamic</code> và <code>Object?</code> là kiểu con của nhau. Cách viết gọn hơn bằng map pattern ở <a href="control_flow_patterns.md" target="_blank" rel="noopener">1.2.3</a>. Bản thật trong <code>compass_app</code> không viết tay: <code>Destination</code> là class <code>freezed</code> với <code>factory Destination.fromJson(Map&lt;String, Object?&gt; json)</code> do <code>json_serializable</code> sinh code (<a href="classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5</a>); để ý tham số của nó cũng là <code>Map&lt;String, Object?&gt;</code> chứ không phải <code>Map&lt;String, dynamic&gt;</code>.</p>
 
 <h3>Cấu hình theo môi trường bằng hằng compile-time</h3>
 
@@ -2350,6 +2543,8 @@ const apiBaseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'https:/
 const isProduction = bool.fromEnvironment('PRODUCTION');</code></pre>
 
 <p>Không truyền cờ thì dùng <code>defaultValue</code>; <code>dart run -DAPI_BASE_URL=https://api.example.com env.dart</code> (Flutter: <code>flutter run --dart-define=API_BASE_URL=...</code>) chốt giá trị khác. API docs chỉ đảm bảo các constructor này hoạt động khi gọi dưới dạng <code>const</code>.</p>
+
+<p><code>compass_app</code> dùng cách thứ hai: <strong>mỗi môi trường một entrypoint</strong>. <code>lib/main_development.dart</code> dựng app với bộ dependency dùng dữ liệu local, <code>lib/main_staging.dart</code> dùng bộ dependency gọi server; chọn môi trường bằng <code>flutter run --target lib/main_staging.dart</code>. Entrypoint riêng hợp khi môi trường khác nhau cả cách nối dependency (repository local hay remote); <code>--dart-define</code> hợp với giá trị đơn lẻ như URL hay cờ bật tắt, và hai cách dùng chung được.</p>
 
 <h2>Khi nào nên và không nên dùng</h2>
 
@@ -2413,13 +2608,13 @@ const isProduction = bool.fromEnvironment('PRODUCTION');</code></pre>
 <h2>Sai lầm thường gặp</h2>
 
 <ol>
-  <li><strong>Nhầm <code>final</code> với bất biến.</strong> <code>final cart = &lt;String&gt;[]; cart.add('Ốp lưng');</code> hợp lệ: <code>final</code> chỉ khoá nhãn. Cần bất biến thì dùng <code>const</code> hoặc <code>List.unmodifiable</code> (<a href="collections_functional.md" target="_blank" rel="noopener">1.2.4</a>).</li>
+  <li><strong>Nhầm <code>final</code> với bất biến.</strong> <code>final tags = &lt;String&gt;[]; tags.add('Beach');</code> hợp lệ: <code>final</code> chỉ khoá nhãn. Cần bất biến thì dùng <code>const</code> hoặc <code>List.unmodifiable</code> (<a href="collections_functional.md" target="_blank" rel="noopener">1.2.4</a>).</li>
   <li><strong>Để inference ra <code>dynamic</code>.</strong> <code>var items = [];</code> là <code>List&lt;dynamic&gt;</code>, <code>var cache;</code> là <code>dynamic</code>. Sửa: <code>final items = &lt;String&gt;[];</code>, hoặc khai báo kiểu khi chưa có giá trị. Bật <code>strict-inference</code> và <code>strict-raw-types</code> trong <code>analysis_options.yaml</code> để analyzer báo các chỗ này.</li>
   <li><strong>Dùng <code>!</code> để "tắt" lỗi nullable.</strong> <code>user.avatarUrl!</code> compile được, nhưng khi API không trả field đó thì runtime ném <code>Null check operator used on a null value</code>. Sửa: xử lý null bằng <code>??</code>/<code>if</code>, hoặc sửa model thành non-null nếu field luôn có.</li>
   <li><strong>Kiểm tra null trên field public rồi dùng luôn.</strong> <code>if (user.nickname != null) print(user.nickname.length);</code> là lỗi compile vì field public không promote được. Đừng sửa bằng <code>!</code>; chép vào biến local như ví dụ <code>displayName</code>.</li>
-  <li><strong>Gán <code>dynamic</code> thẳng vào kiểu cụ thể.</strong> <code>int price = json['price'];</code> compile được nhưng <code>TypeError</code> khi API trả <code>"450000"</code>. Sửa: nhận về <code>Object?</code>, kiểm tra bằng <code>is</code> như ví dụ đọc JSON.</li>
+  <li><strong>Gán <code>dynamic</code> thẳng vào kiểu cụ thể.</strong> <code>int guests = json['guests'];</code> compile được nhưng <code>TypeError</code> khi API trả <code>"2"</code>. Sửa: nhận về <code>Object?</code>, kiểm tra bằng <code>is</code> như ví dụ đọc JSON.</li>
   <li><strong>Dùng <code>late</code> thay cho nullable.</strong> <code>late User currentUser;</code> cho người dùng chưa đăng nhập sẽ ném <code>LateInitializationError</code> ở màn hình nào đó đọc nó trước khi đăng nhập. "Chưa có" là trạng thái hợp lệ, nên mô hình hoá bằng <code>User?</code>.</li>
-  <li><strong>Tin rằng generics bị xoá như JVM.</strong> Thói quen Kotlin viết <code>as List&lt;Product&gt;</code> "cho qua" không dùng được: Dart kiểm tra thật và ném <code>TypeError</code> nếu list thật là <code>List&lt;dynamic&gt;</code>. Muốn đổi kiểu phần tử thì tạo list mới (<code>List&lt;Product&gt;.from(...)</code>, <code>cast</code> ở <a href="collections_functional.md" target="_blank" rel="noopener">1.2.4</a>).</li>
+  <li><strong>Tin rằng generics bị xoá như JVM.</strong> Thói quen Kotlin viết <code>as List&lt;String&gt;</code> "cho qua" (vd với field <code>tags</code> đọc từ JSON) không dùng được: Dart kiểm tra thật và ném <code>TypeError</code> vì list <code>jsonDecode</code> tạo ra là <code>List&lt;dynamic&gt;</code>. Muốn đổi kiểu phần tử thì tạo list mới (<code>List&lt;String&gt;.from(...)</code>, <code>cast</code> ở <a href="collections_functional.md" target="_blank" rel="noopener">1.2.4</a>).</li>
   <li><strong>Đếm ký tự bằng <code>String.length</code>.</strong> Giới hạn "tối đa 20 ký tự" sẽ đếm sai với emoji; dùng <code>characters.length</code>.</li>
 </ol>
 
@@ -2512,6 +2707,9 @@ const isProduction = bool.fromEnvironment('PRODUCTION');</code></pre>
   <li><a href="https://dart.dev/language/records" target="_blank" rel="noopener">Records</a>, dart.dev</li>
   <li><a href="https://dart.dev/resources/language/evolution" target="_blank" rel="noopener">Language evolution</a>, dart.dev</li>
   <li><a href="https://api.dart.dev/dart-core/int-class.html" target="_blank" rel="noopener">int class</a>, api.dart.dev</li>
+  <li><a href="https://github.com/flutter/samples/blob/main/compass_app/app/assets/destinations.json" target="_blank" rel="noopener">compass_app/app/assets/destinations.json</a> và <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/domain/models/destination/destination.dart" target="_blank" rel="noopener">compass_app/app/lib/domain/models/destination/destination.dart</a>, flutter/samples: dữ liệu và model cho ví dụ đọc JSON</li>
+  <li><a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/main_development.dart" target="_blank" rel="noopener">compass_app/app/lib/main_development.dart</a> và <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/main_staging.dart" target="_blank" rel="noopener">main_staging.dart</a>, flutter/samples: entrypoint theo môi trường</li>
+  <li><a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/domain/use_cases/booking/booking_share_use_case.dart" target="_blank" rel="noopener">compass_app/app/lib/domain/use_cases/booking/booking_share_use_case.dart</a>, flutter/samples: nối literal để dựng text chia sẻ</li>
 </ul>
     `
   },
@@ -2521,7 +2719,7 @@ const isProduction = bool.fromEnvironment('PRODUCTION');</code></pre>
     summary: 'Trong Dart, function là một object có kiểu (function type), gói một đoạn code nhận tham số theo chữ ký positional hoặc named và trả về một giá trị; operator là cú pháp viết tắt cho lời gọi một method đặc biệt trên operand bên trái, trừ vài toán tử do ngôn ngữ tự xử lý như &&, ||, ?:, ?? và cascade.',
     status: 'published',
     difficulty: 'beginner',
-    estimatedReadingTime: '21 phút',
+    estimatedReadingTime: '23 phút',
     depth: 'deep-dive',
     tags: ['flutter', 'dart', 'session-01', 'functions', 'closures', 'tear-off', 'operators', 'cascade'],
     domain: 'Flutter Development',
@@ -2536,15 +2734,15 @@ const isProduction = bool.fromEnvironment('PRODUCTION');</code></pre>
       'Triển khai được operator overloading cho kiểu giá trị của domain, giữ == và hashCode nhất quán.'
     ],
     knowledgeGap: 'Flutter dựng UI hoàn toàn bằng lời gọi hàm có tham số named và callback, nên hiểu sai chữ ký hàm thì đọc không nổi widget tree. Thiếu kiến thức này, developer viết onPressed: submit() khiến hàm chạy ngay khi build, để named parameter quan trọng bị bỏ qua vì quên required, huỷ listener bằng một lambda mới nên listener không bao giờ được gỡ, hoặc tin % và / chạy giống Kotlin rồi tính sai phân trang và chỉ số vòng lặp.',
-    updatedAt: '2026-11-17',
-    readTime: '21 phút',
+    updatedAt: '2026-11-21',
+    readTime: '23 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
 
 <p>Trong một ngôn ngữ, hàm là đơn vị nhỏ nhất để đặt tên cho một hành vi và tái sử dụng nó. Hai câu hỏi thiết kế quyết định code gọi hàm có dễ đọc và an toàn không:</p>
 
 <ul>
-  <li><strong>Caller truyền đối số thế nào?</strong> Hàm có năm tham số <code>bool</code>, <code>int</code> truyền theo vị trí thì <code>createOrder(true, false, 3, 0, true)</code> không ai đọc hiểu, và đổi thứ tự là bug im lặng. Tham số tuỳ chọn mà không có default rõ ràng thì mỗi caller tự đoán.</li>
+  <li><strong>Caller truyền đối số thế nào?</strong> Hàm có năm tham số <code>bool</code>, <code>int</code> truyền theo vị trí thì <code>uploadPhotos(true, false, 3, 0, true)</code> không ai đọc hiểu, và đổi thứ tự là bug im lặng. Tham số tuỳ chọn mà không có default rõ ràng thì mỗi caller tự đoán.</li>
   <li><strong>Hành vi có được truyền đi như dữ liệu không?</strong> Callback khi bấm nút, hàm kiểm tra form, listener khi dữ liệu đổi: tất cả đều là "một đoạn code đưa cho người khác gọi sau". Ngôn ngữ phải cho biết đoạn code đó nhìn thấy biến nào và hai callback khi nào được coi là một.</li>
 </ul>
 
@@ -2553,9 +2751,9 @@ const isProduction = bool.fromEnvironment('PRODUCTION');</code></pre>
 <p>Flutter làm vấn đề này rõ hơn: UI là cây lời gọi constructor với tham số named, và mọi tương tác là callback.</p>
 
 <pre data-lang="dart"><code>// Code Flutter: chỉ cần thấy hình dạng lời gọi
-ElevatedButton(
-  onPressed: submitOrder,          // truyền hàm, không gọi hàm
-  child: const Text('Đặt hàng'),
+FilledButton(
+  onPressed: signIn,               // truyền hàm, không gọi hàm
+  child: const Text('Đăng nhập'),
 )</code></pre>
 
 <h2>Sau khi học xong</h2>
@@ -2580,27 +2778,27 @@ ElevatedButton(
 
 <p>Kiểu trả về đứng <strong>trước</strong> tên hàm, không có từ khoá <code>fun</code>. Thân hàm chỉ có một biểu thức thì viết bằng arrow <code>=&gt;</code>, tương đương <code>= expr</code> của Kotlin.</p>
 
-<pre data-lang="dart"><code>// cart_utils.dart
-int subtotal(int unitPrice, int quantity) {   // kiểu trả về đứng trước tên hàm
-  return unitPrice * quantity;
+<pre data-lang="dart"><code>// trip_utils.dart
+int tripNights(DateTime startDate, DateTime endDate) { // kiểu trả về đứng trước tên hàm
+  return endDate.difference(startDate).inDays;
 }
 
-int shippingFee(int subtotal) =&gt; subtotal &gt;= 300000 ? 0 : 30000; // arrow: thân là một biểu thức
+String tripLength(int nights) =&gt; nights &gt;= 7 ? 'chuyến dài ngày' : 'chuyến ngắn ngày'; // arrow: thân là một biểu thức
 
-void logCheckout(String orderId) {
-  print('checkout $orderId');                  // không có return: hàm trả về null
+void logSelection(String destinationRef) {
+  print('đã chọn $destinationRef');             // không có return: hàm trả về null
 }
 
 void main() {
-  final total = subtotal(150000, 2);
-  print('$total + ship \${shippingFee(total)}');
-  logCheckout('HCM-0001');
+  final nights = tripNights(DateTime(2026, 7, 1), DateTime(2026, 7, 4));
+  print('$nights đêm, \${tripLength(nights)}');
+  logSelection('alaska');
 }</code></pre>
 
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>300000 + ship 0
-checkout HCM-0001</code></pre>
+<pre data-lang="text"><code>3 đêm, chuyến ngắn ngày
+đã chọn alaska</code></pre>
 
 <ul>
   <li>Mọi hàm đều trả về một giá trị; không có <code>return</code> thì Dart ngầm thêm <code>return null;</code>. Kiểu <code>void</code> nói rằng giá trị đó không được dùng.</li>
@@ -2632,13 +2830,13 @@ checkout HCM-0001</code></pre>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;">Optional positional</td>
-      <td style="padding:8px 12px;"><code>([String unit = 'đ'])</code></td>
+      <td style="padding:8px 12px;"><code>([String site = 'Unsplash'])</code></td>
       <td style="padding:8px 12px;">Theo vị trí, không kèm tên</td>
       <td style="padding:8px 12px;">Được, nhận default hoặc null</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;">Named</td>
-      <td style="padding:8px 12px;"><code>({int pageSize = 20, String? query})</code></td>
+      <td style="padding:8px 12px;"><code>({int perPage = 10, String? orientation})</code></td>
       <td style="padding:8px 12px;"><strong>Bắt buộc kèm tên</strong>, thứ tự tuỳ ý</td>
       <td style="padding:8px 12px;">Được, trừ khi có <code>required</code></td>
     </tr>
@@ -2649,67 +2847,73 @@ checkout HCM-0001</code></pre>
 
 <ul>
   <li>Một hàm có thể có positional bắt buộc, theo sau là <strong>hoặc</strong> nhóm <code>[...]</code> <strong>hoặc</strong> nhóm <code>{...}</code>, không có cả hai.</li>
-  <li>Tham số tuỳ chọn có kiểu non-nullable thì <strong>phải</strong> có default (<code>int pageSize = 20</code>); nếu không, compiler báo lỗi vì default ngầm là <code>null</code>. Kiểu nullable (<code>String? query</code>) thì default là <code>null</code>.</li>
+  <li>Tham số tuỳ chọn có kiểu non-nullable thì <strong>phải</strong> có default (<code>int perPage = 10</code>); nếu không, compiler báo lỗi vì default ngầm là <code>null</code>. Kiểu nullable (<code>String? orientation</code>) thì default là <code>null</code>.</li>
   <li>Giá trị default phải là <strong>hằng compile-time</strong>. Không viết được <code>{DateTime at = DateTime.now()}</code>; cách thường dùng là <code>DateTime? at</code> rồi <code>at ?? DateTime.now()</code> trong thân hàm.</li>
   <li><code>required</code> biến tham số named thành bắt buộc. Khác Kotlin, nơi mọi tham số không có default đều bắt buộc, named của Dart <strong>mặc định là tuỳ chọn</strong>.</li>
   <li>Từ Dart 2.17, đối số named có thể đặt ở bất kỳ vị trí nào trong lời gọi, kể cả trước đối số positional.</li>
 </ul>
 
-<h4>Ví dụ: dựng URL lấy danh sách sản phẩm</h4>
+<h4>Ví dụ: dựng URL tìm ảnh trên Unsplash</h4>
 
-<p><strong>Bài toán:</strong> hàm dựng URL cho API sản phẩm: địa chỉ server luôn có (positional), số trang bắt buộc nhưng phải đọc được ở chỗ gọi (named + <code>required</code>), cỡ trang có giá trị chuẩn (default), từ khoá tìm kiếm có thể không có (nullable).</p>
+<p><strong>Bài toán:</strong> app tìm ảnh gọi API <code>GET /search/photos</code> của Unsplash: địa chỉ server luôn có (positional), từ khoá bắt buộc nhưng phải đọc được ở chỗ gọi (named + <code>required</code>), số trang và cỡ trang có giá trị chuẩn (default), lọc theo hướng ảnh có thể không có (nullable).</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
   <li>Đối số positional được gán theo vị trí cho <code>baseUrl</code>.</li>
-  <li>Đối số named được gán theo tên; thiếu <code>page</code> là lỗi compile vì có <code>required</code>.</li>
-  <li>Tham số named không được truyền nhận default (<code>pageSize = 20</code>) hoặc <code>null</code> (<code>query</code>).</li>
-  <li>Thân hàm rẽ nhánh theo <code>query</code> có null hay không.</li>
+  <li>Đối số named được gán theo tên; thiếu <code>query</code> là lỗi compile vì có <code>required</code>.</li>
+  <li>Tham số named không được truyền nhận default (<code>page = 1</code>, <code>perPage = 10</code>) hoặc <code>null</code> (<code>orientation</code>).</li>
+  <li>Thân hàm rẽ nhánh theo <code>orientation</code> có null hay không.</li>
 </ol>
 
 <div class="mermaid">
 flowchart TD
-    A["Lời gọi productsUrl(api, page: 2, query: 'tai nghe')"] --&gt; B["(1) gán theo vị trí: baseUrl"]
-    B --&gt; C["(2) gán theo tên: page, query"]
-    C --&gt; D["(3) thiếu pageSize: nhận default 20"]
-    D --&gt; E{"(4) query == null?"}
+    A["Lời gọi searchPhotosUrl(api, page: 2, query: 'ha long bay', orientation: 'landscape')"] --&gt; B["(1) gán theo vị trí: baseUrl"]
+    B --&gt; C["(2) gán theo tên: page, query, orientation"]
+    C --&gt; D["(3) thiếu perPage: nhận default 10"]
+    D --&gt; E{"(4) orientation == null?"}
     E --&gt;|"có"| F["trả URL không lọc"]
-    E --&gt;|"không"| G["trả URL kèm q=..."]
+    E --&gt;|"không"| G["trả URL kèm orientation=..."]
 </div>
 
-<pre data-lang="dart"><code>// product_api.dart
-String productsUrl(
-  String baseUrl, {      // (1) positional bắt buộc: truyền theo vị trí, không kèm tên
-  required int page,     // (2) named + required: phải truyền, kèm tên
-  int pageSize = 20,     // (3) named có default: bỏ qua thì nhận 20
-  String? query,         // (3) named nullable: bỏ qua thì nhận null
+<pre data-lang="dart"><code>// photo_search_api.dart
+String searchPhotosUrl(
+  String baseUrl, {         // (1) positional bắt buộc: truyền theo vị trí, không kèm tên
+  required String query,    // (2) named + required: phải truyền, kèm tên
+  int page = 1,             // (3) named có default: bỏ qua thì nhận 1
+  int perPage = 10,         // (3) named có default: bỏ qua thì nhận 10
+  String? orientation,      // (3) named nullable: bỏ qua thì nhận null
 }) {
-  final url = '$baseUrl/products?page=$page&amp;size=$pageSize';
-  if (query == null) return url;                              // (4) không lọc
-  return '$url&amp;q=\${Uri.encodeQueryComponent(query)}';         // (4) có từ khoá
+  final url = '$baseUrl/search/photos'
+      '?query=\${Uri.encodeQueryComponent(query)}&amp;page=$page&amp;per_page=$perPage';
+  if (orientation == null) return url;                        // (4) không lọc hướng ảnh
+  return '$url&amp;orientation=$orientation';                     // (4) có lọc
 }
 
-String formatVnd(int amount, [String unit = 'đ']) =&gt; '$amount$unit'; // optional positional
+String photoCredit(String author, [String site = 'Unsplash']) =&gt; 'Photo by $author on $site'; // optional positional
 
 void main() {
-  const api = 'https://api.example.com';
-  print(productsUrl(api, page: 1));
-  print(productsUrl(api, query: 'tai nghe', page: 2));   // named: thứ tự tuỳ ý
-  print(productsUrl(page: 3, api, pageSize: 50));        // named đặt trước positional (Dart 2.17+)
-  print(formatVnd(450000));
-  print(formatVnd(450, 'k'));
-  // productsUrl(api);                 // lỗi compile: thiếu 'page'
-  // productsUrl(api, 1);              // lỗi compile: page là named, phải ghi page: 1
+  const api = 'https://api.unsplash.com';
+  print(searchPhotosUrl(api, query: 'mountain'));
+  print(searchPhotosUrl(api, page: 2, query: 'ha long bay', orientation: 'landscape')); // named: thứ tự tuỳ ý
+  print(searchPhotosUrl(query: 'forest', api, perPage: 30));  // named đặt trước positional (Dart 2.17+)
+  print(photoCredit('Lan'));
+  print(photoCredit('Lan', 'Flickr'));
+  // searchPhotosUrl(api);              // lỗi compile: thiếu 'query'
+  // searchPhotosUrl(api, 'forest');    // lỗi compile: query là named, phải ghi query: 'forest'
 }</code></pre>
 
-<p><strong>Kết quả:</strong></p>
+<p>Chuyển thể từ <code>desktop_photo_search/material/lib/src/unsplash/unsplash.dart</code>: method thật là <code>searchPhotos({required String query, num page = 1, num perPage = 10, List&lt;num&gt; collections = const [], SearchPhotosOrientation? orientation})</code>, cùng bộ ba named <code>required</code>, có default và nullable như trên.</p>
 
-<pre data-lang="text"><code>https://api.example.com/products?page=1&amp;size=20
-https://api.example.com/products?page=2&amp;size=20&amp;q=tai+nghe
-https://api.example.com/products?page=3&amp;size=50
-450000đ
-450k</code></pre>
+<p><strong>Kết quả</strong> (<code>dart run photo_search_api.dart</code>):</p>
+
+<pre data-lang="text"><code>https://api.unsplash.com/search/photos?query=mountain&amp;page=1&amp;per_page=10
+https://api.unsplash.com/search/photos?query=ha+long+bay&amp;page=2&amp;per_page=10&amp;orientation=landscape
+https://api.unsplash.com/search/photos?query=forest&amp;page=1&amp;per_page=30
+Photo by Lan on Unsplash
+Photo by Lan on Flickr</code></pre>
+
+<p>Bản thật dựng URL bằng <code>Uri.replace(queryParameters: {...})</code> thay vì nối chuỗi, để <code>Uri</code> tự encode từng giá trị; ở đây nối chuỗi chỉ để luồng tham số dễ nhìn. Hướng ảnh trong sample là enum <code>SearchPhotosOrientation</code> chứ không phải <code>String</code> (enum học ở <a href="classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5</a>).</p>
 
 <p>Quy ước thực tế (cũng là cách API của Flutter được thiết kế): positional cho một hai đối số hiển nhiên từ tên hàm, named cho mọi thứ còn lại, đặc biệt là cờ <code>bool</code>. Optional positional <code>[...]</code> ít dùng.</p>
 
@@ -2722,32 +2926,34 @@ https://api.example.com/products?page=3&amp;size=50
 <ul>
   <li>gán được vào biến và field;</li>
   <li>truyền được làm đối số (callback), trả về được từ hàm khác (higher-order function);</li>
-  <li>được tạo tại chỗ dưới dạng <strong>anonymous function</strong> (lambda): <code>(price) =&gt; price - 50000</code> hoặc <code>(int price) { ... }</code>.</li>
+  <li>được tạo tại chỗ dưới dạng <strong>anonymous function</strong> (lambda): <code>(attempt) =&gt; attempt * 500</code> hoặc <code>(int attempt) { ... }</code>.</li>
 </ul>
 
-<pre data-lang="dart"><code>// discount.dart
-int applyDiscount(int priceVnd, int Function(int) rule) =&gt; rule(priceVnd);
+<p>Ví dụ dưới chọn thời gian chờ trước khi gửi lại một request lỗi (retry): chiến lược tính thời gian chờ là một hàm <code>int Function(int)</code> nhận số lần thử, trả số mili giây.</p>
 
-int memberDiscount(int priceVnd) =&gt; priceVnd - 20000;       // hàm top-level
+<pre data-lang="dart"><code>// retry_delay.dart
+int delayFor(int attempt, int Function(int) strategy) =&gt; strategy(attempt);
+
+int fixedDelay(int attempt) =&gt; 1000;                         // hàm top-level
 
 void main() {
-  int Function(int) rule = memberDiscount;                  // gán hàm vào biến
-  print(applyDiscount(500000, rule));                       // truyền hàm như tham số
-  print(applyDiscount(500000, (price) =&gt; price - 50000));   // anonymous function dạng arrow
-  final flashSale = (int price) {                           // anonymous function có thân block
-    final discounted = price - 100000;
-    if (discounted &lt; 50000) return 50000;                   // giá sàn
-    return discounted;
+  int Function(int) strategy = fixedDelay;                   // gán hàm vào biến
+  print(delayFor(3, strategy));                              // truyền hàm như tham số
+  print(delayFor(3, (attempt) =&gt; attempt * 500));            // anonymous function dạng arrow
+  final quadratic = (int attempt) {                          // anonymous function có thân block
+    final delay = 1000 * attempt * attempt;
+    if (delay &gt; 5000) return 5000;                           // trần thời gian chờ
+    return delay;
   };
-  print(applyDiscount(120000, flashSale));
-  print(flashSale.runtimeType);
+  print(delayFor(3, quadratic));
+  print(quadratic.runtimeType);
 }</code></pre>
 
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>480000
-450000
-50000
+<pre data-lang="text"><code>1000
+1500
+5000
 (int) =&gt; int</code></pre>
 
 <p>Khác Kotlin: Dart không có cú pháp trailing lambda (đặt lambda ngoài ngoặc), không có <code>it</code> ngầm định, và lambda viết bằng <code>(x) =&gt; ...</code> hoặc <code>(x) { ... }</code> chứ không phải <code>{ x -&gt; ... }</code>. Tham số của callback không dùng tới thì đặt tên <code>_</code>; từ Dart 3.7, <code>_</code> là wildcard nên viết được <code>(_, _) =&gt; ...</code> cho hai tham số đều bỏ qua.</p>
@@ -2758,11 +2964,11 @@ void main() {
 
 <p><code>typedef</code> đặt một cái tên cho một kiểu có sẵn, thường là function type dài hoặc lặp lại:</p>
 
-<pre data-lang="dart"><code>typedef PriceListener = void Function(int priceVnd);
+<pre data-lang="dart"><code>typedef ShareFunction = Future&lt;void&gt; Function(String text); // compass_app: BookingShareUseCase
 typedef Validator = String? Function(String value);
 typedef LatLng = ({double lat, double lng});      // từ Dart 2.13 typedef dùng được cho mọi kiểu, kể cả record</code></pre>
 
-<p><code>typedef</code> <strong>không tạo kiểu mới</strong>: <code>PriceListener</code> và <code>void Function(int)</code> là cùng một kiểu, gán qua lại tự do. Tên tham số trong typedef (<code>priceVnd</code>) chỉ để làm tài liệu. Flutter dùng typedef khắp nơi: <code>VoidCallback</code> là <code>void Function()</code>, <code>ValueChanged&lt;T&gt;</code> là <code>void Function(T value)</code>, <code>FormFieldValidator&lt;T&gt;</code> là <code>String? Function(T? value)</code>. Cần một kiểu thật sự mới (không gán lẫn được) thì dùng class hoặc extension type ở <a href="classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>.</p>
+<p><code>typedef</code> <strong>không tạo kiểu mới</strong>: <code>ShareFunction</code> và <code>Future&lt;void&gt; Function(String)</code> là cùng một kiểu, gán qua lại tự do. Tên tham số trong typedef (<code>text</code>, <code>value</code>) chỉ để làm tài liệu. <code>BookingShareUseCase</code> của <code>compass_app</code> nhận một <code>ShareFunction</code>: app thật truyền tear-off <code>Share.share</code> của package <code>share_plus</code>, test truyền một hàm giả ghi lại đoạn text, nhờ vậy test được logic chia sẻ mà không mở share sheet (<code>Future</code> học ở <a href="../async/futures_async_await.md" target="_blank" rel="noopener">1.3.1</a>). Flutter dùng typedef khắp nơi: <code>VoidCallback</code> là <code>void Function()</code>, <code>ValueChanged&lt;T&gt;</code> là <code>void Function(T value)</code>, <code>FormFieldValidator&lt;T&gt;</code> là <code>String? Function(T? value)</code>. Cần một kiểu thật sự mới (không gán lẫn được) thì dùng class hoặc extension type ở <a href="classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>.</p>
 
 <h3>Closure: hàm mang theo phạm vi nơi nó được tạo</h3>
 
@@ -2770,61 +2976,61 @@ typedef LatLng = ({double lat, double lng});      // từ Dart 2.13 typedef dùn
 
 <p><strong>Closure</strong> là một function object cùng với các biến của phạm vi bao ngoài mà nó dùng tới. Điểm mấu chốt: closure <strong>capture chính biến</strong>, không chụp lại giá trị tại lúc tạo. Biến đó sống tiếp sau khi hàm bao ngoài đã return, và mọi thay đổi qua closure đều thấy được ở lần gọi sau.</p>
 
-<h4>Ví dụ: bộ sinh mã đơn hàng theo từng cửa hàng</h4>
+<h4>Ví dụ: bộ sinh tên file ảnh theo từng chế độ chụp</h4>
 
-<p><strong>Bài toán:</strong> mỗi cửa hàng cần mã đơn tăng dần riêng (<code>HCM-0001</code>, <code>HCM-0002</code>, <code>HN-0001</code>). Bộ đếm không được lộ ra ngoài để code khác sửa nhầm.</p>
+<p><strong>Bài toán:</strong> app camera đặt tên file tăng dần riêng cho từng chế độ (<code>IMG-0001.jpg</code>, <code>IMG-0002.jpg</code> khi chụp ảnh, <code>SCAN-0001.jpg</code> khi quét tài liệu). Bộ đếm không được lộ ra ngoài để code khác sửa nhầm.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li>Gọi <code>orderCodeGenerator('HCM')</code>: tạo biến local <code>sequence = 0</code> của riêng lần gọi này.</li>
-  <li>Hàm trả về một closure capture <code>storeCode</code> và <code>sequence</code>; hàm bao ngoài kết thúc nhưng hai biến vẫn sống vì closure còn giữ.</li>
-  <li>Mỗi lần gọi closure, nó tăng <strong>đúng biến <code>sequence</code> đã capture</strong> và trả về mã mới.</li>
-  <li>Closure của HN tăng biến <code>sequence</code> riêng, tạo ra ở lần gọi <code>orderCodeGenerator('HN')</code>, nên hai cửa hàng đếm độc lập.</li>
+  <li>Gọi <code>fileNameGenerator('IMG')</code>: tạo biến local <code>sequence = 0</code> của riêng lần gọi này.</li>
+  <li>Hàm trả về một closure capture <code>prefix</code> và <code>sequence</code>; hàm bao ngoài kết thúc nhưng hai biến vẫn sống vì closure còn giữ.</li>
+  <li>Mỗi lần gọi closure, nó tăng <strong>đúng biến <code>sequence</code> đã capture</strong> và trả về tên file mới.</li>
+  <li>Closure của SCAN tăng biến <code>sequence</code> riêng, tạo ra ở lần gọi <code>fileNameGenerator('SCAN')</code>, nên hai chế độ đếm độc lập.</li>
 </ol>
 
 <div class="mermaid">
 sequenceDiagram
     participant M as main
-    participant G as orderCodeGenerator
-    participant C1 as closure HCM
-    participant C2 as closure HN
-    M-&gt;&gt;G: (1) orderCodeGenerator('HCM')
+    participant G as fileNameGenerator
+    participant C1 as closure IMG
+    participant C2 as closure SCAN
+    M-&gt;&gt;G: (1) fileNameGenerator('IMG')
     G--&gt;&gt;M: (2) closure C1 giữ sequence = 0
-    M-&gt;&gt;G: (1) orderCodeGenerator('HN')
+    M-&gt;&gt;G: (1) fileNameGenerator('SCAN')
     G--&gt;&gt;M: (2) closure C2 giữ một sequence khác
     M-&gt;&gt;C1: (3) gọi lần 1
-    C1--&gt;&gt;M: HCM-0001
+    C1--&gt;&gt;M: IMG-0001.jpg
     M-&gt;&gt;C1: (3) gọi lần 2
-    C1--&gt;&gt;M: HCM-0002
+    C1--&gt;&gt;M: IMG-0002.jpg
     M-&gt;&gt;C2: (4) gọi lần 1
-    C2--&gt;&gt;M: HN-0001
+    C2--&gt;&gt;M: SCAN-0001.jpg
 </div>
 
-<pre data-lang="dart"><code>// order_code.dart
-String Function() orderCodeGenerator(String storeCode) {
+<pre data-lang="dart"><code>// file_name.dart
+String Function() fileNameGenerator(String prefix) {
   var sequence = 0;                                   // (1) biến local của riêng lần gọi này
-  return () {                                         // (2) closure capture storeCode và sequence
+  return () {                                         // (2) closure capture prefix và sequence
     sequence++;                                       // (3) sửa đúng biến đã capture, không phải bản sao
-    return '$storeCode-\${sequence.toString().padLeft(4, '0')}';
+    return '$prefix-\${sequence.toString().padLeft(4, '0')}.jpg';
   };
 }
 
 void main() {
-  final nextHcm = orderCodeGenerator('HCM');          // (1)(2) một biến sequence cho HCM
-  final nextHn = orderCodeGenerator('HN');            // (1)(2) một biến sequence khác cho HN
-  print(nextHcm());                                   // (3)
-  print(nextHcm());
-  print(nextHn());                                    // (4) HN đếm độc lập với HCM
-  print(nextHcm());
+  final nextPhoto = fileNameGenerator('IMG');         // (1)(2) một biến sequence cho ảnh chụp
+  final nextScan = fileNameGenerator('SCAN');         // (1)(2) một biến sequence khác cho ảnh quét
+  print(nextPhoto());                                 // (3)
+  print(nextPhoto());
+  print(nextScan());                                  // (4) SCAN đếm độc lập với IMG
+  print(nextPhoto());
 }</code></pre>
 
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>HCM-0001
-HCM-0002
-HN-0001
-HCM-0003</code></pre>
+<pre data-lang="text"><code>IMG-0001.jpg
+IMG-0002.jpg
+SCAN-0001.jpg
+IMG-0003.jpg</code></pre>
 
 <h4>Closure trong vòng lặp</h4>
 
@@ -2881,12 +3087,12 @@ log lần 4</code></pre>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;">Instance method</td>
-      <td style="padding:8px 12px;"><code>buffer.write</code>, <code>_onPrice</code></td>
+      <td style="padding:8px 12px;"><code>buffer.write</code>, <code>_onResult</code></td>
       <td style="padding:8px 12px;">Function object <strong>gắn với receiver</strong> cụ thể (<code>buffer</code>, <code>this</code>)</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;">Constructor (từ Dart 2.15)</td>
-      <td style="padding:8px 12px;"><code>Product.new</code>, <code>DateTime.fromMillisecondsSinceEpoch</code></td>
+      <td style="padding:8px 12px;"><code>Book.new</code>, <code>DateTime.fromMillisecondsSinceEpoch</code></td>
       <td style="padding:8px 12px;">Function object tạo object mới</td>
     </tr>
   </tbody>
@@ -2894,85 +3100,90 @@ log lần 4</code></pre>
 
 <p>So với lambda bọc lại (<code>(x) =&gt; print(x)</code>), tear-off ngắn hơn, và quan trọng hơn: <strong>tear-off của cùng một method trên cùng một object thì bằng nhau</strong> (<code>==</code>), còn mỗi lần viết lambda là một function object mới, không bằng lambda nào khác. Các API "đăng ký rồi huỷ" (<code>addListener</code>/<code>removeListener</code> của <code>ChangeNotifier</code> trong Flutter) tìm callback cần huỷ bằng <code>==</code>, nên khác biệt này quyết định listener có được gỡ hay không.</p>
 
-<h4>Ví dụ: đăng ký và huỷ listener khi giá thay đổi</h4>
+<h4>Ví dụ: màn hình đăng nhập lắng nghe kết quả của command</h4>
 
-<p><strong>Bài toán:</strong> badge hiển thị giá đăng ký nhận giá mới từ một nguồn; khi badge bị huỷ (màn hình đóng) phải gỡ listener, nếu không nguồn giá vẫn giữ badge (rò bộ nhớ) và tiếp tục gọi vào nó.</p>
+<p><strong>Bài toán:</strong> trong <code>compass_app</code>, màn hình đăng nhập đăng ký lắng nghe <code>login</code> (một <code>Command</code>, tức một <code>ChangeNotifier</code> bọc thao tác đăng nhập) để chuyển trang khi đăng nhập xong. Khi màn hình bị huỷ phải gỡ listener, nếu không command vẫn giữ màn hình đã đóng (rò bộ nhớ) và tiếp tục gọi vào nó.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li><code>attach()</code> đăng ký tear-off <code>_onPrice</code>, function object gắn với chính badge này.</li>
-  <li><code>publish()</code> duyệt danh sách listener và gọi từng cái.</li>
-  <li><code>detach()</code> tạo tear-off <code>_onPrice</code> lần nữa; nó <code>==</code> tear-off ở bước 1 nên <code>remove</code> tìm thấy và gỡ được.</li>
-  <li>Lần <code>publish()</code> sau không còn listener nào. Bản dùng lambda thì bước 3 tạo một lambda mới, <code>remove</code> không tìm thấy, listener còn lại.</li>
+  <li><code>initState()</code> đăng ký tear-off <code>_onResult</code>, function object gắn với chính state này.</li>
+  <li><code>execute()</code> chạy xong thì duyệt danh sách listener và gọi từng cái.</li>
+  <li><code>dispose()</code> tạo tear-off <code>_onResult</code> lần nữa; nó <code>==</code> tear-off ở bước 1 nên <code>remove</code> tìm thấy và gỡ được.</li>
+  <li>Lần <code>execute()</code> sau không còn listener nào. Bản dùng lambda thì bước 3 tạo một lambda mới, <code>remove</code> không tìm thấy, listener còn lại.</li>
 </ol>
 
 <div class="mermaid">
 sequenceDiagram
-    participant B as PriceBadge
-    participant T as PriceTicker
-    B-&gt;&gt;T: (1) addListener(_onPrice)
-    T-&gt;&gt;B: (2) publish gọi _onPrice(450000)
-    B-&gt;&gt;T: (3) removeListener(_onPrice), tear-off mới nhưng bằng cái cũ
-    Note over T: remove tìm thấy, danh sách rỗng
-    T-&gt;&gt;T: (4) publish(420000), không gọi ai
+    participant S as LoginScreenState
+    participant C as LoginCommand
+    S-&gt;&gt;C: (1) addListener(_onResult)
+    C-&gt;&gt;S: (2) execute xong, gọi _onResult()
+    S-&gt;&gt;C: (3) removeListener(_onResult), tear-off mới nhưng bằng cái cũ
+    Note over C: remove tìm thấy, danh sách rỗng
+    C-&gt;&gt;C: (4) execute lần nữa, không gọi ai
 </div>
 
-<pre data-lang="dart"><code>// price_ticker.dart
-typedef PriceListener = void Function(int priceVnd);
+<pre data-lang="dart"><code>// login_listener.dart
+typedef VoidCallback = void Function();               // cùng định nghĩa với Flutter
 
-class PriceTicker {
-  final _listeners = &lt;PriceListener&gt;[];
-  void addListener(PriceListener listener) =&gt; _listeners.add(listener);
-  void removeListener(PriceListener listener) =&gt; _listeners.remove(listener); // remove so bằng ==
-  void publish(int priceVnd) {
-    for (final listener in _listeners) {
-      listener(priceVnd);
+class LoginCommand {                                  // thay cho Command1 (một ChangeNotifier) của compass_app
+  final _listeners = &lt;VoidCallback&gt;[];
+  bool completed = false;
+
+  void addListener(VoidCallback listener) =&gt; _listeners.add(listener);
+  void removeListener(VoidCallback listener) =&gt; _listeners.remove(listener); // remove so bằng ==
+  void execute() {
+    completed = true;
+    for (final listener in _listeners) {              // tương đương notifyListeners()
+      listener();
     }
   }
   int get listenerCount =&gt; _listeners.length;
 }
 
-class PriceBadge {
-  PriceBadge(this.ticker);
-  final PriceTicker ticker;
+class LoginScreenState {
+  LoginScreenState(this.login);
+  final LoginCommand login;
 
-  void attach() =&gt; ticker.addListener(_onPrice);      // (1) tear-off: giá trị hàm gắn với this
-  void detach() =&gt; ticker.removeListener(_onPrice);   // (3) tear-off mới, nhưng == tear-off ở (1)
-  void _onPrice(int priceVnd) =&gt; print('Badge hiển thị $priceVnd đ');
+  void initState() =&gt; login.addListener(_onResult);    // (1) tear-off: giá trị hàm gắn với this
+  void dispose() =&gt; login.removeListener(_onResult);   // (3) tear-off mới, nhưng == tear-off ở (1)
+  void _onResult() =&gt; print('Đăng nhập xong: completed = \${login.completed}');
 }
 
-class BuggyBadge {
-  BuggyBadge(this.ticker);
-  final PriceTicker ticker;
+class BuggyLoginScreenState {
+  BuggyLoginScreenState(this.login);
+  final LoginCommand login;
 
-  void attach() =&gt; ticker.addListener((price) =&gt; _onPrice(price));    // closure A
-  void detach() =&gt; ticker.removeListener((price) =&gt; _onPrice(price)); // closure B, khác A
-  void _onPrice(int priceVnd) =&gt; print('BuggyBadge hiển thị $priceVnd đ');
+  void initState() =&gt; login.addListener(() =&gt; _onResult());    // closure A
+  void dispose() =&gt; login.removeListener(() =&gt; _onResult());   // closure B, khác A
+  void _onResult() =&gt; print('BuggyLoginScreenState nhận kết quả');
 }
 
 void main() {
-  final ticker = PriceTicker();
-  final badge = PriceBadge(ticker);
-  badge.attach();                                     // (1)
-  ticker.publish(450000);                             // (2) ticker gọi listener
-  badge.detach();                                     // (3)
-  ticker.publish(420000);                             // (4) không còn ai nhận
-  print('Sau detach PriceBadge: \${ticker.listenerCount} listener');
+  final login = LoginCommand();
+  final screen = LoginScreenState(login);
+  screen.initState();                                 // (1)
+  login.execute();                                    // (2) command gọi listener
+  screen.dispose();                                   // (3)
+  login.execute();                                    // (4) không còn ai nhận
+  print('Sau dispose LoginScreenState: \${login.listenerCount} listener');
 
-  final buggy = BuggyBadge(ticker);
-  buggy.attach();
-  buggy.detach();
-  print('Sau detach BuggyBadge: \${ticker.listenerCount} listener'); // vẫn còn 1: rò listener
+  final buggy = BuggyLoginScreenState(login);
+  buggy.initState();
+  buggy.dispose();
+  print('Sau dispose BuggyLoginScreenState: \${login.listenerCount} listener'); // vẫn còn 1: rò listener
 }</code></pre>
 
-<p><strong>Kết quả:</strong></p>
+<p>Chuyển thể từ <code>compass_app/app/lib/ui/auth/login/widgets/login_screen.dart</code> (gọi <code>widget.viewModel.login.addListener(_onResult)</code> trong <code>initState</code> và <code>removeListener(_onResult)</code> trong <code>dispose</code>) và <code>compass_app/app/lib/utils/command.dart</code>. Bản Dart thuần thay <code>ChangeNotifier</code> bằng một danh sách listener tự viết để chạy được bằng <code>dart run</code>.</p>
 
-<pre data-lang="text"><code>Badge hiển thị 450000 đ
-Sau detach PriceBadge: 0 listener
-Sau detach BuggyBadge: 1 listener</code></pre>
+<p><strong>Kết quả</strong> (<code>dart run login_listener.dart</code>):</p>
 
-<p>Giá <code>420000</code> không được in: listener đã bị gỡ ở bước 3. Nếu thật sự cần lambda (ví dụ phải truyền thêm tham số), lưu lambda vào một field rồi dùng <strong>cùng field đó</strong> cho cả <code>add</code> và <code>remove</code>.</p>
+<pre data-lang="text"><code>Đăng nhập xong: completed = true
+Sau dispose LoginScreenState: 0 listener
+Sau dispose BuggyLoginScreenState: 1 listener</code></pre>
+
+<p>Lần <code>execute()</code> thứ hai không in gì: listener đã bị gỡ ở bước 3. Nếu thật sự cần lambda (ví dụ phải truyền thêm tham số), lưu lambda vào một field rồi dùng <strong>cùng field đó</strong> cho cả <code>add</code> và <code>remove</code>.</p>
 
 <h3>Toán tử: bức tranh chung và độ ưu tiên</h3>
 
@@ -3062,10 +3273,10 @@ Sau detach BuggyBadge: 1 listener</code></pre>
   print(-7 ~/ 2);          // -3
   print(-7 % 3);           // 2: % của Dart luôn không âm
   print((-7).remainder(3)); // -1: giống % của Kotlin/Java
-  var stock = 10;
-  stock -= 3;              // compound assignment
-  stock++;
-  print(stock);            // 8
+  var unread = 10;
+  unread -= 3;             // compound assignment
+  unread++;
+  print(unread);           // 8
 }</code></pre>
 
 <p><strong>Kết quả:</strong></p>
@@ -3120,17 +3331,17 @@ Sau detach BuggyBadge: 1 listener</code></pre>
   <li>Trước khi gọi method <code>==</code>, ngôn ngữ xử lý null: hai vế cùng null là <code>true</code>, một vế null là <code>false</code>; chỉ khi cả hai khác null mới gọi <code>a.==(b)</code>. Vì vậy method <code>==</code> không bao giờ nhận <code>null</code>.</li>
 </ul>
 
-<pre data-lang="dart"><code>class CartItem {
-  const CartItem(this.productId);
-  final int productId;
+<pre data-lang="dart"><code>class Book {
+  const Book(this.id);
+  final int id;
 }
 void main() {
-  final a = CartItem(7);
-  final b = CartItem(7);
+  final a = Book(7);
+  final b = Book(7);
   print(a == b);                          // false: == mặc định của Object so identity
   print(identical(a, a));                 // true
-  print('tai nghe' == 'tai ' 'nghe');     // true: String override == theo nội dung
-  print(identical(const CartItem(7), const CartItem(7))); // true: hằng const được canonicalize
+  print('Flutter' == 'Flut' 'ter');       // true: String override == theo nội dung
+  print(identical(const Book(7), const Book(7))); // true: hằng const được canonicalize
 }</code></pre>
 
 <p><strong>Kết quả:</strong></p>
@@ -3150,20 +3361,20 @@ true</code></pre>
   <li><strong>Điều kiện</strong>: <code>condition ? a : b</code> là biểu thức, dùng được trong interpolation, trong đối số, sau <code>=&gt;</code>. Kotlin không cần toán tử này vì <code>if</code> của Kotlin là biểu thức; <code>if</code> của Dart là câu lệnh (<a href="control_flow_patterns.md" target="_blank" rel="noopener">1.2.3</a>).</li>
 </ul>
 
-<p>Bitwise ít gặp trong code app, chủ yếu khi đọc cờ từ API hoặc platform:</p>
+<p>Bitwise ít gặp trong code app, chủ yếu khi đọc cờ từ API hoặc platform, ví dụ bit quyền đọc/ghi/chạy kiểu Unix trong <code>FileStat.mode</code> của <code>dart:io</code>:</p>
 
-<pre data-lang="dart"><code>// notification_settings.dart
-const orderUpdates = 1 &lt;&lt; 0;   // 0b001
-const promotions = 1 &lt;&lt; 1;     // 0b010
-const chatMessages = 1 &lt;&lt; 2;   // 0b100
+<pre data-lang="dart"><code>// file_permissions.dart
+const execute = 1 &lt;&lt; 0;   // 0b001
+const write = 1 &lt;&lt; 1;     // 0b010
+const read = 1 &lt;&lt; 2;      // 0b100
 
 void main() {
-  var enabled = orderUpdates | chatMessages;       // bật hai loại
-  print(enabled);                                  // 5
-  print(enabled &amp; promotions != 0);                // false: &amp; đứng trên !=, đọc là (enabled &amp; promotions) != 0
-  enabled ^= promotions;                           // đảo trạng thái khuyến mãi
-  print((enabled &amp; promotions) != 0);              // true
-  print(enabled.toRadixString(2));                 // 111
+  var mode = read | execute;                       // bật hai quyền: r-x
+  print(mode);                                     // 5
+  print(mode &amp; write != 0);                        // false: &amp; đứng trên !=, đọc là (mode &amp; write) != 0
+  mode ^= write;                                   // đảo quyền ghi
+  print((mode &amp; write) != 0);                      // true
+  print(mode.toRadixString(2));                    // 111
 }</code></pre>
 
 <p><strong>Kết quả:</strong></p>
@@ -3173,43 +3384,45 @@ false
 true
 111</code></pre>
 
-<p>Trong code mới, ưu tiên <code>Set</code> của enum thay cho bitmask; bitmask chỉ đáng dùng khi định dạng dữ liệu đã quy định sẵn. Dù độ ưu tiên đúng ý, vẫn nên viết ngoặc như dòng <code>(enabled &amp; promotions) != 0</code>.</p>
+<p>Trong code mới, ưu tiên <code>Set</code> của enum thay cho bitmask; bitmask chỉ đáng dùng khi định dạng dữ liệu đã quy định sẵn. Dù độ ưu tiên đúng ý, vẫn nên viết ngoặc như dòng <code>(mode &amp; write) != 0</code>.</p>
 
 <h3>Cascade: .. và ?..</h3>
 
 <p>Cascade <code>..</code> thực hiện <strong>một chuỗi thao tác trên cùng một object</strong> (gán field, gọi method) và cả biểu thức <strong>trả về chính object đó</strong>, bỏ qua giá trị trả về của từng thao tác. Gần với <code>apply { }</code> của Kotlin, nhưng là cú pháp chứ không phải hàm. <code>?..</code> là dạng null-aware: đặt ở thao tác đầu tiên, receiver null thì cả chuỗi bị bỏ qua.</p>
 
-<pre data-lang="dart"><code>// receipt.dart
-class Receipt {
-  String? customerName;
-  final lines = &lt;String&gt;[];
-  void addLine(String line) =&gt; lines.add(line);
+<p>Ví dụ dưới dựng bản tóm tắt chuyến đi (điểm đến và các hoạt động), dữ liệu lấy từ <code>compass_app</code>:</p>
+
+<pre data-lang="dart"><code>// trip_summary.dart
+class TripSummary {
+  String? destination;
+  final activities = &lt;String&gt;[];
+  void addActivity(String name) =&gt; activities.add(name);
 }
 
-Receipt? findDraft(String customerName) =&gt; null;  // giả lập: không có hoá đơn nháp
+TripSummary? findDraft(String destinationRef) =&gt; null;  // giả lập: không có bản nháp
 
 void main() {
-  final receipt = Receipt()
-    ..customerName = 'Lan'          // gán field trên cùng object
-    ..addLine('Tai nghe x2')        // gọi method, bỏ qua giá trị trả về
-    ..addLine('Phí ship');
-  print('\${receipt.customerName}: \${receipt.lines}');
+  final trip = TripSummary()
+    ..destination = 'Alaska'                   // gán field trên cùng object
+    ..addActivity('Dog Sledding Experience')   // gọi method, bỏ qua giá trị trả về
+    ..addActivity('Wildlife Viewing Cruise');
+  print('\${trip.destination}: \${trip.activities}');
 
   final text = StringBuffer()
-    ..write('Tổng: ')
-    ..write(930000)
+    ..write('Trip to ')
+    ..write(trip.destination)
     ..toString();                   // kết quả toString() bị bỏ, cả biểu thức vẫn là StringBuffer
   print(text.runtimeType);
 
-  final draft = findDraft('Lan');   // kiểu Receipt?
-  draft?..addLine('Không chạy')     // ?.. : draft null thì bỏ qua cả chuỗi cascade
-    ..addLine('Cũng không chạy');
+  final draft = findDraft('alaska');   // kiểu TripSummary?
+  draft?..addActivity('Không chạy')    // ?.. : draft null thì bỏ qua cả chuỗi cascade
+    ..addActivity('Cũng không chạy');
   print(draft);
 }</code></pre>
 
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>Lan: [Tai nghe x2, Phí ship]
+<pre data-lang="text"><code>Alaska: [Dog Sledding Experience, Wildlife Viewing Cruise]
 StringBuffer
 null</code></pre>
 
@@ -3219,50 +3432,55 @@ null</code></pre>
 
 <p>Class định nghĩa toán tử bằng method có tên <code>operator</code> + ký hiệu. Các toán tử định nghĩa được: <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>==</code>, <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>~/</code>, <code>%</code>, <code>|</code>, <code>^</code>, <code>&amp;</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code>, <code>&gt;&gt;&gt;</code>, <code>~</code>, <code>[]</code>, <code>[]=</code> và unary minus (<code>operator -()</code>). Không định nghĩa được <code>!=</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>??</code>, <code>+=</code>: chúng được suy ra hoặc do ngôn ngữ xử lý.</p>
 
-<p>Toán tử nhị phân được tra trên <strong>operand bên trái</strong>: <code>money * 2</code> gọi <code>Money.*</code>, còn <code>2 * money</code> gọi <code>int.*</code> và là lỗi compile vì <code>int.*</code> không nhận <code>Money</code>. Kotlin dùng <code>operator fun plus</code> với tên chữ; Dart dùng chính ký hiệu.</p>
+<p>Toán tử nhị phân được tra trên <strong>operand bên trái</strong>: <code>offset * 2</code> gọi <code>Offset.*</code>, còn <code>2 * offset</code> gọi <code>int.*</code> và là lỗi compile vì <code>int.*</code> không nhận <code>Offset</code>. Kotlin dùng <code>operator fun plus</code> với tên chữ; Dart dùng chính ký hiệu.</p>
 
-<h4>Ví dụ: kiểu Money cho giỏ hàng</h4>
+<h4>Ví dụ: kiểu Offset cho vị trí khi kéo thả</h4>
 
-<p><strong>Bài toán:</strong> giỏ hàng cộng tiền, nhân theo số lượng, so sánh với hạn mức thanh toán. Dùng <code>int</code> trần thì dễ cộng nhầm tiền với số lượng; một kiểu <code>Money</code> có toán tử riêng giữ code đọc như công thức mà vẫn đúng kiểu.</p>
+<p><strong>Bài toán:</strong> khi người dùng kéo một phần tử trên màn hình, vị trí mới là vị trí cũ cộng độ dịch chuyển (có thể nhân hệ số), và cần so với giới hạn của vùng chứa. Dùng hai biến <code>double</code> rời thì dễ cộng nhầm <code>dx</code> với <code>dy</code>; một kiểu <code>Offset</code> có toán tử riêng giữ code đọc như công thức vector mà vẫn đúng kiểu. Flutter có sẵn kiểu này (<code>Offset</code> trong <code>dart:ui</code>, với <code>+</code>, <code>-</code>, <code>*</code>, unary <code>-</code> và <code>&lt;</code>); bản dưới viết lại rút gọn bằng Dart thuần để thấy toán tử được khai báo thế nào.</p>
 
-<pre data-lang="dart"><code>// money.dart
-class Money {
-  const Money(this.vnd);
-  final int vnd;
+<pre data-lang="dart"><code>// offset.dart
+class Offset {
+  const Offset(this.dx, this.dy);
+  final double dx;
+  final double dy;
 
-  Money operator +(Money other) =&gt; Money(vnd + other.vnd);   // a + b gọi a.+(b)
-  Money operator *(int quantity) =&gt; Money(vnd * quantity);   // vế phải là int, không phải Money
-  Money operator -() =&gt; Money(-vnd);                         // unary minus: -a
-  bool operator &lt;(Money other) =&gt; vnd &lt; other.vnd;
+  Offset operator +(Offset other) =&gt; Offset(dx + other.dx, dy + other.dy); // a + b gọi a.+(b)
+  Offset operator *(double operand) =&gt; Offset(dx * operand, dy * operand); // vế phải là double, không phải Offset
+  Offset operator -() =&gt; Offset(-dx, -dy);                                 // unary minus: -a
+  bool operator &lt;(Offset other) =&gt; dx &lt; other.dx &amp;&amp; dy &lt; other.dy;
 
   @override
-  bool operator ==(Object other) =&gt; other is Money &amp;&amp; other.vnd == vnd;
+  bool operator ==(Object other) =&gt; other is Offset &amp;&amp; other.dx == dx &amp;&amp; other.dy == dy;
   @override
-  int get hashCode =&gt; vnd.hashCode;                          // override == thì phải override hashCode
+  int get hashCode =&gt; Object.hash(dx, dy);    // override == thì phải override hashCode
   @override
-  String toString() =&gt; '$vnd đ';
+  String toString() =&gt; 'Offset($dx, $dy)';
 }
 
 void main() {
-  const headphone = Money(450000);
-  const shipping = Money(30000);
-  var total = headphone * 2 + shipping;    // * trước +, như số học thường
-  print(total);
-  total += -Money(50000);                  // += tự có từ +, unary - từ operator -()
-  print(total);
-  print(total &lt; const Money(1000000));
-  print(Money(30000) == shipping);         // true: so theo giá trị
-  print(Money(30000) != shipping);         // false: != là !(a == b), không override riêng
-  // print(2 * headphone);                 // lỗi compile: int.* không nhận Money
+  const start = Offset(10, 20);
+  const dragDelta = Offset(5, -2);
+  var position = start + dragDelta * 2;    // * trước +, như số học thường
+  print(position);
+  position += -Offset(4, 4);               // += tự có từ +, unary - từ operator -()
+  print(position);
+  print(position &lt; const Offset(100, 100));
+  print(Offset(5, -2) == dragDelta);       // true: so theo giá trị
+  print(Offset(5, -2) != dragDelta);       // false: != là !(a == b), không override riêng
+  // print(2 * dragDelta);                 // lỗi compile: int.* không nhận Offset
 }</code></pre>
 
-<p><strong>Kết quả:</strong></p>
+<p>Chuyển thể từ class <code>Offset</code> của <code>dart:ui</code> (API docs: <code>Offset</code> class trên api.flutter.dev). <code>Offset</code> thật còn có <code>-</code>, <code>/</code>, <code>~/</code>, <code>%</code>, <code>&amp;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code> và <code>toString</code> in một chữ số thập phân.</p>
 
-<pre data-lang="text"><code>930000 đ
-880000 đ
+<p><strong>Kết quả</strong> (<code>dart run offset.dart</code>):</p>
+
+<pre data-lang="text"><code>Offset(20.0, 16.0)
+Offset(16.0, 12.0)
 true
 true
 false</code></pre>
+
+<p>Literal <code>10</code>, <code>20</code> được đổi thành <code>double</code> vì tham số có kiểu <code>double</code> (context type, <a href="variables_and_types.md" target="_blank" rel="noopener">1.2.1</a>). <code>Object.hash</code> kết hợp hashCode của nhiều field; quy tắc đầy đủ ở <a href="classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5</a>.</p>
 
 <ul>
   <li>Toán tử giữ nguyên độ ưu tiên của ngôn ngữ: định nghĩa lại <code>*</code> không làm nó đứng sau <code>+</code>.</li>
@@ -3274,7 +3492,7 @@ false</code></pre>
 
 <h3>Ghép validator cho form từ các hàm nhỏ</h3>
 
-<p><strong>Bài toán:</strong> form đăng ký có nhiều ô, mỗi ô một bộ luật (bắt buộc, độ dài tối thiểu, phải có chữ số...). Viết một hàm kiểm tra riêng cho mỗi ô thì lặp code; cần các luật nhỏ có tham số, ghép lại được. Đây chính là hình dạng mà Flutter dùng: <code>TextFormField(validator: ...)</code> nhận một hàm trả về thông báo lỗi hoặc <code>null</code>.</p>
+<p><strong>Bài toán:</strong> form đăng ký có nhiều ô, mỗi ô một bộ luật (bắt buộc, độ dài tối thiểu, phải có chữ số...). Viết một hàm kiểm tra riêng cho mỗi ô thì lặp code; cần các luật nhỏ có tham số, ghép lại được. Đây chính là hình dạng mà Flutter dùng: <code>TextFormField(validator: ...)</code> nhận một hàm trả về thông báo lỗi hoặc <code>null</code>. Sample <code>form_app</code> (<code>lib/src/validation.dart</code>) viết validator inline cho từng ô: ô rỗng thì trả <code>'Please enter an adjective.'</code>, không phải tính từ thì trả <code>'Not a valid adjective.'</code>, hợp lệ thì trả <code>null</code>, và ô danh từ lặp lại đúng khuôn đó; ví dụ dưới tách các luật thành hàm nhỏ để dùng lại giữa các ô.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
@@ -3350,16 +3568,29 @@ TextFormField(
 
 <p><code>onPressed</code> của button có kiểu <code>VoidCallback?</code> (<code>void Function()?</code>). Truyền <strong>tear-off</strong> hoặc lambda; đừng gọi hàm.</p>
 
-<pre data-lang="dart"><code>// checkout_button.dart (Flutter)
-ElevatedButton(
-  onPressed: isSubmitting ? null : submitOrder,   // null: button bị vô hiệu hoá
-  child: const Text('Đặt hàng'),
+<pre data-lang="dart"><code>// sign_in_button.dart (Flutter)
+FilledButton(
+  onPressed: viewModel.login.running ? null : _submit,   // null: button bị vô hiệu hoá
+  child: const Text('Đăng nhập'),
 )
 
-// Sai: submitOrder() chạy ngay mỗi lần build, onPressed nhận kết quả void của nó
-// onPressed: submitOrder(),</code></pre>
+// Sai: _submit() chạy ngay mỗi lần build, onPressed nhận kết quả void của nó
+// onPressed: _submit(),</code></pre>
 
-<p>Hàm cần đối số thì bọc lambda: <code>onPressed: () =&gt; addToCart(product.id)</code>.</p>
+<p>Hàm cần đối số thì bọc lambda, như nút đăng nhập của <code>compass_app</code> (<code>lib/ui/auth/login/widgets/login_screen.dart</code>) gọi <code>login.execute</code> với record email, mật khẩu đọc từ hai ô nhập:</p>
+
+<pre data-lang="dart"><code>// login_screen.dart (Flutter), trích từ compass_app
+FilledButton(
+  onPressed: () {
+    widget.viewModel.login.execute((
+      _email.value.text,
+      _password.value.text,
+    ));
+  },
+  child: Text(AppLocalization.of(context).login),
+)</code></pre>
+
+<p>Lambda được tạo lại mỗi lần <code>build</code>, nhưng ở đây không sao: button chỉ gọi nó, không cần so sánh hay huỷ đăng ký như listener ở trên. <code>running</code> là getter của <code>Command</code> cho biết thao tác đang chạy.</p>
 
 <h3>Cấu hình object nhiều thuộc tính bằng cascade</h3>
 
@@ -3385,12 +3616,12 @@ final ringPaint = Paint()
   <tbody>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;">Positional</td>
-      <td style="padding:8px 12px;">Một hai đối số, ý nghĩa hiển nhiên từ tên hàm (<code>subtotal(price, quantity)</code>)</td>
+      <td style="padding:8px 12px;">Một hai đối số, ý nghĩa hiển nhiên từ tên hàm (<code>tripNights(startDate, endDate)</code>)</td>
       <td style="padding:8px 12px;">Cờ <code>bool</code>, nhiều đối số cùng kiểu, đối số tuỳ chọn</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;">Named + <code>required</code></td>
-      <td style="padding:8px 12px;">Đối số bắt buộc nhưng cần đọc được ở chỗ gọi (<code>page: 2</code>)</td>
+      <td style="padding:8px 12px;">Đối số bắt buộc nhưng cần đọc được ở chỗ gọi (<code>query: 'forest'</code>)</td>
       <td style="padding:8px 12px;">Hàm một tham số rõ nghĩa</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
@@ -3445,9 +3676,9 @@ sendOtp();   // compile được, phoneNumber là null, lỗi chỉ lộ khi ch�
 
 <p>Named của Dart mặc định là tuỳ chọn. Đối số mà hàm không thể chạy thiếu thì khai báo <code>required String phoneNumber</code>.</p>
 
-<p><strong>2. Gọi hàm thay vì truyền hàm.</strong> <code>onPressed: submitOrder()</code> chạy hàm ngay lúc build. Hàm trả về <code>void</code> thì analyzer báo <code>use_of_void_result</code>, nhưng hàm trả về một function hoặc tham số kiểu <code>dynamic</code> thì lỗi lọt qua. Viết <code>onPressed: submitOrder</code>.</p>
+<p><strong>2. Gọi hàm thay vì truyền hàm.</strong> <code>onPressed: signIn()</code> chạy hàm ngay lúc build. Hàm trả về <code>void</code> thì analyzer báo <code>use_of_void_result</code>, nhưng hàm trả về một function hoặc tham số kiểu <code>dynamic</code> thì lỗi lọt qua. Viết <code>onPressed: signIn</code>.</p>
 
-<p><strong>3. Huỷ listener bằng một lambda mới.</strong> Hai lambda không bằng nhau nên <code>remove</code> không tìm thấy (xem <code>BuggyBadge</code> ở trên). Dùng tear-off cho cả hai lần, hoặc lưu lambda vào field.</p>
+<p><strong>3. Huỷ listener bằng một lambda mới.</strong> Hai lambda không bằng nhau nên <code>remove</code> không tìm thấy (xem <code>BuggyLoginScreenState</code> ở trên). Dùng tear-off cho cả hai lần, hoặc lưu lambda vào field.</p>
 
 <p><strong>4. Tear-off instance method từ tên class.</strong> <code>names.map(String.toUpperCase)</code> là lỗi compile (<code>Instance member 'toUpperCase' can't be accessed using static access</code>). Instance method chỉ tear-off được từ một object (<code>buffer.write</code>); với từng phần tử thì viết <code>names.map((name) =&gt; name.toUpperCase())</code>.</p>
 
@@ -3460,9 +3691,9 @@ final index = (current - 1) % length;     // current = 0: Kotlin ra -1, Dart ra 
 
 <p><strong>6. Tưởng cascade trả về kết quả của thao tác cuối.</strong> <code>final s = StringBuffer()..write('a')..toString();</code> cho <code>s</code> là <code>StringBuffer</code>: cascade luôn trả về receiver.</p>
 
-<p><strong>7. Override <code>==</code> mà không override <code>hashCode</code>.</strong> Hai <code>Money(30000)</code> bằng nhau theo <code>==</code> nhưng khác <code>hashCode</code>, nên <code>Set&lt;Money&gt;</code> giữ cả hai và <code>Map</code> không tìm thấy key. Luôn override cả hai.</p>
+<p><strong>7. Override <code>==</code> mà không override <code>hashCode</code>.</strong> Hai <code>Offset(5, -2)</code> bằng nhau theo <code>==</code> nhưng khác <code>hashCode</code>, nên <code>Set&lt;Offset&gt;</code> giữ cả hai và <code>Map</code> không tìm thấy key. Luôn override cả hai, như <code>BookstoreAuth</code> trong sample <code>navigation_and_routing</code> (<code>lib/src/auth.dart</code>) override <code>operator ==</code> và <code>hashCode</code> cùng nhau.</p>
 
-<p><strong>8. Đọc sai độ ưu tiên của <code>??</code>.</strong> <code>subtotal ?? 0 + shippingFee</code> là <code>subtotal ?? (0 + shippingFee)</code>: khi <code>subtotal</code> khác null thì phí ship bị bỏ mất. Viết <code>(subtotal ?? 0) + shippingFee</code>.</p>
+<p><strong>8. Đọc sai độ ưu tiên của <code>??</code>.</strong> <code>unreadCount ?? 0 + newMessages</code> là <code>unreadCount ?? (0 + newMessages)</code>: khi <code>unreadCount</code> khác null thì số tin mới bị bỏ mất. Viết <code>(unreadCount ?? 0) + newMessages</code>.</p>
 
 <h2>Lịch sử phát triển</h2>
 
@@ -3497,7 +3728,7 @@ final index = (current - 1) % length;     // current = 0: Kotlin ra -1, Dart ra 
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;">Dart 2.15 (12/2021)</td>
-      <td style="padding:8px 12px;">Constructor tear-off (<code>Product.new</code>)</td>
+      <td style="padding:8px 12px;">Constructor tear-off (<code>Book.new</code>)</td>
       <td style="padding:8px 12px;">Truyền constructor như hàm mà không bọc lambda</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
@@ -3539,7 +3770,7 @@ final index = (current - 1) % length;     // current = 0: Kotlin ra -1, Dart ra 
   <li>Vì sao named parameter của Dart mặc định là tuỳ chọn, và điều đó ảnh hưởng thế nào tới thiết kế API?</li>
   <li>Một closure tạo trong hàm đã return vẫn đọc và sửa được biến local của hàm đó; biến ấy sống ở đâu?</li>
   <li>Vì sao <code>removeListener(_onChanged)</code> gỡ được listener còn <code>removeListener(() =&gt; _onChanged())</code> thì không?</li>
-  <li>Vì sao <code>2 * money</code> lỗi còn <code>money * 2</code> thì không?</li>
+  <li>Vì sao <code>2 * offset</code> lỗi còn <code>offset * 2</code> thì không?</li>
   <li>Cascade khác gì một chuỗi method trả về <code>this</code> (builder pattern), và khi nào sự khác biệt đó gây bug?</li>
 </ul>
 
@@ -3556,6 +3787,12 @@ final index = (current - 1) % length;     // current = 0: Kotlin ra -1, Dart ra 
   <li><a href="https://api.dart.dev/dart-core/num/operator_modulo.html" target="_blank" rel="noopener">num operator %</a>, api.dart.dev</li>
   <li><a href="https://api.flutter.dev/flutter/widgets/FormFieldValidator.html" target="_blank" rel="noopener">FormFieldValidator</a>, api.flutter.dev</li>
   <li><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier/removeListener.html" target="_blank" rel="noopener">ChangeNotifier.removeListener</a>, api.flutter.dev</li>
+  <li><a href="https://api.flutter.dev/flutter/dart-ui/Offset-class.html" target="_blank" rel="noopener">Offset class</a>, api.flutter.dev: nguồn của ví dụ operator overloading</li>
+  <li><a href="https://github.com/flutter/samples/blob/main/desktop_photo_search/material/lib/src/unsplash/unsplash.dart" target="_blank" rel="noopener">desktop_photo_search/material/lib/src/unsplash/unsplash.dart</a>, flutter/samples: chữ ký <code>searchPhotos</code> với tham số named</li>
+  <li><a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/auth/login/widgets/login_screen.dart" target="_blank" rel="noopener">compass_app/app/lib/ui/auth/login/widgets/login_screen.dart</a> và <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/utils/command.dart" target="_blank" rel="noopener">compass_app/app/lib/utils/command.dart</a>, flutter/samples: tear-off <code>_onResult</code> khi đăng ký và huỷ listener, callback <code>onPressed</code></li>
+  <li><a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/domain/use_cases/booking/booking_share_use_case.dart" target="_blank" rel="noopener">compass_app/app/lib/domain/use_cases/booking/booking_share_use_case.dart</a>, flutter/samples: <code>typedef ShareFunction</code></li>
+  <li><a href="https://github.com/flutter/samples/blob/main/form_app/lib/src/validation.dart" target="_blank" rel="noopener">form_app/lib/src/validation.dart</a>, flutter/samples: validator của <code>TextFormField</code></li>
+  <li><a href="https://github.com/flutter/samples/blob/main/navigation_and_routing/lib/src/auth.dart" target="_blank" rel="noopener">navigation_and_routing/lib/src/auth.dart</a>, flutter/samples: override <code>==</code> cùng <code>hashCode</code></li>
 </ul>
     `
   },
@@ -3565,7 +3802,7 @@ final index = (current - 1) % length;     // current = 0: Kotlin ra -1, Dart ra 
     summary: 'Control flow là các cấu trúc quyết định câu lệnh nào chạy tiếp theo (rẽ nhánh, lặp, ném và bắt exception). Từ Dart 3, các cấu trúc này dùng chung pattern, một mô tả hình dạng của giá trị vừa kiểm tra giá trị có khớp không vừa tách các phần bên trong ra biến, và compiler dựa vào pattern để kiểm tra switch đã phủ hết mọi trường hợp chưa.',
     status: 'published',
     difficulty: 'intermediate',
-    estimatedReadingTime: '25 phút',
+    estimatedReadingTime: '27 phút',
     depth: 'standard',
     tags: ['flutter', 'dart', 'session-01', 'control-flow', 'switch', 'patterns', 'exhaustiveness', 'exceptions'],
     domain: 'Flutter Development',
@@ -3580,8 +3817,8 @@ final index = (current - 1) % length;     // current = 0: Kotlin ra -1, Dart ra 
       'Biết khi nào dùng if, if-case, switch statement hay switch expression cho một nhánh rẽ.'
     ],
     knowledgeGap: 'Không nắm pattern và exhaustiveness thì code đọc JSON hay xử lý state thành chuỗi if lồng nhau kèm cast thủ công, và thêm một trạng thái mới là quên xử lý ở vài màn hình mà compiler không báo. Không phân biệt Exception với Error thì catch (e) nuốt luôn bug lập trình, app chạy tiếp với dữ liệu sai thay vì dừng đúng chỗ hỏng.',
-    updatedAt: '2026-11-17',
-    readTime: '25 phút',
+    updatedAt: '2026-11-21',
+    readTime: '27 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
 
@@ -3610,7 +3847,7 @@ String greet(Object? json) {
   return 'Phản hồi không đúng định dạng';
 }</code></pre>
 
-<p>Code dài, dễ sót một bước kiểm tra, và compiler không biết bạn đã xử lý hết các trường hợp hay chưa. Ngoài ra, khi luồng chạy bình thường <strong>không thể tiếp tục</strong> (dữ liệu sai định dạng, hết hàng), cần một cách thoát ra và đưa lỗi lên chỗ biết cách xử lý: exception.</p>
+<p>Code dài, dễ sót một bước kiểm tra, và compiler không biết bạn đã xử lý hết các trường hợp hay chưa. Ngoài ra, khi luồng chạy bình thường <strong>không thể tiếp tục</strong> (dữ liệu sai định dạng, file không đọc được), cần một cách thoát ra và đưa lỗi lên chỗ biết cách xử lý: exception.</p>
 
 <h2>Sau khi học xong</h2>
 
@@ -3641,40 +3878,40 @@ String greet(Object? json) {
   <li><strong><code>break</code></strong> thoát vòng lặp gần nhất, <strong><code>continue</code></strong> bỏ qua phần còn lại của lượt hiện tại. Gắn <strong>label</strong> (<code>rows:</code>) trước vòng lặp để <code>break rows;</code> / <code>continue rows;</code> tác động thẳng vào vòng ngoài, thay vì dùng biến cờ.</li>
 </ul>
 
-<h4>Ví dụ: tìm ghế trống đầu tiên trong sơ đồ rạp</h4>
+<h4>Ví dụ: tìm khung giờ trống đầu tiên trong lịch tuần</h4>
 
-<p><strong>Bài toán:</strong> sơ đồ ghế là danh sách các hàng; mỗi ô là ghế đã bán, ghế trống hoặc lối đi. Cần tìm ghế trống đầu tiên rồi dừng ngay. <code>break</code> thường chỉ thoát vòng trong, nên cần label.</p>
+<p><strong>Bài toán:</strong> lịch tuần là danh sách các ngày; mỗi ô là một khung giờ đã có lịch, còn trống hoặc giờ nghỉ trưa. Cần tìm khung trống đầu tiên để xếp cuộc họp rồi dừng ngay. <code>break</code> thường chỉ thoát vòng trong, nên cần label.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li>Vòng ngoài (gắn label <code>rows</code>) duyệt từng hàng.</li>
-  <li>Vòng trong duyệt từng ô của hàng.</li>
-  <li>Ô là lối đi thì <code>continue</code> sang ô kế tiếp.</li>
-  <li>Ô là ghế trống thì ghi lại vị trí và <code>break rows</code>: thoát <strong>cả hai</strong> vòng.</li>
-  <li>In kết quả (hoặc "Hết ghế").</li>
+  <li>Vòng ngoài (gắn label <code>days</code>) duyệt từng ngày.</li>
+  <li>Vòng trong duyệt từng khung giờ của ngày.</li>
+  <li>Khung là giờ nghỉ trưa thì <code>continue</code> sang khung kế tiếp.</li>
+  <li>Khung còn trống thì ghi lại vị trí và <code>break days</code>: thoát <strong>cả hai</strong> vòng.</li>
+  <li>In kết quả (hoặc "Không còn khung trống").</li>
 </ol>
 
 <div class="mermaid">
 flowchart TD
-    A["(1) Hàng tiếp theo"] --&gt; B["(2) Ô tiếp theo trong hàng"]
-    B --&gt; C{"(3) Lối đi?"}
+    A["(1) Ngày tiếp theo"] --&gt; B["(2) Khung giờ tiếp theo trong ngày"]
+    B --&gt; C{"(3) Nghỉ trưa?"}
     C --&gt;|"có: continue"| B
-    C --&gt;|không| D{"(4) Ghế trống?"}
-    D --&gt;|"có: break rows"| E["(5) In kết quả"]
-    D --&gt;|không| F{"Hết ô trong hàng?"}
+    C --&gt;|không| D{"(4) Khung trống?"}
+    D --&gt;|"có: break days"| E["(5) In kết quả"]
+    D --&gt;|không| F{"Hết khung trong ngày?"}
     F --&gt;|chưa| B
-    F --&gt;|rồi| G{"Hết hàng?"}
+    F --&gt;|rồi| G{"Hết ngày?"}
     G --&gt;|chưa| A
     G --&gt;|rồi| E
 </div>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// seat_finder.dart
+<pre data-lang="dart"><code>// free_slot.dart
 void main() {
-  // 'X' = đã bán, 'O' = còn trống, '_' = lối đi
-  const seatMap = [
+  // 'X' = đã có lịch, 'O' = còn trống, '_' = nghỉ trưa
+  const week = [
     ['X', 'X', '_', 'X', 'X'],
     ['X', 'X', '_', 'O', 'X'],
     ['O', 'O', '_', 'O', 'O'],
@@ -3683,29 +3920,29 @@ void main() {
   String? firstFree;
   var checked = 0;
 
-  rows:
-  for (var row = 0; row &lt; seatMap.length; row++) {     // (1) duyệt từng hàng
-    for (var col = 0; col &lt; seatMap[row].length; col++) { // (2) duyệt từng ô
-      final cell = seatMap[row][col];
-      if (cell == '_') continue;                        // (3) lối đi: bỏ qua ô này
+  days:
+  for (var day = 0; day &lt; week.length; day++) {         // (1) duyệt từng ngày
+    for (var slot = 0; slot &lt; week[day].length; slot++) { // (2) duyệt từng khung giờ
+      final cell = week[day][slot];
+      if (cell == '_') continue;                         // (3) nghỉ trưa: bỏ qua khung này
       checked++;
       if (cell == 'O') {
-        firstFree = 'Hàng \${row + 1}, ghế \${col + 1}';  // (4) tìm thấy
-        break rows;                                     //     thoát cả hai vòng lặp
+        firstFree = 'Thứ \${day + 2}, khung \${slot + 1}'; // (4) tìm thấy
+        break days;                                      //     thoát cả hai vòng lặp
       }
     }
   }
 
-  print(firstFree ?? 'Hết ghế');                        // (5) sau vòng lặp
-  print('Đã kiểm tra $checked ghế');
+  print(firstFree ?? 'Không còn khung trống');           // (5) sau vòng lặp
+  print('Đã kiểm tra $checked khung');
 }</code></pre>
 
-<p><strong>Kết quả:</strong> <code>dart run seat_finder.dart</code> in:</p>
+<p><strong>Kết quả:</strong> <code>dart run free_slot.dart</code> in:</p>
 
-<pre data-lang="text"><code>Hàng 2, ghế 4
-Đã kiểm tra 7 ghế</code></pre>
+<pre data-lang="text"><code>Thứ 3, khung 4
+Đã kiểm tra 7 khung</code></pre>
 
-<p>Hàng 3 không được duyệt vì <code>break rows</code> dừng cả vòng ngoài. Chỉ viết <code>break</code> thì vòng ngoài chạy tiếp sang hàng 3 và <code>firstFree</code> bị ghi đè.</p>
+<p>Thứ 4 (hàng thứ ba) không được duyệt vì <code>break days</code> dừng cả vòng ngoài. Chỉ viết <code>break</code> thì vòng ngoài chạy tiếp sang Thứ 4 và <code>firstFree</code> bị ghi đè.</p>
 
 <h3>Switch statement</h3>
 
@@ -3920,7 +4157,7 @@ void main() {
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;">Constant</td>
-      <td style="padding:8px 12px;"><code>304</code>, <code>'ok'</code>, <code>null</code>, <code>Zone.inner</code>, <code>const (1 + 2)</code></td>
+      <td style="padding:8px 12px;"><code>304</code>, <code>'ok'</code>, <code>null</code>, <code>TimeOfDay.night</code>, <code>const (1 + 2)</code></td>
       <td style="padding:8px 12px;">Giá trị <code>==</code> hằng số</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
@@ -3971,8 +4208,8 @@ void main() {
 <p>Destructuring là dùng pattern ở irrefutable context để <strong>khai báo nhiều biến từ một giá trị</strong>. Bản thân kiểu record (field, equality) nằm ở <a href="variables_and_types.md" target="_blank" rel="noopener">1.2.1 Variables and Types</a>.</p>
 
 <pre data-lang="dart"><code>// Record: hàm trả nhiều giá trị, nơi gọi tách ra ngay
-(String, int) topSeller() =&gt; ('Áo thun', 120);
-final (name, sold) = topSeller();               // name = 'Áo thun', sold = 120
+(String, int) serverAddress() =&gt; ('api.example.com', 443);
+final (host, port) = serverAddress();           // host = 'api.example.com', port = 443
 
 // Record có field tên
 final ({String city, int zip}) address = (city: 'Huế', zip: 49000);
@@ -4223,6 +4460,34 @@ Lỗi: Mất kết nối</code></pre>
 
 <p>Exhaustiveness đi sâu cả vào field: nếu bỏ case <code>followers: 0</code> và đổi case còn lại thành <code>ProfileLoaded(:final name, followers: &gt; 0)</code>, compiler báo thiếu <code>ProfileLoaded(followers: int())</code>, vì <code>&gt; 0</code> không phủ hết <code>int</code>.</p>
 
+<p>Sample <code>compass_app</code> dựa vào đúng cơ chế này cho kết quả của mọi repository: <code>Result&lt;T&gt;</code> là sealed class với hai subtype <code>Ok</code> (có <code>value</code>) và <code>Error</code> (có <code>error</code>), và ViewModel xử lý nó bằng switch statement. Vì <code>Result</code> là sealed type, switch statement cũng phải đầy đủ:</p>
+
+<pre data-lang="dart"><code>// Rút gọn từ compass_app/app/lib/utils/result.dart
+sealed class Result&lt;T&gt; {
+  const Result();
+}
+
+final class Ok&lt;T&gt; extends Result&lt;T&gt; {
+  const Ok(this.value);
+  final T value;
+}
+
+final class Error&lt;T&gt; extends Result&lt;T&gt; { // che Error của dart:core trong file này
+  const Error(this.error);
+  final Exception error;
+}
+
+void showActivities(Result&lt;List&lt;String&gt;&gt; result) {
+  switch (result) {
+    case Ok():
+      print('Đã tải \${result.value.length} hoạt động'); // result đã được promote thành Ok
+    case Error():
+      print('Lỗi: \${result.error}');
+  }
+}</code></pre>
+
+<p>Trong thân <code>case Ok():</code>, biến cục bộ <code>result</code> được promote sang <code>Ok&lt;List&lt;String&gt;&gt;</code> nên đọc được <code>value</code> mà không cần cast. Bỏ <code>case Error():</code> thì <code>dart analyze</code> báo <code>non_exhaustive_switch_statement</code>: thiếu <code>Error&lt;List&lt;String&gt;&gt;()</code>.</p>
+
 <h3>Exception đồng bộ</h3>
 
 <p>Khi một hàm không thể tiếp tục luồng bình thường, nó <strong>ném</strong> (throw) một object. Luồng chạy dừng tại đó và đi ngược lên chuỗi lời gọi tới khối <code>try</code> gần nhất có mệnh đề bắt phù hợp. Không ai bắt thì chương trình Dart dòng lệnh in lỗi kèm stack trace rồi dừng; trong Flutter, framework nhận lỗi qua cơ chế báo lỗi của nó.</p>
@@ -4273,14 +4538,14 @@ Lỗi: Mất kết nối</code></pre>
 
 <p><strong>Bắt:</strong></p>
 
-<pre data-lang="dart"><code>// Đặt giữ hàng từ ô nhập số lượng
+<pre data-lang="dart"><code>// Đọc file cài đặt đã lưu (dart:io, dart:convert)
 try {
-  final quantity = int.parse(input);
-  reserve(quantity);
+  final text = File(path).readAsStringSync();
+  applySettings(jsonDecode(text));
 } on FormatException catch (e) {     // on: lọc theo kiểu; catch: lấy object
-  showError('Số lượng không hợp lệ: \${e.source}');
-} on OutOfStockException {           // chỉ cần kiểu, không cần object
-  showError('Hết hàng');
+  showError('File cài đặt hỏng: \${e.message}');
+} on FileSystemException {           // chỉ cần kiểu, không cần object
+  showError('Không đọc được file cài đặt');
 } catch (e, stackTrace) {            // không có on: bắt mọi thứ còn lại
   logger.severe('Lỗi không mong đợi', e, stackTrace);
   rethrow;                           // ném tiếp đúng object và stack trace gốc
@@ -4299,16 +4564,16 @@ try {
 
 <div class="callout callout-important"><span class="callout-icon">🔴</span><div class="callout-body">Bài này chỉ nói về exception <strong>đồng bộ</strong>: lỗi ném ra trong lúc khối <code>try</code> đang chạy. Lỗi bên trong một <code>Future</code> hay <code>Stream</code> chỉ bắt được bằng <code>try</code>/<code>catch</code> khi bạn <code>await</code> nó; chi tiết ở <a href="../async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a>.</div></div>
 
-<h4>Ví dụ: nhập đơn hàng từ file CSV</h4>
+<h4>Ví dụ: nhập danh mục sách từ file CSV</h4>
 
-<p><strong>Bài toán:</strong> nhập đơn từ CSV, mỗi dòng <code>mã,tên,số lượng</code>. Dòng sai định dạng thì bỏ qua, ghi lỗi, đi tiếp; bản tổng kết luôn được in, kể cả khi một bug (một <code>Error</code>) làm vỡ vòng lặp.</p>
+<p><strong>Bài toán:</strong> nhập sách vào thư viện từ CSV, mỗi dòng <code>tên sách,tác giả,năm xuất bản</code>. Dòng sai định dạng thì bỏ qua, ghi lỗi, đi tiếp; bản tổng kết luôn được in, kể cả khi một bug (một <code>Error</code>) làm vỡ vòng lặp. Dữ liệu sách lấy từ sample <code>navigation_and_routing</code>.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
   <li>Duyệt từng dòng.</li>
-  <li><code>parseQuantity</code> kiểm tra số cột; sai thì ném <code>InvalidOrderLine</code> (implement <code>Exception</code>).</li>
-  <li><code>int.parse</code> ném <code>FormatException</code> nếu số lượng không phải số.</li>
+  <li><code>parseBook</code> kiểm tra số cột; sai thì ném <code>InvalidBookLine</code> (implement <code>Exception</code>).</li>
+  <li><code>int.parse</code> ném <code>FormatException</code> nếu năm xuất bản không phải số.</li>
   <li>Hai mệnh đề <code>on ... catch</code> bắt đúng hai loại lỗi dữ liệu, ghi lại rồi đi tiếp. Một <code>Error</code> (bug) không khớp mệnh đề nào nên lọt ra ngoài.</li>
   <li><code>finally</code> của khối <code>try</code> ngoài luôn in tổng kết.</li>
 </ol>
@@ -4316,10 +4581,10 @@ try {
 <div class="mermaid">
 flowchart TD
     A["(1) Dòng tiếp theo"] --&gt; B{"(2) Đủ 3 cột?"}
-    B --&gt;|"không: throw InvalidOrderLine"| E["(4) on InvalidOrderLine: ghi lỗi"]
+    B --&gt;|"không: throw InvalidBookLine"| E["(4) on InvalidBookLine: ghi lỗi"]
     B --&gt;|có| C{"(3) int.parse thành công?"}
     C --&gt;|"không: FormatException"| F["(4) on FormatException: ghi lỗi"]
-    C --&gt;|có| D["Cộng vào tổng"]
+    C --&gt;|có| D["Thêm vào danh sách đã nhập"]
     D --&gt; H{"Hết dòng?"}
     E --&gt; H
     F --&gt; H
@@ -4329,9 +4594,9 @@ flowchart TD
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// order_import.dart
-class InvalidOrderLine implements Exception {
-  InvalidOrderLine(this.lineNumber, this.reason);
+<pre data-lang="dart"><code>// book_import.dart
+class InvalidBookLine implements Exception {
+  InvalidBookLine(this.lineNumber, this.reason);
   final int lineNumber;
   final String reason;
 
@@ -4339,29 +4604,29 @@ class InvalidOrderLine implements Exception {
   String toString() =&gt; 'Dòng $lineNumber: $reason';
 }
 
-int parseQuantity(String line, int lineNumber) {
+({String title, int year}) parseBook(String line, int lineNumber) {
   final columns = line.split(',');
   if (columns.length != 3) {
-    throw InvalidOrderLine(lineNumber, 'cần 3 cột, có \${columns.length}'); // (2)
+    throw InvalidBookLine(lineNumber, 'cần 3 cột, có \${columns.length}'); // (2)
   }
-  return int.parse(columns[2]); // (3) có thể ném FormatException
+  return (title: columns[0], year: int.parse(columns[2])); // (3) có thể ném FormatException
 }
 
-void importOrders(List&lt;String&gt; lines) {
-  var total = 0;
+void importBooks(List&lt;String&gt; lines) {
+  final books = &lt;({String title, int year})&gt;[];
   final errors = &lt;String&gt;[];
   try {
     for (var i = 0; i &lt; lines.length; i++) {           // (1) từng dòng
       try {
-        total += parseQuantity(lines[i], i + 1);
-      } on InvalidOrderLine catch (e) {                // (4) lỗi dữ liệu: ghi lại, đi tiếp
+        books.add(parseBook(lines[i], i + 1));
+      } on InvalidBookLine catch (e) {                 // (4) lỗi dữ liệu: ghi lại, đi tiếp
         errors.add(e.toString());
       } on FormatException catch (e) {
-        errors.add('Dòng \${i + 1}: số lượng "\${e.source}" không phải số');
+        errors.add('Dòng \${i + 1}: năm "\${e.source}" không phải số');
       }
     }
   } finally {
-    print('Tổng số lượng: $total, lỗi: \${errors.length}'); // (5) luôn chạy
+    print('Đã nhập \${books.length} sách, lỗi: \${errors.length}'); // (5) luôn chạy
   }
   for (final error in errors) {
     print(error);
@@ -4369,34 +4634,38 @@ void importOrders(List&lt;String&gt; lines) {
 }
 
 void main() {
-  importOrders([
-    'SKU-01,Áo thun,2',
-    'SKU-02,Quần jean',
-    'SKU-03,Mũ,ba',
-    'SKU-04,Tất,5',
+  importBooks([
+    'Left Hand of Darkness,Ursula K. Le Guin,1969',
+    'Kindred,Octavia E. Butler',
+    'Too Like the Lightning,Ada Palmer,năm 2016',
+    'The Lathe of Heaven,Ursula K. Le Guin,1971',
   ]);
 }</code></pre>
 
+<p>Tên sách và tác giả lấy từ <code>navigation_and_routing/lib/src/data/library.dart</code>; cột năm xuất bản thêm vào để có dữ liệu cần parse.</p>
+
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>Tổng số lượng: 7, lỗi: 2
+<pre data-lang="text"><code>Đã nhập 2 sách, lỗi: 2
 Dòng 2: cần 3 cột, có 2
-Dòng 3: số lượng "ba" không phải số</code></pre>
+Dòng 3: năm "năm 2016" không phải số</code></pre>
 
-<p>Dòng 1 và 4 được cộng (2 + 5). Nếu thay hai mệnh đề <code>on</code> bằng một <code>catch (e)</code>, hai dòng lỗi vẫn bị bỏ qua, nhưng một bug như đọc nhầm <code>columns[3]</code> (<code>RangeError</code>) cũng bị ghi thành "lỗi dữ liệu" và vòng lặp chạy tiếp như không có gì. Đó là lý do lọc bằng <code>on</code>.</p>
+<p>Dòng 1 và 4 được nhập. Nếu thay hai mệnh đề <code>on</code> bằng một <code>catch (e)</code>, hai dòng lỗi vẫn bị bỏ qua, nhưng một bug như đọc nhầm <code>columns[3]</code> (<code>RangeError</code>) cũng bị ghi thành "lỗi dữ liệu" và vòng lặp chạy tiếp như không có gì. Đó là lý do lọc bằng <code>on</code>.</p>
 
 <h2>Ví dụ thực tế</h2>
 
-<h3>Định tuyến deep link sang màn hình</h3>
+<h3>Định tuyến đường dẫn sang màn hình</h3>
 
-<p><strong>Bài toán chính:</strong> app nhận deep link như <code>https://shop.example/product/42</code> hoặc <code>https://shop.example/search?q=giày&amp;page=3</code> và phải chọn đúng màn hình. Đường dẫn là list các segment, query là map: đúng địa bàn của list pattern và map pattern. Kết quả định tuyến là sealed class, nên nơi hiển thị bị compiler bắt xử lý đủ mọi route.</p>
+<p><strong>Bài toán chính:</strong> app thư viện sách nhận đường dẫn (từ deep link hoặc thanh địa chỉ trên web) như <code>/books/popular</code>, <code>/books/all/book/2</code> hay <code>/search?q=le guin&amp;page=2</code> và phải chọn đúng màn hình. Đường dẫn là list các segment, query là map: đúng địa bàn của list pattern và map pattern. Kết quả định tuyến là sealed class, nên nơi hiển thị bị compiler bắt xử lý đủ mọi route.</p>
+
+<p>Các đường dẫn <code>/books/&lt;tab&gt;</code> và <code>/books/&lt;tab&gt;/book/&lt;bookId&gt;</code> theo đúng route của sample <code>navigation_and_routing</code>; sample dùng package <code>go_router</code> để khớp đường dẫn, ví dụ dưới đây tự khớp bằng pattern để thấy cơ chế. Route <code>/search</code> thêm vào để minh hoạ map pattern trên query.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
   <li>Switch expression trên <code>uri.pathSegments</code> (<code>List&lt;String&gt;</code>).</li>
-  <li>List rỗng (<code>/</code>) là trang chủ.</li>
-  <li><code>['product' || 'p', final idText]</code>: đúng hai segment, segment đầu là <code>product</code> hoặc alias cũ <code>p</code>. Switch lồng trên <code>int.tryParse(idText)</code>: null-check pattern <code>final id?</code> cộng guard <code>id &gt; 0</code>.</li>
+  <li>List rỗng (<code>/</code>) mở tab sách phổ biến, như <code>initialLocation</code> của sample. <code>['books', final tab &amp;&amp; ('popular' || 'new' || 'all')]</code>: logical-and vừa bind <code>tab</code> vừa kiểm tra nó thuộc ba tab hợp lệ.</li>
+  <li><code>['books', 'popular' || 'new' || 'all', 'book', final idText]</code>: đúng bốn segment, segment thứ hai là một trong ba tab. Switch lồng trên <code>int.tryParse(idText)</code>: null-check pattern <code>final id?</code> cộng guard <code>id &gt;= 0</code> (id sách trong sample bắt đầu từ 0).</li>
   <li><code>['search']</code>: switch lồng trên <code>uri.queryParameters</code>. Case có <code>page</code> đặt <strong>trước</strong> case chỉ có <code>q</code>, vì map pattern bỏ qua key thừa (Sai lầm 2).</li>
   <li>Mọi đường dẫn khác: <code>NotFoundRoute</code>.</li>
   <li><code>screenTitle</code> switch trên sealed <code>AppRoute</code> không có <code>_</code>: quên xử lý route mới là lỗi compile.</li>
@@ -4405,30 +4674,33 @@ Dòng 3: số lượng "ba" không phải số</code></pre>
 <div class="mermaid">
 flowchart TD
     U["Uri.parse(link)"] --&gt; S{"(1) pathSegments"}
-    S --&gt;|"(2) rỗng"| H["HomeRoute"]
-    S --&gt;|"(3) product hoặc p, idText"| P{"id là số &gt; 0?"}
-    P --&gt;|có| PR["ProductRoute(id)"]
+    S --&gt;|"(2) rỗng hoặc books, tab"| B["BooksRoute(tab)"]
+    S --&gt;|"(3) books, tab, book, idText"| P{"id là số &gt;= 0?"}
+    P --&gt;|có| BD["BookDetailsRoute(id)"]
     P --&gt;|không| NF["NotFoundRoute"]
     S --&gt;|"(4) search"| Q{"query có q?"}
     Q --&gt;|có| SR["SearchRoute(query, page)"]
     Q --&gt;|không| NF
     S --&gt;|"(5) còn lại"| NF
-    H --&gt; T["(6) screenTitle: switch đầy đủ trên AppRoute"]
-    PR --&gt; T
+    B --&gt; T["(6) screenTitle: switch đầy đủ trên AppRoute"]
+    BD --&gt; T
     SR --&gt; T
     NF --&gt; T
 </div>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// deep_link.dart
+<pre data-lang="dart"><code>// library_route.dart
 sealed class AppRoute {}
 
-class HomeRoute extends AppRoute {}
+class BooksRoute extends AppRoute {
+  BooksRoute(this.tab);
+  final String tab; // 'popular', 'new' hoặc 'all'
+}
 
-class ProductRoute extends AppRoute {
-  ProductRoute(this.id);
-  final int id;
+class BookDetailsRoute extends AppRoute {
+  BookDetailsRoute(this.bookId);
+  final int bookId;
 }
 
 class SearchRoute extends AppRoute {
@@ -4442,11 +4714,12 @@ class NotFoundRoute extends AppRoute {
   final Uri uri;
 }
 
-AppRoute parseDeepLink(Uri uri) =&gt; switch (uri.pathSegments) { // (1)
-      [] =&gt; HomeRoute(),                                        // (2)
-      ['product' || 'p', final idText] =&gt;                       // (3)
+AppRoute parseLocation(Uri uri) =&gt; switch (uri.pathSegments) { // (1)
+      [] =&gt; BooksRoute('popular'),                              // (2)
+      ['books', final tab &amp;&amp; ('popular' || 'new' || 'all')] =&gt; BooksRoute(tab), // (2)
+      ['books', 'popular' || 'new' || 'all', 'book', final idText] =&gt; // (3)
         switch (int.tryParse(idText)) {
-          final id? when id &gt; 0 =&gt; ProductRoute(id),
+          final id? when id &gt;= 0 =&gt; BookDetailsRoute(id),
           _ =&gt; NotFoundRoute(uri),
         },
       ['search'] =&gt; switch (uri.queryParameters) {              // (4)
@@ -4459,8 +4732,10 @@ AppRoute parseDeepLink(Uri uri) =&gt; switch (uri.pathSegments) { // (1)
     };
 
 String screenTitle(AppRoute route) =&gt; switch (route) {          // (6)
-      HomeRoute() =&gt; 'Trang chủ',
-      ProductRoute(:final id) =&gt; 'Sản phẩm #$id',
+      BooksRoute(tab: 'popular') =&gt; 'Sách phổ biến',
+      BooksRoute(tab: 'new') =&gt; 'Sách mới',
+      BooksRoute() =&gt; 'Tất cả sách',
+      BookDetailsRoute(:final bookId) =&gt; 'Chi tiết sách #$bookId',
       SearchRoute(:final query, page: 1) =&gt; 'Tìm "$query"',
       SearchRoute(:final query, :final page) =&gt; 'Tìm "$query" · trang $page',
       NotFoundRoute(:final uri) =&gt; 'Không tìm thấy \${uri.path}',
@@ -4468,46 +4743,51 @@ String screenTitle(AppRoute route) =&gt; switch (route) {          // (6)
 
 void main() {
   const links = [
-    'https://shop.example/',
-    'https://shop.example/product/42',
-    'https://shop.example/p/42',
-    'https://shop.example/product/abc',
-    'https://shop.example/search?q=giày&amp;page=3',
-    'https://shop.example/search?q=áo',
-    'https://shop.example/cart/checkout',
+    'https://books.example/',
+    'https://books.example/books/new',
+    'https://books.example/books/popular/book/0',
+    'https://books.example/books/all/book/-1',
+    'https://books.example/search?q=le guin&amp;page=2',
+    'https://books.example/search?q=kindred',
+    'https://books.example/books/old',
   ];
   for (final link in links) {
-    print(screenTitle(parseDeepLink(Uri.parse(link))));
+    print(screenTitle(parseLocation(Uri.parse(link))));
   }
 }</code></pre>
 
+<p>Chuyển thể từ <code>navigation_and_routing/lib/src/app.dart</code> (cấu trúc route).</p>
+
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>Trang chủ
-Sản phẩm #42
-Sản phẩm #42
-Không tìm thấy /product/abc
-Tìm "giày" · trang 3
-Tìm "áo"
-Không tìm thấy /cart/checkout</code></pre>
+<pre data-lang="text"><code>Sách phổ biến
+Sách mới
+Chi tiết sách #0
+Không tìm thấy /books/all/book/-1
+Tìm "le guin" · trang 2
+Tìm "kindred"
+Không tìm thấy /books/old</code></pre>
 
-<p>Trong app Flutter, <code>screenTitle</code> sẽ trả về widget màn hình tương ứng; thư viện router làm việc này ở quy mô lớn hơn với cùng ý tưởng khớp đường dẫn.</p>
+<p>Trong app Flutter, <code>screenTitle</code> sẽ trả về widget màn hình tương ứng; thư viện router như <code>go_router</code> làm việc này ở quy mô lớn hơn với cùng ý tưởng khớp đường dẫn. Bản thân sample cũng dùng switch expression kèm guard để chọn tab đang sáng trên thanh điều hướng: <code>switch (state.uri.path) { var p when p.startsWith('/books') =&gt; 0, ... }</code>.</p>
 
-<h3>Tính phí vận chuyển theo hai tiêu chí</h3>
+<h3>Xếp hoạt động vào nhóm theo hai tiêu chí</h3>
 
-<p>Kết quả phụ thuộc <strong>tổ hợp</strong> nhiều giá trị thì gom thành record rồi switch trên record. <code>Zone</code> là enum nên compiler kiểm tra được mọi vùng đã có giá; khối lượng là <code>double</code> nên phủ bằng <code>_</code>.</p>
+<p>Kết quả phụ thuộc <strong>tổ hợp</strong> nhiều giá trị thì gom thành record rồi switch trên record. Màn hình chọn hoạt động của sample <code>compass_app</code> chia hoạt động thành nhóm ban ngày và buổi tối theo enum <code>TimeOfDay</code>; thêm tiêu chí <code>familyFriendly</code> để gắn nhãn. <code>TimeOfDay</code> là enum và <code>familyFriendly</code> là <code>bool</code>, nên compiler kiểm tra được mọi tổ hợp đã có nhãn; ở nhóm buổi tối, <code>_</code> phủ cả <code>true</code> lẫn <code>false</code>.</p>
 
-<pre data-lang="dart"><code>enum Zone { inner, suburb, province }
+<pre data-lang="dart"><code>enum TimeOfDay { any, morning, afternoon, evening, night }
 
-int shippingFee(Zone zone, double kg) =&gt; switch ((zone, kg)) {
-      (Zone.inner, &lt;= 3) =&gt; 15000,
-      (Zone.inner, _) =&gt; 25000,
-      (Zone.suburb, &lt;= 3) =&gt; 25000,
-      (Zone.suburb || Zone.province, _) =&gt; 40000,
+String sectionOf(TimeOfDay timeOfDay, bool familyFriendly) =&gt;
+    switch ((timeOfDay, familyFriendly)) {
+      (TimeOfDay.any || TimeOfDay.morning || TimeOfDay.afternoon, true) =&gt;
+        'Ban ngày · hợp gia đình',
+      (TimeOfDay.any || TimeOfDay.morning || TimeOfDay.afternoon, false) =&gt;
+        'Ban ngày',
+      (TimeOfDay.evening || TimeOfDay.night, _) =&gt; 'Buổi tối',
     };
-// shippingFee(Zone.inner, 2) == 15000, shippingFee(Zone.suburb, 5) == 40000</code></pre>
+// sectionOf(TimeOfDay.morning, true) == 'Ban ngày · hợp gia đình'
+// sectionOf(TimeOfDay.night, true) == 'Buổi tối'</code></pre>
 
-<p>Thêm <code>Zone.island</code> vào enum mà quên thêm giá là lỗi compile ngay tại hàm này.</p>
+<p>Enum <code>TimeOfDay</code> lấy từ <code>compass_app/app/lib/domain/models/activity/activity.dart</code>. Thêm một giá trị mới vào enum mà quên xếp nhóm là lỗi compile ngay tại hàm này.</p>
 
 <h2>So sánh với các cách tiếp cận khác</h2>
 
@@ -4562,7 +4842,7 @@ int shippingFee(Zone zone, double kg) =&gt; switch ((zone, kg)) {
 <ul>
   <li><strong><code>if</code>/<code>else</code></strong>: điều kiện <code>bool</code> đơn giản, một hai nhánh. Đừng đổi <code>if (count &gt; 0)</code> thành switch chỉ vì có pattern.</li>
   <li><strong>if-case</strong>: chỉ quan tâm <strong>một</strong> hình dạng và cần lấy dữ liệu ra (một key trong JSON, một loại message).</li>
-  <li><strong>Switch expression</strong>: từ một giá trị <strong>tính ra</strong> một giá trị (chuỗi hiển thị, widget, route, phí); lựa chọn mặc định khi mọi nhánh trả về cùng một kiểu.</li>
+  <li><strong>Switch expression</strong>: từ một giá trị <strong>tính ra</strong> một giá trị (chuỗi hiển thị, widget, route, nhãn); lựa chọn mặc định khi mọi nhánh trả về cùng một kiểu.</li>
   <li><strong>Switch statement</strong>: mỗi nhánh <strong>thực thi</strong> câu lệnh có side effect (ghi log, gọi API, cập nhật state).</li>
 </ul>
 
@@ -4584,17 +4864,17 @@ int shippingFee(Zone zone, double kg) =&gt; switch ((zone, kg)) {
 
 <h3>1. Dùng record pattern để tách MapEntry</h3>
 
-<pre data-lang="dart"><code>for (final (:key, :value) in prices.entries) {
+<pre data-lang="dart"><code>for (final (:key, :value) in headers.entries) {
   print('$key: $value');
 }
-// error - The matched value of type 'MapEntry&lt;String, int&gt;' isn't assignable to the
+// error - The matched value of type 'MapEntry&lt;String, String&gt;' isn't assignable to the
 // required type '({Object? key, Object? value})'.</code></pre>
 
-<p><code>MapEntry</code> là class có getter <code>key</code>, <code>value</code>, không phải record. Sửa: <code>for (final MapEntry(:key, :value) in prices.entries)</code>.</p>
+<p><code>MapEntry</code> là class có getter <code>key</code>, <code>value</code>, không phải record. Sửa: <code>for (final MapEntry(:key, :value) in headers.entries)</code>.</p>
 
 <h3>2. Tưởng list pattern cũng bỏ qua phần thừa như map pattern</h3>
 
-<p><code>case ['search', final keyword]:</code> không khớp <code>['search', 'giày', 'nam']</code> vì list pattern đòi đúng số phần tử; cần chấp nhận phần đuôi thì thêm rest: <code>['search', final keyword, ...]</code>. Ngược lại, map pattern bỏ qua key thừa, nên case ít key đặt trước sẽ nuốt case nhiều key đặt sau: đặt case cụ thể hơn lên trên.</p>
+<p><code>case ['books', final tab]:</code> không khớp <code>['books', 'all', 'book', '2']</code> vì list pattern đòi đúng số phần tử; cần chấp nhận phần đuôi thì thêm rest: <code>['books', final tab, ...]</code>. Ngược lại, map pattern bỏ qua key thừa, nên case ít key đặt trước sẽ nuốt case nhiều key đặt sau: đặt case cụ thể hơn lên trên.</p>
 
 <h3>3. Destructure dữ liệu chưa kiểm chứng ở irrefutable context</h3>
 
@@ -4618,7 +4898,7 @@ int shippingFee(Zone zone, double kg) =&gt; switch ((zone, kg)) {
 
 <h3>6. <code>catch (e)</code> không lọc kiểu</h3>
 
-<p>Bắt cả <code>Error</code> (<code>RangeError</code>, <code>TypeError</code>) rồi hiện "Có lỗi, thử lại" làm bug bị che đi. Lọc bằng <code>on FormatException</code>, <code>on OutOfStockException</code>...; chỉ bắt tất cả ở tầng ngoài cùng để ghi log, báo crash, rồi <code>rethrow</code>.</p>
+<p>Bắt cả <code>Error</code> (<code>RangeError</code>, <code>TypeError</code>) rồi hiện "Có lỗi, thử lại" làm bug bị che đi. Lọc bằng <code>on FormatException</code>, <code>on FileSystemException</code>...; chỉ bắt tất cả ở tầng ngoài cùng để ghi log, báo crash, rồi <code>rethrow</code>.</p>
 
 <h3>7. <code>throw e</code> thay vì <code>rethrow</code></h3>
 
@@ -4626,7 +4906,7 @@ int shippingFee(Zone zone, double kg) =&gt; switch ((zone, kg)) {
 
 <h3>8. Ném String, hoặc dùng assert để kiểm tra input</h3>
 
-<p><code>throw 'Sai mật khẩu'</code> chạy được, nhưng <code>on Exception</code> không bắt được nó và nó không mang ý nghĩa Exception hay Error. <code>assert(amount &gt; 0)</code> để chặn số tiền âm từ người dùng thì ở bản release kiểm tra biến mất. Định nghĩa <code>class InvalidAmount implements Exception</code> và <code>throw</code> thật.</p>
+<p><code>throw 'Sai mật khẩu'</code> chạy được, nhưng <code>on Exception</code> không bắt được nó và nó không mang ý nghĩa Exception hay Error. <code>assert(guests &gt; 0)</code> để chặn số khách người dùng nhập vào thì ở bản release kiểm tra biến mất. Định nghĩa <code>class InvalidGuestCount implements Exception</code> và <code>throw</code> thật.</p>
 
 <h2>Lịch sử phát triển</h2>
 
@@ -4666,6 +4946,8 @@ int shippingFee(Zone zone, double kg) =&gt; switch ((zone, kg)) {
   <li><a href="https://dart.dev/language/error-handling" target="_blank" rel="noopener">Error handling: throw, catch, finally, assert</a> (dart.dev)</li>
   <li><a href="https://api.dart.dev/dart-core/Error-class.html" target="_blank" rel="noopener">Error class</a> và <a href="https://api.dart.dev/dart-core/Exception-class.html" target="_blank" rel="noopener">Exception class</a> (api.dart.dev)</li>
   <li><a href="https://github.com/dart-lang/sdk/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Dart SDK CHANGELOG</a>: các mục 3.10.0, 3.7.0, 3.0.0, 2.16.0</li>
+  <li>Sample <a href="https://github.com/flutter/samples/blob/main/navigation_and_routing/lib/src/app.dart" target="_blank" rel="noopener"><code>navigation_and_routing/lib/src/app.dart</code></a> (route <code>/books/&lt;tab&gt;/book/&lt;bookId&gt;</code>) và <a href="https://github.com/flutter/samples/blob/main/navigation_and_routing/lib/src/data/library.dart" target="_blank" rel="noopener"><code>navigation_and_routing/lib/src/data/library.dart</code></a> (dữ liệu sách) (flutter/samples)</li>
+  <li>Sample <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/utils/result.dart" target="_blank" rel="noopener"><code>compass_app/app/lib/utils/result.dart</code></a> (sealed <code>Result</code>) và <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/domain/models/activity/activity.dart" target="_blank" rel="noopener"><code>compass_app/app/lib/domain/models/activity/activity.dart</code></a> (enum <code>TimeOfDay</code>) (flutter/samples)</li>
 </ul>
     `
   },
@@ -4675,7 +4957,7 @@ int shippingFee(Zone zone, double kg) =&gt; switch ((zone, kg)) {
     summary: 'Collection là object chứa một nhóm phần tử, gồm List (dãy có thứ tự), Set (không trùng lặp) và Map (tra value theo key). Functional API là các method trên Iterable nhận một hàm để mô tả cách biến đổi phần tử; phần lớn trả về một Iterable lazy, chỉ tính khi được duyệt và tính lại mỗi lần duyệt.',
     status: 'published',
     difficulty: 'beginner',
-    estimatedReadingTime: '26 phút',
+    estimatedReadingTime: '28 phút',
     depth: 'standard',
     tags: ['flutter', 'dart', 'session-01', 'collections', 'iterable', 'lazy-evaluation', 'functional-programming', 'generators'],
     domain: 'Flutter Development',
@@ -4690,12 +4972,12 @@ int shippingFee(Zone zone, double kg) =&gt; switch ((zone, kg)) {
       'Nhận diện được các bẫy mutability và equality của collection, gồm final list vẫn sửa được, const và List.unmodifiable chỉ chặn sửa lúc chạy, sort sửa tại chỗ và không ổn định, == so sánh identity.'
     ],
     knowledgeGap: 'Không hiểu Iterable lazy thì callback có side effect chạy hai lần, kết quả lọc đổi theo biến đã bị sửa sau đó, và một chuỗi map lặp lại trong build làm UI chậm. Không nắm mutability và equality thì sort làm hỏng dữ liệu gốc mà màn hình khác đang dùng, sửa list const crash lúc chạy dù compile vẫn qua, và so sánh state bằng == luôn ra false khiến UI rebuild thừa hoặc không rebuild khi cần.',
-    updatedAt: '2026-11-17',
-    readTime: '26 phút',
+    updatedAt: '2026-11-21',
+    readTime: '28 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
 
-<p>Phần lớn code của một app là <strong>biến đổi một nhóm dữ liệu thành một nhóm dữ liệu khác</strong>: danh sách đơn hàng thành tổng doanh thu, danh sách sản phẩm thành danh sách widget, tham số lọc thành query string. Mỗi lần như vậy phải trả lời bốn câu hỏi:</p>
+<p>Phần lớn code của một app là <strong>biến đổi một nhóm dữ liệu thành một nhóm dữ liệu khác</strong>: danh sách sự kiện thành các nhóm theo ngày, danh sách sách thành danh sách widget, tham số lọc thành query string. Mỗi lần như vậy phải trả lời bốn câu hỏi:</p>
 
 <ol>
   <li><strong>Chứa dữ liệu bằng gì?</strong> Cần giữ thứ tự, cần loại trùng, hay cần tra nhanh theo key?</li>
@@ -4706,12 +4988,12 @@ int shippingFee(Zone zone, double kg) =&gt; switch ((zone, kg)) {
 
 <p>Vòng lặp thủ công trả lời được câu 1 và 2 nhưng dài, nhiều biến tạm. Dùng <code>map</code>/<code>where</code> mà không hiểu câu 3 và 4 thì gặp lỗi rất khó thấy:</p>
 
-<pre data-lang="dart"><code>var minPrice = 100;
-final expensive = [80, 150, 600].where((price) =&gt; price &gt; minPrice);
-minPrice = 500;
-print(expensive.toList()); // [600], không phải [150, 600]</code></pre>
+<pre data-lang="dart"><code>var minDuration = 2;
+final longActivities = [1, 4, 8].where((duration) =&gt; duration &gt; minDuration);
+minDuration = 5;
+print(longActivities.toList()); // [8], không phải [4, 8]</code></pre>
 
-<p><code>where</code> không lọc ngay lúc gọi; nó chỉ lọc khi <code>toList()</code> duyệt, và lúc đó <code>minPrice</code> đã là 500.</p>
+<p><code>where</code> không lọc ngay lúc gọi; nó chỉ lọc khi <code>toList()</code> duyệt, và lúc đó <code>minDuration</code> đã là 5.</p>
 
 <h2>Sau khi học xong</h2>
 
@@ -4893,26 +5175,26 @@ Số lần #kotlin: 0</code></pre>
 
 <p>Các element lồng nhau được (<code>for</code> bên trong <code>if</code>, <code>if</code> bên trong <code>for</code>). Null-aware element cần Dart 3.8 trở lên (<code>sdk: ^3.8.0</code> trong <code>pubspec.yaml</code>). Kotlin không có cú pháp tương đương trong literal; gần nhất là <code>buildList { if (...) add(x) }</code> hoặc <code>listOfNotNull(...)</code>.</p>
 
-<h4>Ví dụ: dựng query parameters cho API tìm kiếm</h4>
+<h4>Ví dụ: dựng query parameters cho API tìm kiếm sách</h4>
 
-<p><strong>Bài toán:</strong> màn hình tìm kiếm có từ khoá bắt buộc và nhiều bộ lọc tuỳ chọn. Query gửi lên server chỉ được chứa bộ lọc người dùng đã chọn: không gửi <code>category=null</code>, không gửi <code>stock=false</code>. Một Map literal với element điều khiển mô tả đúng "map này gồm những gì" mà không cần <code>if</code> rời rạc sau khi tạo.</p>
+<p><strong>Bài toán:</strong> màn hình tìm sách có từ khoá bắt buộc và nhiều bộ lọc tuỳ chọn. Query gửi lên server chỉ được chứa bộ lọc người dùng đã chọn: không gửi <code>author=null</code>, không gửi <code>popular=false</code>. Một Map literal với element điều khiển mô tả đúng "map này gồm những gì" mà không cần <code>if</code> rời rạc sau khi tạo.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
   <li><code>q</code> luôn có.</li>
-  <li><code>category</code> là <code>String?</code>: null-aware value <code>?category</code> bỏ cả entry nếu null.</li>
-  <li><code>stock</code> chỉ có khi bật lọc còn hàng: collection if.</li>
-  <li>Mỗi thương hiệu một entry <code>brand[i]</code>: collection for kết hợp <code>indexed</code> (cặp chỉ số và phần tử).</li>
+  <li><code>author</code> là <code>String?</code>: null-aware value <code>?author</code> bỏ cả entry nếu null.</li>
+  <li><code>popular</code> chỉ có khi bật lọc sách phổ biến: collection if.</li>
+  <li>Mỗi thể loại một entry <code>genre[i]</code>: collection for kết hợp <code>indexed</code> (cặp chỉ số và phần tử).</li>
   <li>Bộ lọc bổ sung có thể null: null-aware spread <code>...?</code>.</li>
 </ol>
 
 <div class="mermaid">
 flowchart LR
     Q["(1) q"] --&gt; M["Map kết quả"]
-    C{"(2) category khác null?"} --&gt;|có| M
-    S{"(3) inStockOnly?"} --&gt;|có| M
-    B["(4) mỗi brand: brand[i]"] --&gt; M
+    C{"(2) author khác null?"} --&gt;|có| M
+    S{"(3) popularOnly?"} --&gt;|có| M
+    B["(4) mỗi genre: genre[i]"] --&gt; M
     X{"(5) extraFilters khác null?"} --&gt;|có, trải ra| M
 </div>
 
@@ -4921,47 +5203,48 @@ flowchart LR
 <pre data-lang="dart"><code>// search_query.dart
 Map&lt;String, String&gt; buildSearchQuery({
   required String keyword,
-  String? category,
-  bool inStockOnly = false,
-  List&lt;String&gt; brands = const [],
+  String? author,
+  bool popularOnly = false,
+  List&lt;String&gt; genres = const [],
   Map&lt;String, String&gt;? extraFilters,
 }) {
   return {
     'q': keyword,                                   // (1) luôn có
-    'category': ?category,                          // (2) null thì bỏ cả entry
-    if (inStockOnly) 'stock': 'in',                 // (3) collection if
-    for (final (i, brand) in brands.indexed)        // (4) collection for
-      'brand[$i]': brand,
+    'author': ?author,                              // (2) null thì bỏ cả entry
+    if (popularOnly) 'popular': 'true',             // (3) collection if
+    for (final (i, genre) in genres.indexed)        // (4) collection for
+      'genre[$i]': genre,
     ...?extraFilters,                               // (5) null-aware spread
   };
 }
 
 void main() {
-  print(buildSearchQuery(keyword: 'giày'));
+  print(buildSearchQuery(keyword: 'darkness'));
   print(buildSearchQuery(
-    keyword: 'giày',
-    category: 'the-thao',
-    inStockOnly: true,
-    brands: ['nike', 'adidas'],
-    extraFilters: {'sort': 'price_asc'},
+    keyword: 'darkness',
+    author: 'Ursula K. Le Guin',
+    popularOnly: true,
+    genres: ['sci-fi', 'fantasy'],
+    extraFilters: {'sort': 'title'},
   ));
 }</code></pre>
 
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>{q: giày}
-{q: giày, category: the-thao, stock: in, brand[0]: nike, brand[1]: adidas, sort: price_asc}</code></pre>
+<pre data-lang="text"><code>{q: darkness}
+{q: darkness, author: Ursula K. Le Guin, popular: true, genre[0]: sci-fi, genre[1]: fantasy, sort: title}</code></pre>
 
-<p>Trong Flutter, đây chính là cách dựng danh sách widget con, vì <code>children</code> là một <code>List&lt;Widget&gt;</code>:</p>
+<p>Trong Flutter, đây chính là cách dựng danh sách widget con, vì <code>children</code> là một <code>List&lt;Widget&gt;</code>. Đoạn dưới dựa trên <code>BookList</code> của sample <code>navigation_and_routing</code> (mỗi sách một <code>ListTile</code> có tên sách và tên tác giả):</p>
 
-<pre data-lang="dart"><code>// Code Flutter: product_list_screen.dart (trong build)
+<pre data-lang="dart"><code>// Code Flutter: book_list_screen.dart (trong build)
 Column(
   children: [
-    const Text('Sản phẩm'),
+    const Text('Sách'),
     if (isLoading) const LinearProgressIndicator(),
-    ?promoBanner,                                   // Widget? : null thì không hiện
-    for (final product in products) ProductTile(product: product),
-    if (!isLoading &amp;&amp; products.isEmpty) const Text('Không có sản phẩm'),
+    ?signInBanner,                                  // Widget? : null thì không hiện
+    for (final book in books)
+      ListTile(title: Text(book.title), subtitle: Text(book.author.name)),
+    if (!isLoading &amp;&amp; books.isEmpty) const Text('Không có sách'),
   ],
 )</code></pre>
 
@@ -5002,60 +5285,58 @@ Column(
 
 <div class="callout callout-important"><span class="callout-icon">🔴</span><div class="callout-body">Đây là khác biệt lớn nhất với Kotlin. <code>list.map { }</code> của Kotlin chạy <strong>ngay</strong> và trả <code>List</code>; muốn lazy phải <code>asSequence()</code>. Còn <code>list.map(...)</code> của Dart trả <strong><code>Iterable</code> lazy</strong>, tương đương <code>Sequence</code> của Kotlin. Muốn có <code>List</code> phải gọi <code>.toList()</code>.</div></div>
 
-<h4>Ví dụ: quy đổi giá và đếm số lần callback chạy</h4>
+<h4>Ví dụ: đổi kích thước file và đếm số lần callback chạy</h4>
 
-<p><strong>Bài toán:</strong> giỏ hàng lưu giá bằng USD, màn hình hiển thị VND. Hàm quy đổi có log để thấy rõ nó chạy lúc nào và bao nhiêu lần.</p>
+<p><strong>Bài toán:</strong> danh sách file đã tải lưu kích thước bằng byte, màn hình hiển thị KB. Hàm quy đổi có log để thấy rõ nó chạy lúc nào và bao nhiêu lần.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li><code>map(toVnd)</code> chỉ trả về một Iterable lazy: chưa quy đổi gì.</li>
-  <li><code>first</code> kéo phần tử đầu tiên: <code>toVnd</code> chạy một lần rồi dừng.</li>
-  <li>Duyệt bằng <code>for-in</code>: <code>toVnd</code> chạy cho cả ba phần tử.</li>
-  <li><code>toList()</code> là một lần duyệt nữa: <code>toVnd</code> chạy lại ba lần, kết quả được lưu vào một <code>List</code>.</li>
+  <li><code>map(toKb)</code> chỉ trả về một Iterable lazy: chưa quy đổi gì.</li>
+  <li><code>first</code> kéo phần tử đầu tiên: <code>toKb</code> chạy một lần rồi dừng.</li>
+  <li>Duyệt bằng <code>for-in</code>: <code>toKb</code> chạy cho cả ba phần tử.</li>
+  <li><code>toList()</code> là một lần duyệt nữa: <code>toKb</code> chạy lại ba lần, kết quả được lưu vào một <code>List</code>.</li>
   <li>Dùng <code>List</code> đã lưu: không chạy lại.</li>
 </ol>
 
 <div class="mermaid">
 sequenceDiagram
     participant Main as main()
-    participant Lazy as pricesVnd (Iterable lazy)
-    participant Src as pricesUsd (List)
-    Main-&gt;&gt;Lazy: (1) map(toVnd): chỉ ghi bước, chưa chạy
+    participant Lazy as sizesInKb (Iterable lazy)
+    participant Src as sizesInBytes (List)
+    Main-&gt;&gt;Lazy: (1) map(toKb): chỉ ghi bước, chưa chạy
     Main-&gt;&gt;Lazy: (2) first
-    Lazy-&gt;&gt;Src: lấy 12
-    Lazy--&gt;&gt;Main: toVnd(12) chạy 1 lần
+    Lazy-&gt;&gt;Src: lấy 2048
+    Lazy--&gt;&gt;Main: toKb(2048) chạy 1 lần
     Main-&gt;&gt;Lazy: (3) for-in duyệt hết
-    Lazy-&gt;&gt;Src: lấy 12, 40, 7
-    Lazy--&gt;&gt;Main: toVnd chạy 3 lần
+    Lazy-&gt;&gt;Src: lấy 2048, 51200, 7168
+    Lazy--&gt;&gt;Main: toKb chạy 3 lần
     Main-&gt;&gt;Lazy: (4) toList()
-    Lazy-&gt;&gt;Src: lấy lại 12, 40, 7
-    Lazy--&gt;&gt;Main: toVnd chạy lại 3 lần, trả List
-    Note over Main: (5) dùng List cached, không chạy toVnd
+    Lazy-&gt;&gt;Src: lấy lại 2048, 51200, 7168
+    Lazy--&gt;&gt;Main: toKb chạy lại 3 lần, trả List
+    Note over Main: (5) dùng List cached, không chạy toKb
 </div>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// lazy_prices.dart
-const usdToVnd = 25000;
-
-int toVnd(int usd) {
-  print('  quy đổi $usd USD');                      // log để thấy lúc nào hàm chạy
-  return usd * usdToVnd;
+<pre data-lang="dart"><code>// lazy_sizes.dart
+int toKb(int bytes) {
+  print('  đổi $bytes byte');                       // log để thấy lúc nào hàm chạy
+  return bytes ~/ 1024;
 }
 
 void main() {
-  final pricesUsd = [12, 40, 7];
+  final sizesInBytes = [2048, 51200, 7168];
 
-  final pricesVnd = pricesUsd.map(toVnd);           // (1) chỉ tạo "công thức"
-  print('Đã gọi map, kiểu: \${pricesVnd.runtimeType}');
+  final sizesInKb = sizesInBytes.map(toKb);         // (1) chỉ tạo "công thức"
+  print('Đã gọi map, kiểu: \${sizesInKb.runtimeType}');
 
-  print('first = \${pricesVnd.first}');              // (2) duyệt tới phần tử đầu là dừng
+  print('first = \${sizesInKb.first}');              // (2) duyệt tới phần tử đầu là dừng
 
   print('Lần duyệt 1:');
-  for (final _ in pricesVnd) {}                     // (3) duyệt hết: chạy toVnd 3 lần
+  for (final _ in sizesInKb) {}                     // (3) duyệt hết: chạy toKb 3 lần
   print('Lần duyệt 2:');
-  final cached = pricesVnd.toList();                // (4) duyệt lại: chạy lại 3 lần, rồi lưu kết quả
+  final cached = sizesInKb.toList();                // (4) duyệt lại: chạy lại 3 lần, rồi lưu kết quả
 
   print('Dùng cached: $cached');                    // (5) List đã tính sẵn, không chạy lại
 }</code></pre>
@@ -5063,17 +5344,17 @@ void main() {
 <p><strong>Kết quả:</strong></p>
 
 <pre data-lang="text"><code>Đã gọi map, kiểu: MappedListIterable&lt;int, int&gt;
-  quy đổi 12 USD
-first = 300000
+  đổi 2048 byte
+first = 2
 Lần duyệt 1:
-  quy đổi 12 USD
-  quy đổi 40 USD
-  quy đổi 7 USD
+  đổi 2048 byte
+  đổi 51200 byte
+  đổi 7168 byte
 Lần duyệt 2:
-  quy đổi 12 USD
-  quy đổi 40 USD
-  quy đổi 7 USD
-Dùng cached: [300000, 1000000, 175000]</code></pre>
+  đổi 2048 byte
+  đổi 51200 byte
+  đổi 7168 byte
+Dùng cached: [2, 50, 7]</code></pre>
 
 <p><code>runtimeType</code> cho thấy kết quả của <code>map</code> không phải <code>List</code>. <code>length</code> cũng tuỳ implementation: trên kết quả <code>map</code> của một List thì không gọi callback, trên kết quả <code>where</code> thì phải duyệt hết. Đừng dựa vào chi tiết đó: kết quả dùng nhiều lần thì <code>toList()</code> một lần.</p>
 
@@ -5165,79 +5446,95 @@ Dùng cached: [300000, 1000000, 175000]</code></pre>
 
 <p><code>forEach(f)</code> duyệt được, nhưng với thân nhiều dòng thì <code>for-in</code> dễ đọc hơn và dùng được <code>break</code>, <code>continue</code>, <code>await</code>; analyzer có lint <code>avoid_function_literals_in_foreach_calls</code> cho trường hợp này. Truyền tear-off như <code>forEach(print)</code> thì vẫn gọn.</p>
 
-<h4>Ví dụ: tính tạm tính giỏ hàng</h4>
+<h4>Ví dụ: tóm tắt hoạt động đã chọn cho chuyến đi</h4>
 
-<p><strong>Bài toán:</strong> giỏ hàng có món được chọn và món bỏ chọn. Cần tạm tính các món được chọn, xác định có miễn phí vận chuyển không, có món nào mua số lượng lớn, có món nào kèm lời nhắn gói quà, và tra một món theo tên. Mỗi câu hỏi là một method functional.</p>
+<p><strong>Bài toán:</strong> màn hình chọn hoạt động của sample <code>compass_app</code> giữ danh sách hoạt động của điểm đến và một <code>Set</code> các <code>ref</code> người dùng đã chọn. Cần tính tổng thời lượng các hoạt động đã chọn, tách nhóm ban ngày, biết có hoạt động nào không hợp gia đình, lấy các hoạt động đã chọn (bỏ ref không còn tồn tại), tìm hoạt động ban đêm đầu tiên trong số đó, và tra một hoạt động theo ref. Mỗi câu hỏi là một method functional.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li><code>where</code>: giữ món được chọn.</li>
-  <li><code>map</code>: mỗi món thành thành tiền <code>price * quantity</code>.</li>
-  <li><code>fold</code>: cộng dồn từ 0. Đây là lúc chuỗi lazy (1) và (2) thực sự chạy, từng món một.</li>
-  <li>So tạm tính với ngưỡng miễn phí vận chuyển.</li>
-  <li><code>any</code>/<code>every</code>: câu hỏi có/không trên cả giỏ.</li>
-  <li><code>map</code> ra lời nhắn (có thể null), <code>nonNulls</code> bỏ null, <code>firstOrNull</code> lấy cái đầu hoặc <code>null</code>.</li>
-  <li><code>firstWhere</code>: tra món theo tên (chắc chắn có trong giỏ).</li>
+  <li><code>where</code>: giữ hoạt động có <code>ref</code> nằm trong <code>selected</code>.</li>
+  <li><code>map</code>: mỗi hoạt động thành <code>duration</code> của nó.</li>
+  <li><code>fold</code>: cộng dồn từ 0. Đây là lúc chuỗi lazy (1) và (2) thực sự chạy, từng hoạt động một.</li>
+  <li><code>where</code> + <code>toList()</code>: nhóm ban ngày (<code>any</code>, <code>morning</code>, <code>afternoon</code>), cách <code>ActivitiesViewModel</code> của sample tách danh sách.</li>
+  <li><code>any</code>/<code>every</code>: câu hỏi có/không trên cả danh sách.</li>
+  <li><code>map</code> mỗi ref thành <code>byRef[ref]</code> (kiểu <code>Activity?</code>, ref không tồn tại cho <code>null</code>), <code>nonNulls</code> bỏ null; rồi <code>where(...).firstOrNull</code> lấy hoạt động ban đêm đầu tiên hoặc <code>null</code>.</li>
+  <li><code>firstWhere</code>: tra hoạt động theo ref (chắc chắn có trong danh sách).</li>
 </ol>
 
 <div class="mermaid">
 flowchart LR
-    C["cart"] --&gt; W["(1) where selected"]
-    W --&gt; M["(2) map thành tiền"]
+    L["activities"] --&gt; W["(1) where ref đã chọn"]
+    W --&gt; M["(2) map duration"]
     M --&gt; F["(3) fold cộng dồn"]
-    F --&gt; T{"(4) &gt;= 500000?"}
-    C --&gt; A["(5) any / every"]
-    C --&gt; G["(6) map giftNote, nonNulls, firstOrNull"]
-    C --&gt; H["(7) firstWhere theo tên"]
+    L --&gt; D["(4) where ban ngày, toList"]
+    L --&gt; A["(5) any / every"]
+    S["selected"] --&gt; N["(6) map byRef, nonNulls, firstOrNull"]
+    L --&gt; H["(7) firstWhere theo ref"]
 </div>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// cart_summary.dart
-class CartItem {
-  CartItem(this.name, this.price, this.quantity, {this.selected = true, this.giftNote});
+<pre data-lang="dart"><code>// activities_summary.dart
+enum TimeOfDay { any, morning, afternoon, evening, night }
+
+class Activity {
+  const Activity(this.ref, this.name, this.timeOfDay, this.duration,
+      {this.familyFriendly = true});
+  final String ref;
   final String name;
-  final int price;
-  final int quantity;
-  final bool selected;
-  final String? giftNote;
+  final TimeOfDay timeOfDay;
+  final int duration;
+  final bool familyFriendly;
 }
 
 void main() {
-  final cart = [
-    CartItem('Tai nghe', 450000, 1),
-    CartItem('Cáp USB-C', 90000, 3, giftNote: 'Gói quà giúp mình'),
-    CartItem('Ốp lưng', 120000, 2, selected: false),
+  const activities = [
+    Activity('glacier-trekking-and-ice-climbing', 'Glacier Trekking and Ice Climbing',
+        TimeOfDay.morning, 8, familyFriendly: false),
+    Activity('dog-sledding-experience', 'Dog Sledding Experience', TimeOfDay.morning, 2),
+    Activity('fishing-for-salmon', 'Fishing for Salmon', TimeOfDay.any, 4),
+    Activity('northern-lights-viewing', 'Northern Lights Viewing', TimeOfDay.night, 4),
   ];
+  // ref người dùng đã chọn; 'old-ref' trỏ tới hoạt động không còn trong dữ liệu
+  final selected = {'dog-sledding-experience', 'northern-lights-viewing', 'old-ref'};
+  final byRef = {for (final a in activities) a.ref: a};
 
-  final subtotal = cart
-      .where((item) =&gt; item.selected)                 // (1) lọc món được chọn
-      .map((item) =&gt; item.price * item.quantity)      // (2) thành tiền từng món
-      .fold(0, (sum, line) =&gt; sum + line);            // (3) cộng dồn từ 0
+  final totalDuration = activities
+      .where((a) =&gt; selected.contains(a.ref))           // (1) lọc hoạt động đã chọn
+      .map((a) =&gt; a.duration)                           // (2) lấy thời lượng
+      .fold(0, (sum, duration) =&gt; sum + duration);      // (3) cộng dồn từ 0
 
-  final freeShipping = subtotal &gt;= 500000;            // (4) điều kiện tổng
-  final hasBulk = cart.any((item) =&gt; item.quantity &gt;= 3);       // (5) có ít nhất một?
-  final allSelected = cart.every((item) =&gt; item.selected);      //     tất cả?
-  final firstGift = cart.map((item) =&gt; item.giftNote).nonNulls.firstOrNull; // (6)
-  final headphone = cart.firstWhere((item) =&gt; item.name == 'Tai nghe'); // (7)
+  final daytime = activities
+      .where((a) =&gt; const [TimeOfDay.any, TimeOfDay.morning, TimeOfDay.afternoon]
+          .contains(a.timeOfDay))
+      .toList();                                        // (4) nhóm ban ngày, chốt List
+  final hasAdultOnly = activities.any((a) =&gt; !a.familyFriendly);  // (5) có ít nhất một?
+  final allFamily = activities.every((a) =&gt; a.familyFriendly);    //     tất cả?
+  final chosen = selected.map((ref) =&gt; byRef[ref]).nonNulls;      // (6) bỏ ref không tồn tại
+  final firstNight = chosen.where((a) =&gt; a.timeOfDay == TimeOfDay.night).firstOrNull;
+  final salmon = activities.firstWhere((a) =&gt; a.ref == 'fishing-for-salmon'); // (7)
 
-  print('Tạm tính: $subtotal');
-  print('Miễn phí vận chuyển: $freeShipping');
-  print('Có món mua số lượng lớn: $hasBulk, chọn hết: $allSelected');
-  print('Lời nhắn quà: \${firstGift ?? 'không có'}');
-  print('Giá tai nghe: \${headphone.price}');
+  print('Tổng thời lượng đã chọn: $totalDuration');
+  print('Ban ngày: \${daytime.length}/\${activities.length}');
+  print('Có hoạt động không hợp gia đình: $hasAdultOnly, tất cả hợp: $allFamily');
+  print('Đã chọn: \${chosen.map((a) =&gt; a.name).join(', ')}');
+  print('Hoạt động ban đêm đầu tiên: \${firstNight?.name ?? 'không có'}');
+  print('Thời lượng câu cá: \${salmon.duration}');
 }</code></pre>
+
+<p>Chuyển thể từ <code>compass_app/app/lib/ui/activities/view_models/activities_viewmodel.dart</code> (lọc <code>TimeOfDay</code>, <code>Set</code> các ref đã chọn); dữ liệu lấy từ <code>compass_app/app/assets/activities.json</code> (điểm đến <code>alaska</code>), <code>Activity</code> rút gọn còn các field cần dùng.</p>
 
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>Tạm tính: 720000
-Miễn phí vận chuyển: true
-Có món mua số lượng lớn: true, chọn hết: false
-Lời nhắn quà: Gói quà giúp mình
-Giá tai nghe: 450000</code></pre>
+<pre data-lang="text"><code>Tổng thời lượng đã chọn: 6
+Ban ngày: 3/4
+Có hoạt động không hợp gia đình: true, tất cả hợp: false
+Đã chọn: Dog Sledding Experience, Northern Lights Viewing
+Hoạt động ban đêm đầu tiên: Northern Lights Viewing
+Thời lượng câu cá: 4</code></pre>
 
-<p>Tạm tính là 450000 + 90000 × 3; ốp lưng bị loại ở bước (1).</p>
+<p>Tổng thời lượng là 2 + 4; <code>old-ref</code> bị bỏ ở bước (6) vì <code>byRef['old-ref']</code> là <code>null</code>.</p>
 
 <h3>Generator <code>sync*</code></h3>
 
@@ -5247,14 +5544,14 @@ Giá tai nghe: 450000</code></pre>
 
 <p>Phiên bản bất đồng bộ <code>async*</code> trả về <code>Stream</code> thay vì <code>Iterable</code>, nằm ở <a href="../async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>. Kotlin dev sẽ thấy <code>sync*</code> tương ứng <code>sequence { yield(x) }</code>.</p>
 
-<h4>Ví dụ: sinh lịch giao hàng định kỳ, bỏ qua Chủ nhật</h4>
+<h4>Ví dụ: sinh lịch tập luyện định kỳ, bỏ qua Chủ nhật</h4>
 
-<p><strong>Bài toán:</strong> gói đăng ký giao hàng hai ngày một lần, không giao Chủ nhật. Lịch là vô hạn; màn hình chỉ cần vài ngày tới. Generator mô tả quy tắc một lần, người dùng tự lấy bao nhiêu tuỳ ý.</p>
+<p><strong>Bài toán:</strong> lịch tập chạy hai ngày một buổi, nghỉ Chủ nhật. Lịch là vô hạn; màn hình chỉ cần vài buổi tới. Generator mô tả quy tắc một lần, người dùng tự lấy bao nhiêu tuỳ ý.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li>Gọi <code>deliveryDates(...)</code>: nhận về Iterable, thân hàm <strong>chưa chạy</strong>.</li>
+  <li>Gọi <code>trainingDays(...)</code>: nhận về Iterable, thân hàm <strong>chưa chạy</strong>.</li>
   <li><code>take(4).toList()</code> bắt đầu duyệt: thân hàm chạy lần đầu.</li>
   <li>Ngày rơi vào Chủ nhật thì không <code>yield</code>, cộng thêm hai ngày.</li>
   <li><code>yield</code> một ngày rồi tạm dừng, chờ được hỏi phần tử tiếp theo.</li>
@@ -5265,7 +5562,7 @@ Giá tai nghe: 450000</code></pre>
 sequenceDiagram
     participant Main as main()
     participant Take as take(4).toList()
-    participant Gen as deliveryDates sync*
+    participant Gen as trainingDays sync*
     Main-&gt;&gt;Gen: (1) gọi hàm: chưa chạy thân
     Main-&gt;&gt;Take: (2) toList bắt đầu duyệt
     Take-&gt;&gt;Gen: phần tử tiếp?
@@ -5283,12 +5580,12 @@ sequenceDiagram
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// delivery_dates.dart
-Iterable&lt;DateTime&gt; deliveryDates(DateTime start, {int everyDays = 2}) sync* {
+<pre data-lang="dart"><code>// training_days.dart
+Iterable&lt;DateTime&gt; trainingDays(DateTime start, {int everyDays = 2}) sync* {
   print('  [bắt đầu chạy thân generator]');        // (2) chỉ chạy khi có người duyệt
   var date = start;
   while (true) {                                     // vô hạn: an toàn vì lazy
-    if (date.weekday != DateTime.sunday) {           // (3) Chủ nhật không giao
+    if (date.weekday != DateTime.sunday) {           // (3) Chủ nhật nghỉ
       print('  yield \${date.day}/\${date.month}');
       yield date;                                    // (4) trả một phần tử rồi tạm dừng
     }
@@ -5297,7 +5594,7 @@ Iterable&lt;DateTime&gt; deliveryDates(DateTime start, {int everyDays = 2}) sync
 }
 
 void main() {
-  final schedule = deliveryDates(DateTime(2026, 11, 11)); // (1) chưa chạy gì
+  final schedule = trainingDays(DateTime(2026, 11, 11)); // (1) chưa chạy gì
   print('Đã tạo schedule');
 
   final nextFour = schedule.take(4).toList();        // (5) take dừng sau 4 phần tử
@@ -5316,7 +5613,7 @@ void main() {
 
 <p>Dòng "bắt đầu chạy thân generator" in <strong>sau</strong> "Đã tạo schedule": đúng bước (1). Gọi <code>schedule.take(4).toList()</code> lần nữa thì thân hàm chạy lại từ đầu và in lại toàn bộ log.</p>
 
-<p><code>yield*</code> hợp với cấu trúc đệ quy, ví dụ trải phẳng cây danh mục thành các đường dẫn:</p>
+<p><code>yield*</code> hợp với cấu trúc đệ quy, ví dụ trải phẳng cây thư mục của một project thành các đường dẫn:</p>
 
 <pre data-lang="dart"><code>Iterable&lt;String&gt; flatten(Map&lt;String, Object&gt; tree, [String prefix = '']) sync* {
   for (final MapEntry(:key, :value) in tree.entries) {
@@ -5327,8 +5624,8 @@ void main() {
     }
   }
 }
-// {'thoi-trang': {'nam': {}, 'nu': {}}, 'dien-tu': {'dien-thoai': {}}}
-// -&gt; [/thoi-trang, /thoi-trang/nam, /thoi-trang/nu, /dien-tu, /dien-tu/dien-thoai]</code></pre>
+// {'lib': {'src': {'data': {}, 'screens': {}}}, 'test': {}}
+// -&gt; [/lib, /lib/src, /lib/src/data, /lib/src/screens, /test]</code></pre>
 
 <h3>Sort và các bẫy</h3>
 
@@ -5492,106 +5789,157 @@ print(identical(const ['x'], const ['x']));                       // true: const
 
 <h2>Ví dụ thực tế</h2>
 
-<h3>Báo cáo doanh thu theo danh mục</h3>
+<h3>Danh sách sự kiện chia theo khoảng thời gian</h3>
 
-<p><strong>Bài toán chính:</strong> từ danh sách đơn hàng (mỗi đơn có trạng thái và nhiều dòng hàng thuộc các danh mục), dựng các dòng hiển thị cho màn hình báo cáo: top danh mục theo doanh thu, gộp phần còn lại thành "Khác", và thông báo riêng khi chưa có đơn nào đã thanh toán. Bài toán dùng gần như mọi phần của bài: chuỗi lazy, Map để cộng dồn, sort, và collection literal để dựng kết quả.</p>
+<p><strong>Bài toán chính:</strong> sample <code>date_planner</code> hiển thị các sự kiện (mỗi sự kiện có ngày và danh sách việc cần chuẩn bị) chia theo khoảng thời gian: 7 ngày tới, 30 ngày tới, sau này, đã qua; mỗi nhóm sắp theo ngày. Ví dụ dựng các dòng hiển thị cho màn hình đó, chỉ với sự kiện còn việc chưa xong, kèm danh sách việc cần làm trong tuần, tổng số việc còn lại, và thông báo riêng khi mọi sự kiện đã chuẩn bị xong. Bài toán dùng gần như mọi phần của bài: chuỗi lazy, Map để gom nhóm, sort, và collection literal để dựng kết quả.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li><code>where</code>: chỉ giữ đơn đã thanh toán.</li>
-  <li><code>expand</code>: mỗi đơn thành các dòng hàng của nó, trải phẳng thành một chuỗi dòng hàng.</li>
-  <li><code>Map.update</code> cộng dồn doanh thu theo danh mục trong khi <code>for-in</code> duyệt chuỗi lazy (1)(2).</li>
-  <li><code>entries.toList()</code> chốt thành List (vì <code>sort</code> chỉ có trên List), rồi sort giảm dần theo doanh thu.</li>
-  <li><code>skip(top)</code> + <code>fold</code>: tổng doanh thu của các danh mục ngoài top.</li>
-  <li>List literal với collection for (kèm <code>indexed</code> và pattern tách <code>MapEntry</code>) và collection if dựng các dòng hiển thị.</li>
+  <li><code>where</code>: chỉ giữ sự kiện còn việc chưa xong (<code>remainingTaskCount &gt; 0</code>, getter của sample, bản thân nó cũng là <code>where(...).length</code>).</li>
+  <li><code>putIfAbsent</code>: gom sự kiện vào Map theo <code>Period</code> trong khi <code>for-in</code> duyệt chuỗi lazy (1).</li>
+  <li><code>sort</code> từng nhóm tăng dần theo ngày, như <code>EventData.sorted</code> của sample.</li>
+  <li><code>expand</code>: các sự kiện trong 7 ngày tới thành các việc của chúng, trải phẳng, lọc việc chưa xong, <code>toList()</code> để dùng hai lần.</li>
+  <li><code>where</code> + <code>expand</code> + <code>fold</code>: tổng việc còn lại của các nhóm chưa qua.</li>
+  <li>List literal dựng các dòng hiển thị: collection for qua <code>Period.values</code>, if-case lấy nhóm nếu có rồi spread heading cùng các dòng (object pattern tách <code>Event</code>), collection if (kèm <code>else</code>) cho các dòng tổng kết.</li>
 </ol>
 
 <div class="mermaid">
 flowchart TD
-    O["orders"] --&gt; W["(1) where status == paid"]
-    W --&gt; E["(2) expand thành các dòng hàng"]
-    E --&gt; U["(3) update cộng dồn vào Map danh mục"]
-    U --&gt; S["(4) entries.toList, sort giảm dần"]
-    S --&gt; K["(5) skip(top), fold: Khác"]
-    S --&gt; L["(6) literal: for top, if Khác, if rỗng"]
-    K --&gt; L
+    E["events"] --&gt; W["(1) where remainingTaskCount &gt; 0"]
+    W --&gt; G["(2) putIfAbsent: gom vào Map theo Period"]
+    G --&gt; S["(3) sort từng nhóm theo ngày"]
+    S --&gt; X["(4) expand việc của 7 ngày tới"]
+    S --&gt; F["(5) where chưa qua, expand, fold"]
+    S --&gt; L["(6) literal: for Period, if-case nhóm, if tổng kết"]
+    X --&gt; L
+    F --&gt; L
 </div>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// revenue_report.dart
-class OrderLine {
-  const OrderLine(this.category, this.amount);
-  final String category;
-  final int amount;
+<pre data-lang="dart"><code>// event_agenda.dart
+class EventTask {
+  const EventTask(this.text, {this.isCompleted = false});
+  final String text;
+  final bool isCompleted;
 }
 
-class Order {
-  const Order(this.id, this.status, this.lines);
-  final String id;
-  final String status;
-  final List&lt;OrderLine&gt; lines;
+class Event {
+  const Event(this.title, this.date, this.tasks);
+  final String title;
+  final DateTime date;
+  final List&lt;EventTask&gt; tasks;
+
+  int get remainingTaskCount =&gt; tasks.where((t) =&gt; !t.isCompleted).length;
 }
 
-List&lt;String&gt; buildReport(List&lt;Order&gt; orders, {int top = 2, bool showOthers = true}) {
-  final revenueByCategory = &lt;String, int&gt;{};
-  for (final line in orders
-      .where((order) =&gt; order.status == 'paid')              // (1) chỉ đơn đã thanh toán
-      .expand((order) =&gt; order.lines)) {                     // (2) trải phẳng thành các dòng hàng
-    revenueByCategory.update(line.category, (sum) =&gt; sum + line.amount,
-        ifAbsent: () =&gt; line.amount);                        // (3) cộng dồn theo danh mục
+enum Period {
+  nextSevenDays('7 ngày tới'),
+  nextThirtyDays('30 ngày tới'),
+  future('Sau này'),
+  past('Đã qua');
+
+  const Period(this.label);
+  final String label;
+}
+
+Period periodOf(Event event, DateTime now) =&gt; switch (event.date.difference(now)) {
+      final d when d.isNegative =&gt; Period.past,
+      final d when d.inDays &lt; 7 =&gt; Period.nextSevenDays,
+      final d when d.inDays &lt; 30 =&gt; Period.nextThirtyDays,
+      _ =&gt; Period.future,
+    };
+
+List&lt;String&gt; buildAgenda(List&lt;Event&gt; events, DateTime now) {
+  final byPeriod = &lt;Period, List&lt;Event&gt;&gt;{};
+  for (final event in events.where((e) =&gt; e.remainingTaskCount &gt; 0)) { // (1) còn việc chưa xong
+    byPeriod.putIfAbsent(periodOf(event, now), () =&gt; []).add(event);     // (2) nhóm theo Period
+  }
+  for (final group in byPeriod.values) {
+    group.sort((a, b) =&gt; a.date.compareTo(b.date));                     // (3) sắp theo ngày
   }
 
-  final ranked = revenueByCategory.entries.toList()          // (4) chốt thành List rồi sort
-    ..sort((a, b) =&gt; b.value.compareTo(a.value));
+  final todoThisWeek = (byPeriod[Period.nextSevenDays] ?? const &lt;Event&gt;[])
+      .expand((event) =&gt; event.tasks)                                   // (4) trải phẳng các việc
+      .where((task) =&gt; !task.isCompleted)
+      .map((task) =&gt; task.text)
+      .toList();
+  final remaining = byPeriod.entries
+      .where((entry) =&gt; entry.key != Period.past)
+      .expand((entry) =&gt; entry.value)
+      .fold(0, (sum, event) =&gt; sum + event.remainingTaskCount);         // (5) tổng việc còn lại
 
-  final others = ranked.skip(top).fold(0, (sum, e) =&gt; sum + e.value); // (5) phần ngoài top
-
-  return [                                                   // (6) dựng các dòng hiển thị
-    'Doanh thu theo danh mục',
-    for (final (rank, MapEntry(:key, :value)) in ranked.take(top).indexed)
-      '\${rank + 1}. $key: $value',
-    if (showOthers &amp;&amp; others &gt; 0) 'Khác: $others',
-    if (ranked.isEmpty) 'Chưa có đơn đã thanh toán',
+  return [                                                              // (6) dựng các dòng hiển thị
+    for (final period in Period.values)
+      if (byPeriod[period] case final group?) ...[
+        '[\${period.label}]',
+        for (final Event(:title, :date, :remainingTaskCount) in group)
+          '  \${date.day}/\${date.month} $title: còn $remainingTaskCount việc',
+      ],
+    if (todoThisWeek.isNotEmpty) 'Cần làm tuần này: \${todoThisWeek.join(', ')}',
+    if (byPeriod.isEmpty) 'Mọi sự kiện đã chuẩn bị xong'
+    else 'Tổng việc còn lại (chưa tính sự kiện đã qua): $remaining',
   ];
 }
 
 void main() {
-  const orders = [
-    Order('DH01', 'paid', [OrderLine('Điện tử', 900), OrderLine('Sách', 120)]),
-    Order('DH02', 'cancelled', [OrderLine('Điện tử', 5000)]),
-    Order('DH03', 'paid', [OrderLine('Thời trang', 300), OrderLine('Sách', 80)]),
-    Order('DH04', 'paid', [OrderLine('Gia dụng', 150)]),
+  final now = DateTime(2026, 11, 21, 9);
+  final events = [
+    Event("Maya's Birthday", DateTime(2026, 12, 21, 9), const [
+      EventTask('Guava kombucha'),
+      EventTask('Paper cups and plates', isCompleted: true),
+    ]),
+    Event('Camping Trip', DateTime(2026, 11, 22, 21), const [
+      EventTask('Find a sleeping bag', isCompleted: true),
+      EventTask('Bug spray'),
+      EventTask('Straw hat'),
+    ]),
+    Event('Pagliacci', DateTime(2026, 11, 22, 7), const [
+      EventTask('Get tickets'),
+    ]),
+    Event("Doctor's Appointment", DateTime(2026, 12, 5, 10), const [
+      EventTask('Bring medical ID', isCompleted: true),
+      EventTask('Record heart rate data', isCompleted: true),
+    ]),
+    Event('Game Night', DateTime(2026, 11, 20, 19), const [
+      EventTask('Find a board game to bring'),
+    ]),
   ];
-  buildReport(orders).forEach(print);
+  buildAgenda(events, now).forEach(print);
   print('---');
-  buildReport([]).forEach(print);
+  buildAgenda([], now).forEach(print);
 }</code></pre>
+
+<p>Chuyển thể từ <code>date_planner/lib/event_data.dart</code> (<code>Period</code>, <code>sorted</code>, dữ liệu mẫu <code>buildSampleData</code>) và <code>date_planner/lib/event.dart</code> (<code>remainingTaskCount</code>). Sample so ngày với <code>DateTime.now()</code>; ví dụ truyền <code>now</code> vào để output cố định, rút bớt việc của mỗi sự kiện và đặt nhãn tiếng Việt vào field <code>label</code> (sample dùng field <code>name</code> với nhãn tiếng Anh).</p>
 
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>Doanh thu theo danh mục
-1. Điện tử: 900
-2. Thời trang: 300
-Khác: 350
+<pre data-lang="text"><code>[7 ngày tới]
+  22/11 Pagliacci: còn 1 việc
+  22/11 Camping Trip: còn 2 việc
+[Sau này]
+  21/12 Maya's Birthday: còn 1 việc
+[Đã qua]
+  20/11 Game Night: còn 1 việc
+Cần làm tuần này: Get tickets, Bug spray, Straw hat
+Tổng việc còn lại (chưa tính sự kiện đã qua): 4
 ---
-Doanh thu theo danh mục
-Chưa có đơn đã thanh toán</code></pre>
+Mọi sự kiện đã chuẩn bị xong</code></pre>
 
-<p>Đơn <code>DH02</code> bị huỷ nên 5000 không được tính. "Khác" là Sách (120 + 80) cộng Gia dụng (150). Hai danh mục cùng doanh thu có thể ra thứ tự bất kỳ vì <code>sort</code> không đảm bảo ổn định; báo cáo thật nên thêm tiêu chí phụ như ví dụ bảng xếp hạng.</p>
+<p><code>Doctor's Appointment</code> đã xong mọi việc nên bị loại ở bước (1); nhóm "30 ngày tới" rỗng nên if-case không sinh heading nào. Pagliacci đứng trước Camping Trip dù đứng sau trong list gốc, nhờ bước (3). Hai sự kiện cùng thời điểm có thể ra thứ tự bất kỳ vì <code>sort</code> không đảm bảo ổn định; màn hình thật nên thêm tiêu chí phụ (vd tên) như ví dụ bảng xếp hạng.</p>
 
 <h3>Danh sách "đã xem gần đây" không trùng lặp</h3>
 
-<p>Mở lại một sản phẩm đã xem thì nó phải lên đầu và không xuất hiện hai lần. Set literal mặc định (<code>LinkedHashSet</code>) giữ thứ tự chèn và không trùng: <code>remove</code> rồi <code>add</code> lại để đưa phần tử xuống cuối, hiển thị bằng <code>toList().reversed.take(n)</code>. Không cần tự kiểm tra trùng bằng <code>List.contains</code> (chậm dần theo độ dài list).</p>
+<p>Mở lại một cuốn sách đã xem thì nó phải lên đầu và không xuất hiện hai lần. Set literal mặc định (<code>LinkedHashSet</code>) giữ thứ tự chèn và không trùng: <code>remove</code> rồi <code>add</code> lại để đưa phần tử xuống cuối, hiển thị bằng <code>toList().reversed.take(n)</code>. Không cần tự kiểm tra trùng bằng <code>List.contains</code> (chậm dần theo độ dài list).</p>
 
 <h2>Khi nào nên và không nên dùng</h2>
 
 <p><strong>Chọn loại collection:</strong></p>
 
 <ul>
-  <li><code>List</code>: thứ tự quan trọng, cần truy cập theo chỉ số, cho phép trùng (danh sách tin nhắn, dòng hàng).</li>
-  <li><code>Set</code>: cần "mỗi phần tử một lần" hoặc <code>contains</code> nhanh (id đã chọn, tag, sản phẩm đã xem).</li>
+  <li><code>List</code>: thứ tự quan trọng, cần truy cập theo chỉ số, cho phép trùng (danh sách tin nhắn, sự kiện theo ngày).</li>
+  <li><code>Set</code>: cần "mỗi phần tử một lần" hoặc <code>contains</code> nhanh (ref hoạt động đã chọn, tag, sách đã xem).</li>
   <li><code>Map</code>: tra theo key (cache theo id, đếm theo nhóm, header HTTP). Nếu key là một tập cố định biết trước (các field của một đối tượng), dùng class hoặc record thay cho <code>Map&lt;String, dynamic&gt;</code> để có kiểm tra kiểu.</li>
 </ul>
 
@@ -5619,14 +5967,14 @@ Chưa có đơn đã thanh toán</code></pre>
 
 <h3>2. Dùng kết quả <code>map</code>/<code>where</code> nhiều lần mà không <code>toList()</code></h3>
 
-<p>Mỗi lần duyệt chạy lại callback: việc gọi API, ghi log analytics, tạo object bị lặp, và nếu biến bên ngoài đổi giữa hai lần duyệt thì hai lần ra hai kết quả (ví dụ <code>minPrice</code> ở đầu bài). Chốt bằng <code>toList()</code> khi kết quả cần ổn định.</p>
+<p>Mỗi lần duyệt chạy lại callback: việc gọi API, ghi log analytics, tạo object bị lặp, và nếu biến bên ngoài đổi giữa hai lần duyệt thì hai lần ra hai kết quả (ví dụ <code>minDuration</code> ở đầu bài). Chốt bằng <code>toList()</code> khi kết quả cần ổn định.</p>
 
 <h3>3. Tưởng <code>sort()</code> trả về list mới</h3>
 
-<pre data-lang="dart"><code>final sorted = prices.sort();
+<pre data-lang="dart"><code>final sorted = scores.sort();
 print(sorted); // error - This expression has a type of 'void' so its value can't be used.</code></pre>
 
-<p>Và nếu không gán, <code>prices.sort()</code> đã âm thầm đổi thứ tự list gốc mà nơi khác đang dùng. Sửa: <code>final sorted = [...prices]..sort();</code> hoặc <code>prices.sorted()</code> của <code>package:collection</code>.</p>
+<p>Và nếu không gán, <code>scores.sort()</code> đã âm thầm đổi thứ tự list gốc mà nơi khác đang dùng. Sửa: <code>final sorted = [...scores]..sort();</code> hoặc <code>scores.sorted()</code> của <code>package:collection</code>.</p>
 
 <h3>4. <code>List.filled</code> với một object sửa được</h3>
 
@@ -5642,15 +5990,15 @@ print(grid); // [[7], [7]]: hai ô là cùng một list</code></pre>
 
 <h3>6. <code>reduce</code> trên collection có thể rỗng</h3>
 
-<p><code>&lt;int&gt;[].reduce((a, b) =&gt; a + b)</code> ném <code>StateError: No element</code>. Giỏ hàng rỗng, danh sách lọc ra rỗng là chuyện bình thường; dùng <code>fold(0, ...)</code>.</p>
+<p><code>&lt;int&gt;[].reduce((a, b) =&gt; a + b)</code> ném <code>StateError: No element</code>. Chưa chọn hoạt động nào, danh sách lọc ra rỗng là chuyện bình thường; dùng <code>fold(0, ...)</code>.</p>
 
 <h3>7. Sửa list const hoặc unmodifiable</h3>
 
-<p>Compile qua, crash lúc chạy với <code>Unsupported operation: Cannot add to an unmodifiable list</code>. Hay gặp khi tham số mặc định là <code>const []</code> (<code>List&lt;String&gt; brands = const []</code>) rồi hàm gọi <code>brands.add(...)</code>. Muốn sửa thì sao chép trước: <code>final result = [...brands, extra];</code>.</p>
+<p>Compile qua, crash lúc chạy với <code>Unsupported operation: Cannot add to an unmodifiable list</code>. Hay gặp khi tham số mặc định là <code>const []</code> (<code>List&lt;String&gt; genres = const []</code>) rồi hàm gọi <code>genres.add(...)</code>. Muốn sửa thì sao chép trước: <code>final result = [...genres, extra];</code>.</p>
 
 <h3>8. Xoá phần tử trong lúc duyệt chính list đó</h3>
 
-<p><code>for (final item in cart) { if (item.expired) cart.remove(item); }</code> ném <code>ConcurrentModificationError</code>. Sửa: <code>cart.removeWhere((item) =&gt; item.expired);</code>.</p>
+<p><code>for (final event in events) { if (event.isPast) events.remove(event); }</code> ném <code>ConcurrentModificationError</code>. Sửa: <code>events.removeWhere((event) =&gt; event.isPast);</code>.</p>
 
 <h3>9. So sánh hai list bằng <code>==</code></h3>
 
@@ -5674,7 +6022,7 @@ print(grid); // [[7], [7]]: hai ô là cùng một list</code></pre>
   <li><strong>Tiên quyết</strong>:
 <ul>
   <li><a href="variables_and_types.md" target="_blank" rel="noopener">1.2.1 Variables and Types</a>: <code>final</code>/<code>const</code>, generics (<code>List&lt;E&gt;</code>, <code>Map&lt;K, V&gt;</code>), null safety, record.</li>
-  <li><a href="functions_operators.md" target="_blank" rel="noopener">1.2.2 Functions and Operators</a>: hàm là giá trị, closure, tear-off (<code>map(toVnd)</code>, <code>forEach(print)</code>), cascade <code>..</code>.</li>
+  <li><a href="functions_operators.md" target="_blank" rel="noopener">1.2.2 Functions and Operators</a>: hàm là giá trị, closure, tear-off (<code>map(toKb)</code>, <code>forEach(print)</code>), cascade <code>..</code>.</li>
   <li><a href="control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Patterns</a>: <code>for-in</code>, pattern trong <code>for</code> và if-case trong collection literal.</li>
 </ul></li>
   <li><strong>Liên quan</strong>:
@@ -5697,6 +6045,9 @@ print(grid); // [[7], [7]]: hai ô là cùng một list</code></pre>
   <li><a href="https://api.flutter.dev/flutter/foundation/listEquals.html" target="_blank" rel="noopener">listEquals</a> (api.flutter.dev)</li>
   <li><a href="https://github.com/dart-lang/sdk/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Dart SDK CHANGELOG</a>: các mục 3.8.0, 3.0.0, 2.3.0, 2.2.0, 1.9.1</li>
   <li><a href="https://github.com/dart-lang/sdk/blob/1.0.0.3/sdk/lib/core/iterable.dart" target="_blank" rel="noopener"><code>iterable.dart</code> của Dart 1.0</a> (mã nguồn SDK, tag 1.0.0.3): API và tài liệu lazy của <code>Iterable</code> lúc phát hành 1.0</li>
+  <li>Sample <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/activities/view_models/activities_viewmodel.dart" target="_blank" rel="noopener"><code>compass_app/app/lib/ui/activities/view_models/activities_viewmodel.dart</code></a> và <a href="https://github.com/flutter/samples/blob/main/compass_app/app/assets/activities.json" target="_blank" rel="noopener"><code>compass_app/app/assets/activities.json</code></a> (hoạt động, lọc theo <code>TimeOfDay</code>) (flutter/samples)</li>
+  <li>Sample <a href="https://github.com/flutter/samples/blob/main/date_planner/lib/event_data.dart" target="_blank" rel="noopener"><code>date_planner/lib/event_data.dart</code></a> và <a href="https://github.com/flutter/samples/blob/main/date_planner/lib/event.dart" target="_blank" rel="noopener"><code>date_planner/lib/event.dart</code></a> (sự kiện, <code>Period</code>, sắp theo ngày) (flutter/samples)</li>
+  <li>Sample <a href="https://github.com/flutter/samples/blob/main/navigation_and_routing/lib/src/widgets/book_list.dart" target="_blank" rel="noopener"><code>navigation_and_routing/lib/src/widgets/book_list.dart</code></a> và <a href="https://github.com/flutter/samples/blob/main/navigation_and_routing/lib/src/data/library.dart" target="_blank" rel="noopener"><code>navigation_and_routing/lib/src/data/library.dart</code></a> (danh sách sách) (flutter/samples)</li>
 </ul>
     `
   },
@@ -5721,7 +6072,7 @@ print(grid); // [[7], [7]]: hai ô là cùng một list</code></pre>
       'Áp dụng được value equality (== và hashCode), immutability và copyWith cho model, và nhận diện được khi nào nên chuyển sang codegen.'
     ],
     knowledgeGap: 'Không nắm mô hình class của Dart, Kotlin developer sẽ để class public mở cho mọi package kế thừa mà không biết (Dart mở mặc định), dùng abstract class kèm nhánh default cho state nên thêm trạng thái mới mà compiler không báo, trộn mixin sai thứ tự làm retry bọc ngoài hoặc bọc trong logging ngoài ý muốn, và viết model thiếu hashCode khiến Set, Map và việc so sánh state trong Flutter hoạt động sai.',
-    updatedAt: '2026-11-17',
+    updatedAt: '2026-11-21',
     readTime: '30 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -5736,20 +6087,20 @@ print(grid); // [[7], [7]]: hai ô là cùng một list</code></pre>
 
 <p>Câu hỏi thứ ba lộ ra rõ nhất khi mô hình hoá kết quả của một thao tác:</p>
 
-<pre data-lang="dart"><code>abstract class PaymentResult {}
-class PaymentSuccess extends PaymentResult {}
-class PaymentDeclined extends PaymentResult {}
-class PaymentPending extends PaymentResult {} // thêm sau, không ai nhắc phải xử lý
+<pre data-lang="dart"><code>abstract class LoginResult {}
+class LoginSuccess extends LoginResult {}
+class WrongPassword extends LoginResult {}
+class AccountLocked extends LoginResult {} // thêm sau, không ai nhắc phải xử lý
 
-String message(PaymentResult result) =&gt; switch (result) {
-      PaymentSuccess() =&gt; 'Thanh toán thành công',
-      PaymentDeclined() =&gt; 'Thẻ bị từ chối',
+String message(LoginResult result) =&gt; switch (result) {
+      LoginSuccess() =&gt; 'Đăng nhập thành công',
+      WrongPassword() =&gt; 'Sai mật khẩu',
       _ =&gt; 'Lỗi không xác định', // bắt buộc có vì compiler không biết hết subtype
     };
 
-void main() =&gt; print(message(PaymentPending())); // In: Lỗi không xác định</code></pre>
+void main() =&gt; print(message(AccountLocked())); // In: Lỗi không xác định</code></pre>
 
-<p>Bỏ nhánh <code>_</code> thì compiler báo <code>non_exhaustive_switch_expression</code>, vì một file khác có thể thêm subtype bất kỳ lúc nào. Giữ nhánh <code>_</code> thì <code>PaymentPending</code> mới thêm rơi vào "Lỗi không xác định" mà không có cảnh báo nào. Phần 6 (sealed types) giải quyết đúng chỗ này.</p>
+<p>Bỏ nhánh <code>_</code> thì compiler báo <code>non_exhaustive_switch_expression</code>, vì một file khác có thể thêm subtype bất kỳ lúc nào. Giữ nhánh <code>_</code> thì <code>AccountLocked</code> mới thêm rơi vào "Lỗi không xác định" mà không có cảnh báo nào. Phần 6 (sealed types) giải quyết đúng chỗ này.</p>
 
 <p>Với Kotlin developer, Dart còn đảo ngược vài mặc định quen thuộc: class <strong>mở</strong> cho kế thừa (Kotlin <code>final</code> mặc định), <strong>không có từ khoá <code>interface</code></strong> (mọi class đều là interface), và <strong>không có <code>data class</code></strong> (equality và <code>copy</code> phải tự viết hoặc sinh code).</p>
 
@@ -5786,32 +6137,32 @@ void main() =&gt; print(message(PaymentPending())); // In: Lỗi không xác đ�
   <tbody>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;">Generative + initializing formal</td>
-      <td style="padding:8px 12px;"><code>Money(this.minorUnits, this.currency);</code></td>
+      <td style="padding:8px 12px;"><code>FileSize(this.bytes);</code></td>
       <td style="padding:8px 12px;">Gán thẳng tham số vào field</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;">Named constructor</td>
-      <td style="padding:8px 12px;"><code>Money.fromMajor(...)</code></td>
+      <td style="padding:8px 12px;"><code>FileSize.fromMegabytes(...)</code></td>
       <td style="padding:8px 12px;">Nhiều cách tạo, tên nói rõ ý nghĩa (Dart không có overload constructor)</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;">Initializer list</td>
-      <td style="padding:8px 12px;"><code>: minorUnits = (amount * 100).round()</code></td>
+      <td style="padding:8px 12px;"><code>: bytes = (megabytes * 1024 * 1024).round()</code></td>
       <td style="padding:8px 12px;">Tính field <code>final</code> từ tham số, <code>assert</code> đầu vào</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;">Redirecting</td>
-      <td style="padding:8px 12px;"><code>Money.zero(String c) : this(0, c);</code></td>
+      <td style="padding:8px 12px;"><code>FileSize.zero() : this(0);</code></td>
       <td style="padding:8px 12px;">Chuyển tiếp sang constructor khác cùng class, body rỗng</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;"><code>const</code> constructor</td>
-      <td style="padding:8px 12px;"><code>const Money(...)</code></td>
+      <td style="padding:8px 12px;"><code>const FileSize(...)</code></td>
       <td style="padding:8px 12px;">Mọi field <code>final</code>; tạo được hằng compile-time</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;"><code>factory</code></td>
-      <td style="padding:8px 12px;"><code>factory Money.parse(String text) {...}</code></td>
+      <td style="padding:8px 12px;"><code>factory FileSize.parse(String text) {...}</code></td>
       <td style="padding:8px 12px;">Cần logic trước khi quyết định trả object nào: validate, cache, trả subtype</td>
     </tr>
   </tbody>
@@ -5823,65 +6174,63 @@ void main() =&gt; print(message(PaymentPending())); // In: Lỗi không xác đ�
   <li>Không khai báo constructor nào thì class có <strong>default constructor</strong> không tham số. Constructor <strong>không được kế thừa</strong>: subclass phải tự khai báo.</li>
   <li>Initializer list chạy trước body và <strong>không truy cập được <code>this</code></strong>, nhưng đọc được tham số, kể cả tham số <code>this.x</code>.</li>
   <li><code>factory</code> không tạo <code>this</code> mới, nên không có initializer list, không truy cập <code>this</code>, và không được trả <code>null</code>.</li>
-  <li><code>const</code> constructor không bắt buộc tạo hằng: <code>Money(1, 'USD')</code> không có <code>const</code> vẫn tạo object thường. Chỉ khi gọi trong ngữ cảnh <code>const</code>, các lời gọi cùng đối số mới trả về <strong>cùng một instance</strong> (canonicalized).</li>
+  <li><code>const</code> constructor không bắt buộc tạo hằng: <code>FileSize(1024)</code> không có <code>const</code> vẫn tạo object thường. Chỉ khi gọi trong ngữ cảnh <code>const</code>, các lời gọi cùng đối số mới trả về <strong>cùng một instance</strong> (canonicalized).</li>
   <li>Từ Dart 3.12, initializing formal dùng được cho field private trong named parameter: <code>SessionToken({required this._value})</code>, người gọi viết <code>SessionToken(value: ...)</code>.</li>
 </ul>
 
-<h4>Ví dụ: kiểu <code>Money</code> với nhiều cách tạo</h4>
+<h4>Ví dụ: kiểu <code>FileSize</code> với nhiều cách tạo</h4>
 
-<p><strong>Bài toán:</strong> số tiền đến từ nhiều nguồn: hằng số trong code, số thập phân người dùng nhập, chuỗi <code>"12.50 USD"</code> từ API. Mỗi nguồn cần một constructor có tên rõ ràng, và chuỗi sai định dạng phải bị chặn trước khi tạo object.</p>
+<p><strong>Bài toán:</strong> kích thước file đến từ nhiều nguồn: hằng số trong code (giới hạn upload), số MB thập phân người dùng chọn trong cài đặt, chuỗi <code>"12.50 MB"</code> trong metadata server trả về. Mỗi nguồn cần một constructor có tên rõ ràng, và chuỗi sai định dạng phải bị chặn trước khi tạo object.</p>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// money.dart
-class Money {
-  final int minorUnits; // số tiền theo đơn vị nhỏ nhất (cent, đồng)
-  final String currency;
+<pre data-lang="dart"><code>// file_size.dart
+class FileSize {
+  final int bytes;
 
   // Generative constructor + initializing formal + assert trong initializer list
-  const Money(this.minorUnits, this.currency)
-      : assert(minorUnits &gt;= 0, 'Số tiền không được âm');
+  const FileSize(this.bytes) : assert(bytes &gt;= 0, 'Kích thước không được âm');
 
   // Named + redirecting: chỉ chuyển tiếp sang constructor chính
-  const Money.zero(String currency) : this(0, currency);
+  const FileSize.zero() : this(0);
 
   // Initializer list tính field final từ tham số
-  Money.fromMajor(double amount, this.currency)
-      : minorUnits = (amount * 100).round();
+  FileSize.fromMegabytes(double megabytes)
+      : bytes = (megabytes * 1024 * 1024).round();
 
   // Factory: chạy logic trước khi quyết định trả object nào
-  factory Money.parse(String text) {
+  factory FileSize.parse(String text) {
     final parts = text.trim().split(' ');
-    if (parts.length != 2) {
-      throw FormatException('Sai định dạng tiền', text);
+    if (parts.length != 2 || parts[1] != 'MB') {
+      throw FormatException('Sai định dạng kích thước', text);
     }
-    return Money.fromMajor(double.parse(parts[0]), parts[1]);
+    return FileSize.fromMegabytes(double.parse(parts[0]));
   }
 
   @override
-  String toString() =&gt; '\${(minorUnits / 100).toStringAsFixed(2)} $currency';
+  String toString() =&gt; '\${(bytes / (1024 * 1024)).toStringAsFixed(2)} MB';
 }
 
 void main() {
-  const price = Money(1999, 'USD');
-  const free = Money.zero('USD');
-  final fee = Money.fromMajor(2.5, 'USD');
-  final parsed = Money.parse('12.50 USD');
+  const uploadLimit = FileSize(26214400); // 25 MB
+  const empty = FileSize.zero();
+  final cacheLimit = FileSize.fromMegabytes(2.5);
+  final fromServer = FileSize.parse('12.50 MB');
 
-  print('$price | $free | $fee | $parsed');
-  print(identical(const Money.zero('USD'), free)); // hằng cùng giá trị là cùng instance
+  print('$uploadLimit | $empty | $cacheLimit | $fromServer');
+  print(identical(const FileSize.zero(), empty)); // hằng cùng giá trị là cùng instance
   try {
-    Money.parse('12.50');
+    FileSize.parse('12.50');
   } on FormatException catch (e) {
     print(e.message);
   }
 }</code></pre>
 
-<p><strong>Kết quả</strong> (<code>dart run money.dart</code>):</p>
+<p><strong>Kết quả</strong> (<code>dart run file_size.dart</code>):</p>
 
-<pre data-lang="text"><code>19.99 USD | 0.00 USD | 2.50 USD | 12.50 USD
+<pre data-lang="text"><code>25.00 MB | 0.00 MB | 2.50 MB | 12.50 MB
 true
-Sai định dạng tiền</code></pre>
+Sai định dạng kích thước</code></pre>
 
 <p><code>assert</code> chỉ chạy khi bật assertion (<code>dart run --enable-asserts</code>, hoặc chế độ debug của Flutter); bản release bỏ qua nó. Kiểm tra bắt buộc ở mọi môi trường thì <code>throw</code> như trong <code>factory</code>.</p>
 
@@ -6037,12 +6386,12 @@ void main() {
 
 <h4>Ví dụ: fake <code>Clock</code> để test logic phụ thuộc thời gian</h4>
 
-<p><strong>Bài toán:</strong> logic kiểm tra mã giảm giá hết hạn phụ thuộc giờ hệ thống, nên test không thể chờ tới ngày hết hạn. Cần thay đồng hồ thật bằng đồng hồ giả trong test.</p>
+<p><strong>Bài toán:</strong> logic kiểm tra token đăng nhập hết hạn phụ thuộc giờ hệ thống, nên test không thể chờ tới lúc token hết hạn. Cần thay đồng hồ thật bằng đồng hồ giả trong test.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li>Test tạo <code>FakeClock</code> với thời điểm cố định và truyền vào <code>CouponValidator</code>.</li>
+  <li>Test tạo <code>FakeClock</code> với thời điểm cố định và truyền vào <code>TokenValidator</code>.</li>
   <li><code>isValid</code> gọi <code>_clock.now()</code>; validator chỉ biết contract <code>Clock</code>, không biết đó là đồng hồ thật hay giả.</li>
   <li><code>FakeClock</code> trả thời điểm test đặt.</li>
   <li>Validator so sánh và trả kết quả.</li>
@@ -6052,9 +6401,9 @@ void main() {
 <div class="mermaid">
 sequenceDiagram
     participant Test as main / test
-    participant Validator as CouponValidator
+    participant Validator as TokenValidator
     participant Clock as FakeClock
-    Test-&gt;&gt;Validator: (1) CouponValidator(FakeClock)
+    Test-&gt;&gt;Validator: (1) TokenValidator(FakeClock)
     Test-&gt;&gt;Validator: isValid(expiresAt)
     Validator-&gt;&gt;Clock: (2) now()
     Clock--&gt;&gt;Validator: (3) thời điểm cố định
@@ -6065,7 +6414,7 @@ sequenceDiagram
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// coupon_validator.dart
+<pre data-lang="dart"><code>// token_validator.dart
 abstract class Clock {
   DateTime now(); // abstract member: subclass cụ thể phải viết
 }
@@ -6075,14 +6424,14 @@ class SystemClock implements Clock {
   DateTime now() =&gt; DateTime.now();
 }
 
-class CouponValidator {
-  CouponValidator(this._clock);
+class TokenValidator {
+  TokenValidator(this._clock);
   final Clock _clock;
 
   bool isValid(DateTime expiresAt) =&gt; _clock.now().isBefore(expiresAt); // (2) (4)
 }
 
-// coupon_validator_test.dart
+// token_validator_test.dart
 class FakeClock implements Clock {
   FakeClock(this.fixedNow);
   DateTime fixedNow;
@@ -6093,7 +6442,7 @@ class FakeClock implements Clock {
 
 void main() {
   final clock = FakeClock(DateTime(2026, 11, 30, 23, 59)); // (1)
-  final validator = CouponValidator(clock);
+  final validator = TokenValidator(clock);
   final expiresAt = DateTime(2026, 12, 1);
 
   print(validator.isValid(expiresAt));
@@ -6118,20 +6467,20 @@ false</code></pre>
   <li><code>mixin class</code> (Dart 3.0) vừa dùng như class thường vừa dùng sau <code>with</code>; nó không được có <code>extends</code>, <code>with</code> hay <code>on</code>. Từ Dart 3.0, class thường <strong>không</strong> dùng được sau <code>with</code> (lỗi <code>class_used_as_mixin</code>).</li>
 </ul>
 
-<p><strong>Linearization.</strong> <code>class ProductApi extends HttpApiClient with Logging, Retry {}</code> không "gộp" ba nguồn vào một class. Compiler tạo một chuỗi superclass trung gian, mỗi mixin là một tầng chồng lên tầng trước:</p>
+<p><strong>Linearization.</strong> <code>class DestinationApi extends HttpApiClient with Logging, Retry {}</code> không "gộp" ba nguồn vào một class. Compiler tạo một chuỗi superclass trung gian, mỗi mixin là một tầng chồng lên tầng trước:</p>
 
-<pre data-lang="text"><code>ProductApi → Retry → Logging → HttpApiClient → ApiClient → Object</code></pre>
+<pre data-lang="text"><code>DestinationApi → Retry → Logging → HttpApiClient → ApiClient → Object</code></pre>
 
 <p>Tra method đi từ trái sang phải: mixin viết <strong>sau cùng</strong> trong <code>with</code> nằm gần class nhất nên thắng. <code>super.send()</code> bên trong một mixin gọi tầng <strong>ngay dưới nó</strong>, không phải superclass gốc. Nhờ vậy các mixin xếp chồng thành một chuỗi bọc nhau, giống interceptor.</p>
 
 <h4>Ví dụ: retry và logging cho API client</h4>
 
-<p><strong>Bài toán:</strong> mọi request cần được ghi log, và request lỗi tạm thời (503) cần thử lại tối đa 3 lần. Hai hành vi này dùng chung cho nhiều client, nên không muốn viết vào từng class.</p>
+<p><strong>Bài toán:</strong> mọi request cần được ghi log, và request lỗi tạm thời (503) cần thử lại tối đa 3 lần. Hai hành vi này dùng chung cho nhiều client (vd client gọi endpoint <code>/destination</code> như <code>ApiClient</code> của compass_app), nên không muốn viết vào từng class.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li>Code gọi <code>api.send('/products')</code>. Tra method tìm thấy <code>Retry.send</code> trước tiên (mixin sau cùng).</li>
+  <li>Code gọi <code>api.send('/destination')</code>. Tra method tìm thấy <code>Retry.send</code> trước tiên (mixin sau cùng).</li>
   <li><code>Retry</code> mở vòng thử và gọi <code>super.send</code>, tức tầng <code>Logging</code>.</li>
   <li><code>Logging</code> ghi log rồi gọi <code>super.send</code>, tức <code>HttpApiClient</code>.</li>
   <li><code>HttpApiClient</code> gửi request. Lần đầu ném lỗi 503: lỗi đi ngược qua <code>Logging</code> lên <code>Retry</code>, <code>Retry</code> thử lại từ bước (2). Lần hai trả <code>200 OK</code>.</li>
@@ -6145,7 +6494,7 @@ sequenceDiagram
     participant Retry as Retry mixin
     participant Log as Logging mixin
     participant Http as HttpApiClient
-    Caller-&gt;&gt;Retry: (1) send /products
+    Caller-&gt;&gt;Retry: (1) send /destination
     loop tối đa 3 lần
         Retry-&gt;&gt;Log: (2) super.send
         Log-&gt;&gt;Http: (3) log rồi super.send
@@ -6200,13 +6549,13 @@ mixin Retry on ApiClient {
   }
 }
 
-// Linearization: ProductApi → Retry → Logging → HttpApiClient → ApiClient
-class ProductApi extends HttpApiClient with Logging, Retry {}
+// Linearization: DestinationApi → Retry → Logging → HttpApiClient → ApiClient
+class DestinationApi extends HttpApiClient with Logging, Retry {}
 
 void main() {
-  final api = ProductApi();
+  final api = DestinationApi();
   print('(1) gọi send');
-  final result = api.send('/products');
+  final result = api.send('/destination');
   print('(6) kết quả: $result');
 }</code></pre>
 
@@ -6214,12 +6563,12 @@ void main() {
 
 <pre data-lang="text"><code>(1) gọi send
 (2) Retry: lần thử 1
-  (3) Logging: bắt đầu /products
-    (4) HttpApiClient gửi /products, lần 1
+  (3) Logging: bắt đầu /destination
+    (4) HttpApiClient gửi /destination, lần 1
 (2) Retry: lần thử 2
-  (3) Logging: bắt đầu /products
-    (4) HttpApiClient gửi /products, lần 2
-  (5) Logging: xong /products -&gt; 200 OK
+  (3) Logging: bắt đầu /destination
+    (4) HttpApiClient gửi /destination, lần 2
+  (5) Logging: xong /destination -&gt; 200 OK
 (6) kết quả: 200 OK</code></pre>
 
 <p>Đổi thành <code>with Retry, Logging</code> thì <code>Logging</code> nằm ngoài cùng: "bắt đầu" chỉ in một lần, cả hai lần thử nằm bên trong một dòng log. Cùng hai mixin, thứ tự khác cho hành vi khác.</p>
@@ -6348,42 +6697,42 @@ void main() {
 
 <h4>Ví dụ: kiểm chứng bảng quyền bằng hai library</h4>
 
-<p><strong>Bài toán:</strong> một package SDK thanh toán công bố các class với modifier khác nhau. Cần thấy chính xác compiler chặn gì khi app (một library khác) dùng chúng.</p>
+<p><strong>Bài toán:</strong> một package SDK lưu trữ dữ liệu công bố các class với modifier khác nhau. Cần thấy chính xác compiler chặn gì khi app (một library khác) dùng chúng.</p>
 
 <p><strong>Code</strong> (đặt trong một package có <code>environment: sdk: ^3.12.0</code>, chạy <code>dart analyze</code>):</p>
 
-<pre data-lang="dart"><code>// lib/payment_sdk.dart — library khai báo
-class PlainGateway { void charge() {} }
-base class BaseGateway { void charge() {} }
-interface class InterfaceGateway { void charge() {} }
-final class FinalGateway { void charge() {} }
+<pre data-lang="dart"><code>// lib/storage_sdk.dart — library khai báo
+class PlainStore { void save() {} }
+base class BaseStore { void save() {} }
+interface class InterfaceStore { void save() {} }
+final class FinalStore { void save() {} }
 sealed class SealedResult {}
 
 // Trong library: extend/implement final và sealed đều được
-final class InFinalImpl implements FinalGateway { void charge() {} }
+final class InFinalImpl implements FinalStore { void save() {} }
 class InSealedExt extends SealedResult {}
-class InBaseExtNoMod extends BaseGateway {} // lỗi: subtype của base phải base/final/sealed</code></pre>
+class InBaseExtNoMod extends BaseStore {} // lỗi: subtype của base phải base/final/sealed</code></pre>
 
 <pre data-lang="dart"><code>// bin/app.dart — library khác
-import 'package:classes_demo/payment_sdk.dart';
+import 'package:classes_demo/storage_sdk.dart';
 
-class OutPlainImpl implements PlainGateway { void charge() {} }        // được
-base class OutBaseExt extends BaseGateway {}                           // được
-base class OutBaseImpl implements BaseGateway { void charge() {} }     // lỗi
-class OutIfaceExt extends InterfaceGateway {}                          // lỗi
-class OutIfaceImpl implements InterfaceGateway { void charge() {} }    // được
-class OutFinalImpl implements FinalGateway { void charge() {} }        // lỗi
-class OutSealedExt extends SealedResult {}                             // lỗi
-class OutMixPlain with PlainGateway {}                                 // lỗi</code></pre>
+class OutPlainImpl implements PlainStore { void save() {} }          // được
+base class OutBaseExt extends BaseStore {}                           // được
+base class OutBaseImpl implements BaseStore { void save() {} }       // lỗi
+class OutIfaceExt extends InterfaceStore {}                          // lỗi
+class OutIfaceImpl implements InterfaceStore { void save() {} }      // được
+class OutFinalImpl implements FinalStore { void save() {} }          // lỗi
+class OutSealedExt extends SealedResult {}                           // lỗi
+class OutMixPlain with PlainStore {}                                 // lỗi</code></pre>
 
 <p><strong>Kết quả</strong> (<code>dart analyze</code>, Dart 3.12):</p>
 
-<pre data-lang="text"><code>error - bin/app.dart:6:35 - The class 'BaseGateway' can't be implemented outside of its library because it's a base class. - invalid_use_of_type_outside_library
-error - bin/app.dart:7:27 - The class 'InterfaceGateway' can't be extended outside of its library because it's an interface class. - invalid_use_of_type_outside_library
-error - bin/app.dart:9:31 - The class 'FinalGateway' can't be implemented outside of its library because it's a final class. - invalid_use_of_type_outside_library
+<pre data-lang="text"><code>error - bin/app.dart:6:35 - The class 'BaseStore' can't be implemented outside of its library because it's a base class. - invalid_use_of_type_outside_library
+error - bin/app.dart:7:27 - The class 'InterfaceStore' can't be extended outside of its library because it's an interface class. - invalid_use_of_type_outside_library
+error - bin/app.dart:9:31 - The class 'FinalStore' can't be implemented outside of its library because it's a final class. - invalid_use_of_type_outside_library
 error - bin/app.dart:10:28 - The class 'SealedResult' can't be extended, implemented, or mixed in outside of its library because it's a sealed class. - invalid_use_of_type_outside_library
-error - bin/app.dart:11:24 - The class 'PlainGateway' can't be used as a mixin because it's neither a mixin class nor a mixin. - class_used_as_mixin
-error - lib/payment_sdk.dart:11:7 - The type 'InBaseExtNoMod' must be 'base', 'final' or 'sealed' because the supertype 'BaseGateway' is 'base'. - subtype_of_base_or_final_is_not_base_final_or_sealed
+error - bin/app.dart:11:24 - The class 'PlainStore' can't be used as a mixin because it's neither a mixin class nor a mixin. - class_used_as_mixin
+error - lib/storage_sdk.dart:11:7 - The type 'InBaseExtNoMod' must be 'base', 'final' or 'sealed' because the supertype 'BaseStore' is 'base'. - subtype_of_base_or_final_is_not_base_final_or_sealed
 6 issues found.</code></pre>
 
 <p>Các dòng <code>// được</code> không có lỗi. Mọi lỗi "ngoài library" do modifier đều có cùng mã <code>invalid_use_of_type_outside_library</code>: modifier là luật về <strong>ranh giới library</strong>, không phải về class.</p>
@@ -6499,72 +6848,91 @@ Lỗi: Mất kết nối</code></pre>
 
 <p>Ranh giới với sealed: <strong>enum khi tập giá trị cố định và mọi giá trị có cùng cấu trúc dữ liệu biết trước lúc compile; sealed khi mỗi biến thể mang dữ liệu khác nhau tạo lúc runtime</strong> (<code>Downloading</code> mang tiến độ thay đổi liên tục, enum không làm được).</p>
 
-<h4>Ví dụ: phương thức giao hàng</h4>
+<h4>Ví dụ: buổi trong ngày của một hoạt động du lịch</h4>
 
-<p><strong>Bài toán:</strong> app có ba phương thức giao hàng cố định, mỗi cái có mã API, phí và số ngày. Phí miễn cho đơn từ 500.000 đ, trừ giao hoả tốc.</p>
+<p><strong>Bài toán:</strong> mỗi hoạt động (<code>Activity</code>) trong app đặt chuyến du lịch có trường <code>timeOfDay</code>, JSON lưu bằng chuỗi (<code>"morning"</code>, <code>"any"</code>...). Màn hình hoạt động chia hoạt động thành hai danh sách: ban ngày (<code>any</code>, <code>morning</code>, <code>afternoon</code>) và buổi tối (<code>evening</code>, <code>night</code>). App cũng cần nhãn hiển thị, buổi tương ứng với giờ hiện tại, và đọc an toàn chuỗi lạ trong JSON. Sample khai báo <code>TimeOfDay</code> là enum đơn giản và liệt kê hai nhóm ngay trong ViewModel; bản dưới đưa dữ liệu và logic đó vào enum để thấy enhanced enum.</p>
 
-<pre data-lang="dart"><code>// shipping_method.dart
-enum ShippingMethod {
-  standard('STD', baseFee: 15000, days: 4),
-  express('EXP', baseFee: 35000, days: 1),
-  pickup('PICK', baseFee: 0, days: 0);
+<pre data-lang="dart"><code>// time_of_day.dart
+enum TimeOfDay {
+  any('Cả ngày', startHour: 0),
+  morning('Buổi sáng', startHour: 5),
+  afternoon('Buổi chiều', startHour: 12),
+  evening('Buổi tối', startHour: 17),
+  night('Ban đêm', startHour: 21);
 
-  const ShippingMethod(this.code, {required this.baseFee, required this.days});
+  const TimeOfDay(this.label, {required this.startHour});
 
-  final String code;
-  final int baseFee;
-  final int days;
+  final String label;
+  final int startHour;
 
-  int feeFor(int subtotal) =&gt; subtotal &gt;= 500000 &amp;&amp; this != express ? 0 : baseFee;
+  // Nhóm ban ngày / buổi tối của màn hình hoạt động; switch trên enum là exhaustive
+  bool get isDaytime =&gt; switch (this) {
+        any || morning || afternoon =&gt; true,
+        evening || night =&gt; false,
+      };
 
-  // Tra ngược từ mã API, mã lạ trả null
-  static ShippingMethod? fromCode(String code) {
-    for (final method in values) {
-      if (method.code == code) return method;
+  // Buổi của một giờ trong ngày; 0h–4h vẫn là ban đêm
+  static TimeOfDay fromHour(int hour) {
+    for (final time in values.reversed) {
+      if (time != any &amp;&amp; hour &gt;= time.startHour) return time;
+    }
+    return night;
+  }
+
+  // Tra ngược từ chuỗi trong JSON, chuỗi lạ trả null (values.byName sẽ ném lỗi)
+  static TimeOfDay? tryParse(String value) {
+    for (final time in values) {
+      if (time.name == value) return time;
     }
     return null;
   }
 }
 
 void main() {
-  print(ShippingMethod.values.map((m) =&gt; '\${m.name}:\${m.feeFor(600000)}').join(', '));
-  print(ShippingMethod.fromCode('EXP')?.days);
-  print(ShippingMethod.fromCode('DRONE'));
+  print(TimeOfDay.values.map((t) =&gt; '\${t.name}:\${t.isDaytime}').join(', '));
+  print('\${TimeOfDay.fromHour(19).label}, \${TimeOfDay.fromHour(2).label}');
+  print(TimeOfDay.tryParse('evening')?.label);
+  print(TimeOfDay.tryParse('brunch'));
 }</code></pre>
+
+<p>Chuyển thể từ compass_app/app/lib/domain/models/activity/activity.dart (<code>enum TimeOfDay</code>) và lib/ui/activities/view_models/activities_viewmodel.dart (hai nhóm ban ngày, buổi tối).</p>
 
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>standard:0, express:35000, pickup:0
-1
+<pre data-lang="text"><code>any:true, morning:true, afternoon:true, evening:false, night:false
+Buổi tối, Ban đêm
+Buổi tối
 null</code></pre>
 
 <h3>8. Extension methods</h3>
 
 <p><strong>Extension method</strong> (Dart 2.7) thêm method, getter, operator cho một kiểu mà mình không sở hữu (<code>int</code>, <code>String</code>, class của package khác) mà không kế thừa hay bọc nó.</p>
 
-<p>Bản chất: extension được <strong>resolve lúc compile theo static type</strong>. <code>1250000.toVnd()</code> được compiler dịch thành lời gọi một hàm tĩnh với <code>1250000</code> làm đối số. Hệ quả:</p>
+<p>Bản chất: extension được <strong>resolve lúc compile theo static type</strong>. <code>1250000.grouped()</code> được compiler dịch thành lời gọi một hàm tĩnh với <code>1250000</code> làm đối số. Hệ quả:</p>
 
 <ul>
   <li>Không polymorphic, không override được. Nếu kiểu đã có member cùng tên, <strong>member thật luôn thắng</strong>.</li>
   <li>Biến kiểu <code>dynamic</code> không thấy extension (runtime không biết extension tồn tại).</li>
-  <li>Hai extension cùng áp dụng một member mà không cái nào cụ thể hơn (theo kiểu <code>on</code>) thì lời gọi bị lỗi mơ hồ; phải gọi tường minh <code>VndFormat(total).toVnd()</code> hoặc dùng <code>show</code>/<code>hide</code> khi import.</li>
+  <li>Hai extension cùng áp dụng một member mà không cái nào cụ thể hơn (theo kiểu <code>on</code>) thì lời gọi bị lỗi mơ hồ; phải gọi tường minh <code>DigitGrouping(count).grouped()</code> hoặc dùng <code>show</code>/<code>hide</code> khi import.</li>
   <li>Extension trên kiểu nullable (<code>on String?</code>) gọi được trên giá trị <code>null</code>.</li>
 </ul>
 
 <p>Kotlin extension function có cùng bản chất (static dispatch), nên Kotlin developer gần như không phải đổi tư duy.</p>
 
-<h4>Ví dụ: định dạng tiền và ngày</h4>
+<h4>Ví dụ: định dạng số đếm và ngày</h4>
+
+<p><strong>Bài toán:</strong> app cần hiển thị số lớn có dấu chấm phân cách (lượt nghe, số bước chân), so sánh hai thời điểm có cùng ngày không, và kiểm tra chuỗi nullable rỗng. Cả ba kiểu (<code>int</code>, <code>DateTime</code>, <code>String?</code>) đều của SDK, không sửa được.</p>
 
 <pre data-lang="dart"><code>// formatting_extensions.dart
-extension VndFormat on int {
-  String toVnd() {
+extension DigitGrouping on int {
+  String grouped() {
     final digits = toString();
     final buffer = StringBuffer();
     for (var i = 0; i &lt; digits.length; i++) {
       if (i &gt; 0 &amp;&amp; (digits.length - i) % 3 == 0) buffer.write('.');
       buffer.write(digits[i]);
     }
-    return '$buffer ₫';
+    return buffer.toString();
   }
 }
 
@@ -6578,27 +6946,27 @@ extension BlankCheck on String? {
 }
 
 void main() {
-  print(1250000.toVnd());
+  print('\${1250000.grouped()} lượt nghe');
   print(DateTime(2026, 11, 10, 8).isSameDay(DateTime(2026, 11, 10, 23)));
   String? note;
   print(note.isNullOrBlank);
 
-  dynamic total = 99000;
+  dynamic steps = 99000;
   try {
-    print(total.toVnd()); // runtime không biết extension
+    print(steps.grouped()); // runtime không biết extension
   } on NoSuchMethodError {
     print('NoSuchMethodError: dynamic không thấy extension');
   }
-  print(VndFormat(total as int).toVnd()); // gọi tường minh
+  print(DigitGrouping(steps as int).grouped()); // gọi tường minh
 }</code></pre>
 
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>1.250.000 ₫
+<pre data-lang="text"><code>1.250.000 lượt nghe
 true
 true
 NoSuchMethodError: dynamic không thấy extension
-99.000 ₫</code></pre>
+99.000</code></pre>
 
 <h3>9. Extension types</h3>
 
@@ -6608,7 +6976,7 @@ NoSuchMethodError: dynamic không thấy extension
 
 <ul>
   <li>Không có <code>implements</code>, extension type <strong>không</strong> dùng được member của <code>String</code> và không gán được cho <code>String</code>; ngược lại <code>String</code> cũng không gán được cho <code>UserId</code>. Có <code>implements String</code> (hoặc một supertype của nó) thì nó "trong suốt" và dùng được member đó.</li>
-  <li><code>is</code>, <code>as</code> và pattern kiểm tra trên <strong>representation type</strong>: một <code>UserId</code> lúc runtime <code>is OrderId</code> cũng là <code>true</code> nếu cả hai bọc <code>String</code>.</li>
+  <li><code>is</code>, <code>as</code> và pattern kiểm tra trên <strong>representation type</strong>: một <code>UserId</code> lúc runtime <code>is DestinationRef</code> cũng là <code>true</code> nếu cả hai bọc <code>String</code>.</li>
   <li>Không có instance field riêng; được khai báo constructor phụ, method, getter.</li>
 </ul>
 
@@ -6616,49 +6984,49 @@ NoSuchMethodError: dynamic không thấy extension
 
 <h4>Ví dụ: không truyền nhầm ID</h4>
 
-<p><strong>Bài toán:</strong> <code>userId</code> và <code>orderId</code> đều là <code>String</code>; truyền nhầm cái này vào hàm nhận cái kia vẫn compile và chỉ lộ ra khi server trả 404. Phần trăm giảm giá cần được kẹp trong 0–100 mà vẫn dùng như <code>double</code>.</p>
+<p><strong>Bài toán:</strong> <code>userId</code> và <code>ref</code> của một điểm đến (<code>'alaska'</code>) đều là <code>String</code>; truyền nhầm cái này vào hàm nhận cái kia vẫn compile và chỉ lộ ra khi server trả 404. Phần trăm tiến độ tải file cần được kẹp trong 0–100 mà vẫn dùng như <code>double</code>.</p>
 
 <pre data-lang="dart"><code>// ids.dart
 extension type const UserId(String value) {}
-extension type const OrderId(String value) {}
+extension type const DestinationRef(String value) {}
 
 extension type Percent._(double value) implements double {
   Percent(double value) : this._(value.clamp(0, 100).toDouble());
-  double of(double amount) =&gt; amount * value / 100;
+  double of(double total) =&gt; total * value / 100;
 }
 
-String loadOrder(OrderId id) =&gt; 'Đơn \${id.value}';
+String loadDestination(DestinationRef ref) =&gt; 'Điểm đến \${ref.value}';
 
 void main() {
   const userId = UserId('u-42');
-  const orderId = OrderId('o-1001');
-  print(loadOrder(orderId));
-  // loadOrder(userId);      // lỗi compile: UserId không phải OrderId
-  // loadOrder('o-1001');    // lỗi compile: String không phải OrderId
+  const ref = DestinationRef('alaska');
+  print(loadDestination(ref));
+  // loadDestination(userId);   // lỗi compile: UserId không phải DestinationRef
+  // loadDestination('alaska'); // lỗi compile: String không phải DestinationRef
 
-  final discount = Percent(15);
-  print('\${discount.of(200000)} \${Percent(120)}'); // 120 bị kẹp về 100
+  final progress = Percent(35);
+  print('\${progress.of(10000000)} \${Percent(120)}'); // 120 bị kẹp về 100
 
-  Object? raw = userId;  // không implements gì: chỉ là subtype của Object?
-  print(raw is OrderId); // true: is kiểm tra kiểu biểu diễn String
+  Object? raw = userId;         // không implements gì: chỉ là subtype của Object?
+  print(raw is DestinationRef); // true: is kiểm tra kiểu biểu diễn String
   print(userId.runtimeType);
 }</code></pre>
 
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>Đơn o-1001
-30000.0 100.0
+<pre data-lang="text"><code>Điểm đến alaska
+3500000.0 100.0
 true
 String</code></pre>
 
-<p>Bỏ comment hai dòng <code>loadOrder</code>, <code>dart analyze</code> báo <code>argument_type_not_assignable</code> cho cả hai.</p>
+<p>Bỏ comment hai dòng <code>loadDestination</code>, <code>dart analyze</code> báo <code>argument_type_not_assignable</code> cho cả hai.</p>
 
 <h3>10. Equality, immutability và <code>copyWith</code></h3>
 
 <p>Mặc định <code>==</code> của class so <strong>identity</strong> (hai biến cùng trỏ một object), giống <code>identical</code>. Model dữ liệu thường cần <strong>value equality</strong>: hai object bằng nhau khi mọi field bằng nhau. Dart không có <code>data class</code>, nên phải tự override:</p>
 
 <ul>
-  <li><code>operator ==(Object other)</code>: tham số luôn là <code>Object</code>, kiểm tra <code>other is CartItem</code> rồi so từng field.</li>
+  <li><code>operator ==(Object other)</code>: tham số luôn là <code>Object</code>, kiểm tra <code>other is ItineraryConfig</code> rồi so từng field.</li>
   <li><code>hashCode</code> <strong>phải override cùng lúc</strong> và phải khớp <code>==</code> (bằng nhau thì cùng hashCode), vì <code>Set</code>, <code>Map</code> dùng hashCode để tìm. <code>Object.hash(...)</code> gộp nhiều field.</li>
 </ul>
 
@@ -6667,80 +7035,80 @@ String</code></pre>
 <p>Các lựa chọn khác trước khi tự viết:</p>
 
 <ul>
-  <li><strong>Record</strong> (<code>(id: 'p-01', quantity: 2)</code>) có sẵn value equality, hợp cho dữ liệu nhỏ, cục bộ (xem <a href="variables_and_types.md" target="_blank" rel="noopener">1.2.1 Variables and Types</a>).</li>
+  <li><strong>Record</strong> (<code>(destination: 'alaska', guests: 2)</code>) có sẵn value equality, hợp cho dữ liệu nhỏ, cục bộ (xem <a href="variables_and_types.md" target="_blank" rel="noopener">1.2.1 Variables and Types</a>).</li>
   <li>Field kiểu <code>List</code>/<code>Map</code> không có deep equality: <code>[1] == [1]</code> là <code>false</code>. So sánh nội dung cần <code>package:collection</code> (xem <a href="collections_functional.md" target="_blank" rel="noopener">1.2.4 Collections and Functional APIs</a>).</li>
   <li><strong>Codegen</strong> khi model nhiều và lớn: <code>freezed</code> sinh <code>==</code>, <code>hashCode</code>, <code>copyWith</code>, <code>toString</code> và cả sealed union; <code>json_serializable</code> sinh <code>fromJson</code>/<code>toJson</code>; <code>equatable</code> giảm boilerplate <code>==</code>/<code>hashCode</code> mà không cần sinh code. Cách cấu hình nằm ở 5.1.2 JSON Serialization and Codegen (chưa có bài).</li>
 </ul>
 
-<h4>Ví dụ: dòng sản phẩm trong giỏ hàng</h4>
+<h4>Ví dụ: cấu hình chuyến đi người dùng đang chọn</h4>
 
-<p><strong>Bài toán:</strong> một dòng giỏ hàng tăng số lượng phải tạo object mới; hai dòng có cùng dữ liệu phải coi là bằng nhau, và <code>Set</code> không được chứa trùng.</p>
+<p><strong>Bài toán:</strong> form tìm chuyến đi giữ một <code>ItineraryConfig</code> (châu lục, điểm đến, số khách). Mỗi lần người dùng tăng số khách phải tạo object mới; hai cấu hình có cùng dữ liệu phải coi là bằng nhau, và <code>Set</code> không được chứa trùng.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li>Tạo <code>coffee</code> bằng <code>const</code> constructor.</li>
-  <li><code>copyWith(quantity: 2)</code> tạo object mới; <code>coffee</code> giữ nguyên.</li>
+  <li>Tạo <code>config</code> bằng <code>const</code> constructor.</li>
+  <li><code>copyWith(guests: 2)</code> tạo object mới; <code>config</code> giữ nguyên.</li>
   <li><code>==</code> so từng field: object mới bằng một object khác có cùng dữ liệu.</li>
   <li><code>hashCode</code> khớp <code>==</code>, nên <code>Set</code> loại được bản trùng tạo bởi <code>copyWith()</code>.</li>
 </ol>
 
 <div class="mermaid">
 flowchart LR
-    A["(1) coffee x1"] --&gt;|"(2) copyWith(quantity: 2)"| B["object mới x2"]
-    B --&gt;|"(3) == so từng field"| C["bằng CartItem cùng dữ liệu"]
-    A --&gt;|"copyWith() không đổi gì"| D["bản sao x1"]
+    A["(1) config guests 1"] --&gt;|"(2) copyWith(guests: 2)"| B["object mới guests 2"]
+    B --&gt;|"(3) == so từng field"| C["bằng ItineraryConfig cùng dữ liệu"]
+    A --&gt;|"copyWith() không đổi gì"| D["bản sao guests 1"]
     D --&gt;|"(4) hashCode và == khớp"| E["Set bỏ bản trùng"]
 </div>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// cart_item.dart
-class CartItem {
-  const CartItem({required this.productId, required this.name, this.quantity = 1, this.note});
+<pre data-lang="dart"><code>// itinerary_config.dart
+class ItineraryConfig {
+  const ItineraryConfig({this.continent, this.destination, this.guests});
 
-  final String productId;
-  final String name;
-  final int quantity;
-  final String? note;
+  final String? continent;
+  final String? destination; // ref của Destination, vd 'alaska'
+  final int? guests;
 
   // (2) copyWith: field không truyền thì giữ nguyên
-  CartItem copyWith({String? name, int? quantity, String? note}) =&gt; CartItem(
-        productId: productId,
-        name: name ?? this.name,
-        quantity: quantity ?? this.quantity,
-        note: note ?? this.note,
+  ItineraryConfig copyWith({String? continent, String? destination, int? guests}) =&gt;
+      ItineraryConfig(
+        continent: continent ?? this.continent,
+        destination: destination ?? this.destination,
+        guests: guests ?? this.guests,
       );
 
   // (3) value equality
   @override
   bool operator ==(Object other) =&gt;
-      other is CartItem &amp;&amp;
-      other.productId == productId &amp;&amp;
-      other.name == name &amp;&amp;
-      other.quantity == quantity &amp;&amp;
-      other.note == note;
+      other is ItineraryConfig &amp;&amp;
+      other.continent == continent &amp;&amp;
+      other.destination == destination &amp;&amp;
+      other.guests == guests;
 
   // (4) hashCode phải khớp ==
   @override
-  int get hashCode =&gt; Object.hash(productId, name, quantity, note);
+  int get hashCode =&gt; Object.hash(continent, destination, guests);
 
   @override
-  String toString() =&gt; 'CartItem($productId x$quantity)';
+  String toString() =&gt; 'ItineraryConfig($continent, guests: $guests)';
 }
 
 void main() {
-  const coffee = CartItem(productId: 'p-01', name: 'Cà phê sữa'); // (1)
-  final twoCoffees = coffee.copyWith(quantity: 2);
-  print('$coffee -&gt; $twoCoffees');
-  print(twoCoffees == const CartItem(productId: 'p-01', name: 'Cà phê sữa', quantity: 2));
-  print(identical(coffee, twoCoffees));
-  print({coffee, coffee.copyWith(), twoCoffees}.length);
+  const config = ItineraryConfig(continent: 'Asia', guests: 1); // (1)
+  final twoGuests = config.copyWith(guests: 2);
+  print('$config -&gt; $twoGuests');
+  print(twoGuests == const ItineraryConfig(continent: 'Asia', guests: 2));
+  print(identical(config, twoGuests));
+  print({config, config.copyWith(), twoGuests}.length);
 }</code></pre>
+
+<p>Chuyển thể từ compass_app/app/lib/domain/models/itinerary_config/itinerary_config.dart (sample dùng <code>freezed</code> để sinh đúng phần <code>==</code>, <code>hashCode</code>, <code>copyWith</code> viết tay ở đây; bản này lược field ngày đi, ngày về và danh sách hoạt động).</p>
 
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>CartItem(p-01 x1) -&gt; CartItem(p-01 x2)
+<pre data-lang="text"><code>ItineraryConfig(Asia, guests: 1) -&gt; ItineraryConfig(Asia, guests: 2)
 true
 false
 2</code></pre>
@@ -6749,150 +7117,182 @@ false
 
 <p>Implicit interface có một lỗ hổng mà chỉ <code>base</code> (và <code>final</code>, <code>sealed</code>) bịt được: interface của class gồm cả member <strong>private</strong>, nhưng code ngoài library không thể viết member private đó.</p>
 
-<p>Ví dụ: library <code>wallet.dart</code> có <code>class Wallet</code> với field <code>_balanceCents</code> và hàm <code>static bool canAfford(Wallet wallet, int cents) =&gt; wallet._balanceCents &gt;= cents;</code>. Ở library khác, <code>class FakeWallet implements Wallet</code> viết đủ mọi member public, và <code>dart analyze</code> báo <strong>No issues found</strong>. Nhưng khi chạy:</p>
+<p>Ví dụ: library <code>session.dart</code> có <code>class Session</code> với field <code>_expiresAt</code> và hàm <code>static bool isActive(Session session) =&gt; session._expiresAt.isAfter(DateTime.now());</code>. Ở library khác, <code>class FakeSession implements Session</code> viết đủ mọi member public, và <code>dart analyze</code> báo <strong>No issues found</strong>. Nhưng khi chạy:</p>
 
 <ol>
-  <li>App truyền <code>FakeWallet</code> vào <code>Wallet.canAfford</code>.</li>
-  <li>Code của library đọc <code>wallet._balanceCents</code>, tin rằng mọi <code>Wallet</code> đều có field này.</li>
-  <li><code>FakeWallet</code> không có (và không thể có) <code>_balanceCents</code> của library <code>wallet.dart</code>.</li>
+  <li>App truyền <code>FakeSession</code> vào <code>Session.isActive</code>.</li>
+  <li>Code của library đọc <code>session._expiresAt</code>, tin rằng mọi <code>Session</code> đều có field này.</li>
+  <li><code>FakeSession</code> không có (và không thể có) <code>_expiresAt</code> của library <code>session.dart</code>.</li>
   <li>Runtime ném <code>NoSuchMethodError</code>.</li>
 </ol>
 
 <div class="mermaid">
 sequenceDiagram
     participant App as main.dart
-    participant Lib as Wallet.canAfford
-    participant Fake as FakeWallet
-    App-&gt;&gt;Lib: (1) canAfford(FakeWallet, 10000)
-    Lib-&gt;&gt;Fake: (2) đọc _balanceCents
-    Note over Fake: (3) không có member private của wallet.dart
+    participant Lib as Session.isActive
+    participant Fake as FakeSession
+    App-&gt;&gt;Lib: (1) isActive(FakeSession)
+    Lib-&gt;&gt;Fake: (2) đọc _expiresAt
+    Note over Fake: (3) không có member private của session.dart
     Fake--&gt;&gt;App: (4) NoSuchMethodError
 </div>
 
-<pre data-lang="text"><code>NoSuchMethodError: Class 'FakeWallet' has no instance getter '_balanceCents'.
-Receiver: Instance of 'FakeWallet'
-Tried calling: _balanceCents</code></pre>
+<pre data-lang="text"><code>NoSuchMethodError: Class 'FakeSession' has no instance getter '_expiresAt'.
+Receiver: Instance of 'FakeSession'
+Tried calling: _expiresAt</code></pre>
 
-<p>Đánh dấu <code>base class Wallet</code> thì dòng <code>implements Wallet</code> ở library khác thành lỗi compile, và mọi subtype buộc phải extend (đi qua constructor thật, có đủ member private). Đây cũng là lý do ràng buộc <code>base</code> lan xuống mọi subtype: nếu một subclass được bỏ <code>base</code>, người khác lại <code>implements</code> subclass đó và lỗ hổng mở lại.</p>
+<p>Đánh dấu <code>base class Session</code> thì dòng <code>implements Session</code> ở library khác thành lỗi compile, và mọi subtype buộc phải extend (đi qua constructor thật, có đủ member private). Đây cũng là lý do ràng buộc <code>base</code> lan xuống mọi subtype: nếu một subclass được bỏ <code>base</code>, người khác lại <code>implements</code> subclass đó và lỗ hổng mở lại.</p>
 
 <h2>Ví dụ thực tế</h2>
 
-<h3>1. State của màn hình giỏ hàng: sealed + immutable model</h3>
+<h3>1. Kết quả từ repository: sealed <code>Result</code> + repository interface + ViewModel</h3>
 
-<p>Đây là pattern phổ biến nhất trong app Flutter: state là một sealed hierarchy, dữ liệu bên trong là model immutable, mỗi thay đổi tạo state mới. Code dưới là Dart thuần; trong Flutter, controller này sẽ được bọc bằng <code>ChangeNotifier</code> hoặc Cubit (4.1.1 ChangeNotifier and ValueNotifier (chưa có bài), 4.2.3 BLoC and Cubit (chưa có bài)).</p>
+<p>Đây là pattern mà sample kiến trúc chính thức của Flutter (compass_app) dùng xuyên suốt: repository trả về sealed <code>Result&lt;T&gt;</code> (<code>Ok</code> hoặc <code>Error</code>) thay vì ném exception; ViewModel chỉ phụ thuộc vào contract của repository, nên có thể thay implementation local (dữ liệu đi kèm app) bằng remote (gọi API) mà không sửa ViewModel; dữ liệu bên trong là model immutable, mỗi lần tải tạo <code>Result</code> mới. Code dưới là Dart thuần và đồng bộ; trong sample, repository trả <code>Future&lt;Result&lt;T&gt;&gt;</code> (1.3.1 Futures and Async/Await) và ViewModel <code>extends ChangeNotifier</code>, gọi <code>notifyListeners()</code> ở chỗ bản này gọi <code>onChanged()</code> (4.1.1 ChangeNotifier and ValueNotifier (chưa có bài)).</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li>Controller khởi đầu ở <code>CartLoading</code>.</li>
-  <li>Khi dữ liệu về, state thành <code>CartLoaded(items)</code>; danh sách được bọc <code>List.unmodifiable</code> nên không ai sửa được từ ngoài.</li>
-  <li><code>addItem</code> chỉ làm việc khi state là <code>CartLoaded</code>; đang tải thì bỏ qua.</li>
-  <li>Sản phẩm đã có thì (4a) <code>copyWith</code> tăng số lượng, chưa có thì (4b) thêm dòng mới, đều trên một bản sao của danh sách.</li>
-  <li>Gán state <strong>mới</strong>; state cũ không đổi.</li>
-  <li>View <code>switch</code> trên sealed state để hiển thị, không cần nhánh <code>_</code>.</li>
+  <li>Tạo <code>ResultsViewModel</code> và inject một <code>DestinationRepository</code>: <code>DestinationRepositoryLocal</code> hoặc <code>DestinationRepositoryRemote</code>. ViewModel không biết là cái nào.</li>
+  <li><code>search(continent)</code> gọi <code>getDestinations()</code> qua contract.</li>
+  <li>Repository trả <code>Result.ok(...)</code>; exception bị bắt và bọc thành <code>Result.error(...)</code>. Hai factory redirecting tạo đúng subtype <code>Ok</code> hoặc <code>Error</code>.</li>
+  <li>ViewModel <code>switch</code> trên <code>Result</code>: <code>Ok</code> thì lọc theo châu lục và bọc <code>List.unmodifiable</code> vào một <code>Result</code> <strong>mới</strong>; <code>Error</code> thì giữ nguyên. <code>Result</code> cũ không đổi.</li>
+  <li><code>onChanged()</code> báo View vẽ lại.</li>
+  <li>View <code>switch</code> trên <code>Result?</code> (chưa tải, <code>Ok</code> rỗng, <code>Ok</code> có dữ liệu, <code>Error</code>), không cần nhánh <code>_</code>.</li>
 </ol>
 
 <div class="mermaid">
 sequenceDiagram
-    participant View as render
-    participant Ctrl as CartController
-    participant State as CartState
-    Ctrl-&gt;&gt;State: (1) CartLoading
-    Ctrl-&gt;&gt;State: (2) loaded(items) tạo CartLoaded
-    View-&gt;&gt;Ctrl: addItem(productId)
-    Ctrl-&gt;&gt;Ctrl: (3) state is CartLoaded?
-    Ctrl-&gt;&gt;Ctrl: (4a) copyWith quantity + 1 hoặc (4b) thêm dòng
-    Ctrl-&gt;&gt;State: (5) gán CartLoaded mới
-    View-&gt;&gt;State: (6) switch theo subtype
+    participant View as ResultsScreen
+    participant VM as ResultsViewModel
+    participant Repo as DestinationRepository
+    Note over VM,Repo: (1) inject Local hoặc Remote qua contract
+    View-&gt;&gt;VM: search(continent)
+    VM-&gt;&gt;Repo: (2) getDestinations()
+    Repo--&gt;&gt;VM: (3) Result.ok(list) hoặc Result.error(e)
+    VM-&gt;&gt;VM: (4) switch Ok/Error, tạo Result mới
+    VM--&gt;&gt;View: (5) onChanged()
+    View-&gt;&gt;VM: (6) đọc result, switch theo subtype
 </div>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// cart_state.dart
-class CartItem {
-  const CartItem({required this.productId, required this.unitPrice, this.quantity = 1});
+<pre data-lang="dart"><code>// utils/result.dart
+sealed class Result&lt;T&gt; {
+  const Result();
 
-  final String productId;
-  final int unitPrice;
-  final int quantity;
-
-  int get lineTotal =&gt; unitPrice * quantity;
-
-  CartItem copyWith({int? quantity}) =&gt;
-      CartItem(productId: productId, unitPrice: unitPrice, quantity: quantity ?? this.quantity);
-
-  // == và hashCode viết như phần 10 (lược bớt để tập trung vào state)
+  // Factory redirecting: Result.ok(...) tạo Ok, Result.error(...) tạo Error
+  const factory Result.ok(T value) = Ok._;
+  const factory Result.error(Exception error) = Error._;
 }
 
-sealed class CartState {
-  const CartState();
+final class Ok&lt;T&gt; extends Result&lt;T&gt; {
+  const Ok._(this.value);
+  final T value;
 }
 
-final class CartLoading extends CartState {
-  const CartLoading();
+final class Error&lt;T&gt; extends Result&lt;T&gt; { // che Error của dart:core trong library này
+  const Error._(this.error);
+  final Exception error;
 }
 
-final class CartLoaded extends CartState {
-  CartLoaded(List&lt;CartItem&gt; items) : items = List.unmodifiable(items);
-  final List&lt;CartItem&gt; items;
+// domain/models/destination.dart
+final class Destination {
+  const Destination({required this.ref, required this.name, required this.continent});
 
-  int get total =&gt; items.fold(0, (sum, item) =&gt; sum + item.lineTotal);
+  final String ref;
+  final String name;
+  final String continent;
+
+  // == và hashCode viết như phần 10 (lược bớt để tập trung vào luồng)
 }
 
-final class CartError extends CartState {
-  const CartError(this.message);
-  final String message;
+// data/repositories/destination_repository.dart
+abstract class DestinationRepository {
+  Result&lt;List&lt;Destination&gt;&gt; getDestinations();
 }
 
-// cart_controller.dart
-class CartController {
-  CartState _state = const CartLoading(); // (1)
-  CartState get state =&gt; _state;
+class DestinationRepositoryLocal implements DestinationRepository {
+  @override
+  Result&lt;List&lt;Destination&gt;&gt; getDestinations() =&gt; const Result.ok([ // (3) dữ liệu đi kèm app
+        Destination(ref: 'alaska', name: 'Alaska', continent: 'North America'),
+        Destination(ref: 'bali', name: 'Bali', continent: 'Asia'),
+        Destination(ref: 'bhutan', name: 'Bhutan', continent: 'Asia'),
+      ]);
+}
 
-  void loaded(List&lt;CartItem&gt; items) =&gt; _state = CartLoaded(items); // (2)
+class DestinationRepositoryRemote implements DestinationRepository {
+  DestinationRepositoryRemote(this._fetch);
+  final List&lt;Destination&gt; Function() _fetch; // thay cho ApiClient của sample
 
-  void addItem(String productId, int unitPrice) {
-    final current = _state;
-    if (current is! CartLoaded) return; // (3)
-
-    final items = [...current.items];
-    final index = items.indexWhere((item) =&gt; item.productId == productId);
-    if (index &gt;= 0) {
-      items[index] = items[index].copyWith(quantity: items[index].quantity + 1); // (4a)
-    } else {
-      items.add(CartItem(productId: productId, unitPrice: unitPrice)); // (4b)
+  @override
+  Result&lt;List&lt;Destination&gt;&gt; getDestinations() {
+    try {
+      return Result.ok(_fetch()); // (3)
+    } on Exception catch (error) {
+      return Result.error(error); // (3) exception thành giá trị, không ném lên ViewModel
     }
-    _state = CartLoaded(items); // (5)
   }
 }
 
-// cart_view.dart
-String render(CartState state) =&gt; switch (state) { // (6)
-      CartLoading() =&gt; 'Đang tải giỏ hàng...',
-      CartLoaded(items: []) =&gt; 'Giỏ hàng trống',
-      CartLoaded(:final items, :final total) =&gt; '\${items.length} sản phẩm, tổng $total đ',
-      CartError(:final message) =&gt; 'Lỗi: $message',
+// ui/results/results_viewmodel.dart
+class ResultsViewModel {
+  ResultsViewModel(this._repository, {required this.onChanged}); // (1)
+
+  final DestinationRepository _repository; // chỉ biết contract
+  final void Function() onChanged; // thay cho notifyListeners() của ChangeNotifier
+
+  Result&lt;List&lt;Destination&gt;&gt;? _result; // null: chưa tải xong
+  Result&lt;List&lt;Destination&gt;&gt;? get result =&gt; _result;
+
+  void search(String continent) {
+    final result = _repository.getDestinations(); // (2)
+    _result = switch (result) { // (4) tạo Result mới, không sửa Result cũ
+      Ok(:final value) =&gt; Result.ok(List.unmodifiable(
+          value.where((destination) =&gt; destination.continent == continent))),
+      Error() =&gt; result,
+    };
+    onChanged(); // (5)
+  }
+}
+
+// ui/results/results_screen.dart
+String render(Result&lt;List&lt;Destination&gt;&gt;? result) =&gt; switch (result) { // (6)
+      null =&gt; 'Đang tải...',
+      Ok(value: []) =&gt; 'Không có điểm đến phù hợp',
+      Ok(:final value) =&gt; value.map((destination) =&gt; destination.name).join(', '),
+      Error(:final error) =&gt; 'Lỗi: $error',
     };
 
 void main() {
-  final controller = CartController();
-  controller.addItem('p-01', 45000); // bị bỏ qua: đang CartLoading
-  print(render(controller.state));
+  late ResultsViewModel viewModel;
+  void rebuild() =&gt; print(render(viewModel.result));
 
-  controller.loaded([]);
-  final before = controller.state;
-  controller.addItem('p-01', 45000);
-  controller.addItem('p-01', 45000);
-  controller.addItem('p-02', 30000);
-  print(render(controller.state));
-  print(render(before)); // state cũ vẫn nguyên vẹn
+  viewModel = ResultsViewModel(DestinationRepositoryLocal(), onChanged: rebuild);
+  print(render(viewModel.result));
+  viewModel.search('Asia');
+  final before = viewModel.result;
+  viewModel.search('Africa');
+  print(render(before)); // Result cũ vẫn nguyên vẹn
+
+  final offline = ResultsViewModel(
+    DestinationRepositoryRemote(() =&gt; throw Exception('Mất kết nối')),
+    onChanged: () {},
+  );
+  offline.search('Asia');
+  print(render(offline.result));
 }</code></pre>
+
+<p>Chuyển thể từ compass_app: <code>lib/utils/result.dart</code> (giữ nguyên <code>Result</code>, <code>Ok</code>, <code>Error</code>), <code>lib/data/repositories/destination/</code> (contract <code>DestinationRepository</code> cùng hai implementation local/remote) và <code>lib/ui/results/view_models/results_viewmodel.dart</code> (lọc điểm đến theo châu lục). Dữ liệu là ba mục trong <code>assets/destinations.json</code> của sample. Khác sample ở ba chỗ để gọn luồng: trong sample, try/catch nằm ở <code>DestinationRepositoryLocal</code> (đọc asset) và ở <code>ApiClient</code>, còn bản remote nhận sẵn <code>Result</code> từ <code>ApiClient</code> và cache danh sách; ViewModel của sample giữ <code>List&lt;Destination&gt;</code> (lỗi thì chỉ ghi log) và đọc châu lục từ <code>ItineraryConfig</code> đã lưu, còn bản này giữ nguyên <code>Result</code> để View <code>switch</code> trên sealed type.</p>
 
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>Đang tải giỏ hàng...
-2 sản phẩm, tổng 120000 đ
-Giỏ hàng trống</code></pre>
+<pre data-lang="text"><code>Đang tải...
+Bali, Bhutan
+Không có điểm đến phù hợp
+Bali, Bhutan
+Lỗi: Exception: Mất kết nối</code></pre>
+
+<p>Hai dòng giữa do <code>onChanged()</code> in sau mỗi lần <code>search</code>. Dòng thứ tư là <code>render(before)</code>: lần tìm <code>'Africa'</code> tạo <code>Result</code> mới, <code>Result</code> của lần tìm <code>'Asia'</code> vẫn nguyên vẹn. Repository remote lỗi mạng không làm ViewModel ném exception; lỗi đi tới View như một giá trị <code>Error</code>.</p>
 
 <h3>2. Mixin trong Flutter framework</h3>
 
@@ -6984,12 +7384,12 @@ class _LoginScreenState extends State&lt;LoginScreen&gt;
 <ol>
   <li><strong>Override <code>==</code> mà quên <code>hashCode</code>.</strong> <code>Set</code>/<code>Map</code> tìm theo hashCode trước, nên hai object "bằng nhau" vẫn bị coi là khác. Analyzer có lint <code>hash_and_equals</code>. Luôn override cặp đôi, dùng <code>Object.hash</code>.</li>
   <li><strong>Đưa field mutable vào <code>hashCode</code>.</strong> Object đã nằm trong <code>Set</code> mà field đổi thì hashCode đổi, <code>Set</code> không tìm thấy nó nữa:
-<pre data-lang="dart"><code>final tag = Tag('sale'); // Tag có \`String label\` không final, == và hashCode theo label
+<pre data-lang="dart"><code>final tag = Tag('beach'); // Tag có \`String label\` không final, == và hashCode theo label
 final tags = {tag};
-tag.label = 'hot';
+tag.label = 'mountain';
 print(tags.contains(tag)); // false</code></pre>
 <p>Sửa: field tham gia equality phải <code>final</code>.</p></li>
-  <li><strong><code>copyWith</code> không đặt được field về <code>null</code>.</strong> Với <code>note: note ?? this.note</code>, gọi <code>copyWith(note: null)</code> giữ nguyên giá trị cũ. Sửa: tham số dạng hàm (<code>String? Function()? note</code>), sentinel object, hoặc dùng <code>freezed</code> (xử lý sẵn trường hợp này).</li>
+  <li><strong><code>copyWith</code> không đặt được field về <code>null</code>.</strong> Với <code>destination: destination ?? this.destination</code>, gọi <code>copyWith(destination: null)</code> để bỏ chọn điểm đến lại giữ nguyên giá trị cũ. Sửa: tham số dạng hàm (<code>String? Function()? destination</code>), sentinel object, hoặc dùng <code>freezed</code> (xử lý sẵn trường hợp này).</li>
   <li><strong>Quên <code>@override</code> rồi gõ sai tên.</strong> <code>void dispoze()</code> trong subclass tạo method mới, không override gì, và <code>dispose</code> thật không bao giờ chạy logic dọn dẹp của bạn. Lint <code>annotate_overrides</code> (có trong <code>package:lints/recommended.yaml</code> và <code>flutter_lints</code>) nhắc thêm annotation; khi có <code>@override</code> mà sai tên, analyzer báo <code>override_on_non_overriding_member</code>.</li>
   <li><strong>Sai thứ tự mixin.</strong> <code>with Logging, Retry</code> và <code>with Retry, Logging</code> cho hành vi khác nhau (phần 4). Mixin viết sau bọc ngoài cùng.</li>
   <li><strong>Dùng <code>abstract class</code> + nhánh <code>_</code> cho state.</strong> Trạng thái mới rơi lặng lẽ vào <code>_</code> (phần "Vấn đề cần giải quyết"). Dùng <code>sealed</code> và bỏ nhánh <code>_</code>; bẫy thêm <code>_</code> cả khi đã sealed nằm ở <a href="control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Patterns</a>.</li>
@@ -7037,7 +7437,7 @@ print(tags.contains(tag)); // false</code></pre>
   <li>Một <code>class</code> thường extend <code>interface class</code> trong cùng library thì code bên ngoài có extend được class đó không? Còn với <code>base class</code>?</li>
   <li>Vì sao <code>sealed</code> cho phép switch không cần nhánh <code>_</code>, còn <code>abstract class</code> thì không?</li>
   <li>Khi nào chọn enhanced enum thay vì sealed class?</li>
-  <li>Vì sao <code>dynamic</code> không gọi được extension method, và <code>UserId is OrderId</code> lại trả <code>true</code>?</li>
+  <li>Vì sao <code>dynamic</code> không gọi được extension method, và <code>UserId is DestinationRef</code> lại trả <code>true</code>?</li>
   <li>Override <code>==</code> mà không override <code>hashCode</code> thì <code>Set</code> hỏng thế nào?</li>
 </ul>
 
@@ -7058,6 +7458,14 @@ print(tags.contains(tag)); // false</code></pre>
   <li><a href="https://github.com/dart-lang/sdk/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Dart SDK CHANGELOG</a>, dart-lang/sdk</li>
   <li><a href="https://api.dart.dev/dart-core/Object/hash.html" target="_blank" rel="noopener">Object.hash</a>, api.dart.dev</li>
   <li><a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier-class.html" target="_blank" rel="noopener">ChangeNotifier</a> và <a href="https://api.flutter.dev/flutter/widgets/SingleTickerProviderStateMixin-mixin.html" target="_blank" rel="noopener">SingleTickerProviderStateMixin</a>, api.flutter.dev</li>
+  <li><a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/utils/result.dart" target="_blank" rel="noopener">compass_app/app/lib/utils/result.dart</a>, flutter/samples: sealed <code>Result</code>, <code>Ok</code>, <code>Error</code></li>
+  <li><a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/data/repositories/destination" target="_blank" rel="noopener">compass_app/app/lib/data/repositories/destination/</a>, flutter/samples: <code>DestinationRepository</code> cùng implementation local và remote</li>
+  <li><a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/results/view_models/results_viewmodel.dart" target="_blank" rel="noopener">compass_app/app/lib/ui/results/view_models/results_viewmodel.dart</a>, flutter/samples: ViewModel <code>ChangeNotifier</code> lọc điểm đến</li>
+  <li><a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/domain/models/itinerary_config/itinerary_config.dart" target="_blank" rel="noopener">compass_app/app/lib/domain/models/itinerary_config/itinerary_config.dart</a> và <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/domain/models/activity/activity.dart" target="_blank" rel="noopener">activity.dart</a>, flutter/samples: model <code>ItineraryConfig</code> (freezed), <code>enum TimeOfDay</code></li>
+  <li><a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/activities/view_models/activities_viewmodel.dart" target="_blank" rel="noopener">compass_app/app/lib/ui/activities/view_models/activities_viewmodel.dart</a>, flutter/samples: chia hoạt động thành nhóm ban ngày và buổi tối theo <code>TimeOfDay</code></li>
+  <li><a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/data/services/api/api_client.dart" target="_blank" rel="noopener">compass_app/app/lib/data/services/api/api_client.dart</a>, flutter/samples: <code>ApiClient</code> gọi endpoint <code>/destination</code></li>
+  <li><a href="https://github.com/flutter/samples/blob/main/compass_app/app/assets/destinations.json" target="_blank" rel="noopener">compass_app/app/assets/destinations.json</a>, flutter/samples: dữ liệu điểm đến</li>
+  <li><a href="https://docs.flutter.dev/app-architecture/guide" target="_blank" rel="noopener">Guide to app architecture</a>, docs.flutter.dev: kiến trúc mà compass_app minh hoạ</li>
 </ul>
     `
   },
@@ -7067,7 +7475,7 @@ print(tags.contains(tag)); // false</code></pre>
     summary: 'Future<T> là đối tượng đại diện cho một giá trị kiểu T (hoặc một lỗi) sẽ có sau này; async/await là cú pháp để chờ Future mà không chặn thread. Cả hai chạy trên event loop một thread của isolate, nơi microtask queue luôn được xử lý hết trước event queue.',
     status: 'published',
     difficulty: 'intermediate',
-    estimatedReadingTime: '26 phút',
+    estimatedReadingTime: '27 phút',
     depth: 'deep-dive',
     tags: ['flutter', 'dart', 'session-01', 'async', 'future', 'event-loop'],
     domain: 'Flutter Development',
@@ -7082,8 +7490,8 @@ print(tags.contains(tag)); // false</code></pre>
       'Biết khi nào dùng unawaited một cách có chủ đích, và vì sao async không phải đa luồng.'
     ],
     knowledgeGap: 'Không hiểu event loop khiến lập trình viên tưởng async là "chạy nền" rồi đặt phép tính nặng vào hàm async làm giật UI, quên await khiến try/catch không bắt được lỗi và màn hình báo "Đã lưu" khi việc lưu thất bại, và await tuần tự các request độc lập làm màn hình chậm gấp nhiều lần cần thiết.',
-    updatedAt: '2026-11-17',
-    readTime: '26 phút',
+    updatedAt: '2026-11-21',
+    readTime: '27 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
 
@@ -7613,46 +8021,46 @@ Bad state: Hết dung lượng
 
 <p>Record xem ở <a href="../dart/variables_and_types.md" target="_blank" rel="noopener">1.2.1 Variables and Types</a>, destructuring <code>final (a, b) = ...</code> ở <a href="../dart/control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Patterns</a>. <code>Iterable&lt;Future&lt;T&gt;&gt;</code> cũng có getter <code>.wait</code>, hành xử như record <code>.wait</code>.</p>
 
-<h4>Ví dụ: màn hình Dashboard tải ba API độc lập</h4>
+<h4>Ví dụ: màn hình Home của compass_app tải ba API độc lập</h4>
 
-<p><strong>Bài toán:</strong> Dashboard cần tên người dùng, số tin chưa đọc và danh sách banner. Ba API không phụ thuộc nhau, mỗi API mất khoảng 1 giây.</p>
+<p><strong>Bài toán:</strong> khi mở app du lịch <code>compass_app</code>, màn hình Home cần tên người dùng (lời chào) và danh sách chuyến đã đặt. Giả sử Home tải luôn danh sách châu lục để form tìm kiếm mở ra là có ngay. Ba request <code>GET /user</code>, <code>GET /booking</code>, <code>GET /continent</code> của <code>ApiClient</code> không phụ thuộc nhau, mỗi request mất khoảng 1 giây.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
   <li>Tạo cả ba Future trong một record: cả ba request bắt đầu gần như cùng lúc.</li>
   <li><code>.wait</code> chờ cả ba hoàn thành.</li>
-  <li>Destructuring record ra ba biến có đúng kiểu <code>String</code>, <code>int</code>, <code>List&lt;String&gt;</code>.</li>
+  <li>Destructuring record ra ba biến có đúng kiểu <code>String</code>, <code>List&lt;String&gt;</code>, <code>List&lt;String&gt;</code>.</li>
 </ol>
 
 <div class="mermaid">
 sequenceDiagram
-    participant D as Dashboard
-    participant U as fetchUserName
-    participant N as fetchUnreadCount
-    participant B as fetchBanners
-    D-&gt;&gt;U: (1) tạo Future
-    D-&gt;&gt;N: (1) tạo Future
-    D-&gt;&gt;B: (1) tạo Future
-    Note over D: (2) .wait - một lần chờ chung khoảng 1s
-    U--&gt;&gt;D: Lan
-    N--&gt;&gt;D: 3
-    B--&gt;&gt;D: Sale 11.11
-    Note over D: (3) destructuring record ra ba biến
+    participant H as Màn hình Home
+    participant U as getUser
+    participant B as getBookings
+    participant C as getContinents
+    H-&gt;&gt;U: (1) tạo Future
+    H-&gt;&gt;B: (1) tạo Future
+    H-&gt;&gt;C: (1) tạo Future
+    Note over H: (2) .wait - một lần chờ chung khoảng 1s
+    U--&gt;&gt;H: Sofie
+    B--&gt;&gt;H: Alaska, North America
+    C--&gt;&gt;H: Europe, Asia, Africa
+    Note over H: (3) destructuring record ra ba biến
 </div>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// dashboard.dart
+<pre data-lang="dart"><code>// home_load.dart
 import 'dart:async';
 
-// Giả lập ba API độc lập của màn hình Dashboard, mỗi API mất ~1 giây.
-Future&lt;String&gt; fetchUserName() =&gt;
-    Future.delayed(const Duration(seconds: 1), () =&gt; 'Lan');
-Future&lt;int&gt; fetchUnreadCount() =&gt;
-    Future.delayed(const Duration(seconds: 1), () =&gt; 3);
-Future&lt;List&lt;String&gt;&gt; fetchBanners() =&gt;
-    Future.delayed(const Duration(seconds: 1), () =&gt; ['Sale 11.11']);
+// Rút gọn ApiClient của compass_app: trả thẳng giá trị thay vì Result, mỗi request ~1 giây.
+Future&lt;String&gt; getUser() =&gt;
+    Future.delayed(const Duration(seconds: 1), () =&gt; 'Sofie');
+Future&lt;List&lt;String&gt;&gt; getBookings() =&gt;
+    Future.delayed(const Duration(seconds: 1), () =&gt; ['Alaska, North America']);
+Future&lt;List&lt;String&gt;&gt; getContinents() =&gt;
+    Future.delayed(const Duration(seconds: 1), () =&gt; ['Europe', 'Asia', 'Africa']);
 
 String seconds(Stopwatch sw) =&gt;
     '\${(sw.elapsedMilliseconds / 1000).toStringAsFixed(1)}s';
@@ -7660,34 +8068,36 @@ String seconds(Stopwatch sw) =&gt;
 Future&lt;void&gt; main() async {
   // Cách 1: await tuần tự
   final sw1 = Stopwatch()..start();
-  final name1 = await fetchUserName();
-  final unread1 = await fetchUnreadCount();
-  final banners1 = await fetchBanners();
-  print('Tuần tự: $name1, $unread1, $banners1 sau \${seconds(sw1)}');
+  final user1 = await getUser();
+  final bookings1 = await getBookings();
+  final continents1 = await getContinents();
+  print('Tuần tự: $user1, $bookings1, $continents1 sau \${seconds(sw1)}');
 
   // Cách 2: khởi động cả ba rồi chờ chung bằng record .wait (Dart 3)
   final sw2 = Stopwatch()..start();
-  final (name2, unread2, banners2) = await (
-    fetchUserName(), // (1) cả ba Future được tạo -&gt; cả ba bắt đầu ngay
-    fetchUnreadCount(),
-    fetchBanners(),
+  final (user2, bookings2, continents2) = await (
+    getUser(), // (1) cả ba Future được tạo -&gt; cả ba bắt đầu ngay
+    getBookings(),
+    getContinents(),
   ).wait; // (2) chờ cả ba
-  print('Song song: $name2, $unread2, $banners2 sau \${seconds(sw2)}'); // (3)
+  print('Song song: $user2, $bookings2, $continents2 sau \${seconds(sw2)}'); // (3)
 }</code></pre>
 
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>Tuần tự: Lan, 3, [Sale 11.11] sau 3.0s
-Song song: Lan, 3, [Sale 11.11] sau 1.0s</code></pre>
+<pre data-lang="text"><code>Tuần tự: Sofie, [Alaska, North America], [Europe, Asia, Africa] sau 3.0s
+Song song: Sofie, [Alaska, North America], [Europe, Asia, Africa] sau 1.0s</code></pre>
 
-<h4>Ví dụ: Dashboard khi một phần bị lỗi</h4>
+<p>Chuyển thể từ <code>compass_app/app/lib/data/services/api/api_client.dart</code> và <code>compass_app/app/lib/ui/home/view_models/home_viewmodel.dart</code>. Trong sample, mỗi hàm của <code>ApiClient</code> trả <code>Future&lt;Result&lt;T&gt;&gt;</code> (lỗi được gói vào <code>Result</code> thay vì ném ra); ví dụ ở đây trả thẳng giá trị để thấy rõ cơ chế chờ. <code>HomeViewModel._load</code> của sample chỉ tải hai thứ, <code>await</code> lần lượt <code>getBookingsList()</code> rồi <code>getUser()</code>; vì hai việc độc lập, chúng cũng có thể khởi động cùng lúc như cách 2. Danh sách châu lục trong sample do <code>SearchFormViewModel</code> (<code>compass_app/app/lib/ui/search_form/view_models/search_form_viewmodel.dart</code>) tải riêng khi mở form tìm kiếm; ví dụ gộp vào Home để có ba Future khác kiểu.</p>
 
-<p><strong>Bài toán:</strong> API số tin chưa đọc và API banner cùng lỗi 503. Màn hình vẫn nên hiện tên người dùng, ẩn phần lỗi, thay vì báo lỗi cả trang.</p>
+<h4>Ví dụ: màn hình Home khi một phần bị lỗi</h4>
+
+<p><strong>Bài toán:</strong> <code>GET /booking</code> và <code>GET /continent</code> cùng lỗi 503. Màn hình vẫn nên hiện lời chào, ẩn phần lỗi, thay vì báo lỗi cả trang.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li><code>Future.wait</code> mặc định đợi cả ba xong (khoảng 300 ms, theo Future chậm nhất) rồi chỉ báo lỗi <strong>đầu tiên</strong>; giá trị <code>'Lan'</code> mất. Với <code>eagerError: true</code>, lỗi đến sau khoảng 100 ms.</li>
+  <li><code>Future.wait</code> mặc định đợi cả ba xong (khoảng 300 ms, theo Future chậm nhất) rồi chỉ báo lỗi <strong>đầu tiên</strong>; giá trị <code>'Sofie'</code> mất. Với <code>eagerError: true</code>, lỗi đến sau khoảng 100 ms.</li>
   <li>Record <code>.wait</code> ném <code>ParallelWaitError</code>.</li>
   <li><code>e.values</code> chứa giá trị của Future thành công, <code>null</code> ở vị trí bị lỗi.</li>
   <li><code>e.errors</code> chứa <code>AsyncError</code> ở vị trí bị lỗi, <code>null</code> ở vị trí thành công.</li>
@@ -7695,34 +8105,34 @@ Song song: Lan, 3, [Sale 11.11] sau 1.0s</code></pre>
 
 <div class="mermaid">
 sequenceDiagram
-    participant D as Dashboard
+    participant H as Màn hình Home
     participant W as Future.wait
     participant RW as record .wait
-    D-&gt;&gt;W: (1) chờ ba Future
-    W--&gt;&gt;D: (1) chỉ lỗi đầu tiên 503 inbox, mất giá trị Lan
-    D-&gt;&gt;RW: chờ lại ba Future
-    RW--&gt;&gt;D: (2) ném ParallelWaitError
-    Note over D: (3) e.values - Lan, null, null
-    Note over D: (4) e.errors - null, lỗi inbox, lỗi banner
+    H-&gt;&gt;W: (1) chờ ba Future
+    W--&gt;&gt;H: (1) chỉ lỗi đầu tiên 503 booking, mất giá trị Sofie
+    H-&gt;&gt;RW: chờ lại ba Future
+    RW--&gt;&gt;H: (2) ném ParallelWaitError
+    Note over H: (3) e.values - Sofie, null, null
+    Note over H: (4) e.errors - null, lỗi booking, lỗi continent
 </div>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// dashboard_partial.dart
+<pre data-lang="dart"><code>// home_partial.dart
 import 'dart:async';
 
-Future&lt;String&gt; fetchUserName() =&gt;
-    Future.delayed(const Duration(milliseconds: 300), () =&gt; 'Lan');
-Future&lt;int&gt; fetchUnreadCount() =&gt;
-    Future.delayed(const Duration(milliseconds: 100), () =&gt; throw StateError('503 inbox'));
-Future&lt;List&lt;String&gt;&gt; fetchBanners() =&gt;
-    Future.delayed(const Duration(milliseconds: 200), () =&gt; throw StateError('503 banner'));
+Future&lt;String&gt; getUser() =&gt;
+    Future.delayed(const Duration(milliseconds: 300), () =&gt; 'Sofie');
+Future&lt;List&lt;String&gt;&gt; getBookings() =&gt;
+    Future.delayed(const Duration(milliseconds: 100), () =&gt; throw StateError('503 /booking'));
+Future&lt;List&lt;String&gt;&gt; getContinents() =&gt;
+    Future.delayed(const Duration(milliseconds: 200), () =&gt; throw StateError('503 /continent'));
 
 Future&lt;void&gt; main() async {
   final sw = Stopwatch()..start();
   // (1) Future.wait: mặc định chờ tất cả xong rồi báo lỗi ĐẦU TIÊN, các lỗi khác bị bỏ.
   try {
-    await Future.wait&lt;Object&gt;([fetchUserName(), fetchUnreadCount(), fetchBanners()]);
+    await Future.wait&lt;Object&gt;([getUser(), getBookings(), getContinents()]);
   } catch (e) {
     print('Future.wait: $e sau \${sw.elapsedMilliseconds ~/ 100 * 100}ms');
   }
@@ -7730,7 +8140,7 @@ Future&lt;void&gt; main() async {
   sw.reset();
   try {
     await Future.wait&lt;Object&gt;(
-      [fetchUserName(), fetchUnreadCount(), fetchBanners()],
+      [getUser(), getBookings(), getContinents()],
       eagerError: true,
     );
   } catch (e) {
@@ -7739,27 +8149,27 @@ Future&lt;void&gt; main() async {
 
   // Record .wait: lấy được phần thành công qua ParallelWaitError.
   try {
-    final (name, unread, banners) =
-        await (fetchUserName(), fetchUnreadCount(), fetchBanners()).wait;
-    print('$name $unread $banners');
-  } on ParallelWaitError&lt;(String?, int?, List&lt;String&gt;?),
+    final (user, bookings, continents) =
+        await (getUser(), getBookings(), getContinents()).wait;
+    print('$user $bookings $continents');
+  } on ParallelWaitError&lt;(String?, List&lt;String&gt;?, List&lt;String&gt;?),
       (AsyncError?, AsyncError?, AsyncError?)&gt; catch (e) { // (2)
-    final (name, unread, banners) = e.values; // (3) giá trị của Future thành công, null nếu lỗi
-    final (_, unreadError, bannerError) = e.errors; // (4) lỗi của từng Future, null nếu thành công
-    print('Tên: $name, chưa đọc: \${unread ?? '-'}, banner: \${banners ?? 'ẩn'}');
-    print('Lỗi inbox: \${unreadError?.error}');
-    print('Lỗi banner: \${bannerError?.error}');
+    final (user, bookings, continents) = e.values; // (3) giá trị của Future thành công, null nếu lỗi
+    final (_, bookingsError, continentsError) = e.errors; // (4) lỗi của từng Future, null nếu thành công
+    print('Chào: $user, booking: \${bookings ?? 'ẩn'}, châu lục: \${continents ?? '-'}');
+    print('Lỗi booking: \${bookingsError?.error}');
+    print('Lỗi châu lục: \${continentsError?.error}');
   }
   await Future.delayed(const Duration(milliseconds: 400));
 }</code></pre>
 
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>Future.wait: Bad state: 503 inbox sau 300ms
-eagerError: Bad state: 503 inbox sau 100ms
-Tên: Lan, chưa đọc: -, banner: ẩn
-Lỗi inbox: Bad state: 503 inbox
-Lỗi banner: Bad state: 503 banner</code></pre>
+<pre data-lang="text"><code>Future.wait: Bad state: 503 /booking sau 300ms
+eagerError: Bad state: 503 /booking sau 100ms
+Chào: Sofie, booking: ẩn, châu lục: -
+Lỗi booking: Bad state: 503 /booking
+Lỗi châu lục: Bad state: 503 /continent</code></pre>
 
 <p>Kiểu trong <code>on ParallelWaitError&lt;...&gt;</code> phải khớp đúng hình dạng record: values là các kiểu gốc thêm <code>?</code>, errors là <code>AsyncError?</code>.</p>
 
@@ -7769,56 +8179,61 @@ Lỗi banner: Bad state: 503 banner</code></pre>
 
 <p><code>Future.delayed(duration, [computation])</code> tạo một Future hoàn thành sau <code>duration</code>, dùng timer nên nằm trong event queue. <code>await Future.delayed(...)</code> là cách "ngủ" mà không chặn event loop, tương đương <code>delay()</code> của Kotlin coroutine.</p>
 
-<h4>Ví dụ: tỷ giá chậm, dùng giá trị trong cache</h4>
+<h4>Ví dụ: server chậm, dùng danh sách điểm đến trong assets</h4>
 
-<p><strong>Bài toán:</strong> API tỷ giá đôi khi mất 2 giây. Màn hình thanh toán chỉ chờ tối đa 1 giây, quá thì báo hết thời gian hoặc dùng tỷ giá cache.</p>
+<p><strong>Bài toán:</strong> <code>GET /destination</code> đôi khi mất 2 giây. Màn hình kết quả tìm kiếm chỉ chờ tối đa 1 giây, quá thì báo hết thời gian, hoặc dùng danh sách điểm đến đóng gói sẵn trong <code>assets/destinations.json</code>.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
   <li><code>timeout</code> không có <code>onTimeout</code>: sau 1 giây ném <code>TimeoutException</code>, <code>catch</code> xử lý.</li>
-  <li><code>timeout</code> có <code>onTimeout</code>: sau 1 giây dùng giá trị dự phòng.</li>
+  <li><code>timeout</code> có <code>onTimeout</code>: sau 1 giây dùng dữ liệu dự phòng trong assets.</li>
   <li>Ở cả hai lần, Future gốc vẫn chạy tiếp và in dòng "server vẫn trả lời" sau 2 giây.</li>
 </ol>
 
 <div class="mermaid">
 sequenceDiagram
-    participant C as Màn hình thanh toán
+    participant R as DestinationRepository
     participant T as Future của timeout
-    participant API as fetchExchangeRate
-    C-&gt;&gt;T: await fetchExchangeRate().timeout 1s
+    participant API as fetchDestinations
+    R-&gt;&gt;T: await fetchDestinations().timeout 1s
     T-&gt;&gt;API: Future gốc bắt đầu chạy
-    T--&gt;&gt;C: (1) sau 1s - TimeoutException, hoặc (2) giá trị từ onTimeout
+    T--&gt;&gt;R: (1) sau 1s - TimeoutException, hoặc (2) danh sách từ onTimeout
     Note over API: (3) vẫn chạy tiếp, trả lời sau 2s, kết quả bị bỏ qua
 </div>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// exchange_rate_timeout.dart
+<pre data-lang="dart"><code>// destinations_timeout.dart
 import 'dart:async';
 
-// Giả lập API tỷ giá chậm: mất 2 giây mới trả lời.
-Future&lt;double&gt; fetchExchangeRate() async {
+// Giả lập ApiClient.getDestinations() trên mạng chậm: mất 2 giây mới trả lời.
+Future&lt;List&lt;String&gt;&gt; fetchDestinations() async {
   await Future.delayed(const Duration(seconds: 2));
-  print('API tỷ giá: server vẫn trả lời sau 2s'); // (3) timeout không huỷ được việc này
-  return 25400;
+  print('ApiClient: server vẫn trả lời sau 2s'); // (3) timeout không huỷ được việc này
+  return ['Alaska', 'Amalfi Coast', 'Amazon Rainforest', 'The Andes Mountains'];
 }
+
+// Giả lập LocalDataService: danh sách đóng gói sẵn trong assets/destinations.json.
+List&lt;String&gt; destinationsFromAssets() =&gt;
+    ['Alaska', 'Amalfi Coast', 'Amazon Rainforest'];
 
 Future&lt;void&gt; main() async {
   // (1) timeout không có onTimeout: ném TimeoutException
   try {
-    final rate = await fetchExchangeRate().timeout(const Duration(seconds: 1));
-    print('Tỷ giá: $rate');
+    final destinations =
+        await fetchDestinations().timeout(const Duration(seconds: 1));
+    print('Điểm đến: $destinations');
   } on TimeoutException catch (e) {
     print('Hết thời gian chờ: \${e.duration}');
   }
 
-  // (2) timeout có onTimeout: dùng giá trị dự phòng (vd tỷ giá trong cache)
-  final rate = await fetchExchangeRate().timeout(
+  // (2) timeout có onTimeout: dùng dữ liệu dự phòng trong assets
+  final destinations = await fetchDestinations().timeout(
     const Duration(seconds: 1),
-    onTimeout: () =&gt; 25000,
+    onTimeout: destinationsFromAssets,
   );
-  print('Tỷ giá hiển thị: $rate (từ cache)');
+  print('Hiển thị \${destinations.length} điểm đến (từ assets)');
 
   await Future.delayed(const Duration(seconds: 2));
 }</code></pre>
@@ -7826,11 +8241,13 @@ Future&lt;void&gt; main() async {
 <p><strong>Kết quả:</strong></p>
 
 <pre data-lang="text"><code>Hết thời gian chờ: 0:00:01.000000
-API tỷ giá: server vẫn trả lời sau 2s
-Tỷ giá hiển thị: 25000.0 (từ cache)
-API tỷ giá: server vẫn trả lời sau 2s</code></pre>
+ApiClient: server vẫn trả lời sau 2s
+Hiển thị 3 điểm đến (từ assets)
+ApiClient: server vẫn trả lời sau 2s</code></pre>
 
-<div class="callout callout-warn"><span class="callout-icon">⚠️</span><div class="callout-body">Với thao tác có side effect (ghi dữ liệu, thanh toán), timeout ở client <strong>không</strong> có nghĩa là thao tác không xảy ra. Server có thể vẫn xử lý xong. Đừng tự động gửi lại một thao tác không idempotent chỉ vì timeout.</div></div>
+<p>Chuyển thể từ <code>compass_app</code>: sample có hai nguồn điểm đến, <code>DestinationRepositoryRemote</code> (gọi <code>ApiClient.getDestinations()</code>) và <code>DestinationRepositoryLocal</code> (đọc <code>assets/destinations.json</code> qua <code>LocalDataService</code>), chọn một trong hai theo cấu hình lúc khởi động. Ví dụ ghép chúng thành "remote trước, quá 1 giây thì dùng assets" để minh hoạ <code>onTimeout</code>; sample không làm đúng như vậy.</p>
+
+<div class="callout callout-warn"><span class="callout-icon">⚠️</span><div class="callout-body">Với thao tác có side effect (ghi dữ liệu, như <code>ApiClient.postBooking</code> tạo một booking mới), timeout ở client <strong>không</strong> có nghĩa là thao tác không xảy ra. Server có thể vẫn xử lý xong. Đừng tự động gửi lại một thao tác không idempotent chỉ vì timeout.</div></div>
 
 <p>Muốn dừng công việc bên dưới, API đó phải tự hỗ trợ huỷ (như <code>CancelToken</code> của Dio, 5.1.1 REST APIs with http and Dio (chưa có bài)); <code>CancelableOperation</code> của <code>package:async</code> chỉ giúp ngừng xử lý kết quả.</p>
 
@@ -7955,66 +8372,77 @@ Gọi complete lần hai: Bad state: Future already completed</code></pre>
 
 <p>Vì <code>unawaited</code> không bắt lỗi, mẫu an toàn là: <strong>xử lý lỗi bên trong</strong> việc chạy nền, rồi mới <code>unawaited</code> nó. <code>try</code>/<code>catch</code> bao quanh lời gọi <code>unawaited(...)</code> không bắt được gì, cùng lý do với mục 4.</p>
 
-<h4>Ví dụ: gửi analytics khi bấm thanh toán</h4>
+<h4>Ví dụ: báo lượt tải ảnh cho Unsplash mà không chờ</h4>
 
-<p><strong>Bài toán:</strong> bấm "Thanh toán" thì mở màn hình thanh toán ngay, đồng thời gửi một event analytics. Server analytics lỗi không được làm phiền người dùng, nhưng cũng không được biến mất không dấu vết.</p>
+<p><strong>Bài toán:</strong> app tìm ảnh <code>desktop_photo_search</code> tải ảnh từ Unsplash. Theo guideline của Unsplash, mỗi lần tải phải gọi thêm <code>download_location</code> của ảnh để Unsplash đếm lượt tải. Request đếm này không được làm chậm việc tải ảnh, và nếu nó lỗi thì người dùng không cần biết, nhưng lỗi cũng không được biến mất không dấu vết.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li><code>logEventSafely</code> bọc <code>logEvent</code> trong <code>try</code>/<code>catch</code>, nên Future của nó không bao giờ hoàn thành với lỗi.</li>
-  <li><code>unawaited(...)</code> khởi động việc gửi log mà không chờ.</li>
-  <li>Màn hình thanh toán mở ngay; khoảng 100 ms sau, lỗi analytics được ghi nhận ở (1).</li>
+  <li><code>trackDownloadSafely</code> bọc <code>pingDownloadLocation</code> trong <code>try</code>/<code>catch</code>, nên Future của nó không bao giờ hoàn thành với lỗi.</li>
+  <li><code>unawaited(...)</code> khởi động request đếm lượt tải mà không chờ.</li>
+  <li><code>download</code> đi tiếp ngay, không đợi request đếm.</li>
+  <li>Ảnh tải xong và được lưu; trước đó khoảng 100 ms, lỗi của request đếm đã được ghi log ở (1).</li>
 </ol>
 
 <div class="mermaid">
 sequenceDiagram
-    participant C as onCheckoutPressed
-    participant S as logEventSafely
-    participant A as logEvent
-    C-&gt;&gt;S: (2) unawaited - khởi động, không chờ
-    S-&gt;&gt;A: await logEvent
-    Note over C: (3) mở màn hình thanh toán ngay
-    A--&gt;&gt;S: 100 ms sau - lỗi analytics 500
-    Note over S: (1) catch bên trong ghi nhận lỗi
+    participant D as download
+    participant S as trackDownloadSafely
+    participant P as pingDownloadLocation
+    D-&gt;&gt;S: (2) unawaited - khởi động, không chờ
+    S-&gt;&gt;P: await pingDownloadLocation
+    Note over D: (3) đi tiếp ngay, chờ byte ảnh
+    P--&gt;&gt;S: 100 ms sau - lỗi 500
+    Note over S: (1) catch bên trong ghi log lỗi
+    Note over D: (4) 200 ms - ảnh tải xong, lưu file
 </div>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// checkout_analytics.dart
+<pre data-lang="dart"><code>// photo_download_tracking.dart
 import 'dart:async';
 
-// AnalyticsService: gửi log, server analytics đôi khi lỗi.
-Future&lt;void&gt; logEvent(String name) async {
+// Giả lập http: tải byte ảnh mất 200ms; ping download_location bị lỗi 500.
+Future&lt;List&lt;int&gt;&gt; readBytes(String url) =&gt;
+    Future.delayed(const Duration(milliseconds: 200), () =&gt; List.filled(2048, 0));
+
+Future&lt;void&gt; pingDownloadLocation(String url) async {
   await Future.delayed(const Duration(milliseconds: 100));
-  throw StateError('analytics 500 khi gửi $name');
+  throw StateError('500 khi gọi $url');
 }
 
 // (1) Bọc an toàn: tự bắt lỗi bên trong rồi mới bỏ qua Future
-Future&lt;void&gt; logEventSafely(String name) async {
+Future&lt;void&gt; trackDownloadSafely(String url) async {
   try {
-    await logEvent(name);
+    await pingDownloadLocation(url);
   } catch (e) {
-    print('Ghi nhận lỗi analytics, không làm phiền người dùng: $e');
+    print('Ghi log lỗi tracking, việc tải ảnh không bị ảnh hưởng: $e');
   }
 }
 
-Future&lt;void&gt; onCheckoutPressed() async {
-  unawaited(logEventSafely('checkout_tap')); // (2) không chờ, nhưng lỗi đã có chỗ xử lý
-  print('Mở màn hình thanh toán ngay'); // (3)
+// Rút gọn Unsplash.download() của desktop_photo_search.
+Future&lt;List&lt;int&gt;&gt; download(String photoId) async {
+  final futureBytes = readBytes('https://images.unsplash.com/$photoId');
+  unawaited(trackDownloadSafely( // (2) không chờ, nhưng lỗi đã có chỗ xử lý
+    'https://api.unsplash.com/photos/$photoId/download',
+  ));
+  print('Đang tải ảnh $photoId, không chờ tracking'); // (3)
+  return futureBytes;
 }
 
 Future&lt;void&gt; main() async {
-  await onCheckoutPressed();
-  await Future.delayed(const Duration(milliseconds: 300));
+  final bytes = await download('abc123');
+  print('Đã tải \${bytes.length} byte, lưu file'); // (4)
 }</code></pre>
 
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>Mở màn hình thanh toán ngay
-Ghi nhận lỗi analytics, không làm phiền người dùng: Bad state: analytics 500 khi gửi checkout_tap</code></pre>
+<pre data-lang="text"><code>Đang tải ảnh abc123, không chờ tracking
+Ghi log lỗi tracking, việc tải ảnh không bị ảnh hưởng: Bad state: 500 khi gọi https://api.unsplash.com/photos/abc123/download
+Đã tải 2048 byte, lưu file</code></pre>
 
-<p>Nếu viết thẳng <code>unawaited(logEvent('checkout_tap'))</code>, chương trình CLI in <code>Unhandled exception: Bad state: analytics 500 khi gửi checkout_tap</code> và dừng với exit code 255; trên Flutter, lỗi rơi vào <code>PlatformDispatcher.instance.onError</code>.</p>
+<p>Chuyển thể từ <code>desktop_photo_search/material/lib/src/unsplash/unsplash.dart</code> (<code>Unsplash.download</code>). Sample gọi thẳng <code>unawaited(http.get(...))</code> cho request đếm lượt tải. Nếu viết như vậy với <code>pingDownloadLocation</code> ở trên (<code>unawaited(pingDownloadLocation(...))</code>), chương trình CLI in <code>Unhandled exception: Bad state: 500 khi gọi ...</code> và dừng với exit code 255; trên Flutter, lỗi rơi vào <code>PlatformDispatcher.instance.onError</code>. Bản ở trên thêm lớp bắt lỗi theo mẫu an toàn.</p>
 
 <h3>9. Async không phải đa luồng</h3>
 
@@ -8191,13 +8619,13 @@ event: timer (đáng lẽ chạy ngay)</code></pre>
 
 <h3>Ví dụ: thử lại request với backoff tăng dần</h3>
 
-<p><strong>Bài toán:</strong> tải danh sách sản phẩm trên mạng di động chập chờn. Mỗi lần thử có giới hạn 2 giây; lỗi thì chờ một khoảng tăng dần (200 ms, 400 ms, ...) rồi thử lại, tối đa 3 lần; hết lượt thì báo lỗi cho người dùng. Đây là request đọc (GET), gọi lại nhiều lần vẫn an toàn.</p>
+<p><strong>Bài toán:</strong> tải danh sách điểm đến (<code>GET /destination</code> của <code>compass_app</code>) trên mạng di động chập chờn. Mỗi lần thử có giới hạn 2 giây; lỗi thì chờ một khoảng tăng dần (200 ms, 400 ms, ...) rồi thử lại, tối đa 3 lần; hết lượt thì báo lỗi cho người dùng. Đây là request đọc (GET), gọi lại nhiều lần vẫn an toàn.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
   <li>Mỗi lần thử: <code>await action().timeout(timeout)</code>.</li>
-  <li>Lỗi là <code>Exception</code> (<code>TimeoutException</code>, lỗi mạng) thì xử lý; <code>Error</code> (lỗi lập trình) đi thẳng ra ngoài.</li>
+  <li>Lỗi là <code>Exception</code> (<code>TimeoutException</code>, <code>SocketException</code> khi mất mạng) thì xử lý; <code>Error</code> (lỗi lập trình) đi thẳng ra ngoài.</li>
   <li>Lần cuối vẫn lỗi: <code>rethrow</code> cho caller.</li>
   <li>Chưa hết lượt: <code>await Future.delayed(delay)</code>, event loop rảnh trong lúc chờ.</li>
   <li>Nhân đôi <code>delay</code> cho lần sau.</li>
@@ -8218,6 +8646,7 @@ flowchart TD
 
 <pre data-lang="dart"><code>// retry.dart
 import 'dart:async';
+import 'dart:io';
 
 // retry: thử lại một thao tác async với backoff tăng dần.
 Future&lt;T&gt; retry&lt;T&gt;(
@@ -8231,7 +8660,7 @@ Future&lt;T&gt; retry&lt;T&gt;(
     try {
       return await action().timeout(timeout); // (1) mỗi lần thử có giới hạn thời gian
     } on Exception catch (e) {
-      // (2) TimeoutException, lỗi mạng... đều là Exception
+      // (2) TimeoutException, SocketException... đều là Exception
       if (attempt == maxAttempts) rethrow; // (3) hết lượt: ném lỗi cho caller
       print('Lần $attempt lỗi ($e), thử lại sau \${delay.inMilliseconds}ms');
       await Future.delayed(delay); // (4) chờ mà không chặn event loop
@@ -8240,26 +8669,19 @@ Future&lt;T&gt; retry&lt;T&gt;(
   }
 }
 
-// Giả lập API danh sách sản phẩm (GET, gọi lại nhiều lần vẫn an toàn): hai lần đầu lỗi mạng.
+// Giả lập GET /destination của compass_app (gọi lại nhiều lần vẫn an toàn): hai lần đầu mất mạng.
 var _calls = 0;
-Future&lt;List&lt;String&gt;&gt; fetchProducts() async {
+Future&lt;List&lt;String&gt;&gt; getDestinations() async {
   _calls++;
   await Future.delayed(const Duration(milliseconds: 100));
-  if (_calls &lt; 3) throw const SocketLikeException('mất kết nối');
-  return ['Áo thun', 'Quần jean', 'Giày chạy bộ'];
-}
-
-class SocketLikeException implements Exception {
-  final String message;
-  const SocketLikeException(this.message);
-  @override
-  String toString() =&gt; 'SocketLikeException: $message';
+  if (_calls &lt; 3) throw const SocketException('mất kết nối');
+  return ['Alaska', 'Amalfi Coast', 'Amazon Rainforest'];
 }
 
 Future&lt;void&gt; main() async {
   try {
-    final products = await retry(fetchProducts); // (6)
-    print('Đã tải \${products.length} sản phẩm sau $_calls lần gọi');
+    final destinations = await retry(getDestinations); // (6)
+    print('Đã tải \${destinations.length} điểm đến sau $_calls lần gọi');
   } on Exception catch (e) {
     print('Báo lỗi cho người dùng: $e');
   }
@@ -8267,9 +8689,11 @@ Future&lt;void&gt; main() async {
 
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>Lần 1 lỗi (SocketLikeException: mất kết nối), thử lại sau 200ms
-Lần 2 lỗi (SocketLikeException: mất kết nối), thử lại sau 400ms
-Đã tải 3 sản phẩm sau 3 lần gọi</code></pre>
+<pre data-lang="text"><code>Lần 1 lỗi (SocketException: mất kết nối), thử lại sau 200ms
+Lần 2 lỗi (SocketException: mất kết nối), thử lại sau 400ms
+Đã tải 3 điểm đến sau 3 lần gọi</code></pre>
+
+<p>Chuyển thể từ <code>compass_app/app/lib/data/services/api/api_client.dart</code>: <code>ApiClient.getDestinations()</code> của sample bắt <code>on Exception</code> và trả <code>Result.error</code>, không thử lại. Ở đây hàm được rút gọn thành bản ném lỗi để <code>retry</code> bọc bên ngoài; dùng với bản trả <code>Result</code> thì <code>retry</code> kiểm tra <code>Result.error</code> thay vì bắt exception.</p>
 
 <p>Để ý <code>return await action()...</code> bên trong <code>try</code>: thiếu <code>await</code> ở đây thì lỗi của Future không được ném lại trong <code>try</code>, và <code>catch</code> không bao giờ chạy. Đây là trường hợp <code>return await</code> khác <code>return</code>.</p>
 
@@ -8364,7 +8788,7 @@ for (final photo in photos) {
 // ✅ khởi động tất cả, chờ chung: khoảng thời gian của ảnh chậm nhất
 await Future.wait(photos.map(uploadPhoto));</code></pre>
 
-<p>Việc sau cần kết quả việc trước (lấy <code>userId</code> rồi mới lấy đơn hàng) thì bắt buộc tuần tự. Danh sách rất dài thì chia nhóm (batch), đừng khởi động hàng nghìn request cùng lúc.</p>
+<p>Việc sau cần kết quả việc trước (đăng nhập lấy token rồi mới gọi <code>GET /booking</code>) thì bắt buộc tuần tự. Danh sách rất dài thì chia nhóm (batch), đừng khởi động hàng nghìn request cùng lúc.</p>
 
 <p><strong>3. Tưởng <code>Future.wait</code> dừng ngay khi có lỗi, hoặc trả về đủ lỗi.</strong> Mặc định nó đợi tất cả rồi chỉ báo lỗi đầu tiên (mục 5). Dùng <code>eagerError: true</code> hoặc record <code>.wait</code> tuỳ nhu cầu.</p>
 
@@ -8434,6 +8858,8 @@ Future&lt;void&gt; _onRefresh() async {
   <li>Linter rules: <a href="https://dart.dev/tools/linter-rules" target="_blank" rel="noopener">danh sách và rule set</a>, <a href="https://dart.dev/tools/linter-rules/unawaited_futures" target="_blank" rel="noopener">unawaited_futures</a>, <a href="https://dart.dev/tools/linter-rules/discarded_futures" target="_blank" rel="noopener">discarded_futures</a>, <a href="https://dart.dev/tools/linter-rules/use_build_context_synchronously" target="_blank" rel="noopener">use_build_context_synchronously</a>.</li>
   <li><a href="https://docs.flutter.dev/testing/errors" target="_blank" rel="noopener">Handling errors in Flutter</a>: <code>PlatformDispatcher.instance.onError</code>.</li>
   <li><a href="https://github.com/dart-lang/sdk/issues/30345" target="_blank" rel="noopener">dart-lang/sdk#30345</a>: đề xuất và thay đổi để hàm <code>async</code> chạy đồng bộ tới <code>await</code> đầu tiên (Dart 2.0).</li>
+  <li>flutter/samples, <code>compass_app</code>: <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/data/services/api/api_client.dart" target="_blank" rel="noopener">api_client.dart</a> (<code>Future&lt;Result&lt;T&gt;&gt;</code> cho từng endpoint), <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/home/view_models/home_viewmodel.dart" target="_blank" rel="noopener">home_viewmodel.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/search_form/view_models/search_form_viewmodel.dart" target="_blank" rel="noopener">search_form_viewmodel.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/data/repositories/destination/destination_repository_remote.dart" target="_blank" rel="noopener">destination_repository_remote.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/data/repositories/destination/destination_repository_local.dart" target="_blank" rel="noopener">destination_repository_local.dart</a>: nguồn của các ví dụ tải song song, timeout và retry.</li>
+  <li>flutter/samples, <code>desktop_photo_search</code>: <a href="https://github.com/flutter/samples/blob/main/desktop_photo_search/material/lib/src/unsplash/unsplash.dart" target="_blank" rel="noopener">unsplash.dart</a> (<code>Unsplash.download</code> dùng <code>unawaited</code>); <a href="https://help.unsplash.com/en/articles/2511258-guideline-triggering-a-download" target="_blank" rel="noopener">Unsplash guideline: triggering a download</a>.</li>
 </ul>
     `
   },
@@ -8458,7 +8884,7 @@ Future&lt;void&gt; _onRefresh() async {
       'Xử lý được lỗi trong Stream và nhận diện được subscription bị leak khi listen mà không cancel.'
     ],
     knowledgeGap: 'Không hiểu Stream khiến lập trình viên listen một stream hai lần và gặp StateError, quên cancel subscription làm màn hình đã đóng vẫn nhận sự kiện và rò rỉ bộ nhớ, quên close StreamController làm await for treo mãi, và tưởng một lỗi trong stream luôn làm hỏng cả luồng dữ liệu (hoặc ngược lại, tưởng nó không bao giờ dừng await for).',
-    updatedAt: '2026-11-17',
+    updatedAt: '2026-11-21',
     readTime: '23 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -8489,7 +8915,7 @@ Future&lt;void&gt; _onRefresh() async {
 
 <p><code>Stream&lt;T&gt;</code> (luồng sự kiện) là một chuỗi <strong>sự kiện bất đồng bộ</strong> được đẩy (push) tới listener theo thời gian: các <strong>data event</strong> mang giá trị <code>T</code>, các <strong>error event</strong>, và tối đa một <strong>done event</strong> báo kết thúc. Future là <em>một</em> giá trị sẽ có; Stream là <em>nhiều</em> giá trị sẽ đến.</p>
 
-<p><strong>Mental model: băng chuyền.</strong> Nguồn dữ liệu đặt từng món lên băng chuyền; listener đứng cuối băng nhận từng món theo thứ tự. Băng chuyền chỉ giao hàng khi có người đứng cuối (listen). Người nhận có thể bảo băng tạm dừng (pause), chạy lại (resume) hoặc rời đi (cancel). Món hỏng (error) vẫn đi trên băng như một món đặc biệt; tấm biển "hết hàng" (done) là món cuối cùng.</p>
+<p><strong>Mental model: băng chuyền.</strong> Nguồn dữ liệu đặt từng món lên băng chuyền; listener đứng cuối băng nhận từng món theo thứ tự. Băng chuyền chỉ chạy khi có người đứng cuối (listen). Người nhận có thể bảo băng tạm dừng (pause), chạy lại (resume) hoặc rời đi (cancel). Món hỏng (error) vẫn đi trên băng như một món đặc biệt; tấm biển "hết" (done) là món cuối cùng.</p>
 
 <p>Stream là bản bất đồng bộ của <code>Iterable</code> (<a href="../dart/collections_functional.md" target="_blank" rel="noopener">1.2.4 Collections and Functional APIs</a>): với <code>Iterable</code>, consumer <strong>kéo</strong> phần tử đồng bộ (<code>for</code>, <code>sync*</code>); với Stream, nguồn <strong>đẩy</strong> sự kiện khi có (<code>await for</code>/<code>listen</code>, <code>async*</code>), và lỗi là một loại sự kiện.</p>
 
@@ -8640,7 +9066,7 @@ Bật nút "Gửi lại mã"</code></pre>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;">Hợp với</td>
       <td style="padding:8px 12px;">Một chuỗi dữ liệu có thứ tự, ý nghĩa khi đầy đủ: đọc file, response HTTP, tiến độ một lần tải</td>
-      <td style="padding:8px 12px;">Sự kiện riêng lẻ nhiều nơi quan tâm: trạng thái đăng nhập, thay đổi giỏ hàng, sự kiện hệ thống</td>
+      <td style="padding:8px 12px;">Sự kiện riêng lẻ nhiều nơi quan tâm: trạng thái đăng nhập, thay đổi kết nối mạng, sự kiện hệ thống</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;">Tạo bằng</td>
@@ -8654,7 +9080,7 @@ Bật nút "Gửi lại mã"</code></pre>
 
 <h4>Ví dụ: tiến độ upload và trạng thái đăng nhập</h4>
 
-<p><strong>Bài toán:</strong> tiến độ upload là một chuỗi dành cho đúng một thanh tiến độ, và không được mất các mốc đầu. Trạng thái đăng nhập thì header và giỏ hàng cùng cần nghe.</p>
+<p><strong>Bài toán:</strong> tiến độ upload là một chuỗi dành cho đúng một thanh tiến độ, và không được mất các mốc đầu. Trạng thái đăng nhập thì header và màn hình Settings cùng cần nghe.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
@@ -8663,7 +9089,7 @@ Bật nút "Gửi lại mã"</code></pre>
   <li>Listener đầu tiên nhận cả hai mốc đã buffer.</li>
   <li>Listener thứ hai bị từ chối bằng <code>StateError</code>. Dòng báo lỗi in <strong>trước</strong> các mốc tiến độ vì sự kiện được giao bất đồng bộ.</li>
   <li>Broadcast: <code>add</code> khi chưa ai nghe, sự kiện mất.</li>
-  <li>Header và giỏ hàng cùng listen.</li>
+  <li>Header và Settings cùng listen.</li>
   <li>Sự kiện sau đó tới cả hai.</li>
 </ol>
 
@@ -8678,9 +9104,9 @@ sequenceDiagram
     U--&gt;&gt;M: StateError ngay lập tức
     U--&gt;&gt;M: (2) microtask sau - giao 10 và 50
     M-&gt;&gt;A: (4) add signedIn - không ai nghe, mất
-    M-&gt;&gt;A: (5) header và giỏ hàng listen
+    M-&gt;&gt;A: (5) header và Settings listen
     M-&gt;&gt;A: (6) add signedOut
-    A--&gt;&gt;M: header và giỏ hàng cùng nhận signedOut
+    A--&gt;&gt;M: header và Settings cùng nhận signedOut
 </div>
 
 <p><strong>Code:</strong></p>
@@ -8709,11 +9135,11 @@ Future&lt;void&gt; main() async {
   final authChanges = StreamController&lt;AuthState&gt;.broadcast();
   authChanges.add(AuthState.signedIn); // (4) chưa có ai nghe: sự kiện mất
   final header = authChanges.stream.listen((s) =&gt; print('Header: $s')); // (5)
-  final cart = authChanges.stream.listen((s) =&gt; print('Giỏ hàng: $s'));
+  final settings = authChanges.stream.listen((s) =&gt; print('Settings: $s'));
   authChanges.add(AuthState.signedOut); // (6) cả hai cùng nhận
   await Future&lt;void&gt;.delayed(Duration.zero);
   await header.cancel();
-  await cart.cancel();
+  await settings.cancel();
   await authChanges.close();
 }</code></pre>
 
@@ -8723,7 +9149,7 @@ Future&lt;void&gt; main() async {
 Upload: 10%
 Upload: 50%
 Header: AuthState.signedOut
-Giỏ hàng: AuthState.signedOut</code></pre>
+Settings: AuthState.signedOut</code></pre>
 
 <p><code>AuthState.signedIn</code> không ai nhận được: broadcast stream <strong>không nhớ giá trị hiện tại</strong>, màn hình mở sau khi đăng nhập không biết trạng thái cho tới lần thay đổi kế tiếp. Dart core không có tương đương Kotlin <code>StateFlow</code>; trong Flutter, giá trị hiện tại thường do <code>ValueNotifier</code> (4.1.1 ChangeNotifier and ValueNotifier (chưa có bài)) hoặc <code>BehaviorSubject</code> của rxdart (4.2.4 RxDart and Reactive Streams (chưa có bài)) giữ.</p>
 
@@ -8907,71 +9333,73 @@ Downloader: đã huỷ tải giữa chừng
 
 <p>Biến đổi một stream single-subscription cho ra stream single-subscription: cả pipeline vẫn chỉ có một listener ở cuối.</p>
 
-<h4>Ví dụ: chuẩn hoá từ khoá tìm kiếm trước khi gọi API</h4>
+<h4>Ví dụ: chuẩn hoá từ khoá tìm ảnh trước khi gọi API</h4>
 
-<p><strong>Bài toán:</strong> mỗi lần người dùng gõ, ô tìm kiếm phát toàn bộ nội dung hiện tại. Cần bỏ khoảng trắng, bỏ từ khoá quá ngắn, không gọi API lại cho cùng từ khoá, gọi API tuần tự và hiện từng sản phẩm.</p>
+<p><strong>Bài toán:</strong> app tìm ảnh trên Unsplash có ô tìm kiếm; mỗi lần người dùng gõ, ô phát toàn bộ nội dung hiện tại. Cần bỏ khoảng trắng, bỏ từ khoá quá ngắn, không gọi API lại cho cùng từ khoá, gọi API tuần tự và hiện từng ảnh.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
   <li><code>map</code>: bỏ khoảng trắng hai đầu.</li>
   <li><code>where</code>: dưới 2 ký tự thì bỏ.</li>
-  <li><code>distinct</code>: <code>'iph'</code> lặp lại và <code>' iph '</code> (sau trim) trùng giá trị liền trước, bị bỏ.</li>
+  <li><code>distinct</code>: <code>'cat'</code> lặp lại và <code>' cat '</code> (sau trim) trùng giá trị liền trước, bị bỏ.</li>
   <li><code>asyncMap</code>: gọi API, chờ xong mới nhận từ khoá kế tiếp.</li>
-  <li><code>expand</code>: một <code>List</code> kết quả thành nhiều sự kiện, mỗi sự kiện một sản phẩm.</li>
-  <li><code>await for</code> hiển thị từng sản phẩm.</li>
+  <li><code>expand</code>: một <code>List</code> kết quả thành nhiều sự kiện, mỗi sự kiện một ảnh.</li>
+  <li><code>await for</code> hiển thị từng ảnh.</li>
 </ol>
 
 <div class="mermaid">
 flowchart LR
-    IN["i, ip, iph, iph, ' iph ', ipho"] --&gt; M["(1) map trim"]
+    IN["c, ca, cat, cat, ' cat ', cats"] --&gt; M["(1) map trim"]
     M --&gt; W["(2) where length &gt;= 2"]
     W --&gt; D["(3) distinct"]
     D --&gt; A["(4) asyncMap gọi API"]
-    A --&gt; E["(5) expand từng item"]
+    A --&gt; E["(5) expand từng ảnh"]
     E --&gt; UI["(6) await for hiển thị"]
 </div>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// search_pipeline.dart
+<pre data-lang="dart"><code>// photo_query_pipeline.dart
 import 'dart:async';
 
-// Giả lập API tìm kiếm: mất 100ms mỗi request.
-Future&lt;List&lt;String&gt;&gt; searchProducts(String keyword) async {
+// Giả lập Unsplash.searchPhotos: mất 100ms mỗi request, trả mô tả của từng ảnh.
+Future&lt;List&lt;String&gt;&gt; searchPhotos(String query) async {
   await Future.delayed(const Duration(milliseconds: 100));
-  print('  API: tìm "$keyword"');
-  return ['$keyword case', '$keyword sạc'];
+  print('  API: GET /search/photos?query=$query');
+  return ['$query #1', '$query #2'];
 }
 
-// Người dùng gõ vào ô tìm kiếm (mỗi giá trị là toàn bộ nội dung ô).
+// Người dùng gõ vào ô tìm ảnh (mỗi giá trị là toàn bộ nội dung ô).
 Stream&lt;String&gt; typedQueries() =&gt;
-    Stream.fromIterable(['i', 'ip', 'iph', 'iph', ' iph ', 'ipho']);
+    Stream.fromIterable(['c', 'ca', 'cat', 'cat', ' cat ', 'cats']);
 
 Future&lt;void&gt; main() async {
-  final results = typedQueries()
+  final photos = typedQueries()
       .map((q) =&gt; q.trim()) // (1) chuẩn hoá: bỏ khoảng trắng hai đầu
       .where((q) =&gt; q.length &gt;= 2) // (2) chưa đủ 2 ký tự thì không tìm
       .distinct() // (3) bỏ giá trị trùng với giá trị liền trước
-      .asyncMap(searchProducts) // (4) gọi API, chờ xong mới xử lý query kế
-      .expand((items) =&gt; items); // (5) một List kết quả -&gt; nhiều event, mỗi event một item
+      .asyncMap(searchPhotos) // (4) gọi API, chờ xong mới xử lý query kế
+      .expand((results) =&gt; results); // (5) một List kết quả -&gt; nhiều event, mỗi event một ảnh
 
-  await for (final item in results) {
-    print('Hiển thị: $item'); // (6)
+  await for (final photo in photos) {
+    print('Hiển thị ảnh: $photo'); // (6)
   }
 }</code></pre>
 
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>  API: tìm "ip"
-Hiển thị: ip case
-Hiển thị: ip sạc
-  API: tìm "iph"
-Hiển thị: iph case
-Hiển thị: iph sạc
-  API: tìm "ipho"
-Hiển thị: ipho case
-Hiển thị: ipho sạc</code></pre>
+<pre data-lang="text"><code>  API: GET /search/photos?query=ca
+Hiển thị ảnh: ca #1
+Hiển thị ảnh: ca #2
+  API: GET /search/photos?query=cat
+Hiển thị ảnh: cat #1
+Hiển thị ảnh: cat #2
+  API: GET /search/photos?query=cats
+Hiển thị ảnh: cats #1
+Hiển thị ảnh: cats #2</code></pre>
+
+<p><code>searchPhotos</code> giả lập <code>Unsplash.searchPhotos</code> trong <code>desktop_photo_search/material/lib/src/unsplash/unsplash.dart</code> (gọi <code>GET /search/photos</code>, trả <code>SearchPhotosResponse</code>); ở đây chỉ trả mô tả ảnh dạng chuỗi.</p>
 
 <p>Sáu lần gõ chỉ tạo ba request, nhưng vẫn gọi API cho mọi từ khoá trung gian khi gõ nhanh; chờ ngừng gõ (debounce) cần một transformer, xem "Ví dụ thực tế".</p>
 
@@ -9198,25 +9626,25 @@ Bản đồ vẽ điểm #5
 <pre data-lang="dart"><code>// leak_demo.dart
 import 'dart:async';
 
-// CartService sống suốt vòng đời app.
-class CartService {
-  final _changes = StreamController&lt;int&gt;.broadcast();
-  Stream&lt;int&gt; get itemCount =&gt; _changes.stream;
-  bool get hasListener =&gt; _changes.hasListener;
-  void add(int count) =&gt; _changes.add(count);
+// Nguồn cảm biến gia tốc sống suốt vòng đời app (thay cho EventChannel ở phía Flutter).
+class Accelerometer {
+  final _readings = StreamController&lt;double&gt;.broadcast();
+  Stream&lt;double&gt; get readings =&gt; _readings.stream;
+  bool get hasListener =&gt; _readings.hasListener;
+  void emit(double x) =&gt; _readings.add(x);
 }
 
-// Màn hình chi tiết sản phẩm: mở rồi đóng.
-class ProductDetailScreen {
-  final CartService cart;
+// Màn hình hiện số đo cảm biến: mở rồi đóng.
+class SensorScreen {
+  final Accelerometer sensor;
   final String name;
-  StreamSubscription&lt;int&gt;? _sub;
+  StreamSubscription&lt;double&gt;? _sub;
   bool _mounted = false;
-  ProductDetailScreen(this.cart, this.name);
+  SensorScreen(this.sensor, this.name);
 
   void open() {
     _mounted = true;
-    _sub = cart.itemCount.listen((count) {
+    _sub = sensor.readings.listen((x) {
       if (!_mounted) print('$name: cập nhật UI sau khi đã đóng màn hình!');
     });
   }
@@ -9228,26 +9656,28 @@ class ProductDetailScreen {
 }
 
 Future&lt;void&gt; main() async {
-  final cart = CartService();
+  final sensor = Accelerometer();
 
-  final leaky = ProductDetailScreen(cart, 'Màn hình A')..open();
+  final leaky = SensorScreen(sensor, 'Màn hình A')..open();
   await leaky.close(cancel: false); // ❌ quên cancel
-  cart.add(1);
+  sensor.emit(0.12);
   await Future&lt;void&gt;.delayed(Duration.zero);
-  print('Còn listener sau khi đóng A? \${cart.hasListener}');
+  print('Còn listener sau khi đóng A? \${sensor.hasListener}');
 
   await leaky._sub?.cancel(); // dọn để demo tiếp
 
-  final fixed = ProductDetailScreen(cart, 'Màn hình B')..open();
+  final fixed = SensorScreen(sensor, 'Màn hình B')..open();
   await fixed.close(cancel: true); // ✅
-  cart.add(2);
+  sensor.emit(0.15);
   await Future&lt;void&gt;.delayed(Duration.zero);
-  print('Còn listener sau khi đóng B? \${cart.hasListener}');
+  print('Còn listener sau khi đóng B? \${sensor.hasListener}');
 }</code></pre>
 
 <pre data-lang="text"><code>Màn hình A: cập nhật UI sau khi đã đóng màn hình!
 Còn listener sau khi đóng A? true
 Còn listener sau khi đóng B? false</code></pre>
+
+<p><code>Accelerometer</code> ở đây đóng vai <code>Accelerometer.readings</code> của sample <code>platform_channels</code>: stream đó lấy từ <code>EventChannel.receiveBroadcastStream()</code>, nên cũng là broadcast stream. Với <code>EventChannel</code> thật, còn listener nghĩa là phía native chưa nhận lệnh huỷ, cảm biến vẫn bật và tốn pin.</p>
 
 <p>Lint <code>cancel_subscriptions</code> (không bật mặc định) cảnh báo subscription được tạo mà không thấy <code>cancel</code>. Bản Flutter của lỗi này ở Sai lầm 2.</p>
 
@@ -9353,21 +9783,21 @@ failing: done</code></pre>
 <h2>Ví dụ thực tế</h2>
 
 <ol>
-  <li><strong>Ô tìm kiếm có debounce</strong>: chỉ gọi API khi người dùng ngừng gõ, phát trạng thái loading/kết quả/lỗi cho UI (bài toán chính dưới đây).</li>
+  <li><strong>Ô tìm ảnh có debounce</strong>: chỉ gọi API khi người dùng ngừng gõ, phát trạng thái loading/kết quả/lỗi cho UI (bài toán chính dưới đây).</li>
   <li><strong>Dữ liệu realtime</strong> (WebSocket, Firestore snapshot, GPS): nguồn đã là Stream; việc của bạn là biến đổi và quản lý subscription theo vòng đời màn hình (WebSocket ở 5.1.4 WebSockets and GraphQL (chưa có bài)).</li>
   <li><strong>Hiện Stream lên UI</strong>: widget <code>StreamBuilder</code> tự listen và cancel theo vòng đời widget (<a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>); tạo Stream một lần, không tạo trong <code>build</code>. Kiến trúc BLoC ở 4.2.3 BLoC and Cubit (chưa có bài).</li>
 </ol>
 
-<h3>Ví dụ: ô tìm kiếm sản phẩm có debounce</h3>
+<h3>Ví dụ: ô tìm ảnh có debounce</h3>
 
-<p><strong>Bài toán:</strong> người dùng gõ "i", "ip", "iph", "ipho" liên tục. Chỉ gọi API khi họ ngừng gõ 300 ms, không gọi lại cho cùng từ khoá, hiện loading, và lỗi API không làm hỏng ô tìm kiếm.</p>
+<p><strong>Bài toán:</strong> người dùng gõ "c", "ca", "cat", "cats" liên tục vào ô tìm ảnh. Chỉ gọi API tìm ảnh khi họ ngừng gõ 300 ms, không gọi lại cho cùng từ khoá, hiện loading, và lỗi API không làm hỏng ô tìm kiếm.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
   <li>Ô tìm kiếm gọi <code>onTextChanged</code>, đưa text vào <code>StreamController&lt;String&gt;</code>.</li>
-  <li><code>debounce</code> chỉ cho giá trị đi qua khi 300 ms không có giá trị mới; "i", "ip", "iph" bị thay thế trước khi kịp đi qua.</li>
-  <li><code>distinct</code> bỏ từ khoá trùng lần trước (<code>'ipho '</code> sau khi trim).</li>
+  <li><code>debounce</code> chỉ cho giá trị đi qua khi 300 ms không có giá trị mới; "c", "ca", "cat" bị thay thế trước khi kịp đi qua.</li>
+  <li><code>distinct</code> bỏ từ khoá trùng lần trước (<code>'cats '</code> sau khi trim).</li>
   <li><code>asyncExpand</code> biến mỗi từ khoá thành một chuỗi trạng thái con.</li>
   <li>Chuỗi con phát <code>SearchLoading</code> trước.</li>
   <li>Có kết quả: phát <code>SearchSuccess</code>.</li>
@@ -9380,13 +9810,13 @@ sequenceDiagram
     participant UI as SearchScreen
     participant Q as StreamController
     participant P as Pipeline
-    participant API as searchApi
-    UI-&gt;&gt;Q: (1) onTextChanged i, ip, iph, ipho
-    Q-&gt;&gt;P: (2) debounce 300ms - chỉ ipho đi qua
+    participant API as searchPhotos
+    UI-&gt;&gt;Q: (1) onTextChanged c, ca, cat, cats
+    Q-&gt;&gt;P: (2) debounce 300ms - chỉ cats đi qua
     Note over P: (3) distinct
     P-&gt;&gt;API: (4) asyncExpand gọi API
     P--&gt;&gt;UI: (5) SearchLoading
-    API--&gt;&gt;P: danh sách sản phẩm
+    API--&gt;&gt;P: danh sách ảnh
     P--&gt;&gt;UI: (6) SearchSuccess
     P--&gt;&gt;UI: (7) SearchFailure khi API lỗi
     UI-&gt;&gt;Q: (8) dispose - close
@@ -9395,7 +9825,7 @@ sequenceDiagram
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// product_search.dart
+<pre data-lang="dart"><code>// photo_search.dart
 import 'dart:async';
 
 // debounce: chỉ cho giá trị đi qua khi nguồn "im lặng" đủ lâu.
@@ -9429,28 +9859,35 @@ StreamTransformer&lt;T, T&gt; debounce&lt;T&gt;(Duration quiet) {
 
 sealed class SearchState {}
 class SearchLoading extends SearchState {
-  final String keyword;
-  SearchLoading(this.keyword);
+  final String query;
+  SearchLoading(this.query);
 }
 class SearchSuccess extends SearchState {
-  final String keyword;
-  final List&lt;String&gt; items;
-  SearchSuccess(this.keyword, this.items);
+  final String query;
+  final List&lt;String&gt; photos;
+  SearchSuccess(this.query, this.photos);
 }
 class SearchFailure extends SearchState {
   final String message;
   SearchFailure(this.message);
 }
 
-// Giả lập API: "lỗi" thì server trả 500.
-Future&lt;List&lt;String&gt;&gt; searchApi(String keyword) async {
-  await Future.delayed(const Duration(milliseconds: 100));
-  if (keyword == 'lỗi') throw StateError('500');
-  return ['$keyword #1', '$keyword #2'];
+class UnsplashException implements Exception {
+  UnsplashException(this.message);
+  final String message;
+  @override
+  String toString() =&gt; 'UnsplashException: $message';
 }
 
-// ProductSearchController: nhận text từ ô tìm kiếm, phát SearchState cho UI.
-class ProductSearchController {
+// Giả lập Unsplash.searchPhotos: với query "lake", server trả body không phải JSON.
+Future&lt;List&lt;String&gt;&gt; searchPhotos(String query) async {
+  await Future.delayed(const Duration(milliseconds: 100));
+  if (query == 'lake') throw UnsplashException('Invalid JSON received');
+  return ['$query #1', '$query #2'];
+}
+
+// PhotoSearchController: nhận text từ ô tìm ảnh, phát SearchState cho UI.
+class PhotoSearchController {
   final _queries = StreamController&lt;String&gt;(); // (1) nguồn: mỗi lần người dùng gõ
   late final Stream&lt;SearchState&gt; states = _queries.stream
       .map((q) =&gt; q.trim())
@@ -9459,12 +9896,12 @@ class ProductSearchController {
       .distinct() // (3) cùng từ khoá với lần trước thì không gọi lại
       .asyncExpand(_search); // (4) mỗi từ khoá -&gt; một chuỗi trạng thái
 
-  Stream&lt;SearchState&gt; _search(String keyword) async* {
-    yield SearchLoading(keyword); // (5) UI hiện loading
+  Stream&lt;SearchState&gt; _search(String query) async* {
+    yield SearchLoading(query); // (5) UI hiện loading
     try {
-      yield SearchSuccess(keyword, await searchApi(keyword)); // (6) có kết quả
+      yield SearchSuccess(query, await searchPhotos(query)); // (6) có kết quả
     } catch (e) {
-      yield SearchFailure('Không tìm được "$keyword": $e'); // (7) lỗi thành state, stream không chết
+      yield SearchFailure('Không tìm được "$query": $e'); // (7) lỗi thành state, stream không chết
     }
   }
 
@@ -9476,10 +9913,10 @@ class ProductSearchController {
 Future&lt;void&gt; render(Stream&lt;SearchState&gt; states) async {
   await for (final state in states) {
     switch (state) {
-      case SearchLoading(:final keyword):
-        print('UI: đang tìm "$keyword"...');
-      case SearchSuccess(:final keyword, :final items):
-        print('UI: "$keyword" -&gt; $items');
+      case SearchLoading(:final query):
+        print('UI: đang tìm ảnh "$query"...');
+      case SearchSuccess(:final query, :final photos):
+        print('UI: "$query" -&gt; $photos');
       case SearchFailure(:final message):
         print('UI: $message');
     }
@@ -9488,18 +9925,18 @@ Future&lt;void&gt; render(Stream&lt;SearchState&gt; states) async {
 }
 
 Future&lt;void&gt; main() async {
-  final controller = ProductSearchController();
+  final controller = PhotoSearchController();
   final rendering = render(controller.states);
 
-  // Người dùng gõ nhanh "i", "ip", "iph", "ipho" (cách nhau 100ms) rồi dừng.
-  for (final text in ['i', 'ip', 'iph', 'ipho']) {
+  // Người dùng gõ nhanh "c", "ca", "cat", "cats" (cách nhau 100ms) rồi dừng.
+  for (final text in ['c', 'ca', 'cat', 'cats']) {
     controller.onTextChanged(text);
     await Future.delayed(const Duration(milliseconds: 100));
   }
   await Future.delayed(const Duration(milliseconds: 600));
-  controller.onTextChanged('ipho '); // trim xong trùng từ khoá cũ -&gt; distinct bỏ qua
+  controller.onTextChanged('cats '); // trim xong trùng từ khoá cũ -&gt; distinct bỏ qua
   await Future.delayed(const Duration(milliseconds: 600));
-  controller.onTextChanged('lỗi');
+  controller.onTextChanged('lake');
   await Future.delayed(const Duration(milliseconds: 600));
 
   await controller.dispose(); // (8)
@@ -9508,13 +9945,13 @@ Future&lt;void&gt; main() async {
 
 <p><strong>Kết quả:</strong></p>
 
-<pre data-lang="text"><code>UI: đang tìm "ipho"...
-UI: "ipho" -&gt; [ipho #1, ipho #2]
-UI: đang tìm "lỗi"...
-UI: Không tìm được "lỗi": Bad state: 500
+<pre data-lang="text"><code>UI: đang tìm ảnh "cats"...
+UI: "cats" -&gt; [cats #1, cats #2]
+UI: đang tìm ảnh "lake"...
+UI: Không tìm được "lake": UnsplashException: Invalid JSON received
 UI: stream đã đóng</code></pre>
 
-<p>Bốn lần gõ nhanh chỉ tạo một request. <code>sealed class</code> và <code>switch</code> với object pattern dùng để UI xử lý đủ mọi trạng thái; chúng thuộc <a href="../dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a> và <a href="../dart/control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Patterns</a>.</p>
+<p>Bốn lần gõ nhanh chỉ tạo một request. Chuyển thể từ <code>desktop_photo_search</code>: sample tìm khi người dùng bấm Search trong hộp thoại (<code>PhotoSearchModel.addSearch</code> trong <code>desktop_photo_search/material/lib/src/model/photo_search_model.dart</code>), không có debounce; <code>UnsplashException</code> và thông điệp <code>Invalid JSON received</code> lấy từ <code>unsplash.dart</code>. Ví dụ thêm debounce để tìm ngay trong lúc gõ. <code>sealed class</code> và <code>switch</code> với object pattern dùng để UI xử lý đủ mọi trạng thái; chúng thuộc <a href="../dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a> và <a href="../dart/control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Patterns</a>.</p>
 
 <div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body"><code>asyncExpand</code> xử lý từng từ khoá <strong>tuần tự</strong>: từ khoá mới đến khi request cũ chưa xong thì phải chờ, và kết quả cũ vẫn được hiển thị. Muốn huỷ request cũ khi có từ khoá mới (Kotlin <code>flatMapLatest</code>), rxdart có <code>switchMap</code>, cùng <code>debounceTime</code> dựng sẵn thay cho transformer tự viết; xem 4.2.4 RxDart and Reactive Streams (chưa có bài).</div></div>
 
@@ -9615,22 +10052,24 @@ positions.listen(updateDistance); // ❌ StateError: Stream has already been lis
 
 <p><strong>2. Quên cancel subscription.</strong> Trong Flutter là lỗi <code>setState() called after dispose()</code> và rò rỉ bộ nhớ (mục 8). Mỗi <code>listen</code> trong <code>initState</code> có <code>cancel</code> trong <code>dispose</code>. Code Flutter:</p>
 
-<pre data-lang="dart"><code>// Code Flutter: _OrderTrackingScreenState
-StreamSubscription&lt;OrderStatus&gt;? _statusSub;
+<pre data-lang="dart"><code>// Code Flutter: _SensorScreenState, đọc cảm biến qua Accelerometer.readings của platform_channels
+StreamSubscription&lt;AccelerometerReadings&gt;? _readingsSub;
 
 @override
 void initState() {
   super.initState();
-  _statusSub = orderService.statusChanges(orderId).listen((status) {
-    setState(() =&gt; _status = status);
+  _readingsSub = Accelerometer.readings.listen((reading) {
+    setState(() =&gt; _reading = reading);
   });
 }
 
 @override
 void dispose() {
-  _statusSub?.cancel(); // đối xứng với listen trong initState
+  _readingsSub?.cancel(); // đối xứng với listen trong initState
   super.dispose();
 }</code></pre>
+
+<p>Sample <code>platform_channels/lib/src/event_channel_demo.dart</code> hiện cùng stream này bằng <code>StreamBuilder</code>, widget tự listen và cancel theo vòng đời nên không mắc lỗi trên.</p>
 
 <p><strong>3. Quên close StreamController, hoặc <code>await close()</code> khi chưa ai listen.</strong> Cả hai đều treo: trường hợp đầu <code>await for</code> của listener không bao giờ thoát; trường hợp sau Future của <code>close()</code> chờ một listener không bao giờ đến (mục 4). Ai tạo controller thì close nó, thường trong <code>dispose()</code> của lớp sở hữu.</p>
 
@@ -9641,10 +10080,10 @@ void dispose() {
 <p><strong>6. Dùng <code>map</code> với hàm async.</strong></p>
 
 <pre data-lang="dart"><code>// ❌ ra Stream&lt;Future&lt;List&lt;String&gt;&gt;&gt;: request chạy chồng, UI nhận Future chứ không nhận kết quả
-queries.map((q) =&gt; searchProducts(q));
+queries.map((q) =&gt; searchPhotos(q));
 
 // ✅ ra Stream&lt;List&lt;String&gt;&gt;: chờ từng request
-queries.asyncMap(searchProducts);</code></pre>
+queries.asyncMap(searchPhotos);</code></pre>
 
 <p><strong>7. Bọc <code>listen</code> trong <code>try</code>/<code>catch</code> để bắt lỗi của stream.</strong> Không bắt được (mục 9); dùng <code>onError</code>, <code>handleError</code>, hoặc <code>try</code>/<code>catch</code> quanh <code>await for</code>.</p>
 
@@ -9693,6 +10132,8 @@ queries.asyncMap(searchProducts);</code></pre>
   <li><a href="https://api.dart.dev/dart-async/StreamController/StreamController.html" target="_blank" rel="noopener">StreamController constructor</a>: <code>onListen</code>, <code>onPause</code>, <code>onResume</code>, <code>onCancel</code>, buffer trước khi listen.</li>
   <li><a href="https://api.dart.dev/dart-async/Stream/asBroadcastStream.html" target="_blank" rel="noopener">Stream.asBroadcastStream</a>: giữ subscription gốc cho tới khi stream kết thúc hoặc callback huỷ nó.</li>
   <li>Linter rules: <a href="https://dart.dev/tools/linter-rules" target="_blank" rel="noopener">danh sách và rule set</a> (<code>cancel_subscriptions</code>, <code>close_sinks</code>).</li>
+  <li>flutter/samples, <code>desktop_photo_search</code>: <a href="https://github.com/flutter/samples/blob/main/desktop_photo_search/material/lib/src/unsplash/unsplash.dart" target="_blank" rel="noopener">unsplash.dart</a> (<code>searchPhotos</code>, <code>UnsplashException</code>), <a href="https://github.com/flutter/samples/blob/main/desktop_photo_search/material/lib/src/model/photo_search_model.dart" target="_blank" rel="noopener">photo_search_model.dart</a>: nguồn của ví dụ pipeline và ô tìm ảnh.</li>
+  <li>flutter/samples, <code>platform_channels</code>: <a href="https://github.com/flutter/samples/blob/main/platform_channels/lib/src/accelerometer_event_channel.dart" target="_blank" rel="noopener">accelerometer_event_channel.dart</a> (<code>EventChannel</code> thành <code>Stream&lt;AccelerometerReadings&gt;</code>), <a href="https://github.com/flutter/samples/blob/main/platform_channels/lib/src/event_channel_demo.dart" target="_blank" rel="noopener">event_channel_demo.dart</a> (<code>StreamBuilder</code>): nguồn của ví dụ subscription bị leak và Sai lầm 2.</li>
 </ul>
     `
   },
@@ -9702,7 +10143,7 @@ queries.asyncMap(searchProducts);</code></pre>
     summary: 'Isolate là đơn vị thực thi độc lập của Dart, có bộ nhớ riêng và event loop riêng, không chia sẻ object với isolate khác và chỉ giao tiếp bằng message gửi qua port. Đây là cách để code Dart chạy việc tính toán nặng song song mà không chặn main isolate.',
     status: 'published',
     difficulty: 'advanced',
-    estimatedReadingTime: '35 phút',
+    estimatedReadingTime: '40 phút',
     depth: 'deep-dive',
     tags: ['flutter', 'dart', 'session-01', 'async', 'isolate', 'concurrency', 'performance'],
     domain: 'Flutter Development',
@@ -9717,19 +10158,23 @@ queries.asyncMap(searchProducts);</code></pre>
       'Debug được các lỗi isolate thường gặp - closure bắt object không gửi được, worker chết làm main chờ mãi, port không đóng giữ isolate sống.'
     ],
     knowledgeGap: 'Không hiểu isolate thì hoặc để việc nặng (parse JSON lớn, xử lý ảnh, mã hoá) chạy trên main isolate làm UI giật, hoặc rải isolate cho cả I/O và việc nhỏ khiến app chậm hơn và khó bảo trì. Với worker sống lâu, thiếu kiến thức này dẫn tới main chờ mãi khi worker chết, port bị rò rỉ giữ isolate sống, và crash lúc runtime vì closure vô tình bắt theo object không gửi được.',
-    updatedAt: '2026-11-10',
-    readTime: '35 phút',
+    updatedAt: '2026-11-21',
+    readTime: '40 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
 
-<p>Bài <a href="futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a> cho thấy <code>await</code> giúp main isolate không phải <strong>chờ</strong>: trong lúc request mạng hay đọc file chưa xong, event loop vẫn xử lý được việc khác. Nhưng <code>await</code> không giúp gì cho việc <strong>tính</strong>. Một hàm đồng bộ như <code>jsonDecode</code> trên chuỗi 15 MB chạy từ đầu tới cuối mà không nhường event loop. Trong thời gian đó, không event nào khác được xử lý, kể cả event vẽ frame.</p>
+<p>Bài <a href="futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a> cho thấy <code>await</code> giúp main isolate không phải <strong>chờ</strong>: trong lúc request mạng hay đọc file chưa xong, event loop vẫn xử lý được việc khác. Nhưng <code>await</code> không giúp gì cho việc <strong>tính</strong>. Một hàm đồng bộ như <code>jsonDecode</code> trên chuỗi 16 MB chạy từ đầu tới cuối mà không nhường event loop. Trong thời gian đó, không event nào khác được xử lý, kể cả event vẽ frame.</p>
 
-<pre data-lang="dart"><code>Future&lt;List&lt;Product&gt;&gt; loadCatalog() async {
-  final body = await api.get('/products'); // chờ I/O: event loop vẫn rảnh
-  return parseCatalog(body);               // tính toán đồng bộ: event loop bị chiếm
+<pre data-lang="dart"><code>Future&lt;List&lt;Photo&gt;&gt; fetchPhotos(http.Client client) async {
+  final response = await client.get(
+    Uri.parse('https://jsonplaceholder.typicode.com/photos'),
+  ); // chờ I/O: event loop vẫn rảnh
+  return parsePhotos(response.body); // tính toán đồng bộ: event loop bị chiếm
 }</code></pre>
 
-<p>Hàm có <code>async</code> không có nghĩa phần thân chạy ở "luồng khác". Đo trên MacBook Apple M5 (macOS, Dart 3.12, <code>dart run</code>), parse 14,8 MB JSON mất khoảng 180–200 ms, và trong thời gian đó một timer 16 ms giả lập frame không chạy được lần nào. Ở 60 Hz mỗi frame có khoảng 16,7 ms (120 Hz: 8,3 ms), nên UI đứng hình hơn chục frame. Hiện tượng này gọi là jank (giật khung hình). Từ Flutter 3.29, trên Android và iOS main isolate còn chạy trên main thread của platform, nên chặn main isolate là chặn luôn main thread của app.</p>
+<p>Đoạn trên là bước 3 của cookbook "Parse JSON in the background" trên docs.flutter.dev, trước khi cookbook chuyển việc parse sang isolate.</p>
+
+<p>Hàm có <code>async</code> không có nghĩa phần thân chạy ở "luồng khác". Đo trên MacBook Apple M5 (macOS, Dart 3.12, <code>dart run</code>), parse 15,9 MB JSON (100.000 object <code>Photo</code>) mất khoảng 90 ms, và trong thời gian đó một timer 16 ms giả lập frame không chạy được lần nào. Ở 60 Hz mỗi frame có khoảng 16,7 ms (120 Hz: 8,3 ms), nên UI đứng hình khoảng 5 frame ở 60 Hz, hơn chục frame ở 120 Hz. Hiện tượng này gọi là jank (giật khung hình). Từ Flutter 3.29, trên Android và iOS main isolate còn chạy trên main thread của platform, nên chặn main isolate là chặn luôn main thread của app.</p>
 
 <p>Kotlin developer sẽ nghĩ tới <code>withContext(Dispatchers.Default)</code>: đẩy việc sang thread khác dùng chung heap. Code Dart không có thread chia sẻ bộ nhớ, không có <code>synchronized</code>, không có <code>Mutex</code>. Cần một cách chạy việc nặng <strong>song song thật sự</strong> trên core CPU khác mà vẫn giữ điều Dart hứa: không có race condition trên object Dart. Isolate giải quyết vấn đề này.</p>
 
@@ -9864,16 +10309,16 @@ queries.asyncMap(searchProducts);</code></pre>
 
 <p>Vì không object nào bị hai isolate cùng giữ, Dart không cần lock cho object Dart; cái giá là mọi thứ muốn qua lại phải đóng gói thành message. So với Kotlin: coroutine trên <code>Dispatchers.Default</code> là nhiều thread <strong>chia sẻ</strong> heap, an toàn nhờ <code>Mutex</code> hay dữ liệu bất biến; isolate là nhiều vùng <strong>không chia sẻ</strong>, an toàn nhờ cấu trúc chứ không nhờ kỷ luật người viết. Bảng ánh xạ đầy đủ ở <a href="../dart/dart_for_kotlin_devs.md" target="_blank" rel="noopener">1.1.1 Dart for Kotlin Developers</a>.</p>
 
-<h4>Ví dụ: cache tỉ giá toàn cục không được chia sẻ</h4>
+<h4>Ví dụ: cờ cấu hình toàn cục không được chia sẻ</h4>
 
-<p><strong>Bài toán:</strong> app lưu tỉ giá trong một <code>Map</code> top-level để mọi màn hình dùng chung. Một developer cập nhật tỉ giá bên trong worker và mong main isolate thấy giá mới.</p>
+<p><strong>Bài toán:</strong> app giữ cờ cấu hình (feature flag) trong một <code>Map</code> top-level để mọi màn hình dùng chung, ví dụ cờ <code>isDebug</code> bật log chi tiết. Một developer bật cờ bên trong worker và mong main isolate thấy giá trị mới.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
   <li>Main isolate gọi <code>Isolate.run</code> để chạy một hàm trong isolate mới.</li>
-  <li>Trong worker, biến <code>exchangeRates</code> là bản của worker, khởi tạo lại từ giá trị ban đầu; worker sửa bản này.</li>
-  <li>Main isolate đọc <code>exchangeRates</code> của chính nó và vẫn thấy giá cũ.</li>
+  <li>Trong worker, biến <code>featureFlags</code> là bản của worker, khởi tạo lại từ giá trị ban đầu; worker sửa bản này.</li>
+  <li>Main isolate đọc <code>featureFlags</code> của chính nó và vẫn thấy giá trị cũ.</li>
 </ol>
 
 <div class="mermaid">
@@ -9881,35 +10326,35 @@ sequenceDiagram
     participant Main as Main isolate
     participant W as Worker isolate
     Main-&gt;&gt;W: (1) Isolate.run
-    W-&gt;&gt;W: (2) sửa exchangeRates của worker
-    W--&gt;&gt;Main: trả 26000
-    Main-&gt;&gt;Main: (3) exchangeRates của main vẫn là 25400
+    W-&gt;&gt;W: (2) sửa featureFlags của worker
+    W--&gt;&gt;Main: trả true
+    Main-&gt;&gt;Main: (3) featureFlags của main vẫn có isDebug là false
 </div>
 
-<pre data-lang="dart"><code>// global_cache.dart
+<pre data-lang="dart"><code>// global_flags.dart
 import 'dart:isolate';
 
-// Cache tỉ giá dùng chung trong isolate hiện tại (biến top-level)
-final Map&lt;String, double&gt; exchangeRates = {'USD': 25400};
+// Cờ cấu hình dùng chung trong isolate hiện tại (biến top-level)
+final Map&lt;String, bool&gt; featureFlags = {'isDebug': false};
 
 Future&lt;void&gt; main() async {
-  // (1) Worker cập nhật tỉ giá trong cache của chính nó
+  // (1) Worker bật cờ debug trong bản featureFlags của chính nó
   final seenInWorker = await Isolate.run(() {
-    exchangeRates['USD'] = 26000; // (2) sửa bản của worker
-    return exchangeRates['USD'];
+    featureFlags['isDebug'] = true; // (2) sửa bản của worker
+    return featureFlags['isDebug'];
   });
 
   // (3) Main isolate vẫn thấy giá trị cũ
-  print('Worker thấy USD = $seenInWorker');
-  print('Main thấy USD   = \${exchangeRates['USD']}');
+  print('Worker thấy isDebug = $seenInWorker');
+  print('Main thấy isDebug   = \${featureFlags['isDebug']}');
 }</code></pre>
 
-<p><strong>Kết quả</strong> (<code>dart run global_cache.dart</code>):</p>
+<p><strong>Kết quả</strong> (<code>dart run global_flags.dart</code>):</p>
 
-<pre data-lang="text"><code>Worker thấy USD = 26000.0
-Main thấy USD   = 25400.0</code></pre>
+<pre data-lang="text"><code>Worker thấy isDebug = true
+Main thấy isDebug   = false</code></pre>
 
-<p>Muốn main thấy giá mới thì worker phải <strong>gửi</strong> giá trị về, và main tự gán vào cache của nó. Đây là hệ quả trực tiếp của định nghĩa: không có object dùng chung, chỉ có message.</p>
+<p>Muốn main thấy giá trị mới thì worker phải <strong>gửi</strong> giá trị về, và main tự gán vào <code>featureFlags</code> của nó. Đây là hệ quả trực tiếp của định nghĩa: không có object dùng chung, chỉ có message.</p>
 
 <h3>2. Isolate.run: tác vụ một lần</h3>
 
@@ -9929,9 +10374,9 @@ Main thấy USD   = 25400.0</code></pre>
 
 <p><code>Isolate.run</code> <strong>không làm việc chạy nhanh hơn</strong>: nó chuyển việc sang core khác để main isolate rảnh, và cộng thêm chi phí tạo isolate, gửi input, kiểm tra kết quả.</p>
 
-<h4>Ví dụ: parse response JSON 15 MB mà không làm đứng frame</h4>
+<h4>Ví dụ: parse response JSON 16 MB mà không làm đứng frame</h4>
 
-<p><strong>Bài toán:</strong> API trả về danh mục 200.000 sản phẩm. Cần biến JSON thành <code>List&lt;Product&gt;</code> mà trong lúc đó UI vẫn vẽ frame đều.</p>
+<p><strong>Bài toán:</strong> màn hình lưới ảnh tải danh sách ảnh từ API <code>/photos</code> (cấu trúc của JSONPlaceholder mà cookbook "Parse JSON in the background" dùng: <code>albumId</code>, <code>id</code>, <code>title</code>, <code>url</code>, <code>thumbnailUrl</code>). Response có 100.000 ảnh. Cần biến JSON thành <code>List&lt;Photo&gt;</code> mà trong lúc đó UI vẫn vẽ frame đều.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
@@ -9945,46 +10390,68 @@ sequenceDiagram
     participant Frame as Timer 16 ms
     participant Main as Main isolate
     participant W as Worker isolate
-    Main-&gt;&gt;Main: (1) có body 14,8 MB
-    Main-&gt;&gt;Main: (2a) parseCatalog(body) chiếm event loop
-    Note over Frame,Main: không frame nào chạy trong khoảng 180 ms
+    Main-&gt;&gt;Main: (1) có body 15,9 MB
+    Main-&gt;&gt;Main: (2a) parsePhotos(body) chiếm event loop
+    Note over Frame,Main: không frame nào chạy trong khoảng 90 ms
     Main-&gt;&gt;W: (2b) Isolate.run gửi closure kèm body
     loop trong lúc worker parse
         Frame-&gt;&gt;Main: tick mỗi khoảng 16 ms
     end
-    W--&gt;&gt;Main: (2b) List Product qua Isolate.exit
+    W--&gt;&gt;Main: (2b) List Photo qua Isolate.exit
 </div>
 
-<pre data-lang="dart"><code>// parse_catalog.dart
+<pre data-lang="dart"><code>// parse_photos.dart
 import 'dart:async';
 import 'dart:convert';
 import 'dart:isolate';
 
-class Product {
+// Model và hàm parse theo cookbook "Parse JSON in the background"
+class Photo {
+  final int albumId;
   final int id;
-  final String name;
-  final int priceVnd;
-  Product(this.id, this.name, this.priceVnd);
+  final String title;
+  final String url;
+  final String thumbnailUrl;
 
-  factory Product.fromJson(Map&lt;String, dynamic&gt; json) =&gt;
-      Product(json['id'] as int, json['name'] as String, json['price'] as int);
+  const Photo({
+    required this.albumId,
+    required this.id,
+    required this.title,
+    required this.url,
+    required this.thumbnailUrl,
+  });
+
+  factory Photo.fromJson(Map&lt;String, Object?&gt; json) =&gt; Photo(
+        albumId: json['albumId'] as int,
+        id: json['id'] as int,
+        title: json['title'] as String,
+        url: json['url'] as String,
+        thumbnailUrl: json['thumbnailUrl'] as String,
+      );
 }
 
-// Hàm thuần: chỉ nhận String, trả List&lt;Product&gt;, không đụng state bên ngoài
-List&lt;Product&gt; parseCatalog(String body) {
-  final list = jsonDecode(body) as List&lt;dynamic&gt;;
-  return [for (final item in list) Product.fromJson(item as Map&lt;String, dynamic&gt;)];
+// Hàm thuần: chỉ nhận String, trả List&lt;Photo&gt;, không đụng state bên ngoài
+List&lt;Photo&gt; parsePhotos(String responseBody) {
+  final parsed = (jsonDecode(responseBody) as List&lt;Object?&gt;)
+      .cast&lt;Map&lt;String, Object?&gt;&gt;();
+  return parsed.map&lt;Photo&gt;(Photo.fromJson).toList();
 }
 
-// Giả lập response 200.000 sản phẩm từ API
+// Giả lập response /photos cùng cấu trúc JSONPlaceholder, 100.000 ảnh
 String fakeResponse() =&gt; jsonEncode([
-      for (var i = 0; i &lt; 200000; i++)
-        {'id': i, 'name': 'Sản phẩm số $i', 'price': 10000 + i, 'tags': ['sale', 'new']}
+      for (var i = 1; i &lt;= 100000; i++)
+        {
+          'albumId': (i - 1) ~/ 50 + 1,
+          'id': i,
+          'title': 'Ảnh số $i trong album \${(i - 1) ~/ 50 + 1}',
+          'url': 'https://via.placeholder.com/600/\${i.toRadixString(16)}',
+          'thumbnailUrl': 'https://via.placeholder.com/150/\${i.toRadixString(16)}',
+        }
     ]);
 
 /// Đo khoảng cách lớn nhất giữa hai "frame" giả lập (Timer 16 ms)
 /// trong lúc [work] chạy.
-Future&lt;void&gt; measure(String label, Future&lt;List&lt;Product&gt;&gt; Function() work) async {
+Future&lt;void&gt; measure(String label, Future&lt;List&lt;Photo&gt;&gt; Function() work) async {
   var lastTick = DateTime.now();
   var maxGapMs = 0;
   final frames = Timer.periodic(const Duration(milliseconds: 16), (_) {
@@ -9995,34 +10462,36 @@ Future&lt;void&gt; measure(String label, Future&lt;List&lt;Product&gt;&gt; Funct
   });
 
   final watch = Stopwatch()..start();
-  final products = await work();
+  final photos = await work();
   watch.stop();
   frames.cancel();
   final tail = DateTime.now().difference(lastTick).inMilliseconds;
   if (tail &gt; maxGapMs) maxGapMs = tail;
-  print('$label: \${products.length} sản phẩm, \${watch.elapsedMilliseconds} ms, '
+  print('$label: \${photos.length} ảnh, \${watch.elapsedMilliseconds} ms, '
       'frame bị trễ lâu nhất \${maxGapMs} ms');
 }
 
 Future&lt;void&gt; main() async {
   final body = fakeResponse(); // (1) có body JSON lớn
   print('Body: \${(body.length / 1024 / 1024).toStringAsFixed(1)} MB');
-  await Isolate.run(() =&gt; parseCatalog('[]')); // khởi động trước một lần
+  await Isolate.run(() =&gt; parsePhotos('[]')); // khởi động trước một lần
 
   // (2a) Parse ngay trên main isolate: event loop bị chiếm
-  await measure('Main isolate  ', () async =&gt; parseCatalog(body));
+  await measure('Main isolate  ', () async =&gt; parsePhotos(body));
 
   // (2b) Parse trong isolate mới bằng Isolate.run
-  await measure('Isolate.run   ', () =&gt; Isolate.run(() =&gt; parseCatalog(body)));
+  await measure('Isolate.run   ', () =&gt; Isolate.run(() =&gt; parsePhotos(body)));
 }</code></pre>
 
-<p><strong>Kết quả</strong> (<code>dart run parse_catalog.dart</code>, Apple M5, Dart 3.12, số đo dao động vài chục ms giữa các lần chạy):</p>
+<p>Chuyển thể từ cookbook "Parse JSON in the background" (<code>examples/cookbook/networking/background_parsing/lib/main.dart</code> trong repo flutter/website): giữ nguyên <code>Photo</code> và <code>parsePhotos</code>, thay request mạng bằng chuỗi giả lập lớn hơn và thêm phần đo frame.</p>
 
-<pre data-lang="text"><code>Body: 14.8 MB
-Main isolate  : 200000 sản phẩm, 179 ms, frame bị trễ lâu nhất 180 ms
-Isolate.run   : 200000 sản phẩm, 157 ms, frame bị trễ lâu nhất 21 ms</code></pre>
+<p><strong>Kết quả</strong> (<code>dart run parse_photos.dart</code>, Apple M5, Dart 3.12, bốn lần chạy cho số gần như nhau, dao động vài ms):</p>
 
-<p>Tổng thời gian của hai cách gần như nhau. Khác biệt nằm ở cột cuối: trên main isolate, "frame" bị trễ đúng bằng thời gian parse; với <code>Isolate.run</code>, frame chỉ trễ vài ms so với nhịp 16 ms. Đó chính là thứ isolate mua được: <strong>main isolate rảnh</strong>, không phải việc xong sớm hơn.</p>
+<pre data-lang="text"><code>Body: 15.9 MB
+Main isolate  : 100000 ảnh, 91 ms, frame bị trễ lâu nhất 91 ms
+Isolate.run   : 100000 ảnh, 84 ms, frame bị trễ lâu nhất 20 ms</code></pre>
+
+<p>Tổng thời gian của hai cách gần như nhau. Khác biệt nằm ở cột cuối: trên main isolate, "frame" bị trễ đúng bằng thời gian parse; với <code>Isolate.run</code>, frame chỉ trễ vài ms so với nhịp 16 ms. Đó chính là thứ isolate đem lại: <strong>main isolate rảnh</strong>, không phải việc xong sớm hơn.</p>
 
 <h3>3. compute: Isolate.run phiên bản Flutter</h3>
 
@@ -10032,11 +10501,19 @@ Isolate.run   : 200000 sản phẩm, 157 ms, frame bị trễ lâu nhất 21 ms<
 
 <p>Trên mobile và desktop, <code>await compute(fn, message)</code> tương đương <code>await Isolate.run(() =&gt; fn(message))</code>: từ Flutter 3.7, bản cài đặt cho nền tảng native (<code>_isolates_io.dart</code>) gọi thẳng <code>Isolate.run</code>, nên cũng trả kết quả bằng <code>Isolate.exit</code>. Khác biệt nằm ở web: <code>compute</code> chỉ nhường một nhịp (<code>await null</code>) rồi chạy <code>callback</code> trên chính event loop hiện tại, không có isolate nào, còn <code>Isolate.run</code> ném lỗi <code>Unsupported operation</code> (mục 8).</p>
 
-<pre data-lang="dart"><code>// catalog_repository.dart (code Flutter)
+<pre data-lang="dart"><code>// photo_api.dart (code Flutter, cần package http)
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
 
-Future&lt;List&lt;Product&gt;&gt; parseCatalogInBackground(String body) =&gt;
-    compute(parseCatalog, body, debugLabel: 'parse-catalog');</code></pre>
+Future&lt;List&lt;Photo&gt;&gt; fetchPhotos(http.Client client) async {
+  final response = await client.get(
+    Uri.parse('https://jsonplaceholder.typicode.com/photos'),
+  );
+  // compute chạy parsePhotos trong isolate khác và trả kết quả về
+  return compute(parsePhotos, response.body, debugLabel: 'parse-photos');
+}</code></pre>
+
+<p>Đây là bước cuối của cookbook "Parse JSON in the background" (thêm <code>debugLabel</code>): <code>parsePhotos</code> là hàm top-level nhận <code>String</code>, nên truyền thẳng làm <code>callback</code> được.</p>
 
 <p>App Flutter có build web thì dùng <code>compute</code> để cùng đoạn code không crash ở mọi platform. Package Dart thuần, server, hoặc app chỉ nhắm mobile/desktop thì dùng <code>Isolate.run</code> vì nhận closure, gọn hơn. Việc chỉ tốn cỡ một mili giây thì API docs của <code>compute</code> gợi ý <code>SchedulerBinding.scheduleTask</code> thay vì tạo isolate.</p>
 
@@ -10174,44 +10651,51 @@ Worker lỗi: PathNotFoundException</code></pre>
 
 <p>Worker sống lâu phải tự làm bốn việc mà <code>Isolate.run</code> làm hộ: <strong>bắt tay</strong> (trao <code>SendPort</code> cho nhau), <strong>ghép yêu cầu với kết quả</strong> (mỗi yêu cầu mang một <code>id</code>, main giữ <code>Map&lt;int, Completer&gt;</code>; <code>Completer</code> ở <a href="futures_async_await.md" target="_blank" rel="noopener">1.3.1</a>), <strong>báo lỗi</strong> từng yêu cầu bằng <code>RemoteError</code> thay vì để lỗi giết worker, và <strong>đóng</strong> đúng cách. Cách tổ chức dưới đây theo ví dụ "robust ports" của tài liệu Dart: bước bắt tay dùng <code>RawReceivePort</code> (nhận một <code>handler</code> gọi trực tiếp), sau đó bọc thành <code>ReceivePort</code> bằng <code>ReceivePort.fromRawReceivePort</code>.</p>
 
-<h4>Ví dụ: worker giữ chỉ mục tìm kiếm sản phẩm</h4>
+<h4>Ví dụ: database chạy trong background isolate</h4>
 
-<p><strong>Bài toán:</strong> màn hình tìm kiếm cần tra từ khoá trên hơn 100.000 tên sản phẩm. Dựng chỉ mục (index) tốn thời gian và chỉ nên làm một lần; mỗi lần tìm chỉ gửi từ khoá sang và nhận danh sách kết quả về.</p>
+<p><strong>Bài toán:</strong> sample <code>background_isolate_channels</code> của flutter/samples có một <code>SimpleDatabase</code>: mỗi entry là một chuỗi lưu thành bản ghi 256 byte trong một file; màn hình chính có ô tìm kiếm gọi <code>find(query)</code> mỗi lần người dùng gõ phím và nút thêm gọi <code>addEntry</code>. Mọi thao tác file và tìm kiếm chạy trong background isolate; main isolate chỉ gửi lệnh và nhận kết quả. Ở bản dưới, worker nạp toàn bộ entry vào bộ nhớ của nó một lần lúc mở, nên mỗi lần tìm chỉ gửi từ khoá sang và nhận danh sách kết quả về.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li>Main tạo <code>RawReceivePort</code> làm cổng khởi tạo, spawn worker và gửi kèm <code>SendPort</code> của cổng đó cùng danh sách tên sản phẩm (copy một lần duy nhất).</li>
-  <li>Worker dựng index trong bộ nhớ của nó, tạo <code>ReceivePort</code> riêng (<code>inbox</code>) và gửi <code>inbox.sendPort</code> về main.</li>
+  <li>Main tạo <code>RawReceivePort</code> làm cổng khởi tạo, spawn worker và gửi kèm <code>SendPort</code> của cổng đó cùng <strong>đường dẫn</strong> file database.</li>
+  <li>Worker đọc file và nạp mọi entry vào bộ nhớ của nó, tạo <code>ReceivePort</code> riêng (<code>inbox</code>) và gửi <code>inbox.sendPort</code> về main.</li>
   <li>Main nhận <code>SendPort</code> của worker, bọc cổng khởi tạo thành <code>ReceivePort</code> để nghe kết quả. Kênh hai chiều đã sẵn sàng.</li>
-  <li>Mỗi lần <code>search</code>, main tạo <code>id</code>, lưu <code>Completer</code> vào <code>_pending</code>, gửi <code>(id, query)</code>.</li>
-  <li>Worker tra index và gửi <code>(id, kết quả)</code>, hoặc <code>(id, RemoteError)</code> nếu yêu cầu lỗi.</li>
+  <li>Mỗi lần <code>find</code> hay <code>addEntry</code>, main tạo <code>id</code>, lưu <code>Completer</code> vào <code>_pending</code>, gửi <code>(id, lệnh)</code>.</li>
+  <li>Worker thực hiện lệnh và gửi <code>(id, kết quả)</code>, hoặc <code>(id, RemoteError)</code> nếu lệnh lỗi (entry dài quá 256 byte).</li>
   <li>Main nhận message, lấy <code>Completer</code> theo <code>id</code> và hoàn thành <code>Future</code> của đúng lời gọi đó.</li>
   <li><code>close()</code>: main gửi <code>'shutdown'</code>.</li>
   <li>(8a) Worker đóng <code>inbox</code>; không còn port nào mở nên worker tự kết thúc. (8b) Main đóng port nhận khi <code>_pending</code> rỗng.</li>
 </ol>
 
-<div class="archify-embed" data-src="archify/flutter/s01-flutter-isolate-worker.html" data-title="Worker isolate sống lâu: trao đổi hai chiều">
+<div class="archify-embed" data-src="archify/flutter/s01-flutter-isolate-worker.html" data-title="Worker isolate sống lâu: cơ sở dữ liệu nền">
   <a class="archify-full" href="archify/flutter/s01-flutter-isolate-worker.html" target="_blank" rel="noopener">Mở toàn màn hình ↗</a>
 </div>
 
-<pre data-lang="dart"><code>// search_index_worker.dart
+<pre data-lang="dart"><code>// simple_database.dart
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 import 'dart:isolate';
+import 'dart:typed_data';
 
-class SearchIndexWorker {
+/// Mỗi entry chiếm đúng 256 byte trong file, như sample.
+const int _entrySize = 256;
+
+/// Phía main isolate: chỉ gửi lệnh và nhận kết quả, không đụng file.
+class SimpleDatabase {
   final SendPort _commands; // cổng gửi lệnh sang worker
   final ReceivePort _responses; // cổng nhận kết quả từ worker
-  final Map&lt;int, Completer&lt;List&lt;String&gt;&gt;&gt; _pending = {};
+  final Map&lt;int, Completer&lt;Object?&gt;&gt; _pending = {};
   int _nextId = 0;
   bool _closed = false;
 
-  SearchIndexWorker._(this._responses, this._commands) {
+  SimpleDatabase._(this._responses, this._commands) {
     _responses.listen(_handleResponse);
   }
 
-  static Future&lt;SearchIndexWorker&gt; spawn(List&lt;String&gt; productNames) async {
-    // (1) Main tạo cổng khởi tạo rồi spawn worker, gửi kèm dữ liệu cần index
+  static Future&lt;SimpleDatabase&gt; open(String path) async {
+    // (1) Main tạo cổng khởi tạo rồi spawn worker, gửi kèm đường dẫn file
     final initPort = RawReceivePort();
     final connection = Completer&lt;(ReceivePort, SendPort)&gt;.sync();
     initPort.handler = (SendPort commandPort) {
@@ -10219,34 +10703,39 @@ class SearchIndexWorker {
       connection.complete((ReceivePort.fromRawReceivePort(initPort), commandPort));
     };
     try {
-      await Isolate.spawn(_workerMain, (initPort.sendPort, productNames),
-          debugName: 'search-index');
+      await Isolate.spawn(_SimpleDatabaseServer.run, (initPort.sendPort, path),
+          debugName: 'simple-database');
     } on Object {
       initPort.close();
       rethrow;
     }
     final (responses, commands) = await connection.future;
-    return SearchIndexWorker._(responses, commands);
+    return SimpleDatabase._(responses, commands);
   }
 
-  Future&lt;List&lt;String&gt;&gt; search(String query) {
-    if (_closed) throw StateError('Worker đã đóng');
-    // (4) Main gắn id cho request, lưu Completer, gửi (id, query)
+  Future&lt;void&gt; addEntry(String value) =&gt; _request(('add', value));
+
+  Future&lt;List&lt;String&gt;&gt; find(String query) async =&gt;
+      (await _request(('find', query))) as List&lt;String&gt;;
+
+  Future&lt;Object?&gt; _request(Object command) {
+    if (_closed) throw StateError('Database đã đóng');
+    // (4) Main gắn id cho request, lưu Completer, gửi (id, lệnh)
     final id = _nextId++;
-    final completer = Completer&lt;List&lt;String&gt;&gt;();
+    final completer = Completer&lt;Object?&gt;();
     _pending[id] = completer;
-    _commands.send((id, query));
+    _commands.send((id, command));
     return completer.future;
   }
 
   void _handleResponse(dynamic message) {
     // (6) Main nhận (id, kết quả), tìm đúng Completer để hoàn thành
-    final (int id, Object result) = message as (int, Object);
+    final (int id, Object? result) = message as (int, Object?);
     final completer = _pending.remove(id)!;
     if (result is RemoteError) {
       completer.completeError(result);
     } else {
-      completer.complete(result as List&lt;String&gt;);
+      completer.complete(result);
     }
     if (_closed &amp;&amp; _pending.isEmpty) _responses.close(); // (8b)
   }
@@ -10258,18 +10747,25 @@ class SearchIndexWorker {
     _commands.send('shutdown');
     if (_pending.isEmpty) _responses.close(); // (8b)
   }
+}
 
-  // ===== Phần dưới chạy trong worker isolate =====
-  static void _workerMain((SendPort, List&lt;String&gt;) args) {
-    final (SendPort mainPort, List&lt;String&gt; names) = args;
+/// Phía worker isolate: giữ đường dẫn file và mọi entry trong bộ nhớ của nó.
+class _SimpleDatabaseServer {
+  final String _path;
+  final List&lt;String&gt; _entries;
+  _SimpleDatabaseServer(this._path, this._entries);
 
-    // (2) Worker dựng index một lần (việc nặng), giữ trong bộ nhớ của nó
-    final index = &lt;String, Set&lt;String&gt;&gt;{};
-    for (final name in names) {
-      for (final word in name.toLowerCase().split(' ')) {
-        index.putIfAbsent(word, () =&gt; {}).add(name);
-      }
-    }
+  static void run((SendPort, String) args) {
+    final (SendPort mainPort, String path) = args;
+
+    // (2) Worker đọc file một lần, nạp mọi entry vào bộ nhớ của nó
+    final file = File(path);
+    final bytes = file.existsSync() ? file.readAsBytesSync() : Uint8List(0);
+    final entries = [
+      for (var i = 0; i + _entrySize &lt;= bytes.length; i += _entrySize)
+        utf8.decode(bytes.sublist(i, i + _entrySize).takeWhile((b) =&gt; b != 0).toList()),
+    ];
+    final server = _SimpleDatabaseServer(path, entries);
 
     // (2) Tạo cổng nhận lệnh riêng và gửi SendPort của nó về main
     final inbox = ReceivePort();
@@ -10280,56 +10776,82 @@ class SearchIndexWorker {
         inbox.close(); // (8a) hết cổng mở, worker tự kết thúc
         return;
       }
-      // (5) Worker tra index rồi gửi (id, kết quả) hoặc (id, RemoteError)
-      final (int id, String query) = message as (int, String);
+      // (5) Worker xử lý lệnh rồi gửi (id, kết quả) hoặc (id, RemoteError)
+      final (int id, Object command) = message as (int, Object);
       try {
-        if (query.trim().isEmpty) throw ArgumentError('Từ khoá rỗng');
-        final hits = index[query.toLowerCase()] ?? const &lt;String&gt;{};
-        mainPort.send((id, hits.toList()..sort()));
+        mainPort.send((id, server._handle(command)));
       } catch (e, s) {
         mainPort.send((id, RemoteError(e.toString(), s.toString())));
       }
     });
   }
+
+  Object? _handle(Object command) {
+    switch (command) {
+      case ('add', String value):
+        final bytes = utf8.encode(value);
+        if (bytes.length &gt; _entrySize) {
+          throw ArgumentError('Entry dài \${bytes.length} byte, tối đa $_entrySize');
+        }
+        File(_path).writeAsBytesSync(
+            [...bytes, ...List.filled(_entrySize - bytes.length, 0)],
+            mode: FileMode.append);
+        _entries.add(value);
+        return null;
+      case ('find', String query):
+        return [for (final entry in _entries) if (entry.contains(query)) entry];
+      default:
+        throw ArgumentError('Lệnh không hỗ trợ: $command');
+    }
+  }
 }
 
 Future&lt;void&gt; main() async {
-  final names = [
-    'Áo thun cotton trắng',
-    'Áo khoác gió',
-    'Quần jean xanh',
-    'Giày chạy bộ trắng',
-    for (var i = 0; i &lt; 100000; i++) 'Mã hàng $i',
-  ];
+  // Dữ liệu ghi từ các lần mở app trước: 100.000 entry dấu thời gian
+  final path = '\${Directory.systemTemp.path}/database.db';
+  final seed = BytesBuilder();
+  for (var i = 0; i &lt; 100000; i++) {
+    final entry = utf8.encode(
+        DateTime.utc(2026, 9, 1).add(Duration(minutes: i)).toIso8601String());
+    seed..add(entry)..add(List.filled(_entrySize - entry.length, 0));
+  }
+  File(path).writeAsBytesSync(seed.takeBytes());
 
   final watch = Stopwatch()..start();
-  final worker = await SearchIndexWorker.spawn(names);
-  print('Worker sẵn sàng sau \${watch.elapsedMilliseconds} ms');
+  final database = await SimpleDatabase.open(path);
+  print('Database sẵn sàng sau \${watch.elapsedMilliseconds} ms');
 
   // Hai request gửi gần như cùng lúc, kết quả về đúng chỗ nhờ id
-  final results = await Future.wait([worker.search('trắng'), worker.search('áo')]);
-  print('trắng -&gt; \${results[0]}');
-  print('áo    -&gt; \${results[1]}');
+  final [found as List&lt;String&gt;, _] = await Future.wait([
+    database.find('2026-10-01T09:0'),
+    database.addEntry('2026-11-21T10:15:00.000Z ghi chú mới'),
+  ]);
+  print('find("2026-10-01T09:0") -&gt; \${found.length} entry, đầu tiên \${found.first}');
+  print('find("ghi chú")          -&gt; \${await database.find('ghi chú')}');
 
   try {
-    await worker.search('  ');
+    await database.addEntry('x' * 300);
   } on RemoteError catch (e) {
     print('Lỗi từ worker: $e');
   }
 
-  worker.close();
+  database.close();
   print('Đã gửi shutdown, chương trình kết thúc khi mọi port đã đóng');
 }</code></pre>
 
-<p><strong>Kết quả</strong> (<code>dart run search_index_worker.dart</code>; số ms thay đổi theo lần chạy):</p>
+<p>Chuyển thể từ flutter/samples <code>background_isolate_channels/lib/simple_database.dart</code>: giữ bài toán, tên <code>SimpleDatabase</code>/<code>_SimpleDatabaseServer</code>, bản ghi 256 byte và hai lệnh add/find; phần plugin (<code>RootIsolateToken</code>) để ở mục 7. Những chỗ bài này đổi so với sample: worker giữ entry trong bộ nhớ thay vì đọc lại file mỗi lần tìm; message là record <code>(id, lệnh)</code> và kết quả được ghép theo <code>id</code> theo ví dụ "robust ports" của dart.dev, thay cho class <code>_Command</code>/<code>_Codes</code> của sample; <code>find</code> trả <code>Future&lt;List&lt;String&gt;&gt;</code> thay vì <code>Stream&lt;String&gt;</code> (sample gửi từng entry khớp bằng lệnh <code>result</code> rồi kết thúc bằng <code>done</code>); entry dài quá 256 byte bị từ chối bằng <code>RemoteError</code> để minh hoạ báo lỗi từng yêu cầu, còn sample cắt bớt cho vừa 256 byte; lệnh <code>'shutdown'</code> cũng là phần bài thêm.</p>
 
-<pre data-lang="text"><code>Worker sẵn sàng sau 52 ms
-trắng -&gt; [Giày chạy bộ trắng, Áo thun cotton trắng]
-áo    -&gt; [Áo khoác gió, Áo thun cotton trắng]
-Lỗi từ worker: Invalid argument(s): Từ khoá rỗng
+<p><strong>Kết quả</strong> (<code>dart run simple_database.dart</code>, Apple M5, Dart 3.12; số ms thay đổi theo lần chạy):</p>
+
+<pre data-lang="text"><code>Database sẵn sàng sau 35 ms
+find("2026-10-01T09:0") -&gt; 10 entry, đầu tiên 2026-10-01T09:00:00.000Z
+find("ghi chú")          -&gt; [2026-11-21T10:15:00.000Z ghi chú mới]
+Lỗi từ worker: Invalid argument(s): Entry dài 300 byte, tối đa 256
 Đã gửi shutdown, chương trình kết thúc khi mọi port đã đóng</code></pre>
 
-<p>Process thoát ngay sau dòng cuối. Đó là cách kiểm chứng bước (8b): quên đóng <code>_responses</code> thì chương trình treo ở đó, vì port của main isolate còn mở. Quên đóng <code>inbox</code> thì process vẫn thoát, vì chương trình Dart kết thúc khi main isolate kết thúc và isolate con bị dừng theo; lỗi đó chỉ lộ ra khi main sống lâu (như app Flutter): worker không bao giờ tự kết thúc và chiếm bộ nhớ. Thứ tự sắp xếp đặt "Giày" trước "Áo" vì <code>sort()</code> so sánh theo code unit Unicode, không theo bảng chữ cái tiếng Việt.</p>
+<p>Process thoát ngay sau dòng cuối. Đó là cách kiểm chứng bước (8b): quên đóng <code>_responses</code> thì chương trình treo ở đó, vì port của main isolate còn mở. Quên đóng <code>inbox</code> thì process vẫn thoát, vì chương trình Dart kết thúc khi main isolate kết thúc và isolate con bị dừng theo; lỗi đó chỉ lộ ra khi main sống lâu (như app Flutter): worker không bao giờ tự kết thúc và chiếm bộ nhớ.</p>
+
+<p>Sample gốc ghép kết quả theo cách khác: main giữ một <code>Queue</code> các <code>Completer</code> và lấy ra theo thứ tự, vì worker xử lý lệnh tuần tự nên kết quả về đúng thứ tự gửi. Cách đó gọn nhưng phụ thuộc vào thứ tự; <code>id</code> vẫn đúng khi worker trả lời không theo thứ tự (ví dụ một lệnh phải <code>await</code> lâu hơn lệnh sau nó). Sample cũng dừng worker bằng <code>Isolate.kill()</code> trong <code>dispose</code> của màn hình thay vì gửi <code>'shutdown'</code>: với mặc định <code>priority: Isolate.beforeNextEvent</code>, worker dừng trước event kế tiếp, bỏ qua mọi lệnh còn trong hàng đợi, nên <code>Future</code> của các lệnh đó không bao giờ hoàn thành. Điều này chấp nhận được khi màn hình đã bị huỷ; còn khi code khác vẫn có thể đang <code>await</code> kết quả thì <code>'shutdown'</code> như trên an toàn hơn.</p>
 
 <p>Viết tay worker như trên giúp hiểu cơ chế. Trong dự án thật, tài liệu Flutter gợi ý các package như <code>worker_manager</code> hoặc <code>isolate_agents</code> khi cần quản lý nhiều worker; chúng xây trên đúng các API vừa học.</p>
 
@@ -10567,17 +11089,18 @@ Attempt to materialize object that was transferred already.</code></pre>
   <li>Không dùng được <code>rootBundle</code> để đọc asset, và không làm được bất kỳ việc gì liên quan tới widget hay UI trong isolate khác. Toàn bộ UI gắn với main isolate.</li>
 </ul>
 
-<h4>Ví dụ: xuất CSV đơn hàng, đọc cấu hình từ SharedPreferences trong worker</h4>
+<h4>Ví dụ: database nền đọc cờ isDebug từ SharedPreferences</h4>
 
-<p><strong>Bài toán:</strong> dựng file CSV hàng chục nghìn đơn hàng là việc nặng; ký tự phân cách do người dùng chọn và được lưu trong <code>shared_preferences</code> (một plugin, học ở 6.1.1 SharedPreferences and Secure Storage (chưa có bài)). Worker cần đọc cấu hình đó.</p>
+<p><strong>Bài toán:</strong> đây là phần còn lại của sample <code>background_isolate_channels</code>, phần đặt tên cho sample. Trước khi mở <code>SimpleDatabase</code>, màn hình chính ghi cờ <code>isDebug</code> bằng <code>SharedPreferencesAsync</code> (plugin <code>shared_preferences</code>, học ở 6.1.1 SharedPreferences and Secure Storage (chưa có bài)), với chú thích rằng giá trị này sẽ được đọc trong isolate của database. Code worker của sample dừng ở bước đăng ký <code>ensureInitialized</code>; bài này thêm bước đọc cờ (dùng để quyết định có ghi log chi tiết hay không), tức là worker phải gọi được plugin.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li>Main lấy <code>RootIsolateToken.instance!</code>; token gửi được qua port.</li>
-  <li>Closure của <code>Isolate.run</code> bắt token và danh sách đơn; trong worker gọi <code>ensureInitialized(token)</code> trước tiên.</li>
-  <li>Worker gọi plugin <code>SharedPreferences</code> để đọc ký tự phân cách.</li>
-  <li>Worker dựng chuỗi CSV và trả về main.</li>
+  <li>Main spawn worker kèm <code>SendPort</code> của main; worker tạo <code>ReceivePort</code> và gửi lệnh <code>init</code> chứa <code>SendPort</code> của nó về.</li>
+  <li>Main lấy <code>RootIsolateToken.instance!</code> và gửi lệnh <code>init</code> chứa đường dẫn file cùng token sang worker; token gửi được qua port.</li>
+  <li>Worker gọi <code>BackgroundIsolateBinaryMessenger.ensureInitialized(token)</code> trước mọi lời gọi plugin.</li>
+  <li>Worker gọi plugin để đọc <code>isDebug</code>; message đi qua platform channel tới code native và phản hồi về event loop của worker.</li>
+  <li>Worker gửi <code>ack</code>; main hoàn thành <code>Future</code> của <code>open()</code>.</li>
 </ol>
 
 <div class="mermaid">
@@ -10585,44 +11108,106 @@ sequenceDiagram
     participant Main as Main isolate
     participant W as Worker isolate
     participant Native as Platform Kotlin hoặc Swift
-    Main-&gt;&gt;Main: (1) RootIsolateToken.instance
-    Main-&gt;&gt;W: (2) Isolate.run với token và orders
-    W-&gt;&gt;W: (2) ensureInitialized(token)
-    W-&gt;&gt;Native: (3) SharedPreferences.getInstance
-    Native--&gt;&gt;W: (3) giá trị csv_separator
-    W--&gt;&gt;Main: (4) chuỗi CSV
+    Main-&gt;&gt;W: (1) Isolate.spawn(_run, receivePort.sendPort)
+    W--&gt;&gt;Main: (1) init với SendPort của worker
+    Main-&gt;&gt;Main: (2) RootIsolateToken.instance
+    Main-&gt;&gt;W: (2) init với path và token
+    W-&gt;&gt;W: (3) ensureInitialized(token)
+    W-&gt;&gt;Native: (4) SharedPreferencesAsync getBool isDebug
+    Native--&gt;&gt;W: (4) true
+    W--&gt;&gt;Main: (5) ack
+    Main-&gt;&gt;Main: (5) open() hoàn thành
 </div>
 
-<pre data-lang="dart"><code>// order_export.dart (code Flutter, cần package shared_preferences)
+<pre data-lang="dart"><code>// simple_database.dart (code Flutter, cần package shared_preferences)
+import 'dart:async';
+import 'dart:collection';
 import 'dart:isolate';
 
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class OrderRow {
-  final String id;
-  final int totalVnd;
-  const OrderRow(this.id, this.totalVnd);
+enum _Codes { init, add, query, ack, result, done }
+
+class _Command {
+  const _Command(this.code, {this.arg0, this.arg1});
+  final _Codes code;
+  final Object? arg0;
+  final Object? arg1;
 }
 
-Future&lt;String&gt; exportOrdersCsv(List&lt;OrderRow&gt; orders) {
-  final token = RootIsolateToken.instance!; // (1) chỉ có giá trị ở main isolate
-  return _buildCsvInBackground(token, orders);
+class SimpleDatabase {
+  SimpleDatabase._(this._isolate, this._path);
+
+  final Isolate _isolate;
+  final String _path;
+  late final SendPort _sendPort;
+  final Queue&lt;Completer&lt;void&gt;&gt; _completers = Queue&lt;Completer&lt;void&gt;&gt;();
+
+  static Future&lt;SimpleDatabase&gt; open(String path) async {
+    final receivePort = ReceivePort();
+    // (1) Spawn worker, gửi kèm SendPort của main
+    final isolate = await Isolate.spawn(_SimpleDatabaseServer._run, receivePort.sendPort);
+    final result = SimpleDatabase._(isolate, path);
+    final completer = Completer&lt;void&gt;();
+    result._completers.addFirst(completer);
+    receivePort.listen((message) =&gt; result._handleCommand(message as _Command));
+    await completer.future; // (5) chờ ack của bước khởi tạo
+    return result;
+  }
+
+  void _handleCommand(_Command command) {
+    switch (command.code) {
+      case _Codes.init:
+        _sendPort = command.arg0 as SendPort; // (1) nhận SendPort của worker
+        // (2) Token chỉ lấy được ở root isolate; gửi sang worker qua port
+        final rootIsolateToken = RootIsolateToken.instance!;
+        _sendPort.send(_Command(_Codes.init, arg0: _path, arg1: rootIsolateToken));
+      case _Codes.ack:
+        _completers.removeLast().complete(); // (5)
+      default:
+        break; // result, done: xử lý kết quả find, lược bỏ
+    }
+  }
+
+  void stop() =&gt; _isolate.kill();
 }
 
-// Hàm top-level: closure chỉ bắt token và orders
-Future&lt;String&gt; _buildCsvInBackground(RootIsolateToken token, List&lt;OrderRow&gt; orders) =&gt;
-    Isolate.run(() async {
-      BackgroundIsolateBinaryMessenger.ensureInitialized(token); // (2)
-      final prefs = await SharedPreferences.getInstance(); // (3) gọi plugin
-      final separator = prefs.getString('csv_separator') ?? ',';
-      return [
-        'id\${separator}total', // (4) dựng CSV
-        for (final order in orders) '\${order.id}$separator\${order.totalVnd}',
-      ].join('\\n');
-    });</code></pre>
+class _SimpleDatabaseServer {
+  _SimpleDatabaseServer(this._sendPort);
 
-<p><strong>Kết quả:</strong> gọi <code>exportOrdersCsv</code> trên Android hoặc iOS trả về chuỗi CSV dùng đúng ký tự phân cách đã lưu. Bỏ dòng (2) thì lời gọi plugin ở (3) ném <code>StateError</code> báo <code>BackgroundIsolateBinaryMessenger.instance</code> chưa hợp lệ. Đây là code Flutter (không chạy bằng <code>dart run</code>), viết theo mẫu trong tài liệu "Concurrency and isolates" của Flutter.</p>
+  final SendPort _sendPort;
+  late final String _path;
+  bool _isDebug = false; // bài thêm: add/query có thể dựa vào cờ này để debugPrint (sample luôn in)
+
+  static void _run(SendPort sendPort) {
+    final receivePort = ReceivePort();
+    sendPort.send(_Command(_Codes.init, arg0: receivePort.sendPort)); // (1)
+    final server = _SimpleDatabaseServer(sendPort);
+    receivePort.listen((message) async {
+      await server._handleCommand(message as _Command);
+    });
+  }
+
+  Future&lt;void&gt; _handleCommand(_Command command) async {
+    switch (command.code) {
+      case _Codes.init:
+        _path = command.arg0 as String;
+        final rootIsolateToken = command.arg1 as RootIsolateToken;
+        // (3) Đăng ký worker với root isolate, trước mọi lời gọi plugin
+        BackgroundIsolateBinaryMessenger.ensureInitialized(rootIsolateToken);
+        // (4) Gọi plugin từ worker: đọc cờ mà main isolate đã ghi
+        _isDebug = await SharedPreferencesAsync().getBool('isDebug') ?? false;
+        _sendPort.send(const _Command(_Codes.ack)); // (5)
+      default:
+        break; // add, query: đọc/ghi file như sample, lược bỏ
+    }
+  }
+}</code></pre>
+
+<p>Chuyển thể từ flutter/samples <code>background_isolate_channels/lib/simple_database.dart</code> (giao thức <code>_Command</code>/<code>_Codes</code> và bước <code>init</code> giữ nguyên; các lệnh <code>add</code>/<code>query</code> lược bỏ) và <code>background_isolate_channels/lib/main.dart</code> (ghi <code>isDebug</code> trước khi gọi <code>SimpleDatabase.open</code>). Bản sample hiện tại chỉ gọi <code>ensureInitialized</code> trong worker, chưa có dòng đọc plugin; dòng (4) lấy theo ví dụ <code>isolate_binary_messenger.dart</code> của trang "Concurrency and isolates". Ví dụ đó dùng API cũ <code>SharedPreferences.getInstance()</code>; ở đây dùng <code>SharedPreferencesAsync</code> vì sample ghi cờ bằng API này. Trên Android, README của <code>shared_preferences</code> cho biết <code>SharedPreferencesAsync</code> mặc định lưu bằng DataStore và cung cấp tiện ích migrate dữ liệu từ API cũ; API cũ <code>SharedPreferences</code> vẫn lưu bằng Android SharedPreferences, nên đọc bằng API cũ không thấy giá trị ghi bằng API mới. README cũng lưu ý API có cache (<code>SharedPreferences</code>, <code>SharedPreferencesWithCache</code>) giữ cache riêng cho từng isolate, nên giá trị main ghi sau khi worker đã đọc sẽ không tự cập nhật trong worker; <code>SharedPreferencesAsync</code> không có cache nên luôn đọc giá trị mới nhất.</p>
+
+<p><strong>Kết quả:</strong> chạy trên Android hoặc iOS, <code>open()</code> chỉ hoàn thành sau khi worker đọc được <code>isDebug</code> (ở đây là <code>true</code>). Bỏ dòng (3) thì lời gọi plugin ở (4) ném <code>StateError</code> báo <code>BackgroundIsolateBinaryMessenger.instance</code> chưa hợp lệ. Đây là code Flutter (không chạy bằng <code>dart run</code>); token ở đây đi qua <code>SendPort</code>, còn với <code>Isolate.run</code> thì closure bắt token cũng được, vì <code>RootIsolateToken</code> gửi được qua port theo cả hai cách.</p>
 
 <h3>8. Isolate trên web</h3>
 
@@ -10651,7 +11236,7 @@ Future&lt;String&gt; _buildCsvInBackground(RootIsolateToken token, List&lt;Order
 
 <h3>Repository chỉ chuyển sang isolate khi response đủ lớn</h3>
 
-<p>Đây là bài toán gặp nhiều nhất: lớp data nhận JSON từ API và cần parse thành model. Phần lớn response nhỏ, parse trực tiếp rẻ hơn tạo isolate; chỉ số ít response lớn (danh mục đầy đủ, lịch sử giao dịch) mới đáng chuyển đi.</p>
+<p>Đây là bài toán gặp nhiều nhất: lớp data nhận JSON từ API và cần parse thành model. Phần lớn response nhỏ, parse trực tiếp rẻ hơn tạo isolate; chỉ số ít response lớn (toàn bộ thư viện ảnh, lịch sử tin nhắn nhiều năm) mới đáng chuyển đi. Cookbook "Parse JSON in the background" luôn gọi <code>compute</code>; repository dưới đây thêm một ngưỡng để response nhỏ khỏi trả chi phí isolate.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
@@ -10659,85 +11244,94 @@ Future&lt;String&gt; _buildCsvInBackground(RootIsolateToken token, List&lt;Order
   <li>Repository <code>await</code> lớp network. Đây là chờ I/O, async là đủ, không cần isolate.</li>
   <li>Nếu body nhỏ hơn ngưỡng, parse ngay trên main isolate.</li>
   <li>Nếu body lớn, gọi một hàm <code>static</code> nhận <code>body</code> qua tham số rồi <code>Isolate.run</code>, để closure không bắt <code>this</code>.</li>
-  <li>Danh sách <code>Product</code> về main qua <code>Isolate.exit</code>, không copy lại.</li>
+  <li>Danh sách <code>Photo</code> về main qua <code>Isolate.exit</code>, không copy lại.</li>
 </ol>
 
 <div class="mermaid">
 flowchart TD
-    A["(1) await _get('/products')"] --&gt; B{"body.length nhỏ hơn ngưỡng?"}
-    B -- "có" --&gt; C["(2) parseProducts(body) trên main isolate"]
+    A["(1) await _get(path)"] --&gt; B{"body.length nhỏ hơn ngưỡng?"}
+    B -- "có" --&gt; C["(2) parsePhotos(body) trên main isolate"]
     B -- "không" --&gt; D["(3) _parseInBackground(body) gọi Isolate.run"]
-    D --&gt; E["(4) List Product về main qua Isolate.exit"]
+    D --&gt; E["(4) List Photo về main qua Isolate.exit"]
     C --&gt; F["Trả kết quả cho UI"]
     E --&gt; F
 </div>
 
-<pre data-lang="dart"><code>// product_repository.dart
+<pre data-lang="dart"><code>// photo_repository.dart
 import 'dart:convert';
 import 'dart:isolate';
 
-class Product {
+class Photo {
   final int id;
-  final String name;
-  final int priceVnd;
-  const Product(this.id, this.name, this.priceVnd);
+  final String title;
+  final String thumbnailUrl;
+  const Photo(this.id, this.title, this.thumbnailUrl);
 
-  factory Product.fromJson(Map&lt;String, dynamic&gt; json) =&gt;
-      Product(json['id'] as int, json['name'] as String, json['price'] as int);
+  factory Photo.fromJson(Map&lt;String, Object?&gt; json) =&gt; Photo(
+      json['id'] as int, json['title'] as String, json['thumbnailUrl'] as String);
 }
 
-// Hàm top-level thuần: input là String, output là List&lt;Product&gt;
-List&lt;Product&gt; parseProducts(String body) =&gt; [
-      for (final item in jsonDecode(body) as List&lt;dynamic&gt;)
-        Product.fromJson(item as Map&lt;String, dynamic&gt;),
+// Hàm top-level thuần: input là String, output là List&lt;Photo&gt;
+List&lt;Photo&gt; parsePhotos(String responseBody) =&gt; [
+      for (final item in jsonDecode(responseBody) as List&lt;Object?&gt;)
+        Photo.fromJson(item as Map&lt;String, Object?&gt;),
     ];
 
-class ProductRepository {
+class PhotoRepository {
   // Ngưỡng tính theo số ký tự của body, chọn bằng cách đo trên thiết bị yếu nhất app hỗ trợ
   static const offloadThreshold = 256 * 1024;
 
   final Future&lt;String&gt; Function(String path) _get; // lớp network (giả lập)
-  ProductRepository(this._get);
+  PhotoRepository(this._get);
 
-  Future&lt;List&lt;Product&gt;&gt; fetchCatalog() async {
-    final body = await _get('/products'); // (1) chờ I/O: async là đủ
+  // Một album thường vài chục ảnh; cả thư viện có thể hàng chục nghìn ảnh
+  Future&lt;List&lt;Photo&gt;&gt; fetchPhotos({int? albumId}) async {
+    final path = albumId == null ? '/photos' : '/albums/$albumId/photos';
+    final body = await _get(path); // (1) chờ I/O: async là đủ
 
     if (body.length &lt; offloadThreshold) {
-      return parseProducts(body); // (2) body nhỏ: parse ngay trên main isolate
+      return parsePhotos(body); // (2) body nhỏ: parse ngay trên main isolate
     }
     return _parseInBackground(body); // (3) body lớn: chuyển sang isolate khác
   }
 
   // (3) Hàm static: closure chỉ bắt \`body\`, không bắt \`this\`
-  static Future&lt;List&lt;Product&gt;&gt; _parseInBackground(String body) =&gt;
-      Isolate.run(() =&gt; parseProducts(body), debugName: 'parse-products');
+  static Future&lt;List&lt;Photo&gt;&gt; _parseInBackground(String body) =&gt;
+      Isolate.run(() =&gt; parsePhotos(body), debugName: 'parse-photos');
   // (4) Kết quả về main qua Isolate.exit, không copy lại danh sách
 }
 
 String fakeBody(int count) =&gt; jsonEncode([
-      for (var i = 0; i &lt; count; i++) {'id': i, 'name': 'Sản phẩm $i', 'price': 10000 + i}
+      for (var i = 1; i &lt;= count; i++)
+        {
+          'id': i,
+          'title': 'Ảnh số $i',
+          'thumbnailUrl': 'https://via.placeholder.com/150/\${i.toRadixString(16)}',
+        }
     ]);
 
 Future&lt;void&gt; main() async {
-  for (final count in [100, 50000]) {
+  for (final (albumId, count) in [(1, 50), (null, 30000)]) {
     final body = fakeBody(count);
-    final repo = ProductRepository((_) async =&gt; body);
+    final repo = PhotoRepository((_) async =&gt; body);
     final watch = Stopwatch()..start();
-    final products = await repo.fetchCatalog();
-    final route = body.length &lt; ProductRepository.offloadThreshold
+    final photos = await repo.fetchPhotos(albumId: albumId);
+    final route = body.length &lt; PhotoRepository.offloadThreshold
         ? 'main isolate'
         : 'Isolate.run';
-    print('\${(body.length / 1024).round()} KB -&gt; \${products.length} sản phẩm '
+    print('\${(body.length / 1024).round()} KB -&gt; \${photos.length} ảnh '
         'qua $route (\${watch.elapsedMilliseconds} ms)');
   }
 }</code></pre>
 
-<p><strong>Kết quả</strong> (<code>dart run product_repository.dart</code>; số ms thay đổi theo lần chạy):</p>
+<p>Chuyển thể từ cookbook "Parse JSON in the background": <code>Photo</code> rút gọn còn ba field, đường dẫn <code>/photos</code> và <code>/albums/{id}/photos</code> theo API JSONPlaceholder mà cookbook gọi.</p>
 
-<pre data-lang="text"><code>4 KB -&gt; 100 sản phẩm qua main isolate (3 ms)
-2469 KB -&gt; 50000 sản phẩm qua Isolate.run (28 ms)</code></pre>
+<p><strong>Kết quả</strong> (<code>dart run photo_repository.dart</code>, Apple M5, Dart 3.12; số ms thay đổi theo lần chạy):</p>
 
-<p><code>body</code> là <code>String</code>, bất biến, nên việc closure bắt <code>body</code> không copy chuỗi 2,4 MB: worker nhận tham chiếu. App Flutter có build web thì thay dòng (3) bằng <code>compute(parseProducts, body)</code>. Khi model được sinh bằng <code>json_serializable</code> (5.1.2 JSON Serialization and Codegen (chưa có bài)), cách chuyển sang isolate vẫn y hệt: hàm <code>fromJson</code> sinh ra là hàm thường, gọi được trong worker.</p>
+<pre data-lang="text"><code>4 KB -&gt; 50 ảnh qua main isolate (2 ms)
+2611 KB -&gt; 30000 ảnh qua Isolate.run (25 ms)</code></pre>
+
+<p><code>body</code> là <code>String</code>, bất biến, nên việc closure bắt <code>body</code> không copy chuỗi 2,6 MB: worker nhận tham chiếu. App Flutter có build web thì thay dòng (3) bằng <code>compute(parsePhotos, body)</code>. Khi model được sinh bằng <code>json_serializable</code> (5.1.2 JSON Serialization and Codegen (chưa có bài)), cách chuyển sang isolate vẫn y hệt: hàm <code>fromJson</code> sinh ra là hàm thường, gọi được trong worker.</p>
 
 <h3>Các bài toán khác</h3>
 
@@ -10786,59 +11380,59 @@ flowchart TD
 
 <h3>1. Closure bắt <code>this</code> kéo theo object không gửi được</h3>
 
-<pre data-lang="dart"><code>// product_search_controller.dart
+<pre data-lang="dart"><code>// photo_search_controller.dart
 import 'dart:async';
 import 'dart:isolate';
 
-List&lt;String&gt; filterByKeyword(List&lt;String&gt; names, String keyword) =&gt;
-    names.where((n) =&gt; n.toLowerCase().contains(keyword)).toList();
+List&lt;String&gt; filterByKeyword(List&lt;String&gt; titles, String keyword) =&gt;
+    titles.where((t) =&gt; t.toLowerCase().contains(keyword)).toList();
 
-class ProductSearchController {
-  final List&lt;String&gt; _names;
+class PhotoSearchController {
+  final List&lt;String&gt; _titles;
   Timer? _debounce; // Timer giữ tài nguyên của event loop: không gửi được
-  ProductSearchController(this._names);
+  PhotoSearchController(this._titles);
 
   void onQueryChanged(String query) {
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 300), () =&gt; search(query));
   }
 
-  // SAI: closure đọc field \`_names\` nên bắt luôn \`this\` (kèm \`_debounce\`)
+  // SAI: closure đọc field \`_titles\` nên bắt luôn \`this\` (kèm \`_debounce\`)
   Future&lt;List&lt;String&gt;&gt; search(String query) =&gt;
-      Isolate.run(() =&gt; filterByKeyword(_names, query.toLowerCase()));
+      Isolate.run(() =&gt; filterByKeyword(_titles, query.toLowerCase()));
 
   // ĐÚNG: hàm static nhận đủ dữ liệu qua tham số
   Future&lt;List&lt;String&gt;&gt; searchFixed(String query) =&gt;
-      _filterInBackground(_names, query.toLowerCase());
+      _filterInBackground(_titles, query.toLowerCase());
 
-  static Future&lt;List&lt;String&gt;&gt; _filterInBackground(List&lt;String&gt; names, String keyword) =&gt;
-      Isolate.run(() =&gt; filterByKeyword(names, keyword));
+  static Future&lt;List&lt;String&gt;&gt; _filterInBackground(List&lt;String&gt; titles, String keyword) =&gt;
+      Isolate.run(() =&gt; filterByKeyword(titles, keyword));
 }</code></pre>
 
 <p><strong>Lỗi lộ ra thế nào:</strong> <code>dart analyze</code> không báo gì; lúc chạy, sau khi <code>onQueryChanged</code> đã tạo <code>Timer</code>, lời gọi <code>search</code> ném <code>ArgumentError</code> (đường dẫn file rút gọn):</p>
 
 <pre data-lang="text"><code>Illegal argument in isolate message: object is unsendable - Library:'dart:isolate' Class: _Timer@1026248 (see restrictions listed at \`SendPort.send()\` documentation for more information)
- &lt;- _debounce in Instance of 'ProductSearchController' (from file:///.../product_search_controller.dart)
- &lt;- field this in ProductSearchController.search.&lt;anonymous closure&gt; (from file:///.../product_search_controller.dart)</code></pre>
+ &lt;- _debounce in Instance of 'PhotoSearchController' (from file:///.../photo_search_controller.dart)
+ &lt;- field this in PhotoSearchController.search.&lt;anonymous closure&gt; (from file:///.../photo_search_controller.dart)</code></pre>
 
-<p>Đọc từ dưới lên: closure bắt <code>this</code>, <code>this</code> có field <code>_debounce</code>, <code>_debounce</code> là <code>Timer</code> không gửi được. <strong>Cách sửa:</strong> <code>searchFixed</code> chuyển dữ liệu qua tham số của một hàm static, nên closure chỉ bắt <code>names</code> và <code>keyword</code>. Ngay cả khi <code>this</code> gửi được, bắt <code>this</code> vẫn có thể copy cả một object lớn mỗi lần gọi.</p>
+<p>Đọc từ dưới lên: closure bắt <code>this</code>, <code>this</code> có field <code>_debounce</code>, <code>_debounce</code> là <code>Timer</code> không gửi được. <strong>Cách sửa:</strong> <code>searchFixed</code> chuyển dữ liệu qua tham số của một hàm static, nên closure chỉ bắt <code>titles</code> và <code>keyword</code>. Ngay cả khi <code>this</code> gửi được, bắt <code>this</code> vẫn có thể copy cả một object lớn mỗi lần gọi.</p>
 
 <h3>2. Worker chết, main chờ mãi, process không thoát</h3>
 
-<pre data-lang="dart"><code>// report_worker.dart (SAI)
+<pre data-lang="dart"><code>// entry_count_worker.dart (SAI)
 import 'dart:io';
 import 'dart:isolate';
 
-void reportWorker(SendPort port) {
-  final rows = File('/khong-ton-tai/orders.csv').readAsLinesSync(); // ném lỗi
-  port.send(rows.length);
+void entryCountWorker(SendPort port) {
+  final bytes = File('/khong-ton-tai/database.db').readAsBytesSync(); // ném lỗi
+  port.send(bytes.length ~/ 256);
 }
 
 Future&lt;void&gt; main() async {
   final port = ReceivePort();
-  await Isolate.spawn(reportWorker, port.sendPort); // không có onError/onExit
+  await Isolate.spawn(entryCountWorker, port.sendPort); // không có onError/onExit
   final count = await port.first; // chờ một message không bao giờ tới
-  print('Số dòng: $count');
+  print('Số entry: $count');
 }</code></pre>
 
 <p><strong>Lỗi lộ ra thế nào:</strong> worker in <code>Unhandled exception: PathNotFoundException: Cannot open file...</code> ra stderr rồi chết. Main không nhận được gì nên <code>await port.first</code> treo mãi. Khi chạy thử với <code>port.first.timeout(const Duration(seconds: 2))</code>, main in được thông báo hết giờ nhưng process <strong>vẫn không thoát</strong>, vì <code>port</code> vẫn mở. Trong app Flutter, triệu chứng là một spinner quay mãi.</p>
@@ -10847,11 +11441,11 @@ Future&lt;void&gt; main() async {
 
 <h3>3. Tưởng object đã gửi là object dùng chung</h3>
 
-<p>Worker <code>add</code> vào một <code>List</code> nhận được, hay sửa biến top-level, không ảnh hưởng gì tới main isolate (ví dụ tỉ giá ở mục 1). <strong>Cách sửa:</strong> coi message là dữ liệu một chiều; worker gửi kết quả về và main tự cập nhật state của nó.</p>
+<p>Worker <code>add</code> vào một <code>List</code> nhận được, hay sửa biến top-level, không ảnh hưởng gì tới main isolate (ví dụ cờ cấu hình ở mục 1). <strong>Cách sửa:</strong> coi message là dữ liệu một chiều; worker gửi kết quả về và main tự cập nhật state của nó.</p>
 
 <h3>4. Gửi đi gửi lại dữ liệu lớn</h3>
 
-<p>Gọi <code>Isolate.run(() =&gt; search(allProducts, query))</code> mỗi lần người dùng gõ phím nghĩa là copy toàn bộ <code>allProducts</code> mỗi lần. <strong>Cách sửa:</strong> dữ liệu lớn và cố định thì gửi một lần vào worker sống lâu (mục 5); dữ liệu nằm trên đĩa thì gửi đường dẫn và để worker tự đọc (mục 4); dữ liệu nhị phân thì giữ ở dạng <code>Uint8List</code>.</p>
+<p>Gọi <code>Isolate.run(() =&gt; search(allEntries, query))</code> mỗi lần người dùng gõ phím nghĩa là copy toàn bộ <code>allEntries</code> mỗi lần. <strong>Cách sửa:</strong> dữ liệu lớn và cố định thì gửi một lần vào worker sống lâu (mục 5); dữ liệu nằm trên đĩa thì gửi đường dẫn và để worker tự đọc (mục 4); dữ liệu nhị phân thì giữ ở dạng <code>Uint8List</code>.</p>
 
 <h3>5. Đưa I/O hoặc việc nhỏ vào isolate "cho chắc"</h3>
 
@@ -10906,7 +11500,10 @@ Future&lt;void&gt; main() async {
   <li><a href="https://dart.dev/blog/better-isolate-management-with-isolate-run" target="_blank" rel="noopener">Better isolate management with Isolate.run()</a> - Dart blog</li>
   <li><a href="https://api.dart.dev/dart-isolate/Isolate/run.html" target="_blank" rel="noopener">Isolate.run</a>, <a href="https://api.dart.dev/dart-isolate/Isolate/exit.html" target="_blank" rel="noopener">Isolate.exit</a>, <a href="https://api.dart.dev/dart-isolate/SendPort/send.html" target="_blank" rel="noopener">SendPort.send</a>, <a href="https://api.dart.dev/dart-isolate/TransferableTypedData-class.html" target="_blank" rel="noopener">TransferableTypedData</a> - api.dart.dev</li>
   <li><a href="https://github.com/dart-lang/sdk/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Dart SDK CHANGELOG</a> - các mục <code>dart:isolate</code> của 2.0, 2.4, 2.12, 2.15, 2.19</li>
-  <li><a href="https://docs.flutter.dev/perf/isolates" target="_blank" rel="noopener">Concurrency and isolates</a> - docs.flutter.dev</li>
+  <li><a href="https://docs.flutter.dev/perf/isolates" target="_blank" rel="noopener">Concurrency and isolates</a> - docs.flutter.dev; ví dụ plugin trong background isolate: <a href="https://github.com/flutter/website/blob/main/examples/perf/concurrency/isolates/lib/isolate_binary_messenger.dart" target="_blank" rel="noopener">isolate_binary_messenger.dart</a></li>
+  <li><a href="https://docs.flutter.dev/cookbook/networking/background-parsing" target="_blank" rel="noopener">Parse JSON in the background</a> - docs.flutter.dev cookbook; code: <a href="https://github.com/flutter/website/blob/main/examples/cookbook/networking/background_parsing/lib/main.dart" target="_blank" rel="noopener">background_parsing/lib/main.dart</a> (ví dụ mục 2, 3 và "Ví dụ thực tế")</li>
+  <li><a href="https://github.com/flutter/samples/blob/main/background_isolate_channels/lib/simple_database.dart" target="_blank" rel="noopener">background_isolate_channels/lib/simple_database.dart</a> và <a href="https://github.com/flutter/samples/blob/main/background_isolate_channels/lib/main.dart" target="_blank" rel="noopener">background_isolate_channels/lib/main.dart</a> - flutter/samples (ví dụ mục 5 và 7)</li>
+  <li><a href="https://github.com/flutter/packages/blob/main/packages/shared_preferences/shared_preferences/README.md" target="_blank" rel="noopener">shared_preferences README</a> - so sánh <code>SharedPreferences</code>, <code>SharedPreferencesAsync</code>, <code>SharedPreferencesWithCache</code>, cache theo isolate, backend trên Android</li>
   <li><a href="https://api.flutter.dev/flutter/foundation/compute.html" target="_blank" rel="noopener">compute</a>, <a href="https://api.flutter.dev/flutter/services/BackgroundIsolateBinaryMessenger-class.html" target="_blank" rel="noopener">BackgroundIsolateBinaryMessenger</a> - api.flutter.dev</li>
   <li><a href="https://medium.com/flutter/introducing-background-isolate-channels-7a299609cad8" target="_blank" rel="noopener">Introducing background isolate channels</a> - Flutter blog</li>
   <li><a href="https://flutter.dev/blog/whats-new-in-flutter-3-29" target="_blank" rel="noopener">What's new in Flutter 3.29</a> - Flutter blog (hợp nhất UI thread và platform thread)</li>
@@ -10931,13 +11528,15 @@ Future&lt;void&gt; main() async {
       'Phân biệt được các khái niệm Flutter với khái niệm gần nghĩa trong Jetpack Compose ở mức bản đồ, để biết chỗ nào dùng lại được trực giác cũ và chỗ nào phải đổi tư duy.',
       'Áp dụng được tiêu chí hoàn thành để tự đánh giá mức sẵn sàng sang Session 04 State Management.'
     ],
-    knowledgeGap: 'Học Flutter bằng cách chép widget từ ví dụ mà không nắm nền tảng thì gặp đủ loại lỗi khó hiểu: checkbox lệch dòng khi xoá item trong list, "RenderFlex overflowed" khi bàn phím hiện lên, Theme.of trả về theme sai, ảnh nặng làm app hết bộ nhớ, chuỗi tiếng Việt bị cắt hoặc số tiền hiển thị sai định dạng. Sang Session 04 mà chưa hiểu setState và InheritedWidget thì Provider, Riverpod hay BLoC chỉ là cú pháp học thuộc.',
-    updatedAt: '2026-11-17',
+    knowledgeGap: 'Học Flutter bằng cách chép widget từ ví dụ mà không nắm nền tảng thì gặp đủ loại lỗi khó hiểu: checkbox lệch dòng khi xoá item trong list, "RenderFlex overflowed" khi bàn phím hiện lên, Theme.of trả về theme sai, ảnh nặng làm app hết bộ nhớ, chuỗi tiếng Việt bị cắt hoặc ngày giờ, số hiển thị sai định dạng. Sang Session 04 mà chưa hiểu setState và InheritedWidget thì Provider, Riverpod hay BLoC chỉ là cú pháp học thuộc.',
+    updatedAt: '2026-11-21',
     readTime: '5 phút',
     content: `
 <h2>Giới thiệu</h2>
 
 <p>Session 03 trả lời câu hỏi: <strong>giao diện Flutter được mô tả, cập nhật và trang trí thế nào</strong>. Session 01 đã cho bạn ngôn ngữ Dart; từ đây mỗi dòng code UI là một cây widget.</p>
+
+<p>Ví dụ trong Session chuyển thể từ sample chính chủ, chủ yếu là <a href="https://github.com/flutter/samples" target="_blank" rel="noopener">flutter/samples</a> và <code>examples/api</code> trong repo Flutter; mỗi ví dụ ghi nguồn ngay bên dưới và trong mục Tham khảo của bài để bạn mở code đầy đủ khi cần.</p>
 
 <p>Trong Flutter, <strong>mọi thứ là widget</strong>: nút bấm, khoảng cách (<code>Padding</code>), căn giữa (<code>Center</code>), theme (<code>Theme</code>), cả việc truyền dữ liệu xuống cây (<code>InheritedWidget</code>). Widget là một bản mô tả immutable và nhẹ, được tạo lại liên tục mỗi lần build; framework so bản mô tả mới với bản cũ rồi chỉ cập nhật phần thay đổi. Hiểu đúng ý này thì phần lớn hành vi "lạ" của Flutter trở nên dễ đoán.</p>
 
@@ -11081,7 +11680,7 @@ flowchart LR
   <li>Chuyển một màn hình danh sách sang bố cục hai cột khi màn hình rộng (3.1.3).</li>
   <li>Dựng theme sáng/tối từ một màu thương hiệu và thêm token riêng bằng <code>ThemeExtension</code> (3.2.1).</li>
   <li>Hiển thị danh sách ảnh lớn mà bộ nhớ không tăng vô hạn (3.2.2).</li>
-  <li>Hiển thị "1 sản phẩm" / "3 sản phẩm" và số tiền đúng định dạng ở hai ngôn ngữ (3.2.3).</li>
+  <li>Hiển thị đúng dạng số ít/số nhiều ("1 activity selected" / "3 activities selected") cùng ngày tháng và số đúng định dạng ở hai ngôn ngữ (3.2.3).</li>
 </ul>
 
 <h2>Học tiếp</h2>
@@ -11109,7 +11708,7 @@ flowchart LR
       'Thiết kế được cây widget, gồm chọn Stateless hay Stateful, đặt state ở widget cha chung thấp nhất (lifting state up) và dùng const để cắt phạm vi rebuild.'
     ],
     knowledgeGap: 'Không hiểu widget chỉ là cấu hình còn state sống ở Element theo vị trí khiến developer lưu dữ liệu trong field của StatelessWidget rồi thấy UI không đổi, copy widget.x vào State trong initState rồi màn hình hiển thị dữ liệu cũ khi cha truyền giá trị mới, gọi setState sau await khi màn hình đã đóng, quên huỷ Timer hay StreamSubscription trong dispose gây rò rỉ bộ nhớ, và xoá một dòng trong danh sách thì checkbox hay text đang gõ "nhảy" sang dòng khác vì thiếu Key.',
-    updatedAt: '2026-11-17',
+    updatedAt: '2026-11-21',
     readTime: '30 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -11124,17 +11723,17 @@ flowchart LR
 
 <p>Hiểu sai sẽ gặp lỗi như đoạn dưới: biên dịch được (analyzer chỉ cảnh báo <code>must_be_immutable</code>), nhưng bấm nút thì con số không bao giờ đổi.</p>
 
-<pre data-lang="dart"><code>// quantity_label.dart: phản ví dụ
-class QuantityLabel extends StatelessWidget {
-  QuantityLabel({super.key});
+<pre data-lang="dart"><code>// tap_counter.dart: phản ví dụ (bộ đếm của app mẫu \`flutter create\`, viết sai)
+class TapCounter extends StatelessWidget {
+  TapCounter({super.key});
 
-  int quantity = 1; // field có thể đổi trong một widget
+  int counter = 0; // field có thể đổi trong một widget
 
   @override
   Widget build(BuildContext context) {
     return TextButton(
-      onPressed: () =&gt; quantity++, // dữ liệu đổi, nhưng không ai báo framework build lại
-      child: Text('Số lượng: $quantity'),
+      onPressed: () =&gt; counter++, // dữ liệu đổi, nhưng không ai báo framework build lại
+      child: Text('Đã bấm $counter lần'),
     );
   }
 }</code></pre>
@@ -11176,7 +11775,7 @@ class QuantityLabel extends StatelessWidget {
 <div class="mermaid">
 flowchart LR
     subgraph W["Widget tree (tạo lại mỗi build)"]
-        W1["OrderCard"] --&gt; W2["Padding"] --&gt; W3["Text"] --&gt; W4["RichText"]
+        W1["SectionTitle"] --&gt; W2["Padding"] --&gt; W3["Text"] --&gt; W4["RichText"]
     end
     subgraph E["Element tree (sống lâu)"]
         E1["StatelessElement"] --&gt; E2["SingleChildRenderObjectElement"] --&gt; E3["StatelessElement"] --&gt; E4["MultiChildRenderObjectElement"]
@@ -11216,52 +11815,61 @@ flowchart LR
 
 <p>"Stateless" không có nghĩa là không bao giờ build lại, mà là widget <strong>không tự yêu cầu</strong> build lại.</p>
 
-<h4>Ví dụ: huy hiệu trạng thái đơn hàng</h4>
+<h4>Ví dụ: nhãn tag của điểm đến du lịch</h4>
 
-<p><strong>Bài toán:</strong> danh sách đơn hàng cần nhãn trạng thái tô màu theo theme. Trạng thái do cha truyền, màu lấy từ theme: không có dữ liệu riêng, nên là <code>StatelessWidget</code>.</p>
+<p><strong>Bài toán:</strong> app đặt chuyến du lịch <code>compass_app</code> hiển thị trên mỗi điểm đến các nhãn như "Beach", "Hiking", "Skiing", mỗi nhãn có icon riêng và màu theo theme. Tên tag do cha truyền, icon suy ra từ tên, màu lấy từ theme: không có dữ liệu riêng, nên là <code>StatelessWidget</code>.</p>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// order_status_badge.dart
+<pre data-lang="dart"><code>// tag_chip.dart
 import 'package:material_ui/material_ui.dart';
 
-enum OrderStatus { pending, shipping, delivered, cancelled }
+class TagChip extends StatelessWidget {
+  const TagChip({super.key, required this.tag});
 
-class OrderStatusBadge extends StatelessWidget {
-  const OrderStatusBadge({super.key, required this.status});
-
-  final OrderStatus status; // cấu hình duy nhất, do cha truyền vào
+  final String tag; // cấu hình duy nhất, do cha truyền vào
 
   @override
   Widget build(BuildContext context) {
     // Theme.of đọc ColorScheme từ vị trí của widget này trong cây (cơ chế ở 3.1.2)
     final colors = Theme.of(context).colorScheme;
-    final (label, background) = switch (status) {
-      OrderStatus.pending =&gt; ('Chờ xác nhận', colors.secondaryContainer),
-      OrderStatus.shipping =&gt; ('Đang giao', colors.primaryContainer),
-      OrderStatus.delivered =&gt; ('Đã giao', colors.tertiaryContainer),
-      OrderStatus.cancelled =&gt; ('Đã huỷ', colors.errorContainer),
-    };
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(12),
+        color: colors.secondaryContainer,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        child: Text(label, style: Theme.of(context).textTheme.labelMedium),
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(_iconFrom(tag), size: 12, color: colors.onSecondaryContainer),
+            const SizedBox(width: 4),
+            Text(tag, style: Theme.of(context).textTheme.labelSmall),
+          ],
+        ),
       ),
     );
   }
+
+  IconData _iconFrom(String tag) =&gt; switch (tag) {
+        'Beach' =&gt; Icons.beach_access_outlined,
+        'Hiking' =&gt; Icons.hiking,
+        'Skiing' =&gt; Icons.downhill_skiing_outlined,
+        'City' =&gt; Icons.location_city_outlined,
+        _ =&gt; Icons.label_outlined,
+      };
 }</code></pre>
+
+<p>Chuyển thể từ <code>compass_app/app/lib/ui/core/ui/tag_chip.dart</code>. Bản gốc lấy màu từ <code>TagChipTheme</code> (một <code>ThemeExtension</code>, học ở 3.2.1) và thêm hiệu ứng blur; ở đây rút gọn về <code>ColorScheme</code>.</p>
 
 <p>Từ Flutter 3.50, <code>package:flutter/material.dart</code> bị deprecate; widget Material (<code>Theme</code>, <code>Icons</code>, <code>ListTile</code>…) import từ package <code>material_ui</code> (có từ 3.47). Việc tách này và <code>ThemeData</code> được học ở <a href="../styling/material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>.</p>
 
-<p><strong>Kết quả:</strong> truyền <code>OrderStatus.shipping</code> thì nhãn hiện "Đang giao" trên nền <code>primaryContainer</code>; chuyển app sang dark mode thì nhãn tự đổi màu (trường hợp 3), không cần code thêm.</p>
+<p><strong>Kết quả:</strong> truyền <code>tag: 'Hiking'</code> thì nhãn hiện icon người leo núi và chữ "Hiking" trên nền <code>secondaryContainer</code>; chuyển app sang dark mode thì nhãn tự đổi màu (trường hợp 3), không cần code thêm.</p>
 
 <h3>4. StatefulWidget và State: vì sao tách hai object</h3>
 
-<p>Dữ liệu <strong>tự thay đổi</strong> (số lượng đang chọn, text đang gõ) không thể nằm trong widget, vì widget bất biến và bị tạo lại mỗi lần cha build. Flutter tách làm hai:</p>
+<p>Dữ liệu <strong>tự thay đổi</strong> (số lần đã bấm, text đang gõ) không thể nằm trong widget, vì widget bất biến và bị tạo lại mỗi lần cha build. Flutter tách làm hai:</p>
 
 <ul>
   <li><strong><code>StatefulWidget</code></strong>: vẫn là bản vẽ bất biến chứa cấu hình từ cha; việc duy nhất là <code>createState()</code>.</li>
@@ -11270,78 +11878,96 @@ class OrderStatusBadge extends StatelessWidget {
 
 <p>Constructor của <code>StatefulElement</code> gọi <code>widget.createState()</code> rồi gán <code>state._element = this</code>, <code>state._widget = widget</code>. Từ đó <code>state.widget</code> luôn trỏ tới <strong>widget mới nhất</strong> ở vị trí này (cha build lại chỉ đổi tham chiếu này), <code>state.context</code> là Element, và <code>State</code> chỉ mất khi Element bị gỡ vĩnh viễn.</p>
 
-<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">Compose lưu <code>remember { mutableStateOf(1) }</code> trong slot table theo <strong>vị trí gọi</strong>; Flutter lưu dữ liệu trong <code>State</code> theo <strong>vị trí trong cây</strong>. Cả hai dựa trên vị trí, nên đều cần key khi danh sách đổi thứ tự (mục 7). Khác biệt: Compose tự theo dõi nơi đọc <code>MutableState</code>, còn Flutter chỉ build lại khi bạn gọi <code>setState</code> (mục 6). Xem <a href="../../../../knowledge/android/docs/jetpack_compose_ui/remember_and_recomposition.md" target="_blank" rel="noopener">Remember and Recomposition</a>.</div></div>
+<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">Compose lưu <code>remember { mutableStateOf(0) }</code> trong slot table theo <strong>vị trí gọi</strong>; Flutter lưu dữ liệu trong <code>State</code> theo <strong>vị trí trong cây</strong>. Cả hai dựa trên vị trí, nên đều cần key khi danh sách đổi thứ tự (mục 7). Khác biệt: Compose tự theo dõi nơi đọc <code>MutableState</code>, còn Flutter chỉ build lại khi bạn gọi <code>setState</code> (mục 6). Xem <a href="../../../../knowledge/android/docs/jetpack_compose_ui/remember_and_recomposition.md" target="_blank" rel="noopener">Remember and Recomposition</a>.</div></div>
 
-<h4>Ví dụ: ô chọn số lượng giữ giá trị khi tồn kho cập nhật</h4>
+<h4>Ví dụ: ô màu giữ số lần bấm khi cha đổi màu</h4>
 
-<p><strong>Bài toán:</strong> trang sản phẩm có ô chọn số lượng "−"/"+". Số tối đa (tồn kho) do trang cha truyền và đổi khi server cập nhật; số người dùng đang chọn phải giữ nguyên khi cha build lại.</p>
+<p><strong>Bài toán:</strong> một ô vuông hiển thị số lần được bấm. Màu ô do màn hình cha truyền vào và đổi khi người dùng bấm "Đổi màu"; số lần bấm phải giữ nguyên khi cha build lại với màu mới.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li>Lần đầu, framework tạo <code>StatefulElement</code> và gọi <code>createState()</code>; <code>_quantity</code> bằng 1.</li>
-  <li>Bấm "+": <code>setState</code> tăng <code>_quantity</code>, State build lại.</li>
-  <li>Tồn kho đổi, cha tạo một <code>QuantityStepper</code> <strong>mới</strong> với <code>maxQuantity: 3</code>. Cùng kiểu, cùng key, nên framework giữ Element và <code>State</code> cũ, chỉ gán <code>state.widget</code> mới.</li>
-  <li><code>build()</code> đọc <code>widget.maxQuantity</code> mới và <code>_quantity</code> cũ.</li>
+  <li>Lần đầu, framework tạo <code>StatefulElement</code> và gọi <code>createState()</code>; <code>_count</code> bằng 0.</li>
+  <li>Bấm vào ô: <code>setState</code> tăng <code>_count</code>, State build lại.</li>
+  <li>Bấm "Đổi màu": cha tạo một <code>ColoredWidgetsList</code> <strong>mới</strong> với <code>color</code> khác. Cùng kiểu, cùng key, nên framework giữ Element và <code>State</code> cũ, chỉ gán <code>state.widget</code> mới.</li>
+  <li><code>build()</code> đọc <code>widget.color</code> mới và <code>_count</code> cũ.</li>
 </ol>
 
 <div class="mermaid">
 sequenceDiagram
-    participant Page as ProductPage
+    participant Page as _ColorPageState
     participant El as StatefulElement
-    participant St as _QuantityStepperState
-    Page-&gt;&gt;El: (1) QuantityStepper(maxQuantity: 5) lần đầu
-    El-&gt;&gt;St: (1) createState(), _quantity = 1
-    Note over St: (2) bấm "+" thì setState, _quantity = 2
-    Page-&gt;&gt;El: (3) QuantityStepper(maxQuantity: 3) mới
+    participant St as ColoredWidgetsListState
+    Page-&gt;&gt;El: (1) ColoredWidgetsList(color: red) lần đầu
+    El-&gt;&gt;St: (1) createState(), _count = 0
+    Note over St: (2) bấm ô thì setState, _count = 1
+    Page-&gt;&gt;El: (3) ColoredWidgetsList(color: pink) mới
     El-&gt;&gt;St: (3) cùng type và key nên giữ State, gán widget mới
-    El-&gt;&gt;St: (4) build() đọc widget.maxQuantity = 3, _quantity = 2
+    El-&gt;&gt;St: (4) build() đọc widget.color = pink, _count = 1
 </div>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// quantity_stepper.dart
+<pre data-lang="dart"><code>// colored_widgets_list.dart
 import 'package:material_ui/material_ui.dart';
 
-class QuantityStepper extends StatefulWidget {
-  const QuantityStepper({super.key, required this.maxQuantity});
+class ColoredWidgetsList extends StatefulWidget {
+  const ColoredWidgetsList({super.key, required this.color});
 
-  final int maxQuantity; // cấu hình từ cha, có thể khác ở mỗi lần cha build
+  final Color color; // cấu hình từ cha, có thể khác ở mỗi lần cha build
 
   @override
-  State&lt;QuantityStepper&gt; createState() =&gt; _QuantityStepperState(); // (1)
+  State&lt;ColoredWidgetsList&gt; createState() =&gt; ColoredWidgetsListState(); // (1)
 }
 
-class _QuantityStepperState extends State&lt;QuantityStepper&gt; {
-  int _quantity = 1; // (1) dữ liệu sống cùng Element, không mất khi widget được tạo lại
-
-  void _change(int delta) {
-    setState(() {
-      _quantity = (_quantity + delta).clamp(1, widget.maxQuantity); // (2)
-    });
-  }
+class ColoredWidgetsListState extends State&lt;ColoredWidgetsList&gt; {
+  int _count = 0; // (1) dữ liệu sống cùng Element, không mất khi widget được tạo lại
 
   @override
   Widget build(BuildContext context) {
-    // (4) widget luôn là cấu hình mới nhất, _quantity là state được giữ lại
-    return Row(
+    // (4) widget luôn là cấu hình mới nhất, _count là state được giữ lại
+    return Container(
+      width: 100,
+      height: 100,
+      color: widget.color,
+      child: TextButton(
+        onPressed: () =&gt; setState(() =&gt; _count++), // (2)
+        child: Text('$_count', style: const TextStyle(color: Colors.white, fontSize: 24)),
+      ),
+    );
+  }
+}
+
+class ColorPage extends StatefulWidget {
+  const ColorPage({super.key});
+
+  @override
+  State&lt;ColorPage&gt; createState() =&gt; _ColorPageState();
+}
+
+class _ColorPageState extends State&lt;ColorPage&gt; {
+  int _colorIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        IconButton(
-          onPressed: _quantity &gt; 1 ? () =&gt; _change(-1) : null,
-          icon: const Icon(Icons.remove),
-        ),
-        Text('$_quantity'),
-        IconButton(
-          onPressed: _quantity &lt; widget.maxQuantity ? () =&gt; _change(1) : null,
-          icon: const Icon(Icons.add),
+        ColoredWidgetsList(color: Colors.primaries[_colorIndex]), // (3) instance mới mỗi lần build
+        TextButton(
+          onPressed: () =&gt; setState(() {
+            _colorIndex = (_colorIndex + 1) % Colors.primaries.length; // (3)
+          }),
+          child: const Text('Đổi màu'),
         ),
       ],
     );
   }
 }</code></pre>
 
-<p><strong>Kết quả:</strong> bấm "+" lên 2, rồi tồn kho đổi từ 5 xuống 3: ô vẫn hiện 2. Nếu tồn kho giảm <strong>dưới</strong> số đang chọn, <code>_quantity</code> vẫn giữ giá trị cũ; điều chỉnh theo cấu hình mới là việc của <code>didUpdateWidget</code> (mục 5).</p>
+<p>Chuyển thể từ examples/api của Flutter: <code>examples/api/lib/foundation/key/value_key.0.dart</code> (<code>ColoredWidgetsList</code>); <code>ColorPage</code> là phần thêm vào để cha đổi cấu hình.</p>
+
+<p><strong>Kết quả:</strong> bấm ô một lần (hiện 1), rồi bấm "Đổi màu": ô chuyển từ đỏ sang hồng và vẫn hiện 1. Nếu cấu hình mới đòi state phải đổi theo (vd mỗi màu đếm lại từ 0), đó là việc của <code>didUpdateWidget</code> (mục 5) hoặc Key (mục 7).</p>
 
 <h3>5. Vòng đời của State</h3>
 
@@ -11429,71 +12055,61 @@ stateDiagram-v2
 
 <p><code>inactive</code> là trạng thái của Element, vẽ riêng để thấy khoảng giữa <code>deactivate</code> và <code>dispose</code>.</p>
 
-<h4>Ví dụ: thẻ theo dõi giao hàng realtime</h4>
+<h4>Ví dụ: tự viết lõi của StreamBuilder để hiển thị cảm biến gia tốc</h4>
 
-<p><strong>Bài toán:</strong> thẻ trạng thái giao hàng nhận dữ liệu từ một <code>Stream</code> theo <code>orderId</code>; trên tablet, chọn đơn khác ở danh sách bên trái thì thẻ bên phải nhận <code>orderId</code> mới. Thẻ phải mở kết nối khi xuất hiện, <strong>đổi kết nối</strong> khi <code>orderId</code> đổi, đóng khi biến mất. <code>StreamSubscription</code> được học ở <a href="../../session_01/async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>.</p>
+<p><strong>Bài toán:</strong> màn hình <code>EventChannelDemo</code> của sample <code>platform_channels</code> hiển thị số đo cảm biến gia tốc từ <code>Accelerometer.readings</code>, một <code>Stream</code> đi qua <code>EventChannel</code> từ native. Sample dùng <code>StreamBuilder</code>; để thấy vòng đời mà <code>StreamBuilder</code> giấu đi, ta viết lại phần lõi của nó: widget nhận <code>stream</code> từ cha, phải mở subscription khi xuất hiện, <strong>đổi subscription</strong> khi cha truyền stream khác, đóng khi biến mất. <code>StreamSubscription</code> được học ở <a href="../../session_01/async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
   <li>Framework gọi <code>createState()</code>.</li>
-  <li><code>initState()</code> đăng ký stream của <code>widget.orderId</code>.</li>
-  <li><code>build()</code> lần đầu: chưa có dữ liệu, hiện "Đang kết nối…".</li>
-  <li>Mỗi sự kiện: <code>setState</code> lưu trạng thái mới, thẻ build lại.</li>
-  <li>Chọn đơn khác: framework gọi <code>didUpdateWidget(oldWidget)</code>; thẻ huỷ subscription cũ, đăng ký stream mới, rồi framework tự gọi <code>build()</code>.</li>
-  <li>Thẻ bị gỡ: cuối frame, <code>dispose()</code> huỷ subscription.</li>
+  <li><code>initState()</code> đăng ký <code>widget.stream</code> (stream A).</li>
+  <li><code>build()</code> lần đầu: chưa có giá trị, hiện "No Data Available".</li>
+  <li>Mỗi sự kiện: <code>setState</code> lưu giá trị mới, widget build lại.</li>
+  <li>Cha truyền stream khác (stream B): framework gọi <code>didUpdateWidget(oldWidget)</code>; widget huỷ subscription cũ, đăng ký stream mới, rồi framework tự gọi <code>build()</code>.</li>
+  <li>Widget bị gỡ: cuối frame, <code>dispose()</code> huỷ subscription.</li>
 </ol>
 
 <div class="mermaid">
 sequenceDiagram
-    participant Parent as OrderDetailPane
-    participant St as _DeliveryTrackerCardState
-    participant Repo as DeliveryRepository
+    participant Parent as EventChannelDemo
+    participant St as _LatestValueBuilderState
+    participant S as Stream
     Parent-&gt;&gt;St: (1) createState()
-    St-&gt;&gt;Repo: (2) initState() gọi watchDelivery(A1).listen
-    St-&gt;&gt;St: (3) build() hiện Đang kết nối
-    Repo--&gt;&gt;St: (4) DeliveryStatus thì setState rồi build()
-    Parent-&gt;&gt;St: (5) didUpdateWidget(old) với orderId B7
-    St-&gt;&gt;Repo: (5) cancel subscription A1, listen B7
+    St-&gt;&gt;S: (2) initState() gọi streamA.listen
+    St-&gt;&gt;St: (3) build() hiện No Data Available
+    S--&gt;&gt;St: (4) AccelerometerReadings thì setState rồi build()
+    Parent-&gt;&gt;St: (5) didUpdateWidget(old) với streamB
+    St-&gt;&gt;S: (5) cancel subscription A, listen B
     St-&gt;&gt;St: (5) framework gọi build()
-    Parent-&gt;&gt;St: (6) thẻ bị gỡ, cuối frame dispose()
-    St-&gt;&gt;Repo: (6) cancel subscription B7
+    Parent-&gt;&gt;St: (6) widget bị gỡ, cuối frame dispose()
+    St-&gt;&gt;S: (6) cancel subscription B
 </div>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// delivery_tracker_card.dart
+<pre data-lang="dart"><code>// latest_value_builder.dart
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/widgets.dart';
 
-class DeliveryStatus {
-  const DeliveryStatus({required this.description, required this.etaMinutes});
-  final String description;
-  final int etaMinutes;
-}
-
-abstract interface class DeliveryRepository {
-  Stream&lt;DeliveryStatus&gt; watchDelivery(String orderId);
-}
-
-class DeliveryTrackerCard extends StatefulWidget {
-  const DeliveryTrackerCard({
+class LatestValueBuilder&lt;T&gt; extends StatefulWidget {
+  const LatestValueBuilder({
     super.key,
-    required this.orderId,
-    required this.repository,
+    required this.stream,
+    required this.builder,
   });
 
-  final String orderId;
-  final DeliveryRepository repository;
+  final Stream&lt;T&gt; stream;
+  final Widget Function(BuildContext context, T? latest) builder;
 
   @override
-  State&lt;DeliveryTrackerCard&gt; createState() =&gt; _DeliveryTrackerCardState(); // (1)
+  State&lt;LatestValueBuilder&lt;T&gt;&gt; createState() =&gt; _LatestValueBuilderState&lt;T&gt;(); // (1)
 }
 
-class _DeliveryTrackerCardState extends State&lt;DeliveryTrackerCard&gt; {
-  StreamSubscription&lt;DeliveryStatus&gt;? _subscription;
-  DeliveryStatus? _status;
+class _LatestValueBuilderState&lt;T&gt; extends State&lt;LatestValueBuilder&lt;T&gt;&gt; {
+  StreamSubscription&lt;T&gt;? _subscription;
+  T? _latest;
 
   @override
   void initState() {
@@ -11502,19 +12118,18 @@ class _DeliveryTrackerCardState extends State&lt;DeliveryTrackerCard&gt; {
   }
 
   @override
-  void didUpdateWidget(DeliveryTrackerCard oldWidget) {
+  void didUpdateWidget(LatestValueBuilder&lt;T&gt; oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.orderId != widget.orderId ||
-        oldWidget.repository != widget.repository) {
-      _subscription?.cancel(); // (5) bỏ stream của đơn cũ
-      _status = null; // không cần setState: framework luôn build sau didUpdateWidget
+    if (oldWidget.stream != widget.stream) {
+      _subscription?.cancel(); // (5) bỏ stream cũ
+      _latest = null; // không cần setState: framework luôn build sau didUpdateWidget
       _subscribe();
     }
   }
 
   void _subscribe() {
-    _subscription = widget.repository.watchDelivery(widget.orderId).listen(
-      (status) =&gt; setState(() =&gt; _status = status), // (4)
+    _subscription = widget.stream.listen(
+      (value) =&gt; setState(() =&gt; _latest = value), // (4)
     );
   }
 
@@ -11525,20 +12140,22 @@ class _DeliveryTrackerCardState extends State&lt;DeliveryTrackerCard&gt; {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final status = _status;
-    if (status == null) {
-      return const ListTile(title: Text('Đang kết nối…')); // (3)
-    }
-    return ListTile(
-      leading: const Icon(Icons.local_shipping),
-      title: Text(status.description),
-      subtitle: Text('Dự kiến còn \${status.etaMinutes} phút'),
-    );
-  }
+  Widget build(BuildContext context) =&gt; widget.builder(context, _latest); // (3)(4)
 }</code></pre>
 
-<p><strong>Kết quả:</strong> chọn B7 thì thẻ về "Đang kết nối…" rồi hiện trạng thái B7, không còn sự kiện nào của A1 lọt vào. Xoá thân <code>didUpdateWidget</code>: thẻ của B7 vẫn hiện trạng thái A1, vì <code>State</code> được giữ lại và <code>initState</code> không chạy lần nữa.</p>
+<p>Cách dùng trong <code>EventChannelDemo</code>:</p>
+
+<pre data-lang="dart"><code>// event_channel_demo.dart
+LatestValueBuilder&lt;AccelerometerReadings&gt;(
+  stream: Accelerometer.readings,
+  builder: (context, reading) =&gt; reading == null
+      ? const Text('No Data Available')
+      : Text('x axis: \${reading.x.toStringAsFixed(3)}'),
+)</code></pre>
+
+<p>Chuyển thể từ <code>platform_channels/lib/src/event_channel_demo.dart</code> và <code>platform_channels/lib/src/accelerometer_event_channel.dart</code>; phần lõi rút gọn từ <code>_StreamBuilderBaseState</code> trong <code>packages/flutter/lib/src/widgets/async.dart</code> (Flutter 3.50).</p>
+
+<p><strong>Kết quả:</strong> số đo trục x cập nhật liên tục; khi cha truyền stream khác, widget về "No Data Available" rồi hiện giá trị của stream mới, không còn sự kiện nào của stream cũ lọt vào. Xoá thân <code>didUpdateWidget</code>: widget vẫn nghe stream cũ, vì <code>State</code> được giữ lại và <code>initState</code> không chạy lần nữa. Lưu ý <code>Accelerometer.readings</code> là getter tạo stream <strong>mới</strong> mỗi lần gọi (<code>receiveBroadcastStream().map(...)</code>), nên mỗi lần <code>EventChannelDemo</code> build lại, <code>didUpdateWidget</code> thấy stream khác và đăng ký lại kênh; cha build lại thường xuyên thì giữ stream trong một field của State cha. <code>StreamBuilder</code> thật làm đúng các bước đăng ký, đổi và huỷ subscription trên, xử lý thêm <code>onError</code>, <code>onDone</code>, và khi đổi stream thì <strong>giữ</strong> dữ liệu cũ trong <code>AsyncSnapshot</code> (chỉ chuyển <code>connectionState</code> sang <code>none</code> rồi <code>waiting</code>) thay vì xoá như <code>LatestValueBuilder</code>.</p>
 
 <h3>6. setState: từ một lần chạm tới frame mới</h3>
 
@@ -11567,11 +12184,11 @@ class _DeliveryTrackerCardState extends State&lt;DeliveryTrackerCard&gt; {
 
 <p><strong>Nhiều <code>setState</code> trong một frame chỉ build một lần.</strong> Lần đầu đưa Element vào dirty list; các lần sau dừng ở bước 3. Ba lời gọi dưới đây gây một lần <code>build</code> (gộp vào một <code>setState</code> vẫn dễ đọc hơn):</p>
 
-<pre data-lang="dart"><code>// checkout_summary.dart: _CheckoutSummaryState
-void _applyCoupon(Coupon coupon) {
-  setState(() =&gt; _coupon = coupon);
-  setState(() =&gt; _discount = coupon.amountOff);
-  setState(() =&gt; _total = _subtotal - _discount); // vẫn chỉ một lần build ở frame sau
+<pre data-lang="dart"><code>// form_widgets.dart: _FormWidgetsDemoState (form_app), thêm nút "Đặt lại"
+void _resetForm() {
+  setState(() =&gt; title = '');
+  setState(() =&gt; date = DateTime.now());
+  setState(() =&gt; maxValue = 0); // vẫn chỉ một lần build ở frame sau
 }</code></pre>
 
 <p><strong>Flutter không theo dõi field nào đổi.</strong> <code>setState</code> chỉ nói "build lại State này", nên <strong>phạm vi rebuild là cả hàm <code>build</code></strong> của State đó cùng các con không bị cắt (mục 8). Muốn rebuild hẹp, đẩy state xuống widget nhỏ nhất cần nó; Compose thì tự biết scope nào đọc <code>MutableState</code>.</p>
@@ -11733,104 +12350,96 @@ static bool canUpdate(Widget oldWidget, Widget newWidget) {
   <li><strong>Không tạo <code>UniqueKey()</code> hay <code>GlobalKey()</code> trong <code>build()</code></strong>: key mới mỗi lần build làm <code>canUpdate</code> luôn sai, State bị tạo lại, text đang gõ và focus mất.</li>
 </ul>
 
-<h4>Ví dụ: checklist chuyến đi bị lệch checkbox khi xoá dòng</h4>
+<h4>Ví dụ: danh sách yêu thích bị lệch ô chọn khi bỏ một mục</h4>
 
-<p><strong>Bài toán:</strong> checklist "Chuẩn bị chuyến đi" có ba dòng (Hộ chiếu, Sạc điện thoại, Vé máy bay), mỗi dòng tự giữ trạng thái "đã xong" trong <code>State</code> và có nút xoá. Tích "Hộ chiếu" rồi xoá nó: dòng "Sạc điện thoại" bỗng hiện đã tích.</p>
+<p><strong>Bài toán:</strong> trang Favorites của <code>testing_app</code> liệt kê các mục đã yêu thích (Item 3, Item 7, Item 12), mỗi dòng có nút "×" để bỏ khỏi danh sách. Thêm chế độ chọn nhiều: mỗi dòng tự giữ trạng thái "đã chọn" trong <code>State</code>. Chọn "Item 3" rồi bấm "×" trên nó: dòng "Item 7" bỗng hiện đã chọn.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li>Cha build ba <code>ChecklistTile</code> không key; framework tạo Element E0, E1, E2, mỗi cái có <code>State</code> với <code>_done = false</code>.</li>
-  <li>Tích "Hộ chiếu": State của E0 có <code>_done = true</code>.</li>
-  <li>Xoá "Hộ chiếu": cha <code>setState</code>, <code>build</code> trả về [Sạc điện thoại, Vé máy bay].</li>
-  <li><code>Column</code> ghép từ đầu danh sách: E0 (đang mang "Hộ chiếu") với widget "Sạc điện thoại". <code>canUpdate</code> đúng vì cùng kiểu và hai key đều <code>null</code>.</li>
-  <li>E0 được cập nhật bằng "Sạc điện thoại" và <strong>giữ State cũ</strong> (<code>_done = true</code>); E1 nhận "Vé máy bay"; E2 bị gỡ và <code>dispose</code>.</li>
-  <li>Màn hình: "Sạc điện thoại" đã tích. Dữ liệu đúng, nhưng State lệch một dòng.</li>
+  <li>Cha build ba <code>FavoriteItemTile</code> không key; framework tạo Element E0, E1, E2, mỗi cái có <code>State</code> với <code>_selected = false</code>.</li>
+  <li>Chọn "Item 3": State của E0 có <code>_selected = true</code>.</li>
+  <li>Bỏ "Item 3": cha <code>setState</code>, <code>build</code> trả về [Item 7, Item 12].</li>
+  <li><code>Column</code> ghép từ đầu danh sách: E0 (đang mang "Item 3") với widget "Item 7". <code>canUpdate</code> đúng vì cùng kiểu và hai key đều <code>null</code>.</li>
+  <li>E0 được cập nhật bằng "Item 7" và <strong>giữ State cũ</strong> (<code>_selected = true</code>); E1 nhận "Item 12"; E2 bị gỡ và <code>dispose</code>.</li>
+  <li>Màn hình: "Item 7" đã chọn. Dữ liệu đúng, nhưng State lệch một dòng.</li>
 </ol>
 
-<p>Có <code>key: ValueKey(item.id)</code> thì ở bước 4 key <code>passport</code> khác <code>charger</code>, <code>canUpdate</code> sai; framework ghép tiếp từ cuối danh sách và theo key: E1 nhận <code>charger</code>, E2 nhận <code>ticket</code>, E0 không khớp key nào nên bị gỡ cùng State đã tích của nó.</p>
+<p>Có <code>key: ValueKey(itemNo)</code> thì ở bước 4 key <code>3</code> khác <code>7</code>, <code>canUpdate</code> sai; framework ghép tiếp từ cuối danh sách và theo key: E1 nhận <code>7</code>, E2 nhận <code>12</code>, E0 không khớp key nào nên bị gỡ cùng State đã chọn của nó.</p>
 
 <div class="mermaid">
 flowchart TD
-    A["(3) cha build lại với 2 widget"] --&gt; B{"(4) canUpdate(E0, Sạc điện thoại)?"}
-    B --&gt;|"không key: cùng type, null == null"| C["(5) E0 nhận widget Sạc, giữ State _done = true"]
-    C --&gt; D["(6) Sạc điện thoại hiện đã tích"]
-    B --&gt;|"ValueKey: passport khác charger"| E["ghép từ cuối danh sách, so theo key"]
-    E --&gt; F["E1 nhận charger, E2 nhận ticket, giữ đúng State"]
+    A["(3) cha build lại với 2 widget"] --&gt; B{"(4) canUpdate(E0, Item 7)?"}
+    B --&gt;|"không key: cùng type, null == null"| C["(5) E0 nhận widget Item 7, giữ State _selected = true"]
+    C --&gt; D["(6) Item 7 hiện đã chọn"]
+    B --&gt;|"ValueKey: 3 khác 7"| E["ghép từ cuối danh sách, so theo key"]
+    E --&gt; F["E1 nhận 7, E2 nhận 12, giữ đúng State"]
     E --&gt; G["E0 không khớp key nào: gỡ và dispose"]
 </div>
 
 <p><strong>Code (phiên bản lỗi, dòng sửa được đánh dấu):</strong></p>
 
-<pre data-lang="dart"><code>// trip_checklist.dart
+<pre data-lang="dart"><code>// favorites.dart
 import 'package:material_ui/material_ui.dart';
 
-class ChecklistItem {
-  const ChecklistItem({required this.id, required this.title});
-  final String id;
-  final String title;
-}
+class FavoriteItemTile extends StatefulWidget {
+  const FavoriteItemTile(this.itemNo, {super.key, required this.onRemove});
 
-class ChecklistTile extends StatefulWidget {
-  const ChecklistTile({super.key, required this.title, required this.onDelete});
-
-  final String title;
-  final VoidCallback onDelete;
+  final int itemNo;
+  final VoidCallback onRemove;
 
   @override
-  State&lt;ChecklistTile&gt; createState() =&gt; _ChecklistTileState();
+  State&lt;FavoriteItemTile&gt; createState() =&gt; _FavoriteItemTileState();
 }
 
-class _ChecklistTileState extends State&lt;ChecklistTile&gt; {
-  bool _done = false; // (1) state cục bộ của từng dòng
+class _FavoriteItemTileState extends State&lt;FavoriteItemTile&gt; {
+  bool _selected = false; // (1) state cục bộ của từng dòng
 
   @override
   Widget build(BuildContext context) {
     return CheckboxListTile(
-      value: _done,
-      onChanged: (value) =&gt; setState(() =&gt; _done = value ?? false), // (2)
-      title: Text(widget.title),
+      value: _selected,
+      onChanged: (value) =&gt; setState(() =&gt; _selected = value ?? false), // (2)
+      title: Text('Item \${widget.itemNo}'),
       secondary: IconButton(
-        icon: const Icon(Icons.delete_outline),
-        onPressed: widget.onDelete,
+        icon: const Icon(Icons.close),
+        onPressed: widget.onRemove,
       ),
     );
   }
 }
 
-class TripChecklist extends StatefulWidget {
-  const TripChecklist({super.key});
+class FavoritesPage extends StatefulWidget {
+  const FavoritesPage({super.key});
 
   @override
-  State&lt;TripChecklist&gt; createState() =&gt; _TripChecklistState();
+  State&lt;FavoritesPage&gt; createState() =&gt; _FavoritesPageState();
 }
 
-class _TripChecklistState extends State&lt;TripChecklist&gt; {
-  final List&lt;ChecklistItem&gt; _items = [
-    const ChecklistItem(id: 'passport', title: 'Hộ chiếu'),
-    const ChecklistItem(id: 'charger', title: 'Sạc điện thoại'),
-    const ChecklistItem(id: 'ticket', title: 'Vé máy bay'),
-  ];
+class _FavoritesPageState extends State&lt;FavoritesPage&gt; {
+  final List&lt;int&gt; _favoriteItems = [3, 7, 12];
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        for (final item in _items)
-          ChecklistTile(
+        for (final itemNo in _favoriteItems)
+          FavoriteItemTile(
+            itemNo,
             // (4) thiếu dòng dưới: Element được ghép theo vị trí, State lệch dòng
-            // key: ValueKey(item.id), // sửa: ghép theo id
-            title: item.title,
-            onDelete: () =&gt; setState(() =&gt; _items.remove(item)), // (3)
+            // key: ValueKey(itemNo), // sửa: ghép theo số hiệu của mục
+            onRemove: () =&gt; setState(() =&gt; _favoriteItems.remove(itemNo)), // (3)
           ),
       ],
     );
   }
 }</code></pre>
 
-<p><strong>Kết quả:</strong> bỏ comment dòng <code>key</code> thì hai dòng còn lại giữ đúng trạng thái. Sắp xếp lại danh sách khi thiếu key cho cùng lỗi, cùng cách sửa.</p>
+<p>Chuyển thể từ <code>testing_app/lib/screens/favorites.dart</code> (<code>FavoritesPage</code>, <code>FavoriteItemTile</code>). Bản gốc giữ danh sách trong <code>Favorites</code> (<code>ChangeNotifier</code> đọc qua Provider, học ở Session 04), dựng bằng <code>ListView.builder</code> và tile là <code>StatelessWidget</code>; ở đây danh sách nằm trong <code>State</code> của trang, dùng <code>Column</code> để luồng ghép ở trên đúng từng bước (với <code>ListView.builder</code> lỗi vẫn xảy ra, cơ chế ở Deep Dive), và tile có thêm state "đã chọn" để tái hiện lỗi.</p>
 
-<div class="callout callout-tip"><span class="callout-icon">💡</span><div class="callout-body"><code>ValueKey(index)</code> không sửa được lỗi này: sau khi xoá, index của "Sạc điện thoại" là 0, trùng key cũ của "Hộ chiếu". Key phải đi theo <strong>dữ liệu</strong>, không theo vị trí.</div></div>
+<p><strong>Kết quả:</strong> bỏ comment dòng <code>key</code> thì hai dòng còn lại giữ đúng trạng thái. Sắp xếp lại danh sách khi thiếu key cho cùng lỗi, cùng cách sửa; sample <code>examples/api/lib/foundation/key/value_key.0.dart</code> đảo ngược một dãy ô đếm có <code>ValueKey(color)</code>: số đếm đi theo màu; bỏ key thì màu đổi chỗ còn số đếm ở lại vị trí cũ.</p>
+
+<div class="callout callout-tip"><span class="callout-icon">💡</span><div class="callout-body"><code>ValueKey(index)</code> không sửa được lỗi này: sau khi bỏ "Item 3", index của "Item 7" là 0, trùng key cũ của "Item 3". Key phải đi theo <strong>dữ liệu</strong>, không theo vị trí.</div></div>
 
 <p>Danh sách lazy (<code>ListView.builder</code>) có cơ chế ghép riêng nhưng cùng nguyên tắc; phần "Ví dụ thực tế" dùng <code>findChildIndexCallback</code> để giữ <code>State</code> trong trường hợp đó.</p>
 
@@ -11838,18 +12447,18 @@ class _TripChecklistState extends State&lt;TripChecklist&gt; {
 
 <p><code>updateChild</code> kiểm tra <strong>trước tiên</strong> <code>child.widget == newWidget</code>, tức <code>identical</code>. Cùng instance với lần trước thì framework bỏ qua hoàn toàn subtree đó. Instance mới (dù field giống hệt) luôn qua <code>update</code>, và <code>StatelessElement.update</code> gọi <code>rebuild(force: true)</code>: con build lại, rồi cháu, cho tới khi gặp widget cùng instance hoặc khác kiểu.</p>
 
-<p><code>const</code> là cách đơn giản nhất để có cùng instance: lời gọi <code>const</code> với cùng đối số được Dart <strong>canonicalize</strong> thành một instance lúc biên dịch (<a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>). Vì vậy nên tách phần tĩnh thành <code>StatelessWidget</code> có <code>const</code> constructor thay vì hàm helper <code>Widget _buildTerms()</code> (tạo cây mới mỗi lần gọi, không có Element riêng). Widget phụ thuộc dữ liệu runtime thì không <code>const</code> được; khi đó cắt rebuild bằng cách đẩy state xuống thấp hơn. Đo và tối ưu sâu hơn thuộc 10.2.2 Build Cost Optimization and Const (chưa có bài).</p>
+<p><code>const</code> là cách đơn giản nhất để có cùng instance: lời gọi <code>const</code> với cùng đối số được Dart <strong>canonicalize</strong> thành một instance lúc biên dịch (<a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>). Vì vậy nên tách phần tĩnh thành <code>StatelessWidget</code> có <code>const</code> constructor thay vì hàm helper <code>Widget _buildHelp()</code> (tạo cây mới mỗi lần gọi, không có Element riêng). Widget phụ thuộc dữ liệu runtime thì không <code>const</code> được; khi đó cắt rebuild bằng cách đẩy state xuống thấp hơn. Đo và tối ưu sâu hơn thuộc 10.2.2 Build Cost Optimization and Const (chưa có bài).</p>
 
-<h4>Ví dụ: đồng hồ đếm ngược flash sale</h4>
+<h4>Ví dụ: đồng hồ đếm ngược gửi lại mã xác thực</h4>
 
-<p><strong>Bài toán:</strong> đầu trang flash sale có đồng hồ cập nhật mỗi giây, bên dưới là khối điều khoản không đổi; mỗi giây chỉ chữ đếm ngược nên build lại.</p>
+<p><strong>Bài toán:</strong> sau khi đăng nhập bằng email, màn hình nhập mã xác thực có dòng "Gửi lại mã sau mm:ss" cập nhật mỗi giây, bên dưới là khối hướng dẫn không đổi; mỗi giây chỉ chữ đếm ngược nên build lại.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
   <li><code>Timer.periodic</code> gọi <code>setState</code> mỗi giây.</li>
-  <li><code>build()</code> trả về cây mới: <code>Text</code> đếm ngược là instance mới, <code>const FlashSaleTerms()</code> là instance cũ.</li>
-  <li><code>updateChild</code> thấy <code>FlashSaleTerms</code> cùng instance nên bỏ qua cả subtree; chỉ <code>Text</code> được cập nhật.</li>
+  <li><code>build()</code> trả về cây mới: <code>Text</code> đếm ngược là instance mới, <code>const VerificationHelp()</code> là instance cũ.</li>
+  <li><code>updateChild</code> thấy <code>VerificationHelp</code> cùng instance nên bỏ qua cả subtree; chỉ <code>Text</code> được cập nhật.</li>
 </ol>
 
 <div class="mermaid">
@@ -11857,35 +12466,35 @@ flowchart TD
     A["(1) Timer mỗi giây gọi setState"] --&gt; B["(2) build() trả về cây widget mới"]
     B --&gt; C{"(3) child.widget == newWidget?"}
     C --&gt;|"Text mới: khác instance"| D["update, RenderParagraph vẽ lại số giây"]
-    C --&gt;|"const FlashSaleTerms: cùng instance"| E["bỏ qua cả subtree điều khoản"]
+    C --&gt;|"const VerificationHelp: cùng instance"| E["bỏ qua cả subtree hướng dẫn"]
 </div>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// flash_sale_header.dart
+<pre data-lang="dart"><code>// resend_code_countdown.dart
 import 'dart:async';
 
 import 'package:flutter/widgets.dart'; // chỉ dùng widget nền tảng
 
-class FlashSaleHeader extends StatefulWidget {
-  const FlashSaleHeader({super.key, required this.endsAt});
+class ResendCodeCountdown extends StatefulWidget {
+  const ResendCodeCountdown({super.key, required this.availableAt});
 
-  final DateTime endsAt;
+  final DateTime availableAt; // thời điểm được phép gửi lại mã
 
   @override
-  State&lt;FlashSaleHeader&gt; createState() =&gt; _FlashSaleHeaderState();
+  State&lt;ResendCodeCountdown&gt; createState() =&gt; _ResendCodeCountdownState();
 }
 
-class _FlashSaleHeaderState extends State&lt;FlashSaleHeader&gt; {
+class _ResendCodeCountdownState extends State&lt;ResendCodeCountdown&gt; {
   late final Timer _ticker;
   late Duration _remaining;
 
   @override
   void initState() {
     super.initState();
-    _remaining = widget.endsAt.difference(DateTime.now());
+    _remaining = widget.availableAt.difference(DateTime.now());
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
-      setState(() =&gt; _remaining = widget.endsAt.difference(DateTime.now())); // (1)
+      setState(() =&gt; _remaining = widget.availableAt.difference(DateTime.now())); // (1)
     });
   }
 
@@ -11902,35 +12511,35 @@ class _FlashSaleHeaderState extends State&lt;FlashSaleHeader&gt; {
     final ss = (seconds % 60).toString().padLeft(2, '0');
     return Column(
       children: [
-        Text('Kết thúc sau $mm:$ss'), // (2) instance mới mỗi giây
-        const FlashSaleTerms(), // (2)(3) cùng instance: không build lại
+        Text('Gửi lại mã sau $mm:$ss'), // (2) instance mới mỗi giây
+        const VerificationHelp(), // (2)(3) cùng instance: không build lại
       ],
     );
   }
 }
 
-class FlashSaleTerms extends StatelessWidget {
-  const FlashSaleTerms({super.key});
+class VerificationHelp extends StatelessWidget {
+  const VerificationHelp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return const Padding(
       padding: EdgeInsets.all(16),
       child: Text(
-        'Mỗi khách hàng mua tối đa 2 sản phẩm. Không áp dụng cùng mã giảm giá khác. '
-        'Đơn huỷ sau khi thanh toán được hoàn tiền trong 7 ngày làm việc.',
+        'Mã gồm 6 chữ số đã được gửi tới email của bạn và có hiệu lực trong 10 phút. '
+        'Không thấy thư thì kiểm tra thư mục Spam.',
       ),
     );
   }
 }</code></pre>
 
-<p><strong>Kết quả:</strong> đặt <code>debugPrint('build FlashSaleTerms')</code> trong <code>FlashSaleTerms.build</code>: log chỉ in một lần. Bỏ <code>const</code> trước <code>FlashSaleTerms()</code>: log in mỗi giây.</p>
+<p><strong>Kết quả:</strong> đặt <code>debugPrint('build VerificationHelp')</code> trong <code>VerificationHelp.build</code>: log chỉ in một lần. Bỏ <code>const</code> trước <code>VerificationHelp()</code>: log in mỗi giây.</p>
 
 <h3>9. Lifting state up và chọn Stateless hay Stateful</h3>
 
 <p>Câu hỏi thiết kế quan trọng nhất là <strong>state nên nằm ở đâu</strong>. Quy tắc (chung với Compose): đặt state ở <strong>widget cha chung thấp nhất</strong> của mọi widget cần đọc hoặc ghi nó. Chuyển state từ con lên cha gọi là <strong>lifting state up (nâng state lên)</strong>: cha giữ state; con thành <code>StatelessWidget</code> nhận <strong>giá trị</strong> và <strong>callback</strong> (<code>ValueChanged&lt;T&gt;</code>, <code>VoidCallback</code>); con gọi callback, cha <code>setState</code> và truyền giá trị mới xuống.</p>
 
-<p>Tài liệu Flutter phân biệt <strong>ephemeral state</strong> (của một widget: tab đang chọn, text đang gõ), hợp với <code>setState</code>, với <strong>app state</strong> (nhiều màn hình cần: giỏ hàng, phiên đăng nhập), thường cần công cụ khác: <a href="inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>, rồi 4.1.1 ChangeNotifier and ValueNotifier, 4.2.1 Provider (chưa có bài).</p>
+<p>Tài liệu Flutter phân biệt <strong>ephemeral state</strong> (của một widget: tab đang chọn, text đang gõ), hợp với <code>setState</code>, với <strong>app state</strong> (nhiều màn hình cần: danh sách yêu thích, phiên đăng nhập), thường cần công cụ khác (<code>testing_app</code> giữ <code>Favorites</code> trong một <code>ChangeNotifier</code> vì cả <code>HomePage</code> lẫn <code>FavoritesPage</code> đều đọc nó): <a href="inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>, rồi 4.1.1 ChangeNotifier and ValueNotifier, 4.2.1 Provider (chưa có bài).</p>
 
 <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
   <thead>
@@ -11963,107 +12572,106 @@ class FlashSaleTerms extends StatelessWidget {
   </tbody>
 </table>
 
-<h4>Ví dụ: checklist hiển thị tiến độ "Đã chuẩn bị 2/3"</h4>
+<h4>Ví dụ: trang yêu thích hiển thị "Đã chọn 2/3" và bỏ các mục đã chọn</h4>
 
-<p><strong>Bài toán:</strong> checklist ở mục 7 cần thêm tiêu đề "Đã chuẩn bị 2/3". Cha không đọc được <code>_done</code> nằm trong State của từng dòng, nên state phải được nâng lên.</p>
+<p><strong>Bài toán:</strong> trang Favorites ở mục 7 cần thêm tiêu đề "Đã chọn 2/3" và nút "Bỏ mục đã chọn". Cha không đọc được <code>_selected</code> nằm trong State của từng dòng, nên state phải được nâng lên.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li><code>ChecklistTile</code> thành <code>StatelessWidget</code>, nhận <code>item</code> và <code>onChanged</code>.</li>
-  <li>Tích một dòng: <code>CheckboxListTile</code> gọi <code>onChanged(true)</code>, dòng chuyển lên cha.</li>
-  <li>Cha <code>setState</code>, thay item bằng bản sao có <code>done: true</code>.</li>
-  <li>Cha build lại: tiêu đề tính lại tiến độ, các dòng nhận <code>done</code> mới.</li>
+  <li><code>FavoriteItemTile</code> thành <code>StatelessWidget</code>, nhận <code>selected</code> và <code>onSelectedChanged</code>.</li>
+  <li>Chọn một dòng: <code>CheckboxListTile</code> gọi <code>onSelectedChanged(true)</code>, giá trị chuyển lên cha.</li>
+  <li>Cha <code>setState</code>, thêm số hiệu của mục vào <code>_selected</code>.</li>
+  <li>Cha build lại: tiêu đề tính lại số mục đã chọn, các dòng nhận <code>selected</code> mới.</li>
 </ol>
 
 <div class="mermaid">
 sequenceDiagram
     participant U as Người dùng
-    participant Tile as ChecklistTile
-    participant Parent as _TripChecklistState
-    U-&gt;&gt;Tile: (2) tích "Hộ chiếu"
-    Tile-&gt;&gt;Parent: (2) onChanged(true)
-    Parent-&gt;&gt;Parent: (3) setState, item.copyWith(done: true)
-    Parent-&gt;&gt;Tile: (4) build lại, truyền done = true
-    Parent-&gt;&gt;Parent: (4) tiêu đề "Đã chuẩn bị 1/3"
+    participant Tile as FavoriteItemTile
+    participant Parent as _FavoritesPageState
+    U-&gt;&gt;Tile: (2) chọn "Item 3"
+    Tile-&gt;&gt;Parent: (2) onSelectedChanged(true)
+    Parent-&gt;&gt;Parent: (3) setState, _selected.add(3)
+    Parent-&gt;&gt;Tile: (4) build lại, truyền selected = true
+    Parent-&gt;&gt;Parent: (4) tiêu đề "Đã chọn 1/3"
 </div>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// trip_checklist.dart (phiên bản nâng state lên)
+<pre data-lang="dart"><code>// favorites.dart (phiên bản nâng state lên)
 import 'package:material_ui/material_ui.dart';
 
-class ChecklistItem {
-  const ChecklistItem({required this.id, required this.title, this.done = false});
-  final String id;
-  final String title;
-  final bool done;
-
-  ChecklistItem copyWith({bool? done}) =&gt;
-      ChecklistItem(id: id, title: title, done: done ?? this.done);
-}
-
-class ChecklistTile extends StatelessWidget {
-  const ChecklistTile({
+class FavoriteItemTile extends StatelessWidget {
+  const FavoriteItemTile(
+    this.itemNo, {
     super.key,
-    required this.item,
-    required this.onChanged,
-    required this.onDelete,
+    required this.selected,
+    required this.onSelectedChanged,
+    required this.onRemove,
   });
 
-  final ChecklistItem item; // (1) giá trị từ cha
-  final ValueChanged&lt;bool&gt; onChanged; // (1) callback lên cha
-  final VoidCallback onDelete;
+  final int itemNo;
+  final bool selected; // (1) giá trị từ cha
+  final ValueChanged&lt;bool&gt; onSelectedChanged; // (1) callback lên cha
+  final VoidCallback onRemove;
 
   @override
   Widget build(BuildContext context) {
     return CheckboxListTile(
-      value: item.done,
-      onChanged: (value) =&gt; onChanged(value ?? false), // (2)
-      title: Text(item.title),
+      value: selected,
+      onChanged: (value) =&gt; onSelectedChanged(value ?? false), // (2)
+      title: Text('Item $itemNo'),
       secondary: IconButton(
-        icon: const Icon(Icons.delete_outline),
-        onPressed: onDelete,
+        icon: const Icon(Icons.close),
+        onPressed: onRemove,
       ),
     );
   }
 }
 
-class TripChecklist extends StatefulWidget {
-  const TripChecklist({super.key});
+class FavoritesPage extends StatefulWidget {
+  const FavoritesPage({super.key});
 
   @override
-  State&lt;TripChecklist&gt; createState() =&gt; _TripChecklistState();
+  State&lt;FavoritesPage&gt; createState() =&gt; _FavoritesPageState();
 }
 
-class _TripChecklistState extends State&lt;TripChecklist&gt; {
-  List&lt;ChecklistItem&gt; _items = const [
-    ChecklistItem(id: 'passport', title: 'Hộ chiếu'),
-    ChecklistItem(id: 'charger', title: 'Sạc điện thoại'),
-    ChecklistItem(id: 'ticket', title: 'Vé máy bay'),
-  ];
+class _FavoritesPageState extends State&lt;FavoritesPage&gt; {
+  List&lt;int&gt; _favoriteItems = [3, 7, 12];
+  final Set&lt;int&gt; _selected = {};
 
-  void _setDone(String id, bool done) {
+  void _setSelected(int itemNo, bool selected) {
     setState(() { // (3)
-      _items = [
-        for (final item in _items) item.id == id ? item.copyWith(done: done) : item,
-      ];
+      selected ? _selected.add(itemNo) : _selected.remove(itemNo);
+    });
+  }
+
+  void _removeSelected() {
+    setState(() {
+      _favoriteItems = _favoriteItems.where((n) =&gt; !_selected.contains(n)).toList();
+      _selected.clear();
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final doneCount = _items.where((item) =&gt; item.done).length;
     return Column(
       children: [
-        Text('Đã chuẩn bị $doneCount/\${_items.length}'), // (4)
-        for (final item in _items)
-          ChecklistTile(
-            key: ValueKey(item.id), // vẫn giữ key: danh tính theo dữ liệu
-            item: item,
-            onChanged: (done) =&gt; _setDone(item.id, done),
-            onDelete: () =&gt; setState(() {
-              _items = _items.where((other) =&gt; other.id != item.id).toList();
+        Text('Đã chọn \${_selected.length}/\${_favoriteItems.length}'), // (4)
+        TextButton(
+          onPressed: _selected.isEmpty ? null : _removeSelected,
+          child: const Text('Bỏ mục đã chọn'),
+        ),
+        for (final itemNo in _favoriteItems)
+          FavoriteItemTile(
+            itemNo,
+            key: ValueKey(itemNo), // vẫn giữ key: danh tính theo dữ liệu
+            selected: _selected.contains(itemNo),
+            onSelectedChanged: (selected) =&gt; _setSelected(itemNo, selected),
+            onRemove: () =&gt; setState(() {
+              _favoriteItems = _favoriteItems.where((n) =&gt; n != itemNo).toList();
+              _selected.remove(itemNo);
             }),
           ),
       ],
@@ -12071,7 +12679,7 @@ class _TripChecklistState extends State&lt;TripChecklist&gt; {
   }
 }</code></pre>
 
-<p><strong>Kết quả:</strong> tích hai dòng thì tiêu đề hiện "Đã chuẩn bị 2/3"; xoá một dòng đã tích thì tiêu đề và các dòng còn lại đều đúng. Key vẫn nên giữ cho dòng có state cục bộ khác (animation, text đang gõ).</p>
+<p><strong>Kết quả:</strong> chọn hai dòng thì tiêu đề hiện "Đã chọn 2/3"; bấm "Bỏ mục đã chọn" thì còn một dòng, tiêu đề về "Đã chọn 0/1". Key vẫn nên giữ cho dòng có state cục bộ khác (animation, text đang gõ).</p>
 
 <h2>Deep Dive: đọc updateChild và updateChildren trong framework.dart</h2>
 
@@ -12085,17 +12693,17 @@ class _TripChecklistState extends State&lt;TripChecklist&gt; {
 
 <h2>Ví dụ thực tế</h2>
 
-<h3>Ví dụ: giỏ hàng sửa số lượng và vuốt để xoá</h3>
+<h3>Ví dụ: form nhập nhiều email, sửa tại chỗ và vuốt để xoá</h3>
 
-<p><strong>Bài toán:</strong> giỏ hàng có các dòng sản phẩm, mỗi dòng có ô nhập số lượng (có thể đang gõ dở) và vuốt trái để xoá; tổng tiền phải luôn khớp. Ví dụ gom bốn quyết định: nâng danh sách lên <code>_CartScreenState</code>, text đang gõ là ephemeral state trong <code>TextEditingController</code> của từng dòng, controller theo đúng vòng đời, key đặt trên <code>Dismissible</code> (widget trực tiếp do <code>itemBuilder</code> trả về) kèm <code>findChildIndexCallback</code>.</p>
+<p><strong>Bài toán:</strong> màn hình "Mời thành viên" cho nhập nhiều email; mỗi dòng có ô nhập (có thể đang gõ dở), xác nhận bằng phím Enter, vuốt trái để xoá; nút "Gửi lời mời (N)" phải luôn đếm đúng số email đã xác nhận. Ví dụ gom bốn quyết định: nâng danh sách lên <code>_InviteFormState</code>, text đang gõ và lỗi validate là ephemeral state của từng dòng (<code>TextEditingController</code>, <code>_errorText</code>), controller theo đúng vòng đời, key đặt trên <code>Dismissible</code> (widget trực tiếp do <code>itemBuilder</code> trả về) kèm <code>findChildIndexCallback</code>.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li><code>_CartScreenState</code> giữ <code>_lines</code>, tính <code>_total</code> trong <code>build</code>.</li>
-  <li><code>ListView.builder</code> dựng <code>Dismissible</code> có <code>ValueKey(productId)</code> bọc <code>CartLineTile</code>.</li>
-  <li>Sửa số lượng và bấm xác nhận: <code>_CartLineTileState</code> kiểm tra giá trị, gọi <code>onQuantityChanged</code>; cha <code>setState</code>.</li>
-  <li>Cha build lại: tổng tiền mới; <code>CartLineTile</code> nhận <code>line</code> mới, <code>didUpdateWidget</code> đồng bộ controller nếu số lượng bị đổi từ bên ngoài.</li>
+  <li><code>_InviteFormState</code> giữ <code>_entries</code>, đếm email đã xác nhận trong <code>build</code>.</li>
+  <li><code>ListView.builder</code> dựng <code>Dismissible</code> có <code>ValueKey(entry.id)</code> bọc <code>InviteEmailTile</code>.</li>
+  <li>Gõ email rồi bấm Enter: <code>_InviteEmailTileState</code> kiểm tra định dạng; sai thì <code>setState</code> hiện lỗi ngay tại dòng, đúng thì gọi <code>onEmailChanged</code>; cha <code>setState</code> lưu email đã chuẩn hoá (bỏ khoảng trắng, chữ thường).</li>
+  <li>Cha build lại: nút đếm lại; <code>InviteEmailTile</code> nhận <code>entry</code> mới, <code>didUpdateWidget</code> đồng bộ controller khi email cha lưu khác chữ đang hiện.</li>
   <li>Vuốt xoá dòng đầu: <code>onDismissed</code> gọi <code>_remove</code>, cha <code>setState</code>.</li>
   <li>Sliver gọi <code>findChildIndexCallback</code> với key của từng Element cũ để tìm index mới, nên các dòng còn lại <strong>giữ nguyên</strong> <code>State</code>, kể cả text đang gõ dở.</li>
   <li>Element của dòng bị xoá bị gỡ; cuối frame, <code>dispose</code> huỷ controller của nó.</li>
@@ -12104,106 +12712,95 @@ class _TripChecklistState extends State&lt;TripChecklist&gt; {
 <div class="mermaid">
 sequenceDiagram
     participant U as Người dùng
-    participant Cart as _CartScreenState
+    participant Form as _InviteFormState
     participant List as SliverList
-    participant Tile as _CartLineTileState
-    Cart-&gt;&gt;List: (1)(2) build ListView.builder, key = ValueKey(productId)
-    U-&gt;&gt;Tile: (3) nhập số lượng, bấm xác nhận
-    Tile-&gt;&gt;Cart: (3) onQuantityChanged(4), setState
-    Cart-&gt;&gt;Tile: (4) line mới, didUpdateWidget đồng bộ controller
-    U-&gt;&gt;Cart: (5) vuốt xoá dòng đầu, setState
-    Cart-&gt;&gt;List: (6) build lại, findChildIndexCallback(key)
+    participant Tile as _InviteEmailTileState
+    Form-&gt;&gt;List: (1)(2) build ListView.builder, key = ValueKey(entry.id)
+    U-&gt;&gt;Tile: (3) gõ email, bấm Enter
+    Tile-&gt;&gt;Form: (3) onEmailChanged(email), setState
+    Form-&gt;&gt;Tile: (4) entry mới, didUpdateWidget đồng bộ controller
+    U-&gt;&gt;Form: (5) vuốt xoá dòng đầu, setState
+    Form-&gt;&gt;List: (6) build lại, findChildIndexCallback(key)
     List-&gt;&gt;Tile: (6) dòng còn lại giữ State ở index mới
     List-&gt;&gt;Tile: (7) dòng bị xoá, cuối frame dispose() controller
 </div>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// cart_screen.dart
-import 'package:flutter/services.dart';
+<pre data-lang="dart"><code>// invite_form.dart
 import 'package:material_ui/material_ui.dart';
 
-class CartLine {
-  const CartLine({
-    required this.productId,
-    required this.name,
-    required this.unitPrice,
-    required this.quantity,
-  });
+class InviteEntry {
+  const InviteEntry({required this.id, this.email = ''});
 
-  final String productId;
-  final String name;
-  final int unitPrice; // VND
-  final int quantity;
+  final int id; // danh tính ổn định của dòng, không phải vị trí
+  final String email; // email đã xác nhận, rỗng nếu chưa
 
-  CartLine copyWith({int? quantity}) =&gt; CartLine(
-        productId: productId,
-        name: name,
-        unitPrice: unitPrice,
-        quantity: quantity ?? this.quantity,
-      );
+  InviteEntry copyWith({String? email}) =&gt;
+      InviteEntry(id: id, email: email ?? this.email);
 }
 
-class CartScreen extends StatefulWidget {
-  const CartScreen({super.key, required this.initialLines});
-
-  final List&lt;CartLine&gt; initialLines;
+class InviteForm extends StatefulWidget {
+  const InviteForm({super.key});
 
   @override
-  State&lt;CartScreen&gt; createState() =&gt; _CartScreenState();
+  State&lt;InviteForm&gt; createState() =&gt; _InviteFormState();
 }
 
-class _CartScreenState extends State&lt;CartScreen&gt; {
-  late List&lt;CartLine&gt; _lines; // (1) state được nâng lên: tổng tiền cần nó
+class _InviteFormState extends State&lt;InviteForm&gt; {
+  List&lt;InviteEntry&gt; _entries = const [ // (1) state được nâng lên: nút gửi cần nó
+    InviteEntry(id: 1),
+    InviteEntry(id: 2),
+    InviteEntry(id: 3),
+  ];
+  int _nextId = 4;
 
-  @override
-  void initState() {
-    super.initState();
-    _lines = List.of(widget.initialLines);
+  void _add() {
+    setState(() =&gt; _entries = [..._entries, InviteEntry(id: _nextId++)]);
   }
 
-  int get _total =&gt;
-      _lines.fold(0, (sum, line) =&gt; sum + line.unitPrice * line.quantity);
-
-  void _updateQuantity(String productId, int quantity) {
-    setState(() { // (3)
-      _lines = [
-        for (final line in _lines)
-          line.productId == productId ? line.copyWith(quantity: quantity) : line,
+  void _updateEmail(int id, String email) {
+    setState(() { // (3) lưu bản đã chuẩn hoá
+      _entries = [
+        for (final entry in _entries)
+          entry.id == id ? entry.copyWith(email: email.trim().toLowerCase()) : entry,
       ];
     });
   }
 
-  void _remove(String productId) {
+  void _remove(int id) {
     setState(() { // (5)
-      _lines = _lines.where((line) =&gt; line.productId != productId).toList();
+      _entries = _entries.where((entry) =&gt; entry.id != id).toList();
     });
   }
 
   int? _indexOfKey(Key key) { // (6) cho sliver biết Element có key này giờ ở index nào
-    if (key is! ValueKey&lt;String&gt;) return null;
-    final index = _lines.indexWhere((line) =&gt; line.productId == key.value);
+    if (key is! ValueKey&lt;int&gt;) return null;
+    final index = _entries.indexWhere((entry) =&gt; entry.id == key.value);
     return index == -1 ? null : index;
   }
 
   @override
   Widget build(BuildContext context) {
+    final confirmed = _entries.where((entry) =&gt; entry.email.isNotEmpty).length;
     return Scaffold(
-      appBar: AppBar(title: const Text('Giỏ hàng')),
+      appBar: AppBar(
+        title: const Text('Mời thành viên'),
+        actions: [IconButton(onPressed: _add, icon: const Icon(Icons.add))],
+      ),
       body: ListView.builder(
-        itemCount: _lines.length,
+        itemCount: _entries.length,
         findChildIndexCallback: _indexOfKey,
         itemBuilder: (context, index) {
-          final line = _lines[index];
+          final entry = _entries[index];
           return Dismissible( // (2) widget trực tiếp trong danh sách mang key
-            key: ValueKey(line.productId),
+            key: ValueKey(entry.id),
             direction: DismissDirection.endToStart,
             background: const ColoredBox(color: Colors.red),
-            onDismissed: (_) =&gt; _remove(line.productId),
-            child: CartLineTile(
-              line: line,
-              onQuantityChanged: (quantity) =&gt;
-                  _updateQuantity(line.productId, quantity),
+            onDismissed: (_) =&gt; _remove(entry.id),
+            child: InviteEmailTile(
+              entry: entry,
+              onEmailChanged: (email) =&gt; _updateEmail(entry.id, email),
             ),
           );
         },
@@ -12212,8 +12809,8 @@ class _CartScreenState extends State&lt;CartScreen&gt; {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: FilledButton(
-            onPressed: _lines.isEmpty ? null : () {},
-            child: Text('Thanh toán $_total đ'), // (1)(4)
+            onPressed: confirmed == 0 ? null : () {},
+            child: Text('Gửi lời mời ($confirmed)'), // (1)(4)
           ),
         ),
       ),
@@ -12221,92 +12818,88 @@ class _CartScreenState extends State&lt;CartScreen&gt; {
   }
 }
 
-class CartLineTile extends StatefulWidget {
-  const CartLineTile({
+class InviteEmailTile extends StatefulWidget {
+  const InviteEmailTile({
     super.key,
-    required this.line,
-    required this.onQuantityChanged,
+    required this.entry,
+    required this.onEmailChanged,
   });
 
-  final CartLine line;
-  final ValueChanged&lt;int&gt; onQuantityChanged;
+  final InviteEntry entry;
+  final ValueChanged&lt;String&gt; onEmailChanged;
 
   @override
-  State&lt;CartLineTile&gt; createState() =&gt; _CartLineTileState();
+  State&lt;InviteEmailTile&gt; createState() =&gt; _InviteEmailTileState();
 }
 
-class _CartLineTileState extends State&lt;CartLineTile&gt; {
-  late final TextEditingController _quantityController;
+class _InviteEmailTileState extends State&lt;InviteEmailTile&gt; {
+  static final _emailPattern = RegExp(r'^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+
+  late final TextEditingController _emailController;
+  String? _errorText; // ephemeral state: chỉ dòng này cần biết
 
   @override
   void initState() {
     super.initState();
-    _quantityController = TextEditingController(text: '\${widget.line.quantity}');
+    _emailController = TextEditingController(text: widget.entry.email);
   }
 
   @override
-  void didUpdateWidget(CartLineTile oldWidget) {
+  void didUpdateWidget(InviteEmailTile oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final text = '\${widget.line.quantity}';
-    // (4) số lượng đổi từ bên ngoài (ví dụ server điều chỉnh tồn kho): đồng bộ ô nhập
-    if (oldWidget.line.quantity != widget.line.quantity &amp;&amp;
-        _quantityController.text != text) {
-      _quantityController.text = text;
+    // (4) cha chuẩn hoá email (" An@Example.com " thành "an@example.com"): đồng bộ ô nhập
+    if (oldWidget.entry.email != widget.entry.email &amp;&amp;
+        _emailController.text != widget.entry.email) {
+      _emailController.text = widget.entry.email;
     }
   }
 
   @override
   void dispose() {
-    _quantityController.dispose(); // (7)
+    _emailController.dispose(); // (7)
     super.dispose();
   }
 
   void _submit(String value) { // (3)
-    final quantity = int.tryParse(value);
-    if (quantity == null || quantity &lt; 1) {
-      _quantityController.text = '\${widget.line.quantity}'; // nhập sai: trả lại giá trị cũ
+    if (!_emailPattern.hasMatch(value.trim())) {
+      setState(() =&gt; _errorText = 'Email không hợp lệ'); // lỗi hiện tại dòng, cha không biết
       return;
     }
-    widget.onQuantityChanged(quantity);
+    setState(() =&gt; _errorText = null);
+    widget.onEmailChanged(value);
   }
 
   @override
   Widget build(BuildContext context) {
-    final line = widget.line;
     return ListTile(
-      title: Text(line.name),
-      subtitle: Text('\${line.unitPrice} đ x \${line.quantity}'),
-      trailing: SizedBox(
-        width: 56,
-        child: TextField(
-          controller: _quantityController,
-          keyboardType: TextInputType.number,
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-          textAlign: TextAlign.center,
-          onSubmitted: _submit,
-        ),
+      title: TextField(
+        controller: _emailController,
+        keyboardType: TextInputType.emailAddress,
+        decoration: InputDecoration(labelText: 'Email', errorText: _errorText),
+        onSubmitted: _submit,
       ),
     );
   }
 }</code></pre>
 
+<p>Ô email (<code>InputDecoration(labelText: 'Email')</code>) và cách giữ dữ liệu form trong <code>State</code> lấy từ <code>form_app/lib/src/sign_in_http.dart</code>. Phần còn lại tự viết cho bài: <code>form_app/lib/src/validation.dart</code> validate bằng <code>TextFormField.validator</code> qua <code>Form</code>, còn ở đây kiểm tra trong <code>onSubmitted</code> và giữ <code>_errorText</code> trong <code>State</code> của dòng để lỗi là ephemeral state; danh sách động, <code>Dismissible</code> và <code>findChildIndexCallback</code> được thêm để minh hoạ Key trong danh sách lazy (flutter/samples không có sample tương ứng).</p>
+
 <p><strong>Kết quả:</strong></p>
 
 <ul>
-  <li>Sửa số lượng dòng thứ hai thành 4 rồi xác nhận: phụ đề dòng đó và nút "Thanh toán" cập nhật cùng frame.</li>
-  <li>Gõ dở "7" ở dòng thứ hai rồi vuốt xoá dòng đầu: dòng thứ hai trượt lên index 0 và <strong>vẫn giữ</strong> chữ "7".</li>
-  <li>Bỏ <code>findChildIndexCallback</code> rồi lặp lại: dòng thứ hai vẫn đúng sản phẩm (key khác nhau nên không lệch), nhưng chữ "7" mất vì <code>State</code> bị tạo lại.</li>
+  <li>Gõ " An@Example.com " ở dòng thứ hai rồi bấm Enter: ô hiện "an@example.com" và nút đổi thành "Gửi lời mời (1)" cùng frame.</li>
+  <li>Gõ "abc" rồi Enter: dòng đó hiện "Email không hợp lệ", nút không đổi.</li>
+  <li>Gõ dở "minh@" ở dòng thứ hai rồi vuốt xoá dòng đầu: dòng thứ hai trượt lên index 0 và <strong>vẫn giữ</strong> chữ "minh@".</li>
+  <li>Bỏ <code>findChildIndexCallback</code> rồi lặp lại: dòng thứ hai vẫn đúng dòng (key khác nhau nên không lệch), nhưng chữ "minh@" mất vì <code>State</code> bị tạo lại.</li>
 </ul>
-
-<p>Định dạng tiền theo locale thuộc <a href="../styling/localization_i18n.md" target="_blank" rel="noopener">3.2.3 Localization and Internationalization</a>; ví dụ dùng số nguyên để tập trung vào widget.</p>
 
 <h3>Ví dụ: reset form khi đổi bản ghi đang sửa</h3>
 
-<p>Màn hình "Sửa địa chỉ giao hàng" dùng chung một form cho nhiều địa chỉ; chọn địa chỉ khác thì toàn bộ state của form (text đã sửa, lỗi validate) phải làm mới. Thay vì reset từng controller trong <code>didUpdateWidget</code>, đặt <code>key: ValueKey(address.id)</code> lên form: id đổi thì <code>canUpdate</code> sai, framework <code>dispose</code> State cũ và tạo State mới. Đây là dùng key <strong>có chủ đích</strong> để ép tạo state mới, chiều ngược lại của lỗi ở mục 7.</p>
+<p>Form sửa sự kiện kiểu <code>FormWidgetsDemo</code> của <code>form_app</code> (title, description, date) được dùng chung cho nhiều sự kiện trong một màn hình master-detail; chọn sự kiện khác thì toàn bộ state của form (text đã sửa, lỗi validate) phải làm mới. Thay vì reset từng controller trong <code>didUpdateWidget</code>, đặt <code>key: ValueKey(event.id)</code> lên form: id đổi thì <code>canUpdate</code> sai, framework <code>dispose</code> State cũ và tạo State mới. Đây là dùng key <strong>có chủ đích</strong> để ép tạo state mới, chiều ngược lại của lỗi ở mục 7.</p>
 
 <h3>Ví dụ: gọi validate của Form bằng GlobalKey</h3>
 
-<p>Chỗ dùng <code>GlobalKey</code> phổ biến và hợp lý nhất là gọi method của một <code>State</code> bên dưới từ widget bên trên: <code>final _formKey = GlobalKey&lt;FormState&gt;();</code> là <strong>field của State</strong> (tạo một lần), gắn vào <code>Form(key: _formKey, ...)</code>, rồi nút "Đăng nhập" gọi <code>_formKey.currentState!.validate()</code>.</p>
+<p>Chỗ dùng <code>GlobalKey</code> phổ biến và hợp lý nhất là gọi method của một <code>State</code> bên dưới từ widget bên trên. Trong <code>form_app/lib/src/validation.dart</code>, <code>_FormValidationDemoState</code> khai báo <code>final _formKey = GlobalKey&lt;FormState&gt;();</code> là <strong>field của State</strong> (tạo một lần), gắn vào <code>Form(key: _formKey, ...)</code>, rồi nút "Submit" trên <code>AppBar</code> gọi <code>_formKey.currentState!.validate()</code>; <code>validate()</code> chạy <code>validator</code> của mọi <code>TextFormField</code> bên dưới và trả <code>false</code> nếu có ô lỗi.</p>
 
 <h2>So sánh với các cách tiếp cận khác</h2>
 
@@ -12366,7 +12959,7 @@ class _CartLineTileState extends State&lt;CartLineTile&gt; {
 <p><code>StatelessWidget</code> là mặc định; <code>StatefulWidget</code> + <code>setState</code> khi có ephemeral state hoặc sở hữu object có vòng đời (bảng ở mục 9). <strong>Không nên, hoặc không đủ, khi:</strong></p>
 
 <ul>
-  <li><strong>Dữ liệu cần ở nhiều màn hình hoặc nhiều tầng</strong> (giỏ hàng, phiên đăng nhập): nâng <code>setState</code> lên gốc làm cả cây build lại và phải truyền callback qua nhiều tầng. Dùng <a href="inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a> và Session 04.</li>
+  <li><strong>Dữ liệu cần ở nhiều màn hình hoặc nhiều tầng</strong> (danh sách yêu thích, phiên đăng nhập): nâng <code>setState</code> lên gốc làm cả cây build lại và phải truyền callback qua nhiều tầng. Dùng <a href="inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a> và Session 04.</li>
   <li><strong>Logic nghiệp vụ phức tạp</strong> (gọi API, cache, retry) nằm trong <code>State</code>: khó test và tái sử dụng; tách ra lớp riêng (8.2.1 App Architecture and Layers, chưa có bài).</li>
   <li><strong>Dùng <code>GlobalKey</code> để với vào state của widget khác</strong> thay vì truyền dữ liệu: tạo phụ thuộc ẩn. Chỉ dùng cho <code>Form</code>, <code>Navigator</code>, <code>ScaffoldMessenger</code> hoặc khi thật sự cần dời subtree.</li>
 </ul>
@@ -12390,7 +12983,7 @@ Widget build(BuildContext context) =&gt; Text(widget.name);</code></pre>
 
 <p>Nếu cần bản sao (người dùng sửa được), xử lý cấu hình mới trong <code>didUpdateWidget</code> hoặc đổi Key để tạo State mới.</p>
 
-<p><strong>3. Tạo Future hoặc gọi API trong <code>build</code>.</strong> <code>FutureBuilder(future: api.fetchOrders(), ...)</code> gửi request mỗi lần build, mà build có thể chạy vì bàn phím hiện lên hay cha <code>setState</code>. Sửa: tạo Future một lần trong <code>initState</code>, lưu vào field.</p>
+<p><strong>3. Tạo Future hoặc gọi API trong <code>build</code>.</strong> <code>FutureBuilder(future: repository.fetchBooks(), ...)</code> gửi request mỗi lần build, mà build có thể chạy vì bàn phím hiện lên hay cha <code>setState</code>. Sửa: tạo Future một lần trong <code>initState</code>, lưu vào field.</p>
 
 <p><strong>4. Không huỷ tài nguyên trong <code>dispose</code>.</strong> Timer, subscription, listener giữ tham chiếu tới State đã chết (rò rỉ bộ nhớ) và gọi <code>setState</code> sau <code>dispose</code>. Sửa: mọi thứ tạo trong <code>initState</code> huỷ trong <code>dispose</code>; sau mỗi <code>await</code>, <code>if (!mounted) return;</code> (mục 6).</p>
 
@@ -12400,13 +12993,13 @@ Widget build(BuildContext context) =&gt; Text(widget.name);</code></pre>
 
 <pre data-lang="dart"><code>// ❌ debug báo "setState() callback argument returned a Future"
 setState(() async {
-  _orders = await repository.fetchOrders();
+  _books = await repository.fetchBooks();
 });
 
 // ✅ chờ xong bên ngoài, rồi setState đồng bộ
-final orders = await repository.fetchOrders();
+final books = await repository.fetchBooks();
 if (!mounted) return;
-setState(() =&gt; _orders = orders);</code></pre>
+setState(() =&gt; _books = books);</code></pre>
 
 <p><code>setState</code> đánh dấu dirty ngay sau khi callback trả về; phần sau <code>await</code> chạy ở một event sau đó, khi frame có thể đã build với dữ liệu cũ.</p>
 
@@ -12460,6 +13053,8 @@ setState(() =&gt; _orders = orders);</code></pre>
   <li>Source Flutter 3.50.0 (đọc trực tiếp tại tag <code>3.50.0</code>): <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/widgets/framework.dart" target="_blank" rel="noopener">framework.dart</a> (<code>Widget.canUpdate</code>, <code>State.setState</code>, <code>Element.markNeedsBuild</code>, <code>BuildOwner.scheduleBuildFor</code>, <code>BuildOwner.buildScope</code>, <code>Element.updateChild</code>, <code>Element.updateChildren</code>, <code>StatefulElement</code>), <code>widgets/binding.dart</code> (<code>WidgetsBinding.drawFrame</code>), <code>rendering/binding.dart</code> (<code>RendererBinding.drawFrame</code>), <code>widgets/sliver.dart</code> (<code>SliverMultiBoxAdaptorElement.performRebuild</code>).</li>
   <li>API: <a href="https://api.flutter.dev/flutter/widgets/StatelessWidget-class.html" target="_blank" rel="noopener">StatelessWidget</a>, <a href="https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html" target="_blank" rel="noopener">StatefulWidget</a>, <a href="https://api.flutter.dev/flutter/widgets/State-class.html" target="_blank" rel="noopener">State</a>, <a href="https://api.flutter.dev/flutter/widgets/State/setState.html" target="_blank" rel="noopener">State.setState</a>, <a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html" target="_blank" rel="noopener">BuildContext</a>, <a href="https://api.flutter.dev/flutter/widgets/BuildContext/mounted.html" target="_blank" rel="noopener">BuildContext.mounted</a>, <a href="https://api.flutter.dev/flutter/widgets/BuildOwner-class.html" target="_blank" rel="noopener">BuildOwner</a>, <a href="https://api.flutter.dev/flutter/widgets/Widget/canUpdate.html" target="_blank" rel="noopener">Widget.canUpdate</a>, <a href="https://api.flutter.dev/flutter/foundation/Key-class.html" target="_blank" rel="noopener">Key</a>, <a href="https://api.flutter.dev/flutter/widgets/GlobalKey-class.html" target="_blank" rel="noopener">GlobalKey</a>, <a href="https://api.flutter.dev/flutter/widgets/SliverChildBuilderDelegate/findChildIndexCallback.html" target="_blank" rel="noopener">SliverChildBuilderDelegate.findChildIndexCallback</a>.</li>
   <li>Docs: <a href="https://docs.flutter.dev/ui" target="_blank" rel="noopener">Building user interfaces with Flutter</a>, <a href="https://docs.flutter.dev/ui/interactivity" target="_blank" rel="noopener">Adding interactivity</a> (widget tự quản state, cha quản state), <a href="https://docs.flutter.dev/data-and-backend/state-mgmt/ephemeral-vs-app" target="_blank" rel="noopener">Differentiate between ephemeral state and app state</a>, <a href="https://docs.flutter.dev/resources/architectural-overview" target="_blank" rel="noopener">Flutter architectural overview</a>, <a href="https://docs.flutter.dev/tools/devtools/inspector" target="_blank" rel="noopener">DevTools Inspector</a>.</li>
+  <li>Sample chính chủ (<a href="https://github.com/flutter/samples" target="_blank" rel="noopener">flutter/samples</a>, nhánh <code>main</code>): <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/core/ui/tag_chip.dart" target="_blank" rel="noopener">compass_app/app/lib/ui/core/ui/tag_chip.dart</a> (mục 3), <a href="https://github.com/flutter/samples/blob/main/platform_channels/lib/src/event_channel_demo.dart" target="_blank" rel="noopener">platform_channels/lib/src/event_channel_demo.dart</a> và <a href="https://github.com/flutter/samples/blob/main/platform_channels/lib/src/accelerometer_event_channel.dart" target="_blank" rel="noopener">accelerometer_event_channel.dart</a> (mục 5), <a href="https://github.com/flutter/samples/blob/main/testing_app/lib/screens/favorites.dart" target="_blank" rel="noopener">testing_app/lib/screens/favorites.dart</a> và <a href="https://github.com/flutter/samples/blob/main/testing_app/lib/models/favorites.dart" target="_blank" rel="noopener">testing_app/lib/models/favorites.dart</a> (mục 7, 9), <a href="https://github.com/flutter/samples/blob/main/form_app/lib/src/form_widgets.dart" target="_blank" rel="noopener">form_app/lib/src/form_widgets.dart</a>, <a href="https://github.com/flutter/samples/blob/main/form_app/lib/src/sign_in_http.dart" target="_blank" rel="noopener">form_app/lib/src/sign_in_http.dart</a>, <a href="https://github.com/flutter/samples/blob/main/form_app/lib/src/validation.dart" target="_blank" rel="noopener">form_app/lib/src/validation.dart</a> (mục 6, Ví dụ thực tế).</li>
+  <li>examples/api của Flutter 3.50: <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/examples/api/lib/foundation/key/value_key.0.dart" target="_blank" rel="noopener">foundation/key/value_key.0.dart</a> (mục 4, 7); lõi <code>StreamBuilder</code> ở <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/widgets/async.dart" target="_blank" rel="noopener">widgets/async.dart</a> (<code>_StreamBuilderBaseState</code>, mục 5).</li>
   <li>Lint: <a href="https://pub.dev/packages/flutter_lints/changelog" target="_blank" rel="noopener">flutter_lints changelog</a>, <a href="https://dart.dev/tools/linter-rules/use_build_context_synchronously" target="_blank" rel="noopener">use_build_context_synchronously</a>.</li>
   <li>Lịch sử (repo <a href="https://github.com/flutter/flutter" target="_blank" rel="noopener">flutter/flutter</a>): commit 45c906d "Make fn3 the default widget framework" (10/2015), commit 95fc5ae "[rename fixit] \\*Component\\* -&gt; \\*Widget\\*" (3/2016), <a href="https://github.com/flutter/flutter/pull/3992" target="_blank" rel="noopener">#3992</a>, <a href="https://github.com/flutter/flutter/pull/111619" target="_blank" rel="noopener">#111619</a>, <a href="https://github.com/flutter/flutter/pull/147856" target="_blank" rel="noopener">#147856</a>, <a href="https://github.com/flutter/flutter/pull/149303" target="_blank" rel="noopener">#149303</a>.</li>
 </ul>
@@ -12470,7 +13065,7 @@ setState(() =&gt; _orders = orders);</code></pre>
     summary: 'InheritedWidget là widget đặt một giá trị vào một vị trí trong cây để mọi widget con cháu tra cứu theo kiểu trong thời gian O(1); widget nào tra cứu bằng dependOnInheritedWidgetOfExactType được ghi tên làm dependent và chỉ những widget đó được rebuild khi giá trị đổi và updateShouldNotify trả về true. Đây là cơ chế đứng sau Theme.of, MediaQuery.of, Localizations.of và các thư viện như Provider.',
     status: 'published',
     difficulty: 'intermediate',
-    estimatedReadingTime: '26 phút',
+    estimatedReadingTime: '29 phút',
     depth: 'deep-dive',
     tags: ['flutter', 'session-03', 'widget', 'inherited-widget', 'inherited-model', 'inherited-notifier', 'build-context', 'rebuild'],
     domain: 'Flutter Development',
@@ -12485,36 +13080,45 @@ setState(() =&gt; _orders = orders);</code></pre>
       'Debug được các lỗi context hay gặp: gọi of() trong initState, context nằm phía trên scope, scope không nhìn thấy được từ route khác.'
     ],
     knowledgeGap: 'Không hiểu InheritedWidget thì không giải thích được vì sao Theme.of(context) "tự cập nhật", vì sao gọi of() trong initState báo lỗi, vì sao một màn hình form rebuild liên tục khi bàn phím trượt lên chỉ vì đọc MediaQuery.of(context).size, hay vì sao dữ liệu đặt trong một màn hình lại "biến mất" ở màn hình được push sau đó. Khi lên Provider hoặc Riverpod, lập trình viên chỉ học thuộc watch/read mà không biết hai lệnh đó khác nhau ở việc có đăng ký phụ thuộc hay không.',
-    updatedAt: '2026-11-17',
-    readTime: '26 phút',
+    updatedAt: '2026-11-21',
+    readTime: '29 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
 
-<p>Ứng dụng nào cũng có những giá trị mà nhiều widget ở nhiều tầng cần đọc: theme, ngôn ngữ, kích thước màn hình, người dùng đang đăng nhập, đơn vị tiền tệ. Cách hiển nhiên nhất là truyền qua constructor, từ gốc xuống tận widget cần dùng:</p>
+<p>Ứng dụng nào cũng có những giá trị mà nhiều widget ở nhiều tầng cần đọc: theme, ngôn ngữ, kích thước màn hình, người dùng đang đăng nhập, định dạng giờ người dùng chọn. Cách hiển nhiên nhất là truyền qua constructor, từ gốc xuống tận widget cần dùng. Lấy sample <code>date_planner</code> (lịch sự kiện kiểu iOS): mỗi dòng sự kiện hiện giờ bằng <code>DateFormat.Hm()</code> (24 giờ) cố định. Thêm tuỳ chọn 12 giờ/24 giờ theo cách truyền tham số thì thành:</p>
 
-<pre data-lang="dart"><code>// Mỗi tầng phải nhận và chuyển tiếp currency dù chính nó không dùng tới.
-class CatalogPage extends StatelessWidget {
-  const CatalogPage({super.key, required this.currency});
-  final DisplayCurrency currency;
-
-  @override
-  Widget build(BuildContext context) =&gt; ProductGrid(currency: currency);
-}
-
-class ProductGrid extends StatelessWidget {
-  const ProductGrid({super.key, required this.currency});
-  final DisplayCurrency currency;
+<pre data-lang="dart"><code>// Mỗi tầng phải nhận và chuyển tiếp use24HourFormat dù chính nó không dùng tới.
+class EventList extends StatelessWidget {
+  const EventList({super.key, required this.events, required this.use24HourFormat});
+  final List&lt;Event&gt; events;
+  final bool use24HourFormat;
 
   @override
-  Widget build(BuildContext context) =&gt; ProductCard(currency: currency);
+  Widget build(BuildContext context) =&gt; ListView(
+        children: [for (final e in events) EventRow(event: e, use24HourFormat: use24HourFormat)],
+      );
 }
-// ... ProductCard lại chuyển tiếp xuống PriceLabel, widget duy nhất thật sự cần currency.</code></pre>
 
-<p>Cách này gọi là <strong>prop drilling</strong> (khoan tham số xuyên tầng). Nó gây ra hai vấn đề:</p>
+class EventRow extends StatelessWidget {
+  const EventRow({super.key, required this.event, required this.use24HourFormat});
+  final Event event;
+  final bool use24HourFormat;
+
+  @override
+  Widget build(BuildContext context) =&gt; CupertinoListTile(
+        title: Text(event.title),
+        subtitle: EventDateLabel(date: event.date, use24HourFormat: use24HourFormat),
+      );
+}
+// ... EventDateLabel là widget duy nhất thật sự cần use24HourFormat.</code></pre>
+
+<p>Chuyển thể từ <code>date_planner/lib/event_list.dart</code> và <code>event_row.dart</code>; tuỳ chọn 12/24 giờ là phần thêm để minh hoạ.</p>
+
+<p>Cách này gọi là <strong>prop drilling</strong> (khoan tham số xuyên tầng). Sample <code>material_3_demo</code> có một ca thật: <code>_AppState</code> truyền chín tham số (<code>useLightMode</code>, <code>useMaterial3</code>, <code>colorSelected</code>, các callback đổi theme…) vào <code>Home</code>, rồi <code>Home</code> chuyển tiếp tiếp xuống các nút trên thanh tiêu đề. Nó gây ra hai vấn đề:</p>
 
 <ul>
-  <li><strong>Ghép nối sai chỗ</strong>: <code>CatalogPage</code>, <code>ProductGrid</code>, <code>ProductCard</code> phải biết về <code>currency</code> chỉ để chuyển tiếp. Thêm một giá trị dùng chung mới là sửa chữ ký của cả chuỗi widget.</li>
-  <li><strong>Rebuild quá rộng</strong>: khi <code>currency</code> đổi, cách duy nhất để giá trị mới tới được <code>PriceLabel</code> là build lại toàn bộ chuỗi từ widget giữ state trở xuống, kể cả những widget không dùng giá trị đó.</li>
+  <li><strong>Ghép nối sai chỗ</strong>: <code>EventList</code>, <code>EventRow</code> phải biết về <code>use24HourFormat</code> chỉ để chuyển tiếp. Thêm một giá trị dùng chung mới là sửa chữ ký của cả chuỗi widget.</li>
+  <li><strong>Rebuild quá rộng</strong>: khi <code>use24HourFormat</code> đổi, cách duy nhất để giá trị mới tới được <code>EventDateLabel</code> là build lại toàn bộ chuỗi từ widget giữ state trở xuống, kể cả những widget không dùng giá trị đó.</li>
 </ul>
 
 <p>Cần một cơ chế để widget ở sâu <strong>tự tìm</strong> giá trị từ tổ tiên, và khi giá trị đổi thì <strong>chỉ</strong> những widget đã đọc nó build lại. Cơ chế đó là <code>InheritedWidget</code>, đứng sau mọi <code>Theme.of</code>, <code>MediaQuery.of</code>, <code>Localizations.of</code> và cả Provider ở Session 04.</p>
@@ -12553,62 +13157,75 @@ class ProductGrid extends StatelessWidget {
 
 <p>Đối lập với cách này là <code>findAncestorStateOfType</code> (dùng bởi <code>Navigator.of</code>, <code>Scaffold.of</code>): nó đi ngược lên từng element, tốn O(độ sâu), và không đăng ký phụ thuộc.</p>
 
-<h4>Ví dụ: hiển thị hạng thành viên và xem trước giao diện hạng khác</h4>
+<h4>Ví dụ: định dạng giờ của sự kiện và khung xem trước trong Settings</h4>
 
-<p><strong>Bài toán</strong>: nhiều widget ở sâu cần hạng thành viên của người dùng; trang quản trị có thêm khung "xem trước" giao diện hạng Gold mà không đổi hạng thật.</p>
+<p><strong>Bài toán</strong>: giờ của sự kiện hiện ở nhiều nơi trong app lịch (danh sách, chi tiết), theo định dạng 12 hoặc 24 giờ người dùng chọn. Màn Settings có khung "xem trước" hiện cùng một mốc giờ ở <strong>cả hai</strong> định dạng, mà không đổi lựa chọn thật.</p>
 
 <p><strong>Luồng chạy</strong>:</p>
 
 <ol>
-  <li><code>MembershipScope</code> đặt ở gần gốc chứa hạng thật (<code>silver</code>).</li>
-  <li><code>MemberBadge</code> ở bất kỳ đâu bên dưới gọi <code>MembershipScope.of(context)</code>, tra map theo kiểu, thấy scope gần nhất.</li>
-  <li>Khung xem trước bọc nhánh của nó bằng một <code>MembershipScope</code> khác (<code>gold</code>); <code>MemberBadge</code> trong nhánh đó thấy <code>gold</code>, phần còn lại vẫn thấy <code>silver</code>.</li>
+  <li><code>HourFormatScope</code> đặt ở gần gốc chứa lựa chọn thật (<code>use24HourFormat: true</code>).</li>
+  <li><code>EventDateLabel</code> ở bất kỳ đâu bên dưới gọi <code>HourFormatScope.of(context)</code>, tra map theo kiểu, thấy scope gần nhất.</li>
+  <li>Khung xem trước bọc mỗi dòng của nó bằng một <code>HourFormatScope</code> khác; <code>EventDateLabel</code> trong dòng "12 giờ" thấy <code>false</code>, phần còn lại của app vẫn thấy <code>true</code>.</li>
 </ol>
 
-<p>Ví dụ trong bài dùng widget Material (<code>Chip</code>, <code>Card</code>, <code>MaterialApp</code>…) nên import <code>package:material_ui/material_ui.dart</code>; vì sao Material tách khỏi framework và cách chuyển dự án cũ xem <a href="../styling/material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>. Code chỉ dùng widget nền tảng thì import <code>package:flutter/widgets.dart</code>.</p>
+<p>Ví dụ trong bài chuyển thể từ sample chính chủ, nên dùng đúng thư viện widget của sample đó: <code>date_planner</code> dùng widget Cupertino (<code>CupertinoListTile</code>, <code>CupertinoApp</code>…) nên import <code>package:cupertino_ui/cupertino_ui.dart</code>; <code>navigation_and_routing</code> và <code>form_app</code> dùng widget Material nên import <code>package:material_ui/material_ui.dart</code>. Vì sao Material và Cupertino tách khỏi framework và cách chuyển dự án cũ xem <a href="../styling/material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>. Code chỉ dùng widget nền tảng thì import <code>package:flutter/widgets.dart</code>. Định dạng giờ bằng <code>DateFormat</code> của package <code>intl</code> được học ở <a href="../styling/localization_i18n.md" target="_blank" rel="noopener">3.2.3 Localization and Internationalization</a>; ở đây chỉ cần biết <code>DateFormat.Hm()</code> cho <code>14:30</code>, <code>DateFormat.jm()</code> cho <code>2:30 PM</code>.</p>
 
-<pre data-lang="dart"><code>// lib/membership/membership_scope.dart
-import 'package:material_ui/material_ui.dart'; // các file khác trong ví dụ cũng import dòng này
+<pre data-lang="dart"><code>// lib/hour_format_scope.dart
+import 'package:cupertino_ui/cupertino_ui.dart'; // các file khác trong ví dụ cũng import dòng này
+import 'package:intl/intl.dart';
 
-enum MembershipTier { standard, silver, gold }
+class HourFormatScope extends InheritedWidget {
+  const HourFormatScope({super.key, required this.use24HourFormat, required super.child});
 
-class MembershipScope extends InheritedWidget {
-  const MembershipScope({super.key, required this.tier, required super.child});
-
-  final MembershipTier tier;
+  final bool use24HourFormat;
 
   // (2) Tra map theo kiểu: O(1), lấy scope gần nhất phía trên context.
-  static MembershipTier of(BuildContext context) {
-    final scope = context.dependOnInheritedWidgetOfExactType&lt;MembershipScope&gt;();
-    assert(scope != null, 'Không tìm thấy MembershipScope phía trên context này.');
-    return scope!.tier;
+  static bool of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType&lt;HourFormatScope&gt;();
+    assert(scope != null, 'Không tìm thấy HourFormatScope phía trên context này.');
+    return scope!.use24HourFormat;
   }
 
   @override
-  bool updateShouldNotify(MembershipScope oldWidget) =&gt; tier != oldWidget.tier;
+  bool updateShouldNotify(HourFormatScope oldWidget) =&gt;
+      use24HourFormat != oldWidget.use24HourFormat;
 }
 
-// lib/membership/member_badge.dart
-class MemberBadge extends StatelessWidget {
-  const MemberBadge({super.key});
+// lib/event_date_label.dart
+class EventDateLabel extends StatelessWidget {
+  const EventDateLabel({super.key, required this.date});
+
+  final DateTime date;
 
   @override
   Widget build(BuildContext context) {
-    final tier = MembershipScope.of(context); // (2)
-    return Chip(label: Text('Hạng \${tier.name.toUpperCase()}'));
+    final time = HourFormatScope.of(context) ? DateFormat.Hm() : DateFormat.jm(); // (2)
+    return Text('\${DateFormat.yMMMd().format(date)} at \${time.format(date)}');
   }
 }
 
-// lib/admin/tier_preview_panel.dart
-class TierPreviewPanel extends StatelessWidget {
-  const TierPreviewPanel({super.key});
+// lib/settings/hour_format_preview.dart
+class HourFormatPreview extends StatelessWidget {
+  const HourFormatPreview({super.key, required this.sample});
+
+  final DateTime sample;
 
   @override
   Widget build(BuildContext context) {
-    // (3) Scope lồng bên trong ghi đè scope bên ngoài cho riêng nhánh này.
-    return const MembershipScope(
-      tier: MembershipTier.gold,
-      child: Card(child: Padding(padding: EdgeInsets.all(16), child: MemberBadge())),
+    // (3) Scope lồng bên trong ghi đè scope bên ngoài cho riêng nhánh của nó.
+    return CupertinoListSection(
+      header: const Text('XEM TRƯỚC'),
+      children: [
+        CupertinoListTile(
+          title: const Text('24 giờ'),
+          subtitle: HourFormatScope(use24HourFormat: true, child: EventDateLabel(date: sample)),
+        ),
+        CupertinoListTile(
+          title: const Text('12 giờ'),
+          subtitle: HourFormatScope(use24HourFormat: false, child: EventDateLabel(date: sample)),
+        ),
+      ],
     );
   }
 }
@@ -12616,14 +13233,16 @@ class TierPreviewPanel extends StatelessWidget {
 // lib/main.dart
 void main() {
   runApp(
-    const MembershipScope(
-      tier: MembershipTier.silver, // (1)
-      child: MaterialApp(home: AdminDashboard()), // AdminDashboard chứa MemberBadge và TierPreviewPanel
+    const HourFormatScope(
+      use24HourFormat: true, // (1)
+      child: CupertinoApp(home: EventList()), // EventList chứa các EventRow, mỗi dòng có EventDateLabel
     ),
   );
 }</code></pre>
 
-<p><strong>Kết quả</strong>: huy hiệu ở header hiện "Hạng SILVER", huy hiệu trong khung xem trước hiện "Hạng GOLD". Không widget trung gian nào nhận tham số <code>tier</code>.</p>
+<p>Chuyển thể từ <code>date_planner/lib/event.dart</code> (getter <code>dateFormated</code> dùng <code>DateFormat.yMMMd()</code> và <code>DateFormat.Hm()</code>) và <code>event_row.dart</code>.</p>
+
+<p><strong>Kết quả</strong>: dòng sự kiện trong danh sách hiện dạng "Nov 21, 2026 at 14:30"; trong khung xem trước, dòng "12 giờ" hiện "… at 2:30 PM". Không widget trung gian nào nhận tham số <code>use24HourFormat</code>. Lựa chọn này là của riêng app; tuỳ chọn 24 giờ của hệ điều hành đọc bằng <code>MediaQuery.alwaysUse24HourFormatOf(context)</code>.</p>
 
 <h3>2. dependOn hay get: có đăng ký phụ thuộc hay không</h3>
 
@@ -12663,42 +13282,47 @@ void main() {
 
 <p>Quy tắc chọn: <strong>giá trị ảnh hưởng tới UI đang vẽ thì phải dependOn</strong>, nếu không UI hiển thị giá trị cũ mãi mãi. <strong>Giá trị chỉ cần đọc lúc một hành động xảy ra</strong> thì dùng <code>get</code>: tra cứu đúng lúc đó nên giá trị vẫn mới, và widget không phải build lại theo giá trị. Gọi <code>dependOn...</code> trong callback vẫn chạy, nhưng element bị ghi vào sổ dependent từ đó. <code>getInheritedWidgetOfExactType</code> có từ Flutter 3.10 để nói đúng ý "đọc mà không phụ thuộc"; trước đó người ta dùng <code>getElementForInheritedWidgetOfExactType&lt;T&gt;()?.widget</code>.</p>
 
-<h4>Ví dụ: nút "Nâng cấp" ghi log hạng hiện tại khi bấm</h4>
+<h4>Ví dụ: nút sao chép giờ sự kiện theo định dạng đang chọn</h4>
 
-<p><strong>Bài toán</strong>: nút "Nâng cấp" có nhãn cố định, khi bấm thì gửi analytics kèm hạng hiện tại; nút không cần build lại khi hạng đổi.</p>
+<p><strong>Bài toán</strong>: màn chi tiết sự kiện có nút với icon cố định; bấm thì chép tên và giờ sự kiện vào clipboard, theo định dạng 12/24 giờ <strong>đang chọn</strong>. Nút không cần build lại khi định dạng đổi.</p>
 
 <p><strong>Luồng chạy</strong>:</p>
 
 <ol>
-  <li><code>build</code> của nút không đọc <code>MembershipScope</code>, nên nút không phải dependent.</li>
-  <li>Khi người dùng bấm, callback tra <code>MembershipScope</code> bằng <code>get</code>, nhận hạng <strong>tại thời điểm bấm</strong>.</li>
-  <li>Hạng đổi sau đó không làm nút build lại; lần bấm kế tiếp tra cứu lại nên vẫn đọc được hạng mới.</li>
+  <li><code>build</code> của nút không đọc <code>HourFormatScope</code>, nên nút không phải dependent.</li>
+  <li>Khi người dùng bấm, callback tra <code>HourFormatScope</code> bằng <code>get</code>, nhận định dạng <strong>tại thời điểm bấm</strong>.</li>
+  <li>Định dạng đổi sau đó không làm nút build lại; lần bấm kế tiếp tra cứu lại nên vẫn đọc được lựa chọn mới.</li>
 </ol>
 
-<pre data-lang="dart"><code>// lib/membership/upgrade_button.dart
-import 'package:material_ui/material_ui.dart';
+<pre data-lang="dart"><code>// lib/event_copy_button.dart
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flutter/services.dart'; // Clipboard
+import 'package:intl/intl.dart';
 
-class UpgradeButton extends StatelessWidget {
-  const UpgradeButton({super.key, required this.analytics});
+class EventCopyButton extends StatelessWidget {
+  const EventCopyButton({super.key, required this.event});
 
-  final AnalyticsService analytics;
+  final Event event;
 
   @override
   Widget build(BuildContext context) {
-    // (1) build không đọc MembershipScope.
-    return FilledButton(
+    // (1) build không đọc HourFormatScope.
+    return CupertinoButton(
       onPressed: () {
         // (2) Đọc một lần, không ghi tên vào sổ dependent.
-        final scope = context.getInheritedWidgetOfExactType&lt;MembershipScope&gt;();
-        analytics.log('upgrade_tapped', {'tier': scope?.tier.name ?? 'unknown'});
-        // (3) Lần bấm sau tra cứu lại nên luôn thấy hạng mới nhất.
+        final scope = context.getInheritedWidgetOfExactType&lt;HourFormatScope&gt;();
+        final time = (scope?.use24HourFormat ?? true) ? DateFormat.Hm() : DateFormat.jm();
+        Clipboard.setData(ClipboardData(text: '\${event.title}, \${time.format(event.date)}'));
+        // (3) Lần bấm sau tra cứu lại nên luôn thấy lựa chọn mới nhất.
       },
-      child: const Text('Nâng cấp'),
+      child: const Icon(CupertinoIcons.doc_on_clipboard),
     );
   }
 }</code></pre>
 
-<p><strong>Kết quả</strong>: bật theo dõi rebuild trong DevTools (2.2.2 DevTools and Debugging, chưa có bài): khi hạng đổi, <code>MemberBadge</code> build lại còn <code>UpgradeButton</code> thì không, nhưng sự kiện log vẫn mang hạng đúng.</p>
+<p><code>Event</code> (có <code>title</code>, <code>date</code>) là model của <code>date_planner/lib/event.dart</code>.</p>
+
+<p><strong>Kết quả</strong>: bật theo dõi rebuild trong DevTools (2.2.2 DevTools and Debugging, chưa có bài): khi đổi định dạng, <code>EventDateLabel</code> build lại còn <code>EventCopyButton</code> thì không, nhưng chuỗi chép vào clipboard vẫn theo định dạng đúng (sau khi chuyển sang 12 giờ, chuỗi chép ra có dạng "Game Night, 8:00 PM" thay cho "Game Night, 20:00").</p>
 
 <h3>3. updateShouldNotify: quyết định có báo hay không</h3>
 
@@ -12731,168 +13355,169 @@ class UpgradeButton extends StatelessWidget {
 
 <p><code>==</code> mặc định của class Dart so sánh danh tính (identity), nên chất lượng của <code>updateShouldNotify</code> phụ thuộc vào <code>==</code> của dữ liệu (xem <a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>). Hai hướng sai ngược nhau (báo quá nhiều, hoặc không bao giờ báo) được phân tích ở Sai lầm thường gặp số 4 và 5.</p>
 
-<h4>Ví dụ: bộ lọc tìm kiếm dùng record làm dữ liệu</h4>
+<h4>Ví dụ: bộ lọc sự kiện dùng record làm dữ liệu</h4>
 
-<p><strong>Bài toán</strong>: bộ lọc tìm kiếm (từ khoá, khoảng giá) được chip bộ lọc và danh sách kết quả đọc. <code>State</code> của màn hình còn giữ trạng thái mở/đóng ngăn kéo bộ lọc; mở ngăn kéo không được làm danh sách build lại.</p>
+<p><strong>Bài toán</strong>: bộ lọc sự kiện (từ khoá, và khoảng thời gian <code>Period</code> của <code>date_planner</code>: Next 7 Days, Next 30 Days, Future, Past) được chip bộ lọc và danh sách sự kiện đọc. <code>State</code> của màn hình còn giữ trạng thái mở/đóng thanh tìm kiếm; mở thanh tìm kiếm không được làm danh sách build lại.</p>
 
 <p><strong>Luồng chạy</strong>:</p>
 
 <ol>
-  <li>Bộ lọc là một record <code>({String keyword, int? maxPrice})</code>; record có <code>==</code> theo giá trị sẵn.</li>
-  <li>Người dùng mở ngăn kéo: <code>setState</code> đổi <code>_drawerOpen</code>, <code>build</code> tạo <code>SearchFilterScope</code> mới với record <strong>bằng</strong> record cũ.</li>
-  <li><code>updateShouldNotify</code> trả về <code>false</code>, danh sách kết quả không build lại.</li>
-  <li>Người dùng đổi khoảng giá: record mới khác record cũ, <code>updateShouldNotify</code> trả về <code>true</code>, chip và danh sách build lại.</li>
+  <li>Bộ lọc là một record <code>({String keyword, Period? period})</code>; record có <code>==</code> theo giá trị sẵn.</li>
+  <li>Người dùng mở thanh tìm kiếm: <code>setState</code> đổi <code>_searchOpen</code>, <code>build</code> tạo <code>EventFilterScope</code> mới với record <strong>bằng</strong> record cũ.</li>
+  <li><code>updateShouldNotify</code> trả về <code>false</code>, danh sách sự kiện không build lại.</li>
+  <li>Người dùng chọn "Next 7 Days": record mới khác record cũ, <code>updateShouldNotify</code> trả về <code>true</code>, chip và danh sách build lại.</li>
 </ol>
 
-<pre data-lang="dart"><code>// lib/search/search_filter_scope.dart
+<pre data-lang="dart"><code>// lib/event_filter_scope.dart
 import 'package:flutter/widgets.dart';
 
-typedef SearchFilter = ({String keyword, int? maxPrice}); // (1)
+import 'event_data.dart'; // enum Period của sample
 
-class SearchFilterScope extends InheritedWidget {
-  const SearchFilterScope({super.key, required this.filter, required super.child});
+typedef EventFilter = ({String keyword, Period? period}); // (1)
 
-  final SearchFilter filter;
+class EventFilterScope extends InheritedWidget {
+  const EventFilterScope({super.key, required this.filter, required super.child});
 
-  static SearchFilter of(BuildContext context) =&gt;
-      context.dependOnInheritedWidgetOfExactType&lt;SearchFilterScope&gt;()!.filter;
+  final EventFilter filter;
+
+  static EventFilter of(BuildContext context) =&gt;
+      context.dependOnInheritedWidgetOfExactType&lt;EventFilterScope&gt;()!.filter;
 
   @override
-  bool updateShouldNotify(SearchFilterScope oldWidget) =&gt;
+  bool updateShouldNotify(EventFilterScope oldWidget) =&gt;
       filter != oldWidget.filter; // (3) (4) record so sánh theo giá trị
 }</code></pre>
 
-<p><strong>Kết quả</strong>: mở/đóng ngăn kéo không làm <code>SearchResultList</code> build lại; đổi khoảng giá thì có.</p>
+<p>Chuyển thể từ <code>date_planner/lib/event_data.dart</code> (enum <code>Period</code> và hàm <code>sorted(period)</code> lọc sự kiện theo khoảng thời gian).</p>
+
+<p><strong>Kết quả</strong>: mở/đóng thanh tìm kiếm không làm <code>FilteredEventList</code> build lại; đổi khoảng thời gian thì có.</p>
 
 <h3>4. Luồng notify: từ setState phía trên tới rebuild đúng dependent</h3>
 
-<p>Ghép ba phần trên lại thành toàn bộ đường đi khi một giá trị dùng chung thay đổi; đây là lý do <code>InheritedWidget</code> rebuild <strong>hẹp</strong> hơn prop drilling.</p>
+<p>Ghép ba phần trên lại thành toàn bộ đường đi khi một giá trị dùng chung thay đổi; đây là lý do <code>InheritedWidget</code> rebuild <strong>hẹp</strong> hơn prop drilling. Ví dụ đi tiếp <code>HourFormatScope</code> của phần 1, nay do một <code>StatefulWidget</code> giữ lựa chọn và đổi được bằng công tắc "24-Hour Time" ở màn Settings; scope có thêm field <code>onChanged</code> để công tắc gửi lựa chọn mới lên host.</p>
 
 <ol>
-  <li>Lần build đầu, <code>PriceLabel</code> gọi <code>CurrencyScope.of(context)</code>.</li>
-  <li><code>of</code> gọi <code>dependOnInheritedWidgetOfExactType</code>, tra map <code>_inheritedElements</code> và tìm thấy <code>InheritedElement</code> của <code>CurrencyScope</code>.</li>
-  <li><code>dependOnInheritedElement</code>: element của <code>PriceLabel</code> thêm <code>InheritedElement</code> vào tập <code>_dependencies</code> của mình; <code>InheritedElement</code> ghi <code>PriceLabel</code> vào map <code>_dependents</code>. Widget được trả về, <code>PriceLabel</code> đọc <code>currency</code>.</li>
-  <li>Người dùng chọn USD. <code>_CurrencyHostState</code> gọi <code>setState</code>, element của host bị đánh dấu dirty.</li>
-  <li>Frame sau, <code>BuildOwner.buildScope</code> build lại host; <code>build</code> trả về một <code>CurrencyScope</code> <strong>mới</strong> (<code>usd</code>) nhưng với <strong>cùng instance</strong> <code>child</code>.</li>
+  <li>Lần build đầu, <code>EventDateLabel</code> gọi <code>HourFormatScope.of(context)</code>.</li>
+  <li><code>of</code> gọi <code>dependOnInheritedWidgetOfExactType</code>, tra map <code>_inheritedElements</code> và tìm thấy <code>InheritedElement</code> của <code>HourFormatScope</code>.</li>
+  <li><code>dependOnInheritedElement</code>: element của <code>EventDateLabel</code> thêm <code>InheritedElement</code> vào tập <code>_dependencies</code> của mình; <code>InheritedElement</code> ghi <code>EventDateLabel</code> vào map <code>_dependents</code>. Widget được trả về, <code>EventDateLabel</code> đọc <code>use24HourFormat</code>.</li>
+  <li>Người dùng tắt công tắc "24-Hour Time". <code>_HourFormatHostState</code> gọi <code>setState</code>, element của host bị đánh dấu dirty.</li>
+  <li>Frame sau, <code>BuildOwner.buildScope</code> build lại host; <code>build</code> trả về một <code>HourFormatScope</code> <strong>mới</strong> (<code>false</code>) nhưng với <strong>cùng instance</strong> <code>child</code>.</li>
   <li>Host gọi <code>updateChild</code>; vì cùng kiểu và key (<code>Widget.canUpdate</code>), <code>InheritedElement</code> được giữ lại và nhận <code>update(newWidget)</code>, rồi gọi <code>updated(oldWidget)</code>.</li>
-  <li><code>updated</code> gọi <code>updateShouldNotify(oldWidget)</code>; <code>vnd != usd</code> nên trả về <code>true</code>. Nếu <code>false</code>, luồng dừng ở đây.</li>
+  <li><code>updated</code> gọi <code>updateShouldNotify(oldWidget)</code>; <code>false != true</code> nên trả về <code>true</code>. Nếu <code>false</code>, luồng dừng ở đây.</li>
   <li><code>notifyClients</code> duyệt <code>_dependents</code>, gọi <code>notifyDependent</code> cho từng dependent, mặc định là <code>dependent.didChangeDependencies()</code>, tức <code>markNeedsBuild()</code>. Với <code>StatefulElement</code>, <code>State.didChangeDependencies()</code> còn được gọi ngay trước <code>build</code> kế tiếp.</li>
-  <li><code>InheritedElement</code> build lại chính nó (<code>rebuild(force: true)</code>): <code>build()</code> của nó chỉ trả về <code>child</code>, cùng instance với lần trước, nên <code>updateChild</code> dừng ngay (<code>child.widget == newWidget</code>). <code>CatalogPage</code>, <code>ProductCard</code>, <code>ProductImage</code> <strong>không</strong> build lại.</li>
-  <li><code>buildScope</code> tiếp tục với dirty list trong cùng frame: <code>PriceLabel</code> build lại, <code>of(context)</code> trả về <code>usd</code>.</li>
-  <li>Chỉ <code>RenderParagraph</code> của các <code>PriceLabel</code> đổi nội dung, layout và paint cập nhật vùng đó; frame mới hiện giá bằng USD.</li>
+  <li><code>InheritedElement</code> build lại chính nó (<code>rebuild(force: true)</code>): <code>build()</code> của nó chỉ trả về <code>child</code>, cùng instance với lần trước, nên <code>updateChild</code> dừng ngay (<code>child.widget == newWidget</code>). <code>EventList</code>, <code>EventRow</code>, icon của sự kiện <strong>không</strong> build lại.</li>
+  <li><code>buildScope</code> tiếp tục với dirty list trong cùng frame: <code>EventDateLabel</code> build lại, <code>of(context)</code> trả về <code>false</code>.</li>
+  <li>Chỉ <code>RenderParagraph</code> của các <code>EventDateLabel</code> đổi nội dung, layout và paint cập nhật vùng đó; frame mới hiện giờ dạng 12 giờ.</li>
 </ol>
 
 <div class="archify-embed" data-src="archify/flutter/s03-flutter-inherited-notify.html" data-title="InheritedWidget: đăng ký phụ thuộc và notify">
   <a class="archify-full" href="archify/flutter/s03-flutter-inherited-notify.html" target="_blank" rel="noopener">Mở toàn màn hình ↗</a>
 </div>
 
-<pre data-lang="dart"><code>// lib/pricing/currency_scope.dart
-import 'package:material_ui/material_ui.dart'; // các file khác trong ví dụ cũng import dòng này
+<pre data-lang="dart"><code>// lib/hour_format_scope.dart
+import 'package:cupertino_ui/cupertino_ui.dart'; // các file khác trong ví dụ cũng import dòng này
+import 'package:intl/intl.dart';
 
-enum DisplayCurrency { vnd, usd }
-
-class CurrencyScope extends InheritedWidget {
-  const CurrencyScope({
+class HourFormatScope extends InheritedWidget {
+  const HourFormatScope({
     super.key,
-    required this.currency,
-    required this.onSelect,
+    required this.use24HourFormat,
+    required this.onChanged,
     required super.child,
   });
 
-  final DisplayCurrency currency;
-  final ValueChanged&lt;DisplayCurrency&gt; onSelect;
+  final bool use24HourFormat;
+  final ValueChanged&lt;bool&gt; onChanged;
 
   // (1) (2) (3) Đọc và đăng ký phụ thuộc.
-  static DisplayCurrency of(BuildContext context) {
-    final scope = context.dependOnInheritedWidgetOfExactType&lt;CurrencyScope&gt;();
-    assert(scope != null, 'Thiếu CurrencyHost phía trên context này.');
-    return scope!.currency;
+  static bool of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType&lt;HourFormatScope&gt;();
+    assert(scope != null, 'Thiếu HourFormatHost phía trên context này.');
+    return scope!.use24HourFormat;
   }
 
   // Dùng trong callback: không đăng ký phụ thuộc (phần 2).
-  static void select(BuildContext context, DisplayCurrency next) {
-    context.getInheritedWidgetOfExactType&lt;CurrencyScope&gt;()!.onSelect(next);
+  static void select(BuildContext context, bool use24HourFormat) {
+    context.getInheritedWidgetOfExactType&lt;HourFormatScope&gt;()!.onChanged(use24HourFormat);
   }
 
-  // (7) Chỉ báo khi đơn vị tiền thật sự đổi.
+  // (7) Chỉ báo khi định dạng thật sự đổi.
   @override
-  bool updateShouldNotify(CurrencyScope oldWidget) =&gt; currency != oldWidget.currency;
+  bool updateShouldNotify(HourFormatScope oldWidget) =&gt;
+      use24HourFormat != oldWidget.use24HourFormat;
 }
 
-// lib/pricing/currency_host.dart
-class CurrencyHost extends StatefulWidget {
-  const CurrencyHost({super.key, required this.child});
+// lib/hour_format_host.dart
+class HourFormatHost extends StatefulWidget {
+  const HourFormatHost({super.key, required this.child});
 
   final Widget child;
 
   @override
-  State&lt;CurrencyHost&gt; createState() =&gt; _CurrencyHostState();
+  State&lt;HourFormatHost&gt; createState() =&gt; _HourFormatHostState();
 }
 
-class _CurrencyHostState extends State&lt;CurrencyHost&gt; {
-  DisplayCurrency _currency = DisplayCurrency.vnd;
+class _HourFormatHostState extends State&lt;HourFormatHost&gt; {
+  bool _use24HourFormat = true;
 
-  void _select(DisplayCurrency next) {
-    setState(() =&gt; _currency = next); // (4)
+  void _select(bool next) {
+    setState(() =&gt; _use24HourFormat = next); // (4)
   }
 
   @override
   Widget build(BuildContext context) {
-    // (5) CurrencyScope mới mỗi lần build, nhưng child là CÙNG instance widget.child.
-    return CurrencyScope(
-      currency: _currency,
-      onSelect: _select,
+    // (5) HourFormatScope mới mỗi lần build, nhưng child là CÙNG instance widget.child.
+    return HourFormatScope(
+      use24HourFormat: _use24HourFormat,
+      onChanged: _select,
       child: widget.child, // (9) nhờ vậy cây bên dưới không build lại
     );
   }
 }
 
-// lib/catalog/price_label.dart
-class PriceLabel extends StatelessWidget {
-  const PriceLabel({super.key, required this.amountVnd});
+// lib/event_date_label.dart
+class EventDateLabel extends StatelessWidget {
+  const EventDateLabel({super.key, required this.date});
 
-  final int amountVnd;
-  static const _vndPerUsd = 25000; // tỷ giá minh hoạ
+  final DateTime date;
 
   @override
   Widget build(BuildContext context) {
-    final currency = CurrencyScope.of(context); // (1) (10)
-    final text = switch (currency) {
-      DisplayCurrency.vnd =&gt; '$amountVnd ₫',
-      DisplayCurrency.usd =&gt; '\${(amountVnd / _vndPerUsd).toStringAsFixed(2)} USD',
-    };
-    return Text(text); // (11)
+    final use24Hour = HourFormatScope.of(context); // (1) (10)
+    final time = use24Hour ? DateFormat.Hm() : DateFormat.jm();
+    return Text('\${DateFormat.yMMMd().format(date)} at \${time.format(date)}'); // (11)
   }
 }
 
-// lib/catalog/currency_toggle.dart
-class CurrencyToggle extends StatelessWidget {
-  const CurrencyToggle({super.key});
+// lib/settings/hour_format_switch.dart
+class HourFormatSwitch extends StatelessWidget {
+  const HourFormatSwitch({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final current = CurrencyScope.of(context); // nút cũng hiển thị lựa chọn hiện tại
-    return SegmentedButton&lt;DisplayCurrency&gt;(
-      segments: const [
-        ButtonSegment(value: DisplayCurrency.vnd, label: Text('VND')),
-        ButtonSegment(value: DisplayCurrency.usd, label: Text('USD')),
-      ],
-      selected: {current},
-      onSelectionChanged: (selection) =&gt; CurrencyScope.select(context, selection.first),
+    final current = HourFormatScope.of(context); // công tắc cũng hiển thị lựa chọn hiện tại
+    return CupertinoListTile(
+      title: const Text('24-Hour Time'),
+      trailing: CupertinoSwitch(
+        value: current,
+        onChanged: (value) =&gt; HourFormatScope.select(context, value),
+      ),
     );
   }
 }
 
 // lib/main.dart
 void main() {
-  // CurrencyHost bọc ngoài MaterialApp: mọi route đều thấy scope,
-  // và MaterialApp là child cố định nên không build lại khi đổi tiền tệ.
-  runApp(const CurrencyHost(child: MaterialApp(home: CatalogPage())));
+  // HourFormatHost bọc ngoài CupertinoApp: mọi route đều thấy scope,
+  // và CupertinoApp là child cố định nên không build lại khi đổi định dạng.
+  runApp(const HourFormatHost(child: CupertinoApp(home: EventList())));
 }</code></pre>
 
-<p><strong>Kết quả</strong>: bấm "USD" trên <code>CurrencyToggle</code>, mọi giá trên lưới sản phẩm đổi sang USD trong frame kế tiếp. Với theo dõi rebuild trong DevTools, ngoài <code>CurrencyHost</code> và <code>CurrencyScope</code> (bước 5, 9), chỉ <code>PriceLabel</code> và <code>CurrencyToggle</code> (cùng widget con của chúng) tăng bộ đếm rebuild; <code>ProductCard</code>, ảnh sản phẩm và chính <code>CatalogPage</code> thì không.</p>
+<p>Chuyển thể từ <code>date_planner/lib/main.dart</code>, <code>event_list.dart</code>, <code>event_row.dart</code>; sample dùng <code>ChangeNotifierProvider</code> cho dữ liệu sự kiện, phần đó được lược để chỉ còn đường đi của <code>HourFormatScope</code>.</p>
 
-<div class="callout callout-important"><span class="callout-icon">🔴</span><div class="callout-body">Bước (9) là lý do pattern "StatefulWidget giữ state, nhận <code>child</code> từ bên ngoài, bọc <code>child</code> trong <code>InheritedWidget</code>" hiệu quả. Nếu <code>_CurrencyHostState.build</code> tự tạo <code>CatalogPage()</code> (không <code>const</code>) thay vì dùng <code>widget.child</code>, mỗi lần đổi tiền tệ cả trang build lại. Cơ chế "cùng instance thì dừng" của <code>updateChild</code> được học ở <a href="stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a> và 10.2.2 Build Cost Optimization and Const (chưa có bài).</div></div>
+<p><strong>Kết quả</strong>: tắt "24-Hour Time" trên <code>HourFormatSwitch</code>, mọi giờ trong danh sách sự kiện đổi sang dạng <code>8:00 PM</code> trong frame kế tiếp. Với theo dõi rebuild trong DevTools, ngoài <code>HourFormatHost</code> và <code>HourFormatScope</code> (bước 5, 9), chỉ <code>EventDateLabel</code> và <code>HourFormatSwitch</code> (cùng widget con của chúng) tăng bộ đếm rebuild; <code>EventRow</code>, icon sự kiện và chính <code>EventList</code> thì không.</p>
+
+<div class="callout callout-important"><span class="callout-icon">🔴</span><div class="callout-body">Bước (9) là lý do pattern "StatefulWidget giữ state, nhận <code>child</code> từ bên ngoài, bọc <code>child</code> trong <code>InheritedWidget</code>" hiệu quả. Nếu <code>_HourFormatHostState.build</code> tự tạo <code>EventList()</code> (không <code>const</code>) thay vì dùng <code>widget.child</code>, mỗi lần đổi định dạng cả danh sách build lại. Cơ chế "cùng instance thì dừng" của <code>updateChild</code> được học ở <a href="stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a> và 10.2.2 Build Cost Optimization and Const (chưa có bài).</div></div>
 
 <h3>5. Quy ước of và maybeOf, và đóng gói InheritedWidget</h3>
 
@@ -12903,7 +13528,7 @@ void main() {
   <li><code>of(context)</code>: trả về kiểu non-null, thường gọi <code>maybeOf</code> rồi <code>assert</code> với thông báo lỗi rõ ràng.</li>
 </ul>
 
-<p>Hai method này thường trả về <strong>dữ liệu</strong> chứ không phải widget (<code>Theme.of</code> trả về <code>ThemeData</code>), và <code>InheritedWidget</code> thường là <strong>class private</strong> nằm sau một widget công khai. <code>Theme</code> build ra <code>_InheritedTheme</code>; <code>Form</code> có <code>FormState</code> build ra <code>_FormScope</code>, và <code>Form.of(context)</code> trả về chính <code>FormState</code> để gọi <code>validate()</code>. Pattern này tách hai vai: <code>State</code> sở hữu dữ liệu và vòng đời (tạo, <code>dispose</code>), <code>InheritedWidget</code> private chỉ lo phân phối và báo thay đổi. Phần Ví dụ thực tế dựng một scope đăng nhập theo pattern này.</p>
+<p>Hai method này thường trả về <strong>dữ liệu</strong> chứ không phải widget (<code>Theme.of</code> trả về <code>ThemeData</code>), và <code>InheritedWidget</code> thường là <strong>class private</strong> nằm sau một widget công khai. <code>Theme</code> build ra <code>_InheritedTheme</code>; <code>Form</code> có <code>FormState</code> build ra <code>_FormScope</code>, và <code>Form.of(context)</code> trả về chính <code>FormState</code> để gọi <code>validate()</code>. Pattern này tách hai vai: <code>State</code> sở hữu dữ liệu và vòng đời (tạo, <code>dispose</code>), <code>InheritedWidget</code> private chỉ lo phân phối và báo thay đổi. Phần Ví dụ thực tế xem scope đăng nhập của sample <code>navigation_and_routing</code> theo đúng hai vai này: <code>State</code> của app sở hữu <code>BookstoreAuth</code>, <code>BookstoreAuthScope</code> chỉ phân phối.</p>
 
 <h3>6. InheritedNotifier: báo theo Listenable</h3>
 
@@ -13148,44 +13773,58 @@ class LoginForm extends StatelessWidget {
   <li><strong>Sau <code>await</code></strong>: widget có thể đã rời cây; kiểm tra <code>context.mounted</code> (học ở <a href="stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>).</li>
 </ul>
 
-<h4>Ví dụ: màn hình checkout tự tạo scope rồi đọc ngay</h4>
+<h4>Ví dụ: form đăng nhập tự tạo Form rồi gọi Form.of ngay</h4>
 
-<p><strong>Bài toán</strong>: màn hình checkout tạo <code>CheckoutScope</code> cho các bước con, và trong cùng <code>build</code> muốn hiện tổng tiền từ scope đó ở <code>AppBar</code>.</p>
+<p><strong>Bài toán</strong>: màn đăng nhập tạo <code>Form</code> bao các ô nhập, và nút "Sign in" nằm trong cùng <code>build</code> muốn gọi <code>Form.of(context).validate()</code> trước khi gửi. <code>Form</code> phân phối <code>FormState</code> bằng một <code>InheritedWidget</code> private (<code>_FormScope</code>, phần 5), nên đây đúng là bài toán "đọc scope do chính mình tạo".</p>
 
 <p><strong>Luồng chạy</strong>:</p>
 
 <ol>
-  <li><code>CheckoutPage.build</code> trả về <code>CheckoutScope(child: Scaffold(...))</code>.</li>
-  <li>Bản sai gọi <code>CheckoutScope.of(context)</code> với <code>context</code> của <code>CheckoutPage</code>, vị trí nằm phía trên <code>CheckoutScope</code>: assert lỗi "Không tìm thấy CheckoutScope".</li>
-  <li>Bản đúng tạo một vị trí mới <strong>bên dưới</strong> scope bằng <code>Builder</code> (hoặc tách phần đó thành một widget riêng); <code>context</code> của <code>Builder</code> nhìn thấy scope.</li>
+  <li><code>_SignInHttpDemoState.build</code> trả về <code>Scaffold(body: Form(child: ...))</code>; nút "Sign in" nằm trong <code>Form</code>.</li>
+  <li>Bản sai gọi <code>Form.of(context)</code> với <code>context</code> của <code>SignInHttpDemo</code>, vị trí nằm phía trên <code>Form</code>: lỗi "Form.of() was called with a context that does not contain a Form widget."</li>
+  <li>Bản đúng tạo một vị trí mới <strong>bên dưới</strong> <code>Form</code> bằng <code>Builder</code> (hoặc tách nút thành một widget riêng); <code>context</code> của <code>Builder</code> nhìn thấy <code>_FormScope</code>.</li>
 </ol>
 
-<pre data-lang="dart"><code>// lib/checkout/checkout_page.dart
+<pre data-lang="dart"><code>// lib/src/sign_in_http.dart
 import 'package:material_ui/material_ui.dart';
 
-class CheckoutPage extends StatelessWidget {
-  const CheckoutPage({super.key, required this.order});
-
-  final Order order;
+class _SignInHttpDemoState extends State&lt;SignInHttpDemo&gt; {
+  FormData formData = FormData();
 
   @override
   Widget build(BuildContext context) {
-    return CheckoutScope(
-      order: order, // (1)
-      child: Builder(
-        // (3) innerContext là vị trí của Builder, nằm dưới CheckoutScope.
-        builder: (innerContext) =&gt; Scaffold(
-          appBar: AppBar(title: Text('Tổng: \${CheckoutScope.of(innerContext).totalLabel}')),
-          body: const CheckoutSteps(),
+    return Scaffold(
+      appBar: AppBar(title: const Text('Sign in Form')),
+      body: Form(
+        // (1)
+        child: Column(
+          children: [
+            TextFormField(
+              decoration: const InputDecoration(labelText: 'Email'),
+              validator: (value) =&gt; (value ?? '').contains('@') ? null : 'Email không hợp lệ',
+              onChanged: (value) =&gt; formData.email = value,
+            ),
+            Builder(
+              // (3) innerContext là vị trí của Builder, nằm dưới Form.
+              builder: (innerContext) =&gt; TextButton(
+                onPressed: () {
+                  if (Form.of(innerContext).validate()) _submit(); // _submit: phần gửi HTTP của sample
+                },
+                child: const Text('Sign in'),
+              ),
+            ),
+          ],
         ),
       ),
     );
-    // (2) Bản sai: AppBar(title: Text(CheckoutScope.of(context).totalLabel)),
-    // context ở đây là vị trí của CheckoutPage, phía trên CheckoutScope.
+    // (2) Bản sai: TextButton(onPressed: () =&gt; Form.of(context).validate(), ...)
+    // context ở đây là vị trí của SignInHttpDemo, phía trên Form.
   }
 }</code></pre>
 
-<p><strong>Kết quả</strong>: bản đúng hiện tổng tiền trên <code>AppBar</code>; bản sai dừng ở assert ngay lần build đầu (debug) hoặc ném lỗi null check (release).</p>
+<p>Chuyển thể từ <code>form_app/lib/src/sign_in_http.dart</code>; sample không validate trước khi gửi, phần <code>validator</code> và <code>Form.of</code> là phần thêm. Màn <code>form_widgets.dart</code> của cùng sample dùng cách thứ ba: gắn <code>GlobalKey&lt;FormState&gt;</code> (<code>_formKey</code>) vào <code>Form</code>, nhờ đó gọi được <code>_formKey.currentState!.validate()</code> từ bất kỳ đâu mà không cần <code>context</code> nằm dưới <code>Form</code>.</p>
+
+<p><strong>Kết quả</strong>: bản đúng hiện lỗi "Email không hợp lệ" dưới ô nhập khi email thiếu <code>@</code>; bản sai ném <code>FlutterError</code> ngay lần bấm đầu (debug) hoặc lỗi null check (release, vì assert bị bỏ).</p>
 
 <h2>Deep Dive: InheritedElement bên trong framework</h2>
 
@@ -13205,169 +13844,152 @@ class CheckoutPage extends StatelessWidget {
 
 <h2>Ví dụ thực tế</h2>
 
-<h3>Ví dụ: scope đăng nhập cho toàn app</h3>
+<h3>Ví dụ: scope đăng nhập của sample navigation_and_routing</h3>
 
-<p><strong>Bài toán</strong>: cả app cần biết người dùng đã đăng nhập chưa, và nhiều nơi cần <strong>gọi hành động</strong> đăng nhập/đăng xuất. Chỉ widget hiển thị trạng thái mới được build lại khi trạng thái đổi.</p>
+<p><strong>Bài toán</strong>: app thư viện sách cần biết người dùng đã đăng nhập chưa ở mọi route, và nhiều nơi cần <strong>gọi hành động</strong> đăng nhập/đăng xuất (màn Sign in, nút "Sign out" trong Settings). Chỉ widget hiển thị theo trạng thái đăng nhập mới được build lại khi trạng thái đổi.</p>
 
-<p>Thiết kế: trạng thái là <code>sealed class AuthState</code> immutable (xem <a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>); <code>AuthController extends ValueNotifier&lt;AuthState&gt;</code> sở hữu logic; <code>AuthScope extends InheritedNotifier&lt;AuthController&gt;</code> phân phối, với <code>stateOf</code> <strong>đăng ký phụ thuộc</strong> để vẽ UI và <code>controllerOf</code> <strong>không đăng ký</strong> để gọi hành động.</p>
+<p>Thiết kế của sample: <code>BookstoreAuth extends ChangeNotifier</code> giữ trạng thái và logic; <code>BookstoreAuthScope extends InheritedNotifier&lt;BookstoreAuth&gt;</code> chỉ phân phối. <code>ChangeNotifier</code> là một <code>Listenable</code> gọi các listener mỗi khi <code>notifyListeners()</code> chạy (học ở 4.1.1 ChangeNotifier and ValueNotifier, chưa có bài), nên nó cắm thẳng vào <code>InheritedNotifier</code> của phần 6. Sample chỉ có một hàm <code>BookstoreAuth.of</code> <strong>đăng ký phụ thuộc</strong>; bản chuyển thể thêm <code>BookstoreAuth.read</code> <strong>không đăng ký</strong> để dùng trong callback (phần 2).</p>
 
 <p><strong>Luồng chạy</strong>:</p>
 
 <ol>
-  <li><code>_AppState</code> tạo <code>AuthController</code> và đặt <code>AuthScope</code> bao ngoài <code>MaterialApp</code>.</li>
-  <li><code>AuthGate</code> gọi <code>AuthScope.stateOf(context)</code> trong <code>build</code>, trở thành dependent.</li>
-  <li>Người dùng bấm "Đăng nhập": <code>SignInButton</code> lấy controller bằng <code>controllerOf</code> (không phụ thuộc) và gọi <code>signIn</code>.</li>
-  <li><code>signIn</code> hoàn tất, gán <code>value = SignedIn(...)</code>; <code>ValueNotifier</code> gọi listener.</li>
-  <li><code>AuthScope</code> element đánh dấu chính nó dirty; frame sau <code>notifyClients</code>.</li>
-  <li><code>AuthGate</code> build lại, <code>switch</code> trên <code>AuthState</code> trả về <code>HomePage</code>.</li>
+  <li><code>_BookstoreState</code> tạo <code>BookstoreAuth</code> làm field; <code>builder</code> của <code>MaterialApp</code> bọc <code>Navigator</code> của app trong <code>BookstoreAuthScope</code>, nên route nào, dialog nào cũng thấy scope.</li>
+  <li><code>AuthGate</code> gọi <code>BookstoreAuth.of(context)</code> trong <code>build</code>, trở thành dependent.</li>
+  <li>Ở màn Settings, người dùng bấm "Sign out": <code>SettingsContent</code> lấy <code>BookstoreAuth</code> bằng <code>read</code> (không phụ thuộc) và gọi <code>signOut</code>.</li>
+  <li><code>signOut</code> xong, gán <code>_signedIn = false</code> rồi <code>notifyListeners()</code>; listener của element chạy.</li>
+  <li>Element của <code>BookstoreAuthScope</code> đánh dấu chính nó dirty; frame sau <code>notifyClients</code>.</li>
+  <li><code>AuthGate</code> build lại, thấy <code>signedIn == false</code> và trả về <code>SignInScreen</code>. <code>SettingsContent</code> không build lại vì không phải dependent.</li>
 </ol>
 
 <div class="mermaid">
 flowchart LR
-    A["(1) _AppState tạo AuthController"] --&gt; B["AuthScope bọc MaterialApp"]
-    B --&gt; C["(2) AuthGate gọi stateOf, là dependent"]
-    B --&gt; D["(3) SignInButton gọi controllerOf, không phụ thuộc"]
-    D --&gt; E["(4) signIn xong, value = SignedIn"]
-    E --&gt; F["(5) AuthScope notifyClients"]
+    A["(1) _BookstoreState tạo BookstoreAuth"] --&gt; B["MaterialApp.builder bọc Navigator bằng BookstoreAuthScope"]
+    B --&gt; C["(2) AuthGate gọi of, là dependent"]
+    B --&gt; D["(3) SettingsContent gọi read, không phụ thuộc"]
+    D --&gt; E["(4) signOut xong, notifyListeners"]
+    E --&gt; F["(5) BookstoreAuthScope notifyClients"]
     F --&gt; C
-    C --&gt; G["(6) AuthGate build lại, hiện HomePage"]
+    C --&gt; G["(6) AuthGate build lại, hiện SignInScreen"]
 </div>
 
-<pre data-lang="dart"><code>// lib/auth/auth_state.dart
-sealed class AuthState {
-  const AuthState();
-}
+<pre data-lang="dart"><code>// lib/src/auth.dart
+import 'package:flutter/widgets.dart';
 
-final class SignedOut extends AuthState {
-  const SignedOut();
-}
+/// Dịch vụ đăng nhập giả lập của sample: chấp nhận mọi mật khẩu.
+class BookstoreAuth extends ChangeNotifier {
+  bool _signedIn = false;
 
-final class SignedIn extends AuthState {
-  const SignedIn({required this.userId, required this.displayName});
-
-  final String userId;
-  final String displayName;
-}
-
-// lib/auth/auth_controller.dart
-import 'package:flutter/foundation.dart'; // ValueNotifier; các file widget bên dưới import material_ui
-
-class AuthController extends ValueNotifier&lt;AuthState&gt; {
-  AuthController(this._api) : super(const SignedOut());
-
-  final AuthApi _api;
-
-  Future&lt;void&gt; signIn(String email, String password) async {
-    final user = await _api.signIn(email: email, password: password);
-    value = SignedIn(userId: user.id, displayName: user.name); // (4)
-  }
+  bool get signedIn =&gt; _signedIn;
 
   Future&lt;void&gt; signOut() async {
-    await _api.signOut();
-    value = const SignedOut();
+    await Future&lt;void&gt;.delayed(const Duration(milliseconds: 200));
+    _signedIn = false;
+    notifyListeners(); // (4)
   }
+
+  Future&lt;bool&gt; signIn(String username, String password) async {
+    await Future&lt;void&gt;.delayed(const Duration(milliseconds: 200));
+    _signedIn = true;
+    notifyListeners();
+    return _signedIn;
+  }
+
+  // (2) Như sample: dùng trong build, đăng ký phụ thuộc.
+  static BookstoreAuth of(BuildContext context) =&gt;
+      context.dependOnInheritedWidgetOfExactType&lt;BookstoreAuthScope&gt;()!.notifier!;
+
+  // (3) Thêm so với sample: dùng trong callback, không đăng ký phụ thuộc.
+  static BookstoreAuth read(BuildContext context) =&gt;
+      context.getInheritedWidgetOfExactType&lt;BookstoreAuthScope&gt;()!.notifier!;
 }
 
-// lib/auth/auth_scope.dart
-class AuthScope extends InheritedNotifier&lt;AuthController&gt; {
-  const AuthScope({super.key, required AuthController controller, required super.child})
-      : super(notifier: controller);
-
-  // (2) Dùng trong build: đăng ký phụ thuộc, build lại khi trạng thái đổi.
-  static AuthState stateOf(BuildContext context) {
-    final scope = context.dependOnInheritedWidgetOfExactType&lt;AuthScope&gt;();
-    assert(scope != null, 'Thiếu AuthScope. Hãy bọc AuthScope ngoài MaterialApp.');
-    return scope!.notifier!.value;
-  }
-
-  // (3) Dùng trong callback: không đăng ký phụ thuộc.
-  static AuthController controllerOf(BuildContext context) {
-    final scope = context.getInheritedWidgetOfExactType&lt;AuthScope&gt;();
-    assert(scope != null, 'Thiếu AuthScope. Hãy bọc AuthScope ngoài MaterialApp.');
-    return scope!.notifier!;
-  }
+class BookstoreAuthScope extends InheritedNotifier&lt;BookstoreAuth&gt; {
+  const BookstoreAuthScope({required super.notifier, required super.child, super.key});
 }
 
-// lib/main.dart
-void main() =&gt; runApp(App(authApi: HttpAuthApi()));
+// lib/src/app.dart
+import 'package:material_ui/material_ui.dart'; // các file widget bên dưới cũng import dòng này
 
-class App extends StatefulWidget {
-  const App({super.key, required this.authApi});
-
-  final AuthApi authApi;
+class Bookstore extends StatefulWidget {
+  const Bookstore({super.key});
 
   @override
-  State&lt;App&gt; createState() =&gt; _AppState();
+  State&lt;Bookstore&gt; createState() =&gt; _BookstoreState();
 }
 
-class _AppState extends State&lt;App&gt; {
-  late final AuthController _auth = AuthController(widget.authApi); // (1)
+class _BookstoreState extends State&lt;Bookstore&gt; {
+  final BookstoreAuth auth = BookstoreAuth(); // (1)
 
   @override
   void dispose() {
-    _auth.dispose();
+    auth.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    // (1) Bọc ngoài MaterialApp để route nào cũng thấy AuthScope.
-    return AuthScope(
-      controller: _auth,
-      child: const MaterialApp(home: AuthGate()),
+    return MaterialApp(
+      // (1) builder nằm phía trên Navigator: mọi route đều là con cháu của scope.
+      builder: (context, child) =&gt; BookstoreAuthScope(notifier: auth, child: child!),
+      home: const AuthGate(),
     );
   }
 }
 
-// lib/auth/auth_gate.dart
+// lib/src/auth_gate.dart
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});
 
   @override
   Widget build(BuildContext context) {
     // (2) (6)
-    return switch (AuthScope.stateOf(context)) {
-      SignedIn(:final displayName) =&gt; HomePage(greeting: 'Xin chào, $displayName'),
-      SignedOut() =&gt; const SignInPage(),
-    };
+    if (BookstoreAuth.of(context).signedIn) return const BookstoreHome();
+    return SignInScreen(
+      onSignIn: (credentials) async {
+        final auth = BookstoreAuth.read(context); // lấy trước await
+        final ok = await auth.signIn(credentials.username, credentials.password);
+        if (!ok &amp;&amp; context.mounted) {
+          // widget có thể đã rời cây sau await
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Đăng nhập thất bại')),
+          );
+        }
+      },
+    );
   }
 }
 
-// lib/auth/sign_in_button.dart
-class SignInButton extends StatelessWidget {
-  const SignInButton({super.key, required this.email, required this.password});
-
-  final TextEditingController email;
-  final TextEditingController password;
+// lib/src/screens/settings.dart
+class SettingsContent extends StatelessWidget {
+  const SettingsContent({super.key});
 
   @override
   Widget build(BuildContext context) {
     return FilledButton(
-      onPressed: () async {
-        final auth = AuthScope.controllerOf(context); // (3) lấy trước await
-        try {
-          await auth.signIn(email.text, password.text);
-        } on AuthException catch (e) {
-          if (!context.mounted) return; // widget có thể đã rời cây sau await
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
-        }
-      },
-      child: const Text('Đăng nhập'),
+      // (3) Sample gọi BookstoreAuth.of ở đây; read không ghi SettingsContent vào sổ dependent.
+      onPressed: () =&gt; BookstoreAuth.read(context).signOut(),
+      child: const Text('Sign out'),
     );
   }
 }</code></pre>
 
-<p><strong>Kết quả</strong>: đăng nhập thành công thì <code>AuthGate</code> chuyển sang <code>HomePage</code> ngay frame kế tiếp; <code>SignInButton</code> không build lại vì không phải dependent. Đăng xuất từ bất kỳ màn hình nào (<code>AuthScope.controllerOf(context).signOut()</code>) đưa app về <code>SignInPage</code>. Ở app thật, việc chuyển màn hình theo trạng thái đăng nhập thường giao cho redirect của router (8.1.1 GoRouter and Navigator 2.0, chưa có bài); scope vẫn giữ vai trò như trên.</p>
+<p>Chuyển thể từ <code>navigation_and_routing/lib/src/auth.dart</code>, <code>app.dart</code> và <code>screens/settings.dart</code>; sample dùng <code>MaterialApp.router</code> và không override <code>dispose</code> (<code>Bookstore</code> sống suốt vòng đời app), bản chuyển thể dùng <code>MaterialApp</code> với <code>home</code> và thêm <code>dispose</code> cho đúng vòng đời của notifier. <code>SignInScreen</code> (nhận callback <code>onSignIn</code> với <code>Credentials</code>) giữ nguyên từ <code>screens/sign_in.dart</code>; <code>BookstoreHome</code> đại diện cho phần màn hình sách, tác giả, Settings của sample.</p>
 
-<p>Cặp <code>stateOf</code>/<code>controllerOf</code> chính là ý tưởng của <code>context.watch&lt;T&gt;()</code>/<code>context.read&lt;T&gt;()</code> trong Provider: <code>watch</code> đăng ký phụ thuộc, <code>read</code> thì không. Hiểu điểm này thì Provider ở 4.2.1 Provider (chưa có bài) chỉ còn là cú pháp gọn hơn.</p>
+<p><strong>Kết quả</strong>: bấm "Sign out" ở Settings thì <code>AuthGate</code> chuyển sang <code>SignInScreen</code> ngay frame kế tiếp; <code>SettingsContent</code> không build lại vì không phải dependent. Đăng nhập ở <code>SignInScreen</code> đưa app về <code>BookstoreHome</code> theo cùng đường đi. Sample thật không dùng <code>AuthGate</code>: việc chuyển màn hình theo trạng thái đăng nhập giao cho <code>redirect</code> của GoRouter, với <code>refreshListenable: auth</code> để router chạy lại <code>redirect</code> mỗi khi <code>BookstoreAuth</code> phát tín hiệu (8.1.1 GoRouter and Navigator 2.0, chưa có bài); <code>redirect</code> cũng đọc trạng thái bằng <code>BookstoreAuth.of(context)</code>, nên scope vẫn giữ vai trò như trên.</p>
+
+<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">Hai chỗ bản chuyển thể khác sample, đều để khớp kiến thức của bài. Thứ nhất, sample gọi <code>BookstoreAuth.of</code> (có đăng ký phụ thuộc) ngay trong <code>onPressed</code> của nút "Sign out" và trong <code>onSignIn</code>; code vẫn chạy, nhưng theo phần 2, từ lần bấm đầu widget đó bị ghi vào sổ dependent và build lại theo mọi lần đổi trạng thái đăng nhập. Thứ hai, sample override <code>==</code>/<code>hashCode</code> của <code>BookstoreAuth</code> theo <code>_signedIn</code>; bản rút gọn bỏ đi vì <code>InheritedNotifier</code> dùng <code>!=</code> giữa notifier cũ và mới để quyết định cả việc chuyển listener lẫn <code>updateShouldNotify</code>, nên <code>==</code> theo giá trị trên một object mutable có thể khiến hai instance khác nhau bị coi là một. Sample không vướng vì chỉ tạo đúng một instance.</div></div>
+
+<p>Cặp <code>of</code>/<code>read</code> chính là ý tưởng của <code>context.watch&lt;T&gt;()</code>/<code>context.read&lt;T&gt;()</code> trong Provider: <code>watch</code> đăng ký phụ thuộc, <code>read</code> thì không. Hiểu điểm này thì Provider ở 4.2.1 Provider (chưa có bài) chỉ còn là cú pháp gọn hơn.</p>
 
 <h3>Ví dụ: inject repository không bao giờ đổi</h3>
 
-<p>App cần đưa <code>OrderRepository</code>, <code>AnalyticsService</code> xuống các màn hình mà không dùng biến global (để test có thể thay bằng bản giả). Một <code>InheritedWidget</code> giữ các object này với <code>updateShouldNotify</code> trả về <code>false</code>, đọc bằng <code>getInheritedWidgetOfExactType</code> vì không cần build lại. Trong widget test (11.1.2 Widget Testing, chưa có bài), chỉ cần bọc widget cần test trong scope chứa bản giả.</p>
+<p>Sample <code>compass_app</code> (app lên lịch trình du lịch) đưa các repository (<code>DestinationRepository</code>, <code>ActivityRepository</code>, <code>UserRepository</code>…) xuống cây ở <code>config/dependencies.dart</code>, với hai bộ cài đặt chọn theo entrypoint: <code>main_development.dart</code> gọi <code>runApp(MultiProvider(providers: providersLocal, child: const MainApp()))</code> với repository đọc dữ liệu local, còn <code>main_staging.dart</code> dùng <code>providersRemote</code> với repository gọi server. Sample dùng Provider (Session 04), vốn xây trên <code>InheritedWidget</code>; riêng <code>AuthRepository</code> phát tín hiệu khi trạng thái đăng nhập đổi nên được đưa xuống bằng <code>ChangeNotifierProvider</code>, tức trường hợp <code>InheritedNotifier</code> của phần 6, không thuộc nhóm "không bao giờ đổi". Viết tay thì là một <code>InheritedWidget</code> giữ các object này với <code>updateShouldNotify</code> trả về <code>false</code>, đọc bằng <code>getInheritedWidgetOfExactType</code> vì không cần build lại. Trong widget test (11.1.2 Widget Testing, chưa có bài), chỉ cần bọc widget cần test trong scope chứa bản giả, đúng như cách sample đổi local/remote mà không sửa màn hình nào.</p>
 
 <h3>Ví dụ: scope theo luồng nhiều màn hình</h3>
 
-<p>Luồng checkout gồm ba màn hình (địa chỉ, thanh toán, xác nhận) dùng chung một giỏ hàng tạm. Đặt scope ở <code>CheckoutPage</code> đầu tiên rồi <code>Navigator.push</code> màn hình thứ hai thì màn hình thứ hai <strong>không</strong> thấy scope: các route nằm cạnh nhau dưới <code>Navigator</code>, không lồng nhau. Hai cách đúng: đặt scope phía trên <code>Navigator</code> của luồng (một <code>Navigator</code> lồng chỉ cho checkout), hoặc bọc scope quanh widget của route mới khi push (<code>MaterialPageRoute(builder: (_) =&gt; CheckoutScope(order: order, child: const PaymentPage()))</code>).</p>
+<p>Luồng đăng ký tài khoản gồm ba màn hình (thông tin cơ bản, hồ sơ, xác nhận) dùng chung một bản nháp. Đặt scope ở màn đầu tiên rồi <code>Navigator.push</code> màn hình thứ hai thì màn hình thứ hai <strong>không</strong> thấy scope: các route nằm cạnh nhau dưới <code>Navigator</code>, không lồng nhau. Hai cách đúng: đặt scope phía trên <code>Navigator</code> của luồng (một <code>Navigator</code> lồng chỉ cho luồng đăng ký), hoặc bọc scope quanh widget của route mới khi push (<code>MaterialPageRoute(builder: (_) =&gt; SignUpDraftScope(draft: draft, child: const ProfileStepPage()))</code>).</p>
+
+<p>Sample chính thức <code>inherited_theme.0.dart</code> cho thấy cùng hiện tượng với theme: <code>DefaultTextStyle</code> bọc <code>body</code> của màn đầu không áp dụng cho route được push từ đó, nên sample chụp các theme bằng <code>InheritedTheme.capture(from: context, to: navigator.context)</code> trước khi push rồi <code>themes.wrap(...)</code> nội dung route mới (phần 8).</p>
 
 <h2>So sánh với các cách tiếp cận khác</h2>
 
@@ -13428,7 +14050,7 @@ class SignInButton extends StatelessWidget {
 <p><strong>Nên dùng</strong> <code>InheritedWidget</code> (hoặc biến thể) khi:</p>
 
 <ul>
-  <li>Dữ liệu mang tính <strong>môi trường</strong> cho cả một nhánh: theme riêng, cấu hình tenant/brand, đơn vị tiền, người dùng hiện tại, quyền truy cập.</li>
+  <li>Dữ liệu mang tính <strong>môi trường</strong> cho cả một nhánh: theme riêng, cấu hình tenant/brand, định dạng giờ hoặc đơn vị đo người dùng chọn, người dùng hiện tại, quyền truy cập.</li>
   <li>Nhiều widget ở <strong>nhiều tầng khác nhau</strong> cần đọc, và tầng giữa không quan tâm.</li>
   <li>Cần <strong>ghi đè cho một nhánh</strong> (xem trước giao diện, một khu vực dùng theme tối).</li>
   <li>Bạn viết package/widget có thể tái sử dụng và không muốn ép người dùng chọn thư viện state management.</li>
@@ -13463,17 +14085,18 @@ void didChangeDependencies() {
 
 <p><strong>4. Sửa object mutable tại chỗ rồi <code>setState</code>.</strong></p>
 
-<pre data-lang="dart"><code>// Sai: _cart là cùng một object, widget cũ và mới cùng trỏ vào nó.
-setState(() =&gt; _cart.items.add(item));
-// updateShouldNotify: cart != oldWidget.cart  → false, không dependent nào được báo.</code></pre>
+<pre data-lang="dart"><code>// Sai: _event là cùng một object (Event của date_planner có field mutable),
+// widget cũ và mới cùng trỏ vào nó.
+setState(() =&gt; _event.tasks.add(EventTask(text: 'Mang theo áo mưa')));
+// updateShouldNotify: event != oldWidget.event  → false, không dependent nào được báo.</code></pre>
 
-<p>Giỏ hàng trên header không cập nhật dù dữ liệu đã đổi. Sửa: tạo object mới (<code>_cart = _cart.copyWith(items: [..._cart.items, item])</code>), hoặc chuyển sang <code>InheritedNotifier</code> để notifier tự phát tín hiệu.</p>
+<p>Số việc còn lại (<code>remainingTaskCount</code>) trên dòng sự kiện không cập nhật dù dữ liệu đã đổi. Sửa: tạo object mới mang list mới thay vì sửa tại chỗ (class immutable kèm <code>copyWith</code>, xem <a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>), hoặc để một <code>Listenable</code> tự phát tín hiệu qua <code>InheritedNotifier</code>. Sample <code>date_planner</code> đi theo hướng thứ hai: <code>EventData</code> là <code>ChangeNotifier</code>, sửa <code>Event</code> tại chỗ (<code>updateWith</code>) rồi gọi <code>notifyListeners()</code> sau mỗi lần thêm, sửa, xoá sự kiện; nó được đưa xuống cây bằng <code>ChangeNotifierProvider</code> của package <code>provider</code> (Session 04) thay cho một <code>InheritedNotifier</code> tự viết, cùng nguyên lý: tín hiệu đến từ notifier chứ không từ so sánh widget cũ/mới.</p>
 
-<p><strong>5. <code>updateShouldNotify</code> luôn đúng vì dữ liệu là object mới mỗi lần build.</strong> Ví dụ <code>CurrencyScope(config: CurrencyConfig(currency: _currency), ...)</code> với <code>CurrencyConfig</code> không override <code>==</code>: mọi lần tổ tiên build đều làm mọi dependent build lại. Override <code>==</code>/<code>hashCode</code>, dùng record, hoặc so sánh từng field.</p>
+<p><strong>5. <code>updateShouldNotify</code> luôn đúng vì dữ liệu là object mới mỗi lần build.</strong> Ví dụ <code>HourFormatScope(config: TimeDisplayConfig(use24HourFormat: _use24HourFormat), ...)</code> với <code>TimeDisplayConfig</code> không override <code>==</code>: mọi lần tổ tiên build đều làm mọi dependent build lại. Override <code>==</code>/<code>hashCode</code>, dùng record, hoặc so sánh từng field.</p>
 
-<p><strong>6. Đọc <code>MediaQuery.of(context).size</code> thay cho <code>MediaQuery.sizeOf(context)</code>.</strong> Widget build lại theo mọi thay đổi của <code>MediaQueryData</code> (phần 7). Thay bằng các hàm <code>xxxOf</code> theo aspect.</p>
+<p><strong>6. Đọc <code>MediaQuery.of(context).size</code> thay cho <code>MediaQuery.sizeOf(context)</code>.</strong> Widget build lại theo mọi thay đổi của <code>MediaQueryData</code> (phần 7). Thay bằng các hàm <code>xxxOf</code> theo aspect. Sample <code>material_3_demo</code> có đúng mẫu này: <code>Home</code> đọc <code>MediaQuery.of(context).size.width</code> trong <code>didChangeDependencies</code> để chọn bố cục, nên logic đó chạy lại cả khi chỉ inset bàn phím hay padding đổi; <code>MediaQuery.widthOf(context)</code> (từ 3.35) thu hẹp phụ thuộc về đúng chiều rộng.</p>
 
-<p><strong>7. Tạo object có vòng đời (controller, notifier) ngay trong <code>build</code> rồi đưa vào scope.</strong> Mỗi lần build tạo notifier mới, <code>InheritedNotifier</code> thấy <code>notifier</code> khác và báo hết dependent, còn notifier cũ không được <code>dispose</code>. Tạo trong <code>State</code> (field hoặc <code>initState</code>) và <code>dispose</code> trong <code>dispose</code>, như <code>_AppState</code> ở phần Ví dụ thực tế.</p>
+<p><strong>7. Tạo object có vòng đời (controller, notifier) ngay trong <code>build</code> rồi đưa vào scope.</strong> Mỗi lần build tạo notifier mới, <code>InheritedNotifier</code> thấy <code>notifier</code> khác và báo hết dependent, còn notifier cũ không được <code>dispose</code>. Tạo trong <code>State</code> (field hoặc <code>initState</code>) và <code>dispose</code> trong <code>dispose</code>, như <code>_BookstoreState</code> ở phần Ví dụ thực tế.</p>
 
 <h2>Lịch sử phát triển</h2>
 
@@ -13518,7 +14141,7 @@ setState(() =&gt; _cart.items.add(item));
 <ul>
   <li>Vì sao tra cứu <code>Theme.of(context)</code> không phải đi ngược lên từng tầng cây, còn <code>Navigator.of(context)</code> thì có?</li>
   <li><code>updateShouldNotify</code> được gọi trên widget cũ hay mới, và nếu nó trả về <code>false</code> thì chuyện gì không xảy ra?</li>
-  <li>Trong luồng notify, vì sao <code>ProductCard</code> không build lại dù <code>CurrencyScope</code> (cha của nó) vừa build lại?</li>
+  <li>Trong luồng notify, vì sao <code>EventRow</code> không build lại dù <code>HourFormatScope</code> (tổ tiên của nó) vừa build lại?</li>
   <li>Viết <code>InheritedNotifier</code> mà tạo <code>ValueNotifier</code> mới trong <code>build</code> thì hậu quả là gì?</li>
 </ul>
 
@@ -13529,7 +14152,15 @@ setState(() =&gt; _cart.items.add(item));
   <li><a href="https://api.flutter.dev/flutter/widgets/BuildContext/dependOnInheritedWidgetOfExactType.html" target="_blank" rel="noopener">BuildContext.dependOnInheritedWidgetOfExactType</a>, <a href="https://api.flutter.dev/flutter/widgets/BuildContext/getInheritedWidgetOfExactType.html" target="_blank" rel="noopener">BuildContext.getInheritedWidgetOfExactType</a>.</li>
   <li><a href="https://api.flutter.dev/flutter/widgets/InheritedNotifier-class.html" target="_blank" rel="noopener">InheritedNotifier class</a>, <a href="https://api.flutter.dev/flutter/widgets/InheritedModel-class.html" target="_blank" rel="noopener">InheritedModel class</a>, <a href="https://api.flutter.dev/flutter/widgets/MediaQuery/sizeOf.html" target="_blank" rel="noopener">MediaQuery.sizeOf</a>.</li>
   <li>Source framework (Flutter 3.50): <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/lib/src/widgets/framework.dart" target="_blank" rel="noopener">framework.dart</a> (<code>Element._updateInheritance</code>, <code>dependOnInheritedElement</code>, <code>ProxyElement.update</code>, <code>InheritedElement.updated</code>/<code>notifyClients</code>, <code>StatefulElement.performRebuild</code>), <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/lib/src/widgets/inherited_model.dart" target="_blank" rel="noopener">inherited_model.dart</a>, <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/lib/src/widgets/inherited_notifier.dart" target="_blank" rel="noopener">inherited_notifier.dart</a>, <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/lib/src/widgets/media_query.dart" target="_blank" rel="noopener">media_query.dart</a>, <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/lib/src/widgets/basic.dart" target="_blank" rel="noopener">basic.dart</a> (<code>_UbiquitousInheritedElement</code>).</li>
-  <li>Sample chính thức trong <code>examples/api</code>: <a href="https://github.com/flutter/flutter/blob/master/examples/api/lib/widgets/inherited_model/inherited_model.0.dart" target="_blank" rel="noopener">inherited_model.0.dart</a>, <a href="https://github.com/flutter/flutter/blob/master/examples/api/lib/widgets/inherited_notifier/inherited_notifier.0.dart" target="_blank" rel="noopener">inherited_notifier.0.dart</a>.</li>
+  <li>Sample chính thức trong <code>packages/flutter/examples/api</code> (Flutter 3.50): <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/examples/api/lib/widgets/inherited_model/inherited_model.0.dart" target="_blank" rel="noopener">inherited_model.0.dart</a>, <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/examples/api/lib/widgets/inherited_notifier/inherited_notifier.0.dart" target="_blank" rel="noopener">inherited_notifier.0.dart</a>, <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/examples/api/lib/widgets/inherited_theme/inherited_theme.0.dart" target="_blank" rel="noopener">inherited_theme.0.dart</a> (<code>InheritedTheme.capture</code>/<code>wrap</code> cho route được push).</li>
+  <li><a href="https://github.com/flutter/samples" target="_blank" rel="noopener">flutter/samples</a>, nguồn của các ví dụ trong bài:
+<ul>
+  <li><code>navigation_and_routing</code>: <a href="https://github.com/flutter/samples/blob/main/navigation_and_routing/lib/src/auth.dart" target="_blank" rel="noopener">lib/src/auth.dart</a> (<code>BookstoreAuth</code>, <code>BookstoreAuthScope</code>), <a href="https://github.com/flutter/samples/blob/main/navigation_and_routing/lib/src/app.dart" target="_blank" rel="noopener">lib/src/app.dart</a> (scope trong <code>MaterialApp.router</code> <code>builder</code>, <code>redirect</code> và <code>refreshListenable</code>), <a href="https://github.com/flutter/samples/blob/main/navigation_and_routing/lib/src/screens/settings.dart" target="_blank" rel="noopener">lib/src/screens/settings.dart</a>, <a href="https://github.com/flutter/samples/blob/main/navigation_and_routing/lib/src/screens/sign_in.dart" target="_blank" rel="noopener">lib/src/screens/sign_in.dart</a>.</li>
+  <li><code>date_planner</code>: <a href="https://github.com/flutter/samples/blob/main/date_planner/lib/event.dart" target="_blank" rel="noopener">lib/event.dart</a> (<code>Event</code>, <code>dateFormated</code>), <a href="https://github.com/flutter/samples/blob/main/date_planner/lib/event_row.dart" target="_blank" rel="noopener">lib/event_row.dart</a>, <a href="https://github.com/flutter/samples/blob/main/date_planner/lib/event_list.dart" target="_blank" rel="noopener">lib/event_list.dart</a>, <a href="https://github.com/flutter/samples/blob/main/date_planner/lib/event_data.dart" target="_blank" rel="noopener">lib/event_data.dart</a> (<code>EventData</code>, <code>Period</code>), <a href="https://github.com/flutter/samples/blob/main/date_planner/lib/main.dart" target="_blank" rel="noopener">lib/main.dart</a>.</li>
+  <li><code>form_app</code>: <a href="https://github.com/flutter/samples/blob/main/form_app/lib/src/sign_in_http.dart" target="_blank" rel="noopener">lib/src/sign_in_http.dart</a>, <a href="https://github.com/flutter/samples/blob/main/form_app/lib/src/form_widgets.dart" target="_blank" rel="noopener">lib/src/form_widgets.dart</a> (<code>GlobalKey&lt;FormState&gt;</code>).</li>
+  <li><code>compass_app</code>: <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/config/dependencies.dart" target="_blank" rel="noopener">app/lib/config/dependencies.dart</a> (<code>providersLocal</code>, <code>providersRemote</code>), <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/main_development.dart" target="_blank" rel="noopener">app/lib/main_development.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/main_staging.dart" target="_blank" rel="noopener">app/lib/main_staging.dart</a>.</li>
+  <li><code>material_3_demo</code>: <a href="https://github.com/flutter/samples/blob/main/material_3_demo/lib/main.dart" target="_blank" rel="noopener">lib/main.dart</a> (<code>_AppState</code> truyền tham số vào <code>Home</code>), <a href="https://github.com/flutter/samples/blob/main/material_3_demo/lib/src/home.dart" target="_blank" rel="noopener">lib/src/home.dart</a> (<code>MediaQuery.of(context).size.width</code> trong <code>didChangeDependencies</code>).</li>
+</ul></li>
   <li><a href="https://docs.flutter.dev/data-and-backend/state-mgmt/simple" target="_blank" rel="noopener">Simple app state management</a>: vị trí của <code>InheritedWidget</code>, <code>InheritedNotifier</code>, <code>InheritedModel</code> so với <code>provider</code>.</li>
   <li><a href="https://docs.flutter.dev/release/release-notes/release-notes-3.10.0" target="_blank" rel="noopener">Flutter 3.10.0 release notes</a>: "MediaQuery as InheritedModel" (#114459), "Add getInheritedWidgetOfExactType to BuildContext" (#121276).</li>
   <li>Pull request: <a href="https://github.com/flutter/flutter/pull/107068" target="_blank" rel="noopener">#107068</a> (PersistentHashMap), <a href="https://github.com/flutter/flutter/pull/102336" target="_blank" rel="noopener">#102336</a> (Directionality), <a href="https://github.com/flutter/flutter/pull/44189" target="_blank" rel="noopener">#44189</a> (đổi sang dependOn generic), <a href="https://github.com/flutter/flutter/pull/69620" target="_blank" rel="noopener">#69620</a> (xoá API inheritFrom).</li>
@@ -13542,7 +14173,7 @@ setState(() =&gt; _cart.items.add(item));
     summary: 'Layout trong Flutter là một lượt đi qua cây render, trong đó constraints đi xuống, kích thước đi lên và cha đặt vị trí cho con. Responsive layout là điều chỉnh kích thước và cách xếp phần tử theo constraints được cấp; adaptive layout là chọn cấu trúc UI và cách tương tác hợp với không gian cửa sổ, thiết bị nhập và platform.',
     status: 'published',
     difficulty: 'intermediate',
-    estimatedReadingTime: '32 phút',
+    estimatedReadingTime: '34 phút',
     depth: 'deep-dive',
     tags: ['flutter', 'session-03', 'layout', 'constraints', 'flex', 'responsive', 'adaptive', 'mediaquery', 'layoutbuilder', 'master-detail'],
     domain: 'Flutter Development',
@@ -13557,8 +14188,8 @@ setState(() =&gt; _cart.items.add(item));
       'Thiết kế được màn hình chuyển từ danh sách sang master-detail khi cửa sổ rộng, có xử lý SafeArea, text scaling, input chuột và bàn phím, foldable.'
     ],
     knowledgeGap: 'Không hiểu constraints khiến developer đặt width: 100 rồi ngạc nhiên khi widget phủ cả màn hình, rải SizedBox và shrinkWrap khắp nơi để "chữa" lỗi overflow, và để chữ tràn khỏi màn hình mà bản release không báo gì khi người dùng phóng cỡ chữ. Không phân biệt responsive và adaptive dẫn tới logic "isTablet" theo loại thiết bị, vỡ giao diện khi chia đôi màn hình hoặc mở foldable, khoá dọc màn hình làm app bị letterbox trên tablet, và màn master-detail mất mục đang chọn khi xoay máy.',
-    updatedAt: '2026-11-17',
-    readTime: '32 phút',
+    updatedAt: '2026-11-21',
+    readTime: '34 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
 
@@ -13566,16 +14197,16 @@ setState(() =&gt; _cart.items.add(item));
 
 <p>Muốn vậy, trước hết phải hiểu Flutter <strong>quyết định kích thước và vị trí</strong> của widget thế nào. Developer đến từ XML hay Compose thường gặp những tình huống "vô lý" ngay tuần đầu:</p>
 
-<pre data-lang="dart"><code>// Mong muốn: một dòng giao dịch gồm icon, tên giao dịch và số tiền.
+<pre data-lang="dart"><code>// Mong muốn: một dòng hoạt động gồm ảnh, tên hoạt động và ô chọn.
 Row(
   children: [
-    const Icon(Icons.shopping_bag),
-    Text(transaction.title), // tên dài -&gt; sọc vàng đen bên phải
-    Text(transaction.amount),
+    Image.network(activity.imageUrl, width: 80, height: 80),
+    Text(activity.name), // tên dài -&gt; sọc vàng đen bên phải
+    Checkbox(value: selected, onChanged: onChanged),
   ],
 )</code></pre>
 
-<p>Trên máy dev tên ngắn nên mọi thứ ổn. Với tên dài, debug build hiện dải sọc vàng đen và log <code>A RenderFlex overflowed by 42 pixels on the right.</code>; bản release không sọc, không log, số tiền <strong>bị đẩy ra ngoài mép màn hình</strong> mà không ai biết. Tương tự, <code>Container(width: 100)</code> đặt thẳng dưới gốc app vẫn phủ kín màn hình, còn <code>ListView</code> trong <code>Column</code> làm app báo <code>Vertical viewport was given unbounded height.</code></p>
+<p>Trên máy dev tên ngắn nên mọi thứ ổn. Với tên dài, debug build hiện dải sọc vàng đen và log <code>A RenderFlex overflowed by 42 pixels on the right.</code>; bản release không sọc, không log, ô chọn <strong>bị đẩy ra ngoài mép màn hình</strong> mà không ai biết. Tương tự, <code>Container(width: 100)</code> đặt thẳng dưới gốc app vẫn phủ kín màn hình, còn <code>ListView</code> trong <code>Column</code> làm app báo <code>Vertical viewport was given unbounded height.</code></p>
 
 <p>Tầng thứ hai là <strong>thích ứng</strong>: trên tablet, một cột danh sách rộng 1280 pixel trống trải và khó đọc. App cần biết khi nào hiện hai pane, khi nào chuyển thanh điều hướng sang bên cạnh, dựa trên <strong>không gian cửa sổ</strong> chứ không phải "đây là tablet".</p>
 
@@ -13869,103 +14500,112 @@ class ArticleCover extends StatelessWidget {
 
 <p>Theo trục phụ, con nhận <code>0..max</code> của <code>Row</code>, trừ khi <code>crossAxisAlignment: stretch</code> (khung chặt). Tổng con vượt chỗ có thì chỗ trống âm, và phần âm đó là con số trong <code>RenderFlex overflowed by N pixels</code>: <strong>con nào có nội dung dài theo trục chính mà không bọc <code>Expanded</code>/<code>Flexible</code> đều có thể overflow</strong>.</p>
 
-<h4>Ví dụ: dòng giao dịch trong lịch sử ví điện tử</h4>
+<h4>Ví dụ: dòng hoạt động trong màn chọn hoạt động của chuyến đi</h4>
 
-<p><strong>Bài toán:</strong> mỗi dòng gồm icon 40×40, cột chữ (tên và ghi chú, mỗi thứ một dòng, dài thì "…") và số tiền canh phải. Tên dài không được đẩy mất số tiền.</p>
+<p><strong>Bài toán:</strong> màn chọn hoạt động cho một chuyến đi liệt kê từng hoạt động thành một dòng cao 80: ảnh 80×80, cột chữ (buổi trong ngày và tên hoạt động, tên dài tối đa hai dòng rồi "…") và ô chọn tròn ở mép phải. Tên dài không được đẩy mất ô chọn.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li><code>Row</code> nhận từ <code>Padding</code> (trong item của <code>ListView</code>) khung rộng <strong>chặt</strong> 358, cao 0–∞.</li>
-  <li>Lượt 1: đo con không flex với rộng 0–∞. Icon trả 40×40, số tiền <code>-125.000 đ</code> trả khoảng 96×20.</li>
-  <li>Cộng dồn trục chính: 40 + 96 + <code>spacing</code> 2×12 = 160. Chỗ còn lại cho flex: 358 − 160 = 198.</li>
-  <li>Lượt 2: tổng <code>flex</code> là 1, nên <code>Expanded</code> nhận khung rộng <strong>chặt</strong> 198. <code>Column</code> bên trong giao cho hai <code>Text</code> rộng tối đa 198; chữ dài bị cắt bằng <code>TextOverflow.ellipsis</code>.</li>
-  <li><code>Row</code> chọn kích thước: <code>mainAxisSize.max</code> và khung giới hạn nên rộng 358; cao bằng con cao nhất (40).</li>
-  <li>Đặt vị trí: <code>mainAxisAlignment.start</code> nên con đầu ở x = 0, các con cách nhau 12; <code>crossAxisAlignment.center</code> căn giữa theo chiều dọc.</li>
-  <li>Bỏ <code>Expanded</code> thì cột chữ được đo ở lượt 1 với rộng vô hạn, tổng vượt 358, chỗ trống âm: debug báo overflow, release im lặng để số tiền tràn ra ngoài mép.</li>
+  <li>Danh sách đệm hai bên 20 (<code>SliverPadding</code>), <code>SizedBox(height: 80)</code> bọc dòng, nên trên điện thoại 390 <code>Row</code> nhận khung <strong>chặt</strong> rộng 350, cao 80.</li>
+  <li>Lượt 1: đo con không flex với rộng 0–∞, cao 0–80. Ảnh trả 80×80, ô chọn trả 24×24.</li>
+  <li>Cộng dồn trục chính: 80 + 24 + <code>spacing</code> 2×20 = 144. Chỗ còn lại cho flex: 350 − 144 = 206.</li>
+  <li>Lượt 2: tổng <code>flex</code> là 1, nên <code>Expanded</code> nhận khung rộng <strong>chặt</strong> 206, cao 0–80. <code>Column</code> bên trong giao cho hai <code>Text</code> rộng tối đa 206; tên dài xuống dòng, quá hai dòng thì cắt bằng <code>TextOverflow.ellipsis</code>.</li>
+  <li><code>Row</code> chọn kích thước: khung chặt nên đúng 350×80.</li>
+  <li>Đặt vị trí: <code>mainAxisAlignment.start</code> nên ảnh ở x = 0, cột chữ ở x = 100, ô chọn ở x = 326; <code>crossAxisAlignment.center</code> (mặc định) đưa ô chọn xuống giữa theo chiều dọc (y = 28).</li>
+  <li>Bỏ <code>Expanded</code> thì cột chữ được đo ở lượt 1 với rộng vô hạn, tên nằm trên một dòng dài, tổng vượt 350, chỗ trống âm: debug báo overflow, release im lặng để ô chọn tràn ra ngoài mép.</li>
 </ol>
 
 <div class="mermaid">
 sequenceDiagram
-    participant P as Padding
+    participant P as "SliverPadding + SizedBox"
     participant R as "Row (RenderFlex)"
-    participant I as Icon 40x40
-    participant A as Số tiền
+    participant I as Ảnh 80x80
+    participant A as Ô chọn
     participant E as Expanded Column
-    P-&gt;&gt;R: (1) rộng chặt 358, cao 0-vô hạn
-    R-&gt;&gt;I: (2) lượt 1, rộng 0-vô hạn
-    I--&gt;&gt;R: 40x40
-    R-&gt;&gt;A: (2) lượt 1, rộng 0-vô hạn
-    A--&gt;&gt;R: 96x20
-    Note over R: (3) 40 + 96 + 2x12 = 160, còn 198 cho flex
-    R-&gt;&gt;E: (4) lượt 2, rộng chặt 198
-    E--&gt;&gt;R: 198x38
-    Note over R: (5) Row chọn 358x40
+    P-&gt;&gt;R: (1) rộng chặt 350, cao chặt 80
+    R-&gt;&gt;I: (2) lượt 1, rộng 0-vô hạn, cao 0-80
+    I--&gt;&gt;R: 80x80
+    R-&gt;&gt;A: (2) lượt 1, rộng 0-vô hạn, cao 0-80
+    A--&gt;&gt;R: 24x24
+    Note over R: (3) 80 + 24 + 2x20 = 144, còn 206 cho flex
+    R-&gt;&gt;E: (4) lượt 2, rộng chặt 206
+    E--&gt;&gt;R: 206x80
+    Note over R: (5) Row chọn 350x80
     Note over R: (6) đặt con theo start và center
     Note over R,E: (7) không có Expanded thì chỗ trống âm, báo overflow
 </div>
 
-<p><strong>Code:</strong></p>
+<p><strong>Code</strong> (<code>Activity</code> là model của sample, có <code>name</code>, <code>timeOfDay</code>, <code>imageUrl</code>, <code>ref</code>; <code>CustomCheckbox</code> là ô chọn tròn 24×24 của sample):</p>
 
-<pre data-lang="dart"><code>// transaction_tile.dart
+<pre data-lang="dart"><code>// lib/ui/activities/widgets/activity_entry.dart
 import 'package:material_ui/material_ui.dart';
 
-class Transaction {
-  const Transaction({required this.title, required this.note, required this.amount});
-  final String title;
-  final String note;
-  final String amount; // đã format sẵn, vd "-125.000 đ"
-}
+import '../../../domain/models/activity/activity.dart';
+import '../../core/ui/custom_checkbox.dart';
 
-class TransactionTile extends StatelessWidget {
-  const TransactionTile({super.key, required this.transaction});
+class ActivityEntry extends StatelessWidget {
+  const ActivityEntry({
+    super.key,
+    required this.activity,
+    required this.selected,
+    required this.onChanged,
+  });
 
-  final Transaction transaction;
+  final Activity activity;
+  final bool selected;
+  final ValueChanged&lt;bool?&gt; onChanged;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      // (1) Row nhận rộng chặt (bề rộng item trừ padding), cao không giới hạn
+    // (1) cao chặt 80; rộng chặt đến từ SliverPadding của danh sách
+    return SizedBox(
+      height: 80,
       child: Row(
-        spacing: 12, // (3) khoảng cách giữa các con, được tính trước khi chia flex
-        crossAxisAlignment: CrossAxisAlignment.center, // (6)
+        spacing: 20, // (3) khoảng cách giữa các con, được tính trước khi chia flex
+        // (6) crossAxisAlignment mặc định là center
         children: [
           // (2) con không flex: đo với rộng không giới hạn
-          const SizedBox.square(dimension: 40, child: Icon(Icons.shopping_bag_outlined)),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Image.network(activity.imageUrl, width: 80, height: 80, fit: BoxFit.cover),
+          ),
           // (4) con flex: nhận rộng chặt bằng phần còn lại
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  transaction.title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: textTheme.titleSmall,
+                  activity.timeOfDay.name.toUpperCase(),
+                  style: textTheme.labelSmall,
                 ),
                 Text(
-                  transaction.note,
-                  maxLines: 1,
+                  activity.name,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: textTheme.bodySmall,
+                  style: textTheme.bodyMedium,
                 ),
               ],
             ),
           ),
-          // (2) con không flex: số tiền luôn hiện đủ
-          Text(transaction.amount, style: textTheme.titleSmall),
+          // (2) con không flex: ô chọn luôn hiện đủ
+          CustomCheckbox(
+            key: ValueKey('\${activity.ref}-checkbox'),
+            value: selected,
+            onChanged: onChanged,
+          ),
         ],
-      ), // (5) Row rộng hết khung, cao bằng con cao nhất
+      ), // (5) Row đúng bằng khung chặt 350x80
     );
   }
 }</code></pre>
 
-<p><strong>Kết quả:</strong> tên "Thanh toán hoá đơn điện tháng 11 tại cửa hàng tiện lợi" bị rút gọn bằng "…", số tiền hiện đủ. Xoá <code>Expanded</code> sẽ thấy lỗi ở bước 7 trên debug build.</p>
+<p><strong>Kết quả:</strong> tên dài như "Glacier Trekking and Ice Climbing" xuống hai dòng, dài hơn nữa thì "…", ô chọn vẫn nằm sát mép phải. Xoá <code>Expanded</code> sẽ thấy lỗi ở bước 7 trên debug build. Chiều cao 80 thì vẫn cố định: phóng chữ 200%, nhãn buổi cộng hai dòng tên đã cao hơn 80 và <code>Column</code> báo overflow ở đáy (sai lầm 6 bên dưới).</p>
 
-<div class="callout callout-tip"><span class="callout-icon">💡</span><div class="callout-body">Quy tắc nhanh khi viết <code>Row</code>: phần tử có nội dung <strong>thay đổi độ dài</strong> (tên, địa chỉ, mô tả) thì bọc <code>Expanded</code>/<code>Flexible</code>; phần tử <strong>cố định</strong> (icon, avatar, số tiền, nút) để trần. Số phần tử thay đổi và phải xuống dòng thì dùng <code>Wrap</code>.</div></div>
+<p>Chuyển thể từ <code>compass_app/app/lib/ui/activities/widgets/activity_entry.dart</code>: sample dùng <code>CachedNetworkImage</code> và <code>SizedBox(width: 20)</code> giữa các con; ở đây đổi thành <code>Image.network</code> và <code>spacing: 20</code> cho gọn, cách chia chỗ không đổi.</p>
+
+<div class="callout callout-tip"><span class="callout-icon">💡</span><div class="callout-body">Quy tắc nhanh khi viết <code>Row</code>: phần tử có nội dung <strong>thay đổi độ dài</strong> (tên, địa chỉ, mô tả) thì bọc <code>Expanded</code>/<code>Flexible</code>; phần tử <strong>cố định</strong> (icon, avatar, ô chọn, nút) để trần. Số phần tử thay đổi và phải xuống dòng thì dùng <code>Wrap</code>.</div></div>
 
 <h3>5. Lỗi layout hay gặp và cách đọc</h3>
 
@@ -14069,7 +14709,7 @@ class TransactionTile extends StatelessWidget {
 
 <ul>
   <li><strong>"Cửa sổ app rộng bao nhiêu?"</strong> → <code>MediaQuery.sizeOf(context)</code>: <code>Size</code> của <strong>cửa sổ</strong> (không phải màn hình vật lý) theo logical pixel. Dùng cho quyết định <strong>cấp cửa sổ</strong> (bố cục toàn màn hình, loại thanh điều hướng).</li>
-  <li><strong>"Chỗ cha cấp cho widget này rộng bao nhiêu?"</strong> → <code>LayoutBuilder</code>: <code>BoxConstraints</code> tại đúng vị trí đó trong cây. Dùng cho quyết định <strong>cấp component</strong> (thẻ sản phẩm ngang hay dọc tuỳ ô của nó).</li>
+  <li><strong>"Chỗ cha cấp cho widget này rộng bao nhiêu?"</strong> → <code>LayoutBuilder</code>: <code>BoxConstraints</code> tại đúng vị trí đó trong cây. Dùng cho quyết định <strong>cấp component</strong> (thẻ ảnh ngang hay dọc tuỳ ô của nó).</li>
 </ul>
 
 <p><strong><code>MediaQuery</code></strong> là một <code>InheritedModel</code> do widget <code>View</code> đặt ở gốc cây (<code>runApp</code> tự bọc <code>View</code>; <code>WidgetsApp</code>/<code>MaterialApp</code> không tạo <code>MediaQuery</code> riêng), chứa <code>MediaQueryData</code> của cửa sổ (<code>size</code>, <code>padding</code>, <code>viewInsets</code>, <code>textScaler</code>, <code>displayFeatures</code>…). Luôn đọc qua accessor theo khía cạnh: <code>sizeOf</code> (từ Flutter 3.10), <code>widthOf</code>/<code>heightOf</code> (từ 3.35), <code>paddingOf</code>, <code>viewInsetsOf</code>, <code>textScalerOf</code>, <code>displayFeaturesOf</code>…, vì <code>MediaQuery.of</code> phụ thuộc <strong>mọi</strong> thuộc tính và rebuild cả khi bàn phím trượt lên (cơ chế aspect ở <a href="inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>).</p>
@@ -14115,13 +14755,13 @@ class TransactionTile extends StatelessWidget {
   </tbody>
 </table>
 
-<p>Ánh xạ bề rộng sang nhóm là một <code>switch</code> expression với relational pattern (<a href="../../session_01/dart/control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Patterns</a>). Các mốc là gợi ý (sample <code>material_3_demo</code> dùng 450, 1000, 1500); điều quan trọng là mốc dựa trên <strong>cửa sổ</strong>, đặt ở một chỗ và dùng chung.</p>
+<p>Ánh xạ bề rộng sang nhóm là một <code>switch</code> expression với relational pattern (<a href="../../session_01/dart/control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Patterns</a>). Các mốc là gợi ý (sample <code>material_3_demo</code> dùng 450, 1000, 1500); điều quan trọng là mốc dựa trên <strong>cửa sổ</strong>, đặt ở một chỗ và dùng chung. Sample <code>compass_app</code> gom chỗ đó vào <code>Dimens.of(context)</code> (<code>ui/core/themes/dimens.dart</code>): một factory <code>switch</code> trên <code>MediaQuery.sizeOf(context).width</code> trả bộ padding màn hình của <code>mobile</code> hoặc <code>desktop</code>, các màn đọc padding qua nó. Pattern của sample là <code>&gt; 600 &amp;&amp; &lt; 840 =&gt; desktop, _ =&gt; mobile</code>, nên cửa sổ từ 840 trở lên lại rơi về nhánh <code>mobile</code>; khi viết mapping kiểu này, kiểm tra từng khoảng, và để nhánh <code>_</code> là nhóm rộng nhất như <code>WindowWidthClass.fromWidth</code> ở ví dụ thực tế.</p>
 
 <p><strong><code>OrientationBuilder</code></strong> <strong>không</strong> đọc hướng thiết bị mà so <code>maxWidth &gt; maxHeight</code> của constraints cha. Docs khuyên không đổi bố cục lớn theo hướng: điện thoại xoay ngang (844×390) và tablet dọc (800×1280) cần bố cục ngược với điều "ngang/dọc" gợi ý.</p>
 
-<h4>Ví dụ: lưới sản phẩm tự đổi số cột theo độ rộng</h4>
+<h4>Ví dụ: lưới điểm đến tự đổi số cột theo độ rộng</h4>
 
-<p><strong>Bài toán:</strong> trang danh mục hiện lưới sản phẩm, càng rộng càng nhiều cột, mỗi thẻ không rộng quá khoảng 220. Không cần breakpoint: <code>SliverGridDelegateWithMaxCrossAxisExtent</code> tự tính số cột từ bề rộng nhận được, thay cho gán cứng số cột theo "có phải tablet".</p>
+<p><strong>Bài toán:</strong> màn kết quả tìm kiếm điểm đến du lịch hiện lưới thẻ ảnh (ảnh nền, tên điểm đến, tag). Càng rộng càng nhiều cột, mỗi thẻ không rộng quá khoảng 220. Không cần breakpoint: <code>SliverGridDelegateWithMaxCrossAxisExtent</code> tự tính số cột từ bề rộng nhận được, thay cho gán cứng số cột theo "có phải tablet".</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
@@ -14142,15 +14782,19 @@ flowchart TD
     F["(5) cửa sổ đổi kích thước"] --&gt;|"constraints mới"| B
 </div>
 
-<p><strong>Code:</strong></p>
+<p><strong>Code</strong> (<code>Destination</code> và <code>ResultCard</code> là model và thẻ ảnh của sample):</p>
 
-<pre data-lang="dart"><code>// product_grid.dart
+<pre data-lang="dart"><code>// lib/ui/results/widgets/destination_grid.dart
 import 'package:material_ui/material_ui.dart';
 
-class ProductGrid extends StatelessWidget {
-  const ProductGrid({super.key, required this.products});
+import '../../../domain/models/destination/destination.dart';
+import 'result_card.dart';
 
-  final List&lt;Product&gt; products;
+class DestinationGrid extends StatelessWidget {
+  const DestinationGrid({super.key, required this.destinations, required this.onSelect});
+
+  final List&lt;Destination&gt; destinations;
+  final ValueChanged&lt;Destination&gt; onSelect;
 
   @override
   Widget build(BuildContext context) {
@@ -14164,10 +14808,17 @@ class ProductGrid extends StatelessWidget {
             maxCrossAxisExtent: 220, // (3) mỗi thẻ rộng tối đa khoảng 220
             crossAxisSpacing: 12,
             mainAxisSpacing: 12,
-            childAspectRatio: 3 / 4, // (4) cao = rộng / 0.75
+            childAspectRatio: 182 / 222, // (4) tỉ lệ thẻ của sample: cao = rộng x 222 / 182
           ),
-          itemCount: products.length,
-          itemBuilder: (context, index) =&gt; ProductCard(product: products[index]),
+          itemCount: destinations.length,
+          itemBuilder: (context, index) {
+            final destination = destinations[index];
+            return ResultCard(
+              key: ValueKey(destination.ref),
+              destination: destination,
+              onTap: () =&gt; onSelect(destination),
+            );
+          },
         ),
       ),
     ); // (5) đổi kích thước cửa sổ chỉ làm GridView layout lại
@@ -14175,6 +14826,8 @@ class ProductGrid extends StatelessWidget {
 }</code></pre>
 
 <p><strong>Kết quả:</strong> điện thoại 390 (W = 358 sau padding) cho 2 cột rộng khoảng 173; cửa sổ 1000 (W = 968) cho 5 cột rộng khoảng 184; màn 1600 bị giới hạn ở 1200. Kéo cửa sổ desktop sẽ thấy số cột tăng dần mà thẻ không vượt 220.</p>
+
+<p>Chuyển thể từ <code>compass_app/app/lib/ui/results/widgets/results_screen.dart</code> (<code>_Grid</code>): sample dùng <code>SliverGrid</code> với <code>SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2)</code>, nên trên desktop vẫn hai cột thẻ rất to; ở đây đổi sang <code>MaxCrossAxisExtent</code> để số cột đi theo bề rộng.</p>
 
 <h3>8. SafeArea, insets và text scaling</h3>
 
@@ -14186,7 +14839,7 @@ class ProductGrid extends StatelessWidget {
   <li><code>padding</code>: <code>viewPadding</code> trừ phần đã bị <code>viewInsets</code> che (bàn phím mở thì padding đáy thường về 0).</li>
 </ul>
 
-<p><code>SafeArea</code> đọc <code>MediaQuery</code> để đệm con tránh các vùng đó, cho phép tắt từng cạnh (<code>left</code>, <code>top</code>, <code>right</code>, <code>bottom</code>), đặt <code>minimum</code> (lấy giá trị lớn hơn giữa <code>minimum</code> và vùng che) và <code>maintainBottomViewPadding</code>. Nó <strong>xoá phần padding đã dùng</strong> khỏi <code>MediaQuery</code> của con, nên <code>SafeArea</code> lồng nhau không đệm hai lần. Docs khuyên bọc <strong>body</strong> của <code>Scaffold</code> thay vì cả <code>Scaffold</code>, vì <code>AppBar</code>, <code>NavigationBar</code> tự xử lý vùng an toàn. Thanh tự dựng ở đáy (tổng tiền và nút "Thanh toán" của giỏ hàng) đặt vào <code>bottomNavigationBar</code> thì bọc <code>SafeArea(top: false, minimum: EdgeInsets.all(16))</code>: tránh thanh cử chỉ, home indicator, và vẫn đệm 16 trên máy không có vùng che. Từ Android 15, app target SDK 35 bị buộc vẽ tràn viền (edge-to-edge), nên quên vùng an toàn lộ lỗi cả trên Android.</p>
+<p><code>SafeArea</code> đọc <code>MediaQuery</code> để đệm con tránh các vùng đó, cho phép tắt từng cạnh (<code>left</code>, <code>top</code>, <code>right</code>, <code>bottom</code>), đặt <code>minimum</code> (lấy giá trị lớn hơn giữa <code>minimum</code> và vùng che) và <code>maintainBottomViewPadding</code>. Nó <strong>xoá phần padding đã dùng</strong> khỏi <code>MediaQuery</code> của con, nên <code>SafeArea</code> lồng nhau không đệm hai lần. Docs khuyên bọc <strong>body</strong> của <code>Scaffold</code> thay vì cả <code>Scaffold</code>, vì <code>AppBar</code>, <code>NavigationBar</code> tự xử lý vùng an toàn. Thanh tự dựng ở đáy (vd dòng "N selected" và nút "Confirm" ở đáy màn chọn hoạt động của <code>compass_app</code>; sample đặt nó làm con cuối của <code>Column</code> trong body và tự bọc <code>SafeArea</code>) nếu đặt vào <code>bottomNavigationBar</code> thì bọc <code>SafeArea(top: false, minimum: EdgeInsets.all(16))</code>: tránh thanh cử chỉ, home indicator, và vẫn đệm 16 trên máy không có vùng che. Từ Android 15, app target SDK 35 bị buộc vẽ tràn viền (edge-to-edge), nên quên vùng an toàn lộ lỗi cả trên Android.</p>
 
 <p><strong>Text scaling.</strong> Cỡ chữ hệ thống đến qua <code>MediaQuery.textScalerOf(context)</code>, kiểu <code>TextScaler</code> (từ Flutter 3.16, thay <code>textScaleFactor</code> để hỗ trợ phóng chữ phi tuyến của Android 14). Với layout: để chiều cao đi lên từ chữ thay vì cố định, mọi <code>Row</code> có chữ cần phương án khi chữ to gấp đôi (<code>Expanded</code> + <code>maxLines</code>, hoặc <code>Wrap</code>), và chỉ dùng <code>MediaQuery.withClampedTextScaling(maxScaleFactor: ...)</code> khi thật sự không còn cách, vì nó giảm khả năng tiếp cận.</p>
 
@@ -14194,11 +14847,11 @@ class ProductGrid extends StatelessWidget {
 
 <p>Responsive trả lời "xếp các phần tử thế nào cho vừa"; adaptive trả lời "với không gian và cách tương tác này, <strong>bố cục nào</strong> tốt nhất". Docs Flutter đề xuất ba bước: <strong>Abstract</strong> (tách dữ liệu dùng chung khỏi widget cụ thể), <strong>Measure</strong> (<code>MediaQuery.sizeOf</code> hoặc <code>LayoutBuilder</code>, mục 7), <strong>Branch</strong> (chọn breakpoint, dựng phiên bản UI tương ứng). Rẽ nhánh theo <strong>kích thước cửa sổ</strong>, không theo <strong>loại thiết bị</strong>: tablet chia đôi màn hình có cửa sổ hẹp hơn điện thoại, foldable mở ra khi app đang chạy, cửa sổ desktop bị kéo về 400 pixel.</p>
 
-<p>Ví dụ thường gặp nhất là <strong>thanh điều hướng</strong>: khai báo danh sách đích một lần; đọc <code>MediaQuery.sizeOf(context).width</code>; dưới 600 dựng <code>Scaffold(bottomNavigationBar: NavigationBar(...))</code>, từ 600 dựng <code>Row</code> gồm <code>NavigationRail</code>, <code>VerticalDivider(width: 1)</code> và <code>Expanded</code> chứa trang. Tab đang chọn nằm trong <code>State</code> <strong>trên</strong> chỗ rẽ nhánh nên không mất khi mở foldable hay kéo cửa sổ qua mốc (sample <code>material_3_demo</code> làm như vậy với mốc riêng).</p>
+<p>Ví dụ thường gặp nhất là <strong>thanh điều hướng</strong>: khai báo danh sách đích một lần; đọc <code>MediaQuery.sizeOf(context).width</code>; dưới 600 dựng <code>Scaffold(bottomNavigationBar: NavigationBar(...))</code>, từ 600 dựng <code>Row</code> gồm <code>NavigationRail</code>, <code>VerticalDivider(width: 1)</code> và <code>Expanded</code> chứa trang. Tab đang chọn nằm trong <code>State</code> <strong>trên</strong> chỗ rẽ nhánh nên không mất khi mở foldable hay kéo cửa sổ qua mốc. Sample <code>material_3_demo</code> (<code>lib/src/home.dart</code>) làm đúng như vậy với mốc riêng: <code>screenIndex</code> nằm trong <code>_HomeState</code>, cửa sổ rộng hơn <code>mediumWidthBreakpoint</code> (1000) thì <code>NavigationBar</code> chuyển thành <code>NavigationRail</code> qua một animation, rộng hơn <code>largeWidthBreakpoint</code> (1500) thì rail mở rộng (<code>extended: true</code>) và nhóm nút cài đặt ở cuối rail chuyển sang dạng đầy đủ (<code>ExpandedTrailingActions</code>). Sample đọc <code>MediaQuery.of(context).size</code>; code mới nên dùng <code>sizeOf</code>.</p>
 
 <p><strong>Input.</strong> Widget Material đã hỗ trợ hover, focus, con trỏ chuột, điều hướng bằng Tab; widget tự vẽ thì tự thêm <code>MouseRegion</code> (con trỏ, hover), <code>FocusableActionDetector</code> (gộp focus, hover, phím tắt), <code>Shortcuts</code> + <code>Actions</code> + <code>Intent</code> cho phím tắt của một nhánh cây (vd <code>SingleActivator(LogicalKeyboardKey.keyN, control: true)</code>, chỉ chạy khi nhánh có focus); <code>VisualDensity</code> trong <code>ThemeData</code> làm control gọn hơn khi dùng chuột. Docs khuyên <strong>làm tốt cảm ứng trước</strong>, rồi thêm chuột và bàn phím như phần tăng tốc.</p>
 
-<p><strong>Platform.</strong> Flutter tự điều chỉnh hiệu ứng chuyển trang, vật lý cuộn, font mặc định, hành vi chọn chữ theo platform. Constructor <code>.adaptive</code> của widget Material hiện bản Cupertino trên iOS và macOS (theo <code>Theme.of(context).platform</code>): <code>Switch</code>, <code>Slider</code>, <code>Checkbox</code>, <code>Radio</code>, <code>CircularProgressIndicator</code>, <code>RefreshIndicator</code>, <code>AlertDialog</code> (cùng <code>showAdaptiveDialog</code>). Logic thật sự khác theo platform thì gom vào lớp <code>Capability</code> (thiết bị <strong>làm được</strong> gì) và <code>Policy</code> (app <strong>nên</strong> làm gì), method đặt tên theo hành vi (<code>shouldAllowPurchaseClick()</code>), thay vì rải <code>Platform.isIOS</code> trong UI.</p>
+<p><strong>Platform.</strong> Flutter tự điều chỉnh hiệu ứng chuyển trang, vật lý cuộn, font mặc định, hành vi chọn chữ theo platform. Constructor <code>.adaptive</code> của widget Material hiện bản Cupertino trên iOS và macOS (theo <code>Theme.of(context).platform</code>): <code>Switch</code>, <code>Slider</code>, <code>Checkbox</code>, <code>Radio</code>, <code>CircularProgressIndicator</code>, <code>RefreshIndicator</code>, <code>AlertDialog</code> (cùng <code>showAdaptiveDialog</code>). Logic thật sự khác theo platform thì gom vào lớp <code>Capability</code> (thiết bị <strong>làm được</strong> gì) và <code>Policy</code> (app <strong>nên</strong> làm gì), method đặt tên theo hành vi (docs lấy ví dụ capability <code>requirePermissionDialogFlow</code>), thay vì rải <code>Platform.isIOS</code> trong UI.</p>
 
 <p><strong>Foldable.</strong> <code>MediaQuery.displayFeaturesOf(context)</code> trả về các <code>DisplayFeature</code> (<code>dart:ui</code>) với <code>bounds</code>, <code>type</code> (<code>fold</code>, <code>hinge</code>, <code>cutout</code>) và <code>state</code> (<code>postureFlat</code>, <code>postureHalfOpened</code>). Không đặt nút hay chữ đè lên bản lề; <code>DisplayFeatureSubScreen</code> (dialog Material dùng sẵn) chọn một nửa màn hình để hiện nội dung. Khoá hướng dọc bằng <code>SystemChrome.setPreferredOrientations</code> dễ làm app bị <strong>letterbox</strong> (đóng khung giữa viền đen) khi mở máy; từ Android 16, app target SDK 36 trên màn hình smallest width ≥ 600dp bị bỏ qua khai báo khoá hướng và giới hạn đổi kích thước.</p>
 
@@ -14220,52 +14873,53 @@ class ProductGrid extends StatelessWidget {
 
 <h2>Ví dụ thực tế</h2>
 
-<p>Ba bài toán production hay gặp:</p>
+<p>Bốn bài toán production hay gặp:</p>
 
 <ol>
-  <li><strong>Danh sách đơn hàng chuyển sang master-detail trên cửa sổ rộng</strong> (bài toán chính, code bên dưới).</li>
+  <li><strong>Danh sách chuyển sang master-detail trên cửa sổ rộng</strong> (bài toán chính, code bên dưới).</li>
   <li><strong>Form đăng nhập cuộn được khi bàn phím mở:</strong> <code>LayoutBuilder</code> → <code>SingleChildScrollView</code> → <code>ConstrainedBox(constraints: BoxConstraints(minHeight: constraints.maxHeight))</code>. Đủ chỗ thì form cao bằng màn, nút ở đáy; bàn phím mở thì cuộn thay vì overflow (pattern trong API docs của <code>SingleChildScrollView</code>).</li>
+  <li><strong>Split view kéo được trên desktop:</strong> sample <code>desktop_photo_search</code> đặt cây kết quả tìm kiếm ảnh bên trái, chi tiết ảnh bên phải, trong widget <code>Split</code> tự viết (<code>lib/src/widgets/split.dart</code>). <code>Split</code> dùng <code>LayoutBuilder</code> lấy bề rộng, nhân với <code>firstFraction</code> (khởi đầu 0.4) để ra bề rộng từng pane, giao mỗi pane một <code>SizedBox</code> chặt; vạch chia rộng 10 bắt <code>onHorizontalDragUpdate</code> và cập nhật <code>firstFraction</code> trong <code>setState</code>. Sample chưa đổi con trỏ chuột trên vạch chia; app thật nên bọc nó bằng <code>MouseRegion(cursor: SystemMouseCursors.resizeColumn)</code> (mục 9, Input).</li>
   <li><strong>Foldable mở dạng sách:</strong> có <code>hinge</code>/<code>fold</code> dọc trong <code>MediaQuery.displayFeaturesOf</code> thì đặt hai pane hai bên <code>bounds</code> của nó thay vì chia đôi theo tỉ lệ.</li>
 </ol>
 
-<h3>Ví dụ: danh sách đơn hàng chuyển sang master-detail khi cửa sổ rộng</h3>
+<h3>Ví dụ: danh sách sách chuyển sang master-detail khi cửa sổ rộng</h3>
 
-<p><strong>Bài toán:</strong> màn "Đơn hàng" của app quản lý cửa hàng. Cửa sổ hẹp: chỉ danh sách, chạm một đơn thì chi tiết thay chỗ, back quay lại. Từ 840 (Expanded): danh sách rộng 360 bên trái, chi tiết bên phải. Đơn đang chọn <strong>không mất</strong> khi xoay máy, mở foldable, kéo cửa sổ qua mốc 840; giữ vị trí cuộn; pane chi tiết tự chọn một hay hai cột theo <strong>chỗ được cấp cho nó</strong>; back hệ thống đóng chi tiết trước khi thoát màn.</p>
+<p><strong>Bài toán:</strong> màn "Sách" của một app thư viện. Cửa sổ hẹp: chỉ danh sách, chạm một cuốn thì chi tiết thay chỗ, back quay lại. Từ 840 (Expanded): danh sách rộng 360 bên trái, chi tiết bên phải. Sách đang chọn <strong>không mất</strong> khi xoay máy, mở foldable, kéo cửa sổ qua mốc 840; giữ vị trí cuộn; pane chi tiết tự chọn một hay hai cột theo <strong>chỗ được cấp cho nó</strong>; back hệ thống đóng chi tiết trước khi thoát màn.</p>
 
-<p><strong>Thiết kế:</strong> một hay hai pane là quyết định <strong>cấp cửa sổ</strong> (<code>MediaQuery.sizeOf</code>); bố cục trong pane chi tiết là quyết định <strong>cấp component</strong> (<code>LayoutBuilder</code>). <code>selectedOrderId</code> nằm trong <code>State</code> của <code>OrdersScreen</code>, <strong>trên</strong> chỗ rẽ nhánh, và bố cục suy ra từ nó; không <code>Navigator.push</code> cho chi tiết, vì route đã push không tự biến mất khi cửa sổ rộng ra.</p>
+<p><strong>Thiết kế:</strong> một hay hai pane là quyết định <strong>cấp cửa sổ</strong> (<code>MediaQuery.sizeOf</code>); bố cục trong pane chi tiết là quyết định <strong>cấp component</strong> (<code>LayoutBuilder</code>). <code>selectedBookId</code> nằm trong <code>State</code> của <code>BookBrowserScreen</code>, <strong>trên</strong> chỗ rẽ nhánh, và bố cục suy ra từ nó; không <code>Navigator.push</code> cho chi tiết, vì route đã push không tự biến mất khi cửa sổ rộng ra.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li><code>OrdersScreen.build</code> đọc <code>MediaQuery.sizeOf(context).width</code> và phân loại thành <code>WindowWidthClass</code>.</li>
+  <li><code>BookBrowserScreen.build</code> đọc <code>MediaQuery.sizeOf(context).width</code> và phân loại thành <code>WindowWidthClass</code>.</li>
   <li>Rẽ nhánh: <code>expanded</code> trở lên → hai pane; còn lại → một pane.</li>
   <li>Hai pane: <code>Row</code> gồm <code>SizedBox(width: 360)</code> chứa danh sách (con không flex), đường kẻ dọc, <code>Expanded</code> chứa chi tiết. <code>crossAxisAlignment: stretch</code> cho hai pane chiều cao chặt bằng <code>Row</code>; thiếu nó, chi tiết ngắn trong <code>SingleChildScrollView</code> co theo nội dung và bị căn giữa theo chiều dọc.</li>
-  <li>Chạm một đơn → <code>setState</code> gán <code>_selectedOrderId</code>; danh sách tô sáng đơn đó, pane phải hiện chi tiết.</li>
-  <li><code>OrderDetailPane</code> dùng <code>LayoutBuilder</code>: chỗ được cấp từ 600 trở lên → bảng sản phẩm và khối tổng tiền đặt cạnh nhau; hẹp hơn → xếp dọc.</li>
-  <li>Cửa sổ thu hẹp dưới 840 → <code>OrdersScreen</code> rebuild ở nhánh một pane; <code>_selectedOrderId</code> vẫn còn nên chi tiết hiện ngay.</li>
-  <li>Ở một pane, <code>PopScope(canPop: false)</code> chặn back khi đang xem chi tiết; <code>onPopInvokedWithResult</code> xoá <code>_selectedOrderId</code>, danh sách hiện lại với vị trí cuộn cũ nhờ <code>PageStorageKey</code>.</li>
+  <li>Chạm một cuốn → <code>setState</code> gán <code>_selectedBookId</code>; danh sách tô sáng cuốn đó, pane phải hiện chi tiết.</li>
+  <li><code>BookDetailsPane</code> dùng <code>LayoutBuilder</code>: chỗ được cấp từ 600 trở lên → thông tin sách và khối "sách cùng tác giả" đặt cạnh nhau; hẹp hơn → xếp dọc.</li>
+  <li>Cửa sổ thu hẹp dưới 840 → <code>BookBrowserScreen</code> rebuild ở nhánh một pane; <code>_selectedBookId</code> vẫn còn nên chi tiết hiện ngay.</li>
+  <li>Ở một pane, <code>PopScope(canPop: false)</code> chặn back khi đang xem chi tiết; <code>onPopInvokedWithResult</code> xoá <code>_selectedBookId</code>, danh sách hiện lại với vị trí cuộn cũ nhờ <code>PageStorageKey</code>.</li>
 </ol>
 
 <div class="mermaid">
 sequenceDiagram
     participant W as Cửa sổ (MediaQuery)
-    participant S as OrdersScreen State
-    participant L as OrderListPane
-    participant D as OrderDetailPane
+    participant S as BookBrowserScreen State
+    participant L as BookList
+    participant D as BookDetailsPane
     W-&gt;&gt;S: (1) sizeOf, width 1024
     Note over S: (2) expanded, dựng hai pane
     S-&gt;&gt;L: (3) rộng chặt 360
     S-&gt;&gt;D: (3) Expanded, rộng chặt 663
-    L-&gt;&gt;S: (4) chạm đơn, setState selectedOrderId
+    L-&gt;&gt;S: (4) chạm sách, setState selectedBookId
     Note over D: (5) LayoutBuilder thấy 663, xếp hai cột
     W-&gt;&gt;S: (6) width 700, rebuild nhánh một pane
-    S-&gt;&gt;D: (6) selectedOrderId còn, hiện chi tiết
-    Note over S,L: (7) back xoá selectedOrderId, danh sách hiện lại đúng vị trí cuộn
+    S-&gt;&gt;D: (6) selectedBookId còn, hiện chi tiết
+    Note over S,L: (7) back xoá selectedBookId, danh sách hiện lại đúng vị trí cuộn
 </div>
 
-<p><strong>Code:</strong></p>
+<p><strong>Code</strong> (model <code>Book</code>, <code>Author</code> và dữ liệu mẫu <code>libraryInstance</code> giữ nguyên từ <code>lib/src/data/</code> của sample: <code>Book</code> có <code>id</code>, <code>title</code>, <code>author</code>, <code>isPopular</code>, <code>isNew</code>; <code>Author</code> có <code>id</code>, <code>name</code> và danh sách <code>books</code>):</p>
 
-<pre data-lang="dart"><code>// lib/orders/window_width_class.dart
+<pre data-lang="dart"><code>// lib/src/layout/window_width_class.dart
 import 'package:flutter/widgets.dart';
 
 /// Mốc chiều rộng theo window size class của Material 3.
@@ -14291,79 +14945,54 @@ enum WindowWidthClass {
   bool get showsTwoPanes =&gt; index &gt;= expanded.index;
 }</code></pre>
 
-<pre data-lang="dart"><code>// lib/orders/order.dart
-class OrderLine {
-  const OrderLine({required this.productName, required this.quantity, required this.lineTotal});
-  final String productName;
-  final int quantity;
-  final String lineTotal; // đã format theo locale, xem 3.2.3
-}
-
-class Order {
-  const Order({
-    required this.id,
-    required this.code,
-    required this.customerName,
-    required this.status,
-    required this.total,
-    required this.lines,
-  });
-  final String id;
-  final String code;
-  final String customerName;
-  final String status;
-  final String total;
-  final List&lt;OrderLine&gt; lines;
-}</code></pre>
-
-<pre data-lang="dart"><code>// lib/orders/orders_screen.dart
+<pre data-lang="dart"><code>// lib/src/screens/book_browser.dart
 import 'package:material_ui/material_ui.dart';
 
-import 'order.dart';
-import 'order_detail_pane.dart';
-import 'order_list_pane.dart';
-import 'window_width_class.dart';
+import '../data.dart';
+import '../layout/window_width_class.dart';
+import '../widgets/book_details_pane.dart';
+import '../widgets/book_list.dart';
 
-class OrdersScreen extends StatefulWidget {
-  const OrdersScreen({super.key, required this.orders});
+class BookBrowserScreen extends StatefulWidget {
+  const BookBrowserScreen({super.key, required this.books});
 
-  final List&lt;Order&gt; orders;
+  final List&lt;Book&gt; books;
 
   @override
-  State&lt;OrdersScreen&gt; createState() =&gt; _OrdersScreenState();
+  State&lt;BookBrowserScreen&gt; createState() =&gt; _BookBrowserScreenState();
 }
 
-class _OrdersScreenState extends State&lt;OrdersScreen&gt; {
-  // Nằm trên chỗ rẽ nhánh: đổi bố cục không làm mất đơn đang chọn.
-  String? _selectedOrderId;
+class _BookBrowserScreenState extends State&lt;BookBrowserScreen&gt; {
+  // Nằm trên chỗ rẽ nhánh: đổi bố cục không làm mất sách đang chọn.
+  int? _selectedBookId;
 
-  Order? get _selectedOrder {
-    for (final order in widget.orders) {
-      if (order.id == _selectedOrderId) return order;
+  Book? get _selectedBook {
+    for (final book in widget.books) {
+      if (book.id == _selectedBookId) return book;
     }
-    return null; // đơn đã bị xoá khỏi danh sách thì coi như chưa chọn
+    return null; // sách không còn trong danh sách thì coi như chưa chọn
   }
 
-  void _select(Order order) =&gt; setState(() =&gt; _selectedOrderId = order.id); // (4)
+  void _select(Book book) =&gt; setState(() =&gt; _selectedBookId = book.id); // (4)
 
-  void _clearSelection() =&gt; setState(() =&gt; _selectedOrderId = null);
+  void _clearSelection() =&gt; setState(() =&gt; _selectedBookId = null);
 
   @override
   Widget build(BuildContext context) {
     final twoPanes = WindowWidthClass.of(context).showsTwoPanes; // (1)
-    final selected = _selectedOrder;
+    final selected = _selectedBook;
 
-    final list = OrderListPane(
-      orders: widget.orders,
+    final list = BookList(
+      books: widget.books,
       // Chỉ tô sáng khi hai pane cùng hiện; ở một pane, danh sách không hiện cùng chi tiết.
-      selectedOrderId: twoPanes ? _selectedOrderId : null,
-      onSelect: _select,
+      selectedBookId: twoPanes ? _selectedBookId : null,
+      onTap: _select,
     );
 
     if (twoPanes) {
       // (2) nhánh hai pane
       return Scaffold(
-        appBar: AppBar(title: const Text('Đơn hàng')),
+        appBar: AppBar(title: const Text('Sách')),
         body: SafeArea(
           child: Row(
             // stretch: hai pane cao bằng nhau, chi tiết ngắn không bị căn giữa theo chiều dọc
@@ -14374,8 +15003,8 @@ class _OrdersScreenState extends State&lt;OrdersScreen&gt; {
               Expanded(
                 // (3) con flex: nhận toàn bộ phần còn lại
                 child: selected == null
-                    ? const Center(child: Text('Chọn một đơn hàng để xem chi tiết'))
-                    : OrderDetailPane(order: selected),
+                    ? const Center(child: Text('Chọn một cuốn sách để xem chi tiết'))
+                    : BookDetailsPane(book: selected, onBookTapped: _select),
               ),
             ],
           ),
@@ -14391,125 +15020,105 @@ class _OrdersScreenState extends State&lt;OrdersScreen&gt; {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(selected?.code ?? 'Đơn hàng'),
+          title: Text(selected?.title ?? 'Sách'),
           leading: selected == null
               ? null
               : BackButton(onPressed: _clearSelection),
         ),
         body: SafeArea(
-          child: selected == null ? list : OrderDetailPane(order: selected),
+          child: selected == null
+              ? list
+              : BookDetailsPane(book: selected, onBookTapped: _select),
         ),
       ),
     );
   }
 }</code></pre>
 
-<pre data-lang="dart"><code>// lib/orders/order_list_pane.dart
+<pre data-lang="dart"><code>// lib/src/widgets/book_list.dart
 import 'package:material_ui/material_ui.dart';
 
-import 'order.dart';
+import '../data.dart';
 
-class OrderListPane extends StatelessWidget {
-  const OrderListPane({
+class BookList extends StatelessWidget {
+  const BookList({
     super.key,
-    required this.orders,
-    required this.selectedOrderId,
-    required this.onSelect,
+    required this.books,
+    required this.selectedBookId,
+    required this.onTap,
   });
 
-  final List&lt;Order&gt; orders;
-  final String? selectedOrderId;
-  final ValueChanged&lt;Order&gt; onSelect;
+  final List&lt;Book&gt; books;
+  final int? selectedBookId;
+  final ValueChanged&lt;Book&gt; onTap;
 
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
       // (7) cùng PageStorageKey ở cả hai bố cục nên vị trí cuộn được khôi phục
-      key: const PageStorageKey('orders-list'),
-      itemCount: orders.length,
+      key: const PageStorageKey('book-list'),
+      itemCount: books.length,
       itemBuilder: (context, index) {
-        final order = orders[index];
+        final book = books[index];
         return ListTile(
-          selected: order.id == selectedOrderId, // (4) tô sáng ở chế độ hai pane
-          title: Text(order.code),
-          subtitle: Text(order.customerName, maxLines: 1, overflow: TextOverflow.ellipsis),
-          trailing: Text(order.total),
-          onTap: () =&gt; onSelect(order), // (4)
+          selected: book.id == selectedBookId, // (4) tô sáng ở chế độ hai pane
+          title: Text(book.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+          subtitle: Text(book.author.name),
+          onTap: () =&gt; onTap(book), // (4)
         );
       },
     );
   }
 }</code></pre>
 
-<pre data-lang="dart"><code>// lib/orders/order_detail_pane.dart
+<pre data-lang="dart"><code>// lib/src/widgets/book_details_pane.dart
 import 'package:material_ui/material_ui.dart';
 
-import 'order.dart';
+import '../data.dart';
 
-class OrderDetailPane extends StatelessWidget {
-  const OrderDetailPane({super.key, required this.order});
+class BookDetailsPane extends StatelessWidget {
+  const BookDetailsPane({super.key, required this.book, required this.onBookTapped});
 
-  final Order order;
+  final Book book;
+  final ValueChanged&lt;Book&gt; onBookTapped;
 
   @override
   Widget build(BuildContext context) {
     // (5) quyết định cấp component: dựa trên chỗ được cấp cho pane, không dựa trên cửa sổ
     return LayoutBuilder(
       builder: (context, constraints) {
-        final lines = _OrderLines(lines: order.lines);
-        final summary = _OrderSummary(order: order);
+        final summary = _BookSummary(book: book);
+        final authorBooks = _AuthorBooks(book: book, onBookTapped: onBookTapped);
 
         if (constraints.maxWidth &gt;= 600) {
-          // (5) đủ rộng: bảng sản phẩm và khối tổng tiền đặt cạnh nhau
+          // (5) đủ rộng: thông tin sách và sách cùng tác giả đặt cạnh nhau
           return SingleChildScrollView(
             padding: const EdgeInsets.all(24),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 24,
               children: [
-                Expanded(flex: 3, child: lines),
-                Expanded(flex: 2, child: summary),
+                Expanded(flex: 3, child: summary),
+                Expanded(flex: 2, child: authorBooks),
               ],
             ),
           );
         }
 
-        // (5) hẹp: xếp dọc, khối tổng tiền ở trên cho dễ thấy
+        // (5) hẹp: xếp dọc, thông tin sách ở trên
         return ListView(
           padding: const EdgeInsets.all(16),
-          children: [summary, const SizedBox(height: 16), lines],
+          children: [summary, const SizedBox(height: 16), authorBooks],
         );
       },
     );
   }
 }
 
-class _OrderLines extends StatelessWidget {
-  const _OrderLines({required this.lines});
+class _BookSummary extends StatelessWidget {
+  const _BookSummary({required this.book});
 
-  final List&lt;OrderLine&gt; lines;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: Column(
-        children: [
-          for (final line in lines)
-            ListTile(
-              title: Text(line.productName),
-              subtitle: Text('Số lượng: \${line.quantity}'),
-              trailing: Text(line.lineTotal),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _OrderSummary extends StatelessWidget {
-  const _OrderSummary({required this.order});
-
-  final Order order;
+  final Book book;
 
   @override
   Widget build(BuildContext context) {
@@ -14521,28 +15130,60 @@ class _OrderSummary extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 8,
           children: [
-            Text(order.code, style: textTheme.titleLarge),
-            Text('Khách hàng: \${order.customerName}'),
-            Text('Trạng thái: \${order.status}'),
-            const Divider(),
-            Text('Tổng cộng: \${order.total}', style: textTheme.titleMedium),
+            Text(book.title, style: textTheme.headlineMedium),
+            Text(book.author.name, style: textTheme.titleMedium),
+            Wrap(
+              spacing: 8,
+              children: [
+                if (book.isPopular) const Chip(label: Text('Popular')),
+                if (book.isNew) const Chip(label: Text('New')),
+              ],
+            ),
           ],
         ),
       ),
     );
   }
+}
+
+class _AuthorBooks extends StatelessWidget {
+  const _AuthorBooks({required this.book, required this.onBookTapped});
+
+  final Book book;
+  final ValueChanged&lt;Book&gt; onBookTapped;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ListTile(title: Text('Sách của \${book.author.name}')),
+          for (final other in book.author.books)
+            ListTile(
+              selected: other.id == book.id,
+              title: Text(other.title),
+              onTap: () =&gt; onBookTapped(other), // chọn cuốn khác, vẫn đi qua (4)
+            ),
+        ],
+      ),
+    );
+  }
 }</code></pre>
 
-<p><strong>Kết quả:</strong></p>
+<p><strong>Kết quả</strong> (với <code>BookBrowserScreen(books: libraryInstance.allBooks)</code>):</p>
 
 <ul>
-  <li>Điện thoại (390): chỉ danh sách; chạm đơn → chi tiết xếp dọc thay chỗ; back quay về danh sách đúng vị trí cuộn.</li>
+  <li>Điện thoại (390): chỉ danh sách; chạm một cuốn → chi tiết xếp dọc thay chỗ; back quay về danh sách đúng vị trí cuộn.</li>
   <li>Cửa sổ 1024: danh sách 360 bên trái, chi tiết rộng 663 xếp hai cột.</li>
-  <li>Kéo cửa sổ từ 1024 về 700 khi đang chọn đơn: chuyển sang một pane và hiện ngay chi tiết đơn đó; kéo ngược lại, đơn vẫn được tô sáng.</li>
+  <li>Kéo cửa sổ từ 1024 về 700 khi đang chọn "Left Hand of Darkness": chuyển sang một pane và hiện ngay chi tiết cuốn đó; kéo ngược lại, cuốn đó vẫn được tô sáng.</li>
+  <li>Chạm "The Lathe of Heaven" trong khối "Sách của Ursula K. Le Guin": selection đổi sang cuốn đó ở bố cục nào cũng vậy, vì mọi lần chọn đều đi qua <code>_select</code>.</li>
   <li>Tablet dọc (800): nhóm medium nên một pane, nhưng pane chi tiết rộng 800 nên vẫn hai cột; đây là lý do tách quyết định cửa sổ và quyết định component.</li>
 </ul>
 
-<div class="callout callout-important"><span class="callout-icon">🔴</span><div class="callout-body">Số tiền, ngày tháng trong app thật phải format theo locale (<a href="../styling/localization_i18n.md" target="_blank" rel="noopener">3.2.3 Localization and Internationalization</a>). Khi đơn đang chọn cần dùng ở nhiều màn hoặc giữ qua khi process bị huỷ, nó chuyển lên tầng state management (4.2.x, chưa có bài) và restoration; URL cho từng đơn trên web thuộc 8.1.1 GoRouter and Navigator 2.0 (chưa có bài).</div></div>
+<p>Chuyển thể từ <code>navigation_and_routing</code>: model và dữ liệu từ <code>lib/src/data/</code>, danh sách từ <code>lib/src/widgets/book_list.dart</code>, nội dung chi tiết gộp từ <code>lib/src/screens/book_details.dart</code> và <code>author_details.dart</code>. Sample gốc mở chi tiết bằng route go_router <code>book/:bookId</code> (push lên trên danh sách) và để package <code>adaptive_navigation</code> lo thanh điều hướng; ở đây chi tiết suy ra từ selection để cùng một màn chuyển được giữa một và hai pane.</p>
+
+<div class="callout callout-important"><span class="callout-icon">🔴</span><div class="callout-body">Chữ hiển thị trong app thật phải lấy từ file dịch (<a href="../styling/localization_i18n.md" target="_blank" rel="noopener">3.2.3 Localization and Internationalization</a>). Khi sách đang chọn cần dùng ở nhiều màn hoặc giữ qua khi process bị huỷ, nó chuyển lên tầng state management (4.2.x, chưa có bài) và restoration; URL cho từng cuốn trên web (như route <code>book/:bookId</code> của sample) thuộc 8.1.1 GoRouter and Navigator 2.0 (chưa có bài).</div></div>
 
 <h2>So sánh với các cách tiếp cận khác</h2>
 
@@ -14633,9 +15274,9 @@ final isTablet = view.physicalSize.shortestSide / view.devicePixelRatio &gt;= 60
 <p><strong>3. Đặt state chọn ở dưới chỗ rẽ nhánh.</strong></p>
 
 <pre data-lang="dart"><code>// Sai: mỗi nhánh tự giữ selection riêng
-twoPanes ? const TwoPaneOrders() : const SinglePaneOrders();</code></pre>
+twoPanes ? const TwoPaneBooks() : const SinglePaneBooks();</code></pre>
 
-<p>Hai widget khác kiểu nên khi đổi nhánh, <code>State</code> của nhánh cũ bị <code>dispose</code>: xoay tablet là mất đơn đang chọn. Sửa: nâng state lên widget nằm trên chỗ rẽ nhánh (lifting state up ở <a href="stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>).</p>
+<p>Hai widget khác kiểu nên khi đổi nhánh, <code>State</code> của nhánh cũ bị <code>dispose</code>: xoay tablet là mất sách đang chọn. Sửa: nâng state lên widget nằm trên chỗ rẽ nhánh (lifting state up ở <a href="stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>).</p>
 
 <p><strong>4. Push route chi tiết ở chế độ một pane.</strong></p>
 
@@ -14648,7 +15289,7 @@ twoPanes ? const TwoPaneOrders() : const SinglePaneOrders();</code></pre>
 <p><strong>6. Cố định chiều cao khối có chữ.</strong></p>
 
 <pre data-lang="dart"><code>// Sai: chữ phóng 200% bị cắt
-SizedBox(height: 48, child: Text(product.name));</code></pre>
+SizedBox(height: 48, child: Text(book.title));</code></pre>
 
 <p>Sửa: bỏ chiều cao cố định, dùng <code>ConstrainedBox(constraints: BoxConstraints(minHeight: 48))</code> nếu cần vùng chạm tối thiểu, và kiểm thử với cỡ chữ lớn nhất.</p>
 
@@ -14698,7 +15339,7 @@ SizedBox(height: 48, child: Text(product.name));</code></pre>
   <li>Một <code>Text</code> dài trong <code>Row</code> được đo với constraints gì ở lượt đầu, và tại sao điều đó gây overflow?</li>
   <li><code>Expanded</code> và <code>Flexible</code> khác nhau ở dòng nào trong <code>_constraintsForFlexChild</code>?</li>
   <li>Khi nào <code>LayoutBuilder</code> và <code>MediaQuery.sizeOf</code> cho hai con số khác nhau, và bạn tin con số nào cho quyết định nào?</li>
-  <li>Trong ví dụ master-detail, điều gì xảy ra với đơn đang chọn nếu <code>_selectedOrderId</code> nằm trong <code>OrderListPane</code>?</li>
+  <li>Trong ví dụ master-detail, điều gì xảy ra với sách đang chọn nếu <code>_selectedBookId</code> nằm trong <code>BookList</code>?</li>
 </ul>
 
 <h2>Tham khảo</h2>
@@ -14708,7 +15349,14 @@ SizedBox(height: 48, child: Text(product.name));</code></pre>
   <li><a href="https://docs.flutter.dev/ui/adaptive-responsive" target="_blank" rel="noopener">Adaptive and responsive design</a>, <a href="https://docs.flutter.dev/ui/adaptive-responsive/general" target="_blank" rel="noopener">General approach</a>, <a href="https://docs.flutter.dev/ui/adaptive-responsive/safearea-mediaquery" target="_blank" rel="noopener">SafeArea and MediaQuery</a>, <a href="https://docs.flutter.dev/ui/adaptive-responsive/large-screens" target="_blank" rel="noopener">Large screens and foldables</a>, <a href="https://docs.flutter.dev/ui/adaptive-responsive/input" target="_blank" rel="noopener">User input and accessibility</a>, <a href="https://docs.flutter.dev/ui/adaptive-responsive/capabilities" target="_blank" rel="noopener">Capabilities and policies</a>, <a href="https://docs.flutter.dev/ui/adaptive-responsive/platform-adaptations" target="_blank" rel="noopener">Automatic platform adaptations</a>, <a href="https://docs.flutter.dev/ui/adaptive-responsive/best-practices" target="_blank" rel="noopener">Best practices</a>.</li>
   <li>API: <a href="https://api.flutter.dev/flutter/rendering/BoxConstraints-class.html" target="_blank" rel="noopener">BoxConstraints</a>, <a href="https://api.flutter.dev/flutter/widgets/Flex-class.html" target="_blank" rel="noopener">Flex</a>, <a href="https://api.flutter.dev/flutter/widgets/Expanded-class.html" target="_blank" rel="noopener">Expanded</a>, <a href="https://api.flutter.dev/flutter/widgets/Flexible-class.html" target="_blank" rel="noopener">Flexible</a>, <a href="https://api.flutter.dev/flutter/widgets/LayoutBuilder-class.html" target="_blank" rel="noopener">LayoutBuilder</a>, <a href="https://api.flutter.dev/flutter/widgets/MediaQuery-class.html" target="_blank" rel="noopener">MediaQuery</a>, <a href="https://api.flutter.dev/flutter/widgets/SafeArea-class.html" target="_blank" rel="noopener">SafeArea</a>, <a href="https://api.flutter.dev/flutter/widgets/SingleChildScrollView-class.html" target="_blank" rel="noopener">SingleChildScrollView</a>, <a href="https://api.flutter.dev/flutter/rendering/SliverGridDelegateWithMaxCrossAxisExtent-class.html" target="_blank" rel="noopener">SliverGridDelegateWithMaxCrossAxisExtent</a>, <a href="https://api.flutter.dev/flutter/painting/TextScaler-class.html" target="_blank" rel="noopener">TextScaler</a>, <a href="https://api.flutter.dev/flutter/widgets/DisplayFeatureSubScreen-class.html" target="_blank" rel="noopener">DisplayFeatureSubScreen</a>, <a href="https://api.flutter.dev/flutter/widgets/PopScope-class.html" target="_blank" rel="noopener">PopScope</a>.</li>
   <li>Source framework (Flutter 3.50.0): <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/rendering/flex.dart" target="_blank" rel="noopener">rendering/flex.dart</a> (<code>_computeSizes</code>, <code>_constraintsForNonFlexChild</code>, <code>_debugCheckConstraints</code>), <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/widgets/layout_builder.dart" target="_blank" rel="noopener">widgets/layout_builder.dart</a>, <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/widgets/media_query.dart" target="_blank" rel="noopener">widgets/media_query.dart</a>.</li>
-  <li>Sample chính chủ: <a href="https://github.com/flutter/flutter/blob/3.50.0/examples/api/lib/widgets/layout_builder/layout_builder.0.dart" target="_blank" rel="noopener">examples/api LayoutBuilder</a>; trong <a href="https://github.com/flutter/samples" target="_blank" rel="noopener">flutter/samples</a>: <code>material_3_demo</code> (đổi <code>NavigationBar</code> sang <code>NavigationRail</code> theo mốc chiều rộng, <code>lib/src/constants.dart</code>), <code>compass_app</code> (<code>Dimens.of</code> chọn kích thước theo <code>MediaQuery.sizeOf</code>), <code>platform_design</code> (<code>Switch.adaptive</code>), <code>navigation_and_routing</code> (scaffold điều hướng adaptive bằng package <code>adaptive_navigation</code>, kết hợp go_router).</li>
+  <li>Sample chính chủ: <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/examples/api/lib/widgets/layout_builder/layout_builder.0.dart" target="_blank" rel="noopener">examples/api LayoutBuilder</a>. Trong <a href="https://github.com/flutter/samples" target="_blank" rel="noopener">flutter/samples</a> (nhánh <code>main</code>):
+<ul>
+  <li><code>compass_app</code>: <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/activities/widgets/activity_entry.dart" target="_blank" rel="noopener">activity_entry.dart</a> (dòng <code>Row</code> có <code>Expanded</code>, mục 4), <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/results/widgets/results_screen.dart" target="_blank" rel="noopener">results_screen.dart</a> và <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/results/widgets/result_card.dart" target="_blank" rel="noopener">result_card.dart</a> (lưới điểm đến, mục 7), <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/core/themes/dimens.dart" target="_blank" rel="noopener">dimens.dart</a> (<code>Dimens.of</code> theo <code>MediaQuery.sizeOf</code>), <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/activities/widgets/activities_screen.dart" target="_blank" rel="noopener">activities_screen.dart</a> (thanh đáy <code>_BottomArea</code>, mục 8).</li>
+  <li><code>navigation_and_routing</code>: <a href="https://github.com/flutter/samples/tree/main/navigation_and_routing/lib/src/data" target="_blank" rel="noopener">data/</a>, <a href="https://github.com/flutter/samples/blob/main/navigation_and_routing/lib/src/widgets/book_list.dart" target="_blank" rel="noopener">widgets/book_list.dart</a>, <a href="https://github.com/flutter/samples/blob/main/navigation_and_routing/lib/src/screens/book_details.dart" target="_blank" rel="noopener">screens/book_details.dart</a>, <a href="https://github.com/flutter/samples/blob/main/navigation_and_routing/lib/src/screens/author_details.dart" target="_blank" rel="noopener">screens/author_details.dart</a> (ví dụ master-detail); <a href="https://github.com/flutter/samples/blob/main/navigation_and_routing/lib/src/screens/scaffold.dart" target="_blank" rel="noopener">screens/scaffold.dart</a> (scaffold điều hướng adaptive bằng package <code>adaptive_navigation</code>).</li>
+  <li><code>material_3_demo</code>: <a href="https://github.com/flutter/samples/blob/main/material_3_demo/lib/src/home.dart" target="_blank" rel="noopener">lib/src/home.dart</a>, <a href="https://github.com/flutter/samples/blob/main/material_3_demo/lib/src/constants.dart" target="_blank" rel="noopener">lib/src/constants.dart</a> (đổi <code>NavigationBar</code> sang <code>NavigationRail</code> theo mốc chiều rộng, mục 9).</li>
+  <li><code>desktop_photo_search</code>: <a href="https://github.com/flutter/samples/blob/main/desktop_photo_search/material/lib/src/widgets/split.dart" target="_blank" rel="noopener">lib/src/widgets/split.dart</a>, <a href="https://github.com/flutter/samples/blob/main/desktop_photo_search/material/lib/src/widgets/unsplash_search_content.dart" target="_blank" rel="noopener">unsplash_search_content.dart</a> (split view kéo được).</li>
+  <li><code>platform_design</code> (<code>Switch.adaptive</code>).</li>
+</ul></li>
   <li><a href="https://m3.material.io/foundations/layout/applying-layout/window-size-classes" target="_blank" rel="noopener">Material 3: window size classes</a>.</li>
   <li><a href="https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui" target="_blank" rel="noopener">Migrate to standalone material_ui and cupertino_ui packages</a>.</li>
   <li><a href="https://pub.dev/packages/flutter_adaptive_scaffold" target="_blank" rel="noopener">flutter_adaptive_scaffold (discontinued)</a>.</li>
@@ -14721,7 +15369,7 @@ SizedBox(height: 48, child: Text(product.name));</code></pre>
     summary: 'Theme là một object cấu hình bất biến (ThemeData cho Material, CupertinoThemeData cho Cupertino) chứa các quyết định thị giác của app theo vai trò, gồm vai trò màu, thang chữ, style mặc định của component và token riêng, được đặt vào cây widget để mọi widget bên dưới tra cứu bằng Theme.of(context) thay vì tự giữ giá trị. Bài giải thích ColorScheme Material 3 sinh từ seed, TextTheme, component theme, ThemeExtension, dark mode, override cục bộ, Cupertino và phong cách adaptive, cùng việc Material và Cupertino tách thành package material_ui và cupertino_ui từ Flutter 3.47.',
     status: 'published',
     difficulty: 'intermediate',
-    estimatedReadingTime: '26 phút',
+    estimatedReadingTime: '29 phút',
     depth: 'standard',
     tags: ['flutter', 'session-03', 'theming', 'material3', 'cupertino', 'color-scheme', 'theme-extension', 'dark-mode', 'design-system', 'material-ui'],
     domain: 'Flutter Development',
@@ -14735,9 +15383,9 @@ SizedBox(height: 48, child: Text(product.name));</code></pre>
       'Áp dụng được override cục bộ bằng Theme với copyWith, CupertinoThemeData và các constructor .adaptive để giao diện đúng với từng vùng màn hình và từng nền tảng.',
       'Xử lý được việc chuyển app từ package:flutter/material.dart và cupertino.dart sang package material_ui và cupertino_ui sau khi Material và Cupertino tách khỏi framework.'
     ],
-    knowledgeGap: 'Không hiểu theme, developer viết Color(0xFF...) và fontSize thẳng vào từng widget nên bật dark mode thì chữ tối nằm trên nền tối, đổi màu thương hiệu phải sửa hàng trăm chỗ, nút Material vẫn mang màu tím mặc định vì ColorScheme chưa bao giờ được truyền vào MaterialApp, còn màu trạng thái đơn hàng bị nhét vào một vai trò Material không liên quan nên sai khi chuyển sáng tối. Không theo dõi việc tách Material khỏi framework thì nâng Flutter lên 3.50 sẽ gặp hàng loạt cảnh báo deprecated, và trộn hai import cũ mới làm lỗi kiểu khó hiểu như ColorScheme không gán được cho ColorScheme.',
-    updatedAt: '2026-11-17',
-    readTime: '26 phút',
+    knowledgeGap: 'Không hiểu theme, developer viết Color(0xFF...) và fontSize thẳng vào từng widget nên bật dark mode thì chữ tối nằm trên nền tối, đổi màu thương hiệu phải sửa hàng trăm chỗ, nút Material vẫn mang màu tím mặc định vì ColorScheme chưa bao giờ được truyền vào MaterialApp, còn màu riêng của thiết kế (nền chip nhãn trên ảnh, màu biểu đồ) bị nhét vào một vai trò Material không liên quan nên sai khi chuyển sáng tối. Không theo dõi việc tách Material khỏi framework thì nâng Flutter lên 3.50 sẽ gặp hàng loạt cảnh báo deprecated, và trộn hai import cũ mới làm lỗi kiểu khó hiểu như ColorScheme không gán được cho ColorScheme.',
+    updatedAt: '2026-11-21',
+    readTime: '29 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
 
@@ -14749,16 +15397,16 @@ SizedBox(height: 48, child: Text(product.name));</code></pre>
   <li><strong>Component không theo app.</strong> <code>FilledButton</code>, <code>TextField</code>, <code>Switch</code> không được khai báo gì sẽ mang màu tím mặc định của Material 3.</li>
 </ul>
 
-<pre data-lang="dart"><code>// order_badge.dart: mỗi widget tự giữ màu và cỡ chữ
+<pre data-lang="dart"><code>// activity_entry.dart: mỗi widget tự giữ màu và cỡ chữ
 Container(
   color: const Color(0xFFE0F2F1), // sáng thì đẹp, tối thì thành mảng sáng chói
   child: const Text(
-    'Đang giao',
+    'Leo núi buổi sáng',
     style: TextStyle(fontSize: 12, color: Colors.black87), // tối: chữ đen trên nền tối
   ),
 );</code></pre>
 
-<p>Thứ cần có là <strong>một nơi duy nhất</strong> giữ các quyết định thị giác, và một cơ chế để widget hỏi "màu cho vai trò X ở đây là gì" thay vì tự quyết. Trong Flutter, nơi đó là theme. Bài này giải thích theme của Material 3 và Cupertino, cách dựng design system của công ty trên nó, và trạng thái hiện tại (11/2026) của hai thư viện này sau khi tách khỏi framework.</p>
+<p>Thứ cần có là <strong>một nơi duy nhất</strong> giữ các quyết định thị giác, và một cơ chế để widget hỏi "màu cho vai trò X ở đây là gì" thay vì tự quyết. Trong Flutter, nơi đó là theme. Bài này giải thích theme của Material 3 và Cupertino, cách dựng design system riêng của app trên nó, và trạng thái hiện tại (11/2026) của hai thư viện này sau khi tách khỏi framework. Ví dụ trong bài lấy từ các sample chính thức trong <a href="https://github.com/flutter/samples" target="_blank" rel="noopener">flutter/samples</a>: <code>material_3_demo</code>, <code>dynamic_theme</code>, <code>compass_app</code>, <code>cupertino_gallery</code> và <code>platform_design</code>.</p>
 
 <h2>Sau khi học xong</h2>
 
@@ -14826,20 +15474,24 @@ Container(
 <pre data-lang="dart"><code>// lib/main.dart
 import 'package:material_ui/material_ui.dart'; // dự án dưới Flutter 3.47: package:flutter/material.dart
 
-void main() =&gt; runApp(const BookingApp());
+void main() =&gt; runApp(const App());
 
-class BookingApp extends StatelessWidget {
-  const BookingApp({super.key});
+class App extends StatelessWidget {
+  const App({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Đặt lịch khám',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF1565C0)), // cách ngắn nhất để có theme M3 theo màu thương hiệu
-      home: const Scaffold(body: Center(child: Text('Chọn bác sĩ'))),
+      title: 'Material 3',
+      // cách ngắn nhất để có theme M3 theo một màu: seed "M3 Baseline" của sample
+      theme: ThemeData(colorSchemeSeed: const Color(0xff6750a4), brightness: Brightness.light),
+      darkTheme: ThemeData(colorSchemeSeed: const Color(0xff6750a4), brightness: Brightness.dark),
+      home: const Scaffold(body: Center(child: Text('Material 3'))),
     );
   }
 }</code></pre>
+
+<p>Chuyển thể từ <code>material_3_demo/lib/main.dart</code>; sample giữ seed trong <code>State</code> để người dùng đổi lúc chạy (mục 7).</p>
 
 <div class="callout callout-important"><span class="callout-icon">🔴</span><div class="callout-body">Bài nhắm Flutter 3.50 stable. Code import <code>package:material_ui/material_ui.dart</code> (Cupertino: <code>package:cupertino_ui/cupertino_ui.dart</code>) vì từ 3.50 <code>package:flutter/material.dart</code> mang <code>@Deprecated</code> và <code>flutter create</code> thêm sẵn <code>material_ui</code> vào pubspec (mục 11). Tên class và API giữ nguyên; dự án dưới Flutter 3.47 chỉ cần đổi dòng import về <code>package:flutter/material.dart</code>.</div></div>
 
@@ -14859,7 +15511,7 @@ class BookingApp extends StatelessWidget {
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;">Accent</td>
       <td style="padding:8px 12px;"><code>primary</code> / <code>onPrimary</code>, <code>secondary</code> / <code>onSecondary</code>, <code>tertiary</code> / <code>onTertiary</code></td>
-      <td style="padding:8px 12px;">Hành động chính (nút "Đặt hàng"), điểm nhấn phụ, điểm nhấn tương phản</td>
+      <td style="padding:8px 12px;">Hành động chính (nút "Tìm kiếm" của form), điểm nhấn phụ, điểm nhấn tương phản</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;">Container</td>
@@ -14905,37 +15557,47 @@ class BookingApp extends StatelessWidget {
   <li>Mọi vai trò (<code>primary</code>, <code>onPrimary</code>…) truyền được để ghi đè sau khi sinh.</li>
 </ul>
 
-<p>Hai nguồn màu khác: <strong>dynamic color</strong> (Android 12+, bảng màu sinh từ hình nền) không được framework tự đọc, mà qua package <code>dynamic_color</code> (bản 2.x phụ thuộc <code>material_ui</code>): <code>DynamicColorBuilder</code> trả <code>ColorScheme?</code> sáng và tối, <code>null</code> trên nền tảng không hỗ trợ để bạn rơi về scheme từ seed. <strong>Màu từ ảnh</strong>: <code>ColorScheme.fromImageProvider(provider: …)</code> (async) trích màu chủ đạo từ ảnh bìa, ảnh sản phẩm.</p>
+<p>Hai nguồn màu khác: <strong>dynamic color</strong> (Android 12+, bảng màu sinh từ hình nền) không được framework tự đọc, mà qua package <code>dynamic_color</code> (bản 2.x phụ thuộc <code>material_ui</code>): <code>DynamicColorBuilder</code> trả <code>ColorScheme?</code> sáng và tối, <code>null</code> trên nền tảng không hỗ trợ để bạn rơi về scheme từ seed. <strong>Màu từ ảnh</strong>: <code>ColorScheme.fromImageProvider(provider: …)</code> (async) trích màu chủ đạo từ ảnh bìa, ảnh nền; <code>material_3_demo</code> dùng cách này khi người dùng chọn một trong sáu ảnh mẫu (<code>ColorImageProvider</code>) thay cho seed.</p>
 
-<h4>Ví dụ: giữ đúng màu thương hiệu khi sinh scheme từ seed</h4>
+<h4>Ví dụ: màu người dùng yêu cầu bị lệch sắc khi sinh scheme từ seed</h4>
 
-<p><strong>Bài toán:</strong> màu thương hiệu của một app ví điện tử là cam rực <code>#FF6D00</code>. Dùng <code>fromSeed</code> mặc định, đội thiết kế phàn nàn nút "Nạp tiền" ra màu cam nâu, không giống logo.</p>
+<p><strong>Bài toán:</strong> sample <code>dynamic_theme</code> cho người dùng đổi theme bằng câu lệnh tự nhiên: Gemini gọi hàm <code>change_theme_color</code> với mã hex, app gán mã đó vào <code>ValueNotifier&lt;Color&gt; themeColor</code>, rồi hàm <code>theme(brightness)</code> dựng <code>ThemeData</code> bằng <code>ColorScheme.fromSeed</code>. Người dùng gõ "đổi sang cam rực FF6D00", nhưng nút và các thành phần dùng <code>primary</code> ra màu cam nâu, không giống màu vừa yêu cầu.</p>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// lib/design_system/wallet_colors.dart
+<pre data-lang="dart"><code>// lib/main.dart
 import 'package:material_ui/material_ui.dart';
 
-const Color walletOrange = Color(0xFFFF6D00);
+// Gemini gọi change_theme_color('FF6D00') thì sample gán: themeColor.value = Color(0xFFFF6D00)
+final themeColor = ValueNotifier&lt;Color&gt;(Colors.orangeAccent);
 
-// tonalSpot (mặc định): bảng màu dịu; primary là một tone đậm, sắc độ thấp của cam, trông ngả nâu.
-final ColorScheme defaultScheme = ColorScheme.fromSeed(seedColor: walletOrange);
+ThemeData theme(Brightness brightness) {
+  final colors = ColorScheme.fromSeed(
+    brightness: brightness,
+    seedColor: themeColor.value,
+    // Sample không truyền variant nên dùng tonalSpot (mặc định): bảng màu dịu,
+    // primary là một tone đậm, sắc độ thấp của cam, trông ngả nâu.
+    // fidelity: palette bám theo sắc độ của seed, primary vẫn là cam rực nhưng đã chỉnh tone cho đủ tương phản.
+    dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
+  );
+  return ThemeData(
+    brightness: brightness,
+    colorScheme: colors,
+    scaffoldBackgroundColor: colors.surface,
+  );
+}
 
-// fidelity: palette bám theo sắc độ của seed, nên primary vẫn là cam rực nhưng đã chỉnh tone cho đủ tương phản.
-final ColorScheme brandScheme = ColorScheme.fromSeed(
-  seedColor: walletOrange,
+// Bắt buộc đúng mã màu đã yêu cầu: ghi đè primary, và tự chịu trách nhiệm về onPrimary.
+final ColorScheme exactScheme = ColorScheme.fromSeed(
+  seedColor: themeColor.value,
   dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
-);
-
-// Bắt buộc đúng mã màu logo: ghi đè primary, và tự chịu trách nhiệm về onPrimary.
-final ColorScheme exactBrandScheme = ColorScheme.fromSeed(
-  seedColor: walletOrange,
-  dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
-  primary: walletOrange,
+  primary: themeColor.value,
   onPrimary: Colors.black, // chữ trắng trên cam rực không đủ tương phản cho chữ nhỏ
 );</code></pre>
 
-<p><strong>Kết quả:</strong> đặt ba scheme vào ba <code>Theme</code> cạnh nhau với cùng một <code>FilledButton</code>: <code>tonalSpot</code> cho nút cam trầm, <code>fidelity</code> cho cam sáng gần logo, bản ghi đè đúng <code>#FF6D00</code>. Ghi đè <code>primary</code> là rời khỏi bảo đảm tương phản của thuật toán, nên phải tự đo contrast cặp <code>primary</code>/<code>onPrimary</code>. Material Theme Builder (m3.material.io/theme-builder) giúp đội thiết kế và developer xem cùng một bảng trước khi chốt variant.</p>
+<p>Chuyển thể từ <code>dynamic_theme/lib/main.dart</code> (biến toàn cục <code>themeColor</code> và method <code>theme</code> của <code>_GenerativeAISampleState</code>; dòng <code>dynamicSchemeVariant</code> và <code>exactScheme</code> là phần thêm vào, phần gọi Gemini lược bỏ).</p>
+
+<p><strong>Kết quả:</strong> đặt ba scheme từ cùng seed <code>#FF6D00</code> vào ba <code>Theme</code> cạnh nhau với cùng một <code>FilledButton</code>: <code>tonalSpot</code> cho nút cam trầm, <code>fidelity</code> cho cam sáng gần màu yêu cầu, bản ghi đè đúng <code>#FF6D00</code>. Ghi đè <code>primary</code> là rời khỏi bảo đảm tương phản của thuật toán, nên phải tự đo contrast cặp <code>primary</code>/<code>onPrimary</code>. Màn "Color" của <code>material_3_demo</code> hiển thị đủ mọi vai trò của scheme sáng và tối từ seed đang chọn, còn Material Theme Builder (m3.material.io/theme-builder) giúp đội thiết kế và developer xem cùng một bảng trước khi chốt variant.</p>
 
 <h3>3. TextTheme và typography</h3>
 
@@ -14958,7 +15620,7 @@ final ColorScheme exactBrandScheme = ColorScheme.fromSeed(
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;"><code>headline</code></td>
       <td style="padding:8px 12px;">32 / 28 / 24</td>
-      <td style="padding:8px 12px;">Tiêu đề màn hình, tổng tiền</td>
+      <td style="padding:8px 12px;">Tiêu đề màn hình, tiêu đề lớn trên ảnh bìa</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;"><code>title</code></td>
@@ -14978,18 +15640,31 @@ final ColorScheme exactBrandScheme = ColorScheme.fromSeed(
   </tbody>
 </table>
 
-<p>Cỡ chữ lấy từ <code>Typography.englishLike2021</code>. <code>TextTheme</code> trong <code>ThemeData</code> ghép từ hai phần: <strong>màu và font theo nền tảng</strong> (Roboto trên Android, font hệ thống Apple <code>CupertinoSystemText</code>/<code>CupertinoSystemDisplay</code> trên iOS và macOS; màu theo <code>colorScheme</code>), và <strong>phần hình học</strong> (cỡ, độ cao dòng, khoảng cách chữ) theo nhóm chữ viết <code>englishLike</code>, <code>dense</code> (Trung, Nhật, Hàn) hay <code>tall</code>, được ghép <strong>lúc <code>Theme.of</code> chạy</strong> theo <code>MaterialLocalizations</code> hiện tại (mục 4). Đặt font thương hiệu và chỉnh vài kiểu chữ:</p>
+<p>Cỡ chữ lấy từ <code>Typography.englishLike2021</code>. <code>TextTheme</code> trong <code>ThemeData</code> ghép từ hai phần: <strong>màu và font theo nền tảng</strong> (Roboto trên Android, font hệ thống Apple <code>CupertinoSystemText</code>/<code>CupertinoSystemDisplay</code> trên iOS và macOS; màu theo <code>colorScheme</code>), và <strong>phần hình học</strong> (cỡ, độ cao dòng, khoảng cách chữ) theo nhóm chữ viết <code>englishLike</code>, <code>dense</code> (Trung, Nhật, Hàn) hay <code>tall</code>, được ghép <strong>lúc <code>Theme.of</code> chạy</strong> theo <code>MaterialLocalizations</code> hiện tại (mục 4). <code>compass_app</code> chỉnh vài kiểu chữ theo bản Figma của nó:</p>
 
-<pre data-lang="dart"><code>// lib/design_system/app_text_theme.dart
-ThemeData base = ThemeData(
-  colorScheme: brandScheme,
-  fontFamily: 'BeVietnamPro', // áp font cho toàn bộ 15 kiểu; khai báo font trong pubspec học ở 3.2.2
-  textTheme: const TextTheme(
-    headlineSmall: TextStyle(fontWeight: FontWeight.w700), // chỉ đổi độ đậm, phần còn lại merge từ mặc định
-  ),
-);</code></pre>
+<pre data-lang="dart"><code>// lib/ui/core/themes/theme.dart (rút gọn)
+import 'package:material_ui/material_ui.dart';
 
-<p><code>textTheme</code> truyền vào <strong>được merge</strong> với thang mặc định, nên chỉ khai báo thuộc tính muốn đổi. Khai báo font thuộc <a href="assets_fonts_images.md" target="_blank" rel="noopener">3.2.2 Assets, Fonts and Images</a>; cỡ chữ theo trợ năng (<code>TextScaler</code>) thuộc <a href="../widgets/responsive_adaptive_layout.md" target="_blank" rel="noopener">3.1.3 Responsive and Adaptive Layout</a>.</p>
+import 'colors.dart';
+
+abstract final class AppTheme {
+  static const _textTheme = TextTheme(
+    headlineLarge: TextStyle(fontSize: 32, fontWeight: FontWeight.w500),
+    headlineSmall: TextStyle(fontSize: 18, fontWeight: FontWeight.w400), // chỉ đổi cỡ và độ đậm
+    bodyMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w400),
+    bodySmall: TextStyle(fontSize: 14, fontWeight: FontWeight.w400, color: AppColors.grey3),
+  );
+
+  static ThemeData lightTheme = ThemeData(
+    colorScheme: AppColors.lightColorScheme, // ColorScheme viết tay, xem mục 4
+    textTheme: _textTheme, // font, độ cao dòng, màu còn lại merge từ thang mặc định
+    // fontFamily: '...', // nếu cần font riêng cho cả 15 kiểu; khai báo font trong pubspec học ở 3.2.2
+  );
+}</code></pre>
+
+<p>Chuyển thể từ <code>compass_app/app/lib/ui/core/themes/theme.dart</code>.</p>
+
+<p><code>textTheme</code> truyền vào <strong>được merge</strong> với thang mặc định, nên chỉ khai báo thuộc tính muốn đổi; kiểu không khai báo (<code>titleLarge</code>, <code>labelMedium</code>…) giữ nguyên mặc định M3. Gán <code>color</code> cố định trong <code>TextTheme</code> như <code>bodySmall</code> ở trên chỉ ổn khi màu đó đọc được trên cả nền sáng lẫn tối (sample chọn xám <code>grey3</code> vì lý do này). Khai báo font thuộc <a href="assets_fonts_images.md" target="_blank" rel="noopener">3.2.2 Assets, Fonts and Images</a>; cỡ chữ theo trợ năng (<code>TextScaler</code>) thuộc <a href="../widgets/responsive_adaptive_layout.md" target="_blank" rel="noopener">3.1.3 Responsive and Adaptive Layout</a>.</p>
 
 <p><code>Text</code> không khai báo <code>style</code> vẫn có kiểu vì widget <code>Material</code> (trong <code>Scaffold</code>, <code>Card</code>, <code>Dialog</code>…) bọc nội dung bằng <code>AnimatedDefaultTextStyle</code> với <code>textTheme.bodyMedium</code>. <code>Text</code> nằm ngoài mọi <code>Material</code> hiện chữ đỏ gạch chân kép vàng: style báo lỗi <code>_errorTextStyle</code> mà <code>MaterialApp</code> cố ý đặt.</p>
 
@@ -14997,17 +15672,17 @@ ThemeData base = ThemeData(
 
 <p>Luồng trung tâm của bài: từ lúc <code>MaterialApp</code> chọn theme đến lúc một nút đổi màu khi người dùng bật dark mode.</p>
 
-<h4>Ví dụ: thẻ tóm tắt đơn hàng tự đổi màu theo dark mode</h4>
+<h4>Ví dụ: thẻ chuyến đi tự đổi màu theo dark mode</h4>
 
-<p><strong>Bài toán:</strong> thẻ tóm tắt giỏ hàng (số sản phẩm, tổng tiền, nút "Thanh toán") không được chứa màu cố định nào, và phải tự chuyển tối khi người dùng bật dark mode trong cài đặt hệ thống.</p>
+<p><strong>Bài toán:</strong> màn chủ của <code>compass_app</code> (app lên kế hoạch chuyến du lịch) liệt kê các chuyến đã đặt, mỗi chuyến có tên điểm đến, khoảng ngày và một nút mở lịch trình. Thẻ không được chứa màu cố định nào, và phải tự chuyển tối khi người dùng bật dark mode trong cài đặt hệ thống. Màu của app là hai <code>ColorScheme</code> đen trắng viết tay theo bản Figma, không sinh từ seed.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
   <li><code>MaterialApp</code> chọn <code>ThemeData</code> theo <code>themeMode</code> và <code>MediaQuery.platformBrightnessOf</code>, rồi bọc cây con bằng <code>AnimatedTheme</code> → <code>Theme</code> → <code>_InheritedTheme</code>.</li>
-  <li><code>OrderSummaryCard.build</code> gọi <code>Theme.of(context)</code>: tìm <code>_InheritedTheme</code> gần nhất và đăng ký thẻ làm dependent (cơ chế ở 3.1.2).</li>
+  <li><code>BookingSummaryCard.build</code> gọi <code>Theme.of(context)</code>: tìm <code>_InheritedTheme</code> gần nhất và đăng ký thẻ làm dependent (cơ chế ở 3.1.2).</li>
   <li><code>Theme.of</code> trả bản đã localize: ghép phần hình học <code>TextTheme</code> theo <code>scriptCategory</code> của <code>MaterialLocalizations</code> (<code>ThemeData.localize</code>, có cache 5 phần tử).</li>
-  <li>Thẻ đọc vai trò: <code>Card</code> tự lấy nền <code>surfaceContainerLow</code>, số sản phẩm dùng <code>bodyMedium</code> màu <code>onSurfaceVariant</code>, tổng tiền dùng <code>headlineSmall</code> màu <code>primary</code>.</li>
+  <li>Thẻ đọc vai trò: <code>Card</code> tự lấy nền <code>surfaceContainerLow</code>, tên chuyến dùng <code>titleLarge</code>, khoảng ngày dùng <code>bodyLarge</code> màu <code>onSurfaceVariant</code>.</li>
   <li><code>FilledButton</code> tìm style cho từng thuộc tính: <code>style</code> của nó, rồi <code>FilledButtonTheme.of(context)</code>, cuối cùng mặc định M3 (nền <code>colorScheme.primary</code>, chữ <code>labelLarge</code>). Các bước này cũng gọi <code>Theme.of</code>, nên nút cũng là dependent.</li>
   <li>Người dùng bật dark mode. <code>platformBrightness</code> trong <code>MediaQuery</code> đổi; phần builder của <code>MaterialApp</code> (nằm dưới <code>MediaQuery</code> và đã đọc nó) build lại và chọn <code>darkTheme</code>.</li>
   <li><code>AnimatedTheme</code> nội suy bằng <code>ThemeData.lerp</code> trong <code>kThemeAnimationDuration</code> (200 ms), mỗi frame một <code>ThemeData</code> trung gian.</li>
@@ -15019,12 +15694,12 @@ sequenceDiagram
     participant OS as Hệ điều hành
     participant App as MaterialApp
     participant T as AnimatedTheme và Theme
-    participant Card as OrderSummaryCard
+    participant Card as BookingSummaryCard
     participant Btn as FilledButton
     App-&gt;&gt;T: (1) chọn ThemeData theo themeMode, bọc cây con
     Card-&gt;&gt;T: (2) Theme.of(context), đăng ký dependent
     T--&gt;&gt;Card: (3) ThemeData đã localize TextTheme
-    Note over Card: (4) đọc surfaceContainerLow, bodyMedium, headlineSmall, primary
+    Note over Card: (4) đọc surfaceContainerLow, titleLarge, bodyLarge, onSurfaceVariant
     Btn-&gt;&gt;T: (5) style widget, rồi FilledButtonTheme, rồi mặc định M3
     OS-&gt;&gt;App: (6) bật dark mode, platformBrightness đổi
     App-&gt;&gt;T: (7) chọn darkTheme, lerp trong 200 ms
@@ -15034,39 +15709,67 @@ sequenceDiagram
 
 <p><strong>Code:</strong></p>
 
+<pre data-lang="dart"><code>// lib/ui/core/themes/colors.dart (rút gọn)
+import 'package:material_ui/material_ui.dart';
+
+abstract final class AppColors {
+  static const black1 = Color(0xFF101010);
+  static const white1 = Color(0xFFFFF7FA);
+  static const grey3 = Color(0xFFA4A4A4);
+  static const red1 = Color(0xFFE74C3C);
+  static const whiteTransparent = Color(0x4DFFFFFF); // Figma rgba(255, 255, 255, 0.3)
+  static const blackTransparent = Color(0x4D000000);
+
+  // Viết tay bằng constructor: chỉ 9 vai trò bắt buộc, vai trò còn lại lấy mặc định từ chúng.
+  static const lightColorScheme = ColorScheme(
+    brightness: Brightness.light,
+    primary: AppColors.black1,
+    onPrimary: AppColors.white1,
+    secondary: AppColors.black1,
+    onSecondary: AppColors.white1,
+    surface: Colors.white,
+    onSurface: AppColors.black1,
+    error: Colors.white,
+    onError: Colors.red,
+  );
+
+  static const darkColorScheme = ColorScheme(
+    brightness: Brightness.dark,
+    primary: AppColors.white1,
+    onPrimary: AppColors.black1,
+    secondary: AppColors.white1,
+    onSecondary: AppColors.black1,
+    surface: AppColors.black1,
+    onSurface: Colors.white,
+    error: Colors.black,
+    onError: AppColors.red1,
+  );
+}</code></pre>
+
 <pre data-lang="dart"><code>// lib/main.dart
 import 'package:material_ui/material_ui.dart';
 
-import 'cart/order_summary_card.dart';
+import 'ui/core/themes/theme.dart';
+import 'ui/home/widgets/booking_summary_card.dart';
 
-void main() =&gt; runApp(const ShopApp());
+void main() =&gt; runApp(const MainApp());
 
-class ShopApp extends StatelessWidget {
-  const ShopApp({super.key});
-
-  // Tạo ThemeData một lần: fromSeed tính toán màu, không nên chạy lại mỗi lần build.
-  static final ThemeData _light = ThemeData(
-    colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF00897B)),
-  );
-  static final ThemeData _dark = ThemeData(
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: const Color(0xFF00897B),
-      brightness: Brightness.dark,
-    ),
-  );
+class MainApp extends StatelessWidget {
+  const MainApp({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // Sample dùng MaterialApp.router với go_router; phần theme giống hệt.
     return MaterialApp(
-      theme: _light, // (1)
-      darkTheme: _dark, // (6) được chọn khi hệ thống ở chế độ tối
-      themeMode: ThemeMode.system, // (1) (6) mặc định, ghi rõ cho dễ đọc
+      theme: AppTheme.lightTheme, // (1) field static của AppTheme: ThemeData chỉ tạo một lần
+      darkTheme: AppTheme.darkTheme, // (6) được chọn khi hệ thống ở chế độ tối
+      themeMode: ThemeMode.system, // (1) (6) mặc định, sample ghi rõ cho dễ đọc
       home: Scaffold(
         body: Center(
-          child: OrderSummaryCard(
-            itemCount: 3,
-            totalText: '1.250.000 ₫',
-            onCheckout: () {},
+          child: BookingSummaryCard(
+            name: 'Alaska, North America',
+            dates: '9 - 15 Jun',
+            onOpen: () {},
           ),
         ),
       ),
@@ -15074,20 +15777,20 @@ class ShopApp extends StatelessWidget {
   }
 }</code></pre>
 
-<pre data-lang="dart"><code>// lib/cart/order_summary_card.dart
+<pre data-lang="dart"><code>// lib/ui/home/widgets/booking_summary_card.dart
 import 'package:material_ui/material_ui.dart';
 
-class OrderSummaryCard extends StatelessWidget {
-  const OrderSummaryCard({
+class BookingSummaryCard extends StatelessWidget {
+  const BookingSummaryCard({
     super.key,
-    required this.itemCount,
-    required this.totalText,
-    required this.onCheckout,
+    required this.name,
+    required this.dates,
+    required this.onOpen,
   });
 
-  final int itemCount;
-  final String totalText;
-  final VoidCallback onCheckout;
+  final String name;
+  final String dates;
+  final VoidCallback onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -15103,18 +15806,15 @@ class OrderSummaryCard extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Text(name, style: text.titleLarge), // (4)
             Text(
-              '$itemCount sản phẩm',
-              style: text.bodyMedium?.copyWith(color: colors.onSurfaceVariant), // (4)
-            ),
-            Text(
-              totalText,
-              style: text.headlineSmall?.copyWith(color: colors.primary), // (4)
+              dates,
+              style: text.bodyLarge?.copyWith(color: colors.onSurfaceVariant), // (4)
             ),
             const SizedBox(height: 12),
             FilledButton(
-              onPressed: onCheckout, // (5) không truyền style: dùng component theme hoặc mặc định M3
-              child: const Text('Thanh toán'),
+              onPressed: onOpen, // (5) không truyền style: dùng component theme hoặc mặc định M3
+              child: const Text('Xem lịch trình'),
             ),
           ],
         ),
@@ -15124,7 +15824,9 @@ class OrderSummaryCard extends StatelessWidget {
   }
 }</code></pre>
 
-<p><strong>Kết quả:</strong> ở chế độ sáng, thẻ nền gần trắng ngả xanh ngọc, tổng tiền xanh ngọc đậm, nút xanh ngọc chữ trắng. Bật dark mode trong cài đặt (không khởi động lại app): trong khoảng 200 ms nền thẻ chuyển xám tối, tổng tiền và nút chuyển xanh ngọc nhạt chữ tối, dù code thẻ không có dòng nào về dark mode. Thuộc tính <code>TextTheme</code> có kiểu <code>TextStyle?</code>, nên code viết <code>text.bodyMedium?.copyWith(...)</code>; với <code>ThemeData</code> tạo bằng constructor chuẩn, 15 kiểu luôn có giá trị.</p>
+<p>Chuyển thể từ <code>compass_app/app/lib/ui/core/themes/colors.dart</code>, <code>compass_app/app/lib/main.dart</code> và widget <code>_Booking</code> trong <code>compass_app/app/lib/ui/home/widgets/home_screen.dart</code> (sample hiện mỗi chuyến bằng <code>InkWell</code>; ở đây đổi thành <code>Card</code> có nút để thấy cả component đọc theme).</p>
+
+<p><strong>Kết quả:</strong> ở chế độ sáng, thẻ nền trắng, tên chuyến và khoảng ngày gần đen <code>#101010</code>, nút nền đen chữ trắng ngà <code>#FFF7FA</code>. Bật dark mode trong cài đặt (không khởi động lại app): trong khoảng 200 ms nền thẻ chuyển <code>#101010</code>, chữ chuyển trắng, nút đảo thành nền trắng ngà chữ đen, dù code thẻ không có dòng nào về dark mode. Thẻ trắng nằm trên nền trang cũng trắng, chỉ tách nhau bằng bóng đổ: <code>ColorScheme</code> viết tay không khai báo <code>surfaceContainerLow</code> nên vai trò này lấy bằng <code>surface</code>, và <code>onSurfaceVariant</code> lấy bằng <code>onSurface</code> (ColorScheme sinh từ seed thì các vai trò này có tone riêng). Thuộc tính <code>TextTheme</code> có kiểu <code>TextStyle?</code>, nên code viết <code>text.bodyLarge?.copyWith(...)</code>; với <code>ThemeData</code> tạo bằng constructor chuẩn, 15 kiểu luôn có giá trị.</p>
 
 <h3>5. Component theme: style mặc định cho từng loại component</h3>
 
@@ -15230,7 +15932,7 @@ class AppointmentActions extends StatelessWidget {
 
 <h3>6. ThemeExtension: token riêng của design system</h3>
 
-<p>Material 3 không có vai trò cho mọi thứ app cần (màu trạng thái đơn hàng, thang khoảng cách, màu biểu đồ). Nhét chúng vào vai trò không liên quan (dùng <code>tertiary</code> làm "đã giao") làm sai nghĩa và vỡ khi scheme đổi. <code>ThemeExtension</code> (từ Flutter 3.0) là chỗ chính thức cho các token này:</p>
+<p>Material 3 không có vai trò cho mọi thứ app cần (nền mờ của chip nhãn đặt trên ảnh, thang khoảng cách, màu biểu đồ). Nhét chúng vào vai trò không liên quan (dùng <code>tertiary</code> làm nền chip) làm sai nghĩa và vỡ khi scheme đổi. <code>ThemeExtension</code> (từ Flutter 3.0) là chỗ chính thức cho các token này:</p>
 
 <pre data-lang="dart"><code>// Chữ ký trong theme_data.dart
 abstract class ThemeExtension&lt;T extends ThemeExtension&lt;T&gt;&gt; {
@@ -15247,152 +15949,116 @@ abstract class ThemeExtension&lt;T extends ThemeExtension&lt;T&gt;&gt; {
 
 <p>Widget đọc extension đi qua <code>Theme.of</code> nên cũng tự build lại khi theme đổi. Generic tự tham chiếu <code>T extends ThemeExtension&lt;T&gt;</code> và <code>covariant</code> xem <a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>.</p>
 
-<h4>Ví dụ: nhãn trạng thái đơn hàng có màu riêng cho sáng và tối</h4>
+<h4>Ví dụ: chip nhãn điểm đến có màu riêng cho sáng và tối</h4>
 
-<p><strong>Bài toán:</strong> nhãn trạng thái đơn hàng có cặp màu nền và chữ do đội thiết kế chọn, khác nhau giữa sáng và tối, và phải chuyển mượt cùng phần còn lại khi đổi chế độ.</p>
+<p><strong>Bài toán:</strong> thẻ điểm đến của <code>compass_app</code> hiện các nhãn ("Mountain", "Beach", "Hiking") dạng chip nền mờ đặt trên ảnh. Màu nền chip và màu chữ, icon do bản Figma chọn, không ứng với vai trò Material nào, khác nhau giữa sáng và tối, và phải chuyển mượt cùng phần còn lại khi đổi chế độ.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li><code>OrderStatusColors extends ThemeExtension&lt;OrderStatusColors&gt;</code> có hai instance hằng <code>light</code>, <code>dark</code>, cài <code>copyWith</code> và <code>lerp</code>.</li>
-  <li>Đăng ký <code>light</code> vào <code>theme</code>, <code>dark</code> vào <code>darkTheme</code>.</li>
-  <li><code>OrderStatusChip</code> gọi <code>Theme.of(context).extension&lt;OrderStatusColors&gt;()</code>: lấy instance theo kiểu và đăng ký phụ thuộc theme.</li>
-  <li>Khi đổi chế độ, mỗi frame <code>ThemeData.lerp</code> gọi <code>OrderStatusColors.lerp(dark, t)</code>, chip build lại với màu trung gian.</li>
+  <li><code>TagChipTheme extends ThemeExtension&lt;TagChipTheme&gt;</code> giữ <code>chipColor</code>, <code>onChipColor</code>, cài <code>copyWith</code> và <code>lerp</code>.</li>
+  <li>Đăng ký một instance vào <code>AppTheme.lightTheme</code> (nền trắng mờ 30%) và một instance khác vào <code>AppTheme.darkTheme</code> (nền đen mờ 30%).</li>
+  <li><code>TagChip</code> gọi <code>Theme.of(context).extension&lt;TagChipTheme&gt;()</code>: lấy instance theo kiểu và đăng ký phụ thuộc theme. Thứ tự ưu tiên giống component theme: tham số của widget, rồi extension, cuối cùng một màu dự phòng.</li>
+  <li>Khi đổi chế độ, mỗi frame <code>ThemeData.lerp</code> gọi <code>TagChipTheme.lerp(other, t)</code>, chip build lại với màu trung gian.</li>
 </ol>
 
 <div class="mermaid">
 sequenceDiagram
-    participant Def as OrderStatusColors
+    participant Def as TagChipTheme
     participant TD as ThemeData
     participant AT as AnimatedTheme
-    participant Chip as OrderStatusChip
-    Def-&gt;&gt;TD: (1) light và dark, có copyWith và lerp
-    TD-&gt;&gt;TD: (2) extensions của theme và darkTheme
-    Chip-&gt;&gt;TD: (3) extension của OrderStatusColors
+    participant Chip as TagChip
+    Def-&gt;&gt;TD: (1) chipColor, onChipColor, có copyWith và lerp
+    TD-&gt;&gt;TD: (2) extensions của lightTheme và darkTheme
+    Chip-&gt;&gt;TD: (3) extension của TagChipTheme
     TD--&gt;&gt;Chip: (3) instance theo Type, có thể null
     AT-&gt;&gt;TD: (4) ThemeData.lerp mỗi frame
-    TD-&gt;&gt;Def: (4) OrderStatusColors.lerp(other, t)
+    TD-&gt;&gt;Def: (4) TagChipTheme.lerp(other, t)
     AT-&gt;&gt;Chip: (4) build lại với màu trung gian
 </div>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// lib/design_system/order_status_colors.dart
+<pre data-lang="dart"><code>// lib/ui/core/ui/tag_chip.dart (phần ThemeExtension)
 import 'package:material_ui/material_ui.dart';
 
-enum OrderStatus { pending, shipping, delivered, cancelled }
-
-/// Cặp màu nền và chữ cho một nhãn.
-@immutable
-class StatusTone {
-  const StatusTone(this.container, this.onContainer);
-
-  final Color container;
-  final Color onContainer;
-
-  static StatusTone lerp(StatusTone a, StatusTone b, double t) =&gt; StatusTone(
-        Color.lerp(a.container, b.container, t)!,
-        Color.lerp(a.onContainer, b.onContainer, t)!,
-      );
-}
+import '../themes/colors.dart'; // AppColors dùng ở phần widget bên dưới
 
 @immutable
-class OrderStatusColors extends ThemeExtension&lt;OrderStatusColors&gt; { // (1)
-  const OrderStatusColors({
-    required this.pending,
-    required this.shipping,
-    required this.delivered,
-    required this.cancelled,
-  });
+class TagChipTheme extends ThemeExtension&lt;TagChipTheme&gt; { // (1)
+  const TagChipTheme({required this.chipColor, required this.onChipColor});
 
-  final StatusTone pending;
-  final StatusTone shipping;
-  final StatusTone delivered;
-  final StatusTone cancelled;
-
-  static const OrderStatusColors light = OrderStatusColors( // (1)
-    pending: StatusTone(Color(0xFFFFE08A), Color(0xFF3E2E00)),
-    shipping: StatusTone(Color(0xFFD3E4FF), Color(0xFF001C3A)),
-    delivered: StatusTone(Color(0xFFB7F1B9), Color(0xFF002107)),
-    cancelled: StatusTone(Color(0xFFFFDAD6), Color(0xFF410002)),
-  );
-
-  static const OrderStatusColors dark = OrderStatusColors( // (1)
-    pending: StatusTone(Color(0xFF594400), Color(0xFFFFE08A)),
-    shipping: StatusTone(Color(0xFF00468A), Color(0xFFD3E4FF)),
-    delivered: StatusTone(Color(0xFF0B5222), Color(0xFFB7F1B9)),
-    cancelled: StatusTone(Color(0xFF93000A), Color(0xFFFFDAD6)),
-  );
-
-  StatusTone of(OrderStatus status) =&gt; switch (status) {
-        OrderStatus.pending =&gt; pending,
-        OrderStatus.shipping =&gt; shipping,
-        OrderStatus.delivered =&gt; delivered,
-        OrderStatus.cancelled =&gt; cancelled,
-      };
+  final Color chipColor;
+  final Color onChipColor;
 
   @override
-  OrderStatusColors copyWith({
-    StatusTone? pending,
-    StatusTone? shipping,
-    StatusTone? delivered,
-    StatusTone? cancelled,
-  }) {
-    return OrderStatusColors(
-      pending: pending ?? this.pending,
-      shipping: shipping ?? this.shipping,
-      delivered: delivered ?? this.delivered,
-      cancelled: cancelled ?? this.cancelled,
+  TagChipTheme copyWith({Color? chipColor, Color? onChipColor}) {
+    return TagChipTheme(
+      chipColor: chipColor ?? this.chipColor,
+      onChipColor: onChipColor ?? this.onChipColor,
     );
   }
 
   @override
-  OrderStatusColors lerp(OrderStatusColors? other, double t) { // (4)
+  TagChipTheme lerp(TagChipTheme? other, double t) { // (4)
     if (other == null) return this;
-    return OrderStatusColors(
-      pending: StatusTone.lerp(pending, other.pending, t),
-      shipping: StatusTone.lerp(shipping, other.shipping, t),
-      delivered: StatusTone.lerp(delivered, other.delivered, t),
-      cancelled: StatusTone.lerp(cancelled, other.cancelled, t),
+    return TagChipTheme(
+      chipColor: Color.lerp(chipColor, other.chipColor, t)!,
+      onChipColor: Color.lerp(onChipColor, other.onChipColor, t)!,
     );
   }
 }</code></pre>
 
-<pre data-lang="dart"><code>// lib/orders/order_status_chip.dart
-import 'package:material_ui/material_ui.dart';
+<pre data-lang="dart"><code>// lib/ui/core/themes/theme.dart (phần extensions)
+static ThemeData lightTheme = ThemeData(
+  colorScheme: AppColors.lightColorScheme,
+  textTheme: _textTheme,
+  extensions: const [ // (2)
+    TagChipTheme(chipColor: AppColors.whiteTransparent, onChipColor: Colors.white), // 0x4DFFFFFF
+  ],
+);
 
-import '../design_system/order_status_colors.dart';
+static ThemeData darkTheme = ThemeData(
+  colorScheme: AppColors.darkColorScheme,
+  textTheme: _textTheme,
+  extensions: const [ // (2)
+    TagChipTheme(chipColor: AppColors.blackTransparent, onChipColor: Colors.white), // 0x4D000000
+  ],
+);</code></pre>
 
-class OrderStatusChip extends StatelessWidget {
-  const OrderStatusChip({super.key, required this.status, required this.label});
+<pre data-lang="dart"><code>// lib/ui/core/ui/tag_chip.dart (phần widget, rút gọn)
+class TagChip extends StatelessWidget {
+  const TagChip({super.key, required this.tag, this.chipColor, this.onChipColor});
 
-  final OrderStatus status;
-  final String label;
+  final String tag;
+  final Color? chipColor;
+  final Color? onChipColor;
 
   @override
   Widget build(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
-    final StatusTone tone = theme.extension&lt;OrderStatusColors&gt;()!.of(status); // (3)
+    final TagChipTheme? chipTheme = Theme.of(context).extension&lt;TagChipTheme&gt;(); // (3)
+    final Color background = chipColor ?? chipTheme?.chipColor ?? AppColors.whiteTransparent; // (3)
+    final Color foreground = onChipColor ?? chipTheme?.onChipColor ?? Colors.white; // (3)
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: tone.container,
-        borderRadius: BorderRadius.circular(8),
+        color: background,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
         child: Text(
-          label,
-          style: theme.textTheme.labelMedium?.copyWith(color: tone.onContainer),
+          tag,
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: foreground),
         ),
       ),
     );
   }
 }</code></pre>
 
-<p>Đăng ký (bước 2) là một dòng trong mỗi theme: <code>ThemeData(colorScheme: …, extensions: const [OrderStatusColors.light])</code> và tương tự với <code>OrderStatusColors.dark</code> cho <code>darkTheme</code>.</p>
+<p>Chuyển thể từ <code>compass_app/app/lib/ui/core/ui/tag_chip.dart</code> và <code>compass_app/app/lib/ui/core/themes/theme.dart</code>. Sample gốc khai báo <code>lerp(covariant ThemeExtension&lt;TagChipTheme&gt; other, double t)</code> với <code>if (other is! TagChipTheme) return this;</code>, constructor không <code>const</code>, và chip còn có icon theo nhãn cùng <code>BackdropFilter</code> làm mờ ảnh phía sau.</p>
 
-<p><strong>Kết quả:</strong> chế độ sáng, nhãn "Đã giao" nền xanh lá nhạt chữ xanh lá rất đậm; bật dark mode, nhãn chuyển dần sang nền đậm chữ nhạt cùng lúc với nền màn hình. Quên đăng ký extension vào <code>darkTheme</code> thì <code>extension&lt;OrderStatusColors&gt;()</code> trả <code>null</code> và <code>!</code> ném lỗi khi chuyển tối: lỗi cấu hình lộ ra sớm thay vì âm thầm sai màu.</p>
+<p><strong>Kết quả:</strong> chế độ sáng, chip trên ảnh điểm đến nền trắng mờ chữ trắng; bật dark mode, nền chip chuyển dần sang đen mờ cùng lúc với nền màn hình. Màn chi tiết chuyến đi (<code>BookingHeader</code>) đặt chip trên nền <code>surface</code> chứ không trên ảnh, nên truyền thẳng <code>chipColor</code> (đảo: sáng dùng đen mờ, tối dùng trắng mờ) và <code>onChipColor: colorScheme.onSurface</code>; tham số thắng extension như bước 3. <code>TagChip</code> dùng <code>?.</code> kèm màu dự phòng nên quên đăng ký extension vào <code>darkTheme</code> không crash nhưng âm thầm ra màu dự phòng; viết <code>extension&lt;TagChipTheme&gt;()!</code> thì lỗi cấu hình lộ ra ngay lần đầu chuyển tối. Chọn cách nào là đánh đổi giữa an toàn lúc chạy và phát hiện lỗi sớm.</p>
 
 <h3>7. Dark mode: theme, darkTheme và themeMode</h3>
 
@@ -15406,23 +16072,23 @@ class OrderStatusChip extends StatelessWidget {
 
 <p>Phần chọn theme đọc <code>MediaQuery</code> nên chế độ <code>system</code> tự theo hệ điều hành. Muốn người dùng tự chọn thì giữ <code>ThemeMode</code> ở state phía trên <code>MaterialApp</code>.</p>
 
-<h4>Ví dụ: người dùng chọn Sáng, Tối hoặc Theo hệ thống trong Cài đặt</h4>
+<h4>Ví dụ: người dùng đổi chế độ sáng tối và màu seed lúc app đang chạy</h4>
 
-<p><strong>Bài toán:</strong> màn Cài đặt có ba lựa chọn giao diện. Chọn xong, toàn app đổi ngay, không cần khởi động lại.</p>
+<p><strong>Bài toán:</strong> <code>material_3_demo</code> cho người dùng đổi giữa sáng và tối, và chọn màu seed trong danh sách (M3 Baseline, Indigo, Blue, Teal…). Chọn xong, toàn app đổi ngay, không cần khởi động lại. Ở đây mở rộng phần chế độ thành ba lựa chọn: Sáng, Tối, Theo hệ thống.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li><code>State</code> của widget gốc giữ <code>ThemeMode</code>, khởi tạo <code>ThemeMode.system</code>.</li>
-  <li>Người dùng chọn "Tối" trong <code>SegmentedButton</code>, <code>onThemeModeChanged(ThemeMode.dark)</code> được gọi.</li>
-  <li>Widget gốc <code>setState</code>, <code>MaterialApp</code> build lại với <code>themeMode</code> mới.</li>
+  <li><code>State</code> của widget gốc giữ <code>ThemeMode</code> (khởi tạo <code>ThemeMode.system</code>) và <code>ColorSeed</code> đang chọn.</li>
+  <li>Người dùng chọn "Tối" trong <code>SegmentedButton</code> (hoặc chọn seed khác), callback <code>onThemeModeChanged(ThemeMode.dark)</code> được gọi.</li>
+  <li>Widget gốc <code>setState</code>, <code>MaterialApp</code> build lại với <code>themeMode</code> và hai <code>ThemeData</code> mới.</li>
   <li><code>_themeBuilder</code> chọn theme như trên.</li>
   <li><code>AnimatedTheme</code> chuyển dần, các dependent build lại như mục 4.</li>
 </ol>
 
 <div class="mermaid">
 flowchart TD
-    S1["(1) State giữ ThemeMode.system"] --&gt; U["(2) Người dùng chọn Tối"]
+    S1["(1) State giữ ThemeMode.system và ColorSeed"] --&gt; U["(2) Người dùng chọn Tối hoặc seed khác"]
     U --&gt; SS["(3) setState, MaterialApp build lại"]
     SS --&gt; M{"(4) themeMode?"}
     M --&gt;|light| L["Dùng theme"]
@@ -15436,52 +16102,65 @@ flowchart TD
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// lib/app.dart
+<pre data-lang="dart"><code>// lib/main.dart
 import 'package:material_ui/material_ui.dart';
 
-import 'design_system/app_theme.dart';
-import 'settings/appearance_settings_screen.dart';
+import 'src/appearance_settings.dart';
+import 'src/constants.dart'; // enum ColorSeed của sample: baseColor, indigo, blue, teal…
 
-class ShopApp extends StatefulWidget {
-  const ShopApp({super.key});
+class App extends StatefulWidget {
+  const App({super.key});
 
   @override
-  State&lt;ShopApp&gt; createState() =&gt; _ShopAppState();
+  State&lt;App&gt; createState() =&gt; _AppState();
 }
 
-class _ShopAppState extends State&lt;ShopApp&gt; {
+class _AppState extends State&lt;App&gt; {
   ThemeMode _themeMode = ThemeMode.system; // (1)
+  ColorSeed _colorSelected = ColorSeed.baseColor; // (1)
 
-  void _changeThemeMode(ThemeMode mode) {
+  void _handleThemeModeChange(ThemeMode mode) {
     setState(() =&gt; _themeMode = mode); // (3)
+  }
+
+  void _handleColorSelect(ColorSeed seed) {
+    setState(() =&gt; _colorSelected = seed); // (3)
   }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: AppTheme.light, // ThemeData tạo sẵn một lần, xem Ví dụ thực tế
-      darkTheme: AppTheme.dark,
       themeMode: _themeMode, // (4) MaterialApp tự chọn theme theo giá trị này
-      home: AppearanceSettingsScreen(
+      theme: ThemeData(colorSchemeSeed: _colorSelected.color, brightness: Brightness.light),
+      darkTheme: ThemeData(colorSchemeSeed: _colorSelected.color, brightness: Brightness.dark),
+      home: AppearanceSettings(
         themeMode: _themeMode,
-        onThemeModeChanged: _changeThemeMode,
+        colorSelected: _colorSelected,
+        onThemeModeChanged: _handleThemeModeChange,
+        onColorSelected: _handleColorSelect,
       ),
     );
   }
 }</code></pre>
 
-<pre data-lang="dart"><code>// lib/settings/appearance_settings_screen.dart
+<pre data-lang="dart"><code>// lib/src/appearance_settings.dart
 import 'package:material_ui/material_ui.dart';
 
-class AppearanceSettingsScreen extends StatelessWidget {
-  const AppearanceSettingsScreen({
+import 'constants.dart';
+
+class AppearanceSettings extends StatelessWidget {
+  const AppearanceSettings({
     super.key,
     required this.themeMode,
+    required this.colorSelected,
     required this.onThemeModeChanged,
+    required this.onColorSelected,
   });
 
   final ThemeMode themeMode;
+  final ColorSeed colorSelected;
   final ValueChanged&lt;ThemeMode&gt; onThemeModeChanged;
+  final ValueChanged&lt;ColorSeed&gt; onColorSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -15489,25 +16168,45 @@ class AppearanceSettingsScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('Giao diện')),
       body: Padding(
         padding: const EdgeInsets.all(16),
-        child: SegmentedButton&lt;ThemeMode&gt;(
-          segments: const [
-            ButtonSegment(value: ThemeMode.system, label: Text('Theo hệ thống')),
-            ButtonSegment(value: ThemeMode.light, label: Text('Sáng')),
-            ButtonSegment(value: ThemeMode.dark, label: Text('Tối')),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SegmentedButton&lt;ThemeMode&gt;(
+              segments: const [
+                ButtonSegment(value: ThemeMode.system, label: Text('Theo hệ thống')),
+                ButtonSegment(value: ThemeMode.light, label: Text('Sáng')),
+                ButtonSegment(value: ThemeMode.dark, label: Text('Tối')),
+              ],
+              selected: {themeMode},
+              onSelectionChanged: (selection) =&gt; onThemeModeChanged(selection.first), // (2)
+            ),
+            const SizedBox(height: 16),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final ColorSeed seed in ColorSeed.values)
+                  ChoiceChip(
+                    avatar: Icon(Icons.circle, color: seed.color), // màu seed là dữ liệu cần hiển thị
+                    label: Text(seed.label),
+                    selected: seed == colorSelected,
+                    onSelected: (_) =&gt; onColorSelected(seed), // (2)
+                  ),
+              ],
+            ),
           ],
-          selected: {themeMode},
-          onSelectionChanged: (selection) =&gt; onThemeModeChanged(selection.first), // (2)
         ),
       ),
     ); // (5) không cần code: AnimatedTheme lo phần chuyển
   }
 }</code></pre>
 
-<p><strong>Kết quả:</strong> chọn "Tối" thì cả màn Cài đặt chuyển tối trong khoảng 200 ms; chọn "Theo hệ thống" thì app theo cài đặt máy, kể cả khi đổi lúc app đang mở. Lựa chọn mất khi tắt app: lưu xuống máy là việc của 6.1.1 SharedPreferences and Secure Storage (chưa có bài), đưa <code>ThemeMode</code> vào lớp state riêng là của 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài).</p>
+<p>Chuyển thể từ <code>material_3_demo/lib/main.dart</code> và <code>material_3_demo/lib/src/constants.dart</code>. Sample gốc đảo sáng tối bằng một nút hai trạng thái (<code>_handleBrightnessChange(bool useLightMode)</code>), chọn seed qua menu trên thanh tiêu đề bằng chỉ số (<code>_handleColorSelect(int value)</code>), và có thêm lựa chọn màu từ ảnh (<code>ColorScheme.fromImageProvider</code>).</p>
+
+<p><strong>Kết quả:</strong> chọn "Tối" thì cả màn chuyển tối trong khoảng 200 ms; chọn "Theo hệ thống" thì app theo cài đặt máy, kể cả khi đổi lúc app đang mở; chọn Teal thì <code>primary</code>, các container và nền ngả xanh ngọc ở cả hai chế độ. <code>ThemeData</code> được tạo lại mỗi lần <code>App</code> build, chấp nhận được vì widget gốc chỉ build lại khi người dùng đổi lựa chọn. Sample <code>dynamic_theme</code> làm cùng việc bằng <code>ValueNotifier</code> và <code>AnimatedBuilder</code> thay cho <code>setState</code>. Lựa chọn mất khi tắt app: lưu xuống máy là việc của 6.1.1 SharedPreferences and Secure Storage (chưa có bài), đưa <code>ThemeMode</code> vào lớp state riêng là của 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài).</p>
 
 <h3>8. Override cục bộ: Theme với copyWith</h3>
 
-<p>Một vùng màn hình cần theme khác (banner nền tối trong màn hình sáng): bọc vùng đó bằng <code>Theme(data: …)</code>, widget bên trong gọi <code>Theme.of</code> sẽ gặp <code>Theme</code> này trước.</p>
+<p>Một vùng màn hình cần theme khác (khung xem trước bảng màu tối trong màn hình sáng, một banner nền tối): bọc vùng đó bằng <code>Theme(data: …)</code>, widget bên trong gọi <code>Theme.of</code> sẽ gặp <code>Theme</code> này trước.</p>
 
 <ul>
   <li><strong>Mở rộng theme cha</strong> bằng <code>Theme.of(context).copyWith(...)</code>: giữ font, component theme, extension, chỉ đổi phần cần đổi. Cách tài liệu chính thức khuyên dùng.</li>
@@ -15517,45 +16216,45 @@ class AppearanceSettingsScreen extends StatelessWidget {
 
 <p>Trong <code>build</code>, widget <code>Theme</code> còn bọc <code>CupertinoTheme</code> (dựng từ theme Material nếu không có theme Cupertino riêng), <code>IconTheme</code> và <code>DefaultSelectionStyle</code>, nên icon và widget Cupertino bên trong cũng đổi theo.</p>
 
-<h4>Ví dụ: banner khuyến mãi nền tối trong màn hình chủ sáng</h4>
+<h4>Ví dụ: xem trước bảng màu tối ngay trong màn hình sáng</h4>
 
-<p><strong>Bài toán:</strong> màn hình chủ app đặt đồ ăn dùng theme sáng, nhưng banner "Giảm 50% cuối tuần" phải nền tối, và nút, chữ trong banner phải tự đúng màu mà không truyền màu tay.</p>
+<p><strong>Bài toán:</strong> màn "Color" của <code>material_3_demo</code> hiển thị cả "Light ColorScheme" và "Dark ColorScheme" sinh từ seed đang chọn, trong khi app vẫn ở chế độ sáng. Khung xem trước tối phải có nền, chữ và nút đúng scheme tối, mà không truyền màu tay cho từng widget con.</p>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// lib/home/weekend_promo_banner.dart
+<pre data-lang="dart"><code>// lib/src/scheme.dart (rút gọn)
 import 'package:material_ui/material_ui.dart';
 
-class WeekendPromoBanner extends StatelessWidget {
-  const WeekendPromoBanner({super.key, required this.onOpenDeals});
+class SchemePreview extends StatelessWidget {
+  const SchemePreview({super.key, required this.label, required this.scheme});
 
-  final VoidCallback onOpenDeals;
+  final String label;
+  final ColorScheme scheme;
 
   @override
   Widget build(BuildContext context) {
-    final ThemeData appTheme = Theme.of(context);
-    final ColorScheme darkScheme = ColorScheme.fromSeed(
-      seedColor: appTheme.colorScheme.primary,
-      brightness: Brightness.dark,
-    );
+    final ThemeData theme = Theme.of(context); // theme của app (đang sáng)
 
     return Theme(
-      data: appTheme.copyWith(colorScheme: darkScheme), // giữ font, component theme, extension
+      data: theme.copyWith(colorScheme: scheme), // giữ font, component theme, extension
       child: Builder( // context mới nằm DƯỚI Theme vừa tạo
         builder: (context) {
-          final ThemeData promo = Theme.of(context); // trả theme tối của banner
+          final ThemeData preview = Theme.of(context); // trả theme của khung xem trước
           return Container(
-            color: promo.colorScheme.surface,
+            decoration: BoxDecoration(
+              color: preview.colorScheme.surface,
+              borderRadius: BorderRadius.circular(12),
+            ),
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
                 Expanded(
                   child: Text(
-                    'Giảm 50% cuối tuần',
-                    style: promo.textTheme.titleMedium?.copyWith(color: promo.colorScheme.onSurface),
+                    label,
+                    style: preview.textTheme.titleMedium?.copyWith(color: preview.colorScheme.onSurface),
                   ),
                 ),
-                FilledButton(onPressed: onOpenDeals, child: const Text('Xem ưu đãi')),
+                FilledButton(onPressed: () {}, child: const Text('Primary')),
               ],
             ),
           );
@@ -15565,7 +16264,15 @@ class WeekendPromoBanner extends StatelessWidget {
   }
 }</code></pre>
 
-<p><strong>Kết quả:</strong> banner nền tối chữ sáng, nút "Xem ưu đãi" màu primary nhạt của scheme tối, giữa màn hình chủ sáng. Bỏ <code>Builder</code> và dùng <code>appTheme</code> để tô <code>Container</code> thì nền là <code>surface</code> <strong>sáng</strong> của theme cha, vì <code>context</code> của <code>WeekendPromoBanner</code> nằm trên <code>Theme</code> vừa tạo (lỗi context phân tích ở <a href="../widgets/inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>). Gọi <code>fromSeed</code> trong <code>build</code> chấp nhận được vì banner ít build lại; vùng build thường xuyên thì tính sẵn scheme.</p>
+<pre data-lang="dart"><code>// lib/src/color_palettes_screen.dart (phần dùng SchemePreview)
+final Color seed = Theme.of(context).colorScheme.primary;
+final ColorScheme darkScheme = ColorScheme.fromSeed(seedColor: seed, brightness: Brightness.dark);
+
+SchemePreview(label: 'Dark ColorScheme', scheme: darkScheme);</code></pre>
+
+<p>Chuyển thể từ <code>material_3_demo/lib/src/scheme.dart</code> và <code>material_3_demo/lib/src/color_palettes_screen.dart</code>. Sample gốc là <code>StatefulWidget</code> nhận thêm <code>brightness</code>, <code>contrast</code>, <code>colorMatch</code>, và bên trong là lưới ô màu cho từng vai trò chứ không có nút; nó không cần <code>Builder</code> vì tô nền và chữ thẳng bằng biến <code>scheme</code> nhận qua tham số. Nút <code>FilledButton</code> ở đây được thêm vào để thấy widget con tự gọi <code>Theme.of</code> nhận theme mới.</p>
+
+<p><strong>Kết quả:</strong> khung "Dark ColorScheme" nền tối chữ sáng, nút "Primary" màu primary nhạt của scheme tối, giữa màn hình sáng. Bỏ <code>Builder</code> và dùng <code>theme</code> để tô <code>Container</code> thì nền là <code>surface</code> <strong>sáng</strong> của theme cha, vì <code>context</code> của <code>SchemePreview</code> nằm trên <code>Theme</code> vừa tạo (lỗi context phân tích ở <a href="../widgets/inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>). Gọi <code>fromSeed</code> trong <code>build</code> chấp nhận được vì màn này ít build lại (sample cũng làm vậy); vùng build thường xuyên thì tính sẵn scheme.</p>
 
 <h3>9. Cupertino: CupertinoApp, CupertinoThemeData và màu động</h3>
 
@@ -15606,25 +16313,63 @@ class WeekendPromoBanner extends StatelessWidget {
 
 <p>Hai hệ theme nối nhau: trong <code>MaterialApp</code>, <code>Theme</code> đặt sẵn <code>CupertinoTheme</code> dựng từ theme Material, nên <code>CupertinoSwitch</code>, <code>CupertinoDatePicker</code> lấy primary của Material (muốn khác thì dùng <code>ThemeData.cupertinoOverrideTheme</code>); ngược lại, <code>Theme.of</code> trong <code>CupertinoApp</code> trả <code>ThemeData</code> dựng từ theme Cupertino, nên widget Material lẻ không mang màu tím mặc định.</p>
 
-<pre data-lang="dart"><code>// lib/ios_app.dart: app chỉ nhắm iOS, dùng Cupertino toàn bộ
+<p><code>platform_design</code> (app nghe nhạc dựng cả hai phong cách trong một <code>MaterialApp</code>) không muốn widget Cupertino ăn theo màu Material, nên đặt một <code>CupertinoTheme</code> riêng trong <code>MaterialApp.builder</code>, nằm dưới <code>Theme</code> của app:</p>
+
+<pre data-lang="dart"><code>// lib/main.dart (rút gọn)
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
+
+MaterialApp(
+  title: 'Adaptive Music App',
+  darkTheme: ThemeData.dark(),
+  builder: (context, child) {
+    return CupertinoTheme(
+      // Widget Cupertino bên dưới tìm thấy CupertinoTheme này trước bản dựng từ theme Material,
+      // nên dùng mặc định Cupertino (primaryColor là CupertinoColors.systemBlue).
+      data: const CupertinoThemeData(),
+      child: Material(child: child),
+    );
+  },
+  home: const PlatformAdaptingHomePage(),
+);</code></pre>
+
+<p>Chuyển thể từ <code>platform_design/lib/main.dart</code>.</p>
+
+<p>App chỉ dùng Cupertino thì đặt theme ở <code>CupertinoApp</code>. <code>cupertino_gallery</code> (bộ sưu tập widget Cupertino) cho người dùng bật dark mode và kéo thanh cỡ chữ trong màn Settings; theme được dựng lại từ hai giá trị đó:</p>
+
+<pre data-lang="dart"><code>// lib/main.dart (rút gọn)
 import 'package:cupertino_ui/cupertino_ui.dart'; // dự án dưới Flutter 3.47: package:flutter/cupertino.dart
 
-class ClinicIosApp extends StatelessWidget {
-  const ClinicIosApp({super.key});
+class _CupertinoGalleryAppState extends State&lt;CupertinoGalleryApp&gt; {
+  bool _isDarkMode = false; // sample giữ ThemeMode, đổi qua CupertinoSwitch trong SettingsPage
+  double _textSize = 1.0; // 0.5 đến 1.5, đổi qua CupertinoSlider
 
   @override
   Widget build(BuildContext context) {
-    return const CupertinoApp(
-      theme: CupertinoThemeData(
-        primaryColor: CupertinoColors.systemTeal, // màu động: tự đổi biến thể sáng và tối
-      ),
-      home: CupertinoPageScaffold(
-        navigationBar: CupertinoNavigationBar(middle: Text('Lịch khám')),
-        child: Center(child: Text('Chưa có lịch khám nào')),
+    final baseTheme = CupertinoThemeData(
+      brightness: _isDarkMode ? Brightness.dark : Brightness.light, // để null thì theo hệ thống
+    );
+    final textTheme = baseTheme.textTheme.copyWith(
+      textStyle: baseTheme.textTheme.textStyle.copyWith(fontSize: 14 * _textSize),
+      navTitleTextStyle: baseTheme.textTheme.navTitleTextStyle.copyWith(fontSize: 17 * _textSize),
+      navLargeTitleTextStyle: baseTheme.textTheme.navLargeTitleTextStyle.copyWith(fontSize: 34 * _textSize),
+    );
+    return CupertinoApp(
+      title: 'Cupertino Gallery',
+      theme: baseTheme.copyWith(textTheme: textTheme), // CupertinoThemeData cũng immutable, đổi bằng copyWith
+      home: GalleryHome(
+        isDarkMode: _isDarkMode,
+        textSize: _textSize,
+        onThemeChange: (isDark) =&gt; setState(() =&gt; _isDarkMode = isDark),
+        onTextSizeChange: (size) =&gt; setState(() =&gt; _textSize = size),
       ),
     );
   }
 }</code></pre>
+
+<p>Chuyển thể từ <code>cupertino_gallery/lib/main.dart</code> (sample nhân <code>_textSize</code> cho tám kiểu chữ của <code>CupertinoTextThemeData</code>, mọi kiểu trừ <code>actionSmallTextStyle</code>; sample dùng <code>ThemeMode</code> của Material nên import thêm <code>material_ui</code>, ở đây đổi thành <code>bool</code> để chỉ cần <code>cupertino_ui</code>).</p>
+
+<p>Sample khởi tạo <code>_themeMode = ThemeMode.system</code> nhưng chỉ đổi nó thành <code>Brightness.dark</code> khi bằng <code>ThemeMode.dark</code>, nên luôn truyền <code>brightness</code> cụ thể: lúc mở app giao diện sáng dù máy đang tối; muốn theo hệ thống khi người dùng chưa chọn thì để <code>brightness: null</code>. Không cần <code>darkTheme</code>: <code>CupertinoColors.label</code>, <code>CupertinoColors.systemBlue</code> và màu nền mặc định là <code>CupertinoDynamicColor</code>, tự lấy biến thể tối khi <code>brightness</code> là <code>dark</code>.</p>
 
 <h3>10. Phong cách adaptive theo nền tảng</h3>
 
@@ -15643,9 +16388,9 @@ class ClinicIosApp extends StatelessWidget {
 <p>Ba chiến lược, chi phí tăng dần:</p>
 
 <ol>
-  <li><strong>Material ở mọi nơi, chỉnh theo nền tảng</strong>: một <code>MaterialApp</code>, <code>.adaptive</code> cho switch, dialog, loading; phần lớn app thương mại chọn cách này.</li>
-  <li><strong>Design system riêng của công ty</strong> trên <code>ThemeData</code> (như Ví dụ thực tế): giống nhau mọi nền tảng, chỉ chuyển trang và cử chỉ back theo nền tảng.</li>
-  <li><strong>Hai cây UI</strong> (<code>MaterialApp</code> cho Android, <code>CupertinoApp</code> cho iOS): "native" nhất nhưng gần gấp đôi chi phí UI và test.</li>
+  <li><strong>Material ở mọi nơi, chỉnh theo nền tảng</strong>: một <code>MaterialApp</code>, <code>.adaptive</code> cho switch, dialog, loading; phần lớn app chọn cách này.</li>
+  <li><strong>Design system riêng của app</strong> trên <code>ThemeData</code> (như <code>compass_app</code> ở Ví dụ thực tế): giống nhau mọi nền tảng, chỉ chuyển trang và cử chỉ back theo nền tảng.</li>
+  <li><strong>Hai cây UI</strong> (<code>MaterialApp</code> cho Android, <code>CupertinoApp</code> cho iOS): "native" nhất nhưng gần gấp đôi chi phí UI và test. <code>platform_design</code> là bản nhẹ hơn: một <code>MaterialApp</code>, nhưng <code>PlatformWidget</code> dựng <code>Scaffold</code> có <code>Drawer</code> trên Android và <code>CupertinoTabScaffold</code> có tab bar dưới đáy trên iOS, dùng chung nội dung từng tab.</li>
 </ol>
 
 <p>Muốn xem giao diện iOS khi chạy trên Android, đặt <code>ThemeData(platform: TargetPlatform.iOS)</code> lúc phát triển.</p>
@@ -15690,10 +16435,10 @@ class ClinicIosApp extends StatelessWidget {
 <p>Ảnh hưởng tới app:</p>
 
 <ul>
-  <li><strong>Thêm dependency, đổi import, API giữ nguyên.</strong> Thêm <code>material_ui</code> (và <code>cupertino_ui</code> nếu dùng widget Cupertino) vào <code>dependencies</code>. Theo hướng dẫn migrate chính thức, tên symbol và class không đổi, chỉ khác thư viện chứa chúng. Template 3.50 vẫn giữ <code>uses-material-design: true</code> (đóng gói font Material Icons).</li>
+  <li><strong>Thêm dependency, đổi import, API giữ nguyên.</strong> Các sample trong flutter/samples dùng ở bài này (nhánh <code>main</code>) đều đã import <code>material_ui</code> và <code>cupertino_ui</code>. Thêm <code>material_ui</code> (và <code>cupertino_ui</code> nếu dùng widget Cupertino) vào <code>dependencies</code>. Theo hướng dẫn migrate chính thức, tên symbol và class không đổi, chỉ khác thư viện chứa chúng. Template 3.50 vẫn giữ <code>uses-material-design: true</code> (đóng gói font Material Icons).</li>
   <li><strong>Widget nền tảng không đổi.</strong> <code>package:flutter/widgets.dart</code> vẫn trong framework; code chỉ dùng widget nền tảng không cần <code>material_ui</code>.</li>
   <li><strong>Hai thư viện là hai kiểu khác nhau.</strong> <code>ColorScheme</code> của <code>package:flutter/material.dart</code> và của <code>package:material_ui</code> là hai class khác nhau. Trộn import, hoặc dùng package chưa migrate có API công khai nhận <code>ThemeData</code>, <code>ColorScheme</code>, <code>TextTheme</code>, sẽ gây lỗi kiểu.</li>
-  <li><strong>Localization có bẫy.</strong> Delegate Material và Cupertino chuyển vào package mới (<code>GlobalMaterialLocalizations.delegates</code> của <code>material_ui</code> gồm cả Cupertino và Widgets). Bản cùng tên trong <code>flutter_localizations</code> bị deprecate ở 3.50 và phục vụ kiểu <code>MaterialLocalizations</code> cũ, còn hằng <code>AppLocalizations.localizationsDelegates</code> do gen-l10n 3.50 sinh ra vẫn trỏ bản cũ, nên dùng nó trong app đã migrate có thể làm date picker quay về tiếng Anh. Cách khai báo đúng ở <a href="localization_i18n.md" target="_blank" rel="noopener">3.2.3 Localization and Internationalization</a>.</li>
+  <li><strong>Localization có bẫy.</strong> Delegate Material và Cupertino chuyển vào package mới (<code>GlobalMaterialLocalizations.delegates</code> của <code>material_ui</code> gồm cả Cupertino và Widgets). Bản cùng tên trong <code>flutter_localizations</code> bị deprecate ở 3.50 và phục vụ kiểu <code>MaterialLocalizations</code> cũ, còn hằng <code>AppLocalizations.localizationsDelegates</code> do gen-l10n 3.50 sinh ra vẫn trỏ bản cũ, nên dùng nó trong app đã migrate có thể làm date picker quay về tiếng Anh. <code>compass_app</code> tránh trùng tên bằng <code>import 'package:flutter_localizations/flutter_localizations.dart' hide GlobalMaterialLocalizations;</code> để <code>GlobalMaterialLocalizations.delegate</code> chắc chắn là bản của <code>material_ui</code>. Cách khai báo đúng ở <a href="localization_i18n.md" target="_blank" rel="noopener">3.2.3 Localization and Internationalization</a>.</li>
   <li><strong>Package chưa migrate</strong> nhưng chỉ đọc theme lúc chạy (<code>Theme.of</code>, <code>MaterialLocalizations.of</code>) dùng được nhờ <code>MaterialUiCompatibilityBridge</code> đặt trong <code>MaterialApp.builder</code>: nó dựng <code>ThemeData</code> và localization kiểu cũ cho cây con. Bridge không sửa được lỗi kiểu ở chữ ký API, và bản thân nó cũng mang <code>@Deprecated</code> vì chỉ là công cụ tạm thời.</li>
   <li><strong>Dự án dưới Flutter 3.47</strong> không dùng được <code>material_ui</code> và không nhận cảnh báo deprecated: giữ <code>package:flutter/material.dart</code>, migrate khi nâng SDK.</li>
   <li><strong>Tác giả package</strong>: hướng dẫn chính thức khuyên coi việc chuyển sang thư viện mới là tăng major version, vì với người dùng đó là thay đổi phá vỡ.</li>
@@ -15737,215 +16482,144 @@ MaterialApp(
 
 <h2>Ví dụ thực tế</h2>
 
-<h3>Design system của công ty trên ThemeData</h3>
+<h3>Design system của compass_app trên ThemeData</h3>
 
-<p><strong>Bài toán:</strong> design system của một công ty thương mại điện tử gồm màu thương hiệu xanh ngọc, font Be Vietnam Pro, nút bo góc 12, ô nhập nền đặc, bốn màu trạng thái đơn hàng, thang khoảng cách 4/8/16/24/32; app có sáng, tối và tương phản cao, và developer viết màn hình mới không phải nhớ mã màu hay số pixel nào.</p>
+<p><strong>Bài toán:</strong> <code>compass_app</code> là app lên kế hoạch chuyến du lịch có thiết kế riêng từ Figma: đen trắng thay vì bảng màu sinh từ seed, cỡ chữ riêng, chip nhãn nền mờ trên ảnh, lề màn hình rộng hơn trên màn lớn; app theo sáng tối của hệ thống. Mọi quyết định thị giác nằm trong <code>lib/ui/core/themes/</code>, để developer viết màn hình mới không phải nhớ mã màu hay số pixel nào.</p>
 
 <p><strong>Luồng dựng theme:</strong></p>
 
 <ol>
-  <li><code>Brand</code> giữ token gốc (seed, font) ở một chỗ.</li>
-  <li><code>AppTheme._build</code> sinh <code>ColorScheme.fromSeed</code> với <code>fidelity</code> để màu chính bám logo.</li>
-  <li>Áp font thương hiệu qua <code>fontFamily</code>.</li>
-  <li>Thêm component theme bằng <code>withComponentThemes</code> (mục 5) và <code>cardTheme</code>.</li>
-  <li>Gắn <code>ThemeExtension</code>: <code>OrderStatusColors</code> (mục 6) và <code>AppSpacing</code>, chọn instance theo brightness.</li>
-  <li><code>MaterialApp</code> nhận bốn <code>ThemeData</code> (sáng, tối, hai bản tương phản cao), mỗi cái tính một lần.</li>
-  <li>Widget đọc qua extension trên <code>BuildContext</code> (<code>context.colors</code>, <code>context.spacing</code>).</li>
+  <li><code>AppColors</code> (<code>colors.dart</code>) giữ màu gốc từ Figma và dựng hai <code>ColorScheme</code> bằng constructor (mục 4), không <code>fromSeed</code>, vì thiết kế đã chốt từng màu.</li>
+  <li><code>AppTheme</code> (<code>theme.dart</code>) dùng chung một <code>TextTheme</code> cho cả hai chế độ (mục 3).</li>
+  <li>Thêm component theme: <code>inputDecorationTheme</code> cho chữ gợi ý của ô tìm kiếm.</li>
+  <li>Gắn <code>ThemeExtension</code> <code>TagChipTheme</code> với instance khác nhau cho sáng và tối (mục 6).</li>
+  <li><code>MaterialApp.router</code> nhận <code>lightTheme</code>, <code>darkTheme</code>, <code>ThemeMode.system</code>; mỗi <code>ThemeData</code> là field static, tạo một lần.</li>
+  <li>Khoảng cách không đi qua theme: <code>Dimens.of(context)</code> (<code>dimens.dart</code>) chọn bộ số cho mobile hoặc desktop theo chiều rộng màn hình.</li>
+  <li>Widget đọc vai trò qua <code>Theme.of(context)</code> và khoảng cách qua <code>Dimens.of(context)</code>.</li>
 </ol>
 
 <div class="mermaid">
 flowchart LR
-    B["(1) Brand: seed, font"] --&gt; CS["(2) ColorScheme.fromSeed fidelity"]
-    CS --&gt; TT["(3) TextTheme với font thương hiệu"]
-    TT --&gt; CT["(4) Component themes"]
-    CT --&gt; EX["(5) ThemeExtension: trạng thái, spacing"]
-    EX --&gt; APP["(6) MaterialApp: light, dark, high contrast"]
-    APP --&gt; W["(7) Widget đọc qua context.colors, context.spacing"]
+    C["(1) AppColors: ColorScheme sáng và tối"] --&gt; TT["(2) TextTheme dùng chung"]
+    TT --&gt; CT["(3) inputDecorationTheme"]
+    CT --&gt; EX["(4) ThemeExtension: TagChipTheme"]
+    EX --&gt; APP["(5) MaterialApp.router: light, dark, system"]
+    D["(6) Dimens.of: mobile hoặc desktop"] --&gt; W
+    APP --&gt; W["(7) Widget đọc Theme.of và Dimens.of"]
 </div>
 
 <p><strong>Code:</strong></p>
 
-<pre data-lang="dart"><code>// lib/design_system/brand.dart
+<pre data-lang="dart"><code>// lib/ui/core/themes/theme.dart
 import 'package:material_ui/material_ui.dart';
 
-abstract final class Brand { // (1) token gốc duy nhất
-  static const Color seed = Color(0xFF00897B);
-  static const String fontFamily = 'BeVietnamPro'; // khai báo trong pubspec, xem 3.2.2
-}</code></pre>
-
-<pre data-lang="dart"><code>// lib/design_system/app_spacing.dart
-import 'dart:ui' show lerpDouble;
-
-import 'package:material_ui/material_ui.dart';
-
-@immutable
-class AppSpacing extends ThemeExtension&lt;AppSpacing&gt; {
-  const AppSpacing({
-    required this.xs,
-    required this.sm,
-    required this.md,
-    required this.lg,
-    required this.xl,
-  });
-
-  final double xs;
-  final double sm;
-  final double md;
-  final double lg;
-  final double xl;
-
-  static const AppSpacing regular = AppSpacing(xs: 4, sm: 8, md: 16, lg: 24, xl: 32);
-
-  @override
-  AppSpacing copyWith({double? xs, double? sm, double? md, double? lg, double? xl}) {
-    return AppSpacing(
-      xs: xs ?? this.xs,
-      sm: sm ?? this.sm,
-      md: md ?? this.md,
-      lg: lg ?? this.lg,
-      xl: xl ?? this.xl,
-    );
-  }
-
-  @override
-  AppSpacing lerp(AppSpacing? other, double t) {
-    if (other == null) return this;
-    return AppSpacing(
-      xs: lerpDouble(xs, other.xs, t)!,
-      sm: lerpDouble(sm, other.sm, t)!,
-      md: lerpDouble(md, other.md, t)!,
-      lg: lerpDouble(lg, other.lg, t)!,
-      xl: lerpDouble(xl, other.xl, t)!,
-    );
-  }
-}</code></pre>
-
-<pre data-lang="dart"><code>// lib/design_system/app_theme.dart
-import 'package:material_ui/material_ui.dart';
-
-import 'app_spacing.dart';
-import 'brand.dart';
-import 'component_themes.dart';
-import 'order_status_colors.dart';
+import '../ui/tag_chip.dart';
+import 'colors.dart';
 
 abstract final class AppTheme {
-  // (6) static final: mỗi ThemeData được tính đúng một lần, lần đầu được đọc
-  static final ThemeData light = _build(Brightness.light);
-  static final ThemeData dark = _build(Brightness.dark);
-  static final ThemeData highContrastLight = _build(Brightness.light, contrastLevel: 1.0);
-  static final ThemeData highContrastDark = _build(Brightness.dark, contrastLevel: 1.0);
+  static const _textTheme = TextTheme( // (2) rút gọn, đủ bản ở mục 3
+    headlineLarge: TextStyle(fontSize: 32, fontWeight: FontWeight.w500),
+    headlineSmall: TextStyle(fontSize: 18, fontWeight: FontWeight.w400),
+    bodyLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w400),
+    bodySmall: TextStyle(fontSize: 14, fontWeight: FontWeight.w400, color: AppColors.grey3),
+  );
 
-  static ThemeData _build(Brightness brightness, {double contrastLevel = 0.0}) {
-    final ColorScheme colorScheme = ColorScheme.fromSeed( // (2)
-      seedColor: Brand.seed,
-      brightness: brightness,
-      dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
-      contrastLevel: contrastLevel,
-    );
+  static const _inputDecorationTheme = InputDecorationThemeData( // (3)
+    hintStyle: TextStyle(
+      color: AppColors.grey3, // grey3 đọc được trên cả nền sáng và tối
+      fontSize: 18.0,
+      fontWeight: FontWeight.w400,
+    ),
+  );
 
-    final ThemeData base = ThemeData(
-      colorScheme: colorScheme,
-      fontFamily: Brand.fontFamily, // (3)
-      extensions: &lt;ThemeExtension&lt;dynamic&gt;&gt;[ // (5)
-        brightness == Brightness.dark ? OrderStatusColors.dark : OrderStatusColors.light,
-        AppSpacing.regular,
-      ],
-    );
+  static ThemeData lightTheme = ThemeData( // (5)
+    brightness: Brightness.light,
+    colorScheme: AppColors.lightColorScheme, // (1)
+    textTheme: _textTheme,
+    inputDecorationTheme: _inputDecorationTheme,
+    extensions: const [ // (4)
+      TagChipTheme(chipColor: AppColors.whiteTransparent, onChipColor: Colors.white),
+    ],
+  );
 
-    return withComponentThemes(base).copyWith( // (4) nút, ô nhập từ mục 5
-      cardTheme: CardThemeData(
-        elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: colorScheme.outlineVariant),
-        ),
-      ),
-    );
-  }
+  static ThemeData darkTheme = ThemeData( // (5)
+    brightness: Brightness.dark,
+    colorScheme: AppColors.darkColorScheme, // (1)
+    textTheme: _textTheme,
+    inputDecorationTheme: _inputDecorationTheme,
+    extensions: const [ // (4)
+      TagChipTheme(chipColor: AppColors.blackTransparent, onChipColor: Colors.white),
+    ],
+  );
 }</code></pre>
 
-<pre data-lang="dart"><code>// lib/design_system/theme_context.dart
+<pre data-lang="dart"><code>// lib/ui/core/themes/dimens.dart (rút gọn)
 import 'package:material_ui/material_ui.dart';
 
-import 'app_spacing.dart';
-import 'order_status_colors.dart';
+abstract final class Dimens {
+  const Dimens();
 
-/// (7) Một điểm truy cập ngắn gọn; vẫn đi qua Theme.of nên vẫn đăng ký phụ thuộc.
-extension AppThemeContext on BuildContext {
-  ThemeData get theme =&gt; Theme.of(this);
-  ColorScheme get colors =&gt; Theme.of(this).colorScheme;
-  TextTheme get textStyles =&gt; Theme.of(this).textTheme;
-  AppSpacing get spacing =&gt; Theme.of(this).extension&lt;AppSpacing&gt;()!;
-  OrderStatusColors get statusColors =&gt; Theme.of(this).extension&lt;OrderStatusColors&gt;()!;
+  static const paddingHorizontal = 20.0; // khoảng cách chung giữa các phần tử
+  static const paddingVertical = 24.0;
+
+  double get paddingScreenHorizontal; // lề hai bên màn hình, khác nhau theo bộ
+  double get paddingScreenVertical;
+
+  EdgeInsets get edgeInsetsScreenHorizontal =&gt;
+      EdgeInsets.symmetric(horizontal: paddingScreenHorizontal);
+
+  static const Dimens desktop = _DimensDesktop(); // lề 100 / 64
+  static const Dimens mobile = _DimensMobile(); // lề 20 / 24
+
+  // (6) chọn theo chiều rộng màn hình, không theo theme
+  factory Dimens.of(BuildContext context) =&gt;
+      switch (MediaQuery.sizeOf(context).width) {
+        &gt; 600 &amp;&amp; &lt; 840 =&gt; desktop,
+        _ =&gt; mobile,
+      };
 }</code></pre>
 
-<pre data-lang="dart"><code>// lib/orders/order_tile.dart
-import 'package:material_ui/material_ui.dart';
+<pre data-lang="dart"><code>// lib/ui/booking/widgets/booking_header.dart (rút gọn phần tiêu đề)
+class _Headline extends StatelessWidget {
+  const _Headline({required this.booking});
 
-import '../design_system/order_status_colors.dart';
-import '../design_system/theme_context.dart';
-import 'order_status_chip.dart';
-
-class OrderTile extends StatelessWidget {
-  const OrderTile({
-    super.key,
-    required this.orderCode,
-    required this.totalText,
-    required this.status,
-    required this.statusLabel,
-  });
-
-  final String orderCode;
-  final String totalText;
-  final OrderStatus status;
-  final String statusLabel;
+  final Booking booking;
 
   @override
   Widget build(BuildContext context) {
-    final spacing = context.spacing; // (7)
-    return Card(
-      child: Padding(
-        padding: EdgeInsets.all(spacing.md),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Đơn $orderCode', style: context.textStyles.titleMedium),
-                  SizedBox(height: spacing.xs),
-                  Text(
-                    totalText,
-                    style: context.textStyles.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
-                  ),
-                ],
-              ),
-            ),
-            OrderStatusChip(status: status, label: statusLabel),
-          ],
-        ),
+    final TextTheme text = Theme.of(context).textTheme; // (7)
+    return Padding(
+      padding: Dimens.of(context).edgeInsetsScreenHorizontal, // (7)
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(booking.destination.name, style: text.headlineLarge), // (7) cỡ 32 từ AppTheme
+          Text(
+            dateFormatStartEnd(DateTimeRange(start: booking.startDate, end: booking.endDate)),
+            style: text.headlineSmall,
+          ),
+        ],
       ),
     );
   }
 }</code></pre>
 
-<pre data-lang="dart"><code>// lib/app.dart (phần MaterialApp)
-MaterialApp(
-  theme: AppTheme.light, // (6)
-  darkTheme: AppTheme.dark,
-  highContrastTheme: AppTheme.highContrastLight,
-  highContrastDarkTheme: AppTheme.highContrastDark,
-  themeMode: _themeMode, // giữ ở state như mục 7
-  home: const OrderHistoryScreen(),
-);</code></pre>
+<p>Chuyển thể từ <code>compass_app/app/lib/ui/core/themes/theme.dart</code>, <code>dimens.dart</code> và <code>compass_app/app/lib/ui/booking/widgets/booking_header.dart</code>. Sample viết <code>const InputDecorationTheme(...)</code>; <code>ThemeData</code> vẫn nhận kiểu này (tham số có kiểu <code>Object?</code>) nhưng lưu thành <code>InputDecorationThemeData</code>, nên code mới nên dùng thẳng <code>InputDecorationThemeData</code> như mục 5. Lớp con <code>_DimensMobile</code>, <code>_DimensDesktop</code> chỉ khai báo con số (lề ngang, lề dọc, cỡ ảnh đại diện) nên lược bỏ; sample còn có getter <code>edgeInsetsScreenSymmetric</code>, và <code>_Headline</code> gốc dùng getter này.</p>
 
-<p><strong>Kết quả:</strong> màn lịch sử đơn hàng hiện các thẻ viền mảnh, tiêu đề Be Vietnam Pro, khoảng cách 16, nhãn trạng thái đúng màu; chuyển tối thì mọi thứ, kể cả nhãn, chuyển mượt cùng nhau. Bật Increase Contrast trong cài đặt trợ năng (iOS 13+, Android API 34+), app chọn theme <code>contrastLevel: 1.0</code>. Đổi màu thương hiệu chỉ cần sửa <code>Brand.seed</code>. Luật code review: trong <code>lib/</code> ngoài <code>design_system/</code> không có <code>Color(0x</code> hay số pixel khoảng cách viết tay. Nếu thang khoảng cách không bao giờ đổi theo theme, một class hằng (<code>abstract final class Spacing { static const md = 16.0; }</code>) đơn giản hơn <code>ThemeExtension</code>.</p>
+<p><strong>Kết quả:</strong> màn chủ và màn chuyến đi theo đúng đen trắng của bản Figma; bật dark mode thì nền chuyển <code>#101010</code>, chữ trắng, chip nhãn chuyển nền đen mờ, tất cả chuyển mượt cùng nhau. Đổi thiết kế chỉ phải sửa trong <code>ui/core/themes/</code>; luật code review: ngoài thư mục này không có <code>Color(0x</code> hay số pixel khoảng cách viết tay. <code>compass_app</code> gọi thẳng <code>Theme.of(context)</code>; nhiều design system thêm extension trên <code>BuildContext</code> (<code>context.colors</code>, <code>context.tagChipTheme</code>) làm điểm truy cập ngắn, getter bên trong vẫn gọi <code>Theme.of</code> nên vẫn đăng ký phụ thuộc. Ba đánh đổi đáng chú ý của cách sample làm:</p>
+
+<ul>
+  <li><strong><code>ColorScheme</code> viết tay</strong> giữ đúng từng màu thiết kế, nhưng vai trò không khai báo (<code>surfaceContainer*</code>, <code>outlineVariant</code>, <code>primaryContainer</code>…) lấy bằng <code>surface</code>, <code>onSurface</code>, <code>primary</code>, nên component M3 dùng các vai trò đó (<code>Card</code>, <code>NavigationBar</code>, ô nhập <code>filled</code>) gần như cùng màu nền. Cần nhiều tầng nền thì khai báo thêm vai trò, hoặc sinh bằng <code>fromSeed</code> rồi ghi đè <code>primary</code>, <code>surface</code> (mục 2).</li>
+  <li><strong>Khoảng cách là class thường chọn theo <code>MediaQuery</code></strong>, không phải <code>ThemeExtension</code>, vì nó đổi theo kích thước màn hình chứ không theo sáng tối hay brand; <code>ThemeExtension</code> chỉ đáng khi token đổi theo theme. Lưu ý điều kiện của sample chỉ chọn <code>desktop</code> khi chiều rộng trong khoảng 600 đến 840, màn rộng hơn lại dùng <code>mobile</code>; muốn mọi màn rộng hơn 600 dùng <code>desktop</code> thì viết <code>&gt; 600 =&gt; desktop</code>. Breakpoint học ở <a href="../widgets/responsive_adaptive_layout.md" target="_blank" rel="noopener">3.1.3 Responsive and Adaptive Layout</a>.</li>
+  <li><strong>Không có theme tương phản cao.</strong> Muốn hỗ trợ Increase Contrast (iOS 13+, Android API 34+) thì thêm <code>highContrastTheme</code>, <code>highContrastDarkTheme</code>; với scheme từ seed chỉ cần <code>contrastLevel: 1.0</code>, với scheme viết tay phải tự chọn bộ màu.</li>
+</ul>
 
 <h3>Các bài toán thường gặp khác</h3>
 
 <ul>
-  <li><strong>White-label nhiều brand.</strong> Đổi <code>Brand</code> thành <code>BrandConfig</code> (seed, font, <code>OrderStatusColors</code> riêng) và <code>AppTheme.forBrand(config, brightness)</code>; brand do flavor quyết định (12.1.1 Flavors and Environments, chưa có bài). Widget không đổi vì chỉ đọc vai trò.</li>
-  <li><strong>Dynamic color có fallback.</strong> Bọc <code>MaterialApp</code> bằng <code>DynamicColorBuilder</code>: có scheme động (Android 12+) thì dùng <code>lightDynamic.harmonized()</code>, không thì scheme từ seed. Màu trạng thái nên <code>harmonizeWith(colorScheme.primary)</code> để không lạc tông mà vẫn giữ nghĩa.</li>
+  <li><strong>White-label nhiều brand.</strong> Đổi <code>AppColors</code> thành một <code>BrandConfig</code> (hai <code>ColorScheme</code> hoặc seed, font, <code>TagChipTheme</code> riêng) và <code>AppTheme.forBrand(config, brightness)</code>; brand do flavor quyết định (<code>compass_app</code> đã tách entrypoint <code>main_development.dart</code>, <code>main_staging.dart</code> cho môi trường; flavor học ở 12.1.1 Flavors and Environments, chưa có bài). Widget không đổi vì chỉ đọc vai trò.</li>
+  <li><strong>Dynamic color có fallback.</strong> Bọc <code>MaterialApp</code> bằng <code>DynamicColorBuilder</code>: có scheme động (Android 12+) thì dùng <code>lightDynamic.harmonized()</code>, không thì scheme từ seed. Màu riêng trong <code>ThemeExtension</code> (màu biểu đồ, màu trạng thái) nên <code>harmonizeWith(colorScheme.primary)</code> để không lạc tông mà vẫn giữ nghĩa.</li>
   <li><strong>App lớn chuyển sang material_ui.</strong> Chạy <code>dart fix</code> (mục 11) trong PR riêng, không trộn thay đổi giao diện; liệt kê dependency còn import <code>package:flutter/material.dart</code>, dùng bridge cho package chỉ đọc theme lúc chạy, thay hoặc chờ package có API công khai nhận <code>ThemeData</code>.</li>
 </ul>
 
@@ -16017,14 +16691,14 @@ MaterialApp(
 
 <ul>
   <li>Giá trị thị giác lặp lại ở hai nơi trở lên, hoặc đổi theo sáng tối, brand, tương phản.</li>
-  <li>Token nghiệp vụ không có vai trò Material tương ứng (trạng thái đơn hàng, màu biểu đồ): <code>ThemeExtension</code>.</li>
+  <li>Token riêng của thiết kế không có vai trò Material tương ứng (nền chip nhãn trên ảnh, màu trạng thái, màu biểu đồ): <code>ThemeExtension</code>.</li>
   <li>Style mặc định của component: component theme thay cho widget bọc.</li>
 </ul>
 
 <p><strong>Không nên:</strong></p>
 
 <ul>
-  <li>Đưa dữ liệu hay state nghiệp vụ (người dùng hiện tại, giỏ hàng, cờ tính năng) vào <code>ThemeExtension</code>; đó là việc của state management (4.2.x, chưa có bài).</li>
+  <li>Đưa dữ liệu hay state nghiệp vụ (người dùng hiện tại, danh sách chuyến đi, cờ tính năng) vào <code>ThemeExtension</code>; đó là việc của state management (4.2.x, chưa có bài).</li>
   <li>Tạo token cho giá trị chỉ một widget dùng: để nó là hằng cục bộ.</li>
   <li>Bọc <code>Theme</code> quanh một nút đơn lẻ để đổi một màu: dùng tham số <code>style:</code> của chính nút đó.</li>
   <li>Tạo <code>ThemeData</code> hay gọi <code>ColorScheme.fromSeed</code> trong <code>build</code> của widget build thường xuyên.</li>
@@ -16037,10 +16711,10 @@ MaterialApp(
 <p><strong>1. Hardcode màu và chữ thay vì đọc vai trò.</strong></p>
 
 <pre data-lang="dart"><code>// Sai: tối thì chữ đen trên nền tối
-Text('Tổng cộng', style: TextStyle(color: Colors.black87, fontSize: 16));
+Text(activity.name, style: TextStyle(color: Colors.black87, fontSize: 16));
 
-// Đúng: vai trò và kiểu chữ từ theme
-Text('Tổng cộng', style: Theme.of(context).textTheme.bodyLarge);</code></pre>
+// Đúng: vai trò và kiểu chữ từ theme (ActivityEntry của compass_app)
+Text(activity.name, style: Theme.of(context).textTheme.bodyMedium);</code></pre>
 
 <p>Phát hiện sớm: tìm <code>Colors.</code> và <code>Color(0x</code> ngoài thư mục design system khi review, hoặc golden test cả hai chế độ (11.1.2 Widget Testing and Golden Tests, chưa có bài).</p>
 
@@ -16057,18 +16731,20 @@ Widget build(BuildContext context) {
   );
 }</code></pre>
 
-<p>Sửa: đọc theme trong widget con (<code>home: const HomeScreen()</code>) hoặc bọc <code>Builder</code>, cùng loại lỗi với banner ở mục 8.</p>
+<p>Sửa: đọc theme trong widget con (<code>home: const HomeScreen()</code>) hoặc bọc <code>Builder</code>, cùng loại lỗi với khung xem trước ở mục 8.</p>
 
 <p><strong>4. <code>copyWith(extensions: ...)</code> làm mất extension khác.</strong></p>
 
-<pre data-lang="dart"><code>// Sai: OrderStatusColors biến mất trong nhánh này
-Theme.of(context).copyWith(extensions: [AppSpacing.regular.copyWith(md: 12)]);</code></pre>
+<pre data-lang="dart"><code>// Sai: chỉ muốn đổi TagChipTheme cho nhánh này, nhưng mọi extension khác của app biến mất
+Theme.of(context).copyWith(extensions: const [
+  TagChipTheme(chipColor: AppColors.blackTransparent, onChipColor: Colors.white),
+]);</code></pre>
 
-<p><code>copyWith</code> <strong>thay cả map</strong> extension, không merge, nên <code>extension&lt;OrderStatusColors&gt;()!</code> ném lỗi trong nhánh đó. Sửa: truyền đủ, ví dụ <code>extensions: [...Theme.of(context).extensions.values, AppSpacing.regular.copyWith(md: 12)]</code> (map khoá theo kiểu nên phần tử cùng kiểu đứng sau thay phần tử trước).</p>
+<p><code>copyWith</code> <strong>thay cả map</strong> extension, không merge, nên extension khác mà app đăng ký (ví dụ một <code>ChartColors</code> tự thêm) trả <code>null</code> trong nhánh đó, và <code>extension&lt;ChartColors&gt;()!</code> ném lỗi. Sửa: truyền đủ, ví dụ <code>extensions: [...Theme.of(context).extensions.values, const TagChipTheme(chipColor: AppColors.blackTransparent, onChipColor: Colors.white)]</code> (map khoá theo kiểu nên phần tử cùng kiểu đứng sau thay phần tử trước).</p>
 
-<p><strong>5. Quên đăng ký extension ở <code>darkTheme</code>, hoặc <code>lerp</code> trả <code>this</code>.</strong> Thiếu ở <code>darkTheme</code> thì crash khi chuyển tối. <code>lerp</code> qua loa (<code>return this;</code>) làm token riêng "nhảy" ở cuối chuyển cảnh trong khi màu Material chuyển mượt. Viết <code>lerp</code> thật bằng <code>Color.lerp</code>, <code>lerpDouble</code>.</p>
+<p><strong>5. Quên đăng ký extension ở <code>darkTheme</code>, hoặc <code>lerp</code> trả <code>this</code>.</strong> Thiếu ở <code>darkTheme</code> thì code đọc bằng <code>!</code> crash khi chuyển tối, còn code đọc bằng <code>?.</code> kèm màu dự phòng (như <code>TagChip</code> ở mục 6) âm thầm ra màu dự phòng. <code>lerp</code> qua loa (<code>return this;</code>) làm token riêng "nhảy" ở cuối chuyển cảnh trong khi màu Material chuyển mượt. Viết <code>lerp</code> thật bằng <code>Color.lerp</code>, <code>lerpDouble</code>.</p>
 
-<p><strong>6. Dùng API deprecated vì copy code cũ.</strong> <code>colorScheme.background</code>, <code>surfaceVariant</code> (từ 3.22), <code>color.withOpacity(0.5)</code> (thay bằng <code>withValues(alpha: 0.5)</code> từ 3.27), <code>ThemeData.dialogBackgroundColor</code> (3.29), <code>indicatorColor</code> (3.32); <code>ThemeData(primarySwatch: …)</code> không ảnh hưởng component M3. Bật <code>flutter analyze</code> trong CI để cảnh báo không tích tụ.</p>
+<p><strong>6. Dùng API deprecated vì copy code cũ.</strong> <code>colorScheme.background</code>, <code>surfaceVariant</code> (từ 3.22), <code>color.withOpacity(0.5)</code> (thay bằng <code>withValues(alpha: 0.5)</code> từ 3.27), <code>ThemeData.dialogBackgroundColor</code> (3.29), <code>indicatorColor</code> (3.32); <code>ThemeData(primarySwatch: …)</code> không ảnh hưởng component M3: khi <code>useMaterial3</code> bật và không có <code>colorScheme</code>, <code>ThemeData</code> lấy bảng M3 mặc định màu tím (sample <code>platform_design</code> vẫn còn <code>primarySwatch: Colors.green</code> với comment "green theme", nhưng widget Material đọc <code>colorScheme</code> của nó thực ra mang màu tím mặc định). Bật <code>flutter analyze</code> trong CI để cảnh báo không tích tụ.</p>
 
 <p><strong>7. Trộn import cũ và mới.</strong></p>
 
@@ -16128,13 +16804,14 @@ can't be assigned to the parameter type 'ColorScheme (where ColorScheme is defin
   <li>Vì sao widget không gọi <code>Theme.of</code> thì không build lại khi đổi dark mode, còn <code>FilledButton</code> không truyền <code>style</code> vẫn build lại?</li>
   <li>Một <code>FilledButtonTheme</code> cục bộ chỉ đặt <code>minimumSize</code> làm mất bo góc cấp app. Vì sao, và sửa bằng gì?</li>
   <li>Cùng seed <code>#FF6D00</code>, vì sao <code>tonalSpot</code> cho nút cam nâu còn <code>fidelity</code> cho cam rực? Khi nào nên ghi đè thẳng <code>primary</code>?</li>
-  <li>Điều gì xảy ra với nhãn trạng thái nếu <code>OrderStatusColors.lerp</code> trả <code>this</code>?</li>
+  <li>Điều gì xảy ra với chip nhãn khi đổi dark mode nếu <code>TagChipTheme.lerp</code> trả <code>this</code>? Và vì sao <code>TagChip</code> của <code>compass_app</code> dùng <code>?.</code> kèm màu dự phòng thay vì <code>!</code>?</li>
   <li>App của bạn đang ở Flutter nào, và còn package nào import <code>package:flutter/material.dart</code>?</li>
 </ul>
 
 <h2>Tham khảo</h2>
 
 <ul>
+  <li>Sample chính thức (flutter/samples, nhánh <code>main</code>): <code>material_3_demo</code> (<a href="https://github.com/flutter/samples/blob/main/material_3_demo/lib/main.dart" target="_blank" rel="noopener">main.dart</a>, <a href="https://github.com/flutter/samples/blob/main/material_3_demo/lib/src/constants.dart" target="_blank" rel="noopener">constants.dart</a>, <a href="https://github.com/flutter/samples/blob/main/material_3_demo/lib/src/scheme.dart" target="_blank" rel="noopener">scheme.dart</a>, <a href="https://github.com/flutter/samples/blob/main/material_3_demo/lib/src/color_palettes_screen.dart" target="_blank" rel="noopener">color_palettes_screen.dart</a>); <code>dynamic_theme</code> (<a href="https://github.com/flutter/samples/blob/main/dynamic_theme/lib/main.dart" target="_blank" rel="noopener">main.dart</a>); <code>compass_app</code> (<a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/core/themes/colors.dart" target="_blank" rel="noopener">themes/colors.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/core/themes/theme.dart" target="_blank" rel="noopener">themes/theme.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/core/themes/dimens.dart" target="_blank" rel="noopener">themes/dimens.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/core/ui/tag_chip.dart" target="_blank" rel="noopener">ui/tag_chip.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/main.dart" target="_blank" rel="noopener">main.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/home/widgets/home_screen.dart" target="_blank" rel="noopener">home_screen.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/booking/widgets/booking_header.dart" target="_blank" rel="noopener">booking_header.dart</a>); <code>cupertino_gallery</code> (<a href="https://github.com/flutter/samples/blob/main/cupertino_gallery/lib/main.dart" target="_blank" rel="noopener">main.dart</a>, <a href="https://github.com/flutter/samples/blob/main/cupertino_gallery/lib/settings_page.dart" target="_blank" rel="noopener">settings_page.dart</a>); <code>platform_design</code> (<a href="https://github.com/flutter/samples/blob/main/platform_design/lib/main.dart" target="_blank" rel="noopener">main.dart</a>, <a href="https://github.com/flutter/samples/blob/main/platform_design/lib/widgets.dart" target="_blank" rel="noopener">widgets.dart</a>).</li>
   <li><a href="https://docs.flutter.dev/cookbook/design/themes" target="_blank" rel="noopener">Use themes to share colors and font styles</a>: theme cấp app, override bằng <code>Theme</code> và <code>copyWith</code>, thứ tự ưu tiên style.</li>
   <li>API: <a href="https://api.flutter.dev/flutter/material/ThemeData-class.html" target="_blank" rel="noopener">ThemeData</a>, <a href="https://api.flutter.dev/flutter/material/Theme/of.html" target="_blank" rel="noopener">Theme.of</a>, <a href="https://api.flutter.dev/flutter/material/ColorScheme/ColorScheme.fromSeed.html" target="_blank" rel="noopener">ColorScheme.fromSeed</a>, <a href="https://api.flutter.dev/flutter/material/DynamicSchemeVariant.html" target="_blank" rel="noopener">DynamicSchemeVariant</a>, <a href="https://api.flutter.dev/flutter/material/ThemeExtension-class.html" target="_blank" rel="noopener">ThemeExtension</a>, <a href="https://api.flutter.dev/flutter/material/TextTheme-class.html" target="_blank" rel="noopener">TextTheme</a>, <a href="https://api.flutter.dev/flutter/material/MaterialApp/themeMode.html" target="_blank" rel="noopener">MaterialApp.themeMode</a>, <a href="https://api.flutter.dev/flutter/cupertino/CupertinoThemeData-class.html" target="_blank" rel="noopener">CupertinoThemeData</a>, <a href="https://api.flutter.dev/flutter/cupertino/CupertinoDynamicColor-class.html" target="_blank" rel="noopener">CupertinoDynamicColor</a>.</li>
   <li>Source framework (Flutter 3.50.0; <code>material_ui</code> 1.0.0 là bản sao của code này, các bản sau có thể khác): <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/material/theme.dart" target="_blank" rel="noopener">material/theme.dart</a> (<code>Theme.of</code>, <code>_InheritedTheme</code>), <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/material/theme_data.dart" target="_blank" rel="noopener">material/theme_data.dart</a> (<code>ThemeExtension</code>, <code>localize</code>, <code>lerp</code>), <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/material/app.dart" target="_blank" rel="noopener">material/app.dart</a> (<code>_themeBuilder</code>, <code>AnimatedTheme</code>), <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/material/button_style_button.dart" target="_blank" rel="noopener">material/button_style_button.dart</a> (thứ tự tìm style), <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/material/typography.dart" target="_blank" rel="noopener">material/typography.dart</a>.</li>
@@ -16151,7 +16828,7 @@ can't be assigned to the parameter type 'ColorScheme (where ColorScheme is defin
     summary: 'Asset là file tĩnh được đóng gói cùng app, khai báo trong pubspec.yaml và đọc theo key qua AssetBundle; font là asset được engine đăng ký theo family, còn ảnh (từ asset, mạng, file hay bộ nhớ) đi qua ImageProvider để được tìm key, tra ImageCache, giải mã thành bitmap rồi phát qua ImageStream. Bitmap đã giải mã tốn chiều rộng × chiều cao × 4 byte bất kể file nén nhỏ cỡ nào, nên kích thước giải mã phải được giới hạn theo ô hiển thị.',
     status: 'published',
     difficulty: 'intermediate',
-    estimatedReadingTime: '25 phút',
+    estimatedReadingTime: '28 phút',
     depth: 'deep-dive',
     tags: ['flutter', 'session-03', 'assets', 'fonts', 'images', 'image-cache', 'memory'],
     domain: 'Flutter Development',
@@ -16165,13 +16842,13 @@ can't be assigned to the parameter type 'ColorScheme (where ColorScheme is defin
       'Tối ưu được bộ nhớ giải mã ảnh bằng cacheWidth, cacheHeight hoặc ResizeImage theo kích thước ô hiển thị và devicePixelRatio.',
       'Xử lý được trạng thái tải, lỗi và tải trước của ảnh bằng loadingBuilder, frameBuilder, errorBuilder và precacheImage, và biết khi nào cần flutter_svg hoặc cached_network_image.'
     ],
-    knowledgeGap: 'Không hiểu bộ nhớ giải mã khiến lập trình viên hiển thị ảnh gốc 4000×3000 trong ô 180 dp: mỗi ảnh tốn khoảng 46 MiB RAM, lưới sản phẩm cuộn giật rồi app bị hệ điều hành kill trên máy RAM thấp mà Dart heap trong DevTools vẫn trông bình thường. Không hiểu cache key khiến ảnh đại diện vừa đổi vẫn hiện ảnh cũ, hoặc precacheImage không có tác dụng vì widget hiển thị dùng key khác.',
-    updatedAt: '2026-11-17',
-    readTime: '25 phút',
+    knowledgeGap: 'Không hiểu bộ nhớ giải mã khiến lập trình viên hiển thị ảnh gốc 4000×3000 trong ô 180 dp: mỗi ảnh tốn khoảng 46 MiB RAM, lưới ảnh cuộn giật rồi app bị hệ điều hành kill trên máy RAM thấp mà Dart heap trong DevTools vẫn trông bình thường. Không hiểu cache key khiến ảnh đại diện vừa đổi vẫn hiện ảnh cũ, hoặc precacheImage không có tác dụng vì widget hiển thị dùng key khác.',
+    updatedAt: '2026-11-21',
+    readTime: '28 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
 
-<p>Mọi app đều có tài nguyên không phải code (logo, icon, font thương hiệu, JSON dữ liệu tĩnh) và ảnh đến lúc chạy (ảnh sản phẩm từ CDN, ảnh người dùng chụp, byte từ API). Framework phải trả lời bốn câu hỏi:</p>
+<p>Mọi app đều có tài nguyên không phải code (logo, icon, font thương hiệu, JSON dữ liệu tĩnh) và ảnh đến lúc chạy (ảnh từ CDN hay API ảnh như Unsplash, ảnh người dùng chụp, byte từ API). Framework phải trả lời bốn câu hỏi:</p>
 
 <ul>
   <li><strong>Đóng gói thế nào?</strong> File nào vào app, tra bằng tên gì, theo cùng một cách trên Android, iOS, web, desktop.</li>
@@ -16182,8 +16859,8 @@ can't be assigned to the parameter type 'ColorScheme (where ColorScheme is defin
 
 <p>Một dòng code vô hại là nguyên nhân phổ biến của danh sách giật và app bị kill trên máy yếu:</p>
 
-<pre data-lang="dart"><code>// Ô sản phẩm rộng khoảng 180 dp, nhưng ảnh gốc trên CDN là 4000×3000
-Image.network(product.imageUrl, width: 180, height: 180, fit: BoxFit.cover)</code></pre>
+<pre data-lang="dart"><code>// Ô thumbnail rộng khoảng 180 dp, nhưng urls.full của Unsplash là ảnh gốc 4000×3000
+Image.network(photo.urls.full, width: 180, height: 180, fit: BoxFit.cover)</code></pre>
 
 <p><code>width: 180</code> chỉ quyết định kích thước <strong>vẽ</strong>. Ảnh vẫn được giải mã đủ 4000×3000 pixel, khoảng 46 MiB cho <strong>một</strong> ô.</p>
 
@@ -16220,21 +16897,37 @@ Image.network(product.imageUrl, width: 180, height: 180, fit: BoxFit.cover)</cod
 
 <p>Một asset cũng có thể khai báo dạng map với <code>path</code> và điều kiện: <code>flavors</code> (chỉ đóng gói cho flavor đó, từ Flutter 3.19; flavor ở 12.1.1 Flavors and Environments (chưa có bài)), <code>platforms</code> (chỉ đóng gói cho một số nền tảng, từ 3.41), <code>transformers</code> (chạy một Dart package biến đổi file lúc build, từ 3.22, ví dụ ở mục 10).</p>
 
-<h4>Ví dụ: tài nguyên của một app thương mại điện tử</h4>
+<h4>Ví dụ: tài nguyên của app lên lịch trình du lịch</h4>
 
-<p><strong>Bài toán:</strong> app cần logo, ảnh minh hoạ màn trống, dữ liệu tỉnh/thành dạng JSON và một banner chỉ dùng cho bản staging. Đây là cấu hình, không có luồng chạy.</p>
+<p><strong>Bài toán:</strong> app lên lịch trình du lịch <code>compass_app</code> đóng gói sẵn dữ liệu điểm đến và hoạt động dạng JSON, logo SVG và ảnh đại diện mẫu; ảnh điểm đến thì tải từ mạng. Khi app lớn lên, ảnh minh hoạ được gom vào thư mục, và bản staging cần thêm một nhãn "STAGING" không được lọt vào bản production. Đây là cấu hình, không có luồng chạy.</p>
 
 <pre data-lang="yaml"><code># pubspec.yaml
 flutter:
+  uses-material-design: true
   assets:
-    - assets/images/                 # chỉ file nằm trực tiếp trong images/
-    - assets/images/empty_states/    # thư mục con phải khai báo riêng
-    - assets/data/provinces.json
-    - path: assets/banners/staging_banner.png
+    # Bốn dòng đầu giống compass_app: khai báo từng file
+    - assets/activities.json
+    - assets/destinations.json
+    - assets/logo.svg
+    - assets/user.jpg
+    # Phần mở rộng để minh hoạ các cách khai báo khác
+    - assets/illustrations/              # chỉ file nằm trực tiếp trong illustrations/
+    - assets/illustrations/empty_states/ # thư mục con phải khai báo riêng
+    - path: assets/badges/staging_badge.png
       flavors:
         - staging</code></pre>
 
-<p><strong>Kết quả:</strong> <code>Image.asset('assets/images/logo.png')</code> chạy được; file trong <code>assets/images/promo/</code> mà quên khai báo <code>promo/</code> sẽ ném <code>Unable to load asset</code> lúc chạy, không phải lúc build.</p>
+<p>Sample gom các key vào một lớp hằng để không gõ sai chuỗi ở nhiều nơi:</p>
+
+<pre data-lang="dart"><code>// lib/config/assets.dart
+abstract final class Assets {
+  static const activities = 'assets/activities.json';
+  static const destinations = 'assets/destinations.json';
+}</code></pre>
+
+<p>Chuyển thể từ <code>compass_app/app/pubspec.yaml</code> và <code>compass_app/app/lib/config/assets.dart</code> (flutter/samples); phần thư mục và flavor là phần thêm để minh hoạ, sample không có.</p>
+
+<p><strong>Kết quả:</strong> <code>rootBundle.loadString(Assets.destinations)</code> chạy được; file trong <code>assets/illustrations/onboarding/</code> mà quên khai báo <code>onboarding/</code> sẽ ném <code>Unable to load asset</code> lúc chạy, không phải lúc build.</p>
 
 <h3>2. AssetBundle: đọc asset theo key</h3>
 
@@ -16271,78 +16964,88 @@ flutter:
 
 <p><code>loadString</code> chỉ đẩy phần <strong>giải mã UTF-8</strong> sang isolate khác; <code>jsonDecode</code> vẫn chạy trên UI isolate, nên JSON vài MB cần <code>Isolate.run</code> (<a href="../../session_01/async/isolates.md" target="_blank" rel="noopener">1.3.3 Isolates</a>).</p>
 
-<h4>Ví dụ: form địa chỉ đọc danh sách tỉnh/thành từ asset</h4>
+<h4>Ví dụ: màn hoạt động của một điểm đến đọc activities.json từ asset</h4>
 
-<p><strong>Bài toán:</strong> form địa chỉ cần danh sách tỉnh/thành, phường/xã đóng gói sẵn dạng JSON khoảng 2 MB để dùng offline; parse trên UI isolate làm màn hình đứng hình.</p>
+<p><strong>Bài toán:</strong> trong <code>compass_app</code>, file <code>assets/activities.json</code> nặng khoảng 2 MB (2.723 hoạt động của mọi điểm đến), đóng gói sẵn để chạy offline. <code>LocalDataService</code> của sample đọc bằng <code>rootBundle.loadString</code> rồi <code>jsonDecode</code> ngay trên UI isolate, sau đó repository lọc theo <code>destinationRef</code>. Với file cỡ này, việc parse có thể làm khựng frame trên máy yếu, và <code>rootBundle</code> dùng trực tiếp thì widget test không thay được dữ liệu.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
   <li><code>didChangeDependencies</code> lấy bundle bằng <code>DefaultAssetBundle.of(context)</code>, để test thay được bundle giả.</li>
   <li><code>loadString(..., cache: false)</code> đọc byte; vì lớn hơn 50 KB, UTF-8 được giải mã ở isolate phụ.</li>
-  <li>Chuỗi JSON được đưa vào <code>Isolate.run</code>, nơi <code>jsonDecode</code> và việc tạo <code>Province</code> chạy mà không chặn UI.</li>
+  <li>Chuỗi JSON được đưa vào <code>Isolate.run</code>, nơi <code>jsonDecode</code>, việc lọc theo điểm đến và tạo <code>Activity</code> chạy mà không chặn UI; chỉ khoảng 20 hoạt động của điểm đến đó được gửi về.</li>
   <li>Kết quả về UI isolate; kiểm tra <code>mounted</code> (màn hình có thể đã đóng) rồi <code>setState</code>.</li>
 </ol>
 
 <div class="mermaid">
 sequenceDiagram
-    participant W as AddressFormState
-    participant R as ProvinceRepository
+    participant W as ActivitiesListState
+    participant R as LocalDataService
     participant B as AssetBundle
     participant I as Isolate.run
     W-&gt;&gt;W: (1) DefaultAssetBundle.of(context)
-    W-&gt;&gt;R: load()
+    W-&gt;&gt;R: getActivities(destinationRef)
     R-&gt;&gt;B: (2) loadString(cache false)
     B--&gt;&gt;R: chuỗi JSON, UTF-8 giải mã ở isolate phụ
-    R-&gt;&gt;I: (3) jsonDecode và map sang Province
-    I--&gt;&gt;R: List Province
+    R-&gt;&gt;I: (3) jsonDecode, lọc và map sang Activity
+    I--&gt;&gt;R: List Activity của một điểm đến
     R--&gt;&gt;W: (4) kiểm tra mounted rồi setState
 </div>
 
-<pre data-lang="dart"><code>// lib/address/province_repository.dart
+<pre data-lang="dart"><code>// lib/data/services/local/local_data_service.dart
 import 'dart:convert';
 import 'dart:isolate';
 
 import 'package:flutter/services.dart';
 
-class Province {
-  const Province({required this.code, required this.name});
-  final String code;
+import '../../../config/assets.dart';
+
+/// Rút gọn từ model freezed Activity của sample, chỉ giữ field cần hiển thị.
+class Activity {
+  const Activity({required this.ref, required this.name, required this.destinationRef});
+  final String ref;
   final String name;
+  final String destinationRef;
 }
 
-class ProvinceRepository {
-  ProvinceRepository(this._bundle);
+class LocalDataService {
+  LocalDataService(this._bundle);
   final AssetBundle _bundle;
 
-  Future&lt;List&lt;Province&gt;&gt; load() async {
+  Future&lt;List&lt;Activity&gt;&gt; getActivities(String destinationRef) async {
     // (2) không giữ chuỗi 2 MB trong cache của bundle sau khi parse xong
-    final raw = await _bundle.loadString('assets/data/provinces.json', cache: false);
-    // (3) jsonDecode chạy ở isolate khác, UI isolate vẫn vẽ frame
+    final raw = await _bundle.loadString(Assets.activities, cache: false);
+    // (3) jsonDecode và lọc chạy ở isolate khác, UI isolate vẫn vẽ frame
     return Isolate.run(() {
-      final list = jsonDecode(raw) as List&lt;Object?&gt;;
+      final list = (jsonDecode(raw) as List&lt;Object?&gt;).cast&lt;Map&lt;String, Object?&gt;&gt;();
       return [
-        for (final item in list.cast&lt;Map&lt;String, Object?&gt;&gt;())
-          Province(code: item['code']! as String, name: item['name']! as String),
+        for (final item in list)
+          if (item['destinationRef'] == destinationRef)
+            Activity(
+              ref: item['ref']! as String,
+              name: item['name']! as String,
+              destinationRef: destinationRef,
+            ),
       ];
     });
   }
 }</code></pre>
 
-<pre data-lang="dart"><code>// lib/address/address_form.dart
+<pre data-lang="dart"><code>// lib/ui/activities/widgets/activities_list.dart
 import 'package:flutter/widgets.dart';
 
-import 'province_repository.dart';
+import '../../../data/services/local/local_data_service.dart';
 
-class AddressForm extends StatefulWidget {
-  const AddressForm({super.key});
+class ActivitiesList extends StatefulWidget {
+  const ActivitiesList({super.key, required this.destinationRef});
+  final String destinationRef; // ví dụ 'alaska'
 
   @override
-  State&lt;AddressForm&gt; createState() =&gt; _AddressFormState();
+  State&lt;ActivitiesList&gt; createState() =&gt; _ActivitiesListState();
 }
 
-class _AddressFormState extends State&lt;AddressForm&gt; {
-  List&lt;Province&gt;? _provinces;
+class _ActivitiesListState extends State&lt;ActivitiesList&gt; {
+  List&lt;Activity&gt;? _activities;
   bool _started = false;
 
   @override
@@ -16351,25 +17054,27 @@ class _AddressFormState extends State&lt;AddressForm&gt; {
     if (_started) return;
     _started = true;
     // (1) lấy bundle từ cây widget, không dùng rootBundle trực tiếp
-    final repository = ProvinceRepository(DefaultAssetBundle.of(context));
-    repository.load().then((provinces) {
+    final service = LocalDataService(DefaultAssetBundle.of(context));
+    service.getActivities(widget.destinationRef).then((activities) {
       if (!mounted) return; // (4)
-      setState(() =&gt; _provinces = provinces);
+      setState(() =&gt; _activities = activities);
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final provinces = _provinces;
-    if (provinces == null) return const Center(child: Text('Đang tải danh sách tỉnh/thành...'));
+    final activities = _activities;
+    if (activities == null) return const Center(child: Text('Đang tải hoạt động...'));
     return ListView.builder(
-      itemCount: provinces.length,
-      itemBuilder: (context, index) =&gt; Text(provinces[index].name),
+      itemCount: activities.length,
+      itemBuilder: (context, index) =&gt; Text(activities[index].name),
     );
   }
 }</code></pre>
 
-<p><strong>Kết quả:</strong> dòng "Đang tải..." hiện ngay, không frame nào bị đứng, danh sách xuất hiện khi isolate xong. Widget test bọc <code>AddressForm</code> bằng <code>DefaultAssetBundle(bundle: fakeBundle, child: ...)</code>.</p>
+<p>Chuyển thể từ <code>compass_app/app/lib/data/services/local/local_data_service.dart</code> (flutter/samples): sample dùng <code>rootBundle</code> và parse trên UI isolate; bản trên thêm <code>DefaultAssetBundle</code>, <code>cache: false</code>, <code>Isolate.run</code> và chuyển việc lọc theo <code>destinationRef</code> (sample làm ở <code>ActivityRepositoryLocal</code>) vào isolate. Sample thật đi qua ViewModel và <code>Result</code>, được lược bỏ để tập trung vào asset.</p>
+
+<p><strong>Kết quả:</strong> dòng "Đang tải..." hiện ngay, không frame nào bị đứng, danh sách hoạt động của Alaska xuất hiện khi isolate xong. Widget test bọc <code>ActivitiesList</code> bằng <code>DefaultAssetBundle(bundle: fakeBundle, child: ...)</code> để dùng file JSON vài hoạt động.</p>
 
 <h3>3. Resolution-aware assets: chọn biến thể theo devicePixelRatio</h3>
 
@@ -16377,9 +17082,9 @@ class _AddressFormState extends State&lt;AddressForm&gt; {
 
 <p><strong>Resolution-aware assets</strong>: file chính coi như dành cho dpr 1,0; biến thể cho dpr N đặt trong thư mục con <code>Nx</code> <strong>cạnh</strong> file chính. Chỉ cần khai báo file chính; <code>flutter</code> tool tự tìm các thư mục <code>Nx</code> và ghi vào manifest.</p>
 
-<pre data-lang="text"><code>assets/icons/cart.png          (24×24, dpr 1.0, file chính)
-assets/icons/2.0x/cart.png     (48×48)
-assets/icons/3.0x/cart.png     (72×72)</code></pre>
+<pre data-lang="text"><code>assets/icons/map_pin.png          (24×24, dpr 1.0, file chính)
+assets/icons/2.0x/map_pin.png     (48×48)
+assets/icons/3.0x/map_pin.png     (72×72)</code></pre>
 
 <p>Lúc chạy, <code>AssetImage</code> (provider của <code>Image.asset</code>) lấy dpr từ <code>ImageConfiguration</code> (đến từ <code>MediaQuery</code>; không có <code>MediaQuery</code> thì là 1,0) và chọn biến thể:</p>
 
@@ -16419,13 +17124,13 @@ AssetMetadata findBestVariant(SplayTreeMap&lt;double, AssetMetadata&gt; byDpr, d
 
 <p>Với ba biến thể 1.0, 2.0, 3.0: dpr 1,5 chọn 2.0 (bước 4, mật độ thấp); dpr 2,5 chọn 2.0 (bước 5, đúng điểm giữa); dpr 2,625 chọn 3.0 (bước 4, vượt điểm giữa).</p>
 
-<p>Biến thể được chọn quyết định cả <strong>scale</strong>: ảnh được vẽ với kích thước pixel chia cho dpr của biến thể, nên <code>3.0x/cart.png</code> 72×72 vẽ ra đúng 24×24 logical pixel; layout không đổi giữa các máy, chỉ độ nét đổi. <code>Image.asset(name, scale: 2.0)</code> dùng <code>ExactAssetImage</code>, bỏ qua bước chọn.</p>
+<p>Biến thể được chọn quyết định cả <strong>scale</strong>: ảnh được vẽ với kích thước pixel chia cho dpr của biến thể, nên <code>3.0x/map_pin.png</code> 72×72 vẽ ra đúng 24×24 logical pixel; layout không đổi giữa các máy, chỉ độ nét đổi. <code>Image.asset(name, scale: 2.0)</code> dùng <code>ExactAssetImage</code>, bỏ qua bước chọn.</p>
 
 <p><strong>Asset trong package.</strong> Asset khai báo trong <code>pubspec.yaml</code> của package (ví dụ design system của công ty) được đóng gói tự động; dùng với tham số <code>package</code>, key thật là <code>packages/&lt;tên package&gt;/&lt;đường dẫn&gt;</code>.</p>
 
 <pre data-lang="dart"><code>// Ảnh trong package brand_kit, khai báo ở pubspec.yaml của brand_kit
-Image.asset('icons/cart.png', package: 'brand_kit')
-// Key thật trong manifest: packages/brand_kit/icons/cart.png</code></pre>
+Image.asset('icons/map_pin.png', package: 'brand_kit')
+// Key thật trong manifest: packages/brand_kit/icons/map_pin.png</code></pre>
 
 <div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">Android <code>res/drawable-xxhdpi</code> cùng ý tưởng nhưng chọn theo <strong>bucket</strong>, và Google Play có thể chỉ giao bucket hợp với máy khi dùng AAB (<a href="../../../../knowledge/android/docs/session_01/output_packages/aab_files.md" target="_blank" rel="noopener">Android 1.2.2 AAB</a>). Asset Flutter thì mọi biến thể đi theo app: thêm biến thể làm app nặng hơn trên mọi máy.</div></div>
 
@@ -16433,56 +17138,59 @@ Image.asset('icons/cart.png', package: 'brand_kit')
 
 <p>Font khai báo trong <code>flutter: fonts:</code> theo <strong>family</strong>. Mỗi family gồm một hoặc nhiều file, mỗi file có thể kèm <code>weight</code> (bội số của 100, từ 100 đến 900) và <code>style: italic</code>. Định dạng hỗ trợ: <code>.ttf</code>, <code>.otf</code>, <code>.ttc</code>; docs ghi <code>.woff</code>/<code>.woff2</code> không được hỗ trợ trên desktop.</p>
 
-<p>Engine chọn file trong family có <code>weight</code>/<code>style</code> gần nhất với <code>TextStyle</code>. Flutter <strong>không đoán weight từ tên file</strong>: <code>BeVietnamPro-Bold.ttf</code> không khai báo <code>weight: 700</code> thì bị coi là 400, và <code>weight</code> khai báo chỉ ảnh hưởng việc chọn file, không đổi nét chữ. Không có file đậm hoặc nghiêng phù hợp, engine <strong>giả lập</strong> (synthesize) bằng cách làm dày hoặc nghiêng nét, khác hẳn font thiết kế thật.</p>
+<p>Engine chọn file trong family có <code>weight</code>/<code>style</code> gần nhất với <code>TextStyle</code>. Flutter <strong>không đoán weight từ tên file</strong>: <code>OpenSans-Bold.ttf</code> không khai báo <code>weight: 700</code> thì bị coi là 400, và <code>weight</code> khai báo chỉ ảnh hưởng việc chọn file, không đổi nét chữ. Không có file đậm hoặc nghiêng phù hợp, engine <strong>giả lập</strong> (synthesize) bằng cách làm dày hoặc nghiêng nét, khác hẳn font thiết kế thật.</p>
 
 <p><strong>Variable font</strong> (font biến thiên) chứa nhiều trục (axis) như độ đậm <code>wght</code>, độ rộng <code>wdth</code> trong <strong>một</strong> file. Từ Flutter 3.41, <code>FontWeight</code> nhận giá trị tuỳ ý từ 1 đến 1000 (<code>FontWeight(650)</code>) và engine tự đặt trục <code>wght</code> khi font là variable font. Trục khác (hoặc <code>wght</code> trên bản cũ hơn 3.41) đặt bằng <code>TextStyle.fontVariations</code>, ví dụ <code>FontVariation.width(90)</code>.</p>
 
-<p><strong>Font trong package</strong>: <code>TextStyle(fontFamily: 'BeVietnamPro', package: 'brand_kit')</code>, tương đương family <code>packages/brand_kit/BeVietnamPro</code>. Font mặc định cho cả app đặt qua <code>ThemeData</code>, thuộc <a href="material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>.</p>
+<p><strong>Font trong package</strong>: <code>TextStyle(fontFamily: 'OpenSans', package: 'brand_kit')</code>, tương đương family <code>packages/brand_kit/OpenSans</code>. Font mặc định cho cả app đặt qua <code>ThemeData</code>, thuộc <a href="material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>.</p>
 
 <p><strong><code>google_fonts</code></strong> mặc định <strong>tải font qua HTTP lúc chạy</strong> và cache trên đĩa: lần mở đầu cần mạng, chữ hiện bằng font dự phòng rồi đổi khi tải xong. Cho production, đặt file font (giữ tên gốc, ví dụ <code>Lato-Bold.ttf</code>) vào thư mục asset đã khai báo, vì package <strong>ưu tiên file trong asset</strong>; <code>GoogleFonts.config.allowRuntimeFetching = false</code> lộ ra font còn thiếu file; giấy phép (<code>OFL.txt</code>) đăng ký vào <code>LicenseRegistry</code>.</p>
 
 <p>Font icon (<code>uses-material-design: true</code> đóng gói MaterialIcons) được <strong>tree-shake</strong> khi build release, chỉ giữ glyph dùng qua <code>IconData</code> hằng; <code>IconData</code> tạo từ giá trị động làm build release báo lỗi, trừ khi dùng <code>--no-tree-shake-icons</code>.</p>
 
-<h4>Ví dụ: font thương hiệu nhiều weight và font số dạng variable</h4>
+<h4>Ví dụ: đóng gói font của compass_app nhiều weight và dạng variable</h4>
 
-<p><strong>Bài toán:</strong> design system dùng Be Vietnam Pro (bốn file tĩnh) cho nội dung và Inter variable cho giá tiền, với độ đậm 650 không có ở font tĩnh. Đây là khai báo, không có luồng.</p>
+<p><strong>Bài toán:</strong> <code>compass_app</code> dùng Open Sans cho tên châu lục và Rubik cho tiêu đề thẻ điểm đến, cả hai lấy qua <code>google_fonts</code> lúc chạy (<code>GoogleFonts.openSans(...)</code>, <code>GoogleFonts.rubik(...)</code>). Để chạy offline ngay lần mở đầu, ta đóng gói chúng thành asset: Open Sans bốn file tĩnh cho nội dung, Rubik bản variable cho tiêu đề thẻ với độ đậm 650, mức không có ở file tĩnh nào (sample dùng <code>FontWeight.w800</code>; 650 chọn để minh hoạ variable font). Đây là khai báo, không có luồng.</p>
 
 <pre data-lang="yaml"><code># pubspec.yaml
 flutter:
   fonts:
-    - family: BeVietnamPro
+    - family: OpenSans
       fonts:
-        - asset: assets/fonts/BeVietnamPro-Regular.ttf
-        - asset: assets/fonts/BeVietnamPro-Medium.ttf
+        - asset: assets/fonts/OpenSans-Regular.ttf
+        - asset: assets/fonts/OpenSans-Medium.ttf
           weight: 500
-        - asset: assets/fonts/BeVietnamPro-Bold.ttf
+        - asset: assets/fonts/OpenSans-Bold.ttf
           weight: 700
-        - asset: assets/fonts/BeVietnamPro-Italic.ttf
+        - asset: assets/fonts/OpenSans-Italic.ttf
           style: italic
-    - family: InterVariable
+    - family: RubikVariable
       fonts:
-        - asset: assets/fonts/Inter-Variable.ttf</code></pre>
+        - asset: assets/fonts/Rubik-VariableFont_wght.ttf</code></pre>
 
-<pre data-lang="dart"><code>// lib/design/text_styles.dart
+<pre data-lang="dart"><code>// lib/ui/core/themes/text_styles.dart
 import 'package:flutter/widgets.dart';
 
 abstract final class AppTextStyles {
-  static const body = TextStyle(fontFamily: 'BeVietnamPro', fontSize: 15);
+  static const body = TextStyle(fontFamily: 'OpenSans', fontSize: 16);
   static const bodyStrong = TextStyle(
-    fontFamily: 'BeVietnamPro',
-    fontSize: 15,
+    fontFamily: 'OpenSans',
+    fontSize: 16,
     fontWeight: FontWeight.w700, // chọn file khai báo weight: 700
   );
-  static const price = TextStyle(
-    fontFamily: 'InterVariable',
-    fontSize: 20,
+  static const cardTitle = TextStyle(
+    fontFamily: 'RubikVariable',
+    fontSize: 15,
+    letterSpacing: 1,
     // Flutter 3.41+: đặt trục wght của variable font.
     // Bản cũ hơn: fontVariations: [FontVariation.weight(650)]
     fontWeight: FontWeight(650),
   );
 }</code></pre>
 
-<p><strong>Kết quả:</strong> chữ đậm dùng đúng file Bold (xoá dòng <code>weight: 700</code> thì thành Regular làm dày giả); giá tiền có độ đậm 650.</p>
+<p>Chuyển thể từ <code>compass_app/app/lib/ui/results/widgets/result_card.dart</code> và <code>compass_app/app/lib/ui/search_form/widgets/search_form_continent.dart</code> (flutter/samples): sample dùng <code>google_fonts</code> tải lúc chạy; khai báo font thành asset, Open Sans cho nội dung và độ đậm 650 là phần viết thêm.</p>
+
+<p><strong>Kết quả:</strong> chữ đậm dùng đúng file Bold (xoá dòng <code>weight: 700</code> thì thành Regular làm dày giả); tiêu đề thẻ có độ đậm 650.</p>
 
 <h3>5. Image và ImageProvider: ảnh đến từ đâu</h3>
 
@@ -16692,7 +17400,7 @@ import 'package:flutter/widgets.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   PaintingBinding.instance.imageCache.maximumSizeBytes = 60 &lt;&lt; 20; // 60 MiB cho máy RAM thấp
-  runApp(const ShopApp());
+  runApp(const MainApp());
 }
 
 // Xoá một ảnh cụ thể khỏi cache (ví dụ ảnh đại diện vừa đổi):
@@ -16791,7 +17499,7 @@ class CommentAvatar extends StatelessWidget {
 
 <h4>Ví dụ: onboarding lướt sang trang sau không bị trống ảnh</h4>
 
-<p><strong>Bài toán:</strong> màn onboarding có ba trang, mỗi trang một ảnh minh hoạ lớn trong asset. Lướt sang trang mới, ảnh hiện trễ một nhịp sau chữ.</p>
+<p><strong>Bài toán:</strong> app du lịch có màn onboarding ba trang (chọn điểm đến, chọn hoạt động, chia sẻ lịch trình), mỗi trang một ảnh minh hoạ lớn trong asset. Lướt sang trang mới, ảnh hiện trễ một nhịp sau chữ.</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
@@ -16828,9 +17536,9 @@ class OnboardingFlow extends StatefulWidget {
 
 class _OnboardingFlowState extends State&lt;OnboardingFlow&gt; {
   static const _illustrations = [
-    'assets/onboarding/browse_products.png',
-    'assets/onboarding/track_orders.png',
-    'assets/onboarding/pay_safely.png',
+    'assets/onboarding/pick_destination.png',
+    'assets/onboarding/choose_activities.png',
+    'assets/onboarding/share_itinerary.png',
   ];
 
   @override
@@ -16865,29 +17573,41 @@ class _OnboardingFlowState extends State&lt;OnboardingFlow&gt; {
   <li><strong>Biên dịch trước bằng asset transformer</strong>: <code>vector_graphics_compiler</code> chuyển SVG sang định dạng nhị phân lúc build, hiển thị bằng <code>VectorGraphic</code> (package <code>vector_graphics</code>), không parse XML lúc chạy.</li>
 </ul>
 
+<h4>Ví dụ: logo SVG của compass_app, parse lúc chạy và biên dịch lúc build</h4>
+
+<p><strong>Bài toán:</strong> màn đăng nhập của <code>compass_app</code> vẽ <code>assets/logo.svg</code> đè lên các thẻ ảnh điểm đến. Sample dùng <code>flutter_svg</code>, nên mỗi lần mở app file XML được parse trên thiết bị. Sample <code>asset_transformation</code> cho thấy cách chuyển việc đó sang lúc build. Đây là cấu hình và một widget, không có luồng nhiều bước.</p>
+
+<pre data-lang="dart"><code>// Cách của compass_app (lib/ui/auth/login/widgets/tilted_cards.dart): parse SVG lúc chạy
+Center(child: SvgPicture.asset('assets/logo.svg'))</code></pre>
+
 <pre data-lang="yaml"><code># pubspec.yaml — biên dịch SVG lúc build (asset transformer, từ Flutter 3.22)
 flutter:
   assets:
-    - path: assets/illustrations/empty_cart.svg
+    - path: assets/logo.svg
       transformers:
-        - package: vector_graphics_compiler</code></pre>
+        - package: vector_graphics_compiler   # thêm vào dev_dependencies</code></pre>
 
-<pre data-lang="dart"><code>// lib/cart/empty_cart_view.dart
+<pre data-lang="dart"><code>// lib/ui/core/ui/compass_logo.dart
 import 'package:flutter/widgets.dart';
 import 'package:vector_graphics/vector_graphics.dart';
 
-class EmptyCartIllustration extends StatelessWidget {
-  const EmptyCartIllustration({super.key});
+class CompassLogo extends StatelessWidget {
+  const CompassLogo({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // Byte trong bundle đã là định dạng nhị phân của vector_graphics, không còn là XML
     return const VectorGraphic(
-      loader: AssetBytesLoader('assets/illustrations/empty_cart.svg'),
+      loader: AssetBytesLoader('assets/logo.svg'),
       width: 160,
-      semanticsLabel: 'Giỏ hàng trống',
+      semanticsLabel: 'Compass',
     );
   }
 }</code></pre>
+
+<p>Chuyển thể từ <code>compass_app/app/lib/ui/auth/login/widgets/tilted_cards.dart</code> và <code>asset_transformation/pubspec.yaml</code>, <code>asset_transformation/lib/main.dart</code> (flutter/samples). Sample <code>asset_transformation</code> còn có một transformer tự viết, <code>grayscale_transformer</code>: một chương trình Dart nhận <code>--input</code> (file gốc) và <code>--output</code> (nơi <code>flutter</code> tool chờ kết quả), đổi <code>colorful.jpg</code> sang ảnh xám; trả mã thoát khác 0 thì build thất bại và nội dung stderr được hiện ra.</p>
+
+<p><strong>Kết quả:</strong> logo hiển thị như cũ nhưng không còn bước parse XML lúc chạy. Một khi asset đã khai báo transformer, mọi chỗ đọc nó nhận byte đã biến đổi, nên <code>SvgPicture.asset</code> cũ cho file này phải đổi sang <code>VectorGraphic</code>.</p>
 
 <p>Vector không thay được ảnh chụp, và SVG quá nhiều path (bản đồ, minh hoạ chi tiết) có thể vẽ chậm hơn một PNG đã thu nhỏ đúng cỡ.</p>
 
@@ -16910,29 +17630,29 @@ final stickers = manifest
 
 <h2>Ví dụ thực tế</h2>
 
-<h3>Lưới ảnh sản phẩm từ mạng bị giật và bị kill trên máy RAM thấp</h3>
+<h3>Lưới ảnh Unsplash từ mạng bị giật và bị kill trên máy RAM thấp</h3>
 
-<p><strong>Bài toán:</strong> màn danh mục hiển thị lưới sản phẩm 2 cột trên điện thoại, nhiều cột hơn trên tablet. Ảnh gốc do người bán tải lên, thường 3000 đến 4000 px. Code ban đầu:</p>
+<p><strong>Bài toán:</strong> app tìm ảnh như <code>desktop_photo_search</code> gọi Unsplash API; mỗi <code>Photo</code> trả về có <code>width</code>/<code>height</code> gốc (thường 3000 đến 6000 px) và bộ URL <code>urls.raw</code>, <code>full</code>, <code>regular</code>, <code>small</code>, <code>thumb</code>, trong đó <code>full</code> là ảnh ở kích thước tối đa. Sample hiển thị kết quả dạng cây và một ảnh <code>urls.small</code> trong <code>PhotoDetails</code>; ở đây ta mở rộng thành màn kết quả dạng lưới 2 cột trên điện thoại, nhiều cột hơn trên tablet hay cửa sổ desktop. Code ban đầu:</p>
 
-<pre data-lang="dart"><code>// ❌ lib/catalog/product_grid.dart (bản lỗi)
+<pre data-lang="dart"><code>// ❌ lib/src/widgets/photo_grid.dart (bản lỗi)
 GridView.count(
   crossAxisCount: 2,
   children: [
-    for (final product in products) // dựng toàn bộ ô ngay từ đầu
-      Image.network(product.imageUrl, fit: BoxFit.cover), // giải mã đủ 4000×3000
+    for (final photo in photos) // dựng toàn bộ ô ngay từ đầu
+      Image.network(photo.urls.full, fit: BoxFit.cover), // giải mã đủ 4000×3000
   ],
 )</code></pre>
 
-<p>Triệu chứng trên máy Android RAM 3 GB, dpr 2,625, rộng 411 dp: cuộn giật, sau vài lần cuộn app bị đóng mà Dart không có crash log; Highlight Oversized Images đảo màu mọi ảnh. Nguyên nhân: <code>children</code> dựng <strong>mọi</strong> ô ngay; mỗi ảnh giải mã 45,8 MiB, 10 ảnh live đã khoảng 458 MiB (giới hạn 100 MiB không áp dụng cho ảnh live); mỗi ô tải 1,5 MB cho vài trăm pixel hiển thị.</p>
+<p>Triệu chứng trên máy Android RAM 3 GB, dpr 2,625, rộng 411 dp: cuộn giật, sau vài lần cuộn app bị đóng mà Dart không có crash log; Highlight Oversized Images đảo màu mọi ảnh. Nguyên nhân: <code>children</code> dựng <strong>mọi</strong> ô ngay; mỗi ảnh giải mã 45,8 MiB, 10 ảnh live đã khoảng 458 MiB (giới hạn 100 MiB không áp dụng cho ảnh live); mỗi ô tải vài MB cho vài trăm pixel hiển thị.</p>
 
 <p><strong>Cách sửa, theo thứ tự tác động:</strong></p>
 
 <ol>
   <li><code>GridView.builder</code> chỉ dựng ô trong viewport và vùng cache.</li>
-  <li>Mỗi ô đo chiều rộng bằng <code>LayoutBuilder</code> (<a href="../widgets/responsive_adaptive_layout.md" target="_blank" rel="noopener">3.1.3 Responsive and Adaptive Layout</a>) và tự nhân dpr, vì CDN cần số pixel thật trong URL.</li>
+  <li>Mỗi ô đo chiều rộng bằng <code>LayoutBuilder</code> (<a href="../widgets/responsive_adaptive_layout.md" target="_blank" rel="noopener">3.1.3 Responsive and Adaptive Layout</a>) và tự nhân dpr, vì URL ảnh cần số pixel thật.</li>
   <li>Làm tròn lên theo bậc 128 px để các cỡ ô gần nhau dùng chung cache key khi xoay màn hay đổi cỡ cửa sổ.</li>
-  <li>Xin CDN ảnh thu nhỏ <strong>và cắt vuông</strong> đúng cỡ đó: bớt băng thông, bớt thời gian giải mã, tránh lỗi mờ của <code>BoxFit.cover</code>.</li>
-  <li>Đặt <code>cacheWidth</code> bằng cùng số physical pixel (không bật <code>useLogicalCacheSize</code> vì số đã nhân dpr), để vẫn an toàn khi CDN trả ảnh gốc.</li>
+  <li>Dựng URL từ <code>urls.raw</code> với <code>w</code>, <code>h</code>, <code>fit=crop</code>: Unsplash (qua Imgix) trả ảnh thu nhỏ <strong>và cắt vuông</strong> đúng cỡ đó, bớt băng thông, bớt thời gian giải mã, tránh lỗi mờ của <code>BoxFit.cover</code>.</li>
+  <li>Đặt <code>cacheWidth</code> bằng cùng số physical pixel (không bật <code>useLogicalCacheSize</code> vì số đã nhân dpr), để vẫn an toàn nếu URL trả về ảnh lớn hơn yêu cầu.</li>
   <li>Cuộn rất nhanh thì <code>ScrollAwareImageProvider</code> có sẵn trong <code>Image</code> hoãn việc tải.</li>
   <li><code>frameBuilder</code> hiện dần ảnh, bỏ hiệu ứng nếu ảnh có sẵn trong cache.</li>
   <li><code>errorBuilder</code> hiện ô thay thế.</li>
@@ -16942,7 +17662,7 @@ GridView.count(
 flowchart TD
     A["(1) GridView.builder dựng ô gần viewport"] --&gt; B["(2) LayoutBuilder đo rộng, nhân dpr"]
     B --&gt; C["(3) làm tròn lên bậc 128 px"]
-    C --&gt; D["(4) URL thumbnail vuông từ CDN"]
+    C --&gt; D["(4) urls.raw thêm w, h, fit=crop"]
     D --&gt; E["(5) Image.network với cacheWidth"]
     E --&gt; F{"(6) đang cuộn rất nhanh?"}
     F --&gt;|có| G["hoãn sang frame sau"]
@@ -16952,35 +17672,52 @@ flowchart TD
     H --&gt;|không| J["(8) errorBuilder hiện ô thay thế"]
 </div>
 
-<pre data-lang="dart"><code>// lib/catalog/product.dart
-class Product {
-  const Product({required this.id, required this.name, required this.imageUrl});
+<pre data-lang="dart"><code>// lib/src/unsplash/photo.dart
+/// Rút gọn từ model built_value Photo và Urls của desktop_photo_search.
+class Urls {
+  const Urls({required this.raw, required this.full, required this.small});
+  final String raw; // URL gốc kèm tham số ixid, dùng để tự thêm tham số
+  final String full; // ảnh ở kích thước tối đa
+  final String small; // rộng 400 px
+}
+
+class Photo {
+  const Photo({
+    required this.id,
+    required this.width,
+    required this.height,
+    required this.urls,
+    required this.userName,
+  });
   final String id;
-  final String name;
-  final String imageUrl;
+  final int width; // kích thước gốc, thường vài nghìn pixel
+  final int height;
+  final Urls urls;
+  final String userName;
 }</code></pre>
 
-<pre data-lang="dart"><code>// lib/catalog/thumbnail_url.dart
-/// Giả định của dự án: CDN ảnh nhận w, h và fit=crop để trả ảnh đã thu nhỏ và cắt sẵn.
-String squareThumbnailUrl(String originalUrl, int sizePx) {
-  final uri = Uri.parse(originalUrl);
+<pre data-lang="dart"><code>// lib/src/unsplash/thumbnail_url.dart
+/// Unsplash phục vụ ảnh qua Imgix: thêm w, h, fit vào urls.raw để nhận ảnh đã
+/// thu nhỏ và cắt sẵn. Docs của Unsplash yêu cầu giữ tham số ixid có sẵn.
+String squareThumbnailUrl(String rawUrl, int sizePx) {
+  final uri = Uri.parse(rawUrl);
   return uri.replace(queryParameters: {
-    ...uri.queryParameters,
+    ...uri.queryParameters, // giữ ixid
     'w': '$sizePx',
     'h': '$sizePx',
     'fit': 'crop',
   }).toString();
 }</code></pre>
 
-<pre data-lang="dart"><code>// lib/catalog/product_grid.dart
+<pre data-lang="dart"><code>// lib/src/widgets/photo_grid.dart
 import 'package:flutter/widgets.dart';
 
-import 'product.dart';
-import 'product_image.dart';
+import '../unsplash/photo.dart';
+import 'photo_thumbnail.dart';
 
-class ProductGrid extends StatelessWidget {
-  const ProductGrid({super.key, required this.products});
-  final List&lt;Product&gt; products;
+class PhotoGrid extends StatelessWidget {
+  const PhotoGrid({super.key, required this.photos});
+  final List&lt;Photo&gt; photos;
 
   @override
   Widget build(BuildContext context) {
@@ -16988,42 +17725,44 @@ class ProductGrid extends StatelessWidget {
     return GridView.builder(
       padding: const EdgeInsets.all(12),
       gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 220, // 2 cột trên điện thoại, nhiều hơn trên tablet
+        maxCrossAxisExtent: 220, // 2 cột trên điện thoại, nhiều hơn trên màn rộng
         mainAxisSpacing: 12,
         crossAxisSpacing: 12,
         childAspectRatio: 0.72,
       ),
-      itemCount: products.length,
-      itemBuilder: (context, index) =&gt; ProductTile(product: products[index]),
+      itemCount: photos.length,
+      itemBuilder: (context, index) =&gt; PhotoTile(photo: photos[index]),
     );
   }
 }
 
-class ProductTile extends StatelessWidget {
-  const ProductTile({super.key, required this.product});
-  final Product product;
+class PhotoTile extends StatelessWidget {
+  const PhotoTile({super.key, required this.photo});
+  final Photo photo;
 
   @override
   Widget build(BuildContext context) {
+    final author = photo.userName;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AspectRatio(aspectRatio: 1, child: ProductImage(url: product.imageUrl)),
+        AspectRatio(aspectRatio: 1, child: PhotoThumbnail(rawUrl: photo.urls.raw)),
         const SizedBox(height: 8),
-        Text(product.name, maxLines: 2, overflow: TextOverflow.ellipsis),
+        // Ghi công tác giả theo quy định của Unsplash, như sample
+        Text('Photo by $author', maxLines: 2, overflow: TextOverflow.ellipsis),
       ],
     );
   }
 }</code></pre>
 
-<pre data-lang="dart"><code>// lib/catalog/product_image.dart
+<pre data-lang="dart"><code>// lib/src/widgets/photo_thumbnail.dart
 import 'package:flutter/widgets.dart';
 
-import 'thumbnail_url.dart';
+import '../unsplash/thumbnail_url.dart';
 
-class ProductImage extends StatelessWidget {
-  const ProductImage({super.key, required this.url});
-  final String url;
+class PhotoThumbnail extends StatelessWidget {
+  const PhotoThumbnail({super.key, required this.rawUrl});
+  final String rawUrl;
 
   static const int _bucketPx = 128;
   static const Color _placeholderColor = Color(0xFFEFEFEF);
@@ -17039,7 +17778,7 @@ class ProductImage extends StatelessWidget {
         return ColoredBox(
           color: _placeholderColor,
           child: Image.network(
-            squareThumbnailUrl(url, sizePx), // (4)
+            squareThumbnailUrl(rawUrl, sizePx), // (4)
             cacheWidth: sizePx, // (5) physical pixel; ảnh đã vuông nên một chiều là đủ
             fit: BoxFit.cover,
             // (6) ScrollAwareImageProvider được Image tự áp dụng, không cần code
@@ -17062,19 +17801,31 @@ class ProductImage extends StatelessWidget {
   }
 }</code></pre>
 
-<p><code>AnimatedOpacity</code> chỉ dùng để làm mờ dần; animation học ở 9.1.2 Implicit and Explicit Animated Widgets (chưa có bài).</p>
+<p>Chuyển thể từ <code>desktop_photo_search/material/lib/src/unsplash/photo.dart</code>, <code>urls.dart</code> và <code>widgets/photo_details.dart</code> (flutter/samples): model và URL ảnh lấy từ sample, lưới thumbnail là phần mở rộng; cách thêm <code>w</code>, <code>h</code>, <code>fit</code> vào <code>urls.raw</code> theo mục "Dynamically resizable images" trong docs Unsplash API. <code>AnimatedOpacity</code> chỉ dùng để làm mờ dần; animation học ở 9.1.2 Implicit and Explicit Animated Widgets (chưa có bài).</p>
 
 <p><strong>Kết quả:</strong> máy rộng 411 dp, dpr 2,625: lưới 2 cột, ô rộng (411 − 24 − 12) / 2 = 187,5 dp, tức 492 pixel thật, làm tròn lên 512. Mỗi ảnh giải mã 512 × 512 × 4 = 1 MiB thay vì 45,8 MiB, ảnh tải về chỉ vài chục KB. Cuộn mượt, quay lại đầu danh sách thì ảnh hiện ngay (trúng keepAlive, không nháy).</p>
 
-<p><strong>Thêm cache trên đĩa khi cần.</strong> Ảnh bị đẩy khỏi <code>ImageCache</code> hoặc mở app lần sau thì <code>Image.network</code> tải lại. Danh mục người dùng xem đi xem lại thì dùng <code>cached_network_image</code> (lưu file qua <code>flutter_cache_manager</code>); <code>memCacheWidth</code> đóng vai trò như <code>cacheWidth</code>, và <code>CachedNetworkImageProvider</code> dùng được ở mọi nơi nhận <code>ImageProvider</code>:</p>
+<p><strong>Thêm cache trên đĩa khi cần.</strong> Ảnh bị đẩy khỏi <code>ImageCache</code> hoặc mở app lần sau thì <code>Image.network</code> tải lại. Ảnh người dùng xem đi xem lại thì dùng <code>cached_network_image</code> (lưu file qua <code>flutter_cache_manager</code>); <code>memCacheWidth</code> đóng vai trò như <code>cacheWidth</code>, và <code>CachedNetworkImageProvider</code> dùng được ở mọi nơi nhận <code>ImageProvider</code>. <code>compass_app</code> dùng package này cho mọi ảnh điểm đến và hoạt động, kèm <code>errorWidget</code> để hiện ô thay thế và <code>errorListener</code> để ghi log thay vì để lỗi trôi lên console:</p>
 
-<pre data-lang="dart"><code>// Thay Image.network trong ProductImage khi cần cache trên đĩa
+<pre data-lang="dart"><code>// lib/utils/image_error_listener.dart (compass_app)
+import 'package:logging/logging.dart';
+
+final _log = Logger('ImageErrorListener');
+
+void imageErrorListener(Object error) {
+  _log.warning('Failed to load image', error);
+}</code></pre>
+
+<pre data-lang="dart"><code>// Thay Image.network trong PhotoThumbnail khi cần cache trên đĩa
 CachedNetworkImage(
-  imageUrl: squareThumbnailUrl(url, sizePx),
+  imageUrl: squareThumbnailUrl(rawUrl, sizePx),
   memCacheWidth: sizePx,
   fit: BoxFit.cover,
   errorWidget: (context, url, error) =&gt; const Center(child: Text('Không tải được ảnh')),
+  errorListener: imageErrorListener, // cách compass_app làm ở result_card.dart
 )</code></pre>
+
+<p>Chuyển thể từ <code>compass_app/app/lib/utils/image_error_listener.dart</code> và <code>compass_app/app/lib/ui/results/widgets/result_card.dart</code> (flutter/samples).</p>
 
 <h3>Ảnh đại diện vừa đổi nhưng vẫn hiện ảnh cũ</h3>
 
@@ -17089,7 +17840,7 @@ CachedNetworkImage(
 
 <h3>Font thương hiệu và chế độ offline với google_fonts</h3>
 
-<p>App dùng <code>GoogleFonts.beVietnamPro()</code>; mở lần đầu khi offline, chữ hiện bằng font hệ thống rồi "nhảy" sang font thương hiệu khi có mạng. Sửa theo mục 4: đặt các file weight thật sự dùng vào <code>assets/google_fonts/</code> với tên gốc, <code>allowRuntimeFetching = false</code> trong <code>main</code>, đăng ký <code>OFL.txt</code>; đổi lại app nặng thêm dung lượng font.</p>
+<p><code>compass_app</code> gọi <code>GoogleFonts.rubik(...)</code> cho tiêu đề thẻ điểm đến và <code>GoogleFonts.openSans(...)</code> cho tên châu lục; mở lần đầu khi offline, chữ hiện bằng font hệ thống rồi "nhảy" sang Rubik, Open Sans khi có mạng. Sửa theo mục 4 mà vẫn giữ API <code>GoogleFonts</code>: đặt các file weight thật sự dùng (ví dụ <code>Rubik-ExtraBold.ttf</code> cho <code>FontWeight.w800</code> của tiêu đề thẻ) vào <code>assets/google_fonts/</code> với tên gốc, <code>allowRuntimeFetching = false</code> trong <code>main</code>, đăng ký <code>OFL.txt</code>; đổi lại app nặng thêm dung lượng font.</p>
 
 <h2>So sánh với các cách tiếp cận khác</h2>
 
@@ -17134,7 +17885,7 @@ CachedNetworkImage(
 
 <h2>Khi nào nên và không nên dùng</h2>
 
-<p><strong>Asset nên dùng cho:</strong> icon và ảnh minh hoạ cố định, font, dữ liệu tĩnh nhỏ hoặc vừa, file cần có ngay khi offline. <strong>Không nên</strong> đóng gói nội dung thay đổi theo thời gian hoặc theo người dùng (banner khuyến mãi, ảnh sản phẩm: mỗi lần đổi phải phát hành bản mới), dữ liệu rất lớn chỉ một phần người dùng cần, hay biến thể <code>4.0x/</code> cho mọi ảnh "cho chắc".</p>
+<p><strong>Asset nên dùng cho:</strong> icon và ảnh minh hoạ cố định, font, dữ liệu tĩnh nhỏ hoặc vừa, file cần có ngay khi offline. <strong>Không nên</strong> đóng gói nội dung thay đổi theo thời gian hoặc theo người dùng (ảnh điểm đến, ảnh bài viết, banner theo mùa: mỗi lần đổi phải phát hành bản mới; <code>compass_app</code> đóng gói <code>destinations.json</code> nhưng ảnh điểm đến thì tải từ mạng), dữ liệu rất lớn chỉ một phần người dùng cần, hay biến thể <code>4.0x/</code> cho mọi ảnh "cho chắc".</p>
 
 <p><strong><code>cacheWidth</code>/<code>cacheHeight</code>:</strong> cho mọi ảnh có cỡ gốc lớn hơn rõ rệt ô hiển thị (ảnh người dùng tải lên, ảnh camera, thumbnail). Không cần với asset đã đúng cỡ qua thư mục <code>Nx</code>; không đặt giá trị thay đổi liên tục theo animation, vì mỗi giá trị là một lần giải mã mới.</p>
 
@@ -17226,7 +17977,13 @@ Image.memory(_avatarBytes, cacheWidth: avatarPx)</code></pre>
   <li>Source framework (tag 3.50.0): <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/widgets/image.dart" target="_blank" rel="noopener">widgets/image.dart</a>, <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/painting/image_provider.dart" target="_blank" rel="noopener">painting/image_provider.dart</a>, <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/painting/image_cache.dart" target="_blank" rel="noopener">painting/image_cache.dart</a>, <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/painting/image_resolution.dart" target="_blank" rel="noopener">painting/image_resolution.dart</a>, <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/services/asset_manifest.dart" target="_blank" rel="noopener">services/asset_manifest.dart</a>, <a href="https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/services/asset_bundle.dart" target="_blank" rel="noopener">services/asset_bundle.dart</a>.</li>
   <li>PR: <a href="https://github.com/flutter/flutter/pull/42785" target="_blank" rel="noopener">#42785 cacheWidth/ResizeImage</a>, <a href="https://github.com/flutter/flutter/pull/49389" target="_blank" rel="noopener">#49389 ScrollAwareImageProvider</a>, <a href="https://github.com/flutter/flutter/pull/122505" target="_blank" rel="noopener">#122505 binary asset manifest</a>, <a href="https://github.com/flutter/flutter/pull/172594" target="_blank" rel="noopener">#172594 xoá AssetManifest.json</a>, <a href="https://github.com/flutter/flutter/pull/175771" target="_blank" rel="noopener">#175771 FontWeight và trục wght</a>, <a href="https://github.com/flutter/flutter/pull/184549" target="_blank" rel="noopener">#184549 useLogicalSize</a>.</li>
   <li>Package: <a href="https://pub.dev/packages/google_fonts" target="_blank" rel="noopener">google_fonts</a>, <a href="https://pub.dev/packages/cached_network_image" target="_blank" rel="noopener">cached_network_image</a>, <a href="https://pub.dev/packages/flutter_svg" target="_blank" rel="noopener">flutter_svg</a>, <a href="https://pub.dev/packages/vector_graphics" target="_blank" rel="noopener">vector_graphics</a>.</li>
-  <li>Sample: <a href="https://github.com/flutter/samples/tree/main/asset_transformation" target="_blank" rel="noopener">asset_transformation</a> trong flutter/samples.</li>
+  <li>Sample trong flutter/samples (nhánh <code>main</code>):
+<ul>
+  <li><code>compass_app</code>: <a href="https://github.com/flutter/samples/blob/main/compass_app/app/pubspec.yaml" target="_blank" rel="noopener">pubspec.yaml</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/config/assets.dart" target="_blank" rel="noopener">config/assets.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/data/services/local/local_data_service.dart" target="_blank" rel="noopener">data/services/local/local_data_service.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/assets/activities.json" target="_blank" rel="noopener">assets/activities.json</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/utils/image_error_listener.dart" target="_blank" rel="noopener">utils/image_error_listener.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/results/widgets/result_card.dart" target="_blank" rel="noopener">ui/results/widgets/result_card.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/search_form/widgets/search_form_continent.dart" target="_blank" rel="noopener">ui/search_form/widgets/search_form_continent.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/auth/login/widgets/tilted_cards.dart" target="_blank" rel="noopener">ui/auth/login/widgets/tilted_cards.dart</a>.</li>
+  <li><code>asset_transformation</code>: <a href="https://github.com/flutter/samples/blob/main/asset_transformation/pubspec.yaml" target="_blank" rel="noopener">pubspec.yaml</a>, <a href="https://github.com/flutter/samples/blob/main/asset_transformation/lib/main.dart" target="_blank" rel="noopener">lib/main.dart</a>, <a href="https://github.com/flutter/samples/blob/main/asset_transformation/grayscale_transformer/bin/grayscale_transformer.dart" target="_blank" rel="noopener">grayscale_transformer/bin/grayscale_transformer.dart</a>.</li>
+  <li><code>desktop_photo_search</code>: <a href="https://github.com/flutter/samples/blob/main/desktop_photo_search/material/lib/src/unsplash/photo.dart" target="_blank" rel="noopener">unsplash/photo.dart</a>, <a href="https://github.com/flutter/samples/blob/main/desktop_photo_search/material/lib/src/unsplash/urls.dart" target="_blank" rel="noopener">unsplash/urls.dart</a>, <a href="https://github.com/flutter/samples/blob/main/desktop_photo_search/material/lib/src/widgets/photo_details.dart" target="_blank" rel="noopener">widgets/photo_details.dart</a>.</li>
+</ul></li>
+  <li><a href="https://unsplash.com/documentation#dynamically-resizable-images" target="_blank" rel="noopener">Unsplash API: Dynamically resizable images</a>: tham số <code>w</code>, <code>h</code>, <code>fit</code>, <code>crop</code> trên <code>urls.raw</code> và yêu cầu giữ <code>ixid</code>.</li>
 </ul>
     `
   },
@@ -17235,7 +17992,7 @@ Image.memory(_avatarBytes, cacheWidth: avatarPx)</code></pre>
     summary: 'Internationalization (i18n) là thiết kế app sao cho chuỗi, số nhiều, số, tiền, ngày giờ và hướng chữ không nằm cứng trong code mà được tra theo locale; localization (l10n) là cung cấp dữ liệu cho từng locale cụ thể. Trong Flutter, widget Localizations giữ locale đã chọn và bộ tài nguyên của locale đó trên cây widget, còn gen-l10n sinh class AppLocalizations từ file ARB để widget tra chuỗi qua AppLocalizations.of(context).',
     status: 'published',
     difficulty: 'intermediate',
-    estimatedReadingTime: '25 phút',
+    estimatedReadingTime: '28 phút',
     depth: 'deep-dive',
     tags: ['flutter', 'session-03', 'localization', 'i18n', 'l10n', 'intl', 'arb', 'gen-l10n'],
     domain: 'Flutter Development',
@@ -17249,17 +18006,17 @@ Image.memory(_avatarBytes, cacheWidth: avatarPx)</code></pre>
       'Áp dụng được NumberFormat và DateFormat theo locale cho tiền tệ, số và ngày giờ, và đổi ngôn ngữ trong app lúc đang chạy mà không mất state.',
       'Nhận diện được các lỗi localization hay gặp ở production (ghép chuỗi, suy tiền tệ từ locale, thiếu key, quên cấu hình iOS, layout không theo hướng chữ) và kiểm tra chúng trong quy trình làm việc với translator.'
     ],
-    knowledgeGap: 'Không hiểu cơ chế localization khiến app ghép chuỗi bằng tay và sai số nhiều ở ngôn ngữ thứ ba, hiển thị giá VND kèm hai chữ số thập phân hoặc đổi ký hiệu tiền theo ngôn ngữ giao diện, để lọt key chưa dịch ra production mà không ai biết, date picker vẫn hiện tiếng Anh dù app đã dịch, và kẹt ở import package:flutter_gen không còn tồn tại khi nâng Flutter.',
-    updatedAt: '2026-11-17',
-    readTime: '25 phút',
+    knowledgeGap: 'Không hiểu cơ chế localization khiến app ghép chuỗi bằng tay và sai số nhiều ở ngôn ngữ thứ ba, hiển thị số tiền VND kèm hai chữ số thập phân hoặc đổi ký hiệu tiền theo ngôn ngữ giao diện, để lọt key chưa dịch ra production mà không ai biết, date picker vẫn hiện tiếng Anh dù app đã dịch, và kẹt ở import package:flutter_gen không còn tồn tại khi nâng Flutter.',
+    updatedAt: '2026-11-21',
+    readTime: '28 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
 
-<p>Một màn hình đơn hàng chứa nhiều thứ phụ thuộc vào ngôn ngữ và vùng của người dùng:</p>
+<p>Màn hình chi tiết một chuyến đi (điểm đến, ngày đi, các hoạt động đã chọn, chi phí) chứa nhiều thứ phụ thuộc vào ngôn ngữ và vùng của người dùng:</p>
 
 <ul>
-  <li><strong>Chuỗi</strong>: "Đang giao" hay "On the way".</li>
-  <li><strong>Số nhiều</strong>: tiếng Anh "1 item" nhưng "3 items"; tiếng Việt chỉ có một dạng; tiếng Nga có bốn dạng, tiếng Ả Rập có sáu.</li>
+  <li><strong>Chuỗi</strong>: "Hoạt động bạn đã chọn" hay "Your chosen activities".</li>
+  <li><strong>Số nhiều</strong>: tiếng Anh "1 activity" nhưng "3 activities"; tiếng Việt chỉ có một dạng; tiếng Nga có bốn dạng, tiếng Ả Rập có sáu.</li>
   <li><strong>Số và tiền</strong>: người Việt đọc <code>1.250.000 ₫</code>, người Mỹ đọc <code>₫1,250,000</code>. Dấu chấm và dấu phẩy đổi vai, ký hiệu đổi chỗ, VND không có phần lẻ còn USD có hai chữ số thập phân.</li>
   <li><strong>Ngày giờ</strong>: <code>17/11/2026 14:30</code> hay <code>11/17/2026 2:30 PM</code>.</li>
   <li><strong>Hướng chữ</strong>: tiếng Ả Rập và tiếng Do Thái viết từ phải sang trái, cả layout phải lật.</li>
@@ -17269,9 +18026,9 @@ Image.memory(_avatarBytes, cacheWidth: avatarPx)</code></pre>
 <p>Cách làm ngây thơ là ghép chuỗi trong code:</p>
 
 <pre data-lang="dart"><code>// Mọi thứ đều sai khi đổi sang ngôn ngữ khác
-Text('$count sản phẩm - Tổng: \${total.toStringAsFixed(2)} đ - \${date.day}/\${date.month}');</code></pre>
+Text('$count hoạt động - Chi phí: \${cost.toStringAsFixed(2)} đ - \${date.day}/\${date.month}');</code></pre>
 
-<p>Đoạn này khoá cứng ngôn ngữ và quy tắc số nhiều, in <code>1250000.00 đ</code>, đặt ngày trước tháng cho cả người Mỹ, và translator không làm việc được vì chuỗi nằm rải rác trong file Dart.</p>
+<p>Đoạn này khoá cứng ngôn ngữ và quy tắc số nhiều, in <code>1250000.00 đ</code>, đặt ngày trước tháng cho cả người Mỹ, và translator không làm việc được vì chuỗi nằm rải rác trong file Dart. Ngay cả sample chính thức <code>compass_app</code> (app lên lịch trình du lịch trong flutter/samples) cũng có dạng lỗi này vì chỉ hỗ trợ tiếng Anh: nhãn <code>'{1} selected'</code> thay số bằng <code>replaceAll</code>, ngày chuyến đi format bằng pattern cứng <code>DateFormat('d MMM')</code>, nội dung chia sẻ chuyến đi ghép chuỗi tiếng Anh cứng (<code>'Trip to ...'</code>). Các ví dụ trong bài lấy chính những chỗ đó làm điểm xuất phát.</p>
 
 <h2>Sau khi học xong</h2>
 
@@ -17328,7 +18085,7 @@ const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant', countryCode: 'T
 
 <p>Thiết bị có một <strong>danh sách ngôn ngữ ưu tiên</strong> (ví dụ <code>[fr_FR, vi_VN]</code>), Flutter nhận qua <code>PlatformDispatcher.locales</code>; app khai báo <code>supportedLocales</code>. Ghép hai danh sách ra <strong>một</strong> locale gọi là locale resolution (mục 5).</p>
 
-<p>Locale chỉ quyết định <strong>cách viết</strong> (ngôn ngữ, dấu phân cách, thứ tự ngày tháng). <strong>Tiền tệ</strong> là thuộc tính của dữ liệu (giá VND vẫn là VND khi giao diện chuyển sang tiếng Anh), <strong>múi giờ</strong> là thuộc tính của thiết bị hoặc sự kiện; cả hai không suy ra được từ locale.</p>
+<p>Locale chỉ quyết định <strong>cách viết</strong> (ngôn ngữ, dấu phân cách, thứ tự ngày tháng). <strong>Tiền tệ</strong> là thuộc tính của dữ liệu (số tiền VND vẫn là VND khi giao diện chuyển sang tiếng Anh), <strong>múi giờ</strong> là thuộc tính của thiết bị hoặc sự kiện; cả hai không suy ra được từ locale.</p>
 
 <h3>2. Các thành phần: flutter_localizations, material_ui, intl và gen-l10n</h3>
 
@@ -17371,11 +18128,11 @@ const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant', countryCode: 'T
   <li><code>localizationsDelegates</code>: danh sách <strong>delegate</strong>. Mỗi <code>LocalizationsDelegate&lt;T&gt;</code> cho biết nó hỗ trợ locale nào (<code>isSupported</code>) và tạo đối tượng tài nguyên kiểu <code>T</code> cho locale đó (<code>load</code>).</li>
 </ul>
 
-<h4>Ví dụ: date picker vẫn hiện tiếng Anh dù app đã dịch</h4>
+<h4>Ví dụ: date range picker vẫn hiện tiếng Anh dù app đã dịch</h4>
 
-<p><strong>Bài toán:</strong> app đặt lịch giao hàng đã dịch chuỗi riêng sang tiếng Việt, nhưng <code>showDatePicker</code> vẫn hiện "Select date", "Cancel" và tên tháng tiếng Anh.</p>
+<p><strong>Bài toán:</strong> form tìm chuyến đi của <code>compass_app</code> có ô "When"; bấm vào thì <code>showDateRangePicker</code> mở để chọn ngày đi và ngày về. App đã dịch chuỗi riêng sang tiếng Việt, nhưng picker vẫn hiện "Select range", "Save" và tên tháng tiếng Anh.</p>
 
-<p><strong>Nguyên nhân và cách sửa:</strong> <code>showDatePicker</code> lấy chuỗi từ <code>MaterialLocalizations.of(context)</code>, không từ bản dịch của app. Không delegate nào hỗ trợ <code>vi</code> cho kiểu <code>MaterialLocalizations</code> thì <code>MaterialApp</code> dùng bản tiếng Anh Mỹ mặc định (<code>DefaultMaterialLocalizations</code>) và ở debug in cảnh báo "Warning: This application's locale, vi, is not supported by all of its localization delegates." Code Material trong bài import <code>package:material_ui/material_ui.dart</code>; vì sao Material tách khỏi framework từ Flutter 3.47 và cách migrate xem ở <a href="material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>.</p>
+<p><strong>Nguyên nhân và cách sửa:</strong> <code>showDateRangePicker</code> lấy chuỗi từ <code>MaterialLocalizations.of(context)</code>, không từ bản dịch của app. Không delegate nào hỗ trợ <code>vi</code> cho kiểu <code>MaterialLocalizations</code> thì <code>MaterialApp</code> dùng bản tiếng Anh Mỹ mặc định (<code>DefaultMaterialLocalizations</code>) và ở debug in cảnh báo "Warning: This application's locale, vi, is not supported by all of its localization delegates." Code Material trong bài import <code>package:material_ui/material_ui.dart</code>; vì sao Material tách khỏi framework từ Flutter 3.47 và cách migrate xem ở <a href="material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>.</p>
 
 <pre data-lang="yaml"><code># pubspec.yaml
 dependencies:
@@ -17393,12 +18150,14 @@ MaterialApp(
   supportedLocales: const [Locale('en'), Locale('vi')],
   // Bản của material_ui: gồm delegate Cupertino, Material và Widgets
   localizationsDelegates: GlobalMaterialLocalizations.delegates,
-  home: const DeliverySchedulePage(),
+  home: const SearchFormScreen(), // màn hình có ô "When" gọi showDateRangePicker
 );</code></pre>
 
-<p><strong>Kết quả:</strong> khi thiết bị đặt tiếng Việt, date picker hiện "Chọn ngày", nút "Huỷ" và tên tháng tiếng Việt. Lệnh thêm dependency (<code>flutter pub add</code>) học ở 2.2.1 pub.dev and Package Management (chưa có bài).</p>
+<p>Chuyển thể từ <code>compass_app/app/lib/ui/search_form/widgets/search_form_date.dart</code> (ô chọn ngày) và <code>compass_app/app/lib/main.dart</code> (danh sách delegate).</p>
 
-<div class="callout callout-warn"><span class="callout-icon">⚠️</span><div class="callout-body">Từ Flutter 3.50, <code>GlobalMaterialLocalizations</code>/<code>GlobalCupertinoLocalizations</code> của <code>flutter_localizations</code> bị <code>@Deprecated</code>, thay bằng bản trong <code>material_ui</code>/<code>cupertino_ui</code>. Hai bản phục vụ hai kiểu <code>MaterialLocalizations</code> <strong>khác nhau</strong> (của <code>package:flutter/material.dart</code> cũ và của <code>material_ui</code>), nên delegate bản cũ không cấp chuỗi cho widget <code>material_ui</code>: date picker lại hiện tiếng Anh; import đầy đủ cả hai thư viện thì trùng tên (<code>ambiguous_import</code>). <code>AppLocalizations.localizationsDelegates</code> do gen-l10n 3.50 sinh ra vẫn trỏ tới bản cũ, nên app <code>material_ui</code> tự ghép <code>[AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates]</code>.</div></div>
+<p><strong>Kết quả:</strong> khi thiết bị đặt tiếng Việt, picker hiện "Chọn phạm vi", nút "Lưu" và tên tháng tiếng Việt (chuỗi của <code>MaterialLocalizationVi</code> trong <code>material_ui</code> 1.2.0). Lệnh thêm dependency (<code>flutter pub add</code>) học ở 2.2.1 pub.dev and Package Management (chưa có bài).</p>
+
+<div class="callout callout-warn"><span class="callout-icon">⚠️</span><div class="callout-body">Từ Flutter 3.50, <code>GlobalMaterialLocalizations</code>/<code>GlobalCupertinoLocalizations</code> của <code>flutter_localizations</code> bị <code>@Deprecated</code>, thay bằng bản trong <code>material_ui</code>/<code>cupertino_ui</code>. Hai bản phục vụ hai kiểu <code>MaterialLocalizations</code> <strong>khác nhau</strong> (của <code>package:flutter/material.dart</code> cũ và của <code>material_ui</code>), nên delegate bản cũ không cấp chuỗi cho widget <code>material_ui</code>: date picker lại hiện tiếng Anh; import đầy đủ cả hai thư viện thì trùng tên (<code>ambiguous_import</code>). <code>AppLocalizations.localizationsDelegates</code> do gen-l10n 3.50 sinh ra vẫn trỏ tới bản cũ, nên app <code>material_ui</code> tự ghép <code>[AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates]</code>. <code>compass_app</code> (đã chuyển sang <code>material_ui</code>) đi đường khác cho cùng mục đích: <code>import 'package:flutter_localizations/flutter_localizations.dart' hide GlobalMaterialLocalizations;</code> để lấy <code>GlobalWidgetsLocalizations</code> từ <code>flutter_localizations</code> còn <code>GlobalMaterialLocalizations</code> từ <code>material_ui</code>, tránh trùng tên.</div></div>
 
 <p><code>intl: any</code> để pub chọn version thoả ràng buộc của <code>flutter_localizations</code> và <code>material_ui</code> (Flutter 3.50: <code>^0.20.3</code>); ghi version nằm ngoài ràng buộc đó thì <code>pub get</code> thất bại.</p>
 
@@ -17419,16 +18178,16 @@ nullable-getter: false</code></pre>
 <pre data-lang="json"><code>// lib/l10n/app_en.arb
 {
   "@@locale": "en",
-  "appTitle": "Shop",
+  "appTitle": "Trip planner",
   "@appTitle": {
-    "description": "App name shown in the app bar and the OS task switcher."
+    "description": "App name shown in the OS task switcher."
   }
 }</code></pre>
 
 <pre data-lang="json"><code>// lib/l10n/app_vi.arb
 {
   "@@locale": "vi",
-  "appTitle": "Cửa hàng"
+  "appTitle": "Lên lịch chuyến đi"
 }</code></pre>
 
 <p>Mỗi lần <code>flutter pub get</code>, <code>flutter run</code> hoặc <code>flutter build</code>, tool đọc <code>l10n.yaml</code> và sinh code; chạy riêng thì gọi <code>flutter gen-l10n</code>. File sinh ra nằm <strong>trong source của app</strong>, tại <code>arb-dir</code> (hoặc <code>output-dir</code>), và được import như mọi file Dart:</p>
@@ -17441,7 +18200,7 @@ nullable-getter: false</code></pre>
 └── app_localizations_vi.dart   ← class AppLocalizationsVi</code></pre>
 
 <pre data-lang="dart"><code>import 'l10n/app_localizations.dart';
-// hoặc: import 'package:shop/l10n/app_localizations.dart';</code></pre>
+// hoặc: import 'package:compass_app/l10n/app_localizations.dart';</code></pre>
 
 <div class="callout callout-important"><span class="callout-icon">🔴</span><div class="callout-body"><strong><code>package:flutter_gen</code> không còn tồn tại.</strong> Bài viết cũ import <code>package:flutter_gen/gen_l10n/app_localizations.dart</code>, một synthetic package mà tool tự tạo (mặc định tới 3.29). Từ 3.32 code sinh vào <code>arb-dir</code>, từ 3.35 synthetic package bị gỡ hẳn: <code>synthetic-package: true</code> trong <code>l10n.yaml</code> làm lệnh dừng với lỗi, <code>false</code> chỉ còn cảnh báo "no longer has any effect" (vẫn vậy ở 3.50). Nâng cấp project cũ: xoá dòng <code>synthetic-package</code>, đổi import sang file trong <code>lib/</code>, giữ <code>flutter: generate: true</code>.</div></div>
 
@@ -17492,7 +18251,7 @@ nullable-getter: false</code></pre>
   <li>Kết quả gom thành map <code>Type → tài nguyên</code> (<code>AppLocalizations → AppLocalizationsVi</code>, <code>MaterialLocalizations → MaterialLocalizationVi</code>...). <code>Localizations</code> build <code>_LocalizationsScope</code> (InheritedWidget giữ map) và <code>Directionality</code> lấy hướng chữ từ <code>WidgetsLocalizations</code>.</li>
   <li><code>AppLocalizations.of(context)</code> gọi <code>Localizations.of&lt;AppLocalizations&gt;</code>, bên trong là <code>dependOnInheritedWidgetOfExactType&lt;_LocalizationsScope&gt;()</code>: widget thành dependent của scope.</li>
   <li>Scope trả <code>typeToResources[AppLocalizations]</code>, tức <code>AppLocalizationsVi</code>.</li>
-  <li><code>l10n.cartItemCount(3)</code> chạy <code>Intl.pluralLogic</code> với <code>localeName = 'vi'</code>, trả <code>"3 sản phẩm"</code>.</li>
+  <li><code>l10n.selectedActivities(3)</code> chạy <code>Intl.pluralLogic</code> với <code>localeName = 'vi'</code>, trả <code>"Đã chọn 3 hoạt động"</code>.</li>
   <li>Locale đổi: bước 2–4 tạo map mới, <code>updateShouldNotify</code> thấy map khác nên mọi dependent ở bước 5 build lại.</li>
 </ol>
 
@@ -17502,14 +18261,14 @@ sequenceDiagram
     participant Loc as _LocalizationsState
     participant Del as AppLocalizations.delegate
     participant Scope as _LocalizationsScope
-    participant W as OrderSummaryPage
+    participant W as BookingScreen
     App-&gt;&gt;Loc: (1) Localizations(locale vi, delegates)
     Loc-&gt;&gt;Del: (2) isSupported(vi) rồi load(vi)
     Del--&gt;&gt;Loc: (3) SynchronousFuture với AppLocalizationsVi
     Loc-&gt;&gt;Scope: (4) build scope giữ map Type → tài nguyên, kèm Directionality
     W-&gt;&gt;Scope: (5) AppLocalizations.of(context) đăng ký phụ thuộc
     Scope--&gt;&gt;W: (6) AppLocalizationsVi
-    W-&gt;&gt;W: (7) cartItemCount(3) trả "3 sản phẩm"
+    W-&gt;&gt;W: (7) selectedActivities(3) trả "Đã chọn 3 hoạt động"
     Note over Loc,W: (8) locale đổi thì map mới, updateShouldNotify true, W build lại
 </div>
 
@@ -17572,63 +18331,68 @@ localeListResolutionCallback: (deviceLocales, supported) {
 
 <h3>6. ICU message: placeholder, plural, select</h3>
 
-<p>Giá trị trong ARB là <strong>ICU MessageFormat</strong>: cú pháp mô tả chỗ chèn giá trị và các nhánh theo số lượng hoặc lựa chọn. Lợi ích chính: <strong>quyết định ngữ pháp nằm trong bản dịch</strong>, không nằm trong code. Code chỉ truyền <code>count = 3</code>; bản tiếng Anh tự chọn "items", bản tiếng Việt không cần chọn.</p>
+<p>Giá trị trong ARB là <strong>ICU MessageFormat</strong>: cú pháp mô tả chỗ chèn giá trị và các nhánh theo số lượng hoặc lựa chọn. Lợi ích chính: <strong>quyết định ngữ pháp nằm trong bản dịch</strong>, không nằm trong code. Code chỉ truyền <code>count = 3</code>; bản tiếng Anh tự chọn "activities", bản tiếng Việt không cần chọn.</p>
 
 <p><strong>Placeholder</strong> đặt trong <code>{}</code>, khai báo trong metadata với <code>type</code> (<code>String</code>, <code>int</code>, <code>double</code>, <code>num</code>, <code>DateTime</code>, <code>Object</code>) và tuỳ chọn <code>format</code>:</p>
 
-<pre data-lang="json"><code>"greeting": "Hello, {userName}!",
-"@greeting": {
-  "description": "Greeting on the home screen.",
+<pre data-lang="json"><code>"nameTrips": "{name}'s Trips",
+"@nameTrips": {
+  "description": "Title of the home screen, above the user's list of booked trips.",
   "placeholders": {
-    "userName": { "type": "String", "example": "Lan" }
+    "name": { "type": "String", "example": "Sofie" }
   }
 }</code></pre>
 
+<p><code>compass_app</code> có đúng chuỗi này nhưng tự thay bằng <code>_get('nameTrips').replaceAll('{name}', name)</code>; với ARB, generator sinh method <code>nameTrips(String name)</code> và kiểm tra placeholder lúc sinh code. Nháy đơn trong <code>'s</code> là chữ thường vì <code>use-escaping</code> đang tắt (xem cuối mục).</p>
+
 <p><strong>Plural</strong>: <code>{count, plural, =0{...} =1{...} other{...}}</code>. Nhánh hợp lệ gồm <code>=0</code>, <code>=1</code>, <code>=2</code> (khớp đúng số) và các <strong>category</strong> của CLDR: <code>zero</code>, <code>one</code>, <code>two</code>, <code>few</code>, <code>many</code>, <code>other</code>; chỉ <code>other</code> bắt buộc. Mỗi ngôn ngữ dùng một tập category: tiếng Việt chỉ có <code>other</code>, tiếng Anh có <code>one</code> và <code>other</code>, tiếng Nga có <code>one</code>, <code>few</code>, <code>many</code>, <code>other</code>. Translator viết đúng các nhánh ngôn ngữ mình cần, và <code>Intl.pluralLogic</code> chọn nhánh theo quy tắc CLDR của locale lúc chạy.</p>
 
-<p><strong>Select</strong>: <code>{status, select, pending{...} shipping{...} other{...}}</code>. So sánh phân biệt hoa thường, giá trị không khớp rơi vào <code>other</code>; hợp với giá trị enum từ server. Plural và select lồng nhau được (từ Flutter 3.7).</p>
+<p><strong>Select</strong>: <code>{timeOfDay, select, morning{...} evening{...} other{...}}</code>. So sánh phân biệt hoa thường, giá trị không khớp rơi vào <code>other</code>; hợp với giá trị enum từ server. Plural và select lồng nhau được (từ Flutter 3.7).</p>
 
 <p><strong>Format</strong> của số dùng tên constructor của <code>NumberFormat</code> (<code>compact</code>, <code>currency</code>, <code>decimalPattern</code>, <code>percentPattern</code>, <code>simpleCurrency</code>...); tham số tên như <code>name</code>, <code>decimalDigits</code> truyền qua <code>optionalParameters</code>. <strong>Format</strong> của <code>DateTime</code> dùng tên skeleton của <code>DateFormat</code> (<code>yMd</code>, <code>yMMMd</code>, <code>jm</code>...), ghép bằng <code>+</code> (<code>"yMMMd+jm"</code> sinh <code>DateFormat.yMMMd(locale).add_jm()</code>), hoặc pattern tự do khi đặt <code>"isCustomDateFormat": "true"</code>.</p>
 
-<h4>Ví dụ: số sản phẩm trong giỏ và trạng thái đơn hàng</h4>
+<h4>Ví dụ: số hoạt động đã chọn, buổi trong ngày và ngày chuyến đi</h4>
 
-<p><strong>Bài toán:</strong> badge giỏ hàng cần "Your cart is empty" / "1 item" / "3 items" và "Giỏ hàng trống" / "3 sản phẩm"; nhãn trạng thái nhận <code>pending</code>/<code>shipping</code>/<code>delivered</code> từ API; dòng ngày đặt cần cả ngày và giờ.</p>
+<p><strong>Bài toán:</strong> màn hình chọn hoạt động của <code>compass_app</code> có thanh dưới đếm số hoạt động đã chọn; sample viết <code>'{1} selected'</code> và thay số bằng <code>replaceAll</code>, không có số nhiều và không dịch được. Cần "No activities selected" / "1 activity selected" / "3 activities selected" và "Chưa chọn hoạt động nào" / "Đã chọn 3 hoạt động". Mỗi hoạt động có <code>timeOfDay</code> từ dữ liệu (<code>any</code>, <code>morning</code>, <code>afternoon</code>, <code>evening</code>, <code>night</code>), sample hiện thẳng <code>activity.timeOfDay.name.toUpperCase()</code> nên luôn ra chữ Anh. Ngày chuyến đi (<code>startDate</code>, <code>endDate</code> của <code>Booking</code>) sample format bằng pattern cứng.</p>
 
 <pre data-lang="json"><code>// lib/l10n/app_en.arb (trích)
-"cartItemCount": "{count, plural, =0{Your cart is empty} =1{1 item} other{{count} items}}",
-"@cartItemCount": {
-  "description": "Number of products in the cart, shown on the cart badge and summary.",
+"selectedActivities": "{count, plural, =0{No activities selected} =1{1 activity selected} other{{count} activities selected}}",
+"@selectedActivities": {
+  "description": "Bottom bar of the activities screen and summary on the booking screen.",
   "placeholders": {
     "count": { "type": "int", "format": "decimalPattern" }
   }
 },
-"orderStatus": "{status, select, pending{Waiting for confirmation} shipping{On the way} delivered{Delivered} other{Unknown status}}",
-"@orderStatus": {
-  "description": "Order status label. status is one of: pending, shipping, delivered.",
+"activityTimeOfDay": "{timeOfDay, select, any{Any time} morning{Morning} afternoon{Afternoon} evening{Evening} night{Night} other{Any time}}",
+"@activityTimeOfDay": {
+  "description": "Label above an activity name. timeOfDay is one of: any, morning, afternoon, evening, night.",
   "placeholders": {
-    "status": { "type": "String" }
+    "timeOfDay": { "type": "String" }
   }
 },
-"orderPlacedAt": "Ordered on {date}",
-"@orderPlacedAt": {
-  "description": "Order date and time in the order summary.",
+"tripDates": "{start} – {end}",
+"@tripDates": {
+  "description": "Start and end date of a trip, shown under the destination name.",
   "placeholders": {
-    "date": { "type": "DateTime", "format": "yMMMd+jm" }
+    "start": { "type": "DateTime", "format": "MMMd" },
+    "end": { "type": "DateTime", "format": "MMMd" }
   }
 }</code></pre>
 
 <pre data-lang="json"><code>// lib/l10n/app_vi.arb (trích)
-"cartItemCount": "{count, plural, =0{Giỏ hàng trống} other{{count} sản phẩm}}",
-"orderStatus": "{status, select, pending{Chờ xác nhận} shipping{Đang giao} delivered{Đã giao} other{Không rõ trạng thái}}",
-"orderPlacedAt": "Đặt lúc {date}"</code></pre>
+"selectedActivities": "{count, plural, =0{Chưa chọn hoạt động nào} other{Đã chọn {count} hoạt động}}",
+"activityTimeOfDay": "{timeOfDay, select, any{Bất kỳ lúc nào} morning{Buổi sáng} afternoon{Buổi chiều} evening{Buổi tối} night{Ban đêm} other{Bất kỳ lúc nào}}",
+"tripDates": "{start} – {end}"</code></pre>
 
-<p>Bản tiếng Việt không có nhánh <code>=1</code> vì tiếng Việt không đổi dạng theo số. <code>{count}</code> trong nhánh là giá trị <strong>đã format</strong> theo <code>decimalPattern</code>, nên 1200 hiện "1,200 items" và "1.200 sản phẩm".</p>
+<p>Bản tiếng Việt không có nhánh <code>=1</code> vì tiếng Việt không đổi dạng theo số, và đặt số ở giữa câu ("Đã chọn 3 hoạt động") mà code không phải biết. <code>{count}</code> trong nhánh là giá trị <strong>đã format</strong> theo <code>decimalPattern</code>, nên 1200 hiện "1,200 activities selected" và "Đã chọn 1.200 hoạt động". <code>MMMd</code> là skeleton: mỗi locale tự quyết thứ tự ngày, tháng.</p>
 
-<pre data-lang="dart"><code>// Trong build của màn hình đơn hàng
+<pre data-lang="dart"><code>// Trong build của màn hình chuyến đi
 final l10n = AppLocalizations.of(context);
-Text(l10n.cartItemCount(order.itemCount));
-Text(l10n.orderStatus(order.status.name)); // enum OrderStatus { pending, shipping, delivered }
-Text(l10n.orderPlacedAt(order.placedAt));</code></pre>
+Text(l10n.selectedActivities(booking.activity.length));
+Text(l10n.activityTimeOfDay(activity.timeOfDay.name)); // enum TimeOfDay { any, morning, afternoon, evening, night }
+Text(l10n.tripDates(booking.startDate, booking.endDate));</code></pre>
+
+<p>Chuyển thể từ <code>compass_app/app/lib/ui/activities/widgets/activities_screen.dart</code> (<code>_BottomArea</code>), <code>activity_entry.dart</code> và <code>compass_app/app/lib/domain/models/activity/activity.dart</code> (enum <code>TimeOfDay</code>).</p>
 
 <p><strong>Kết quả</strong> (<code>intl</code> 0.20.3):</p>
 
@@ -17642,29 +18406,29 @@ Text(l10n.orderPlacedAt(order.placedAt));</code></pre>
   </thead>
   <tbody>
     <tr style="border-bottom:1px solid #21262d;">
-      <td style="padding:8px 12px;font-weight:600;"><code>cartItemCount(0)</code></td>
-      <td style="padding:8px 12px;">Your cart is empty</td>
-      <td style="padding:8px 12px;">Giỏ hàng trống</td>
+      <td style="padding:8px 12px;font-weight:600;"><code>selectedActivities(0)</code></td>
+      <td style="padding:8px 12px;">No activities selected</td>
+      <td style="padding:8px 12px;">Chưa chọn hoạt động nào</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
-      <td style="padding:8px 12px;font-weight:600;"><code>cartItemCount(1)</code></td>
-      <td style="padding:8px 12px;">1 item</td>
-      <td style="padding:8px 12px;">1 sản phẩm</td>
+      <td style="padding:8px 12px;font-weight:600;"><code>selectedActivities(1)</code></td>
+      <td style="padding:8px 12px;">1 activity selected</td>
+      <td style="padding:8px 12px;">Đã chọn 1 hoạt động</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
-      <td style="padding:8px 12px;font-weight:600;"><code>cartItemCount(3)</code></td>
-      <td style="padding:8px 12px;">3 items</td>
-      <td style="padding:8px 12px;">3 sản phẩm</td>
+      <td style="padding:8px 12px;font-weight:600;"><code>selectedActivities(3)</code></td>
+      <td style="padding:8px 12px;">3 activities selected</td>
+      <td style="padding:8px 12px;">Đã chọn 3 hoạt động</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
-      <td style="padding:8px 12px;font-weight:600;"><code>orderStatus('shipping')</code></td>
-      <td style="padding:8px 12px;">On the way</td>
-      <td style="padding:8px 12px;">Đang giao</td>
+      <td style="padding:8px 12px;font-weight:600;"><code>activityTimeOfDay('evening')</code></td>
+      <td style="padding:8px 12px;">Evening</td>
+      <td style="padding:8px 12px;">Buổi tối</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
-      <td style="padding:8px 12px;font-weight:600;"><code>orderPlacedAt(DateTime(2026, 11, 17, 14, 30))</code></td>
-      <td style="padding:8px 12px;">Ordered on Nov 17, 2026 2:30 PM</td>
-      <td style="padding:8px 12px;">Đặt lúc 17 thg 11, 2026 14:30</td>
+      <td style="padding:8px 12px;font-weight:600;"><code>tripDates(DateTime(2026, 11, 17), DateTime(2026, 11, 21))</code></td>
+      <td style="padding:8px 12px;">Nov 17 – Nov 21</td>
+      <td style="padding:8px 12px;">17 thg 11 – 21 thg 11</td>
     </tr>
   </tbody>
 </table>
@@ -17673,7 +18437,7 @@ Text(l10n.orderPlacedAt(order.placedAt));</code></pre>
 
 <h3>7. Số, tiền tệ và ngày giờ theo locale với intl</h3>
 
-<p>ARB hợp khi định dạng là một phần của câu và <strong>cố định</strong> (ngưỡng miễn phí vận chuyển luôn tính bằng VND). Nhưng tiền tệ thường đến từ dữ liệu: cùng một danh sách có sản phẩm giá VND và gói dịch vụ giá USD. Khi đó gọi <code>intl</code> trực tiếp, truyền <strong>locale của giao diện</strong> và <strong>mã tiền tệ của dữ liệu</strong>:</p>
+<p>ARB hợp khi định dạng là một phần của câu và <strong>cố định</strong> (phí đổi ngày chuyến đi luôn tính bằng USD). Nhưng tiền tệ thường đến từ dữ liệu: cùng một lịch trình có hoạt động ở vịnh Hạ Long tính bằng VND và hoạt động ở Alaska tính bằng USD. Khi đó gọi <code>intl</code> trực tiếp, truyền <strong>locale của giao diện</strong> và <strong>mã tiền tệ của dữ liệu</strong>:</p>
 
 <p><code>NumberFormat.simpleCurrency</code> in ký hiệu ngắn và lấy số chữ số thập phân theo ISO 4217 (VND 0, USD 2); <code>currency</code> mặc định in mã; <code>decimalPattern</code>, <code>compact</code> cho số thường và số rút gọn ("1,25 Tr", "1.25M"). Skeleton của <code>DateFormat</code> (<code>yMd</code>, <code>jm</code>...) chỉ mô tả <strong>thành phần</strong> cần hiện, thứ tự và dấu phân cách do locale quyết định; pattern cứng như <code>'dd/MM/yyyy'</code> bỏ qua quy tắc của locale.</p>
 
@@ -17721,9 +18485,11 @@ Text(l10n.orderPlacedAt(order.placedAt));</code></pre>
 
 <p>Dòng thứ tư là cái bẫy: không truyền <code>name</code> thì <code>intl</code> lấy tiền tệ <strong>mặc định của locale</strong>, nên đổi giao diện sang tiếng Anh biến 1.250.000 đồng thành 1.250.000 đô la.</p>
 
-<h4>Ví dụ: hiển thị giá sản phẩm VND và gói dịch vụ USD</h4>
+<p>Bẫy tương tự với ngày: <code>DateFormat('d MMM')</code> không truyền locale thì dùng <code>Intl.getCurrentLocale()</code>, tức <code>Intl.defaultLocale</code> hoặc, khi nó <code>null</code>, <code>Intl.systemLocale</code> (mặc định <code>en_US</code>). Flutter không gán <code>Intl.defaultLocale</code> theo <code>Localizations</code> (không chỗ nào trong framework, <code>flutter_localizations</code> hay <code>material_ui</code> gán nó), nên nếu app không tự gán thì ngày ra theo <code>en_US</code>. Hàm <code>dateFormatStartEnd</code> của <code>compass_app</code> viết như vậy và in "17 - 21 Nov" kể cả khi giao diện tiếng Việt; truyền locale (<code>DateFormat('d MMM', 'vi')</code>) thì ra "21 thg 11" nhưng thứ tự vẫn do pattern cứng quyết định, còn skeleton <code>DateFormat.MMMd(localeName)</code> để locale quyết cả thứ tự.</p>
 
-<p><strong>Bài toán:</strong> màn hình thanh toán hiện giá sản phẩm (VND) và phí giao nhanh quốc tế (USD), đúng cách viết của ngôn ngữ giao diện.</p>
+<h4>Ví dụ: chi phí hoạt động theo tiền tệ của điểm đến</h4>
+
+<p><strong>Bài toán:</strong> màn hình chuyến đi hiện chi phí từng hoạt động bằng tiền của nơi diễn ra nó (VND ở Hạ Long, USD ở Alaska), đúng cách viết của ngôn ngữ giao diện. <code>Activity</code> của <code>compass_app</code> chỉ có <code>price</code> là <strong>mức giá</strong> 1–4, không có số tiền; ví dụ giả định API trả thêm <code>cost</code> gồm số tiền và mã tiền tệ.</p>
 
 <pre data-lang="dart"><code>// money.dart
 import 'package:intl/intl.dart';
@@ -17748,14 +18514,14 @@ String formatMoney(Money money, String localeName) {
 
 <pre data-lang="dart"><code>// Trong build
 final l10n = AppLocalizations.of(context);
-Text(l10n.orderTotal(formatMoney(const Money(1250000, 'VND'), l10n.localeName)));
-Text(l10n.orderTotal(formatMoney(const Money(49.99, 'USD'), l10n.localeName)));</code></pre>
+Text(l10n.activityCost(formatMoney(const Money(1250000, 'VND'), l10n.localeName))); // kayak ở Hạ Long
+Text(l10n.activityCost(formatMoney(const Money(49.99, 'USD'), l10n.localeName))); // trekking ở Alaska</code></pre>
 
-<p>với <code>"orderTotal": "Total: {amount}"</code>, placeholder <code>amount</code> kiểu <code>String</code>: câu do translator quyết định, con số đã format sẵn.</p>
+<p>với <code>"activityCost": "Cost: {amount}"</code>, placeholder <code>amount</code> kiểu <code>String</code>: câu do translator quyết định, con số đã format sẵn.</p>
 
-<p><strong>Kết quả:</strong> tiếng Việt "Tổng cộng: 1.250.000 ₫" và "Tổng cộng: 49,99 $"; tiếng Anh "Total: ₫1,250,000" và "Total: $49.99". Giá trị tiền không đổi, chỉ cách viết đổi; quy đổi tỷ giá là nghiệp vụ, không phải localization.</p>
+<p><strong>Kết quả:</strong> tiếng Việt "Chi phí: 1.250.000 ₫" và "Chi phí: 49,99 $"; tiếng Anh "Cost: ₫1,250,000" và "Cost: $49.99". Giá trị tiền không đổi, chỉ cách viết đổi; quy đổi tỷ giá là nghiệp vụ, không phải localization.</p>
 
-<div class="callout callout-warn"><span class="callout-icon">⚠️</span><div class="callout-body"><code>DateFormat</code> không đổi múi giờ. Thời điểm từ API thường là UTC; gọi <code>.toLocal()</code> (hoặc chuyển sang múi giờ của cửa hàng nếu nghiệp vụ yêu cầu) <strong>trước</strong> khi format.</div></div>
+<div class="callout callout-warn"><span class="callout-icon">⚠️</span><div class="callout-body"><code>DateFormat</code> không đổi múi giờ. Thời điểm từ API thường là UTC; gọi <code>.toLocal()</code> (hoặc chuyển sang múi giờ của điểm đến nếu nghiệp vụ yêu cầu, như giờ bắt đầu một tour) <strong>trước</strong> khi format.</div></div>
 
 <h3>8. Hướng chữ: RTL và Directionality</h3>
 
@@ -17850,7 +18616,7 @@ sequenceDiagram
 
 <ul>
   <li><strong>Metadata là ngữ cảnh</strong>: <code>description</code> nói chuỗi nằm ở đâu, giới hạn độ dài, các giá trị của select; <code>example</code> cho thấy câu hoàn chỉnh.</li>
-  <li><strong>Key đặt theo ý nghĩa</strong> (<code>orderStatusShipping</code>, không phải <code>onTheWay</code>), và không dùng lại một key cho hai ngữ cảnh chỉ vì tiếng Anh trùng chữ ("Order" danh từ và động từ).</li>
+  <li><strong>Key đặt theo ý nghĩa</strong> (<code>errorWhileDeletingBooking</code> như <code>compass_app</code>, không phải <code>failedText</code>), và không dùng lại một key cho hai ngữ cảnh chỉ vì tiếng Anh trùng chữ ("Close" là nút đóng dialog, tiếng Việt "Đóng", nhưng cũng là nhãn bộ lọc khoảng cách "gần", tiếng Việt "Gần").</li>
 </ul>
 
 <p><strong>Key thiếu không làm build lỗi.</strong> <code>app_vi.arb</code> thiếu key thì gen-l10n dùng chuỗi <strong>của file template</strong> cho key đó và chỉ in tóm tắt trên console: người dùng thấy câu tiếng Anh lạc giữa màn hình, không test nào thất bại.</p>
@@ -17918,7 +18684,7 @@ abstract class AppLocalizations {
   static const List&lt;Locale&gt; supportedLocales = &lt;Locale&gt;[Locale('en'), Locale('vi')];
 
   String get appTitle;
-  String cartItemCount(int count);
+  String selectedActivities(int count);
   // ... một khai báo cho mỗi key
 }
 
@@ -17950,17 +18716,17 @@ class AppLocalizationsVi extends AppLocalizations {
   AppLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
-  String get appTitle =&gt; 'Cửa hàng';
+  String get appTitle =&gt; 'Lên lịch chuyến đi';
 
   @override
-  String cartItemCount(int count) {
+  String selectedActivities(int count) {
     final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString sản phẩm',
-      zero: 'Giỏ hàng trống',
+      other: 'Đã chọn $countString hoạt động',
+      zero: 'Chưa chọn hoạt động nào',
     );
     return '$_temp0';
   }
@@ -17975,74 +18741,164 @@ class AppLocalizationsVi extends AppLocalizations {
   <li><strong><code>=0</code>, <code>=1</code> thành tham số <code>zero:</code>, <code>one:</code></strong> của <code>Intl.pluralLogic</code>, hàm này ưu tiên khớp <strong>đúng số</strong> rồi mới áp quy tắc CLDR. Vì <code>=1</code> và <code>one</code> cùng đổ vào <code>one</code>, một message không thể có hai nhánh khác nhau cho chúng (tool cảnh báo nhánh sau đè nhánh trước), và <code>=3</code> trở lên là lỗi cú pháp.</li>
 </ul>
 
+<h3>So với delegate tự viết của compass_app</h3>
+
+<p>gen-l10n không phải điều kiện của cơ chế ở mục 4: bất kỳ class nào cũng thành tài nguyên localization nếu có một <code>LocalizationsDelegate</code> cho nó. <code>compass_app</code> làm đúng như vậy, không dùng ARB:</p>
+
+<pre data-lang="dart"><code>// compass_app/app/lib/ui/core/localization/applocalization.dart (rút gọn)
+class AppLocalization {
+  static AppLocalization of(BuildContext context) {
+    return Localizations.of&lt;AppLocalization&gt;(context, AppLocalization)!;
+  }
+
+  static const _strings = &lt;String, String&gt;{
+    'activities': 'Activities',
+    'nameTrips': '{name}\\'s Trips',
+    'selected': '{1} selected',
+    // ... khoảng 30 chuỗi
+  };
+
+  // Key không có trong map thì hiện "[LABEL]"
+  static String _get(String label) =&gt;
+      _strings[label] ?? '[\${label.toUpperCase()}]';
+
+  String get activities =&gt; _get('activities');
+
+  String nameTrips(String name) =&gt; _get('nameTrips').replaceAll('{name}', name);
+
+  String selected(int value) =&gt;
+      _get('selected').replaceAll('{1}', value.toString());
+}
+
+class AppLocalizationDelegate extends LocalizationsDelegate&lt;AppLocalization&gt; {
+  @override
+  bool isSupported(Locale locale) =&gt; locale.languageCode == 'en';
+
+  @override
+  Future&lt;AppLocalization&gt; load(Locale locale) {
+    return SynchronousFuture(AppLocalization());
+  }
+
+  @override
+  bool shouldReload(covariant LocalizationsDelegate&lt;AppLocalization&gt; old) =&gt;
+      false;
+}</code></pre>
+
+<p>Hai cách chung phần phân phối (<code>Localizations.of&lt;T&gt;</code>, <code>load</code> trả <code>SynchronousFuture</code>, <code>shouldReload</code> trả <code>false</code>), khác ở phần sinh tài nguyên:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Khía cạnh</th>
+      <th style="padding:8px 12px;text-align:left;">Delegate tự viết của <code>compass_app</code></th>
+      <th style="padding:8px 12px;text-align:left;">gen-l10n</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Nơi chứa chuỗi</td>
+      <td style="padding:8px 12px;"><code>Map&lt;String, String&gt;</code> trong Dart</td>
+      <td style="padding:8px 12px;">File ARB, TMS đọc và ghi được</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Gõ sai key trong getter</td>
+      <td style="padding:8px 12px;">Không lỗi compile, màn hình hiện <code>[NAMETRIPS]</code></td>
+      <td style="padding:8px 12px;">Không có getter đó, lỗi compile</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Placeholder</td>
+      <td style="padding:8px 12px;"><code>replaceAll('{1}', ...)</code> tự viết cho từng chuỗi</td>
+      <td style="padding:8px 12px;">Method có tham số kiểu, format số và ngày theo locale</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Số nhiều, select</td>
+      <td style="padding:8px 12px;">Không có ("1 selected", "3 selected" cùng một dạng)</td>
+      <td style="padding:8px 12px;">Nhánh ICU, chọn theo CLDR</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Thêm ngôn ngữ</td>
+      <td style="padding:8px 12px;">Thêm map, sửa <code>isSupported</code> và <code>load</code></td>
+      <td style="padding:8px 12px;">Thêm một file ARB</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Cách tự viết hợp với app một ngôn ngữ muốn gom chuỗi về một chỗ (đúng tình trạng của sample, <code>MaterialApp</code> không khai báo <code>supportedLocales</code> nên dùng mặc định <code>[Locale('en', 'US')]</code>); khi thêm ngôn ngữ thứ hai, chuyển sang ARB đỡ phải tự làm lại plural và format. Delegate tự viết vẫn đáng dùng cho tài nguyên không phải chuỗi giao diện, ví dụ bản dịch tải từ server: <code>load</code> trả <code>Future</code> thật và <code>Localizations</code> giữ locale cũ tới khi tải xong (điểm thứ ba ở trên).</p>
+
 <h2>Ví dụ thực tế</h2>
 
-<h3>Bài toán chính: app bán hàng Việt–Anh có giá, ngày giờ, số nhiều và đổi ngôn ngữ trong app</h3>
+<h3>Bài toán chính: màn hình chuyến đi Việt–Anh của compass_app</h3>
 
-<p><strong>Yêu cầu:</strong> app theo ngôn ngữ thiết bị (tiếng Việt nếu có trong danh sách ưu tiên, ngược lại tiếng Anh), cho người dùng ép ngôn ngữ trong app, hiển thị đơn hàng gồm số sản phẩm, tổng tiền VND, ngày giờ đặt, trạng thái từ API, và banner miễn phí vận chuyển với ngưỡng luôn tính bằng VND. Code đã qua <code>flutter analyze</code> với <code>material_ui</code> 1.2.0.</p>
+<p><strong>Yêu cầu:</strong> đưa màn hình chi tiết chuyến đi của <code>compass_app</code> (vốn chỉ có tiếng Anh, chuỗi trong <code>AppLocalization</code> tự viết) sang gen-l10n với tiếng Việt và tiếng Anh. App theo ngôn ngữ thiết bị (tiếng Việt nếu có trong danh sách ưu tiên, ngược lại tiếng Anh), cho người dùng ép ngôn ngữ trong app, hiển thị tiêu đề có tên người dùng, ngày chuyến đi, số hoạt động đã chọn, buổi và chi phí của từng hoạt động theo tiền tệ của dữ liệu, và phí đổi ngày luôn tính bằng USD. Code đã qua <code>flutter analyze</code> và widget test với <code>material_ui</code> 1.2.0.</p>
 
 <pre data-lang="text"><code>lib/
 ├── l10n/
 │   ├── app_en.arb              ← template, có metadata
 │   ├── app_vi.arb
 │   └── app_localizations*.dart ← sinh bởi gen-l10n
+├── booking.dart                ← Booking, Activity, TimeOfDay rút gọn từ compass_app
 ├── money.dart                  ← Money + formatMoney (mục 7)
 ├── locale_controller.dart
 ├── main.dart
-├── order_summary_page.dart
+├── booking_screen.dart
 └── language_settings_sheet.dart
 l10n.yaml                       ← như ví dụ mục 11</code></pre>
 
 <pre data-lang="json"><code>// lib/l10n/app_en.arb
 {
   "@@locale": "en",
-  "appTitle": "Shop",
+  "appTitle": "Trip planner",
   "@appTitle": {
-    "description": "App name shown in the app bar and the OS task switcher."
+    "description": "App name shown in the OS task switcher."
   },
-  "greeting": "Hello, {userName}!",
-  "@greeting": {
-    "description": "Greeting on the home screen.",
+  "nameTrips": "{name}'s Trips",
+  "@nameTrips": {
+    "description": "Title of the home screen, above the user's list of booked trips.",
     "placeholders": {
-      "userName": { "type": "String", "example": "Lan" }
+      "name": { "type": "String", "example": "Sofie" }
     }
   },
-  "cartItemCount": "{count, plural, =0{Your cart is empty} =1{1 item} other{{count} items}}",
-  "@cartItemCount": {
-    "description": "Number of products in the cart, shown on the cart badge and summary.",
+  "tripDates": "{start} – {end}",
+  "@tripDates": {
+    "description": "Start and end date of a trip, shown under the destination name.",
+    "placeholders": {
+      "start": { "type": "DateTime", "format": "MMMd" },
+      "end": { "type": "DateTime", "format": "MMMd" }
+    }
+  },
+  "selectedActivities": "{count, plural, =0{No activities selected} =1{1 activity selected} other{{count} activities selected}}",
+  "@selectedActivities": {
+    "description": "Bottom bar of the activities screen and summary on the booking screen.",
     "placeholders": {
       "count": { "type": "int", "format": "decimalPattern" }
     }
   },
-  "orderPlacedAt": "Ordered on {date}",
-  "@orderPlacedAt": {
-    "description": "Order date and time in the order summary.",
+  "yourChosenActivities": "Your chosen activities",
+  "@yourChosenActivities": {
+    "description": "Section title above the list of activities in a booking."
+  },
+  "activityTimeOfDay": "{timeOfDay, select, any{Any time} morning{Morning} afternoon{Afternoon} evening{Evening} night{Night} other{Any time}}",
+  "@activityTimeOfDay": {
+    "description": "Label above an activity name. timeOfDay is one of: any, morning, afternoon, evening, night.",
     "placeholders": {
-      "date": { "type": "DateTime", "format": "yMMMd+jm" }
+      "timeOfDay": { "type": "String" }
     }
   },
-  "orderStatus": "{status, select, pending{Waiting for confirmation} shipping{On the way} delivered{Delivered} other{Unknown status}}",
-  "@orderStatus": {
-    "description": "Order status label. status is one of: pending, shipping, delivered.",
-    "placeholders": {
-      "status": { "type": "String" }
-    }
-  },
-  "orderTotal": "Total: {amount}",
-  "@orderTotal": {
-    "description": "Order total. amount is already formatted with its currency, for example $49.99 or 1.250.000 ₫.",
+  "activityCost": "Cost: {amount}",
+  "@activityCost": {
+    "description": "Cost of one activity. amount is already formatted with its currency, for example $49.99 or 1.250.000 ₫.",
     "placeholders": {
       "amount": { "type": "String", "example": "$49.99" }
     }
   },
-  "freeShippingThreshold": "Free shipping on orders over {amount}",
-  "@freeShippingThreshold": {
-    "description": "Promotion banner. The threshold is always in VND.",
+  "rescheduleFee": "Changing dates costs {amount}",
+  "@rescheduleFee": {
+    "description": "Note at the bottom of the booking screen. The fee is always charged in USD.",
     "placeholders": {
       "amount": {
         "type": "int",
         "format": "simpleCurrency",
-        "optionalParameters": { "name": "VND" }
+        "optionalParameters": { "name": "USD" }
       }
     }
   },
@@ -18059,16 +18915,76 @@ l10n.yaml                       ← như ví dụ mục 11</code></pre>
 <pre data-lang="json"><code>// lib/l10n/app_vi.arb
 {
   "@@locale": "vi",
-  "appTitle": "Cửa hàng",
-  "greeting": "Xin chào, {userName}!",
-  "cartItemCount": "{count, plural, =0{Giỏ hàng trống} other{{count} sản phẩm}}",
-  "orderPlacedAt": "Đặt lúc {date}",
-  "orderStatus": "{status, select, pending{Chờ xác nhận} shipping{Đang giao} delivered{Đã giao} other{Không rõ trạng thái}}",
-  "orderTotal": "Tổng cộng: {amount}",
-  "freeShippingThreshold": "Miễn phí vận chuyển cho đơn từ {amount}",
+  "appTitle": "Lên lịch chuyến đi",
+  "nameTrips": "Chuyến đi của {name}",
+  "tripDates": "{start} – {end}",
+  "selectedActivities": "{count, plural, =0{Chưa chọn hoạt động nào} other{Đã chọn {count} hoạt động}}",
+  "yourChosenActivities": "Hoạt động bạn đã chọn",
+  "activityTimeOfDay": "{timeOfDay, select, any{Bất kỳ lúc nào} morning{Buổi sáng} afternoon{Buổi chiều} evening{Buổi tối} night{Ban đêm} other{Bất kỳ lúc nào}}",
+  "activityCost": "Chi phí: {amount}",
+  "rescheduleFee": "Phí đổi ngày: {amount}",
   "languageSetting": "Ngôn ngữ",
   "followSystem": "Theo ngôn ngữ thiết bị"
 }</code></pre>
+
+<pre data-lang="dart"><code>// booking.dart
+import 'money.dart';
+
+// Trùng tên với class TimeOfDay của Material: file nào import cả hai
+// mà gọi tên này sẽ lỗi ambiguous_import, nên màn hình chỉ dùng \`.name\`.
+enum TimeOfDay { any, morning, afternoon, evening, night }
+
+class Activity {
+  const Activity({
+    required this.name,
+    required this.timeOfDay,
+    required this.cost,
+  });
+
+  final String name; // dữ liệu từ server, không nằm trong ARB
+  final TimeOfDay timeOfDay;
+  final Money cost; // giả định: sample chỉ có price là mức giá 1–4
+}
+
+class Booking {
+  const Booking({
+    required this.destinationName,
+    required this.startDate,
+    required this.endDate,
+    required this.activity,
+  });
+
+  final String destinationName;
+  final DateTime startDate;
+  final DateTime endDate;
+  final List&lt;Activity&gt; activity;
+}
+
+/// Dữ liệu mẫu; compass_app đọc điểm đến và hoạt động từ assets qua repository.
+final haLongBooking = Booking(
+  destinationName: 'Ha Long Bay',
+  startDate: DateTime(2026, 11, 17),
+  endDate: DateTime(2026, 11, 21),
+  activity: const [
+    Activity(
+      name: 'Kayaking Adventure',
+      timeOfDay: TimeOfDay.morning,
+      cost: Money(1250000, 'VND'),
+    ),
+    Activity(
+      name: 'Sunset Cruise with Squid Fishing',
+      timeOfDay: TimeOfDay.evening,
+      cost: Money(850000, 'VND'),
+    ),
+    Activity(
+      name: 'Visit a Pearl Farm',
+      timeOfDay: TimeOfDay.any,
+      cost: Money(400000, 'VND'),
+    ),
+  ],
+);</code></pre>
+
+<p>Chuyển thể từ <code>compass_app/app/lib/domain/models/booking/booking.dart</code> và <code>domain/models/activity/activity.dart</code> (bỏ <code>freezed</code> và các trường không dùng, thay <code>Destination destination</code> bằng <code>destinationName</code>, thêm <code>cost</code>; tên điểm đến và hoạt động lấy từ <code>assets/destinations.json</code>, <code>assets/activities.json</code>).</p>
 
 <pre data-lang="dart"><code>// locale_controller.dart
 import 'package:flutter/widgets.dart';
@@ -18086,16 +19002,17 @@ class LocaleController extends ValueNotifier&lt;Locale?&gt; {
 <pre data-lang="dart"><code>// main.dart
 import 'package:material_ui/material_ui.dart';
 
+import 'booking.dart';
+import 'booking_screen.dart';
 import 'l10n/app_localizations.dart';
 import 'locale_controller.dart';
-import 'order_summary_page.dart';
 
 void main() {
-  runApp(ShopApp(localeController: LocaleController()));
+  runApp(MainApp(localeController: LocaleController()));
 }
 
-class ShopApp extends StatelessWidget {
-  const ShopApp({super.key, required this.localeController});
+class MainApp extends StatelessWidget {
+  const MainApp({super.key, required this.localeController});
 
   final LocaleController localeController;
 
@@ -18122,48 +19039,34 @@ class ShopApp extends StatelessWidget {
                 deviceLocales?.any((l) =&gt; l.languageCode == 'vi') ?? false;
             return prefersVietnamese ? const Locale('vi') : const Locale('en');
           },
-          home: OrderSummaryPage(localeController: localeController),
+          home: BookingScreen(
+            booking: haLongBooking,
+            localeController: localeController,
+          ),
         );
       },
     );
   }
 }</code></pre>
 
-<pre data-lang="dart"><code>// order_summary_page.dart
+<pre data-lang="dart"><code>// booking_screen.dart
 import 'package:material_ui/material_ui.dart';
 
+import 'booking.dart';
 import 'l10n/app_localizations.dart';
 import 'language_settings_sheet.dart';
 import 'locale_controller.dart';
 import 'money.dart';
 
-enum OrderStatus { pending, shipping, delivered }
-
-class Order {
-  const Order({
-    required this.itemCount,
-    required this.total,
-    required this.placedAt,
-    required this.status,
+class BookingScreen extends StatelessWidget {
+  const BookingScreen({
+    super.key,
+    required this.booking,
+    required this.localeController,
   });
 
-  final int itemCount;
-  final Money total;
-  final DateTime placedAt; // giờ địa phương; dữ liệu UTC từ API thì gọi toLocal() khi parse
-  final OrderStatus status;
-}
-
-class OrderSummaryPage extends StatelessWidget {
-  const OrderSummaryPage({super.key, required this.localeController});
-
+  final Booking booking;
   final LocaleController localeController;
-
-  static final _order = Order(
-    itemCount: 3,
-    total: const Money(1250000, 'VND'),
-    placedAt: DateTime(2026, 11, 17, 14, 30),
-    status: OrderStatus.shipping,
-  );
 
   @override
   Widget build(BuildContext context) {
@@ -18171,7 +19074,7 @@ class OrderSummaryPage extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.appTitle),
+        title: Text(l10n.nameTrips('Sofie')),
         actions: [
           IconButton(
             icon: const Icon(Icons.language),
@@ -18186,12 +19089,19 @@ class OrderSummaryPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsetsDirectional.all(16),
         children: [
-          Text(l10n.greeting('Lan')),
-          Text(l10n.cartItemCount(_order.itemCount)),
-          Text(l10n.orderPlacedAt(_order.placedAt)),
-          Text(l10n.orderStatus(_order.status.name)),
-          Text(l10n.orderTotal(formatMoney(_order.total, l10n.localeName))),
-          Text(l10n.freeShippingThreshold(500000)),
+          Text(booking.destinationName), // dữ liệu, không dịch
+          Text(l10n.tripDates(booking.startDate, booking.endDate)),
+          Text(l10n.selectedActivities(booking.activity.length)),
+          Text(l10n.yourChosenActivities),
+          for (final activity in booking.activity)
+            ListTile(
+              title: Text(activity.name),
+              subtitle: Text(l10n.activityTimeOfDay(activity.timeOfDay.name)),
+              trailing: Text(
+                l10n.activityCost(formatMoney(activity.cost, l10n.localeName)),
+              ),
+            ),
+          Text(l10n.rescheduleFee(25)),
         ],
       ),
     );
@@ -18247,69 +19157,75 @@ class LanguageSettingsSheet extends StatelessWidget {
   <tbody>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;">Tiêu đề</td>
-      <td style="padding:8px 12px;">Cửa hàng</td>
-      <td style="padding:8px 12px;">Shop</td>
+      <td style="padding:8px 12px;">Chuyến đi của Sofie</td>
+      <td style="padding:8px 12px;">Sofie's Trips</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
-      <td style="padding:8px 12px;font-weight:600;">Lời chào</td>
-      <td style="padding:8px 12px;">Xin chào, Lan!</td>
-      <td style="padding:8px 12px;">Hello, Lan!</td>
+      <td style="padding:8px 12px;font-weight:600;">Điểm đến</td>
+      <td style="padding:8px 12px;">Ha Long Bay</td>
+      <td style="padding:8px 12px;">Ha Long Bay</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
-      <td style="padding:8px 12px;font-weight:600;">Số sản phẩm</td>
-      <td style="padding:8px 12px;">3 sản phẩm</td>
-      <td style="padding:8px 12px;">3 items</td>
+      <td style="padding:8px 12px;font-weight:600;">Ngày chuyến đi</td>
+      <td style="padding:8px 12px;">17 thg 11 – 21 thg 11</td>
+      <td style="padding:8px 12px;">Nov 17 – Nov 21</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
-      <td style="padding:8px 12px;font-weight:600;">Ngày đặt</td>
-      <td style="padding:8px 12px;">Đặt lúc 17 thg 11, 2026 14:30</td>
-      <td style="padding:8px 12px;">Ordered on Nov 17, 2026 2:30 PM</td>
+      <td style="padding:8px 12px;font-weight:600;">Số hoạt động</td>
+      <td style="padding:8px 12px;">Đã chọn 3 hoạt động</td>
+      <td style="padding:8px 12px;">3 activities selected</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
-      <td style="padding:8px 12px;font-weight:600;">Trạng thái</td>
-      <td style="padding:8px 12px;">Đang giao</td>
-      <td style="padding:8px 12px;">On the way</td>
+      <td style="padding:8px 12px;font-weight:600;">Hoạt động đầu</td>
+      <td style="padding:8px 12px;">Kayaking Adventure, Buổi sáng, Chi phí: 1.250.000 ₫</td>
+      <td style="padding:8px 12px;">Kayaking Adventure, Morning, Cost: ₫1,250,000</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
-      <td style="padding:8px 12px;font-weight:600;">Tổng</td>
-      <td style="padding:8px 12px;">Tổng cộng: 1.250.000 ₫</td>
-      <td style="padding:8px 12px;">Total: ₫1,250,000</td>
+      <td style="padding:8px 12px;font-weight:600;">Hoạt động thứ ba</td>
+      <td style="padding:8px 12px;">Visit a Pearl Farm, Bất kỳ lúc nào, Chi phí: 400.000 ₫</td>
+      <td style="padding:8px 12px;">Visit a Pearl Farm, Any time, Cost: ₫400,000</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
-      <td style="padding:8px 12px;font-weight:600;">Banner</td>
-      <td style="padding:8px 12px;">Miễn phí vận chuyển cho đơn từ 500.000 ₫</td>
-      <td style="padding:8px 12px;">Free shipping on orders over ₫500,000</td>
+      <td style="padding:8px 12px;font-weight:600;">Phí đổi ngày</td>
+      <td style="padding:8px 12px;">Phí đổi ngày: 25,00 $</td>
+      <td style="padding:8px 12px;">Changing dates costs $25.00</td>
     </tr>
   </tbody>
 </table>
 
-<p>Bottom sheet vẫn mở trong lúc đổi ngôn ngữ, chuỗi trong sheet đổi ngay, tổng tiền vẫn là VND.</p>
+<p>Bottom sheet vẫn mở trong lúc đổi ngôn ngữ, chuỗi trong sheet đổi ngay, chi phí vẫn là VND. Tên điểm đến và tên hoạt động giữ nguyên vì là dữ liệu (xem "Khi nào nên và không nên dùng").</p>
 
-<h3>Bài toán phụ: nội dung thông báo theo ngôn ngữ của khách, ngoài cây widget</h3>
+<h3>Bài toán phụ: nội dung chia sẻ chuyến đi, ngoài cây widget</h3>
 
-<p>Handler chạy nền dựng thông báo bằng ngôn ngữ khách chọn khi đặt hàng thì không có <code>BuildContext</code>. Hàm top-level <code>lookupAppLocalizations</code> do gen-l10n sinh ra lấy bộ chuỗi của một locale bất kỳ:</p>
+<p><code>compass_app</code> dựng nội dung chia sẻ trong <code>BookingShareUseCase</code>, một use case ở tầng domain không có <code>BuildContext</code>, bằng chuỗi tiếng Anh ghép tay. Hàm top-level <code>lookupAppLocalizations</code> do gen-l10n sinh ra lấy bộ chuỗi của một locale bất kỳ, nên use case chỉ cần nhận locale từ nơi gọi (UI truyền <code>Localizations.localeOf(context)</code>):</p>
 
-<pre data-lang="dart"><code>// order_notification.dart
+<pre data-lang="dart"><code>// booking_share_text.dart
 import 'dart:ui';
 
+import 'booking.dart';
 import 'l10n/app_localizations.dart';
 
-String buildShippedNotification({
-  required String customerLanguageCode,
-  required int itemCount,
+/// Tầng domain không có BuildContext: nhận locale từ nơi gọi.
+String buildBookingShareText({
+  required Locale locale,
+  required Booking booking,
 }) {
   final isSupported = AppLocalizations.supportedLocales
-      .any((l) =&gt; l.languageCode == customerLanguageCode);
+      .any((l) =&gt; l.languageCode == locale.languageCode);
   // lookupAppLocalizations ném FlutterError với locale không hỗ trợ, nên tự dự phòng
-  final l10n = lookupAppLocalizations(Locale(isSupported ? customerLanguageCode : 'en'));
-  return '\${l10n.orderStatus('shipping')}: \${l10n.cartItemCount(itemCount)}';
+  final l10n = lookupAppLocalizations(isSupported ? locale : const Locale('en'));
+  return '\${booking.destinationName}\\n'
+      '\${l10n.tripDates(booking.startDate, booking.endDate)}\\n'
+      '\${l10n.selectedActivities(booking.activity.length)}';
 }</code></pre>
 
-<p>Kết quả: <code>vi</code> cho "Đang giao: 1 sản phẩm", <code>en</code> cho "On the way: 1 item", <code>ja</code> rơi về tiếng Anh. Ngoài cây widget, dữ liệu ngày tháng của <code>intl</code> chưa chắc đã được nạp (trong app, delegate Material nạp nó), nên message có <code>DateTime</code> cần gọi <code>initializeDateFormatting()</code> từ <code>package:intl/date_symbol_data_local.dart</code> trước.</p>
+<p>Chuyển thể từ <code>compass_app/app/lib/domain/use_cases/booking/booking_share_use_case.dart</code> (phần dựng <code>text</code>).</p>
+
+<p>Kết quả (mỗi phần một dòng): <code>vi</code> cho "Ha Long Bay", "17 thg 11 – 21 thg 11", "Đã chọn 3 hoạt động"; <code>en</code> cho "Ha Long Bay", "Nov 17 – Nov 21", "3 activities selected"; <code>ja</code> rơi về tiếng Anh. Ngoài cây widget, dữ liệu ngày tháng của <code>intl</code> chưa chắc đã được nạp (trong app, delegate Material nạp nó), nên chạy hàm này ở nơi chưa có delegate Material (isolate nền, test thuần Dart) cần gọi <code>initializeDateFormatting()</code> từ <code>package:intl/date_symbol_data_local.dart</code> trước.</p>
 
 <h3>Bài toán phụ: một vùng màn hình dùng ngôn ngữ khác phần còn lại</h3>
 
-<p>Nhân viên (giao diện tiếng Việt) xem trước hoá đơn đúng như khách nước ngoài nhận: <code>Localizations.override(context: context, locale: const Locale('en'), child: Builder(builder: (context) =&gt; const InvoicePreview()))</code> tạo một <code>Localizations</code> con chỉ cho cây con đó; <code>Builder</code> để <code>InvoicePreview</code> nhận context nằm <strong>dưới</strong> <code>Localizations</code> mới.</p>
+<p>Người dùng (giao diện tiếng Việt) xem trước nội dung chia sẻ đúng như bạn đồng hành nước ngoài sẽ đọc: <code>Localizations.override(context: context, locale: const Locale('en'), child: Builder(builder: (context) =&gt; const SharePreview()))</code> tạo một <code>Localizations</code> con chỉ cho cây con đó; <code>Builder</code> để <code>SharePreview</code> nhận context nằm <strong>dưới</strong> <code>Localizations</code> mới.</p>
 
 <h2>So sánh với các cách tiếp cận khác</h2>
 
@@ -18366,17 +19282,17 @@ String buildShippedNotification({
 
 <p><strong>Nên</strong> thiết lập i18n từ đầu khi app có thể hỗ trợ hơn một ngôn ngữ: chi phí ban đầu là một <code>l10n.yaml</code> và một file ARB, còn rút chuỗi cứng ra sau thì tốn công tỷ lệ với số màn hình. <strong>Ngay cả app một ngôn ngữ</strong> cũng nên dùng delegate Material và <code>intl</code>, vì mặc định Material hiện tiếng Anh Mỹ và <code>DateTime.toString()</code> không dành cho người đọc.</p>
 
-<p><strong>Dùng ARB/gen-l10n</strong> cho chuỗi giao diện cố định đi theo bản phát hành. <strong>Không dùng</strong> cho nội dung server quản lý (tên sản phẩm, bài viết, khuyến mãi): server nên trả theo ngôn ngữ (ví dụ header <code>Accept-Language</code> mang <code>localeName</code>), vì sửa chúng không nên cần phát hành app mới.</p>
+<p><strong>Dùng ARB/gen-l10n</strong> cho chuỗi giao diện cố định đi theo bản phát hành. <strong>Không dùng</strong> cho nội dung server quản lý (tên điểm đến, mô tả hoạt động, bài viết): server nên trả theo ngôn ngữ (ví dụ header <code>Accept-Language</code> mang <code>localeName</code>), vì sửa chúng không nên cần phát hành app mới.</p>
 
 <p><strong>Không dùng <code>localeListResolutionCallback</code></strong> chỉ để chọn ngôn ngữ dự phòng: <code>preferred-supported-locales</code> làm việc đó mà không có code phải bảo trì.</p>
 
 <h2>Sai lầm thường gặp</h2>
 
-<p><strong>1. Ghép chuỗi hoặc tự viết số nhiều trong code.</strong> <code>l10n.total + ': ' + price</code> khoá thứ tự từ theo tiếng Anh; <code>count == 1 ? l10n.item : l10n.items</code> sai với tiếng Nga, tiếng Ả Rập. Sửa: placeholder (<code>"Total: {amount}"</code>) và nhánh <code>plural</code> trong ARB; code chỉ truyền giá trị.</p>
+<p><strong>1. Ghép chuỗi hoặc tự viết số nhiều trong code.</strong> <code>l10n.cost + ': ' + amount</code> khoá thứ tự từ theo tiếng Anh; <code>count == 1 ? l10n.activity : l10n.activities</code> sai với tiếng Nga, tiếng Ả Rập; <code>'{1} selected'.replaceAll(...)</code> như <code>compass_app</code> không có chỗ cho số nhiều. Sửa: placeholder (<code>"Cost: {amount}"</code>) và nhánh <code>plural</code> trong ARB; code chỉ truyền giá trị.</p>
 
-<p><strong>2. Viết cứng số trong nhánh <code>one</code>.</strong> Vì <code>=1</code> và <code>one</code> cùng là tham số <code>one</code> của <code>Intl.pluralLogic</code>, bản tiếng Nga viết <code>one{1 товар}</code> sẽ hiện "1 товар" khi <code>count</code> là 21 (21 thuộc category <code>one</code> trong tiếng Nga). Sửa: trong nhánh category luôn dùng <code>{count}</code>.</p>
+<p><strong>2. Viết cứng số trong nhánh <code>one</code>.</strong> Vì <code>=1</code> và <code>one</code> cùng là tham số <code>one</code> của <code>Intl.pluralLogic</code>, bản tiếng Nga viết <code>one{1 занятие}</code> ("1 hoạt động") sẽ hiện "1 занятие" khi <code>count</code> là 21 (21 thuộc category <code>one</code> trong tiếng Nga). Sửa: trong nhánh category luôn dùng <code>{count}</code>.</p>
 
-<p><strong>3. Suy tiền tệ từ locale.</strong> <code>NumberFormat.simpleCurrency(locale: localeName)</code> không truyền <code>name</code> làm giá VND hiện "$1,250,000.00" khi giao diện tiếng Anh. Sửa: luôn truyền mã tiền tệ của dữ liệu (mục 7).</p>
+<p><strong>3. Suy tiền tệ từ locale.</strong> <code>NumberFormat.simpleCurrency(locale: localeName)</code> không truyền <code>name</code> làm chi phí 1.250.000 đồng hiện "$1,250,000.00" khi giao diện tiếng Anh. Sửa: luôn truyền mã tiền tệ của dữ liệu (mục 7).</p>
 
 <p><strong>4. Thiếu hoặc dùng nhầm delegate Material.</strong> Date picker, menu copy/paste, nút dialog vẫn tiếng Anh, kèm cảnh báo "not supported by all of its localization delegates": quên delegate, hoặc app <code>material_ui</code> lại truyền <code>AppLocalizations.localizationsDelegates</code> (trỏ tới bản cũ, khác kiểu). Sửa: <code>[AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates]</code> của <code>material_ui</code> (mục 2).</p>
 
@@ -18431,6 +19347,7 @@ String buildShippedNotification({
 <h2>Tham khảo</h2>
 
 <ul>
+  <li>Sample <code>compass_app</code> trong <a href="https://github.com/flutter/samples/tree/main/compass_app/app" target="_blank" rel="noopener">flutter/samples</a>: <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/core/localization/applocalization.dart" target="_blank" rel="noopener">ui/core/localization/applocalization.dart</a> (delegate tự viết), <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/main.dart" target="_blank" rel="noopener">main.dart</a> (danh sách delegate, <code>hide GlobalMaterialLocalizations</code>), <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/activities/widgets/activities_screen.dart" target="_blank" rel="noopener">ui/activities/widgets/activities_screen.dart</a> và <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/activities/widgets/activity_entry.dart" target="_blank" rel="noopener">activity_entry.dart</a> (số hoạt động đã chọn, buổi trong ngày), <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/core/ui/date_format_start_end.dart" target="_blank" rel="noopener">ui/core/ui/date_format_start_end.dart</a> (format ngày chuyến đi), <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/search_form/widgets/search_form_date.dart" target="_blank" rel="noopener">ui/search_form/widgets/search_form_date.dart</a> (<code>showDateRangePicker</code>), <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/domain/models/booking/booking.dart" target="_blank" rel="noopener">domain/models/booking/booking.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/domain/models/activity/activity.dart" target="_blank" rel="noopener">domain/models/activity/activity.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/domain/use_cases/booking/booking_share_use_case.dart" target="_blank" rel="noopener">domain/use_cases/booking/booking_share_use_case.dart</a>.</li>
   <li><a href="https://docs.flutter.dev/ui/accessibility-and-internationalization/internationalization" target="_blank" rel="noopener">Internationalizing Flutter apps</a>: cấu hình gen-l10n, ARB, placeholder, plural, select, định dạng số và ngày, cấu hình iOS bằng Xcode, <code>Localizations.override</code>.</li>
   <li><a href="https://docs.flutter.dev/release/breaking-changes/flutter-generate-i10n-source" target="_blank" rel="noopener">Breaking change: flutter generate i10n source</a>: bỏ synthetic package <code>package:flutter_gen</code>, cách migrate.</li>
   <li><a href="https://pub.dev/packages/material_ui" target="_blank" rel="noopener">material_ui</a> (README, mục "Migrate localizations"): dùng <code>GlobalMaterialLocalizations.delegates</code> của <code>material_ui</code>.</li>

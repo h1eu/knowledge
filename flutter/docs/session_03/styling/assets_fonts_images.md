@@ -5,7 +5,7 @@ summary: Asset là file tĩnh được đóng gói cùng app, khai báo trong pu
 status: published
 difficulty: intermediate
 depth: deep-dive
-estimated_reading_time: 25 phút
+estimated_reading_time: 28 phút
 tags: [flutter, session-03, assets, fonts, images, image-cache, memory]
 prerequisites: [flutter.widgets.stateless_stateful, flutter.async.futures_async_await]
 related: [flutter.widgets.inherited_widget, flutter.widgets.responsive_adaptive_layout, flutter.styling.material_cupertino, flutter.async.isolates]
@@ -17,7 +17,7 @@ learning_outcomes:
   - Xử lý được trạng thái tải, lỗi và tải trước của ảnh bằng loadingBuilder, frameBuilder, errorBuilder và precacheImage, và biết khi nào cần flutter_svg hoặc cached_network_image.
 knowledge_gap: >
   Không hiểu bộ nhớ giải mã khiến lập trình viên hiển thị ảnh gốc 4000×3000 trong ô 180 dp: mỗi ảnh tốn khoảng 46 MiB RAM,
-  lưới sản phẩm cuộn giật rồi app bị hệ điều hành kill trên máy RAM thấp mà Dart heap trong DevTools vẫn trông bình thường.
+  lưới ảnh cuộn giật rồi app bị hệ điều hành kill trên máy RAM thấp mà Dart heap trong DevTools vẫn trông bình thường.
   Không hiểu cache key khiến ảnh đại diện vừa đổi vẫn hiện ảnh cũ, hoặc precacheImage không có tác dụng vì widget hiển thị dùng key khác.
 ---
 
@@ -25,7 +25,7 @@ knowledge_gap: >
 
 ## Vấn đề cần giải quyết
 
-Mọi app đều có tài nguyên không phải code (logo, icon, font thương hiệu, JSON dữ liệu tĩnh) và ảnh đến lúc chạy (ảnh sản phẩm từ CDN, ảnh người dùng chụp, byte từ API). Framework phải trả lời bốn câu hỏi:
+Mọi app đều có tài nguyên không phải code (logo, icon, font thương hiệu, JSON dữ liệu tĩnh) và ảnh đến lúc chạy (ảnh từ CDN hay API ảnh như Unsplash, ảnh người dùng chụp, byte từ API). Framework phải trả lời bốn câu hỏi:
 
 - **Đóng gói thế nào?** File nào vào app, tra bằng tên gì, theo cùng một cách trên Android, iOS, web, desktop.
 - **Chọn bản nào?** Icon 24 dp cần 24, 48 hay 72 pixel thật tuỳ mật độ màn hình.
@@ -35,8 +35,8 @@ Mọi app đều có tài nguyên không phải code (logo, icon, font thương 
 Một dòng code vô hại là nguyên nhân phổ biến của danh sách giật và app bị kill trên máy yếu:
 
 ```dart
-// Ô sản phẩm rộng khoảng 180 dp, nhưng ảnh gốc trên CDN là 4000×3000
-Image.network(product.imageUrl, width: 180, height: 180, fit: BoxFit.cover)
+// Ô thumbnail rộng khoảng 180 dp, nhưng urls.full của Unsplash là ảnh gốc 4000×3000
+Image.network(photo.urls.full, width: 180, height: 180, fit: BoxFit.cover)
 ```
 
 `width: 180` chỉ quyết định kích thước **vẽ**. Ảnh vẫn được giải mã đủ 4000×3000 pixel, khoảng 46 MiB cho **một** ô.
@@ -71,23 +71,41 @@ Khi build, `flutter` tool chép file vào bundle của từng nền tảng (`flu
 
 Một asset cũng có thể khai báo dạng map với `path` và điều kiện: `flavors` (chỉ đóng gói cho flavor đó, từ Flutter 3.19; flavor ở 12.1.1 Flavors and Environments (chưa có bài)), `platforms` (chỉ đóng gói cho một số nền tảng, từ 3.41), `transformers` (chạy một Dart package biến đổi file lúc build, từ 3.22, ví dụ ở mục 10).
 
-#### Ví dụ: tài nguyên của một app thương mại điện tử
+#### Ví dụ: tài nguyên của app lên lịch trình du lịch
 
-**Bài toán:** app cần logo, ảnh minh hoạ màn trống, dữ liệu tỉnh/thành dạng JSON và một banner chỉ dùng cho bản staging. Đây là cấu hình, không có luồng chạy.
+**Bài toán:** app lên lịch trình du lịch `compass_app` đóng gói sẵn dữ liệu điểm đến và hoạt động dạng JSON, logo SVG và ảnh đại diện mẫu; ảnh điểm đến thì tải từ mạng. Khi app lớn lên, ảnh minh hoạ được gom vào thư mục, và bản staging cần thêm một nhãn "STAGING" không được lọt vào bản production. Đây là cấu hình, không có luồng chạy.
 
 ```yaml
 # pubspec.yaml
 flutter:
+  uses-material-design: true
   assets:
-    - assets/images/                 # chỉ file nằm trực tiếp trong images/
-    - assets/images/empty_states/    # thư mục con phải khai báo riêng
-    - assets/data/provinces.json
-    - path: assets/banners/staging_banner.png
+    # Bốn dòng đầu giống compass_app: khai báo từng file
+    - assets/activities.json
+    - assets/destinations.json
+    - assets/logo.svg
+    - assets/user.jpg
+    # Phần mở rộng để minh hoạ các cách khai báo khác
+    - assets/illustrations/              # chỉ file nằm trực tiếp trong illustrations/
+    - assets/illustrations/empty_states/ # thư mục con phải khai báo riêng
+    - path: assets/badges/staging_badge.png
       flavors:
         - staging
 ```
 
-**Kết quả:** `Image.asset('assets/images/logo.png')` chạy được; file trong `assets/images/promo/` mà quên khai báo `promo/` sẽ ném `Unable to load asset` lúc chạy, không phải lúc build.
+Sample gom các key vào một lớp hằng để không gõ sai chuỗi ở nhiều nơi:
+
+```dart
+// lib/config/assets.dart
+abstract final class Assets {
+  static const activities = 'assets/activities.json';
+  static const destinations = 'assets/destinations.json';
+}
+```
+
+Chuyển thể từ `compass_app/app/pubspec.yaml` và `compass_app/app/lib/config/assets.dart` (flutter/samples); phần thư mục và flavor là phần thêm để minh hoạ, sample không có.
+
+**Kết quả:** `rootBundle.loadString(Assets.destinations)` chạy được; file trong `assets/illustrations/onboarding/` mà quên khai báo `onboarding/` sẽ ném `Unable to load asset` lúc chạy, không phải lúc build.
 
 ### 2. AssetBundle: đọc asset theo key
 
@@ -103,58 +121,67 @@ Trong widget, docs khuyên dùng `DefaultAssetBundle.of(context)`, một Inherit
 
 `loadString` chỉ đẩy phần **giải mã UTF-8** sang isolate khác; `jsonDecode` vẫn chạy trên UI isolate, nên JSON vài MB cần `Isolate.run` ([1.3.3 Isolates](../../session_01/async/isolates.md)).
 
-#### Ví dụ: form địa chỉ đọc danh sách tỉnh/thành từ asset
+#### Ví dụ: màn hoạt động của một điểm đến đọc activities.json từ asset
 
-**Bài toán:** form địa chỉ cần danh sách tỉnh/thành, phường/xã đóng gói sẵn dạng JSON khoảng 2 MB để dùng offline; parse trên UI isolate làm màn hình đứng hình.
+**Bài toán:** trong `compass_app`, file `assets/activities.json` nặng khoảng 2 MB (2.723 hoạt động của mọi điểm đến), đóng gói sẵn để chạy offline. `LocalDataService` của sample đọc bằng `rootBundle.loadString` rồi `jsonDecode` ngay trên UI isolate, sau đó repository lọc theo `destinationRef`. Với file cỡ này, việc parse có thể làm khựng frame trên máy yếu, và `rootBundle` dùng trực tiếp thì widget test không thay được dữ liệu.
 
 **Luồng chạy:**
 
 1. `didChangeDependencies` lấy bundle bằng `DefaultAssetBundle.of(context)`, để test thay được bundle giả.
 2. `loadString(..., cache: false)` đọc byte; vì lớn hơn 50 KB, UTF-8 được giải mã ở isolate phụ.
-3. Chuỗi JSON được đưa vào `Isolate.run`, nơi `jsonDecode` và việc tạo `Province` chạy mà không chặn UI.
+3. Chuỗi JSON được đưa vào `Isolate.run`, nơi `jsonDecode`, việc lọc theo điểm đến và tạo `Activity` chạy mà không chặn UI; chỉ khoảng 20 hoạt động của điểm đến đó được gửi về.
 4. Kết quả về UI isolate; kiểm tra `mounted` (màn hình có thể đã đóng) rồi `setState`.
 
 ```mermaid
 sequenceDiagram
-    participant W as AddressFormState
-    participant R as ProvinceRepository
+    participant W as ActivitiesListState
+    participant R as LocalDataService
     participant B as AssetBundle
     participant I as Isolate.run
     W->>W: (1) DefaultAssetBundle.of(context)
-    W->>R: load()
+    W->>R: getActivities(destinationRef)
     R->>B: (2) loadString(cache false)
     B-->>R: chuỗi JSON, UTF-8 giải mã ở isolate phụ
-    R->>I: (3) jsonDecode và map sang Province
-    I-->>R: List Province
+    R->>I: (3) jsonDecode, lọc và map sang Activity
+    I-->>R: List Activity của một điểm đến
     R-->>W: (4) kiểm tra mounted rồi setState
 ```
 
 ```dart
-// lib/address/province_repository.dart
+// lib/data/services/local/local_data_service.dart
 import 'dart:convert';
 import 'dart:isolate';
 
 import 'package:flutter/services.dart';
 
-class Province {
-  const Province({required this.code, required this.name});
-  final String code;
+import '../../../config/assets.dart';
+
+/// Rút gọn từ model freezed Activity của sample, chỉ giữ field cần hiển thị.
+class Activity {
+  const Activity({required this.ref, required this.name, required this.destinationRef});
+  final String ref;
   final String name;
+  final String destinationRef;
 }
 
-class ProvinceRepository {
-  ProvinceRepository(this._bundle);
+class LocalDataService {
+  LocalDataService(this._bundle);
   final AssetBundle _bundle;
 
-  Future<List<Province>> load() async {
+  Future<List<Activity>> getActivities(String destinationRef) async {
     // (2) không giữ chuỗi 2 MB trong cache của bundle sau khi parse xong
-    final raw = await _bundle.loadString('assets/data/provinces.json', cache: false);
-    // (3) jsonDecode chạy ở isolate khác, UI isolate vẫn vẽ frame
+    final raw = await _bundle.loadString(Assets.activities, cache: false);
+    // (3) jsonDecode và lọc chạy ở isolate khác, UI isolate vẫn vẽ frame
     return Isolate.run(() {
-      final list = jsonDecode(raw) as List<Object?>;
+      final list = (jsonDecode(raw) as List<Object?>).cast<Map<String, Object?>>();
       return [
-        for (final item in list.cast<Map<String, Object?>>())
-          Province(code: item['code']! as String, name: item['name']! as String),
+        for (final item in list)
+          if (item['destinationRef'] == destinationRef)
+            Activity(
+              ref: item['ref']! as String,
+              name: item['name']! as String,
+              destinationRef: destinationRef,
+            ),
       ];
     });
   }
@@ -162,20 +189,21 @@ class ProvinceRepository {
 ```
 
 ```dart
-// lib/address/address_form.dart
+// lib/ui/activities/widgets/activities_list.dart
 import 'package:flutter/widgets.dart';
 
-import 'province_repository.dart';
+import '../../../data/services/local/local_data_service.dart';
 
-class AddressForm extends StatefulWidget {
-  const AddressForm({super.key});
+class ActivitiesList extends StatefulWidget {
+  const ActivitiesList({super.key, required this.destinationRef});
+  final String destinationRef; // ví dụ 'alaska'
 
   @override
-  State<AddressForm> createState() => _AddressFormState();
+  State<ActivitiesList> createState() => _ActivitiesListState();
 }
 
-class _AddressFormState extends State<AddressForm> {
-  List<Province>? _provinces;
+class _ActivitiesListState extends State<ActivitiesList> {
+  List<Activity>? _activities;
   bool _started = false;
 
   @override
@@ -184,26 +212,28 @@ class _AddressFormState extends State<AddressForm> {
     if (_started) return;
     _started = true;
     // (1) lấy bundle từ cây widget, không dùng rootBundle trực tiếp
-    final repository = ProvinceRepository(DefaultAssetBundle.of(context));
-    repository.load().then((provinces) {
+    final service = LocalDataService(DefaultAssetBundle.of(context));
+    service.getActivities(widget.destinationRef).then((activities) {
       if (!mounted) return; // (4)
-      setState(() => _provinces = provinces);
+      setState(() => _activities = activities);
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final provinces = _provinces;
-    if (provinces == null) return const Center(child: Text('Đang tải danh sách tỉnh/thành...'));
+    final activities = _activities;
+    if (activities == null) return const Center(child: Text('Đang tải hoạt động...'));
     return ListView.builder(
-      itemCount: provinces.length,
-      itemBuilder: (context, index) => Text(provinces[index].name),
+      itemCount: activities.length,
+      itemBuilder: (context, index) => Text(activities[index].name),
     );
   }
 }
 ```
 
-**Kết quả:** dòng "Đang tải..." hiện ngay, không frame nào bị đứng, danh sách xuất hiện khi isolate xong. Widget test bọc `AddressForm` bằng `DefaultAssetBundle(bundle: fakeBundle, child: ...)`.
+Chuyển thể từ `compass_app/app/lib/data/services/local/local_data_service.dart` (flutter/samples): sample dùng `rootBundle` và parse trên UI isolate; bản trên thêm `DefaultAssetBundle`, `cache: false`, `Isolate.run` và chuyển việc lọc theo `destinationRef` (sample làm ở `ActivityRepositoryLocal`) vào isolate. Sample thật đi qua ViewModel và `Result`, được lược bỏ để tập trung vào asset.
+
+**Kết quả:** dòng "Đang tải..." hiện ngay, không frame nào bị đứng, danh sách hoạt động của Alaska xuất hiện khi isolate xong. Widget test bọc `ActivitiesList` bằng `DefaultAssetBundle(bundle: fakeBundle, child: ...)` để dùng file JSON vài hoạt động.
 
 ### 3. Resolution-aware assets: chọn biến thể theo devicePixelRatio
 
@@ -212,9 +242,9 @@ Flutter đo kích thước bằng **logical pixel** (tương đương dp của A
 **Resolution-aware assets**: file chính coi như dành cho dpr 1,0; biến thể cho dpr N đặt trong thư mục con `Nx` **cạnh** file chính. Chỉ cần khai báo file chính; `flutter` tool tự tìm các thư mục `Nx` và ghi vào manifest.
 
 ```text
-assets/icons/cart.png          (24×24, dpr 1.0, file chính)
-assets/icons/2.0x/cart.png     (48×48)
-assets/icons/3.0x/cart.png     (72×72)
+assets/icons/map_pin.png          (24×24, dpr 1.0, file chính)
+assets/icons/2.0x/map_pin.png     (48×48)
+assets/icons/3.0x/map_pin.png     (72×72)
 ```
 
 Lúc chạy, `AssetImage` (provider của `Image.asset`) lấy dpr từ `ImageConfiguration` (đến từ `MediaQuery`; không có `MediaQuery` thì là 1,0) và chọn biến thể:
@@ -255,14 +285,14 @@ AssetMetadata findBestVariant(SplayTreeMap<double, AssetMetadata> byDpr, double 
 
 Với ba biến thể 1.0, 2.0, 3.0: dpr 1,5 chọn 2.0 (bước 4, mật độ thấp); dpr 2,5 chọn 2.0 (bước 5, đúng điểm giữa); dpr 2,625 chọn 3.0 (bước 4, vượt điểm giữa).
 
-Biến thể được chọn quyết định cả **scale**: ảnh được vẽ với kích thước pixel chia cho dpr của biến thể, nên `3.0x/cart.png` 72×72 vẽ ra đúng 24×24 logical pixel; layout không đổi giữa các máy, chỉ độ nét đổi. `Image.asset(name, scale: 2.0)` dùng `ExactAssetImage`, bỏ qua bước chọn.
+Biến thể được chọn quyết định cả **scale**: ảnh được vẽ với kích thước pixel chia cho dpr của biến thể, nên `3.0x/map_pin.png` 72×72 vẽ ra đúng 24×24 logical pixel; layout không đổi giữa các máy, chỉ độ nét đổi. `Image.asset(name, scale: 2.0)` dùng `ExactAssetImage`, bỏ qua bước chọn.
 
 **Asset trong package.** Asset khai báo trong `pubspec.yaml` của package (ví dụ design system của công ty) được đóng gói tự động; dùng với tham số `package`, key thật là `packages/<tên package>/<đường dẫn>`.
 
 ```dart
 // Ảnh trong package brand_kit, khai báo ở pubspec.yaml của brand_kit
-Image.asset('icons/cart.png', package: 'brand_kit')
-// Key thật trong manifest: packages/brand_kit/icons/cart.png
+Image.asset('icons/map_pin.png', package: 'brand_kit')
+// Key thật trong manifest: packages/brand_kit/icons/map_pin.png
 ```
 
 > [!NOTE]
@@ -272,52 +302,53 @@ Image.asset('icons/cart.png', package: 'brand_kit')
 
 Font khai báo trong `flutter: fonts:` theo **family**. Mỗi family gồm một hoặc nhiều file, mỗi file có thể kèm `weight` (bội số của 100, từ 100 đến 900) và `style: italic`. Định dạng hỗ trợ: `.ttf`, `.otf`, `.ttc`; docs ghi `.woff`/`.woff2` không được hỗ trợ trên desktop.
 
-Engine chọn file trong family có `weight`/`style` gần nhất với `TextStyle`. Flutter **không đoán weight từ tên file**: `BeVietnamPro-Bold.ttf` không khai báo `weight: 700` thì bị coi là 400, và `weight` khai báo chỉ ảnh hưởng việc chọn file, không đổi nét chữ. Không có file đậm hoặc nghiêng phù hợp, engine **giả lập** (synthesize) bằng cách làm dày hoặc nghiêng nét, khác hẳn font thiết kế thật.
+Engine chọn file trong family có `weight`/`style` gần nhất với `TextStyle`. Flutter **không đoán weight từ tên file**: `OpenSans-Bold.ttf` không khai báo `weight: 700` thì bị coi là 400, và `weight` khai báo chỉ ảnh hưởng việc chọn file, không đổi nét chữ. Không có file đậm hoặc nghiêng phù hợp, engine **giả lập** (synthesize) bằng cách làm dày hoặc nghiêng nét, khác hẳn font thiết kế thật.
 
 **Variable font** (font biến thiên) chứa nhiều trục (axis) như độ đậm `wght`, độ rộng `wdth` trong **một** file. Từ Flutter 3.41, `FontWeight` nhận giá trị tuỳ ý từ 1 đến 1000 (`FontWeight(650)`) và engine tự đặt trục `wght` khi font là variable font. Trục khác (hoặc `wght` trên bản cũ hơn 3.41) đặt bằng `TextStyle.fontVariations`, ví dụ `FontVariation.width(90)`.
 
-**Font trong package**: `TextStyle(fontFamily: 'BeVietnamPro', package: 'brand_kit')`, tương đương family `packages/brand_kit/BeVietnamPro`. Font mặc định cho cả app đặt qua `ThemeData`, thuộc [3.2.1 Material 3 and Cupertino Styling](material_cupertino_styling.md).
+**Font trong package**: `TextStyle(fontFamily: 'OpenSans', package: 'brand_kit')`, tương đương family `packages/brand_kit/OpenSans`. Font mặc định cho cả app đặt qua `ThemeData`, thuộc [3.2.1 Material 3 and Cupertino Styling](material_cupertino_styling.md).
 
 **`google_fonts`** mặc định **tải font qua HTTP lúc chạy** và cache trên đĩa: lần mở đầu cần mạng, chữ hiện bằng font dự phòng rồi đổi khi tải xong. Cho production, đặt file font (giữ tên gốc, ví dụ `Lato-Bold.ttf`) vào thư mục asset đã khai báo, vì package **ưu tiên file trong asset**; `GoogleFonts.config.allowRuntimeFetching = false` lộ ra font còn thiếu file; giấy phép (`OFL.txt`) đăng ký vào `LicenseRegistry`.
 
 Font icon (`uses-material-design: true` đóng gói MaterialIcons) được **tree-shake** khi build release, chỉ giữ glyph dùng qua `IconData` hằng; `IconData` tạo từ giá trị động làm build release báo lỗi, trừ khi dùng `--no-tree-shake-icons`.
 
-#### Ví dụ: font thương hiệu nhiều weight và font số dạng variable
+#### Ví dụ: đóng gói font của compass_app nhiều weight và dạng variable
 
-**Bài toán:** design system dùng Be Vietnam Pro (bốn file tĩnh) cho nội dung và Inter variable cho giá tiền, với độ đậm 650 không có ở font tĩnh. Đây là khai báo, không có luồng.
+**Bài toán:** `compass_app` dùng Open Sans cho tên châu lục và Rubik cho tiêu đề thẻ điểm đến, cả hai lấy qua `google_fonts` lúc chạy (`GoogleFonts.openSans(...)`, `GoogleFonts.rubik(...)`). Để chạy offline ngay lần mở đầu, ta đóng gói chúng thành asset: Open Sans bốn file tĩnh cho nội dung, Rubik bản variable cho tiêu đề thẻ với độ đậm 650, mức không có ở file tĩnh nào (sample dùng `FontWeight.w800`; 650 chọn để minh hoạ variable font). Đây là khai báo, không có luồng.
 
 ```yaml
 # pubspec.yaml
 flutter:
   fonts:
-    - family: BeVietnamPro
+    - family: OpenSans
       fonts:
-        - asset: assets/fonts/BeVietnamPro-Regular.ttf
-        - asset: assets/fonts/BeVietnamPro-Medium.ttf
+        - asset: assets/fonts/OpenSans-Regular.ttf
+        - asset: assets/fonts/OpenSans-Medium.ttf
           weight: 500
-        - asset: assets/fonts/BeVietnamPro-Bold.ttf
+        - asset: assets/fonts/OpenSans-Bold.ttf
           weight: 700
-        - asset: assets/fonts/BeVietnamPro-Italic.ttf
+        - asset: assets/fonts/OpenSans-Italic.ttf
           style: italic
-    - family: InterVariable
+    - family: RubikVariable
       fonts:
-        - asset: assets/fonts/Inter-Variable.ttf
+        - asset: assets/fonts/Rubik-VariableFont_wght.ttf
 ```
 
 ```dart
-// lib/design/text_styles.dart
+// lib/ui/core/themes/text_styles.dart
 import 'package:flutter/widgets.dart';
 
 abstract final class AppTextStyles {
-  static const body = TextStyle(fontFamily: 'BeVietnamPro', fontSize: 15);
+  static const body = TextStyle(fontFamily: 'OpenSans', fontSize: 16);
   static const bodyStrong = TextStyle(
-    fontFamily: 'BeVietnamPro',
-    fontSize: 15,
+    fontFamily: 'OpenSans',
+    fontSize: 16,
     fontWeight: FontWeight.w700, // chọn file khai báo weight: 700
   );
-  static const price = TextStyle(
-    fontFamily: 'InterVariable',
-    fontSize: 20,
+  static const cardTitle = TextStyle(
+    fontFamily: 'RubikVariable',
+    fontSize: 15,
+    letterSpacing: 1,
     // Flutter 3.41+: đặt trục wght của variable font.
     // Bản cũ hơn: fontVariations: [FontVariation.weight(650)]
     fontWeight: FontWeight(650),
@@ -325,7 +356,9 @@ abstract final class AppTextStyles {
 }
 ```
 
-**Kết quả:** chữ đậm dùng đúng file Bold (xoá dòng `weight: 700` thì thành Regular làm dày giả); giá tiền có độ đậm 650.
+Chuyển thể từ `compass_app/app/lib/ui/results/widgets/result_card.dart` và `compass_app/app/lib/ui/search_form/widgets/search_form_continent.dart` (flutter/samples): sample dùng `google_fonts` tải lúc chạy; khai báo font thành asset, Open Sans cho nội dung và độ đậm 650 là phần viết thêm.
+
+**Kết quả:** chữ đậm dùng đúng file Bold (xoá dòng `weight: 700` thì thành Regular làm dày giả); tiêu đề thẻ có độ đậm 650.
 
 ### 5. Image và ImageProvider: ảnh đến từ đâu
 
@@ -503,7 +536,7 @@ import 'package:flutter/widgets.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   PaintingBinding.instance.imageCache.maximumSizeBytes = 60 << 20; // 60 MiB cho máy RAM thấp
-  runApp(const ShopApp());
+  runApp(const MainApp());
 }
 
 // Xoá một ảnh cụ thể khỏi cache (ví dụ ảnh đại diện vừa đổi):
@@ -585,7 +618,7 @@ class CommentAvatar extends StatelessWidget {
 
 #### Ví dụ: onboarding lướt sang trang sau không bị trống ảnh
 
-**Bài toán:** màn onboarding có ba trang, mỗi trang một ảnh minh hoạ lớn trong asset. Lướt sang trang mới, ảnh hiện trễ một nhịp sau chữ.
+**Bài toán:** app du lịch có màn onboarding ba trang (chọn điểm đến, chọn hoạt động, chia sẻ lịch trình), mỗi trang một ảnh minh hoạ lớn trong asset. Lướt sang trang mới, ảnh hiện trễ một nhịp sau chữ.
 
 **Luồng chạy:**
 
@@ -621,9 +654,9 @@ class OnboardingFlow extends StatefulWidget {
 
 class _OnboardingFlowState extends State<OnboardingFlow> {
   static const _illustrations = [
-    'assets/onboarding/browse_products.png',
-    'assets/onboarding/track_orders.png',
-    'assets/onboarding/pay_safely.png',
+    'assets/onboarding/pick_destination.png',
+    'assets/onboarding/choose_activities.png',
+    'assets/onboarding/share_itinerary.png',
   ];
 
   @override
@@ -657,33 +690,47 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
 - **`flutter_svg`**: `SvgPicture.asset`, `SvgPicture.network`, đổi màu bằng `colorFilter`; parse SVG lúc chạy, CSS chưa được hỗ trợ đầy đủ.
 - **Biên dịch trước bằng asset transformer**: `vector_graphics_compiler` chuyển SVG sang định dạng nhị phân lúc build, hiển thị bằng `VectorGraphic` (package `vector_graphics`), không parse XML lúc chạy.
 
+#### Ví dụ: logo SVG của compass_app, parse lúc chạy và biên dịch lúc build
+
+**Bài toán:** màn đăng nhập của `compass_app` vẽ `assets/logo.svg` đè lên các thẻ ảnh điểm đến. Sample dùng `flutter_svg`, nên mỗi lần mở app file XML được parse trên thiết bị. Sample `asset_transformation` cho thấy cách chuyển việc đó sang lúc build. Đây là cấu hình và một widget, không có luồng nhiều bước.
+
+```dart
+// Cách của compass_app (lib/ui/auth/login/widgets/tilted_cards.dart): parse SVG lúc chạy
+Center(child: SvgPicture.asset('assets/logo.svg'))
+```
+
 ```yaml
 # pubspec.yaml — biên dịch SVG lúc build (asset transformer, từ Flutter 3.22)
 flutter:
   assets:
-    - path: assets/illustrations/empty_cart.svg
+    - path: assets/logo.svg
       transformers:
-        - package: vector_graphics_compiler
+        - package: vector_graphics_compiler   # thêm vào dev_dependencies
 ```
 
 ```dart
-// lib/cart/empty_cart_view.dart
+// lib/ui/core/ui/compass_logo.dart
 import 'package:flutter/widgets.dart';
 import 'package:vector_graphics/vector_graphics.dart';
 
-class EmptyCartIllustration extends StatelessWidget {
-  const EmptyCartIllustration({super.key});
+class CompassLogo extends StatelessWidget {
+  const CompassLogo({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // Byte trong bundle đã là định dạng nhị phân của vector_graphics, không còn là XML
     return const VectorGraphic(
-      loader: AssetBytesLoader('assets/illustrations/empty_cart.svg'),
+      loader: AssetBytesLoader('assets/logo.svg'),
       width: 160,
-      semanticsLabel: 'Giỏ hàng trống',
+      semanticsLabel: 'Compass',
     );
   }
 }
 ```
+
+Chuyển thể từ `compass_app/app/lib/ui/auth/login/widgets/tilted_cards.dart` và `asset_transformation/pubspec.yaml`, `asset_transformation/lib/main.dart` (flutter/samples). Sample `asset_transformation` còn có một transformer tự viết, `grayscale_transformer`: một chương trình Dart nhận `--input` (file gốc) và `--output` (nơi `flutter` tool chờ kết quả), đổi `colorful.jpg` sang ảnh xám; trả mã thoát khác 0 thì build thất bại và nội dung stderr được hiện ra.
+
+**Kết quả:** logo hiển thị như cũ nhưng không còn bước parse XML lúc chạy. Một khi asset đã khai báo transformer, mọi chỗ đọc nó nhận byte đã biến đổi, nên `SvgPicture.asset` cũ cho file này phải đổi sang `VectorGraphic`.
 
 Vector không thay được ảnh chụp, và SVG quá nhiều path (bản đồ, minh hoạ chi tiết) có thể vẽ chậm hơn một PNG đã thu nhỏ đúng cỡ.
 
@@ -708,30 +755,30 @@ final stickers = manifest
 
 ## Ví dụ thực tế
 
-### Lưới ảnh sản phẩm từ mạng bị giật và bị kill trên máy RAM thấp
+### Lưới ảnh Unsplash từ mạng bị giật và bị kill trên máy RAM thấp
 
-**Bài toán:** màn danh mục hiển thị lưới sản phẩm 2 cột trên điện thoại, nhiều cột hơn trên tablet. Ảnh gốc do người bán tải lên, thường 3000 đến 4000 px. Code ban đầu:
+**Bài toán:** app tìm ảnh như `desktop_photo_search` gọi Unsplash API; mỗi `Photo` trả về có `width`/`height` gốc (thường 3000 đến 6000 px) và bộ URL `urls.raw`, `full`, `regular`, `small`, `thumb`, trong đó `full` là ảnh ở kích thước tối đa. Sample hiển thị kết quả dạng cây và một ảnh `urls.small` trong `PhotoDetails`; ở đây ta mở rộng thành màn kết quả dạng lưới 2 cột trên điện thoại, nhiều cột hơn trên tablet hay cửa sổ desktop. Code ban đầu:
 
 ```dart
-// ❌ lib/catalog/product_grid.dart (bản lỗi)
+// ❌ lib/src/widgets/photo_grid.dart (bản lỗi)
 GridView.count(
   crossAxisCount: 2,
   children: [
-    for (final product in products) // dựng toàn bộ ô ngay từ đầu
-      Image.network(product.imageUrl, fit: BoxFit.cover), // giải mã đủ 4000×3000
+    for (final photo in photos) // dựng toàn bộ ô ngay từ đầu
+      Image.network(photo.urls.full, fit: BoxFit.cover), // giải mã đủ 4000×3000
   ],
 )
 ```
 
-Triệu chứng trên máy Android RAM 3 GB, dpr 2,625, rộng 411 dp: cuộn giật, sau vài lần cuộn app bị đóng mà Dart không có crash log; Highlight Oversized Images đảo màu mọi ảnh. Nguyên nhân: `children` dựng **mọi** ô ngay; mỗi ảnh giải mã 45,8 MiB, 10 ảnh live đã khoảng 458 MiB (giới hạn 100 MiB không áp dụng cho ảnh live); mỗi ô tải 1,5 MB cho vài trăm pixel hiển thị.
+Triệu chứng trên máy Android RAM 3 GB, dpr 2,625, rộng 411 dp: cuộn giật, sau vài lần cuộn app bị đóng mà Dart không có crash log; Highlight Oversized Images đảo màu mọi ảnh. Nguyên nhân: `children` dựng **mọi** ô ngay; mỗi ảnh giải mã 45,8 MiB, 10 ảnh live đã khoảng 458 MiB (giới hạn 100 MiB không áp dụng cho ảnh live); mỗi ô tải vài MB cho vài trăm pixel hiển thị.
 
 **Cách sửa, theo thứ tự tác động:**
 
 1. `GridView.builder` chỉ dựng ô trong viewport và vùng cache.
-2. Mỗi ô đo chiều rộng bằng `LayoutBuilder` ([3.1.3 Responsive and Adaptive Layout](../widgets/responsive_adaptive_layout.md)) và tự nhân dpr, vì CDN cần số pixel thật trong URL.
+2. Mỗi ô đo chiều rộng bằng `LayoutBuilder` ([3.1.3 Responsive and Adaptive Layout](../widgets/responsive_adaptive_layout.md)) và tự nhân dpr, vì URL ảnh cần số pixel thật.
 3. Làm tròn lên theo bậc 128 px để các cỡ ô gần nhau dùng chung cache key khi xoay màn hay đổi cỡ cửa sổ.
-4. Xin CDN ảnh thu nhỏ **và cắt vuông** đúng cỡ đó: bớt băng thông, bớt thời gian giải mã, tránh lỗi mờ của `BoxFit.cover`.
-5. Đặt `cacheWidth` bằng cùng số physical pixel (không bật `useLogicalCacheSize` vì số đã nhân dpr), để vẫn an toàn khi CDN trả ảnh gốc.
+4. Dựng URL từ `urls.raw` với `w`, `h`, `fit=crop`: Unsplash (qua Imgix) trả ảnh thu nhỏ **và cắt vuông** đúng cỡ đó, bớt băng thông, bớt thời gian giải mã, tránh lỗi mờ của `BoxFit.cover`.
+5. Đặt `cacheWidth` bằng cùng số physical pixel (không bật `useLogicalCacheSize` vì số đã nhân dpr), để vẫn an toàn nếu URL trả về ảnh lớn hơn yêu cầu.
 6. Cuộn rất nhanh thì `ScrollAwareImageProvider` có sẵn trong `Image` hoãn việc tải.
 7. `frameBuilder` hiện dần ảnh, bỏ hiệu ứng nếu ảnh có sẵn trong cache.
 8. `errorBuilder` hiện ô thay thế.
@@ -740,7 +787,7 @@ Triệu chứng trên máy Android RAM 3 GB, dpr 2,625, rộng 411 dp: cuộn gi
 flowchart TD
     A["(1) GridView.builder dựng ô gần viewport"] --> B["(2) LayoutBuilder đo rộng, nhân dpr"]
     B --> C["(3) làm tròn lên bậc 128 px"]
-    C --> D["(4) URL thumbnail vuông từ CDN"]
+    C --> D["(4) urls.raw thêm w, h, fit=crop"]
     D --> E["(5) Image.network với cacheWidth"]
     E --> F{"(6) đang cuộn rất nhanh?"}
     F -->|có| G["hoãn sang frame sau"]
@@ -751,22 +798,39 @@ flowchart TD
 ```
 
 ```dart
-// lib/catalog/product.dart
-class Product {
-  const Product({required this.id, required this.name, required this.imageUrl});
+// lib/src/unsplash/photo.dart
+/// Rút gọn từ model built_value Photo và Urls của desktop_photo_search.
+class Urls {
+  const Urls({required this.raw, required this.full, required this.small});
+  final String raw; // URL gốc kèm tham số ixid, dùng để tự thêm tham số
+  final String full; // ảnh ở kích thước tối đa
+  final String small; // rộng 400 px
+}
+
+class Photo {
+  const Photo({
+    required this.id,
+    required this.width,
+    required this.height,
+    required this.urls,
+    required this.userName,
+  });
   final String id;
-  final String name;
-  final String imageUrl;
+  final int width; // kích thước gốc, thường vài nghìn pixel
+  final int height;
+  final Urls urls;
+  final String userName;
 }
 ```
 
 ```dart
-// lib/catalog/thumbnail_url.dart
-/// Giả định của dự án: CDN ảnh nhận w, h và fit=crop để trả ảnh đã thu nhỏ và cắt sẵn.
-String squareThumbnailUrl(String originalUrl, int sizePx) {
-  final uri = Uri.parse(originalUrl);
+// lib/src/unsplash/thumbnail_url.dart
+/// Unsplash phục vụ ảnh qua Imgix: thêm w, h, fit vào urls.raw để nhận ảnh đã
+/// thu nhỏ và cắt sẵn. Docs của Unsplash yêu cầu giữ tham số ixid có sẵn.
+String squareThumbnailUrl(String rawUrl, int sizePx) {
+  final uri = Uri.parse(rawUrl);
   return uri.replace(queryParameters: {
-    ...uri.queryParameters,
+    ...uri.queryParameters, // giữ ixid
     'w': '$sizePx',
     'h': '$sizePx',
     'fit': 'crop',
@@ -775,15 +839,15 @@ String squareThumbnailUrl(String originalUrl, int sizePx) {
 ```
 
 ```dart
-// lib/catalog/product_grid.dart
+// lib/src/widgets/photo_grid.dart
 import 'package:flutter/widgets.dart';
 
-import 'product.dart';
-import 'product_image.dart';
+import '../unsplash/photo.dart';
+import 'photo_thumbnail.dart';
 
-class ProductGrid extends StatelessWidget {
-  const ProductGrid({super.key, required this.products});
-  final List<Product> products;
+class PhotoGrid extends StatelessWidget {
+  const PhotoGrid({super.key, required this.photos});
+  final List<Photo> photos;
 
   @override
   Widget build(BuildContext context) {
@@ -791,29 +855,31 @@ class ProductGrid extends StatelessWidget {
     return GridView.builder(
       padding: const EdgeInsets.all(12),
       gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 220, // 2 cột trên điện thoại, nhiều hơn trên tablet
+        maxCrossAxisExtent: 220, // 2 cột trên điện thoại, nhiều hơn trên màn rộng
         mainAxisSpacing: 12,
         crossAxisSpacing: 12,
         childAspectRatio: 0.72,
       ),
-      itemCount: products.length,
-      itemBuilder: (context, index) => ProductTile(product: products[index]),
+      itemCount: photos.length,
+      itemBuilder: (context, index) => PhotoTile(photo: photos[index]),
     );
   }
 }
 
-class ProductTile extends StatelessWidget {
-  const ProductTile({super.key, required this.product});
-  final Product product;
+class PhotoTile extends StatelessWidget {
+  const PhotoTile({super.key, required this.photo});
+  final Photo photo;
 
   @override
   Widget build(BuildContext context) {
+    final author = photo.userName;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AspectRatio(aspectRatio: 1, child: ProductImage(url: product.imageUrl)),
+        AspectRatio(aspectRatio: 1, child: PhotoThumbnail(rawUrl: photo.urls.raw)),
         const SizedBox(height: 8),
-        Text(product.name, maxLines: 2, overflow: TextOverflow.ellipsis),
+        // Ghi công tác giả theo quy định của Unsplash, như sample
+        Text('Photo by $author', maxLines: 2, overflow: TextOverflow.ellipsis),
       ],
     );
   }
@@ -821,14 +887,14 @@ class ProductTile extends StatelessWidget {
 ```
 
 ```dart
-// lib/catalog/product_image.dart
+// lib/src/widgets/photo_thumbnail.dart
 import 'package:flutter/widgets.dart';
 
-import 'thumbnail_url.dart';
+import '../unsplash/thumbnail_url.dart';
 
-class ProductImage extends StatelessWidget {
-  const ProductImage({super.key, required this.url});
-  final String url;
+class PhotoThumbnail extends StatelessWidget {
+  const PhotoThumbnail({super.key, required this.rawUrl});
+  final String rawUrl;
 
   static const int _bucketPx = 128;
   static const Color _placeholderColor = Color(0xFFEFEFEF);
@@ -844,7 +910,7 @@ class ProductImage extends StatelessWidget {
         return ColoredBox(
           color: _placeholderColor,
           child: Image.network(
-            squareThumbnailUrl(url, sizePx), // (4)
+            squareThumbnailUrl(rawUrl, sizePx), // (4)
             cacheWidth: sizePx, // (5) physical pixel; ảnh đã vuông nên một chiều là đủ
             fit: BoxFit.cover,
             // (6) ScrollAwareImageProvider được Image tự áp dụng, không cần code
@@ -868,21 +934,35 @@ class ProductImage extends StatelessWidget {
 }
 ```
 
-`AnimatedOpacity` chỉ dùng để làm mờ dần; animation học ở 9.1.2 Implicit and Explicit Animated Widgets (chưa có bài).
+Chuyển thể từ `desktop_photo_search/material/lib/src/unsplash/photo.dart`, `urls.dart` và `widgets/photo_details.dart` (flutter/samples): model và URL ảnh lấy từ sample, lưới thumbnail là phần mở rộng; cách thêm `w`, `h`, `fit` vào `urls.raw` theo mục "Dynamically resizable images" trong docs Unsplash API. `AnimatedOpacity` chỉ dùng để làm mờ dần; animation học ở 9.1.2 Implicit and Explicit Animated Widgets (chưa có bài).
 
 **Kết quả:** máy rộng 411 dp, dpr 2,625: lưới 2 cột, ô rộng (411 − 24 − 12) / 2 = 187,5 dp, tức 492 pixel thật, làm tròn lên 512. Mỗi ảnh giải mã 512 × 512 × 4 = 1 MiB thay vì 45,8 MiB, ảnh tải về chỉ vài chục KB. Cuộn mượt, quay lại đầu danh sách thì ảnh hiện ngay (trúng keepAlive, không nháy).
 
-**Thêm cache trên đĩa khi cần.** Ảnh bị đẩy khỏi `ImageCache` hoặc mở app lần sau thì `Image.network` tải lại. Danh mục người dùng xem đi xem lại thì dùng `cached_network_image` (lưu file qua `flutter_cache_manager`); `memCacheWidth` đóng vai trò như `cacheWidth`, và `CachedNetworkImageProvider` dùng được ở mọi nơi nhận `ImageProvider`:
+**Thêm cache trên đĩa khi cần.** Ảnh bị đẩy khỏi `ImageCache` hoặc mở app lần sau thì `Image.network` tải lại. Ảnh người dùng xem đi xem lại thì dùng `cached_network_image` (lưu file qua `flutter_cache_manager`); `memCacheWidth` đóng vai trò như `cacheWidth`, và `CachedNetworkImageProvider` dùng được ở mọi nơi nhận `ImageProvider`. `compass_app` dùng package này cho mọi ảnh điểm đến và hoạt động, kèm `errorWidget` để hiện ô thay thế và `errorListener` để ghi log thay vì để lỗi trôi lên console:
 
 ```dart
-// Thay Image.network trong ProductImage khi cần cache trên đĩa
+// lib/utils/image_error_listener.dart (compass_app)
+import 'package:logging/logging.dart';
+
+final _log = Logger('ImageErrorListener');
+
+void imageErrorListener(Object error) {
+  _log.warning('Failed to load image', error);
+}
+```
+
+```dart
+// Thay Image.network trong PhotoThumbnail khi cần cache trên đĩa
 CachedNetworkImage(
-  imageUrl: squareThumbnailUrl(url, sizePx),
+  imageUrl: squareThumbnailUrl(rawUrl, sizePx),
   memCacheWidth: sizePx,
   fit: BoxFit.cover,
   errorWidget: (context, url, error) => const Center(child: Text('Không tải được ảnh')),
+  errorListener: imageErrorListener, // cách compass_app làm ở result_card.dart
 )
 ```
+
+Chuyển thể từ `compass_app/app/lib/utils/image_error_listener.dart` và `compass_app/app/lib/ui/results/widgets/result_card.dart` (flutter/samples).
 
 ### Ảnh đại diện vừa đổi nhưng vẫn hiện ảnh cũ
 
@@ -895,7 +975,7 @@ Với `Image.file` cũng vậy: ghi đè file cùng đường dẫn không làm 
 
 ### Font thương hiệu và chế độ offline với google_fonts
 
-App dùng `GoogleFonts.beVietnamPro()`; mở lần đầu khi offline, chữ hiện bằng font hệ thống rồi "nhảy" sang font thương hiệu khi có mạng. Sửa theo mục 4: đặt các file weight thật sự dùng vào `assets/google_fonts/` với tên gốc, `allowRuntimeFetching = false` trong `main`, đăng ký `OFL.txt`; đổi lại app nặng thêm dung lượng font.
+`compass_app` gọi `GoogleFonts.rubik(...)` cho tiêu đề thẻ điểm đến và `GoogleFonts.openSans(...)` cho tên châu lục; mở lần đầu khi offline, chữ hiện bằng font hệ thống rồi "nhảy" sang Rubik, Open Sans khi có mạng. Sửa theo mục 4 mà vẫn giữ API `GoogleFonts`: đặt các file weight thật sự dùng (ví dụ `Rubik-ExtraBold.ttf` cho `FontWeight.w800` của tiêu đề thẻ) vào `assets/google_fonts/` với tên gốc, `allowRuntimeFetching = false` trong `main`, đăng ký `OFL.txt`; đổi lại app nặng thêm dung lượng font.
 
 ## So sánh với các cách tiếp cận khác
 
@@ -911,7 +991,7 @@ Khác biệt lớn nhất: Coil tự đo kích thước đích để giải mã 
 
 ## Khi nào nên và không nên dùng
 
-**Asset nên dùng cho:** icon và ảnh minh hoạ cố định, font, dữ liệu tĩnh nhỏ hoặc vừa, file cần có ngay khi offline. **Không nên** đóng gói nội dung thay đổi theo thời gian hoặc theo người dùng (banner khuyến mãi, ảnh sản phẩm: mỗi lần đổi phải phát hành bản mới), dữ liệu rất lớn chỉ một phần người dùng cần, hay biến thể `4.0x/` cho mọi ảnh "cho chắc".
+**Asset nên dùng cho:** icon và ảnh minh hoạ cố định, font, dữ liệu tĩnh nhỏ hoặc vừa, file cần có ngay khi offline. **Không nên** đóng gói nội dung thay đổi theo thời gian hoặc theo người dùng (ảnh điểm đến, ảnh bài viết, banner theo mùa: mỗi lần đổi phải phát hành bản mới; `compass_app` đóng gói `destinations.json` nhưng ảnh điểm đến thì tải từ mạng), dữ liệu rất lớn chỉ một phần người dùng cần, hay biến thể `4.0x/` cho mọi ảnh "cho chắc".
 
 **`cacheWidth`/`cacheHeight`:** cho mọi ảnh có cỡ gốc lớn hơn rõ rệt ô hiển thị (ảnh người dùng tải lên, ảnh camera, thumbnail). Không cần với asset đã đúng cỡ qua thư mục `Nx`; không đặt giá trị thay đổi liên tục theo animation, vì mỗi giá trị là một lần giải mã mới.
 
@@ -996,4 +1076,8 @@ Image.memory(_avatarBytes, cacheWidth: avatarPx)
 - Source framework (tag 3.50.0): [widgets/image.dart](https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/widgets/image.dart), [painting/image_provider.dart](https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/painting/image_provider.dart), [painting/image_cache.dart](https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/painting/image_cache.dart), [painting/image_resolution.dart](https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/painting/image_resolution.dart), [services/asset_manifest.dart](https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/services/asset_manifest.dart), [services/asset_bundle.dart](https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/services/asset_bundle.dart).
 - PR: [#42785 cacheWidth/ResizeImage](https://github.com/flutter/flutter/pull/42785), [#49389 ScrollAwareImageProvider](https://github.com/flutter/flutter/pull/49389), [#122505 binary asset manifest](https://github.com/flutter/flutter/pull/122505), [#172594 xoá AssetManifest.json](https://github.com/flutter/flutter/pull/172594), [#175771 FontWeight và trục wght](https://github.com/flutter/flutter/pull/175771), [#184549 useLogicalSize](https://github.com/flutter/flutter/pull/184549).
 - Package: [google_fonts](https://pub.dev/packages/google_fonts), [cached_network_image](https://pub.dev/packages/cached_network_image), [flutter_svg](https://pub.dev/packages/flutter_svg), [vector_graphics](https://pub.dev/packages/vector_graphics).
-- Sample: [asset_transformation](https://github.com/flutter/samples/tree/main/asset_transformation) trong flutter/samples.
+- Sample trong flutter/samples (nhánh `main`):
+  - `compass_app`: [pubspec.yaml](https://github.com/flutter/samples/blob/main/compass_app/app/pubspec.yaml), [config/assets.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/config/assets.dart), [data/services/local/local_data_service.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/data/services/local/local_data_service.dart), [assets/activities.json](https://github.com/flutter/samples/blob/main/compass_app/app/assets/activities.json), [utils/image_error_listener.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/utils/image_error_listener.dart), [ui/results/widgets/result_card.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/results/widgets/result_card.dart), [ui/search_form/widgets/search_form_continent.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/search_form/widgets/search_form_continent.dart), [ui/auth/login/widgets/tilted_cards.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/auth/login/widgets/tilted_cards.dart).
+  - `asset_transformation`: [pubspec.yaml](https://github.com/flutter/samples/blob/main/asset_transformation/pubspec.yaml), [lib/main.dart](https://github.com/flutter/samples/blob/main/asset_transformation/lib/main.dart), [grayscale_transformer/bin/grayscale_transformer.dart](https://github.com/flutter/samples/blob/main/asset_transformation/grayscale_transformer/bin/grayscale_transformer.dart).
+  - `desktop_photo_search`: [unsplash/photo.dart](https://github.com/flutter/samples/blob/main/desktop_photo_search/material/lib/src/unsplash/photo.dart), [unsplash/urls.dart](https://github.com/flutter/samples/blob/main/desktop_photo_search/material/lib/src/unsplash/urls.dart), [widgets/photo_details.dart](https://github.com/flutter/samples/blob/main/desktop_photo_search/material/lib/src/widgets/photo_details.dart).
+- [Unsplash API: Dynamically resizable images](https://unsplash.com/documentation#dynamically-resizable-images): tham số `w`, `h`, `fit`, `crop` trên `urls.raw` và yêu cầu giữ `ixid`.

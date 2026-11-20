@@ -5,7 +5,7 @@ summary: Internationalization (i18n) là thiết kế app sao cho chuỗi, số 
 status: published
 difficulty: intermediate
 depth: deep-dive
-estimated_reading_time: 25 phút
+estimated_reading_time: 28 phút
 tags: [flutter, session-03, localization, i18n, l10n, intl, arb, gen-l10n]
 prerequisites: [flutter.widgets.inherited_widget, flutter.widgets.stateless_stateful]
 related: [flutter.styling.material_cupertino, flutter.widgets.responsive_adaptive_layout, flutter.async.futures_async_await, flutter.dart.classes_mixins_sealed]
@@ -17,7 +17,7 @@ learning_outcomes:
   - Nhận diện được các lỗi localization hay gặp ở production (ghép chuỗi, suy tiền tệ từ locale, thiếu key, quên cấu hình iOS, layout không theo hướng chữ) và kiểm tra chúng trong quy trình làm việc với translator.
 knowledge_gap: >
   Không hiểu cơ chế localization khiến app ghép chuỗi bằng tay và sai số nhiều ở ngôn ngữ thứ ba,
-  hiển thị giá VND kèm hai chữ số thập phân hoặc đổi ký hiệu tiền theo ngôn ngữ giao diện,
+  hiển thị số tiền VND kèm hai chữ số thập phân hoặc đổi ký hiệu tiền theo ngôn ngữ giao diện,
   để lọt key chưa dịch ra production mà không ai biết, date picker vẫn hiện tiếng Anh dù app đã dịch,
   và kẹt ở import package:flutter_gen không còn tồn tại khi nâng Flutter.
 ---
@@ -26,10 +26,10 @@ knowledge_gap: >
 
 ## Vấn đề cần giải quyết
 
-Một màn hình đơn hàng chứa nhiều thứ phụ thuộc vào ngôn ngữ và vùng của người dùng:
+Màn hình chi tiết một chuyến đi (điểm đến, ngày đi, các hoạt động đã chọn, chi phí) chứa nhiều thứ phụ thuộc vào ngôn ngữ và vùng của người dùng:
 
-- **Chuỗi**: "Đang giao" hay "On the way".
-- **Số nhiều**: tiếng Anh "1 item" nhưng "3 items"; tiếng Việt chỉ có một dạng; tiếng Nga có bốn dạng, tiếng Ả Rập có sáu.
+- **Chuỗi**: "Hoạt động bạn đã chọn" hay "Your chosen activities".
+- **Số nhiều**: tiếng Anh "1 activity" nhưng "3 activities"; tiếng Việt chỉ có một dạng; tiếng Nga có bốn dạng, tiếng Ả Rập có sáu.
 - **Số và tiền**: người Việt đọc `1.250.000 ₫`, người Mỹ đọc `₫1,250,000`. Dấu chấm và dấu phẩy đổi vai, ký hiệu đổi chỗ, VND không có phần lẻ còn USD có hai chữ số thập phân.
 - **Ngày giờ**: `17/11/2026 14:30` hay `11/17/2026 2:30 PM`.
 - **Hướng chữ**: tiếng Ả Rập và tiếng Do Thái viết từ phải sang trái, cả layout phải lật.
@@ -39,10 +39,10 @@ Cách làm ngây thơ là ghép chuỗi trong code:
 
 ```dart
 // Mọi thứ đều sai khi đổi sang ngôn ngữ khác
-Text('$count sản phẩm - Tổng: ${total.toStringAsFixed(2)} đ - ${date.day}/${date.month}');
+Text('$count hoạt động - Chi phí: ${cost.toStringAsFixed(2)} đ - ${date.day}/${date.month}');
 ```
 
-Đoạn này khoá cứng ngôn ngữ và quy tắc số nhiều, in `1250000.00 đ`, đặt ngày trước tháng cho cả người Mỹ, và translator không làm việc được vì chuỗi nằm rải rác trong file Dart.
+Đoạn này khoá cứng ngôn ngữ và quy tắc số nhiều, in `1250000.00 đ`, đặt ngày trước tháng cho cả người Mỹ, và translator không làm việc được vì chuỗi nằm rải rác trong file Dart. Ngay cả sample chính thức `compass_app` (app lên lịch trình du lịch trong flutter/samples) cũng có dạng lỗi này vì chỉ hỗ trợ tiếng Anh: nhãn `'{1} selected'` thay số bằng `replaceAll`, ngày chuyến đi format bằng pattern cứng `DateFormat('d MMM')`, nội dung chia sẻ chuyến đi ghép chuỗi tiếng Anh cứng (`'Trip to ...'`). Các ví dụ trong bài lấy chính những chỗ đó làm điểm xuất phát.
 
 ## Sau khi học xong
 
@@ -78,7 +78,7 @@ const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant', countryCode: 'T
 
 Thiết bị có một **danh sách ngôn ngữ ưu tiên** (ví dụ `[fr_FR, vi_VN]`), Flutter nhận qua `PlatformDispatcher.locales`; app khai báo `supportedLocales`. Ghép hai danh sách ra **một** locale gọi là locale resolution (mục 5).
 
-Locale chỉ quyết định **cách viết** (ngôn ngữ, dấu phân cách, thứ tự ngày tháng). **Tiền tệ** là thuộc tính của dữ liệu (giá VND vẫn là VND khi giao diện chuyển sang tiếng Anh), **múi giờ** là thuộc tính của thiết bị hoặc sự kiện; cả hai không suy ra được từ locale.
+Locale chỉ quyết định **cách viết** (ngôn ngữ, dấu phân cách, thứ tự ngày tháng). **Tiền tệ** là thuộc tính của dữ liệu (số tiền VND vẫn là VND khi giao diện chuyển sang tiếng Anh), **múi giờ** là thuộc tính của thiết bị hoặc sự kiện; cả hai không suy ra được từ locale.
 
 ### 2. Các thành phần: flutter_localizations, material_ui, intl và gen-l10n
 
@@ -94,11 +94,11 @@ Tất cả gặp nhau ở `MaterialApp` (hoặc `CupertinoApp`, `WidgetsApp`) qu
 - `supportedLocales`: các locale app có bản dịch.
 - `localizationsDelegates`: danh sách **delegate**. Mỗi `LocalizationsDelegate<T>` cho biết nó hỗ trợ locale nào (`isSupported`) và tạo đối tượng tài nguyên kiểu `T` cho locale đó (`load`).
 
-#### Ví dụ: date picker vẫn hiện tiếng Anh dù app đã dịch
+#### Ví dụ: date range picker vẫn hiện tiếng Anh dù app đã dịch
 
-**Bài toán:** app đặt lịch giao hàng đã dịch chuỗi riêng sang tiếng Việt, nhưng `showDatePicker` vẫn hiện "Select date", "Cancel" và tên tháng tiếng Anh.
+**Bài toán:** form tìm chuyến đi của `compass_app` có ô "When"; bấm vào thì `showDateRangePicker` mở để chọn ngày đi và ngày về. App đã dịch chuỗi riêng sang tiếng Việt, nhưng picker vẫn hiện "Select range", "Save" và tên tháng tiếng Anh.
 
-**Nguyên nhân và cách sửa:** `showDatePicker` lấy chuỗi từ `MaterialLocalizations.of(context)`, không từ bản dịch của app. Không delegate nào hỗ trợ `vi` cho kiểu `MaterialLocalizations` thì `MaterialApp` dùng bản tiếng Anh Mỹ mặc định (`DefaultMaterialLocalizations`) và ở debug in cảnh báo "Warning: This application's locale, vi, is not supported by all of its localization delegates." Code Material trong bài import `package:material_ui/material_ui.dart`; vì sao Material tách khỏi framework từ Flutter 3.47 và cách migrate xem ở [3.2.1 Material 3 and Cupertino Styling](material_cupertino_styling.md).
+**Nguyên nhân và cách sửa:** `showDateRangePicker` lấy chuỗi từ `MaterialLocalizations.of(context)`, không từ bản dịch của app. Không delegate nào hỗ trợ `vi` cho kiểu `MaterialLocalizations` thì `MaterialApp` dùng bản tiếng Anh Mỹ mặc định (`DefaultMaterialLocalizations`) và ở debug in cảnh báo "Warning: This application's locale, vi, is not supported by all of its localization delegates." Code Material trong bài import `package:material_ui/material_ui.dart`; vì sao Material tách khỏi framework từ Flutter 3.47 và cách migrate xem ở [3.2.1 Material 3 and Cupertino Styling](material_cupertino_styling.md).
 
 ```yaml
 # pubspec.yaml
@@ -119,14 +119,16 @@ MaterialApp(
   supportedLocales: const [Locale('en'), Locale('vi')],
   // Bản của material_ui: gồm delegate Cupertino, Material và Widgets
   localizationsDelegates: GlobalMaterialLocalizations.delegates,
-  home: const DeliverySchedulePage(),
+  home: const SearchFormScreen(), // màn hình có ô "When" gọi showDateRangePicker
 );
 ```
 
-**Kết quả:** khi thiết bị đặt tiếng Việt, date picker hiện "Chọn ngày", nút "Huỷ" và tên tháng tiếng Việt. Lệnh thêm dependency (`flutter pub add`) học ở 2.2.1 pub.dev and Package Management (chưa có bài).
+Chuyển thể từ `compass_app/app/lib/ui/search_form/widgets/search_form_date.dart` (ô chọn ngày) và `compass_app/app/lib/main.dart` (danh sách delegate).
+
+**Kết quả:** khi thiết bị đặt tiếng Việt, picker hiện "Chọn phạm vi", nút "Lưu" và tên tháng tiếng Việt (chuỗi của `MaterialLocalizationVi` trong `material_ui` 1.2.0). Lệnh thêm dependency (`flutter pub add`) học ở 2.2.1 pub.dev and Package Management (chưa có bài).
 
 > [!WARNING]
-> Từ Flutter 3.50, `GlobalMaterialLocalizations`/`GlobalCupertinoLocalizations` của `flutter_localizations` bị `@Deprecated`, thay bằng bản trong `material_ui`/`cupertino_ui`. Hai bản phục vụ hai kiểu `MaterialLocalizations` **khác nhau** (của `package:flutter/material.dart` cũ và của `material_ui`), nên delegate bản cũ không cấp chuỗi cho widget `material_ui`: date picker lại hiện tiếng Anh; import đầy đủ cả hai thư viện thì trùng tên (`ambiguous_import`). `AppLocalizations.localizationsDelegates` do gen-l10n 3.50 sinh ra vẫn trỏ tới bản cũ, nên app `material_ui` tự ghép `[AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates]`.
+> Từ Flutter 3.50, `GlobalMaterialLocalizations`/`GlobalCupertinoLocalizations` của `flutter_localizations` bị `@Deprecated`, thay bằng bản trong `material_ui`/`cupertino_ui`. Hai bản phục vụ hai kiểu `MaterialLocalizations` **khác nhau** (của `package:flutter/material.dart` cũ và của `material_ui`), nên delegate bản cũ không cấp chuỗi cho widget `material_ui`: date picker lại hiện tiếng Anh; import đầy đủ cả hai thư viện thì trùng tên (`ambiguous_import`). `AppLocalizations.localizationsDelegates` do gen-l10n 3.50 sinh ra vẫn trỏ tới bản cũ, nên app `material_ui` tự ghép `[AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates]`. `compass_app` (đã chuyển sang `material_ui`) đi đường khác cho cùng mục đích: `import 'package:flutter_localizations/flutter_localizations.dart' hide GlobalMaterialLocalizations;` để lấy `GlobalWidgetsLocalizations` từ `flutter_localizations` còn `GlobalMaterialLocalizations` từ `material_ui`, tránh trùng tên.
 
 `intl: any` để pub chọn version thoả ràng buộc của `flutter_localizations` và `material_ui` (Flutter 3.50: `^0.20.3`); ghi version nằm ngoài ràng buộc đó thì `pub get` thất bại.
 
@@ -152,9 +154,9 @@ nullable-getter: false
 // lib/l10n/app_en.arb
 {
   "@@locale": "en",
-  "appTitle": "Shop",
+  "appTitle": "Trip planner",
   "@appTitle": {
-    "description": "App name shown in the app bar and the OS task switcher."
+    "description": "App name shown in the OS task switcher."
   }
 }
 ```
@@ -163,7 +165,7 @@ nullable-getter: false
 // lib/l10n/app_vi.arb
 {
   "@@locale": "vi",
-  "appTitle": "Cửa hàng"
+  "appTitle": "Lên lịch chuyến đi"
 }
 ```
 
@@ -180,7 +182,7 @@ lib/l10n/
 
 ```dart
 import 'l10n/app_localizations.dart';
-// hoặc: import 'package:shop/l10n/app_localizations.dart';
+// hoặc: import 'package:compass_app/l10n/app_localizations.dart';
 ```
 
 > [!IMPORTANT]
@@ -208,7 +210,7 @@ Một số tuỳ chọn `l10n.yaml` đáng biết:
 4. Kết quả gom thành map `Type → tài nguyên` (`AppLocalizations → AppLocalizationsVi`, `MaterialLocalizations → MaterialLocalizationVi`...). `Localizations` build `_LocalizationsScope` (InheritedWidget giữ map) và `Directionality` lấy hướng chữ từ `WidgetsLocalizations`.
 5. `AppLocalizations.of(context)` gọi `Localizations.of<AppLocalizations>`, bên trong là `dependOnInheritedWidgetOfExactType<_LocalizationsScope>()`: widget thành dependent của scope.
 6. Scope trả `typeToResources[AppLocalizations]`, tức `AppLocalizationsVi`.
-7. `l10n.cartItemCount(3)` chạy `Intl.pluralLogic` với `localeName = 'vi'`, trả `"3 sản phẩm"`.
+7. `l10n.selectedActivities(3)` chạy `Intl.pluralLogic` với `localeName = 'vi'`, trả `"Đã chọn 3 hoạt động"`.
 8. Locale đổi: bước 2–4 tạo map mới, `updateShouldNotify` thấy map khác nên mọi dependent ở bước 5 build lại.
 
 ```mermaid
@@ -217,14 +219,14 @@ sequenceDiagram
     participant Loc as _LocalizationsState
     participant Del as AppLocalizations.delegate
     participant Scope as _LocalizationsScope
-    participant W as OrderSummaryPage
+    participant W as BookingScreen
     App->>Loc: (1) Localizations(locale vi, delegates)
     Loc->>Del: (2) isSupported(vi) rồi load(vi)
     Del-->>Loc: (3) SynchronousFuture với AppLocalizationsVi
     Loc->>Scope: (4) build scope giữ map Type → tài nguyên, kèm Directionality
     W->>Scope: (5) AppLocalizations.of(context) đăng ký phụ thuộc
     Scope-->>W: (6) AppLocalizationsVi
-    W->>W: (7) cartItemCount(3) trả "3 sản phẩm"
+    W->>W: (7) selectedActivities(3) trả "Đã chọn 3 hoạt động"
     Note over Loc,W: (8) locale đổi thì map mới, updateShouldNotify true, W build lại
 ```
 
@@ -288,87 +290,92 @@ localeListResolutionCallback: (deviceLocales, supported) {
 
 ### 6. ICU message: placeholder, plural, select
 
-Giá trị trong ARB là **ICU MessageFormat**: cú pháp mô tả chỗ chèn giá trị và các nhánh theo số lượng hoặc lựa chọn. Lợi ích chính: **quyết định ngữ pháp nằm trong bản dịch**, không nằm trong code. Code chỉ truyền `count = 3`; bản tiếng Anh tự chọn "items", bản tiếng Việt không cần chọn.
+Giá trị trong ARB là **ICU MessageFormat**: cú pháp mô tả chỗ chèn giá trị và các nhánh theo số lượng hoặc lựa chọn. Lợi ích chính: **quyết định ngữ pháp nằm trong bản dịch**, không nằm trong code. Code chỉ truyền `count = 3`; bản tiếng Anh tự chọn "activities", bản tiếng Việt không cần chọn.
 
 **Placeholder** đặt trong `{}`, khai báo trong metadata với `type` (`String`, `int`, `double`, `num`, `DateTime`, `Object`) và tuỳ chọn `format`:
 
 ```json
-"greeting": "Hello, {userName}!",
-"@greeting": {
-  "description": "Greeting on the home screen.",
+"nameTrips": "{name}'s Trips",
+"@nameTrips": {
+  "description": "Title of the home screen, above the user's list of booked trips.",
   "placeholders": {
-    "userName": { "type": "String", "example": "Lan" }
+    "name": { "type": "String", "example": "Sofie" }
   }
 }
 ```
 
+`compass_app` có đúng chuỗi này nhưng tự thay bằng `_get('nameTrips').replaceAll('{name}', name)`; với ARB, generator sinh method `nameTrips(String name)` và kiểm tra placeholder lúc sinh code. Nháy đơn trong `'s` là chữ thường vì `use-escaping` đang tắt (xem cuối mục).
+
 **Plural**: `{count, plural, =0{...} =1{...} other{...}}`. Nhánh hợp lệ gồm `=0`, `=1`, `=2` (khớp đúng số) và các **category** của CLDR: `zero`, `one`, `two`, `few`, `many`, `other`; chỉ `other` bắt buộc. Mỗi ngôn ngữ dùng một tập category: tiếng Việt chỉ có `other`, tiếng Anh có `one` và `other`, tiếng Nga có `one`, `few`, `many`, `other`. Translator viết đúng các nhánh ngôn ngữ mình cần, và `Intl.pluralLogic` chọn nhánh theo quy tắc CLDR của locale lúc chạy.
 
-**Select**: `{status, select, pending{...} shipping{...} other{...}}`. So sánh phân biệt hoa thường, giá trị không khớp rơi vào `other`; hợp với giá trị enum từ server. Plural và select lồng nhau được (từ Flutter 3.7).
+**Select**: `{timeOfDay, select, morning{...} evening{...} other{...}}`. So sánh phân biệt hoa thường, giá trị không khớp rơi vào `other`; hợp với giá trị enum từ server. Plural và select lồng nhau được (từ Flutter 3.7).
 
 **Format** của số dùng tên constructor của `NumberFormat` (`compact`, `currency`, `decimalPattern`, `percentPattern`, `simpleCurrency`...); tham số tên như `name`, `decimalDigits` truyền qua `optionalParameters`. **Format** của `DateTime` dùng tên skeleton của `DateFormat` (`yMd`, `yMMMd`, `jm`...), ghép bằng `+` (`"yMMMd+jm"` sinh `DateFormat.yMMMd(locale).add_jm()`), hoặc pattern tự do khi đặt `"isCustomDateFormat": "true"`.
 
-#### Ví dụ: số sản phẩm trong giỏ và trạng thái đơn hàng
+#### Ví dụ: số hoạt động đã chọn, buổi trong ngày và ngày chuyến đi
 
-**Bài toán:** badge giỏ hàng cần "Your cart is empty" / "1 item" / "3 items" và "Giỏ hàng trống" / "3 sản phẩm"; nhãn trạng thái nhận `pending`/`shipping`/`delivered` từ API; dòng ngày đặt cần cả ngày và giờ.
+**Bài toán:** màn hình chọn hoạt động của `compass_app` có thanh dưới đếm số hoạt động đã chọn; sample viết `'{1} selected'` và thay số bằng `replaceAll`, không có số nhiều và không dịch được. Cần "No activities selected" / "1 activity selected" / "3 activities selected" và "Chưa chọn hoạt động nào" / "Đã chọn 3 hoạt động". Mỗi hoạt động có `timeOfDay` từ dữ liệu (`any`, `morning`, `afternoon`, `evening`, `night`), sample hiện thẳng `activity.timeOfDay.name.toUpperCase()` nên luôn ra chữ Anh. Ngày chuyến đi (`startDate`, `endDate` của `Booking`) sample format bằng pattern cứng.
 
 ```json
 // lib/l10n/app_en.arb (trích)
-"cartItemCount": "{count, plural, =0{Your cart is empty} =1{1 item} other{{count} items}}",
-"@cartItemCount": {
-  "description": "Number of products in the cart, shown on the cart badge and summary.",
+"selectedActivities": "{count, plural, =0{No activities selected} =1{1 activity selected} other{{count} activities selected}}",
+"@selectedActivities": {
+  "description": "Bottom bar of the activities screen and summary on the booking screen.",
   "placeholders": {
     "count": { "type": "int", "format": "decimalPattern" }
   }
 },
-"orderStatus": "{status, select, pending{Waiting for confirmation} shipping{On the way} delivered{Delivered} other{Unknown status}}",
-"@orderStatus": {
-  "description": "Order status label. status is one of: pending, shipping, delivered.",
+"activityTimeOfDay": "{timeOfDay, select, any{Any time} morning{Morning} afternoon{Afternoon} evening{Evening} night{Night} other{Any time}}",
+"@activityTimeOfDay": {
+  "description": "Label above an activity name. timeOfDay is one of: any, morning, afternoon, evening, night.",
   "placeholders": {
-    "status": { "type": "String" }
+    "timeOfDay": { "type": "String" }
   }
 },
-"orderPlacedAt": "Ordered on {date}",
-"@orderPlacedAt": {
-  "description": "Order date and time in the order summary.",
+"tripDates": "{start} – {end}",
+"@tripDates": {
+  "description": "Start and end date of a trip, shown under the destination name.",
   "placeholders": {
-    "date": { "type": "DateTime", "format": "yMMMd+jm" }
+    "start": { "type": "DateTime", "format": "MMMd" },
+    "end": { "type": "DateTime", "format": "MMMd" }
   }
 }
 ```
 
 ```json
 // lib/l10n/app_vi.arb (trích)
-"cartItemCount": "{count, plural, =0{Giỏ hàng trống} other{{count} sản phẩm}}",
-"orderStatus": "{status, select, pending{Chờ xác nhận} shipping{Đang giao} delivered{Đã giao} other{Không rõ trạng thái}}",
-"orderPlacedAt": "Đặt lúc {date}"
+"selectedActivities": "{count, plural, =0{Chưa chọn hoạt động nào} other{Đã chọn {count} hoạt động}}",
+"activityTimeOfDay": "{timeOfDay, select, any{Bất kỳ lúc nào} morning{Buổi sáng} afternoon{Buổi chiều} evening{Buổi tối} night{Ban đêm} other{Bất kỳ lúc nào}}",
+"tripDates": "{start} – {end}"
 ```
 
-Bản tiếng Việt không có nhánh `=1` vì tiếng Việt không đổi dạng theo số. `{count}` trong nhánh là giá trị **đã format** theo `decimalPattern`, nên 1200 hiện "1,200 items" và "1.200 sản phẩm".
+Bản tiếng Việt không có nhánh `=1` vì tiếng Việt không đổi dạng theo số, và đặt số ở giữa câu ("Đã chọn 3 hoạt động") mà code không phải biết. `{count}` trong nhánh là giá trị **đã format** theo `decimalPattern`, nên 1200 hiện "1,200 activities selected" và "Đã chọn 1.200 hoạt động". `MMMd` là skeleton: mỗi locale tự quyết thứ tự ngày, tháng.
 
 ```dart
-// Trong build của màn hình đơn hàng
+// Trong build của màn hình chuyến đi
 final l10n = AppLocalizations.of(context);
-Text(l10n.cartItemCount(order.itemCount));
-Text(l10n.orderStatus(order.status.name)); // enum OrderStatus { pending, shipping, delivered }
-Text(l10n.orderPlacedAt(order.placedAt));
+Text(l10n.selectedActivities(booking.activity.length));
+Text(l10n.activityTimeOfDay(activity.timeOfDay.name)); // enum TimeOfDay { any, morning, afternoon, evening, night }
+Text(l10n.tripDates(booking.startDate, booking.endDate));
 ```
+
+Chuyển thể từ `compass_app/app/lib/ui/activities/widgets/activities_screen.dart` (`_BottomArea`), `activity_entry.dart` và `compass_app/app/lib/domain/models/activity/activity.dart` (enum `TimeOfDay`).
 
 **Kết quả** (`intl` 0.20.3):
 
 | Gọi | `en` | `vi` |
 |---|---|---|
-| `cartItemCount(0)` | Your cart is empty | Giỏ hàng trống |
-| `cartItemCount(1)` | 1 item | 1 sản phẩm |
-| `cartItemCount(3)` | 3 items | 3 sản phẩm |
-| `orderStatus('shipping')` | On the way | Đang giao |
-| `orderPlacedAt(DateTime(2026, 11, 17, 14, 30))` | Ordered on Nov 17, 2026 2:30 PM | Đặt lúc 17 thg 11, 2026 14:30 |
+| `selectedActivities(0)` | No activities selected | Chưa chọn hoạt động nào |
+| `selectedActivities(1)` | 1 activity selected | Đã chọn 1 hoạt động |
+| `selectedActivities(3)` | 3 activities selected | Đã chọn 3 hoạt động |
+| `activityTimeOfDay('evening')` | Evening | Buổi tối |
+| `tripDates(DateTime(2026, 11, 17), DateTime(2026, 11, 21))` | Nov 17 – Nov 21 | 17 thg 11 – 21 thg 11 |
 
 `{` và `}` là ký tự điều khiển của ICU. Cần chúng dạng chữ thì bật `use-escaping: true` và bọc trong nháy đơn (`'{'`); nháy đơn dạng chữ viết thành hai nháy liền (`''`).
 
 ### 7. Số, tiền tệ và ngày giờ theo locale với intl
 
-ARB hợp khi định dạng là một phần của câu và **cố định** (ngưỡng miễn phí vận chuyển luôn tính bằng VND). Nhưng tiền tệ thường đến từ dữ liệu: cùng một danh sách có sản phẩm giá VND và gói dịch vụ giá USD. Khi đó gọi `intl` trực tiếp, truyền **locale của giao diện** và **mã tiền tệ của dữ liệu**:
+ARB hợp khi định dạng là một phần của câu và **cố định** (phí đổi ngày chuyến đi luôn tính bằng USD). Nhưng tiền tệ thường đến từ dữ liệu: cùng một lịch trình có hoạt động ở vịnh Hạ Long tính bằng VND và hoạt động ở Alaska tính bằng USD. Khi đó gọi `intl` trực tiếp, truyền **locale của giao diện** và **mã tiền tệ của dữ liệu**:
 
 `NumberFormat.simpleCurrency` in ký hiệu ngắn và lấy số chữ số thập phân theo ISO 4217 (VND 0, USD 2); `currency` mặc định in mã; `decimalPattern`, `compact` cho số thường và số rút gọn ("1,25 Tr", "1.25M"). Skeleton của `DateFormat` (`yMd`, `jm`...) chỉ mô tả **thành phần** cần hiện, thứ tự và dấu phân cách do locale quyết định; pattern cứng như `'dd/MM/yyyy'` bỏ qua quy tắc của locale.
 
@@ -383,9 +390,11 @@ ARB hợp khi định dạng là một phần của câu và **cố định** (n
 
 Dòng thứ tư là cái bẫy: không truyền `name` thì `intl` lấy tiền tệ **mặc định của locale**, nên đổi giao diện sang tiếng Anh biến 1.250.000 đồng thành 1.250.000 đô la.
 
-#### Ví dụ: hiển thị giá sản phẩm VND và gói dịch vụ USD
+Bẫy tương tự với ngày: `DateFormat('d MMM')` không truyền locale thì dùng `Intl.getCurrentLocale()`, tức `Intl.defaultLocale` hoặc, khi nó `null`, `Intl.systemLocale` (mặc định `en_US`). Flutter không gán `Intl.defaultLocale` theo `Localizations` (không chỗ nào trong framework, `flutter_localizations` hay `material_ui` gán nó), nên nếu app không tự gán thì ngày ra theo `en_US`. Hàm `dateFormatStartEnd` của `compass_app` viết như vậy và in "17 - 21 Nov" kể cả khi giao diện tiếng Việt; truyền locale (`DateFormat('d MMM', 'vi')`) thì ra "21 thg 11" nhưng thứ tự vẫn do pattern cứng quyết định, còn skeleton `DateFormat.MMMd(localeName)` để locale quyết cả thứ tự.
 
-**Bài toán:** màn hình thanh toán hiện giá sản phẩm (VND) và phí giao nhanh quốc tế (USD), đúng cách viết của ngôn ngữ giao diện.
+#### Ví dụ: chi phí hoạt động theo tiền tệ của điểm đến
+
+**Bài toán:** màn hình chuyến đi hiện chi phí từng hoạt động bằng tiền của nơi diễn ra nó (VND ở Hạ Long, USD ở Alaska), đúng cách viết của ngôn ngữ giao diện. `Activity` của `compass_app` chỉ có `price` là **mức giá** 1–4, không có số tiền; ví dụ giả định API trả thêm `cost` gồm số tiền và mã tiền tệ.
 
 ```dart
 // money.dart
@@ -413,16 +422,16 @@ String formatMoney(Money money, String localeName) {
 ```dart
 // Trong build
 final l10n = AppLocalizations.of(context);
-Text(l10n.orderTotal(formatMoney(const Money(1250000, 'VND'), l10n.localeName)));
-Text(l10n.orderTotal(formatMoney(const Money(49.99, 'USD'), l10n.localeName)));
+Text(l10n.activityCost(formatMoney(const Money(1250000, 'VND'), l10n.localeName))); // kayak ở Hạ Long
+Text(l10n.activityCost(formatMoney(const Money(49.99, 'USD'), l10n.localeName))); // trekking ở Alaska
 ```
 
-với `"orderTotal": "Total: {amount}"`, placeholder `amount` kiểu `String`: câu do translator quyết định, con số đã format sẵn.
+với `"activityCost": "Cost: {amount}"`, placeholder `amount` kiểu `String`: câu do translator quyết định, con số đã format sẵn.
 
-**Kết quả:** tiếng Việt "Tổng cộng: 1.250.000 ₫" và "Tổng cộng: 49,99 $"; tiếng Anh "Total: ₫1,250,000" và "Total: $49.99". Giá trị tiền không đổi, chỉ cách viết đổi; quy đổi tỷ giá là nghiệp vụ, không phải localization.
+**Kết quả:** tiếng Việt "Chi phí: 1.250.000 ₫" và "Chi phí: 49,99 $"; tiếng Anh "Cost: ₫1,250,000" và "Cost: $49.99". Giá trị tiền không đổi, chỉ cách viết đổi; quy đổi tỷ giá là nghiệp vụ, không phải localization.
 
 > [!WARNING]
-> `DateFormat` không đổi múi giờ. Thời điểm từ API thường là UTC; gọi `.toLocal()` (hoặc chuyển sang múi giờ của cửa hàng nếu nghiệp vụ yêu cầu) **trước** khi format.
+> `DateFormat` không đổi múi giờ. Thời điểm từ API thường là UTC; gọi `.toLocal()` (hoặc chuyển sang múi giờ của điểm đến nếu nghiệp vụ yêu cầu, như giờ bắt đầu một tour) **trước** khi format.
 
 ### 8. Hướng chữ: RTL và Directionality
 
@@ -496,7 +505,7 @@ Mọi danh sách ở đây phải khớp `AppLocalizations.supportedLocales`.
 Nhiều hệ thống quản lý bản dịch (TMS) đọc và ghi ARB trực tiếp, nên quy trình thường là: developer thêm key vào **file template**, TMS đưa key mới cho translator, bản dịch được kéo về thành các file `app_<locale>.arb`. Để quy trình không sinh lỗi:
 
 - **Metadata là ngữ cảnh**: `description` nói chuỗi nằm ở đâu, giới hạn độ dài, các giá trị của select; `example` cho thấy câu hoàn chỉnh.
-- **Key đặt theo ý nghĩa** (`orderStatusShipping`, không phải `onTheWay`), và không dùng lại một key cho hai ngữ cảnh chỉ vì tiếng Anh trùng chữ ("Order" danh từ và động từ).
+- **Key đặt theo ý nghĩa** (`errorWhileDeletingBooking` như `compass_app`, không phải `failedText`), và không dùng lại một key cho hai ngữ cảnh chỉ vì tiếng Anh trùng chữ ("Close" là nút đóng dialog, tiếng Việt "Đóng", nhưng cũng là nhãn bộ lọc khoảng cách "gần", tiếng Việt "Gần").
 
 **Key thiếu không làm build lỗi.** `app_vi.arb` thiếu key thì gen-l10n dùng chuỗi **của file template** cho key đó và chỉ in tóm tắt trên console: người dùng thấy câu tiếng Anh lạc giữa màn hình, không test nào thất bại.
 
@@ -566,7 +575,7 @@ abstract class AppLocalizations {
   static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('vi')];
 
   String get appTitle;
-  String cartItemCount(int count);
+  String selectedActivities(int count);
   // ... một khai báo cho mỗi key
 }
 
@@ -600,17 +609,17 @@ class AppLocalizationsVi extends AppLocalizations {
   AppLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
-  String get appTitle => 'Cửa hàng';
+  String get appTitle => 'Lên lịch chuyến đi';
 
   @override
-  String cartItemCount(int count) {
+  String selectedActivities(int count) {
     final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
     final String countString = countNumberFormat.format(count);
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString sản phẩm',
-      zero: 'Giỏ hàng trống',
+      other: 'Đã chọn $countString hoạt động',
+      zero: 'Chưa chọn hoạt động nào',
     );
     return '$_temp0';
   }
@@ -624,11 +633,68 @@ Những điểm thiết kế đáng chú ý:
 - **`load` trả `SynchronousFuture`** ([1.3.1 Futures and Async/Await](../../session_01/async/futures_async_await.md)): mọi delegate đồng bộ thì `_loadAll` gán tài nguyên ngay trong cùng lần build, không frame nào hiện locale cũ. Có delegate bất đồng bộ (`use-deferred-loading` trên web, delegate tải bản dịch từ server) thì `Localizations` giữ locale cũ tới khi tải xong, và lúc khởi động gọi `deferFirstFrame()` để chưa vẽ frame đầu.
 - **`=0`, `=1` thành tham số `zero:`, `one:`** của `Intl.pluralLogic`, hàm này ưu tiên khớp **đúng số** rồi mới áp quy tắc CLDR. Vì `=1` và `one` cùng đổ vào `one`, một message không thể có hai nhánh khác nhau cho chúng (tool cảnh báo nhánh sau đè nhánh trước), và `=3` trở lên là lỗi cú pháp.
 
+### So với delegate tự viết của compass_app
+
+gen-l10n không phải điều kiện của cơ chế ở mục 4: bất kỳ class nào cũng thành tài nguyên localization nếu có một `LocalizationsDelegate` cho nó. `compass_app` làm đúng như vậy, không dùng ARB:
+
+```dart
+// compass_app/app/lib/ui/core/localization/applocalization.dart (rút gọn)
+class AppLocalization {
+  static AppLocalization of(BuildContext context) {
+    return Localizations.of<AppLocalization>(context, AppLocalization)!;
+  }
+
+  static const _strings = <String, String>{
+    'activities': 'Activities',
+    'nameTrips': '{name}\'s Trips',
+    'selected': '{1} selected',
+    // ... khoảng 30 chuỗi
+  };
+
+  // Key không có trong map thì hiện "[LABEL]"
+  static String _get(String label) =>
+      _strings[label] ?? '[${label.toUpperCase()}]';
+
+  String get activities => _get('activities');
+
+  String nameTrips(String name) => _get('nameTrips').replaceAll('{name}', name);
+
+  String selected(int value) =>
+      _get('selected').replaceAll('{1}', value.toString());
+}
+
+class AppLocalizationDelegate extends LocalizationsDelegate<AppLocalization> {
+  @override
+  bool isSupported(Locale locale) => locale.languageCode == 'en';
+
+  @override
+  Future<AppLocalization> load(Locale locale) {
+    return SynchronousFuture(AppLocalization());
+  }
+
+  @override
+  bool shouldReload(covariant LocalizationsDelegate<AppLocalization> old) =>
+      false;
+}
+```
+
+Hai cách chung phần phân phối (`Localizations.of<T>`, `load` trả `SynchronousFuture`, `shouldReload` trả `false`), khác ở phần sinh tài nguyên:
+
+| Khía cạnh | Delegate tự viết của `compass_app` | gen-l10n |
+|---|---|---|
+| Nơi chứa chuỗi | `Map<String, String>` trong Dart | File ARB, TMS đọc và ghi được |
+| Gõ sai key trong getter | Không lỗi compile, màn hình hiện `[NAMETRIPS]` | Không có getter đó, lỗi compile |
+| Placeholder | `replaceAll('{1}', ...)` tự viết cho từng chuỗi | Method có tham số kiểu, format số và ngày theo locale |
+| Số nhiều, select | Không có ("1 selected", "3 selected" cùng một dạng) | Nhánh ICU, chọn theo CLDR |
+| Thêm ngôn ngữ | Thêm map, sửa `isSupported` và `load` | Thêm một file ARB |
+
+Cách tự viết hợp với app một ngôn ngữ muốn gom chuỗi về một chỗ (đúng tình trạng của sample, `MaterialApp` không khai báo `supportedLocales` nên dùng mặc định `[Locale('en', 'US')]`); khi thêm ngôn ngữ thứ hai, chuyển sang ARB đỡ phải tự làm lại plural và format. Delegate tự viết vẫn đáng dùng cho tài nguyên không phải chuỗi giao diện, ví dụ bản dịch tải từ server: `load` trả `Future` thật và `Localizations` giữ locale cũ tới khi tải xong (điểm thứ ba ở trên).
+
 ## Ví dụ thực tế
 
-### Bài toán chính: app bán hàng Việt–Anh có giá, ngày giờ, số nhiều và đổi ngôn ngữ trong app
+### Bài toán chính: màn hình chuyến đi Việt–Anh của compass_app
 
-**Yêu cầu:** app theo ngôn ngữ thiết bị (tiếng Việt nếu có trong danh sách ưu tiên, ngược lại tiếng Anh), cho người dùng ép ngôn ngữ trong app, hiển thị đơn hàng gồm số sản phẩm, tổng tiền VND, ngày giờ đặt, trạng thái từ API, và banner miễn phí vận chuyển với ngưỡng luôn tính bằng VND. Code đã qua `flutter analyze` với `material_ui` 1.2.0.
+**Yêu cầu:** đưa màn hình chi tiết chuyến đi của `compass_app` (vốn chỉ có tiếng Anh, chuỗi trong `AppLocalization` tự viết) sang gen-l10n với tiếng Việt và tiếng Anh. App theo ngôn ngữ thiết bị (tiếng Việt nếu có trong danh sách ưu tiên, ngược lại tiếng Anh), cho người dùng ép ngôn ngữ trong app, hiển thị tiêu đề có tên người dùng, ngày chuyến đi, số hoạt động đã chọn, buổi và chi phí của từng hoạt động theo tiền tệ của dữ liệu, và phí đổi ngày luôn tính bằng USD. Code đã qua `flutter analyze` và widget test với `material_ui` 1.2.0.
 
 ```text
 lib/
@@ -636,10 +702,11 @@ lib/
 │   ├── app_en.arb              ← template, có metadata
 │   ├── app_vi.arb
 │   └── app_localizations*.dart ← sinh bởi gen-l10n
+├── booking.dart                ← Booking, Activity, TimeOfDay rút gọn từ compass_app
 ├── money.dart                  ← Money + formatMoney (mục 7)
 ├── locale_controller.dart
 ├── main.dart
-├── order_summary_page.dart
+├── booking_screen.dart
 └── language_settings_sheet.dart
 l10n.yaml                       ← như ví dụ mục 11
 ```
@@ -648,53 +715,58 @@ l10n.yaml                       ← như ví dụ mục 11
 // lib/l10n/app_en.arb
 {
   "@@locale": "en",
-  "appTitle": "Shop",
+  "appTitle": "Trip planner",
   "@appTitle": {
-    "description": "App name shown in the app bar and the OS task switcher."
+    "description": "App name shown in the OS task switcher."
   },
-  "greeting": "Hello, {userName}!",
-  "@greeting": {
-    "description": "Greeting on the home screen.",
+  "nameTrips": "{name}'s Trips",
+  "@nameTrips": {
+    "description": "Title of the home screen, above the user's list of booked trips.",
     "placeholders": {
-      "userName": { "type": "String", "example": "Lan" }
+      "name": { "type": "String", "example": "Sofie" }
     }
   },
-  "cartItemCount": "{count, plural, =0{Your cart is empty} =1{1 item} other{{count} items}}",
-  "@cartItemCount": {
-    "description": "Number of products in the cart, shown on the cart badge and summary.",
+  "tripDates": "{start} – {end}",
+  "@tripDates": {
+    "description": "Start and end date of a trip, shown under the destination name.",
+    "placeholders": {
+      "start": { "type": "DateTime", "format": "MMMd" },
+      "end": { "type": "DateTime", "format": "MMMd" }
+    }
+  },
+  "selectedActivities": "{count, plural, =0{No activities selected} =1{1 activity selected} other{{count} activities selected}}",
+  "@selectedActivities": {
+    "description": "Bottom bar of the activities screen and summary on the booking screen.",
     "placeholders": {
       "count": { "type": "int", "format": "decimalPattern" }
     }
   },
-  "orderPlacedAt": "Ordered on {date}",
-  "@orderPlacedAt": {
-    "description": "Order date and time in the order summary.",
+  "yourChosenActivities": "Your chosen activities",
+  "@yourChosenActivities": {
+    "description": "Section title above the list of activities in a booking."
+  },
+  "activityTimeOfDay": "{timeOfDay, select, any{Any time} morning{Morning} afternoon{Afternoon} evening{Evening} night{Night} other{Any time}}",
+  "@activityTimeOfDay": {
+    "description": "Label above an activity name. timeOfDay is one of: any, morning, afternoon, evening, night.",
     "placeholders": {
-      "date": { "type": "DateTime", "format": "yMMMd+jm" }
+      "timeOfDay": { "type": "String" }
     }
   },
-  "orderStatus": "{status, select, pending{Waiting for confirmation} shipping{On the way} delivered{Delivered} other{Unknown status}}",
-  "@orderStatus": {
-    "description": "Order status label. status is one of: pending, shipping, delivered.",
-    "placeholders": {
-      "status": { "type": "String" }
-    }
-  },
-  "orderTotal": "Total: {amount}",
-  "@orderTotal": {
-    "description": "Order total. amount is already formatted with its currency, for example $49.99 or 1.250.000 ₫.",
+  "activityCost": "Cost: {amount}",
+  "@activityCost": {
+    "description": "Cost of one activity. amount is already formatted with its currency, for example $49.99 or 1.250.000 ₫.",
     "placeholders": {
       "amount": { "type": "String", "example": "$49.99" }
     }
   },
-  "freeShippingThreshold": "Free shipping on orders over {amount}",
-  "@freeShippingThreshold": {
-    "description": "Promotion banner. The threshold is always in VND.",
+  "rescheduleFee": "Changing dates costs {amount}",
+  "@rescheduleFee": {
+    "description": "Note at the bottom of the booking screen. The fee is always charged in USD.",
     "placeholders": {
       "amount": {
         "type": "int",
         "format": "simpleCurrency",
-        "optionalParameters": { "name": "VND" }
+        "optionalParameters": { "name": "USD" }
       }
     }
   },
@@ -713,17 +785,79 @@ l10n.yaml                       ← như ví dụ mục 11
 // lib/l10n/app_vi.arb
 {
   "@@locale": "vi",
-  "appTitle": "Cửa hàng",
-  "greeting": "Xin chào, {userName}!",
-  "cartItemCount": "{count, plural, =0{Giỏ hàng trống} other{{count} sản phẩm}}",
-  "orderPlacedAt": "Đặt lúc {date}",
-  "orderStatus": "{status, select, pending{Chờ xác nhận} shipping{Đang giao} delivered{Đã giao} other{Không rõ trạng thái}}",
-  "orderTotal": "Tổng cộng: {amount}",
-  "freeShippingThreshold": "Miễn phí vận chuyển cho đơn từ {amount}",
+  "appTitle": "Lên lịch chuyến đi",
+  "nameTrips": "Chuyến đi của {name}",
+  "tripDates": "{start} – {end}",
+  "selectedActivities": "{count, plural, =0{Chưa chọn hoạt động nào} other{Đã chọn {count} hoạt động}}",
+  "yourChosenActivities": "Hoạt động bạn đã chọn",
+  "activityTimeOfDay": "{timeOfDay, select, any{Bất kỳ lúc nào} morning{Buổi sáng} afternoon{Buổi chiều} evening{Buổi tối} night{Ban đêm} other{Bất kỳ lúc nào}}",
+  "activityCost": "Chi phí: {amount}",
+  "rescheduleFee": "Phí đổi ngày: {amount}",
   "languageSetting": "Ngôn ngữ",
   "followSystem": "Theo ngôn ngữ thiết bị"
 }
 ```
+
+```dart
+// booking.dart
+import 'money.dart';
+
+// Trùng tên với class TimeOfDay của Material: file nào import cả hai
+// mà gọi tên này sẽ lỗi ambiguous_import, nên màn hình chỉ dùng `.name`.
+enum TimeOfDay { any, morning, afternoon, evening, night }
+
+class Activity {
+  const Activity({
+    required this.name,
+    required this.timeOfDay,
+    required this.cost,
+  });
+
+  final String name; // dữ liệu từ server, không nằm trong ARB
+  final TimeOfDay timeOfDay;
+  final Money cost; // giả định: sample chỉ có price là mức giá 1–4
+}
+
+class Booking {
+  const Booking({
+    required this.destinationName,
+    required this.startDate,
+    required this.endDate,
+    required this.activity,
+  });
+
+  final String destinationName;
+  final DateTime startDate;
+  final DateTime endDate;
+  final List<Activity> activity;
+}
+
+/// Dữ liệu mẫu; compass_app đọc điểm đến và hoạt động từ assets qua repository.
+final haLongBooking = Booking(
+  destinationName: 'Ha Long Bay',
+  startDate: DateTime(2026, 11, 17),
+  endDate: DateTime(2026, 11, 21),
+  activity: const [
+    Activity(
+      name: 'Kayaking Adventure',
+      timeOfDay: TimeOfDay.morning,
+      cost: Money(1250000, 'VND'),
+    ),
+    Activity(
+      name: 'Sunset Cruise with Squid Fishing',
+      timeOfDay: TimeOfDay.evening,
+      cost: Money(850000, 'VND'),
+    ),
+    Activity(
+      name: 'Visit a Pearl Farm',
+      timeOfDay: TimeOfDay.any,
+      cost: Money(400000, 'VND'),
+    ),
+  ],
+);
+```
+
+Chuyển thể từ `compass_app/app/lib/domain/models/booking/booking.dart` và `domain/models/activity/activity.dart` (bỏ `freezed` và các trường không dùng, thay `Destination destination` bằng `destinationName`, thêm `cost`; tên điểm đến và hoạt động lấy từ `assets/destinations.json`, `assets/activities.json`).
 
 ```dart
 // locale_controller.dart
@@ -744,16 +878,17 @@ class LocaleController extends ValueNotifier<Locale?> {
 // main.dart
 import 'package:material_ui/material_ui.dart';
 
+import 'booking.dart';
+import 'booking_screen.dart';
 import 'l10n/app_localizations.dart';
 import 'locale_controller.dart';
-import 'order_summary_page.dart';
 
 void main() {
-  runApp(ShopApp(localeController: LocaleController()));
+  runApp(MainApp(localeController: LocaleController()));
 }
 
-class ShopApp extends StatelessWidget {
-  const ShopApp({super.key, required this.localeController});
+class MainApp extends StatelessWidget {
+  const MainApp({super.key, required this.localeController});
 
   final LocaleController localeController;
 
@@ -780,7 +915,10 @@ class ShopApp extends StatelessWidget {
                 deviceLocales?.any((l) => l.languageCode == 'vi') ?? false;
             return prefersVietnamese ? const Locale('vi') : const Locale('en');
           },
-          home: OrderSummaryPage(localeController: localeController),
+          home: BookingScreen(
+            booking: haLongBooking,
+            localeController: localeController,
+          ),
         );
       },
     );
@@ -789,41 +927,24 @@ class ShopApp extends StatelessWidget {
 ```
 
 ```dart
-// order_summary_page.dart
+// booking_screen.dart
 import 'package:material_ui/material_ui.dart';
 
+import 'booking.dart';
 import 'l10n/app_localizations.dart';
 import 'language_settings_sheet.dart';
 import 'locale_controller.dart';
 import 'money.dart';
 
-enum OrderStatus { pending, shipping, delivered }
-
-class Order {
-  const Order({
-    required this.itemCount,
-    required this.total,
-    required this.placedAt,
-    required this.status,
+class BookingScreen extends StatelessWidget {
+  const BookingScreen({
+    super.key,
+    required this.booking,
+    required this.localeController,
   });
 
-  final int itemCount;
-  final Money total;
-  final DateTime placedAt; // giờ địa phương; dữ liệu UTC từ API thì gọi toLocal() khi parse
-  final OrderStatus status;
-}
-
-class OrderSummaryPage extends StatelessWidget {
-  const OrderSummaryPage({super.key, required this.localeController});
-
+  final Booking booking;
   final LocaleController localeController;
-
-  static final _order = Order(
-    itemCount: 3,
-    total: const Money(1250000, 'VND'),
-    placedAt: DateTime(2026, 11, 17, 14, 30),
-    status: OrderStatus.shipping,
-  );
 
   @override
   Widget build(BuildContext context) {
@@ -831,7 +952,7 @@ class OrderSummaryPage extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.appTitle),
+        title: Text(l10n.nameTrips('Sofie')),
         actions: [
           IconButton(
             icon: const Icon(Icons.language),
@@ -846,12 +967,19 @@ class OrderSummaryPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsetsDirectional.all(16),
         children: [
-          Text(l10n.greeting('Lan')),
-          Text(l10n.cartItemCount(_order.itemCount)),
-          Text(l10n.orderPlacedAt(_order.placedAt)),
-          Text(l10n.orderStatus(_order.status.name)),
-          Text(l10n.orderTotal(formatMoney(_order.total, l10n.localeName))),
-          Text(l10n.freeShippingThreshold(500000)),
+          Text(booking.destinationName), // dữ liệu, không dịch
+          Text(l10n.tripDates(booking.startDate, booking.endDate)),
+          Text(l10n.selectedActivities(booking.activity.length)),
+          Text(l10n.yourChosenActivities),
+          for (final activity in booking.activity)
+            ListTile(
+              title: Text(activity.name),
+              subtitle: Text(l10n.activityTimeOfDay(activity.timeOfDay.name)),
+              trailing: Text(
+                l10n.activityCost(formatMoney(activity.cost, l10n.localeName)),
+              ),
+            ),
+          Text(l10n.rescheduleFee(25)),
         ],
       ),
     );
@@ -901,43 +1029,49 @@ class LanguageSettingsSheet extends StatelessWidget {
 
 | Dòng | Theo thiết bị (vi) | Sau khi chọn English |
 |---|---|---|
-| Tiêu đề | Cửa hàng | Shop |
-| Lời chào | Xin chào, Lan! | Hello, Lan! |
-| Số sản phẩm | 3 sản phẩm | 3 items |
-| Ngày đặt | Đặt lúc 17 thg 11, 2026 14:30 | Ordered on Nov 17, 2026 2:30 PM |
-| Trạng thái | Đang giao | On the way |
-| Tổng | Tổng cộng: 1.250.000 ₫ | Total: ₫1,250,000 |
-| Banner | Miễn phí vận chuyển cho đơn từ 500.000 ₫ | Free shipping on orders over ₫500,000 |
+| Tiêu đề | Chuyến đi của Sofie | Sofie's Trips |
+| Điểm đến | Ha Long Bay | Ha Long Bay |
+| Ngày chuyến đi | 17 thg 11 – 21 thg 11 | Nov 17 – Nov 21 |
+| Số hoạt động | Đã chọn 3 hoạt động | 3 activities selected |
+| Hoạt động đầu | Kayaking Adventure, Buổi sáng, Chi phí: 1.250.000 ₫ | Kayaking Adventure, Morning, Cost: ₫1,250,000 |
+| Hoạt động thứ ba | Visit a Pearl Farm, Bất kỳ lúc nào, Chi phí: 400.000 ₫ | Visit a Pearl Farm, Any time, Cost: ₫400,000 |
+| Phí đổi ngày | Phí đổi ngày: 25,00 $ | Changing dates costs $25.00 |
 
-Bottom sheet vẫn mở trong lúc đổi ngôn ngữ, chuỗi trong sheet đổi ngay, tổng tiền vẫn là VND.
+Bottom sheet vẫn mở trong lúc đổi ngôn ngữ, chuỗi trong sheet đổi ngay, chi phí vẫn là VND. Tên điểm đến và tên hoạt động giữ nguyên vì là dữ liệu (xem "Khi nào nên và không nên dùng").
 
-### Bài toán phụ: nội dung thông báo theo ngôn ngữ của khách, ngoài cây widget
+### Bài toán phụ: nội dung chia sẻ chuyến đi, ngoài cây widget
 
-Handler chạy nền dựng thông báo bằng ngôn ngữ khách chọn khi đặt hàng thì không có `BuildContext`. Hàm top-level `lookupAppLocalizations` do gen-l10n sinh ra lấy bộ chuỗi của một locale bất kỳ:
+`compass_app` dựng nội dung chia sẻ trong `BookingShareUseCase`, một use case ở tầng domain không có `BuildContext`, bằng chuỗi tiếng Anh ghép tay. Hàm top-level `lookupAppLocalizations` do gen-l10n sinh ra lấy bộ chuỗi của một locale bất kỳ, nên use case chỉ cần nhận locale từ nơi gọi (UI truyền `Localizations.localeOf(context)`):
 
 ```dart
-// order_notification.dart
+// booking_share_text.dart
 import 'dart:ui';
 
+import 'booking.dart';
 import 'l10n/app_localizations.dart';
 
-String buildShippedNotification({
-  required String customerLanguageCode,
-  required int itemCount,
+/// Tầng domain không có BuildContext: nhận locale từ nơi gọi.
+String buildBookingShareText({
+  required Locale locale,
+  required Booking booking,
 }) {
   final isSupported = AppLocalizations.supportedLocales
-      .any((l) => l.languageCode == customerLanguageCode);
+      .any((l) => l.languageCode == locale.languageCode);
   // lookupAppLocalizations ném FlutterError với locale không hỗ trợ, nên tự dự phòng
-  final l10n = lookupAppLocalizations(Locale(isSupported ? customerLanguageCode : 'en'));
-  return '${l10n.orderStatus('shipping')}: ${l10n.cartItemCount(itemCount)}';
+  final l10n = lookupAppLocalizations(isSupported ? locale : const Locale('en'));
+  return '${booking.destinationName}\n'
+      '${l10n.tripDates(booking.startDate, booking.endDate)}\n'
+      '${l10n.selectedActivities(booking.activity.length)}';
 }
 ```
 
-Kết quả: `vi` cho "Đang giao: 1 sản phẩm", `en` cho "On the way: 1 item", `ja` rơi về tiếng Anh. Ngoài cây widget, dữ liệu ngày tháng của `intl` chưa chắc đã được nạp (trong app, delegate Material nạp nó), nên message có `DateTime` cần gọi `initializeDateFormatting()` từ `package:intl/date_symbol_data_local.dart` trước.
+Chuyển thể từ `compass_app/app/lib/domain/use_cases/booking/booking_share_use_case.dart` (phần dựng `text`).
+
+Kết quả (mỗi phần một dòng): `vi` cho "Ha Long Bay", "17 thg 11 – 21 thg 11", "Đã chọn 3 hoạt động"; `en` cho "Ha Long Bay", "Nov 17 – Nov 21", "3 activities selected"; `ja` rơi về tiếng Anh. Ngoài cây widget, dữ liệu ngày tháng của `intl` chưa chắc đã được nạp (trong app, delegate Material nạp nó), nên chạy hàm này ở nơi chưa có delegate Material (isolate nền, test thuần Dart) cần gọi `initializeDateFormatting()` từ `package:intl/date_symbol_data_local.dart` trước.
 
 ### Bài toán phụ: một vùng màn hình dùng ngôn ngữ khác phần còn lại
 
-Nhân viên (giao diện tiếng Việt) xem trước hoá đơn đúng như khách nước ngoài nhận: `Localizations.override(context: context, locale: const Locale('en'), child: Builder(builder: (context) => const InvoicePreview()))` tạo một `Localizations` con chỉ cho cây con đó; `Builder` để `InvoicePreview` nhận context nằm **dưới** `Localizations` mới.
+Người dùng (giao diện tiếng Việt) xem trước nội dung chia sẻ đúng như bạn đồng hành nước ngoài sẽ đọc: `Localizations.override(context: context, locale: const Locale('en'), child: Builder(builder: (context) => const SharePreview()))` tạo một `Localizations` con chỉ cho cây con đó; `Builder` để `SharePreview` nhận context nằm **dưới** `Localizations` mới.
 
 ## So sánh với các cách tiếp cận khác
 
@@ -957,17 +1091,17 @@ Khác biệt bản chất: Android giao việc chọn tài nguyên cho **hệ đ
 
 **Nên** thiết lập i18n từ đầu khi app có thể hỗ trợ hơn một ngôn ngữ: chi phí ban đầu là một `l10n.yaml` và một file ARB, còn rút chuỗi cứng ra sau thì tốn công tỷ lệ với số màn hình. **Ngay cả app một ngôn ngữ** cũng nên dùng delegate Material và `intl`, vì mặc định Material hiện tiếng Anh Mỹ và `DateTime.toString()` không dành cho người đọc.
 
-**Dùng ARB/gen-l10n** cho chuỗi giao diện cố định đi theo bản phát hành. **Không dùng** cho nội dung server quản lý (tên sản phẩm, bài viết, khuyến mãi): server nên trả theo ngôn ngữ (ví dụ header `Accept-Language` mang `localeName`), vì sửa chúng không nên cần phát hành app mới.
+**Dùng ARB/gen-l10n** cho chuỗi giao diện cố định đi theo bản phát hành. **Không dùng** cho nội dung server quản lý (tên điểm đến, mô tả hoạt động, bài viết): server nên trả theo ngôn ngữ (ví dụ header `Accept-Language` mang `localeName`), vì sửa chúng không nên cần phát hành app mới.
 
 **Không dùng `localeListResolutionCallback`** chỉ để chọn ngôn ngữ dự phòng: `preferred-supported-locales` làm việc đó mà không có code phải bảo trì.
 
 ## Sai lầm thường gặp
 
-**1. Ghép chuỗi hoặc tự viết số nhiều trong code.** `l10n.total + ': ' + price` khoá thứ tự từ theo tiếng Anh; `count == 1 ? l10n.item : l10n.items` sai với tiếng Nga, tiếng Ả Rập. Sửa: placeholder (`"Total: {amount}"`) và nhánh `plural` trong ARB; code chỉ truyền giá trị.
+**1. Ghép chuỗi hoặc tự viết số nhiều trong code.** `l10n.cost + ': ' + amount` khoá thứ tự từ theo tiếng Anh; `count == 1 ? l10n.activity : l10n.activities` sai với tiếng Nga, tiếng Ả Rập; `'{1} selected'.replaceAll(...)` như `compass_app` không có chỗ cho số nhiều. Sửa: placeholder (`"Cost: {amount}"`) và nhánh `plural` trong ARB; code chỉ truyền giá trị.
 
-**2. Viết cứng số trong nhánh `one`.** Vì `=1` và `one` cùng là tham số `one` của `Intl.pluralLogic`, bản tiếng Nga viết `one{1 товар}` sẽ hiện "1 товар" khi `count` là 21 (21 thuộc category `one` trong tiếng Nga). Sửa: trong nhánh category luôn dùng `{count}`.
+**2. Viết cứng số trong nhánh `one`.** Vì `=1` và `one` cùng là tham số `one` của `Intl.pluralLogic`, bản tiếng Nga viết `one{1 занятие}` ("1 hoạt động") sẽ hiện "1 занятие" khi `count` là 21 (21 thuộc category `one` trong tiếng Nga). Sửa: trong nhánh category luôn dùng `{count}`.
 
-**3. Suy tiền tệ từ locale.** `NumberFormat.simpleCurrency(locale: localeName)` không truyền `name` làm giá VND hiện "$1,250,000.00" khi giao diện tiếng Anh. Sửa: luôn truyền mã tiền tệ của dữ liệu (mục 7).
+**3. Suy tiền tệ từ locale.** `NumberFormat.simpleCurrency(locale: localeName)` không truyền `name` làm chi phí 1.250.000 đồng hiện "$1,250,000.00" khi giao diện tiếng Anh. Sửa: luôn truyền mã tiền tệ của dữ liệu (mục 7).
 
 **4. Thiếu hoặc dùng nhầm delegate Material.** Date picker, menu copy/paste, nút dialog vẫn tiếng Anh, kèm cảnh báo "not supported by all of its localization delegates": quên delegate, hoặc app `material_ui` lại truyền `AppLocalizations.localizationsDelegates` (trỏ tới bản cũ, khác kiểu). Sửa: `[AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates]` của `material_ui` (mục 2).
 
@@ -1013,6 +1147,7 @@ Khác biệt bản chất: Android giao việc chọn tài nguyên cho **hệ đ
 
 ## Tham khảo
 
+- Sample `compass_app` trong [flutter/samples](https://github.com/flutter/samples/tree/main/compass_app/app): [ui/core/localization/applocalization.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/core/localization/applocalization.dart) (delegate tự viết), [main.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/main.dart) (danh sách delegate, `hide GlobalMaterialLocalizations`), [ui/activities/widgets/activities_screen.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/activities/widgets/activities_screen.dart) và [activity_entry.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/activities/widgets/activity_entry.dart) (số hoạt động đã chọn, buổi trong ngày), [ui/core/ui/date_format_start_end.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/core/ui/date_format_start_end.dart) (format ngày chuyến đi), [ui/search_form/widgets/search_form_date.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/search_form/widgets/search_form_date.dart) (`showDateRangePicker`), [domain/models/booking/booking.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/domain/models/booking/booking.dart), [domain/models/activity/activity.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/domain/models/activity/activity.dart), [domain/use_cases/booking/booking_share_use_case.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/domain/use_cases/booking/booking_share_use_case.dart).
 - [Internationalizing Flutter apps](https://docs.flutter.dev/ui/accessibility-and-internationalization/internationalization): cấu hình gen-l10n, ARB, placeholder, plural, select, định dạng số và ngày, cấu hình iOS bằng Xcode, `Localizations.override`.
 - [Breaking change: flutter generate i10n source](https://docs.flutter.dev/release/breaking-changes/flutter-generate-i10n-source): bỏ synthetic package `package:flutter_gen`, cách migrate.
 - [material_ui](https://pub.dev/packages/material_ui) (README, mục "Migrate localizations"): dùng `GlobalMaterialLocalizations.delegates` của `material_ui`.

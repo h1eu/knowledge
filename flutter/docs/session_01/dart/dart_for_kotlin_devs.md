@@ -5,7 +5,7 @@ summary: Bản đồ chuyển đổi từ Kotlin sang Dart, xếp mỗi khái ni
 status: published
 difficulty: beginner
 depth: standard
-estimated_reading_time: 24 phút
+estimated_reading_time: 27 phút
 tags: [flutter, dart, session-01, kotlin, migration, runtime, jit-aot, pub]
 prerequisites: []
 related: [flutter.dart.variables_types, flutter.dart.functions_operators, flutter.dart.classes_mixins_sealed, flutter.async.futures_async_await, flutter.async.isolates]
@@ -244,13 +244,13 @@ void main() {
 // mirrors_check.dart — (4) dùng reflection để đọc tên class lúc runtime
 import 'dart:mirrors';
 
-class Product {
-  Product(this.name);
+class Destination {
+  Destination(this.name);
   final String name;
 }
 
 void main() {
-  final mirror = reflect(Product('Bàn phím'));
+  final mirror = reflect(Destination('Alaska'));
   print(mirror.type.simpleName);
 }
 ```
@@ -272,7 +272,7 @@ Chạy JIT trên Dart VM
 assert: bật
 Chạy AOT: mã máy native
 assert: tắt
-Symbol("Product")
+Symbol("Destination")
 mirrors_check.dart:2:8: Error: Dart library 'dart:mirrors' is not available on this platform.
 Error: AOT compilation failed
 Bad state: Generating AOT kernel dill failed!
@@ -321,11 +321,11 @@ Phần này ở mức nhận biết, đủ để đọc một project Dart/Flutt
 
 Khác Gradle, pub không phải hệ thống build có task và plugin; nó chỉ resolve và tải package. `dart pub get` ghi version chính xác vào `pubspec.lock`, lưu package vào pub cache dùng chung trên máy, và tạo `.dart_tool/package_config.json` chỉ cho compiler biết mỗi package nằm ở đâu. Project là ứng dụng thì nên commit `pubspec.lock`.
 
-`pubspec.yaml` do `dart create -t console price_tool` sinh ra, sau khi chạy `dart pub add collection` (đã bỏ comment mẫu, thêm chú thích):
+`pubspec.yaml` do `dart create -t console trip_tool` sinh ra, sau khi chạy `dart pub add collection` (đã bỏ comment mẫu, thêm chú thích):
 
 ```yaml
 # pubspec.yaml
-name: price_tool
+name: trip_tool
 description: A sample command-line application.
 version: 1.0.0
 
@@ -357,139 +357,291 @@ Trong project Flutter, dùng lệnh `flutter` để chắc chắn dùng đúng D
 
 ## Ví dụ thực tế
 
-### Dịch một đoạn checkout từ Kotlin sang Dart
+### Dịch tầng data của compass_app từ Kotlin sang Dart
 
-**Bài toán:** một đoạn Kotlin quen thuộc (giỏ hàng, tổng tiền có giảm giá, kết quả đặt hàng dạng sealed) cần chuyển sang Dart. Đây là việc Kotlin developer làm nhiều nhất trong tuần đầu, và nó chạm vào gần đủ bảy cặp khái niệm.
+**Bài toán:** `compass_app` là app mẫu lên lịch trình du lịch của Flutter team, viết theo hướng dẫn kiến trúc chính thức. Tầng data của nó gồm model `Destination` (điểm đến), kiểu `Result<T>` sealed cho thành công hoặc lỗi, và repository đọc danh sách điểm đến từ JSON. Dịch bản Kotlin tương ứng dưới đây sang Dart là việc Kotlin developer làm nhiều nhất trong tuần đầu, và nó chạm vào gần đủ bảy cặp khái niệm.
 
 Bản Kotlin:
 
 ```kotlin
-// Checkout.kt
-data class CartItem(val sku: String, val price: Long, val quantity: Int = 1)
+// DestinationRepository.kt
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
 
-sealed interface CheckoutResult {
-    data class Success(val orderId: String) : CheckoutResult
-    data class Failed(val reason: String) : CheckoutResult
+@Serializable
+data class Destination(
+    val ref: String,
+    val name: String,
+    val country: String,
+    val continent: String,
+)
+
+sealed interface Result<out T> {
+    data class Ok<out T>(val value: T) : Result<T>
+    data class Error(val error: Exception) : Result<Nothing>
 }
 
-fun totalOf(items: List<CartItem>, discount: Long = 0): Long =
-    items.sumOf { it.price * it.quantity } - discount
+interface DestinationRepository {
+    suspend fun getDestinations(): Result<List<Destination>>
+}
 
-fun checkout(items: List<CartItem>): CheckoutResult =
-    if (items.isEmpty()) CheckoutResult.Failed("Giỏ hàng trống")
-    else CheckoutResult.Success("ORD-${items.size}-${totalOf(items)}")
+class DestinationRepositoryLocal(private val json: String) : DestinationRepository {
+    private var cachedData: List<Destination>? = null
 
-fun messageOf(result: CheckoutResult): String = when (result) {
-    is CheckoutResult.Success -> "Đặt hàng thành công: ${result.orderId}"
-    is CheckoutResult.Failed -> "Không đặt được: ${result.reason}"
+    override suspend fun getDestinations(): Result<List<Destination>> =
+        try {
+            val destinations = cachedData
+                ?: Json.decodeFromString<List<Destination>>(json).also { cachedData = it }
+            Result.Ok(destinations)
+        } catch (e: SerializationException) {
+            Result.Error(e)
+        }
+}
+
+fun filterByContinent(destinations: List<Destination>, continent: String = "Europe") =
+    destinations.filter { it.continent == continent }
+
+fun messageOf(result: Result<List<Destination>>): String = when (result) {
+    is Result.Ok -> "${result.value.size} điểm đến: ${result.value.joinToString { it.name }}"
+    is Result.Error -> "Không tải được điểm đến (${result.error::class.simpleName})"
 }
 ```
 
 **Luồng dịch:** mỗi construct Kotlin được tra trong bảng ánh xạ, rồi xử lý theo nhóm của nó.
 
-1. `data class CartItem` thuộc nhóm ✗: viết class với field `final`, named parameter, tự viết `==` và `hashCode`.
-2. `sealed interface` + `data class` con: dùng `sealed class` và subclass trong cùng file (cùng library).
-3. Tham số mặc định `discount` thành named parameter có default; `sumOf { it… }` thành `fold` với tham số lambda đặt tên.
-4. `when` với `is` thành `switch` expression với object pattern; compiler vẫn kiểm tra đủ nhánh.
-5. Kiểm tra false friend: list literal của Dart sửa được dù biến là `final`.
-6. Kiểm tra `==`: so theo giá trị nhờ bước (1); `identical` thay cho `===`.
+1. `data class Destination` thuộc nhóm ✗: viết class với field `final`, named parameter `required`, tự viết `==` và `hashCode`.
+2. `@Serializable` sinh serializer lúc biên dịch; Flutter không có reflection, nên `Destination.fromJson` là factory constructor viết tay (project thật sinh bằng `build_runner`).
+3. `sealed interface Result` + class con: dùng `sealed class` và subclass trong cùng file (cùng library), như `utils/result.dart` của compass_app.
+4. `interface` + `suspend fun` thành `abstract class` (class con `implements` nó) và hàm `async` trả `Future`; `catch (e: SerializationException)` thành `on FormatException catch (error)`.
+5. Tham số mặc định `continent` thành named parameter có default; `filter { it… }` thành `where` với tham số lambda đặt tên, thêm `.toList()`.
+6. `when` với `is` thành `switch` expression với object pattern; compiler vẫn kiểm tra đủ nhánh.
+7. Kiểm tra false friend: list Dart mà repository trả về sửa được, và đó chính là cache của repository.
+8. Kiểm tra `==`: so theo giá trị nhờ bước (1); `identical` thay cho `===`.
 
 ```mermaid
 flowchart LR
-    A["data class CartItem"] -->|"(1)"| A2["class + == / hashCode"]
-    B["sealed interface"] -->|"(2)"| B2["sealed class, cùng library"]
-    C["discount: Long = 0, sumOf"] -->|"(3)"| C2["named param, fold"]
-    D["when + is"] -->|"(4)"| D2["switch expression + pattern"]
-    E["listOf (read-only)"] -->|"(5)"| E2["list literal mutable"]
-    F["== và ==="] -->|"(6)"| F2["== và identical"]
+    A["data class Destination"] -->|"(1)"| A2["class + == / hashCode"]
+    B["@Serializable"] -->|"(2)"| B2["factory fromJson viết tay"]
+    C["sealed interface Result"] -->|"(3)"| C2["sealed class, cùng library"]
+    D["interface + suspend fun"] -->|"(4)"| D2["abstract class + Future async"]
+    E["continent = Europe, filter"] -->|"(5)"| E2["named param, where"]
+    F["when + is"] -->|"(6)"| F2["switch expression + pattern"]
+    G["List (read-only)"] -->|"(7)"| G2["list trả về vẫn sửa được"]
+    H["== và ==="] -->|"(8)"| H2["== và identical"]
 ```
 
 **Code:**
 
 ```dart
-// checkout.dart — bản Dart của đoạn Kotlin CartItem / CheckoutResult
-// (1) data class CartItem -> class có ==/hashCode tự viết (Dart không có data class)
-class CartItem {
-  const CartItem({required this.sku, required this.price, this.quantity = 1});
+// destination_repository.dart — bản Dart của DestinationRepository.kt
+import 'dart:convert';
 
-  final String sku;
-  final int price; // Kotlin Long -> Dart int (64-bit trên native)
-  final int quantity;
+// (1) data class -> class: field final, named parameter required, ==/hashCode tự viết
+class Destination {
+  const Destination({
+    required this.ref,
+    required this.name,
+    required this.country,
+    required this.continent,
+  });
+
+  // (2) @Serializable -> factory fromJson viết tay (Flutter không có reflection)
+  factory Destination.fromJson(Map<String, Object?> json) => Destination(
+    ref: json['ref'] as String,
+    name: json['name'] as String,
+    country: json['country'] as String,
+    continent: json['continent'] as String,
+  );
+
+  final String ref;
+  final String name;
+  final String country;
+  final String continent;
 
   @override
   bool operator ==(Object other) =>
-      other is CartItem &&
-      other.sku == sku &&
-      other.price == price &&
-      other.quantity == quantity;
+      other is Destination &&
+      other.ref == ref &&
+      other.name == name &&
+      other.country == country &&
+      other.continent == continent;
 
   @override
-  int get hashCode => Object.hash(sku, price, quantity);
+  int get hashCode => Object.hash(ref, name, country, continent);
 }
 
-// (2) sealed interface + data class con -> sealed class + subclass cùng library
-sealed class CheckoutResult {}
-
-class CheckoutSuccess extends CheckoutResult {
-  CheckoutSuccess(this.orderId);
-  final String orderId;
+// (3) sealed interface + data class con -> sealed class + subclass cùng library
+sealed class Result<T> {
+  const Result();
 }
 
-class CheckoutFailed extends CheckoutResult {
-  CheckoutFailed(this.reason);
-  final String reason;
+final class Ok<T> extends Result<T> {
+  const Ok(this.value);
+  final T value;
 }
 
-// (3) Tham số mặc định Kotlin -> named parameter có default; sumOf -> fold
-int totalOf(List<CartItem> items, {int discount = 0}) =>
-    items.fold(0, (sum, item) => sum + item.price * item.quantity) - discount;
+final class Error<T> extends Result<T> {
+  const Error(this.error);
+  final Exception error;
+}
 
-CheckoutResult checkout(List<CartItem> items) => items.isEmpty
-    ? CheckoutFailed('Giỏ hàng trống')
-    : CheckoutSuccess('ORD-${items.length}-${totalOf(items)}');
+// (4) interface + suspend fun -> abstract class + hàm async trả Future
+abstract class DestinationRepository {
+  Future<Result<List<Destination>>> getDestinations();
+}
 
-// (4) when (r) { is ... } -> switch expression, compiler kiểm tra đủ nhánh
-String messageOf(CheckoutResult result) => switch (result) {
-      CheckoutSuccess(:final orderId) => 'Đặt hàng thành công: $orderId',
-      CheckoutFailed(:final reason) => 'Không đặt được: $reason',
-    };
+class DestinationRepositoryLocal implements DestinationRepository {
+  DestinationRepositoryLocal(this._json);
 
-void main() {
-  final cart = [
-    const CartItem(sku: 'KB-01', price: 890_000),
-    const CartItem(sku: 'MS-02', price: 350_000, quantity: 2),
-  ];
+  final String _json;
+  List<Destination>? _cachedData;
 
-  // (5) Bẫy false friend: final chỉ khoá biến, list vẫn thêm được phần tử
-  cart.add(const CartItem(sku: 'PAD-03', price: 120_000));
+  @override
+  Future<Result<List<Destination>>> getDestinations() async {
+    try {
+      final destinations = _cachedData ??= (jsonDecode(_json) as List)
+          .cast<Map<String, Object?>>()
+          .map(Destination.fromJson)
+          .toList();
+      return Ok(destinations);
+    } on FormatException catch (error) {
+      // catch (e: SerializationException) -> on FormatException catch (error)
+      return Error(error);
+    }
+  }
+}
 
-  print(totalOf(cart, discount: 100_000));
-  print(messageOf(checkout(cart)));
-  print(messageOf(checkout([])));
+// (5) Tham số mặc định Kotlin -> named parameter có default; filter { it } -> where
+List<Destination> filterByContinent(
+  List<Destination> destinations, {
+  String continent = 'Europe',
+}) => destinations
+    .where((destination) => destination.continent == continent)
+    .toList();
 
-  // (6) == so theo giá trị nhờ operator == ở bước (1); identical so reference như ===
-  final sameItem = CartItem(sku: 'KB-01', price: 890_000);
-  print('${sameItem == cart.first} ${identical(sameItem, cart.first)}');
+// (6) when (result) { is ... } -> switch expression, compiler kiểm tra đủ nhánh
+String messageOf(Result<List<Destination>> result) => switch (result) {
+  Ok(:final value) =>
+    '${value.length} điểm đến: '
+        '${value.map((destination) => destination.name).join(', ')}',
+  Error(:final error) => 'Không tải được điểm đến (${error.runtimeType})',
+};
+
+// Rút gọn từ assets/destinations.json của compass_app (bản gốc có thêm knownFor, tags, imageUrl)
+const destinationsJson = '''
+[
+  {"ref": "alaska", "name": "Alaska", "country": "United States", "continent": "North America"},
+  {"ref": "amalfi-coast", "name": "Amalfi Coast", "country": "Italy", "continent": "Europe"},
+  {"ref": "angkor-wat", "name": "Angkor Wat", "country": "Cambodia", "continent": "Asia"},
+  {"ref": "azores", "name": "Azores", "country": "Portugal", "continent": "Europe"},
+  {"ref": "bali", "name": "Bali", "country": "Indonesia", "continent": "Asia"}
+]
+''';
+
+Future<void> main() async {
+  final DestinationRepository repository = DestinationRepositoryLocal(
+    destinationsJson,
+  );
+
+  // (4) await thay cho lời gọi suspend fun trong coroutine
+  final result = await repository.getDestinations();
+  print(messageOf(result));
+  print(
+    messageOf(
+      await DestinationRepositoryLocal('[{"ref": "alaska"').getDestinations(),
+    ),
+  );
+
+  if (result is Ok<List<Destination>>) {
+    final all = result.value; // type promotion, tương tự smart cast
+
+    // (5) Bỏ named argument thì dùng giá trị mặc định 'Europe'
+    print(
+      filterByContinent(all).map((destination) => destination.name).toList(),
+    );
+    print(filterByContinent(all, continent: 'Asia').length);
+
+    // (7) Bẫy false friend: list trả về vẫn sửa được, và đây chính là cache của repository
+    all.removeWhere((destination) => destination.continent != 'Europe');
+    print(messageOf(await repository.getDestinations()));
+
+    // (8) == so theo giá trị nhờ operator == ở bước (1); identical so reference như ===
+    const amalfi = Destination(
+      ref: 'amalfi-coast',
+      name: 'Amalfi Coast',
+      country: 'Italy',
+      continent: 'Europe',
+    );
+    print('${amalfi == all.first} ${identical(amalfi, all.first)}');
+  }
 }
 ```
 
-**Kết quả** (`dart run checkout.dart`, Dart 3.12, `dart analyze` không báo lỗi):
+**Kết quả** (`dart run destination_repository.dart`, Dart 3.12, `dart analyze` không báo lỗi):
 
 ```text
-1610000
-Đặt hàng thành công: ORD-3-1710000
-Không đặt được: Giỏ hàng trống
+5 điểm đến: Alaska, Amalfi Coast, Angkor Wat, Azores, Bali
+Không tải được điểm đến (FormatException)
+[Amalfi Coast, Azores]
+2
+2 điểm đến: Amalfi Coast, Azores
 true false
 ```
 
-Dòng 4 xác nhận `==` tự viết hoạt động; bỏ `operator ==` và `hashCode` ở bước (1) thì dòng này thành `false false`. Thêm một subclass thứ ba cho `CheckoutResult` mà không sửa `messageOf` thì `dart analyze` báo `non_exhaustive_switch_expression`, giống `when` của Kotlin báo thiếu nhánh. Dấu `_` trong `890_000` là digit separator (Dart 3.6), giống Kotlin. Trong project thật, model nhiều field thường dùng Freezed để sinh `==`, `hashCode`, `copyWith` ([1.2.5](classes_mixins_sealed.md)).
+- Dòng 2: JSON hỏng thành một `Error` để UI xử lý bằng `switch`, không phải exception bay thẳng lên UI; compass_app bọc mọi kết quả của repository trong `Result` vì lý do này.
+- Dòng 5: `removeWhere` trong `main` xoá luôn dữ liệu trong cache, vì `all` và `_cachedData` là cùng một list. Bản Kotlin không biên dịch được dòng này vì `List` chỉ có thao tác đọc. Muốn chặn thì repository trả `List.unmodifiable(...)` ([1.2.4](collections_functional.md)).
+- Dòng 6 xác nhận `==` tự viết hoạt động; bỏ `operator ==` và `hashCode` ở bước (1) thì dòng này thành `false false`.
+- Thêm một subclass thứ ba cho `Result` mà không sửa `messageOf` thì `dart analyze` báo `non_exhaustive_switch_expression`, giống `when` của Kotlin báo thiếu nhánh.
 
-### Dịch ViewModel và parse JSON
+Subclass tên `Error` (giống compass_app) che class `Error` của `dart:core` trong file này, vì khai báo trong library được ưu tiên hơn tên import. compass_app không viết `==`, `hashCode`, `fromJson` tay như bước (1)–(2) mà khai báo `Destination` bằng Freezed và `json_serializable`, để `build_runner` sinh các hàm đó ([1.2.5](classes_mixins_sealed.md); JSON codegen học ở 5.1.2 JSON Serialization and Codegen (chưa có bài)). JSON lớn thì parse trong `Isolate.run` thay vì trên main isolate ([1.3.3](../async/isolates.md)).
 
-Hai việc dịch hay gặp tiếp theo không dịch từng dòng được, chỉ cần biết hướng:
+Chuyển thể từ `compass_app/app/lib/utils/result.dart`, `data/repositories/destination/` và `domain/models/destination/destination.dart` trong flutter/samples. `DestinationRepositoryLocal` ở đây gộp hai bản của sample: đọc JSON như bản local (bản gốc đọc asset qua `LocalDataService` và bắt `on Exception`), giữ cache `_cachedData` như `DestinationRepositoryRemote`. `Result` của sample tạo bằng `Result.ok(...)` / `Result.error(...)` (constructor của `Ok`, `Error` là private); ví dụ dùng constructor public cho ngắn.
 
-- **ViewModel dùng `MutableStateFlow` + `viewModelScope.launch`** thường thành class kế thừa `ChangeNotifier` (hoặc giữ `ValueNotifier`) với `Future<void> load() async` gọi `notifyListeners()`. Không có `viewModelScope` tự hủy việc đang chạy, nên phải kiểm tra object còn được dùng trước khi cập nhật state. Học ở 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài).
-- **Parse JSON bằng Gson/Moshi reflection** thành `factory Product.fromJson(Map<String, dynamic> json)` viết tay hoặc `json_serializable` sinh bằng `build_runner`; JSON lớn thì parse trong `Isolate.run` ([1.3.3](../async/isolates.md)). Học ở 5.1.2 JSON Serialization and Codegen (chưa có bài).
+### Dịch ViewModel dùng Command của compass_app
+
+**Bài toán:** `ResultsViewModel` của compass_app tải danh sách điểm đến khi mở màn hình, hiện loading trong lúc tải và bỏ qua lần bấm tải lại khi đang chạy. Bản Kotlin quen thuộc là `@HiltViewModel` với `MutableStateFlow` + `viewModelScope.launch`. Phần này không dịch từng dòng được, vì Flutter không có lớp `ViewModel` của Jetpack và Dart không có `viewModelScope`; chỉ cần biết mỗi vai trò chuyển sang đâu:
+
+| Vai trò | Kotlin (Jetpack) | Dart (compass_app) |
+|---|---|---|
+| Giữ state, báo UI | `MutableStateFlow` + `asStateFlow()` | field private + getter trong class kế thừa `ChangeNotifier`, đổi xong gọi `notifyListeners()` |
+| Chạy khi mở màn hình | `init { search() }` | constructor: `search = Command0(_search)..execute()` |
+| Cờ loading, chặn bấm hai lần | `running` trong `UiState`, tự kiểm tra | class `Command` (`utils/command.dart`) giữ `running`, `error`, `completed`; đang chạy thì `execute()` bỏ qua |
+| Gọi việc bất đồng bộ | `viewModelScope.launch` + `suspend fun` | hàm `async` + `await`, không cần scope hay dispatcher |
+| Inject dependency | `@HiltViewModel` + `@Inject constructor` | tham số constructor; app tự truyền repository vào |
+| Hủy khi màn hình đóng | `viewModelScope` tự hủy coroutine | không có: `Future` vẫn chạy tới cuối sau `dispose()` |
+
+```dart
+// results_viewmodel.dart — rút gọn từ compass_app (bỏ phần đọc bộ lọc lịch trình)
+import 'package:flutter/foundation.dart'; // ChangeNotifier
+
+class ResultsViewModel extends ChangeNotifier {
+  ResultsViewModel({required DestinationRepository destinationRepository})
+    : _destinationRepository = destinationRepository {
+    search = Command0(_search)..execute(); // thay cho init { search() }
+  }
+
+  final DestinationRepository _destinationRepository;
+
+  List<Destination> _destinations = []; // thay cho MutableStateFlow
+  List<Destination> get destinations => _destinations;
+
+  late final Command0<void> search; // running / error / completed nằm ở đây
+
+  Future<Result<void>> _search() async {
+    final result = await _destinationRepository.getDestinations(); // thay cho viewModelScope.launch
+    if (result is Ok<List<Destination>>) {
+      _destinations = result.value;
+    }
+    notifyListeners(); // thay cho _uiState.update
+    return result;
+  }
+}
+```
+
+Dòng cuối của bảng là chỗ dễ dính bug nhất: `dispose()` ViewModel khi `_search` còn chờ repository thì `notifyListeners()` sau đó vẫn chạy và báo lỗi ở debug, nên phải kiểm tra object còn được dùng trước khi cập nhật state. Cơ chế `ChangeNotifier` học ở 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài); Command pattern và cách truyền dependency học ở 8.2.3 Design Patterns in Flutter và 8.2.2 Dependency Injection (chưa có bài).
+
+Chuyển thể từ `compass_app/app/lib/ui/results/view_models/results_viewmodel.dart` và `compass_app/app/lib/utils/command.dart` trong flutter/samples.
 
 ## Khi nào nên và không nên dùng
 
@@ -511,14 +663,14 @@ Mỗi mục là một false friend hoặc một chỗ không có tương đươn
 
 ### 1. Tin `final` là bất biến
 
-`final cart = [...]` vẫn `add`, `remove`, `sort` được. Muốn không sửa được thì dùng `const [...]` hoặc `List.unmodifiable(...)`. Xem [1.2.4](collections_functional.md).
+`final destinations = [...]` vẫn `add`, `remove`, `sort` được. Muốn không sửa được thì dùng `const [...]` hoặc `List.unmodifiable(...)`. Xem [1.2.4](collections_functional.md).
 
 ### 2. Quên `required` ở named parameter
 
 ```dart
-void sendInvoice({String? email, bool includePdf = false}) {}
+void sendFeedback({String? email, bool attachLogs = false}) {}
 
-void main() => sendInvoice(includePdf: true); // biên dịch được: email bị bỏ qua, nhận null
+void main() => sendFeedback(attachLogs: true); // biên dịch được: email bị bỏ qua, nhận null
 ```
 
 Kotlin buộc truyền tham số không có default; Dart coi named parameter là tuỳ chọn trừ khi có `required`. Xem [1.2.2](functions_operators.md).
@@ -529,7 +681,7 @@ Class Dart không tự sinh `==`, nên `Set` chứa phần tử trùng và phép
 
 ### 4. Mong smart cast trên field
 
-`if (order.note != null) print(order.note.length);` không biên dịch được khi `note` là field public, vì getter có thể trả giá trị khác ở lần đọc thứ hai. Gán ra biến local trước. Xem [1.2.1](variables_and_types.md).
+`if (user.nickname != null) print(user.nickname.length);` không biên dịch được khi `nickname` là field public, vì getter có thể trả giá trị khác ở lần đọc thứ hai. Gán ra biến local trước. Xem [1.2.1](variables_and_types.md).
 
 ### 5. Chạy tính toán nặng trên main isolate
 
@@ -558,7 +710,7 @@ Biến global và static được coi là state nên hot reload không khởi t�
 
 ### 10. Dùng `it` và trailing lambda theo thói quen
 
-`items.map { it.price }` không phải cú pháp Dart; viết `items.map((item) => item.price)` hoặc tear-off. Xem [1.2.2](functions_operators.md).
+`destinations.map { it.name }` không phải cú pháp Dart; viết `destinations.map((destination) => destination.name)` hoặc tear-off. Xem [1.2.2](functions_operators.md).
 
 ## Lịch sử phát triển
 
@@ -595,6 +747,8 @@ Bài 1 chạy được bằng `dart run` (hoặc DartPad); bài 2–3 là câu h
 
 ## Tham khảo
 
+- [flutter/samples `compass_app`](https://github.com/flutter/samples/tree/main/compass_app): [`utils/result.dart`](https://github.com/flutter/samples/blob/main/compass_app/app/lib/utils/result.dart), [`utils/command.dart`](https://github.com/flutter/samples/blob/main/compass_app/app/lib/utils/command.dart), [`data/repositories/destination/`](https://github.com/flutter/samples/tree/main/compass_app/app/lib/data/repositories/destination), [`domain/models/destination/destination.dart`](https://github.com/flutter/samples/blob/main/compass_app/app/lib/domain/models/destination/destination.dart), [`ui/results/view_models/results_viewmodel.dart`](https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/results/view_models/results_viewmodel.dart), [`assets/destinations.json`](https://github.com/flutter/samples/blob/main/compass_app/app/assets/destinations.json)
+- [Flutter app architecture case study (compass_app)](https://docs.flutter.dev/app-architecture/case-study), [Command pattern](https://docs.flutter.dev/app-architecture/design-patterns/command), [Result pattern](https://docs.flutter.dev/app-architecture/design-patterns/result)
 - [Dart overview: platform, JIT và AOT, runtime](https://dart.dev/overview)
 - [Dart libraries: nền tảng hỗ trợ `dart:mirrors`](https://dart.dev/libraries)
 - [Concurrency in Dart](https://dart.dev/language/concurrency)

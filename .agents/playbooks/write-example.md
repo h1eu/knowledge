@@ -14,12 +14,14 @@ Một kiến thức áp dụng được cho nhiều bài toán khác nhau, nên 
 
 | Kiến thức | Bài toán hợp |
 |---|---|
-| Room `@Transaction` | Đặt hàng: trừ tồn kho và ghi đơn phải cùng thành công hoặc cùng thất bại |
+| Room `@Transaction` | Chuyển một bài hát sang playlist khác: xoá khỏi playlist cũ và thêm vào playlist mới phải cùng thành công hoặc cùng thất bại |
 | `PendingIntent` | Bấm thông báo mở đúng màn hình chi tiết |
 | Foreground service | Phát nhạc, tải file lớn, ghi hành trình |
 | JNI | Lọc ảnh, giải mã âm thanh bằng thư viện C/C++ có sẵn |
 
 Các phần trong cùng một Topic có thể dùng bài toán khác nhau nếu mỗi bài toán hợp hơn với phần đó.
+
+Không để ví dụ của cả một Session (hay domain) dồn về một loại app (vd thương mại điện tử: đơn hàng, giỏ hàng, sản phẩm). Đó là app mẫu chung trá hình. Domain có sample chính chủ thì ví dụ chính lấy hoặc chuyển thể từ sample đó và ghi nguồn trong `## Tham khảo`: Flutter dùng [flutter/samples](https://github.com/flutter/samples) và `packages/flutter/examples/api` trong repo flutter/flutter; Android dùng [android/architecture-samples](https://github.com/android/architecture-samples), [android/nowinandroid](https://github.com/android/nowinandroid) và [android/compose-samples](https://github.com/android/compose-samples).
 
 ## Cấu trúc một ví dụ
 
@@ -39,42 +41,42 @@ Phản ví dụ (code sai, sai lầm thường gặp) chỉ rõ lỗi lộ ra th
 Khi đoạn code mô tả logic (luồng xử lý, rẽ nhánh, gọi qua nhiều tầng, chuyển thread, đổi trạng thái), ưu tiên giải thích. Người đọc phải hiểu luồng chạy trước khi nhìn code.
 
 ````markdown
-#### Ví dụ: đặt hàng khi mất mạng
+#### Ví dụ: gửi tin nhắn khi mất mạng
 
-**Bài toán:** người dùng bấm "Đặt hàng" khi mất mạng. Đơn không được mất, và phải tự gửi lên server khi có mạng lại.
+**Bài toán:** người dùng bấm "Gửi" trong màn hình chat khi mất mạng. Tin nhắn không được mất, và phải tự gửi lên server khi có mạng lại.
 
 **Luồng chạy:**
 
-1. Màn hình thanh toán gọi `OrderRepository.placeOrder()`.
-2. Repository ghi `Order` vào Room trước, nên danh sách đơn thấy đơn ngay cả khi offline.
-3. Repository thử gửi `POST /orders`; lỗi mạng thì đánh dấu đơn "chưa đồng bộ".
-4. Khi có mạng, `OrderSyncWorker` gửi lại các đơn chưa đồng bộ.
+1. Màn hình chat gọi `MessageRepository.send()`.
+2. Repository ghi `Message` vào Room trước, nên cuộc trò chuyện thấy tin nhắn ngay cả khi offline.
+3. Repository thử gửi `POST /messages`; lỗi mạng thì đánh dấu tin nhắn "chưa gửi".
+4. Khi có mạng, `MessageSyncWorker` gửi lại các tin nhắn chưa gửi.
 
 ```mermaid
 sequenceDiagram
-    participant UI as CheckoutScreen
-    participant Repo as OrderRepository
+    participant UI as ChatScreen
+    participant Repo as MessageRepository
     participant DB as Room
-    participant API as OrderApi
-    UI->>Repo: (1) placeOrder()
-    Repo->>DB: (2) insert Order
-    Repo->>API: (3) POST /orders
-    API-->>Repo: lỗi mạng → đánh dấu chưa đồng bộ
-    Note over Repo,API: (4) OrderSyncWorker gửi lại khi có mạng
+    participant API as MessageApi
+    UI->>Repo: (1) send()
+    Repo->>DB: (2) insert Message
+    Repo->>API: (3) POST /messages
+    API-->>Repo: lỗi mạng → đánh dấu chưa gửi
+    Note over Repo,API: (4) MessageSyncWorker gửi lại khi có mạng
 ```
 
 **Code:**
 
 ```kotlin
-// OrderRepository.kt
-suspend fun placeOrder(order: Order) {
-    orderDao.insert(order)                        // (2) ghi local trước
-    runCatching { orderApi.createOrder(order) }   // (3) thử gửi lên server
-        .onFailure { orderDao.markUnsynced(order.id) }
+// MessageRepository.kt
+suspend fun send(message: Message) {
+    messageDao.insert(message)                        // (2) ghi local trước
+    runCatching { messageApi.send(message) }          // (3) thử gửi lên server
+        .onFailure { messageDao.markUnsent(message.id) }
 }
 ```
 
-**Kết quả:** tắt mạng, đặt hàng → đơn vẫn hiện trong danh sách; bật mạng → đơn được gửi lên server.
+**Kết quả:** tắt mạng, gửi tin → tin vẫn hiện trong cuộc trò chuyện với trạng thái "chưa gửi"; bật mạng → tin được gửi lên server.
 ````
 
 - Số bước trong lời giải thích, sơ đồ và comment code phải khớp nhau.
