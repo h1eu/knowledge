@@ -5269,7 +5269,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <rect x="531.5" y="160" width="375" height="18" rx="3" class="c-mask"/>
           <text x="719" y="170" class="t-muted" font-size="11" text-anchor="middle">(1)(2) of(context) → dependOnInheritedWidgetOfExactType</text>
         </g>
-        <text data-detail="context" x="654.5" y="198" class="t-muted" font-size="7"><tspan x="654.5" dy="0">(2) Tra map _inheritedElements</tspan><tspan x="654.5" dy="11">kế thừa từ cha, tìm thấy</tspan><tspan x="654.5" dy="11">InheritedElement của</tspan><tspan x="654.5" dy="11">CurrencyScope</tspan></text>
+        <text data-detail="context" x="654.5" y="198" class="t-muted" font-size="7"><tspan x="654.5" dy="0">(2) Tra map _inheritedElements</tspan><tspan x="654.5" dy="11">kế thừa từ cha, tìm thấy</tspan><tspan x="654.5" dy="11">InheritedElement của</tspan><tspan x="654.5" dy="11">HourFormatScope</tspan></text>
         </g>
 
         <g data-edge-from="label" data-edge-to="inherited" data-edge-label="(3) dependOnInheritedElement" data-edge-key="1" data-edge-id="s3-depend">
@@ -5278,22 +5278,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <rect x="620.6" y="245" width="196.79999999999998" height="18" rx="3" class="c-mask"/>
           <text x="719" y="255" class="t-muted" font-size="11" text-anchor="middle">(3) dependOnInheritedElement</text>
         </g>
-        <text data-detail="context" x="654.5" y="283" class="t-muted" font-size="7"><tspan x="654.5" dy="0">PriceLabel thêm IE vào</tspan><tspan x="654.5" dy="11">_dependencies; IE ghi PriceLabel</tspan><tspan x="654.5" dy="11">vào _dependents</tspan></text>
+        <text data-detail="context" x="654.5" y="283" class="t-muted" font-size="7"><tspan x="654.5" dy="0">EventDateLabel thêm IE vào</tspan><tspan x="654.5" dy="11">_dependencies; IE ghi</tspan><tspan x="654.5" dy="11">EventDateLabel vào _dependents</tspan></text>
         </g>
 
-        <g data-edge-from="inherited" data-edge-to="label" data-edge-label="(3) trả về CurrencyScope, đọc currency = vnd" data-edge-key="2" data-edge-id="s3-return">
+        <g data-edge-from="inherited" data-edge-to="label" data-edge-label="(3) trả về HourFormatScope, đọc use24HourFormat = true" data-edge-key="2" data-edge-id="s3-return">
           <path data-composition-edge-from="inherited" data-composition-edge-to="label" data-composition-edge-id="s3-return" data-composition-points="642.5,335;795.5,335" d="M 642.5 335 L 795.5 335" class="a-default" data-animate="edge" style="--step:2" stroke-width="1.4" stroke-dasharray="3,5" marker-end="url(#arrowhead)"/>
         <g data-detail="context">
-          <rect x="567.8" y="315" width="302.4" height="18" rx="3" class="c-mask"/>
-          <text x="719" y="325" class="t-muted" font-size="11" text-anchor="middle">(3) trả về CurrencyScope, đọc currency = vnd</text>
+          <rect x="534.8" y="315" width="368.4" height="18" rx="3" class="c-mask"/>
+          <text x="719" y="325" class="t-muted" font-size="11" text-anchor="middle">(3) trả về HourFormatScope, đọc use24HourFormat = true</text>
         </g>
         </g>
 
-        <g data-edge-from="user" data-edge-to="host" data-edge-label="(4) chọn USD: _select gọi setState" data-edge-key="3" data-edge-id="s4-select">
+        <g data-edge-from="user" data-edge-to="host" data-edge-label="(4) tắt 24-Hour Time: _select gọi setState" data-edge-key="3" data-edge-id="s4-select">
           <path data-composition-edge-from="user" data-composition-edge-to="host" data-composition-edge-id="s4-select" data-composition-points="141.5,390;461.5,390" d="M 141.5 390 L 461.5 390" class="a-default" data-animate="edge" style="--step:3" stroke-width="1.4" marker-end="url(#arrowhead)"/>
         <g data-detail="context">
-          <rect x="183.3" y="370" width="236.39999999999998" height="18" rx="3" class="c-mask"/>
-          <text x="301.5" y="380" class="t-muted" font-size="11" text-anchor="middle">(4) chọn USD: _select gọi setState</text>
+          <rect x="156.9" y="370" width="289.2" height="18" rx="3" class="c-mask"/>
+          <text x="301.5" y="380" class="t-muted" font-size="11" text-anchor="middle">(4) tắt 24-Hour Time: _select gọi setState</text>
         </g>
         </g>
 
@@ -5312,7 +5312,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <rect x="283.3" y="465" width="203.39999999999998" height="18" rx="3" class="c-mask"/>
           <text x="385" y="475" class="t-muted" font-size="11" text-anchor="middle">(5) buildScope build lại host</text>
         </g>
-        <text data-detail="context" x="320.5" y="503" class="t-muted" font-size="7"><tspan x="320.5" dy="0">build trả về CurrencyScope mới</tspan><tspan x="320.5" dy="11">(usd) nhưng child là cùng</tspan><tspan x="320.5" dy="11">instance</tspan></text>
+        <text data-detail="context" x="320.5" y="503" class="t-muted" font-size="7"><tspan x="320.5" dy="0">build trả về HourFormatScope mới</tspan><tspan x="320.5" dy="11">(false) nhưng child là cùng</tspan><tspan x="320.5" dy="11">instance</tspan></text>
         </g>
 
         <g data-edge-from="host" data-edge-to="inherited" data-edge-label="(6) updateChild: canUpdate đúng → update(newWidget)" data-edge-key="6" data-edge-id="s6-update">
@@ -5321,7 +5321,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <rect x="377.70000000000005" y="560" width="348.59999999999997" height="18" rx="3" class="c-mask"/>
           <text x="552" y="570" class="t-edge-emphasis" font-size="11" text-anchor="middle">(6) updateChild: canUpdate đúng → update(newWidget)</text>
         </g>
-        <text data-detail="context" x="487.5" y="598" class="t-muted" font-size="7"><tspan x="487.5" dy="0">(7) updated gọi</tspan><tspan x="487.5" dy="11">updateShouldNotify(old): vnd !=</tspan><tspan x="487.5" dy="11">usd nên true. Nếu false, luồng</tspan><tspan x="487.5" dy="11">dừng ở đây</tspan></text>
+        <text data-detail="context" x="487.5" y="598" class="t-muted" font-size="7"><tspan x="487.5" dy="0">(7) updated gọi</tspan><tspan x="487.5" dy="11">updateShouldNotify(old): false</tspan><tspan x="487.5" dy="11">!= true nên trả về true. Nếu</tspan><tspan x="487.5" dy="11">false, luồng dừng ở đây</tspan></text>
         </g>
 
         <g data-edge-from="inherited" data-edge-to="label" data-edge-label="(8) notifyClients → didChangeDependencies" data-edge-key="7" data-edge-id="s8-notify">
@@ -5333,11 +5333,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <text data-detail="context" x="654.5" y="683" class="t-muted" font-size="7"><tspan x="654.5" dy="0">Duyệt _dependents.</tspan><tspan x="654.5" dy="11">StatefulElement còn gọi</tspan><tspan x="654.5" dy="11">State.didChangeDependencies ngay</tspan><tspan x="654.5" dy="11">trước build kế tiếp</tspan></text>
         </g>
 
-        <g data-edge-from="label" data-edge-to="owner" data-edge-label="(8) markNeedsBuild: PriceLabel vào dirty list" data-edge-key="8" data-edge-id="s8-dirty">
+        <g data-edge-from="label" data-edge-to="owner" data-edge-label="(8) markNeedsBuild: EventDateLabel vào dirty list" data-edge-key="8" data-edge-id="s8-dirty">
           <path data-composition-edge-from="label" data-composition-edge-to="owner" data-composition-edge-id="s8-dirty" data-composition-points="795.5,745;308.5,745" d="M 795.5 745 L 308.5 745" class="a-dashed" data-animate="edge" style="--step:8" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
         <g data-detail="context">
-          <rect x="397.5" y="725" width="309" height="18" rx="3" class="c-mask"/>
-          <text x="552" y="735" class="t-edge-dashed" font-size="11" text-anchor="middle">(8) markNeedsBuild: PriceLabel vào dirty list</text>
+          <rect x="384.3" y="725" width="335.4" height="18" rx="3" class="c-mask"/>
+          <text x="552" y="735" class="t-edge-dashed" font-size="11" text-anchor="middle">(8) markNeedsBuild: EventDateLabel vào dirty list</text>
         </g>
         </g>
 
@@ -5350,13 +5350,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <text data-detail="context" x="654.5" y="813" class="t-muted" font-size="7"><tspan x="654.5" dy="0">updateChild thấy child.widget ==</tspan><tspan x="654.5" dy="11">newWidget nên dừng ngay: cây con</tspan><tspan x="654.5" dy="11">không build lại</tspan></text>
         </g>
 
-        <g data-edge-from="owner" data-edge-to="label" data-edge-label="(10) buildScope build lại PriceLabel trong cùng frame" data-edge-key="10" data-edge-id="s10-rebuild-label">
+        <g data-edge-from="owner" data-edge-to="label" data-edge-label="(10) buildScope build lại EventDateLabel trong cùng frame" data-edge-key="10" data-edge-id="s10-rebuild-label">
           <path data-composition-edge-from="owner" data-composition-edge-to="label" data-composition-edge-id="s10-rebuild-label" data-composition-points="308.5,875;795.5,875" d="M 308.5 875 L 795.5 875" class="a-default" data-animate="edge" style="--step:10" stroke-width="1.4" marker-end="url(#arrowhead)"/>
         <g data-detail="context">
-          <rect x="371.1" y="855" width="361.79999999999995" height="18" rx="3" class="c-mask"/>
-          <text x="552" y="865" class="t-muted" font-size="11" text-anchor="middle">(10) buildScope build lại PriceLabel trong cùng frame</text>
+          <rect x="357.9" y="855" width="388.2" height="18" rx="3" class="c-mask"/>
+          <text x="552" y="865" class="t-muted" font-size="11" text-anchor="middle">(10) buildScope build lại EventDateLabel trong cùng frame</text>
         </g>
-        <text data-detail="context" x="320.5" y="893" class="t-muted" font-size="7">of(context) giờ trả về usd</text>
+        <text data-detail="context" x="320.5" y="893" class="t-muted" font-size="7">of(context) giờ trả về false</text>
         </g>
 
         <g data-edge-from="label" data-edge-to="owner" data-edge-label="(11) Text mới: RenderParagraph đổi nội dung" data-edge-key="11" data-edge-id="s11-render">
@@ -5365,7 +5365,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <rect x="404.1" y="905" width="295.8" height="18" rx="3" class="c-mask"/>
           <text x="552" y="915" class="t-muted" font-size="11" text-anchor="middle">(11) Text mới: RenderParagraph đổi nội dung</text>
         </g>
-        <text data-detail="context" x="320.5" y="943" class="t-muted" font-size="7"><tspan x="320.5" dy="0">Chỉ vùng này layout và paint</tspan><tspan x="320.5" dy="11">lại; frame mới hiện giá USD</tspan></text>
+        <text data-detail="context" x="320.5" y="943" class="t-muted" font-size="7"><tspan x="320.5" dy="0">Chỉ vùng này layout và paint</tspan><tspan x="320.5" dy="11">lại; frame mới hiện giờ dạng 12</tspan><tspan x="320.5" dy="11">giờ</tspan></text>
         </g>
 
         <!-- Segment Labels -->
@@ -5387,8 +5387,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </g>
 
         <!-- Participants -->
-        <g id="node-user" data-node-id="user" data-node-label="Người dùng" tabindex="0" role="button" aria-label="Focus Người dùng, bấm USD trên CurrencyToggle, Sequence participant" aria-pressed="false" data-node-kind="external" data-node-sublabel="bấm USD trên CurrencyToggle" data-node-context="Sequence participant">
-          <title>Người dùng · bấm USD trên CurrencyToggle · Sequence participant</title>
+        <g id="node-user" data-node-id="user" data-node-label="Người dùng" tabindex="0" role="button" aria-label="Focus Người dùng, công tắc 24-Hour Time, Sequence participant" aria-pressed="false" data-node-kind="external" data-node-sublabel="công tắc 24-Hour Time" data-node-context="Sequence participant">
+          <title>Người dùng · công tắc 24-Hour Time · Sequence participant</title>
           <rect x="59" y="72" width="151" height="60" rx="6" class="c-mask"/>
           <rect x="59" y="72" width="151" height="60" rx="6" class="c-external" data-animate="node" style="--step:0" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="external" class="semantic-sigil s-external" transform="translate(65 78) scale(0.6875)">
@@ -5396,7 +5396,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="134.5" y="108" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">Người dùng</text>
-          <text data-detail="context" x="134.5" y="122" class="t-muted" font-size="7" text-anchor="middle">bấm USD trên CurrencyToggle</text>
+          <text data-detail="context" x="134.5" y="122" class="t-muted" font-size="7" text-anchor="middle">công tắc 24-Hour Time</text>
         </g>
 
         <g id="node-owner" data-node-id="owner" data-node-label="BuildOwner" tabindex="0" role="button" aria-label="Focus BuildOwner, dirty list, buildScope, Sequence participant" aria-pressed="false" data-node-kind="backend" data-node-sublabel="dirty list, buildScope" data-node-context="Sequence participant">
@@ -5410,19 +5410,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text data-detail="context" x="301.5" y="122" class="t-muted" font-size="7" text-anchor="middle">dirty list, buildScope</text>
         </g>
 
-        <g id="node-host" data-node-id="host" data-node-label="_CurrencyHostState" tabindex="0" role="button" aria-label="Focus _CurrencyHostState, widget phía trên, giữ state, Sequence participant" aria-pressed="false" data-node-kind="backend" data-node-sublabel="widget phía trên, giữ state" data-node-context="Sequence participant">
-          <title>_CurrencyHostState · widget phía trên, giữ state · Sequence participant</title>
+        <g id="node-host" data-node-id="host" data-node-label="_HourFormatHostState" tabindex="0" role="button" aria-label="Focus _HourFormatHostState, widget phía trên, giữ state, Sequence participant" aria-pressed="false" data-node-kind="backend" data-node-sublabel="widget phía trên, giữ state" data-node-context="Sequence participant">
+          <title>_HourFormatHostState · widget phía trên, giữ state · Sequence participant</title>
           <rect x="393" y="72" width="151" height="60" rx="6" class="c-mask"/>
           <rect x="393" y="72" width="151" height="60" rx="6" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(399 78) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="468.5" y="108" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">_CurrencyHostState</text>
+          <text data-node-label="" data-detail-anchor="" x="468.5" y="108" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">_HourFormatHostState</text>
           <text data-detail="context" x="468.5" y="122" class="t-muted" font-size="7" text-anchor="middle">widget phía trên, giữ state</text>
         </g>
 
-        <g id="node-inherited" data-node-id="inherited" data-node-label="InheritedElement" tabindex="0" role="button" aria-label="Focus InheritedElement, của CurrencyScope, Sequence participant" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="của CurrencyScope" data-node-context="Sequence participant">
-          <title>InheritedElement · của CurrencyScope · Sequence participant</title>
+        <g id="node-inherited" data-node-id="inherited" data-node-label="InheritedElement" tabindex="0" role="button" aria-label="Focus InheritedElement, của HourFormatScope, Sequence participant" aria-pressed="false" data-node-kind="messagebus" data-node-sublabel="của HourFormatScope" data-node-context="Sequence participant">
+          <title>InheritedElement · của HourFormatScope · Sequence participant</title>
           <rect x="560" y="72" width="151" height="60" rx="6" class="c-mask"/>
           <rect x="560" y="72" width="151" height="60" rx="6" class="c-messagebus" data-animate="node" style="--step:3" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="messagebus" class="semantic-sigil s-messagebus" transform="translate(566 78) scale(0.6875)">
@@ -5432,11 +5432,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <circle cx="7" cy="11.5" r="1" class="sigil-fill"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="635.5" y="108" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">InheritedElement</text>
-          <text data-detail="context" x="635.5" y="122" class="t-muted" font-size="7" text-anchor="middle">của CurrencyScope</text>
+          <text data-detail="context" x="635.5" y="122" class="t-muted" font-size="7" text-anchor="middle">của HourFormatScope</text>
         </g>
 
-        <g id="node-label" data-node-id="label" data-node-label="PriceLabel" tabindex="0" role="button" aria-label="Focus PriceLabel, dependent Element, Sequence participant" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="dependent Element" data-node-context="Sequence participant">
-          <title>PriceLabel · dependent Element · Sequence participant</title>
+        <g id="node-label" data-node-id="label" data-node-label="EventDateLabel" tabindex="0" role="button" aria-label="Focus EventDateLabel, dependent Element, Sequence participant" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="dependent Element" data-node-context="Sequence participant">
+          <title>EventDateLabel · dependent Element · Sequence participant</title>
           <rect x="727" y="72" width="151" height="60" rx="6" class="c-mask"/>
           <rect x="727" y="72" width="151" height="60" rx="6" class="c-frontend" data-animate="node" style="--step:4" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(733 78) scale(0.6875)">
@@ -5445,12 +5445,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <circle cx="4.1" cy="4.8" r=".7" class="sigil-fill"/>
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="802.5" y="108" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">PriceLabel</text>
+          <text data-node-label="" data-detail-anchor="" x="802.5" y="108" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">EventDateLabel</text>
           <text data-detail="context" x="802.5" y="122" class="t-muted" font-size="7" text-anchor="middle">dependent Element</text>
         </g>
 
-        <g id="node-subtree" data-node-id="subtree" data-node-label="Cây con không phụ thuộc" tabindex="0" role="button" aria-label="Focus Cây con không phụ thuộc, CatalogPage, ProductCard, Sequence participant" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="CatalogPage, ProductCard" data-node-context="Sequence participant">
-          <title>Cây con không phụ thuộc · CatalogPage, ProductCard · Sequence participant</title>
+        <g id="node-subtree" data-node-id="subtree" data-node-label="Cây con không phụ thuộc" tabindex="0" role="button" aria-label="Focus Cây con không phụ thuộc, EventList, EventRow, Sequence participant" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="EventList, EventRow" data-node-context="Sequence participant">
+          <title>Cây con không phụ thuộc · EventList, EventRow · Sequence participant</title>
           <rect x="894" y="72" width="151" height="60" rx="6" class="c-mask"/>
           <rect x="894" y="72" width="151" height="60" rx="6" class="c-frontend" data-animate="node" style="--step:5" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="frontend" class="semantic-sigil s-frontend" transform="translate(900 78) scale(0.6875)">
@@ -5460,23 +5460,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <circle cx="6.3" cy="4.8" r=".7" class="sigil-fill"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="969.5" y="108" class="t-primary" font-size="10.3" font-weight="600" text-anchor="middle">Cây con không phụ thuộc</text>
-          <text data-detail="context" x="969.5" y="122" class="t-muted" font-size="7" text-anchor="middle">CatalogPage, ProductCard</text>
+          <text data-detail="context" x="969.5" y="122" class="t-muted" font-size="7" text-anchor="middle">EventList, EventRow</text>
         </g>
 
         <!-- Legend -->
         <g data-legend="">
           <text x="40" y="1024" class="t-primary" font-size="12" font-weight="650">Legend</text>
-          <g data-legend-semantic-kind="emphasis" data-legend-x="40" data-legend-baseline="1044" data-legend-width="291">
+          <g data-legend-semantic-kind="emphasis" data-legend-x="40" data-legend-baseline="1044" data-legend-width="285">
             <path d="M 40 1041 L 74 1041" class="a-emphasis" stroke-width="1.8" marker-end="url(#arrowhead-emphasis)"/>
-            <text x="83" y="1044" class="t-muted" font-size="10" font-weight="500">giá trị mới lan xuống: update rồi notify</text>
+            <text x="83" y="1044" class="t-muted" font-size="10" font-weight="500">widget mới lan xuống: update rồi notify</text>
           </g>
-          <g data-legend-semantic-kind="return" data-legend-x="353" data-legend-baseline="1044" data-legend-width="180">
-            <path d="M 353 1041 L 387 1041" class="a-default" stroke-width="1.4" stroke-dasharray="3,5" marker-end="url(#arrowhead)"/>
-            <text x="396" y="1044" class="t-muted" font-size="10" font-weight="500">trả kết quả về nơi gọi</text>
+          <g data-legend-semantic-kind="return" data-legend-x="347" data-legend-baseline="1044" data-legend-width="180">
+            <path d="M 347 1041 L 381 1041" class="a-default" stroke-width="1.4" stroke-dasharray="3,5" marker-end="url(#arrowhead)"/>
+            <text x="390" y="1044" class="t-muted" font-size="10" font-weight="500">trả kết quả về nơi gọi</text>
           </g>
-          <g data-legend-semantic-kind="dashed" data-legend-x="555" data-legend-baseline="1044" data-legend-width="298">
-            <path d="M 555 1041 L 589 1041" class="a-dashed" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
-            <text x="598" y="1044" class="t-muted" font-size="10" font-weight="500">markNeedsBuild: vào dirty list, build sau</text>
+          <g data-legend-semantic-kind="dashed" data-legend-x="549" data-legend-baseline="1044" data-legend-width="298">
+            <path d="M 549 1041 L 583 1041" class="a-dashed" stroke-width="1.4" marker-end="url(#arrowhead-dashed)"/>
+            <text x="592" y="1044" class="t-muted" font-size="10" font-weight="500">markNeedsBuild: vào dirty list, build sau</text>
           </g>
           <g data-legend-semantic-kind="default" data-legend-x="40" data-legend-baseline="1066" data-legend-width="186">
             <path d="M 40 1063 L 74 1063" class="a-default" stroke-width="1.4" marker-end="url(#arrowhead)"/>
@@ -5678,7 +5678,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <h3>Vì sao rebuild hẹp</h3>
         </div>
         <ul>
-          <li>Chỉ dependent (PriceLabel, CurrencyToggle) vào dirty list ở bước (8)</li>
+          <li>Chỉ dependent (EventDateLabel, HourFormatSwitch) vào dirty list ở bước (8)</li>
           <li>Host truyền cùng instance child nên cây ở giữa dừng ở bước (9)</li>
           <li>updateShouldNotify trả về false thì không có bước (8)</li>
         </ul>

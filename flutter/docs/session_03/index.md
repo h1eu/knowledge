@@ -16,7 +16,7 @@ learning_outcomes:
   - Áp dụng được tiêu chí hoàn thành để tự đánh giá mức sẵn sàng sang Session 04 State Management.
 knowledge_gap: >
   Học Flutter bằng cách chép widget từ ví dụ mà không nắm nền tảng thì gặp đủ loại lỗi khó hiểu: checkbox lệch dòng khi xoá item trong list,
-  "RenderFlex overflowed" khi bàn phím hiện lên, Theme.of trả về theme sai, ảnh nặng làm app hết bộ nhớ, chuỗi tiếng Việt bị cắt hoặc số tiền hiển thị sai định dạng.
+  "RenderFlex overflowed" khi bàn phím hiện lên, Theme.of trả về theme sai, ảnh nặng làm app hết bộ nhớ, chuỗi tiếng Việt bị cắt hoặc ngày giờ, số hiển thị sai định dạng.
   Sang Session 04 mà chưa hiểu setState và InheritedWidget thì Provider, Riverpod hay BLoC chỉ là cú pháp học thuộc.
 ---
 
@@ -25,6 +25,8 @@ knowledge_gap: >
 ## Giới thiệu
 
 Session 03 trả lời câu hỏi: **giao diện Flutter được mô tả, cập nhật và trang trí thế nào**. Session 01 đã cho bạn ngôn ngữ Dart; từ đây mỗi dòng code UI là một cây widget.
+
+Ví dụ trong Session chuyển thể từ sample chính chủ, chủ yếu là [flutter/samples](https://github.com/flutter/samples) và `examples/api` trong repo Flutter; mỗi ví dụ ghi nguồn ngay bên dưới và trong mục Tham khảo của bài để bạn mở code đầy đủ khi cần.
 
 Trong Flutter, **mọi thứ là widget**: nút bấm, khoảng cách (`Padding`), căn giữa (`Center`), theme (`Theme`), cả việc truyền dữ liệu xuống cây (`InheritedWidget`). Widget là một bản mô tả immutable và nhẹ, được tạo lại liên tục mỗi lần build; framework so bản mô tả mới với bản cũ rồi chỉ cập nhật phần thay đổi. Hiểu đúng ý này thì phần lớn hành vi "lạ" của Flutter trở nên dễ đoán.
 
@@ -111,7 +113,7 @@ Bạn sẵn sàng sang Session 04 khi làm được các việc sau mà không c
 - Chuyển một màn hình danh sách sang bố cục hai cột khi màn hình rộng (3.1.3).
 - Dựng theme sáng/tối từ một màu thương hiệu và thêm token riêng bằng `ThemeExtension` (3.2.1).
 - Hiển thị danh sách ảnh lớn mà bộ nhớ không tăng vô hạn (3.2.2).
-- Hiển thị "1 sản phẩm" / "3 sản phẩm" và số tiền đúng định dạng ở hai ngôn ngữ (3.2.3).
+- Hiển thị đúng dạng số ít/số nhiều ("1 activity selected" / "3 activities selected") cùng ngày tháng và số đúng định dạng ở hai ngôn ngữ (3.2.3).
 
 ## Học tiếp
 

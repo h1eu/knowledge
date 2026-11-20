@@ -5,7 +5,7 @@ summary: Trong Dart, function là một object có kiểu (function type), gói 
 status: published
 difficulty: beginner
 depth: deep-dive
-estimated_reading_time: 21 phút
+estimated_reading_time: 23 phút
 tags: [flutter, dart, session-01, functions, closures, tear-off, operators, cascade]
 prerequisites: [flutter.dart.variables_types]
 related: [flutter.dart.dart_for_kotlin_devs, flutter.dart.control_flow_patterns, flutter.dart.collections_functional, flutter.dart.classes_mixins_sealed]
@@ -25,7 +25,7 @@ knowledge_gap: >
 
 Trong một ngôn ngữ, hàm là đơn vị nhỏ nhất để đặt tên cho một hành vi và tái sử dụng nó. Hai câu hỏi thiết kế quyết định code gọi hàm có dễ đọc và an toàn không:
 
-- **Caller truyền đối số thế nào?** Hàm có năm tham số `bool`, `int` truyền theo vị trí thì `createOrder(true, false, 3, 0, true)` không ai đọc hiểu, và đổi thứ tự là bug im lặng. Tham số tuỳ chọn mà không có default rõ ràng thì mỗi caller tự đoán.
+- **Caller truyền đối số thế nào?** Hàm có năm tham số `bool`, `int` truyền theo vị trí thì `uploadPhotos(true, false, 3, 0, true)` không ai đọc hiểu, và đổi thứ tự là bug im lặng. Tham số tuỳ chọn mà không có default rõ ràng thì mỗi caller tự đoán.
 - **Hành vi có được truyền đi như dữ liệu không?** Callback khi bấm nút, hàm kiểm tra form, listener khi dữ liệu đổi: tất cả đều là "một đoạn code đưa cho người khác gọi sau". Ngôn ngữ phải cho biết đoạn code đó nhìn thấy biến nào và hai callback khi nào được coi là một.
 
 Toán tử có vấn đề riêng: chúng trông giống nhau giữa các ngôn ngữ nhưng ngữ nghĩa thì không. `-7 % 3` trong Kotlin là `-1`, trong Dart là `2`; `a & b != 0` trong Java là lỗi compile, trong Dart lại đúng ý. Không biết toán tử thực chất là gì thì không biết khi nào nó được override, khi nào nó so identity, khi nào nó trả về chính object bên trái.
@@ -34,9 +34,9 @@ Flutter làm vấn đề này rõ hơn: UI là cây lời gọi constructor vớ
 
 ```dart
 // Code Flutter: chỉ cần thấy hình dạng lời gọi
-ElevatedButton(
-  onPressed: submitOrder,          // truyền hàm, không gọi hàm
-  child: const Text('Đặt hàng'),
+FilledButton(
+  onPressed: signIn,               // truyền hàm, không gọi hàm
+  child: const Text('Đăng nhập'),
 )
 ```
 
@@ -61,29 +61,29 @@ Mental model dùng xuyên suốt bài: **mọi thứ là lời gọi**. Hàm là
 Kiểu trả về đứng **trước** tên hàm, không có từ khoá `fun`. Thân hàm chỉ có một biểu thức thì viết bằng arrow `=>`, tương đương `= expr` của Kotlin.
 
 ```dart
-// cart_utils.dart
-int subtotal(int unitPrice, int quantity) {   // kiểu trả về đứng trước tên hàm
-  return unitPrice * quantity;
+// trip_utils.dart
+int tripNights(DateTime startDate, DateTime endDate) { // kiểu trả về đứng trước tên hàm
+  return endDate.difference(startDate).inDays;
 }
 
-int shippingFee(int subtotal) => subtotal >= 300000 ? 0 : 30000; // arrow: thân là một biểu thức
+String tripLength(int nights) => nights >= 7 ? 'chuyến dài ngày' : 'chuyến ngắn ngày'; // arrow: thân là một biểu thức
 
-void logCheckout(String orderId) {
-  print('checkout $orderId');                  // không có return: hàm trả về null
+void logSelection(String destinationRef) {
+  print('đã chọn $destinationRef');             // không có return: hàm trả về null
 }
 
 void main() {
-  final total = subtotal(150000, 2);
-  print('$total + ship ${shippingFee(total)}');
-  logCheckout('HCM-0001');
+  final nights = tripNights(DateTime(2026, 7, 1), DateTime(2026, 7, 4));
+  print('$nights đêm, ${tripLength(nights)}');
+  logSelection('alaska');
 }
 ```
 
 **Kết quả:**
 
 ```text
-300000 + ship 0
-checkout HCM-0001
+3 đêm, chuyến ngắn ngày
+đã chọn alaska
 ```
 
 - Mọi hàm đều trả về một giá trị; không có `return` thì Dart ngầm thêm `return null;`. Kiểu `void` nói rằng giá trị đó không được dùng.
@@ -99,74 +99,80 @@ Dart có ba kiểu tham số, mỗi kiểu một cách gọi:
 | Kiểu | Khai báo | Khi gọi | Bỏ qua được không |
 |---|---|---|---|
 | Positional bắt buộc | `(String baseUrl)` | Theo vị trí, không kèm tên | Không |
-| Optional positional | `([String unit = 'đ'])` | Theo vị trí, không kèm tên | Được, nhận default hoặc null |
-| Named | `({int pageSize = 20, String? query})` | **Bắt buộc kèm tên**, thứ tự tuỳ ý | Được, trừ khi có `required` |
+| Optional positional | `([String site = 'Unsplash'])` | Theo vị trí, không kèm tên | Được, nhận default hoặc null |
+| Named | `({int perPage = 10, String? orientation})` | **Bắt buộc kèm tên**, thứ tự tuỳ ý | Được, trừ khi có `required` |
 
 Quy tắc của chữ ký:
 
 - Một hàm có thể có positional bắt buộc, theo sau là **hoặc** nhóm `[...]` **hoặc** nhóm `{...}`, không có cả hai.
-- Tham số tuỳ chọn có kiểu non-nullable thì **phải** có default (`int pageSize = 20`); nếu không, compiler báo lỗi vì default ngầm là `null`. Kiểu nullable (`String? query`) thì default là `null`.
+- Tham số tuỳ chọn có kiểu non-nullable thì **phải** có default (`int perPage = 10`); nếu không, compiler báo lỗi vì default ngầm là `null`. Kiểu nullable (`String? orientation`) thì default là `null`.
 - Giá trị default phải là **hằng compile-time**. Không viết được `{DateTime at = DateTime.now()}`; cách thường dùng là `DateTime? at` rồi `at ?? DateTime.now()` trong thân hàm.
 - `required` biến tham số named thành bắt buộc. Khác Kotlin, nơi mọi tham số không có default đều bắt buộc, named của Dart **mặc định là tuỳ chọn**.
 - Từ Dart 2.17, đối số named có thể đặt ở bất kỳ vị trí nào trong lời gọi, kể cả trước đối số positional.
 
-#### Ví dụ: dựng URL lấy danh sách sản phẩm
+#### Ví dụ: dựng URL tìm ảnh trên Unsplash
 
-**Bài toán:** hàm dựng URL cho API sản phẩm: địa chỉ server luôn có (positional), số trang bắt buộc nhưng phải đọc được ở chỗ gọi (named + `required`), cỡ trang có giá trị chuẩn (default), từ khoá tìm kiếm có thể không có (nullable).
+**Bài toán:** app tìm ảnh gọi API `GET /search/photos` của Unsplash: địa chỉ server luôn có (positional), từ khoá bắt buộc nhưng phải đọc được ở chỗ gọi (named + `required`), số trang và cỡ trang có giá trị chuẩn (default), lọc theo hướng ảnh có thể không có (nullable).
 
 **Luồng chạy:**
 
 1. Đối số positional được gán theo vị trí cho `baseUrl`.
-2. Đối số named được gán theo tên; thiếu `page` là lỗi compile vì có `required`.
-3. Tham số named không được truyền nhận default (`pageSize = 20`) hoặc `null` (`query`).
-4. Thân hàm rẽ nhánh theo `query` có null hay không.
+2. Đối số named được gán theo tên; thiếu `query` là lỗi compile vì có `required`.
+3. Tham số named không được truyền nhận default (`page = 1`, `perPage = 10`) hoặc `null` (`orientation`).
+4. Thân hàm rẽ nhánh theo `orientation` có null hay không.
 
 ```mermaid
 flowchart TD
-    A["Lời gọi productsUrl(api, page: 2, query: 'tai nghe')"] --> B["(1) gán theo vị trí: baseUrl"]
-    B --> C["(2) gán theo tên: page, query"]
-    C --> D["(3) thiếu pageSize: nhận default 20"]
-    D --> E{"(4) query == null?"}
+    A["Lời gọi searchPhotosUrl(api, page: 2, query: 'ha long bay', orientation: 'landscape')"] --> B["(1) gán theo vị trí: baseUrl"]
+    B --> C["(2) gán theo tên: page, query, orientation"]
+    C --> D["(3) thiếu perPage: nhận default 10"]
+    D --> E{"(4) orientation == null?"}
     E -->|"có"| F["trả URL không lọc"]
-    E -->|"không"| G["trả URL kèm q=..."]
+    E -->|"không"| G["trả URL kèm orientation=..."]
 ```
 
 ```dart
-// product_api.dart
-String productsUrl(
-  String baseUrl, {      // (1) positional bắt buộc: truyền theo vị trí, không kèm tên
-  required int page,     // (2) named + required: phải truyền, kèm tên
-  int pageSize = 20,     // (3) named có default: bỏ qua thì nhận 20
-  String? query,         // (3) named nullable: bỏ qua thì nhận null
+// photo_search_api.dart
+String searchPhotosUrl(
+  String baseUrl, {         // (1) positional bắt buộc: truyền theo vị trí, không kèm tên
+  required String query,    // (2) named + required: phải truyền, kèm tên
+  int page = 1,             // (3) named có default: bỏ qua thì nhận 1
+  int perPage = 10,         // (3) named có default: bỏ qua thì nhận 10
+  String? orientation,      // (3) named nullable: bỏ qua thì nhận null
 }) {
-  final url = '$baseUrl/products?page=$page&size=$pageSize';
-  if (query == null) return url;                              // (4) không lọc
-  return '$url&q=${Uri.encodeQueryComponent(query)}';         // (4) có từ khoá
+  final url = '$baseUrl/search/photos'
+      '?query=${Uri.encodeQueryComponent(query)}&page=$page&per_page=$perPage';
+  if (orientation == null) return url;                        // (4) không lọc hướng ảnh
+  return '$url&orientation=$orientation';                     // (4) có lọc
 }
 
-String formatVnd(int amount, [String unit = 'đ']) => '$amount$unit'; // optional positional
+String photoCredit(String author, [String site = 'Unsplash']) => 'Photo by $author on $site'; // optional positional
 
 void main() {
-  const api = 'https://api.example.com';
-  print(productsUrl(api, page: 1));
-  print(productsUrl(api, query: 'tai nghe', page: 2));   // named: thứ tự tuỳ ý
-  print(productsUrl(page: 3, api, pageSize: 50));        // named đặt trước positional (Dart 2.17+)
-  print(formatVnd(450000));
-  print(formatVnd(450, 'k'));
-  // productsUrl(api);                 // lỗi compile: thiếu 'page'
-  // productsUrl(api, 1);              // lỗi compile: page là named, phải ghi page: 1
+  const api = 'https://api.unsplash.com';
+  print(searchPhotosUrl(api, query: 'mountain'));
+  print(searchPhotosUrl(api, page: 2, query: 'ha long bay', orientation: 'landscape')); // named: thứ tự tuỳ ý
+  print(searchPhotosUrl(query: 'forest', api, perPage: 30));  // named đặt trước positional (Dart 2.17+)
+  print(photoCredit('Lan'));
+  print(photoCredit('Lan', 'Flickr'));
+  // searchPhotosUrl(api);              // lỗi compile: thiếu 'query'
+  // searchPhotosUrl(api, 'forest');    // lỗi compile: query là named, phải ghi query: 'forest'
 }
 ```
 
-**Kết quả:**
+Chuyển thể từ `desktop_photo_search/material/lib/src/unsplash/unsplash.dart`: method thật là `searchPhotos({required String query, num page = 1, num perPage = 10, List<num> collections = const [], SearchPhotosOrientation? orientation})`, cùng bộ ba named `required`, có default và nullable như trên.
+
+**Kết quả** (`dart run photo_search_api.dart`):
 
 ```text
-https://api.example.com/products?page=1&size=20
-https://api.example.com/products?page=2&size=20&q=tai+nghe
-https://api.example.com/products?page=3&size=50
-450000đ
-450k
+https://api.unsplash.com/search/photos?query=mountain&page=1&per_page=10
+https://api.unsplash.com/search/photos?query=ha+long+bay&page=2&per_page=10&orientation=landscape
+https://api.unsplash.com/search/photos?query=forest&page=1&per_page=30
+Photo by Lan on Unsplash
+Photo by Lan on Flickr
 ```
+
+Bản thật dựng URL bằng `Uri.replace(queryParameters: {...})` thay vì nối chuỗi, để `Uri` tự encode từng giá trị; ở đây nối chuỗi chỉ để luồng tham số dễ nhìn. Hướng ảnh trong sample là enum `SearchPhotosOrientation` chứ không phải `String` (enum học ở [1.2.5](classes_mixins_sealed.md)).
 
 Quy ước thực tế (cũng là cách API của Flutter được thiết kế): positional cho một hai đối số hiển nhiên từ tên hàm, named cho mọi thứ còn lại, đặc biệt là cờ `bool`. Optional positional `[...]` ít dùng.
 
@@ -178,34 +184,36 @@ Vì là object, hàm:
 
 - gán được vào biến và field;
 - truyền được làm đối số (callback), trả về được từ hàm khác (higher-order function);
-- được tạo tại chỗ dưới dạng **anonymous function** (lambda): `(price) => price - 50000` hoặc `(int price) { ... }`.
+- được tạo tại chỗ dưới dạng **anonymous function** (lambda): `(attempt) => attempt * 500` hoặc `(int attempt) { ... }`.
+
+Ví dụ dưới chọn thời gian chờ trước khi gửi lại một request lỗi (retry): chiến lược tính thời gian chờ là một hàm `int Function(int)` nhận số lần thử, trả số mili giây.
 
 ```dart
-// discount.dart
-int applyDiscount(int priceVnd, int Function(int) rule) => rule(priceVnd);
+// retry_delay.dart
+int delayFor(int attempt, int Function(int) strategy) => strategy(attempt);
 
-int memberDiscount(int priceVnd) => priceVnd - 20000;       // hàm top-level
+int fixedDelay(int attempt) => 1000;                         // hàm top-level
 
 void main() {
-  int Function(int) rule = memberDiscount;                  // gán hàm vào biến
-  print(applyDiscount(500000, rule));                       // truyền hàm như tham số
-  print(applyDiscount(500000, (price) => price - 50000));   // anonymous function dạng arrow
-  final flashSale = (int price) {                           // anonymous function có thân block
-    final discounted = price - 100000;
-    if (discounted < 50000) return 50000;                   // giá sàn
-    return discounted;
+  int Function(int) strategy = fixedDelay;                   // gán hàm vào biến
+  print(delayFor(3, strategy));                              // truyền hàm như tham số
+  print(delayFor(3, (attempt) => attempt * 500));            // anonymous function dạng arrow
+  final quadratic = (int attempt) {                          // anonymous function có thân block
+    final delay = 1000 * attempt * attempt;
+    if (delay > 5000) return 5000;                           // trần thời gian chờ
+    return delay;
   };
-  print(applyDiscount(120000, flashSale));
-  print(flashSale.runtimeType);
+  print(delayFor(3, quadratic));
+  print(quadratic.runtimeType);
 }
 ```
 
 **Kết quả:**
 
 ```text
-480000
-450000
-50000
+1000
+1500
+5000
 (int) => int
 ```
 
@@ -218,12 +226,12 @@ Một class có method `call` cũng gọi được như hàm (callable object): 
 `typedef` đặt một cái tên cho một kiểu có sẵn, thường là function type dài hoặc lặp lại:
 
 ```dart
-typedef PriceListener = void Function(int priceVnd);
+typedef ShareFunction = Future<void> Function(String text); // compass_app: BookingShareUseCase
 typedef Validator = String? Function(String value);
 typedef LatLng = ({double lat, double lng});      // từ Dart 2.13 typedef dùng được cho mọi kiểu, kể cả record
 ```
 
-`typedef` **không tạo kiểu mới**: `PriceListener` và `void Function(int)` là cùng một kiểu, gán qua lại tự do. Tên tham số trong typedef (`priceVnd`) chỉ để làm tài liệu. Flutter dùng typedef khắp nơi: `VoidCallback` là `void Function()`, `ValueChanged<T>` là `void Function(T value)`, `FormFieldValidator<T>` là `String? Function(T? value)`. Cần một kiểu thật sự mới (không gán lẫn được) thì dùng class hoặc extension type ở [1.2.5 Classes, Mixins and Sealed Types](classes_mixins_sealed.md).
+`typedef` **không tạo kiểu mới**: `ShareFunction` và `Future<void> Function(String)` là cùng một kiểu, gán qua lại tự do. Tên tham số trong typedef (`text`, `value`) chỉ để làm tài liệu. `BookingShareUseCase` của `compass_app` nhận một `ShareFunction`: app thật truyền tear-off `Share.share` của package `share_plus`, test truyền một hàm giả ghi lại đoạn text, nhờ vậy test được logic chia sẻ mà không mở share sheet (`Future` học ở [1.3.1](../async/futures_async_await.md)). Flutter dùng typedef khắp nơi: `VoidCallback` là `void Function()`, `ValueChanged<T>` là `void Function(T value)`, `FormFieldValidator<T>` là `String? Function(T? value)`. Cần một kiểu thật sự mới (không gán lẫn được) thì dùng class hoặc extension type ở [1.2.5 Classes, Mixins and Sealed Types](classes_mixins_sealed.md).
 
 ### Closure: hàm mang theo phạm vi nơi nó được tạo
 
@@ -231,62 +239,62 @@ Dart dùng **lexical scope**: một hàm nhìn thấy biến dựa vào **nơi h
 
 **Closure** là một function object cùng với các biến của phạm vi bao ngoài mà nó dùng tới. Điểm mấu chốt: closure **capture chính biến**, không chụp lại giá trị tại lúc tạo. Biến đó sống tiếp sau khi hàm bao ngoài đã return, và mọi thay đổi qua closure đều thấy được ở lần gọi sau.
 
-#### Ví dụ: bộ sinh mã đơn hàng theo từng cửa hàng
+#### Ví dụ: bộ sinh tên file ảnh theo từng chế độ chụp
 
-**Bài toán:** mỗi cửa hàng cần mã đơn tăng dần riêng (`HCM-0001`, `HCM-0002`, `HN-0001`). Bộ đếm không được lộ ra ngoài để code khác sửa nhầm.
+**Bài toán:** app camera đặt tên file tăng dần riêng cho từng chế độ (`IMG-0001.jpg`, `IMG-0002.jpg` khi chụp ảnh, `SCAN-0001.jpg` khi quét tài liệu). Bộ đếm không được lộ ra ngoài để code khác sửa nhầm.
 
 **Luồng chạy:**
 
-1. Gọi `orderCodeGenerator('HCM')`: tạo biến local `sequence = 0` của riêng lần gọi này.
-2. Hàm trả về một closure capture `storeCode` và `sequence`; hàm bao ngoài kết thúc nhưng hai biến vẫn sống vì closure còn giữ.
-3. Mỗi lần gọi closure, nó tăng **đúng biến `sequence` đã capture** và trả về mã mới.
-4. Closure của HN tăng biến `sequence` riêng, tạo ra ở lần gọi `orderCodeGenerator('HN')`, nên hai cửa hàng đếm độc lập.
+1. Gọi `fileNameGenerator('IMG')`: tạo biến local `sequence = 0` của riêng lần gọi này.
+2. Hàm trả về một closure capture `prefix` và `sequence`; hàm bao ngoài kết thúc nhưng hai biến vẫn sống vì closure còn giữ.
+3. Mỗi lần gọi closure, nó tăng **đúng biến `sequence` đã capture** và trả về tên file mới.
+4. Closure của SCAN tăng biến `sequence` riêng, tạo ra ở lần gọi `fileNameGenerator('SCAN')`, nên hai chế độ đếm độc lập.
 
 ```mermaid
 sequenceDiagram
     participant M as main
-    participant G as orderCodeGenerator
-    participant C1 as closure HCM
-    participant C2 as closure HN
-    M->>G: (1) orderCodeGenerator('HCM')
+    participant G as fileNameGenerator
+    participant C1 as closure IMG
+    participant C2 as closure SCAN
+    M->>G: (1) fileNameGenerator('IMG')
     G-->>M: (2) closure C1 giữ sequence = 0
-    M->>G: (1) orderCodeGenerator('HN')
+    M->>G: (1) fileNameGenerator('SCAN')
     G-->>M: (2) closure C2 giữ một sequence khác
     M->>C1: (3) gọi lần 1
-    C1-->>M: HCM-0001
+    C1-->>M: IMG-0001.jpg
     M->>C1: (3) gọi lần 2
-    C1-->>M: HCM-0002
+    C1-->>M: IMG-0002.jpg
     M->>C2: (4) gọi lần 1
-    C2-->>M: HN-0001
+    C2-->>M: SCAN-0001.jpg
 ```
 
 ```dart
-// order_code.dart
-String Function() orderCodeGenerator(String storeCode) {
+// file_name.dart
+String Function() fileNameGenerator(String prefix) {
   var sequence = 0;                                   // (1) biến local của riêng lần gọi này
-  return () {                                         // (2) closure capture storeCode và sequence
+  return () {                                         // (2) closure capture prefix và sequence
     sequence++;                                       // (3) sửa đúng biến đã capture, không phải bản sao
-    return '$storeCode-${sequence.toString().padLeft(4, '0')}';
+    return '$prefix-${sequence.toString().padLeft(4, '0')}.jpg';
   };
 }
 
 void main() {
-  final nextHcm = orderCodeGenerator('HCM');          // (1)(2) một biến sequence cho HCM
-  final nextHn = orderCodeGenerator('HN');            // (1)(2) một biến sequence khác cho HN
-  print(nextHcm());                                   // (3)
-  print(nextHcm());
-  print(nextHn());                                    // (4) HN đếm độc lập với HCM
-  print(nextHcm());
+  final nextPhoto = fileNameGenerator('IMG');         // (1)(2) một biến sequence cho ảnh chụp
+  final nextScan = fileNameGenerator('SCAN');         // (1)(2) một biến sequence khác cho ảnh quét
+  print(nextPhoto());                                 // (3)
+  print(nextPhoto());
+  print(nextScan());                                  // (4) SCAN đếm độc lập với IMG
+  print(nextPhoto());
 }
 ```
 
 **Kết quả:**
 
 ```text
-HCM-0001
-HCM-0002
-HN-0001
-HCM-0003
+IMG-0001.jpg
+IMG-0002.jpg
+SCAN-0001.jpg
+IMG-0003.jpg
 ```
 
 #### Closure trong vòng lặp
@@ -335,92 +343,97 @@ Muốn closure giữ giá trị tại thời điểm tạo thì chép vào một
 | Loại | Ví dụ | Ý nghĩa |
 |---|---|---|
 | Hàm top-level hoặc static | `print`, `int.parse` | Function object trỏ tới hàm đó |
-| Instance method | `buffer.write`, `_onPrice` | Function object **gắn với receiver** cụ thể (`buffer`, `this`) |
-| Constructor (từ Dart 2.15) | `Product.new`, `DateTime.fromMillisecondsSinceEpoch` | Function object tạo object mới |
+| Instance method | `buffer.write`, `_onResult` | Function object **gắn với receiver** cụ thể (`buffer`, `this`) |
+| Constructor (từ Dart 2.15) | `Book.new`, `DateTime.fromMillisecondsSinceEpoch` | Function object tạo object mới |
 
 So với lambda bọc lại (`(x) => print(x)`), tear-off ngắn hơn, và quan trọng hơn: **tear-off của cùng một method trên cùng một object thì bằng nhau** (`==`), còn mỗi lần viết lambda là một function object mới, không bằng lambda nào khác. Các API "đăng ký rồi huỷ" (`addListener`/`removeListener` của `ChangeNotifier` trong Flutter) tìm callback cần huỷ bằng `==`, nên khác biệt này quyết định listener có được gỡ hay không.
 
-#### Ví dụ: đăng ký và huỷ listener khi giá thay đổi
+#### Ví dụ: màn hình đăng nhập lắng nghe kết quả của command
 
-**Bài toán:** badge hiển thị giá đăng ký nhận giá mới từ một nguồn; khi badge bị huỷ (màn hình đóng) phải gỡ listener, nếu không nguồn giá vẫn giữ badge (rò bộ nhớ) và tiếp tục gọi vào nó.
+**Bài toán:** trong `compass_app`, màn hình đăng nhập đăng ký lắng nghe `login` (một `Command`, tức một `ChangeNotifier` bọc thao tác đăng nhập) để chuyển trang khi đăng nhập xong. Khi màn hình bị huỷ phải gỡ listener, nếu không command vẫn giữ màn hình đã đóng (rò bộ nhớ) và tiếp tục gọi vào nó.
 
 **Luồng chạy:**
 
-1. `attach()` đăng ký tear-off `_onPrice`, function object gắn với chính badge này.
-2. `publish()` duyệt danh sách listener và gọi từng cái.
-3. `detach()` tạo tear-off `_onPrice` lần nữa; nó `==` tear-off ở bước 1 nên `remove` tìm thấy và gỡ được.
-4. Lần `publish()` sau không còn listener nào. Bản dùng lambda thì bước 3 tạo một lambda mới, `remove` không tìm thấy, listener còn lại.
+1. `initState()` đăng ký tear-off `_onResult`, function object gắn với chính state này.
+2. `execute()` chạy xong thì duyệt danh sách listener và gọi từng cái.
+3. `dispose()` tạo tear-off `_onResult` lần nữa; nó `==` tear-off ở bước 1 nên `remove` tìm thấy và gỡ được.
+4. Lần `execute()` sau không còn listener nào. Bản dùng lambda thì bước 3 tạo một lambda mới, `remove` không tìm thấy, listener còn lại.
 
 ```mermaid
 sequenceDiagram
-    participant B as PriceBadge
-    participant T as PriceTicker
-    B->>T: (1) addListener(_onPrice)
-    T->>B: (2) publish gọi _onPrice(450000)
-    B->>T: (3) removeListener(_onPrice), tear-off mới nhưng bằng cái cũ
-    Note over T: remove tìm thấy, danh sách rỗng
-    T->>T: (4) publish(420000), không gọi ai
+    participant S as LoginScreenState
+    participant C as LoginCommand
+    S->>C: (1) addListener(_onResult)
+    C->>S: (2) execute xong, gọi _onResult()
+    S->>C: (3) removeListener(_onResult), tear-off mới nhưng bằng cái cũ
+    Note over C: remove tìm thấy, danh sách rỗng
+    C->>C: (4) execute lần nữa, không gọi ai
 ```
 
 ```dart
-// price_ticker.dart
-typedef PriceListener = void Function(int priceVnd);
+// login_listener.dart
+typedef VoidCallback = void Function();               // cùng định nghĩa với Flutter
 
-class PriceTicker {
-  final _listeners = <PriceListener>[];
-  void addListener(PriceListener listener) => _listeners.add(listener);
-  void removeListener(PriceListener listener) => _listeners.remove(listener); // remove so bằng ==
-  void publish(int priceVnd) {
-    for (final listener in _listeners) {
-      listener(priceVnd);
+class LoginCommand {                                  // thay cho Command1 (một ChangeNotifier) của compass_app
+  final _listeners = <VoidCallback>[];
+  bool completed = false;
+
+  void addListener(VoidCallback listener) => _listeners.add(listener);
+  void removeListener(VoidCallback listener) => _listeners.remove(listener); // remove so bằng ==
+  void execute() {
+    completed = true;
+    for (final listener in _listeners) {              // tương đương notifyListeners()
+      listener();
     }
   }
   int get listenerCount => _listeners.length;
 }
 
-class PriceBadge {
-  PriceBadge(this.ticker);
-  final PriceTicker ticker;
+class LoginScreenState {
+  LoginScreenState(this.login);
+  final LoginCommand login;
 
-  void attach() => ticker.addListener(_onPrice);      // (1) tear-off: giá trị hàm gắn với this
-  void detach() => ticker.removeListener(_onPrice);   // (3) tear-off mới, nhưng == tear-off ở (1)
-  void _onPrice(int priceVnd) => print('Badge hiển thị $priceVnd đ');
+  void initState() => login.addListener(_onResult);    // (1) tear-off: giá trị hàm gắn với this
+  void dispose() => login.removeListener(_onResult);   // (3) tear-off mới, nhưng == tear-off ở (1)
+  void _onResult() => print('Đăng nhập xong: completed = ${login.completed}');
 }
 
-class BuggyBadge {
-  BuggyBadge(this.ticker);
-  final PriceTicker ticker;
+class BuggyLoginScreenState {
+  BuggyLoginScreenState(this.login);
+  final LoginCommand login;
 
-  void attach() => ticker.addListener((price) => _onPrice(price));    // closure A
-  void detach() => ticker.removeListener((price) => _onPrice(price)); // closure B, khác A
-  void _onPrice(int priceVnd) => print('BuggyBadge hiển thị $priceVnd đ');
+  void initState() => login.addListener(() => _onResult());    // closure A
+  void dispose() => login.removeListener(() => _onResult());   // closure B, khác A
+  void _onResult() => print('BuggyLoginScreenState nhận kết quả');
 }
 
 void main() {
-  final ticker = PriceTicker();
-  final badge = PriceBadge(ticker);
-  badge.attach();                                     // (1)
-  ticker.publish(450000);                             // (2) ticker gọi listener
-  badge.detach();                                     // (3)
-  ticker.publish(420000);                             // (4) không còn ai nhận
-  print('Sau detach PriceBadge: ${ticker.listenerCount} listener');
+  final login = LoginCommand();
+  final screen = LoginScreenState(login);
+  screen.initState();                                 // (1)
+  login.execute();                                    // (2) command gọi listener
+  screen.dispose();                                   // (3)
+  login.execute();                                    // (4) không còn ai nhận
+  print('Sau dispose LoginScreenState: ${login.listenerCount} listener');
 
-  final buggy = BuggyBadge(ticker);
-  buggy.attach();
-  buggy.detach();
-  print('Sau detach BuggyBadge: ${ticker.listenerCount} listener'); // vẫn còn 1: rò listener
+  final buggy = BuggyLoginScreenState(login);
+  buggy.initState();
+  buggy.dispose();
+  print('Sau dispose BuggyLoginScreenState: ${login.listenerCount} listener'); // vẫn còn 1: rò listener
 }
 ```
 
-**Kết quả:**
+Chuyển thể từ `compass_app/app/lib/ui/auth/login/widgets/login_screen.dart` (gọi `widget.viewModel.login.addListener(_onResult)` trong `initState` và `removeListener(_onResult)` trong `dispose`) và `compass_app/app/lib/utils/command.dart`. Bản Dart thuần thay `ChangeNotifier` bằng một danh sách listener tự viết để chạy được bằng `dart run`.
+
+**Kết quả** (`dart run login_listener.dart`):
 
 ```text
-Badge hiển thị 450000 đ
-Sau detach PriceBadge: 0 listener
-Sau detach BuggyBadge: 1 listener
+Đăng nhập xong: completed = true
+Sau dispose LoginScreenState: 0 listener
+Sau dispose BuggyLoginScreenState: 1 listener
 ```
 
-Giá `420000` không được in: listener đã bị gỡ ở bước 3. Nếu thật sự cần lambda (ví dụ phải truyền thêm tham số), lưu lambda vào một field rồi dùng **cùng field đó** cho cả `add` và `remove`.
+Lần `execute()` thứ hai không in gì: listener đã bị gỡ ở bước 3. Nếu thật sự cần lambda (ví dụ phải truyền thêm tham số), lưu lambda vào một field rồi dùng **cùng field đó** cho cả `add` và `remove`.
 
 ### Toán tử: bức tranh chung và độ ưu tiên
 
@@ -459,10 +472,10 @@ void main() {
   print(-7 ~/ 2);          // -3
   print(-7 % 3);           // 2: % của Dart luôn không âm
   print((-7).remainder(3)); // -1: giống % của Kotlin/Java
-  var stock = 10;
-  stock -= 3;              // compound assignment
-  stock++;
-  print(stock);            // 8
+  var unread = 10;
+  unread -= 3;             // compound assignment
+  unread++;
+  print(unread);           // 8
 }
 ```
 
@@ -494,17 +507,17 @@ void main() {
 - Trước khi gọi method `==`, ngôn ngữ xử lý null: hai vế cùng null là `true`, một vế null là `false`; chỉ khi cả hai khác null mới gọi `a.==(b)`. Vì vậy method `==` không bao giờ nhận `null`.
 
 ```dart
-class CartItem {
-  const CartItem(this.productId);
-  final int productId;
+class Book {
+  const Book(this.id);
+  final int id;
 }
 void main() {
-  final a = CartItem(7);
-  final b = CartItem(7);
+  final a = Book(7);
+  final b = Book(7);
   print(a == b);                          // false: == mặc định của Object so identity
   print(identical(a, a));                 // true
-  print('tai nghe' == 'tai ' 'nghe');     // true: String override == theo nội dung
-  print(identical(const CartItem(7), const CartItem(7))); // true: hằng const được canonicalize
+  print('Flutter' == 'Flut' 'ter');       // true: String override == theo nội dung
+  print(identical(const Book(7), const Book(7))); // true: hằng const được canonicalize
 }
 ```
 
@@ -525,21 +538,21 @@ Class thường không có `equals` tự sinh như `data class` của Kotlin: mu
 - **Bitwise và shift** trên `int`: `&`, `|`, `^`, `~`, `<<`, `>>` (shift có dấu), `>>>` (shift không dấu, từ Dart 2.14). Kotlin dùng infix function `and`, `or`, `xor`, `shl`; Dart dùng ký hiệu như Java.
 - **Điều kiện**: `condition ? a : b` là biểu thức, dùng được trong interpolation, trong đối số, sau `=>`. Kotlin không cần toán tử này vì `if` của Kotlin là biểu thức; `if` của Dart là câu lệnh ([1.2.3](control_flow_patterns.md)).
 
-Bitwise ít gặp trong code app, chủ yếu khi đọc cờ từ API hoặc platform:
+Bitwise ít gặp trong code app, chủ yếu khi đọc cờ từ API hoặc platform, ví dụ bit quyền đọc/ghi/chạy kiểu Unix trong `FileStat.mode` của `dart:io`:
 
 ```dart
-// notification_settings.dart
-const orderUpdates = 1 << 0;   // 0b001
-const promotions = 1 << 1;     // 0b010
-const chatMessages = 1 << 2;   // 0b100
+// file_permissions.dart
+const execute = 1 << 0;   // 0b001
+const write = 1 << 1;     // 0b010
+const read = 1 << 2;      // 0b100
 
 void main() {
-  var enabled = orderUpdates | chatMessages;       // bật hai loại
-  print(enabled);                                  // 5
-  print(enabled & promotions != 0);                // false: & đứng trên !=, đọc là (enabled & promotions) != 0
-  enabled ^= promotions;                           // đảo trạng thái khuyến mãi
-  print((enabled & promotions) != 0);              // true
-  print(enabled.toRadixString(2));                 // 111
+  var mode = read | execute;                       // bật hai quyền: r-x
+  print(mode);                                     // 5
+  print(mode & write != 0);                        // false: & đứng trên !=, đọc là (mode & write) != 0
+  mode ^= write;                                   // đảo quyền ghi
+  print((mode & write) != 0);                      // true
+  print(mode.toRadixString(2));                    // 111
 }
 ```
 
@@ -552,38 +565,40 @@ true
 111
 ```
 
-Trong code mới, ưu tiên `Set` của enum thay cho bitmask; bitmask chỉ đáng dùng khi định dạng dữ liệu đã quy định sẵn. Dù độ ưu tiên đúng ý, vẫn nên viết ngoặc như dòng `(enabled & promotions) != 0`.
+Trong code mới, ưu tiên `Set` của enum thay cho bitmask; bitmask chỉ đáng dùng khi định dạng dữ liệu đã quy định sẵn. Dù độ ưu tiên đúng ý, vẫn nên viết ngoặc như dòng `(mode & write) != 0`.
 
 ### Cascade: .. và ?..
 
 Cascade `..` thực hiện **một chuỗi thao tác trên cùng một object** (gán field, gọi method) và cả biểu thức **trả về chính object đó**, bỏ qua giá trị trả về của từng thao tác. Gần với `apply { }` của Kotlin, nhưng là cú pháp chứ không phải hàm. `?..` là dạng null-aware: đặt ở thao tác đầu tiên, receiver null thì cả chuỗi bị bỏ qua.
 
+Ví dụ dưới dựng bản tóm tắt chuyến đi (điểm đến và các hoạt động), dữ liệu lấy từ `compass_app`:
+
 ```dart
-// receipt.dart
-class Receipt {
-  String? customerName;
-  final lines = <String>[];
-  void addLine(String line) => lines.add(line);
+// trip_summary.dart
+class TripSummary {
+  String? destination;
+  final activities = <String>[];
+  void addActivity(String name) => activities.add(name);
 }
 
-Receipt? findDraft(String customerName) => null;  // giả lập: không có hoá đơn nháp
+TripSummary? findDraft(String destinationRef) => null;  // giả lập: không có bản nháp
 
 void main() {
-  final receipt = Receipt()
-    ..customerName = 'Lan'          // gán field trên cùng object
-    ..addLine('Tai nghe x2')        // gọi method, bỏ qua giá trị trả về
-    ..addLine('Phí ship');
-  print('${receipt.customerName}: ${receipt.lines}');
+  final trip = TripSummary()
+    ..destination = 'Alaska'                   // gán field trên cùng object
+    ..addActivity('Dog Sledding Experience')   // gọi method, bỏ qua giá trị trả về
+    ..addActivity('Wildlife Viewing Cruise');
+  print('${trip.destination}: ${trip.activities}');
 
   final text = StringBuffer()
-    ..write('Tổng: ')
-    ..write(930000)
+    ..write('Trip to ')
+    ..write(trip.destination)
     ..toString();                   // kết quả toString() bị bỏ, cả biểu thức vẫn là StringBuffer
   print(text.runtimeType);
 
-  final draft = findDraft('Lan');   // kiểu Receipt?
-  draft?..addLine('Không chạy')     // ?.. : draft null thì bỏ qua cả chuỗi cascade
-    ..addLine('Cũng không chạy');
+  final draft = findDraft('alaska');   // kiểu TripSummary?
+  draft?..addActivity('Không chạy')    // ?.. : draft null thì bỏ qua cả chuỗi cascade
+    ..addActivity('Cũng không chạy');
   print(draft);
 }
 ```
@@ -591,7 +606,7 @@ void main() {
 **Kết quả:**
 
 ```text
-Lan: [Tai nghe x2, Phí ship]
+Alaska: [Dog Sledding Experience, Wildlife Viewing Cruise]
 StringBuffer
 null
 ```
@@ -602,54 +617,59 @@ null
 
 Class định nghĩa toán tử bằng method có tên `operator` + ký hiệu. Các toán tử định nghĩa được: `<`, `>`, `<=`, `>=`, `==`, `+`, `-`, `*`, `/`, `~/`, `%`, `|`, `^`, `&`, `<<`, `>>`, `>>>`, `~`, `[]`, `[]=` và unary minus (`operator -()`). Không định nghĩa được `!=`, `&&`, `||`, `??`, `+=`: chúng được suy ra hoặc do ngôn ngữ xử lý.
 
-Toán tử nhị phân được tra trên **operand bên trái**: `money * 2` gọi `Money.*`, còn `2 * money` gọi `int.*` và là lỗi compile vì `int.*` không nhận `Money`. Kotlin dùng `operator fun plus` với tên chữ; Dart dùng chính ký hiệu.
+Toán tử nhị phân được tra trên **operand bên trái**: `offset * 2` gọi `Offset.*`, còn `2 * offset` gọi `int.*` và là lỗi compile vì `int.*` không nhận `Offset`. Kotlin dùng `operator fun plus` với tên chữ; Dart dùng chính ký hiệu.
 
-#### Ví dụ: kiểu Money cho giỏ hàng
+#### Ví dụ: kiểu Offset cho vị trí khi kéo thả
 
-**Bài toán:** giỏ hàng cộng tiền, nhân theo số lượng, so sánh với hạn mức thanh toán. Dùng `int` trần thì dễ cộng nhầm tiền với số lượng; một kiểu `Money` có toán tử riêng giữ code đọc như công thức mà vẫn đúng kiểu.
+**Bài toán:** khi người dùng kéo một phần tử trên màn hình, vị trí mới là vị trí cũ cộng độ dịch chuyển (có thể nhân hệ số), và cần so với giới hạn của vùng chứa. Dùng hai biến `double` rời thì dễ cộng nhầm `dx` với `dy`; một kiểu `Offset` có toán tử riêng giữ code đọc như công thức vector mà vẫn đúng kiểu. Flutter có sẵn kiểu này (`Offset` trong `dart:ui`, với `+`, `-`, `*`, unary `-` và `<`); bản dưới viết lại rút gọn bằng Dart thuần để thấy toán tử được khai báo thế nào.
 
 ```dart
-// money.dart
-class Money {
-  const Money(this.vnd);
-  final int vnd;
+// offset.dart
+class Offset {
+  const Offset(this.dx, this.dy);
+  final double dx;
+  final double dy;
 
-  Money operator +(Money other) => Money(vnd + other.vnd);   // a + b gọi a.+(b)
-  Money operator *(int quantity) => Money(vnd * quantity);   // vế phải là int, không phải Money
-  Money operator -() => Money(-vnd);                         // unary minus: -a
-  bool operator <(Money other) => vnd < other.vnd;
+  Offset operator +(Offset other) => Offset(dx + other.dx, dy + other.dy); // a + b gọi a.+(b)
+  Offset operator *(double operand) => Offset(dx * operand, dy * operand); // vế phải là double, không phải Offset
+  Offset operator -() => Offset(-dx, -dy);                                 // unary minus: -a
+  bool operator <(Offset other) => dx < other.dx && dy < other.dy;
 
   @override
-  bool operator ==(Object other) => other is Money && other.vnd == vnd;
+  bool operator ==(Object other) => other is Offset && other.dx == dx && other.dy == dy;
   @override
-  int get hashCode => vnd.hashCode;                          // override == thì phải override hashCode
+  int get hashCode => Object.hash(dx, dy);    // override == thì phải override hashCode
   @override
-  String toString() => '$vnd đ';
+  String toString() => 'Offset($dx, $dy)';
 }
 
 void main() {
-  const headphone = Money(450000);
-  const shipping = Money(30000);
-  var total = headphone * 2 + shipping;    // * trước +, như số học thường
-  print(total);
-  total += -Money(50000);                  // += tự có từ +, unary - từ operator -()
-  print(total);
-  print(total < const Money(1000000));
-  print(Money(30000) == shipping);         // true: so theo giá trị
-  print(Money(30000) != shipping);         // false: != là !(a == b), không override riêng
-  // print(2 * headphone);                 // lỗi compile: int.* không nhận Money
+  const start = Offset(10, 20);
+  const dragDelta = Offset(5, -2);
+  var position = start + dragDelta * 2;    // * trước +, như số học thường
+  print(position);
+  position += -Offset(4, 4);               // += tự có từ +, unary - từ operator -()
+  print(position);
+  print(position < const Offset(100, 100));
+  print(Offset(5, -2) == dragDelta);       // true: so theo giá trị
+  print(Offset(5, -2) != dragDelta);       // false: != là !(a == b), không override riêng
+  // print(2 * dragDelta);                 // lỗi compile: int.* không nhận Offset
 }
 ```
 
-**Kết quả:**
+Chuyển thể từ class `Offset` của `dart:ui` (API docs: `Offset` class trên api.flutter.dev). `Offset` thật còn có `-`, `/`, `~/`, `%`, `&`, `<=`, `>`, `>=` và `toString` in một chữ số thập phân.
+
+**Kết quả** (`dart run offset.dart`):
 
 ```text
-930000 đ
-880000 đ
+Offset(20.0, 16.0)
+Offset(16.0, 12.0)
 true
 true
 false
 ```
+
+Literal `10`, `20` được đổi thành `double` vì tham số có kiểu `double` (context type, [1.2.1](variables_and_types.md)). `Object.hash` kết hợp hashCode của nhiều field; quy tắc đầy đủ ở [1.2.5](classes_mixins_sealed.md).
 
 - Toán tử giữ nguyên độ ưu tiên của ngôn ngữ: định nghĩa lại `*` không làm nó đứng sau `+`.
 - `operator ==` nhận `Object` (không phải `Object?`, vì null đã được xử lý trước) và phải đi kèm `hashCode` nhất quán (sai lầm 7; quy tắc đầy đủ ở [1.2.5](classes_mixins_sealed.md)).
@@ -659,7 +679,7 @@ false
 
 ### Ghép validator cho form từ các hàm nhỏ
 
-**Bài toán:** form đăng ký có nhiều ô, mỗi ô một bộ luật (bắt buộc, độ dài tối thiểu, phải có chữ số...). Viết một hàm kiểm tra riêng cho mỗi ô thì lặp code; cần các luật nhỏ có tham số, ghép lại được. Đây chính là hình dạng mà Flutter dùng: `TextFormField(validator: ...)` nhận một hàm trả về thông báo lỗi hoặc `null`.
+**Bài toán:** form đăng ký có nhiều ô, mỗi ô một bộ luật (bắt buộc, độ dài tối thiểu, phải có chữ số...). Viết một hàm kiểm tra riêng cho mỗi ô thì lặp code; cần các luật nhỏ có tham số, ghép lại được. Đây chính là hình dạng mà Flutter dùng: `TextFormField(validator: ...)` nhận một hàm trả về thông báo lỗi hoặc `null`. Sample `form_app` (`lib/src/validation.dart`) viết validator inline cho từng ô: ô rỗng thì trả `'Please enter an adjective.'`, không phải tính từ thì trả `'Not a valid adjective.'`, hợp lệ thì trả `null`, và ô danh từ lặp lại đúng khuôn đó; ví dụ dưới tách các luật thành hàm nhỏ để dùng lại giữa các ô.
 
 **Luồng chạy:**
 
@@ -740,17 +760,32 @@ TextFormField(
 `onPressed` của button có kiểu `VoidCallback?` (`void Function()?`). Truyền **tear-off** hoặc lambda; đừng gọi hàm.
 
 ```dart
-// checkout_button.dart (Flutter)
-ElevatedButton(
-  onPressed: isSubmitting ? null : submitOrder,   // null: button bị vô hiệu hoá
-  child: const Text('Đặt hàng'),
+// sign_in_button.dart (Flutter)
+FilledButton(
+  onPressed: viewModel.login.running ? null : _submit,   // null: button bị vô hiệu hoá
+  child: const Text('Đăng nhập'),
 )
 
-// Sai: submitOrder() chạy ngay mỗi lần build, onPressed nhận kết quả void của nó
-// onPressed: submitOrder(),
+// Sai: _submit() chạy ngay mỗi lần build, onPressed nhận kết quả void của nó
+// onPressed: _submit(),
 ```
 
-Hàm cần đối số thì bọc lambda: `onPressed: () => addToCart(product.id)`.
+Hàm cần đối số thì bọc lambda, như nút đăng nhập của `compass_app` (`lib/ui/auth/login/widgets/login_screen.dart`) gọi `login.execute` với record email, mật khẩu đọc từ hai ô nhập:
+
+```dart
+// login_screen.dart (Flutter), trích từ compass_app
+FilledButton(
+  onPressed: () {
+    widget.viewModel.login.execute((
+      _email.value.text,
+      _password.value.text,
+    ));
+  },
+  child: Text(AppLocalization.of(context).login),
+)
+```
+
+Lambda được tạo lại mỗi lần `build`, nhưng ở đây không sao: button chỉ gọi nó, không cần so sánh hay huỷ đăng ký như listener ở trên. `running` là getter của `Command` cho biết thao tác đang chạy.
 
 ### Cấu hình object nhiều thuộc tính bằng cascade
 
@@ -769,8 +804,8 @@ final ringPaint = Paint()
 
 | Lựa chọn | Nên dùng khi | Không nên dùng khi |
 |---|---|---|
-| Positional | Một hai đối số, ý nghĩa hiển nhiên từ tên hàm (`subtotal(price, quantity)`) | Cờ `bool`, nhiều đối số cùng kiểu, đối số tuỳ chọn |
-| Named + `required` | Đối số bắt buộc nhưng cần đọc được ở chỗ gọi (`page: 2`) | Hàm một tham số rõ nghĩa |
+| Positional | Một hai đối số, ý nghĩa hiển nhiên từ tên hàm (`tripNights(startDate, endDate)`) | Cờ `bool`, nhiều đối số cùng kiểu, đối số tuỳ chọn |
+| Named + `required` | Đối số bắt buộc nhưng cần đọc được ở chỗ gọi (`query: 'forest'`) | Hàm một tham số rõ nghĩa |
 | Named có default | Đối số có giá trị chuẩn mà đa số caller dùng | Default phải tính lúc runtime: dùng nullable rồi `??` trong thân hàm |
 | Optional positional `[...]` | Đối số phụ rất ngắn, rõ nghĩa | Từ hai đối số tuỳ chọn trở lên: dùng named |
 | Arrow `=>` | Thân hàm là một biểu thức | Cần nhiều câu lệnh, hoặc biểu thức dài khó đọc |
@@ -791,9 +826,9 @@ sendOtp();   // compile được, phoneNumber là null, lỗi chỉ lộ khi ch�
 
 Named của Dart mặc định là tuỳ chọn. Đối số mà hàm không thể chạy thiếu thì khai báo `required String phoneNumber`.
 
-**2. Gọi hàm thay vì truyền hàm.** `onPressed: submitOrder()` chạy hàm ngay lúc build. Hàm trả về `void` thì analyzer báo `use_of_void_result`, nhưng hàm trả về một function hoặc tham số kiểu `dynamic` thì lỗi lọt qua. Viết `onPressed: submitOrder`.
+**2. Gọi hàm thay vì truyền hàm.** `onPressed: signIn()` chạy hàm ngay lúc build. Hàm trả về `void` thì analyzer báo `use_of_void_result`, nhưng hàm trả về một function hoặc tham số kiểu `dynamic` thì lỗi lọt qua. Viết `onPressed: signIn`.
 
-**3. Huỷ listener bằng một lambda mới.** Hai lambda không bằng nhau nên `remove` không tìm thấy (xem `BuggyBadge` ở trên). Dùng tear-off cho cả hai lần, hoặc lưu lambda vào field.
+**3. Huỷ listener bằng một lambda mới.** Hai lambda không bằng nhau nên `remove` không tìm thấy (xem `BuggyLoginScreenState` ở trên). Dùng tear-off cho cả hai lần, hoặc lưu lambda vào field.
 
 **4. Tear-off instance method từ tên class.** `names.map(String.toUpperCase)` là lỗi compile (`Instance member 'toUpperCase' can't be accessed using static access`). Instance method chỉ tear-off được từ một object (`buffer.write`); với từng phần tử thì viết `names.map((name) => name.toUpperCase())`.
 
@@ -808,9 +843,9 @@ Chia lấy số trang dùng `~/` (hoặc `(totalItems / pageSize).ceil()`); khi 
 
 **6. Tưởng cascade trả về kết quả của thao tác cuối.** `final s = StringBuffer()..write('a')..toString();` cho `s` là `StringBuffer`: cascade luôn trả về receiver.
 
-**7. Override `==` mà không override `hashCode`.** Hai `Money(30000)` bằng nhau theo `==` nhưng khác `hashCode`, nên `Set<Money>` giữ cả hai và `Map` không tìm thấy key. Luôn override cả hai.
+**7. Override `==` mà không override `hashCode`.** Hai `Offset(5, -2)` bằng nhau theo `==` nhưng khác `hashCode`, nên `Set<Offset>` giữ cả hai và `Map` không tìm thấy key. Luôn override cả hai, như `BookstoreAuth` trong sample `navigation_and_routing` (`lib/src/auth.dart`) override `operator ==` và `hashCode` cùng nhau.
 
-**8. Đọc sai độ ưu tiên của `??`.** `subtotal ?? 0 + shippingFee` là `subtotal ?? (0 + shippingFee)`: khi `subtotal` khác null thì phí ship bị bỏ mất. Viết `(subtotal ?? 0) + shippingFee`.
+**8. Đọc sai độ ưu tiên của `??`.** `unreadCount ?? 0 + newMessages` là `unreadCount ?? (0 + newMessages)`: khi `unreadCount` khác null thì số tin mới bị bỏ mất. Viết `(unreadCount ?? 0) + newMessages`.
 
 ## Lịch sử phát triển
 
@@ -820,7 +855,7 @@ Chia lấy số trang dùng `~/` (hoặc `(totalItems / pageSize).ceil()`); khi 
 | Dart 2.12 (03/2021) | Từ khoá `required` thay annotation `@required`; cascade null-aware `?..` | Null safety cần phân biệt "named bắt buộc" với "named nullable"; `@required` chỉ là cảnh báo của analyzer |
 | Dart 2.13 | `typedef` dùng được cho mọi kiểu, không chỉ function type | Đặt tên cho kiểu generic và (sau này) record |
 | Dart 2.14 | Toán tử `>>>` | Shift không dấu vốn có trong Java và JavaScript; trước đó Dart phải tự mô phỏng bằng mask |
-| Dart 2.15 (12/2021) | Constructor tear-off (`Product.new`) | Truyền constructor như hàm mà không bọc lambda |
+| Dart 2.15 (12/2021) | Constructor tear-off (`Book.new`) | Truyền constructor như hàm mà không bọc lambda |
 | Dart 2.17 (05/2022) | Đối số named đặt được ở bất kỳ vị trí nào | Đặt được đối số named lên trước để đối số positional dài (thường là callback) nằm cuối lời gọi |
 | Dart 3.0 (05/2023) | Bỏ cú pháp `:` cho default của named parameter, chỉ còn `=` | Thống nhất một cách viết |
 | Dart 3.7 | Wildcard `_`: nhiều tham số tên `_` trong cùng hàm | Callback có nhiều tham số không dùng tới không phải đặt `_`, `__` |
@@ -841,7 +876,7 @@ Chia lấy số trang dùng `~/` (hoặc `(totalItems / pageSize).ceil()`); khi 
 - Vì sao named parameter của Dart mặc định là tuỳ chọn, và điều đó ảnh hưởng thế nào tới thiết kế API?
 - Một closure tạo trong hàm đã return vẫn đọc và sửa được biến local của hàm đó; biến ấy sống ở đâu?
 - Vì sao `removeListener(_onChanged)` gỡ được listener còn `removeListener(() => _onChanged())` thì không?
-- Vì sao `2 * money` lỗi còn `money * 2` thì không?
+- Vì sao `2 * offset` lỗi còn `offset * 2` thì không?
 - Cascade khác gì một chuỗi method trả về `this` (builder pattern), và khi nào sự khác biệt đó gây bug?
 
 ## Tham khảo
@@ -856,3 +891,9 @@ Chia lấy số trang dùng `~/` (hoặc `(totalItems / pageSize).ceil()`); khi 
 - [num operator %](https://api.dart.dev/dart-core/num/operator_modulo.html), api.dart.dev
 - [FormFieldValidator](https://api.flutter.dev/flutter/widgets/FormFieldValidator.html), api.flutter.dev
 - [ChangeNotifier.removeListener](https://api.flutter.dev/flutter/foundation/ChangeNotifier/removeListener.html), api.flutter.dev
+- [Offset class](https://api.flutter.dev/flutter/dart-ui/Offset-class.html), api.flutter.dev: nguồn của ví dụ operator overloading
+- [desktop_photo_search/material/lib/src/unsplash/unsplash.dart](https://github.com/flutter/samples/blob/main/desktop_photo_search/material/lib/src/unsplash/unsplash.dart), flutter/samples: chữ ký `searchPhotos` với tham số named
+- [compass_app/app/lib/ui/auth/login/widgets/login_screen.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/auth/login/widgets/login_screen.dart) và [compass_app/app/lib/utils/command.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/utils/command.dart), flutter/samples: tear-off `_onResult` khi đăng ký và huỷ listener, callback `onPressed`
+- [compass_app/app/lib/domain/use_cases/booking/booking_share_use_case.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/domain/use_cases/booking/booking_share_use_case.dart), flutter/samples: `typedef ShareFunction`
+- [form_app/lib/src/validation.dart](https://github.com/flutter/samples/blob/main/form_app/lib/src/validation.dart), flutter/samples: validator của `TextFormField`
+- [navigation_and_routing/lib/src/auth.dart](https://github.com/flutter/samples/blob/main/navigation_and_routing/lib/src/auth.dart), flutter/samples: override `==` cùng `hashCode`

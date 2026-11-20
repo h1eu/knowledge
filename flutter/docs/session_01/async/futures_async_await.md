@@ -5,7 +5,7 @@ summary: Future<T> là đối tượng đại diện cho một giá trị kiểu
 status: published
 difficulty: intermediate
 depth: deep-dive
-estimated_reading_time: 26 phút
+estimated_reading_time: 27 phút
 tags: [flutter, dart, session-01, async, future, event-loop]
 prerequisites: [flutter.dart.functions_operators, flutter.dart.control_flow_patterns]
 related: [flutter.async.streams, flutter.async.isolates, flutter.dart.dart_for_kotlin_devs]
@@ -449,45 +449,45 @@ Vì Future bắt đầu ngay khi tạo, "song song" trong Dart nghĩa là **kh�
 
 Record xem ở [1.2.1 Variables and Types](../dart/variables_and_types.md), destructuring `final (a, b) = ...` ở [1.2.3 Control Flow and Patterns](../dart/control_flow_patterns.md). `Iterable<Future<T>>` cũng có getter `.wait`, hành xử như record `.wait`.
 
-#### Ví dụ: màn hình Dashboard tải ba API độc lập
+#### Ví dụ: màn hình Home của compass_app tải ba API độc lập
 
-**Bài toán:** Dashboard cần tên người dùng, số tin chưa đọc và danh sách banner. Ba API không phụ thuộc nhau, mỗi API mất khoảng 1 giây.
+**Bài toán:** khi mở app du lịch `compass_app`, màn hình Home cần tên người dùng (lời chào) và danh sách chuyến đã đặt. Giả sử Home tải luôn danh sách châu lục để form tìm kiếm mở ra là có ngay. Ba request `GET /user`, `GET /booking`, `GET /continent` của `ApiClient` không phụ thuộc nhau, mỗi request mất khoảng 1 giây.
 
 **Luồng chạy:**
 
 1. Tạo cả ba Future trong một record: cả ba request bắt đầu gần như cùng lúc.
 2. `.wait` chờ cả ba hoàn thành.
-3. Destructuring record ra ba biến có đúng kiểu `String`, `int`, `List<String>`.
+3. Destructuring record ra ba biến có đúng kiểu `String`, `List<String>`, `List<String>`.
 
 ```mermaid
 sequenceDiagram
-    participant D as Dashboard
-    participant U as fetchUserName
-    participant N as fetchUnreadCount
-    participant B as fetchBanners
-    D->>U: (1) tạo Future
-    D->>N: (1) tạo Future
-    D->>B: (1) tạo Future
-    Note over D: (2) .wait - một lần chờ chung khoảng 1s
-    U-->>D: Lan
-    N-->>D: 3
-    B-->>D: Sale 11.11
-    Note over D: (3) destructuring record ra ba biến
+    participant H as Màn hình Home
+    participant U as getUser
+    participant B as getBookings
+    participant C as getContinents
+    H->>U: (1) tạo Future
+    H->>B: (1) tạo Future
+    H->>C: (1) tạo Future
+    Note over H: (2) .wait - một lần chờ chung khoảng 1s
+    U-->>H: Sofie
+    B-->>H: Alaska, North America
+    C-->>H: Europe, Asia, Africa
+    Note over H: (3) destructuring record ra ba biến
 ```
 
 **Code:**
 
 ```dart
-// dashboard.dart
+// home_load.dart
 import 'dart:async';
 
-// Giả lập ba API độc lập của màn hình Dashboard, mỗi API mất ~1 giây.
-Future<String> fetchUserName() =>
-    Future.delayed(const Duration(seconds: 1), () => 'Lan');
-Future<int> fetchUnreadCount() =>
-    Future.delayed(const Duration(seconds: 1), () => 3);
-Future<List<String>> fetchBanners() =>
-    Future.delayed(const Duration(seconds: 1), () => ['Sale 11.11']);
+// Rút gọn ApiClient của compass_app: trả thẳng giá trị thay vì Result, mỗi request ~1 giây.
+Future<String> getUser() =>
+    Future.delayed(const Duration(seconds: 1), () => 'Sofie');
+Future<List<String>> getBookings() =>
+    Future.delayed(const Duration(seconds: 1), () => ['Alaska, North America']);
+Future<List<String>> getContinents() =>
+    Future.delayed(const Duration(seconds: 1), () => ['Europe', 'Asia', 'Africa']);
 
 String seconds(Stopwatch sw) =>
     '${(sw.elapsedMilliseconds / 1000).toStringAsFixed(1)}s';
@@ -495,71 +495,73 @@ String seconds(Stopwatch sw) =>
 Future<void> main() async {
   // Cách 1: await tuần tự
   final sw1 = Stopwatch()..start();
-  final name1 = await fetchUserName();
-  final unread1 = await fetchUnreadCount();
-  final banners1 = await fetchBanners();
-  print('Tuần tự: $name1, $unread1, $banners1 sau ${seconds(sw1)}');
+  final user1 = await getUser();
+  final bookings1 = await getBookings();
+  final continents1 = await getContinents();
+  print('Tuần tự: $user1, $bookings1, $continents1 sau ${seconds(sw1)}');
 
   // Cách 2: khởi động cả ba rồi chờ chung bằng record .wait (Dart 3)
   final sw2 = Stopwatch()..start();
-  final (name2, unread2, banners2) = await (
-    fetchUserName(), // (1) cả ba Future được tạo -> cả ba bắt đầu ngay
-    fetchUnreadCount(),
-    fetchBanners(),
+  final (user2, bookings2, continents2) = await (
+    getUser(), // (1) cả ba Future được tạo -> cả ba bắt đầu ngay
+    getBookings(),
+    getContinents(),
   ).wait; // (2) chờ cả ba
-  print('Song song: $name2, $unread2, $banners2 sau ${seconds(sw2)}'); // (3)
+  print('Song song: $user2, $bookings2, $continents2 sau ${seconds(sw2)}'); // (3)
 }
 ```
 
 **Kết quả:**
 
 ```text
-Tuần tự: Lan, 3, [Sale 11.11] sau 3.0s
-Song song: Lan, 3, [Sale 11.11] sau 1.0s
+Tuần tự: Sofie, [Alaska, North America], [Europe, Asia, Africa] sau 3.0s
+Song song: Sofie, [Alaska, North America], [Europe, Asia, Africa] sau 1.0s
 ```
 
-#### Ví dụ: Dashboard khi một phần bị lỗi
+Chuyển thể từ `compass_app/app/lib/data/services/api/api_client.dart` và `compass_app/app/lib/ui/home/view_models/home_viewmodel.dart`. Trong sample, mỗi hàm của `ApiClient` trả `Future<Result<T>>` (lỗi được gói vào `Result` thay vì ném ra); ví dụ ở đây trả thẳng giá trị để thấy rõ cơ chế chờ. `HomeViewModel._load` của sample chỉ tải hai thứ, `await` lần lượt `getBookingsList()` rồi `getUser()`; vì hai việc độc lập, chúng cũng có thể khởi động cùng lúc như cách 2. Danh sách châu lục trong sample do `SearchFormViewModel` (`compass_app/app/lib/ui/search_form/view_models/search_form_viewmodel.dart`) tải riêng khi mở form tìm kiếm; ví dụ gộp vào Home để có ba Future khác kiểu.
 
-**Bài toán:** API số tin chưa đọc và API banner cùng lỗi 503. Màn hình vẫn nên hiện tên người dùng, ẩn phần lỗi, thay vì báo lỗi cả trang.
+#### Ví dụ: màn hình Home khi một phần bị lỗi
+
+**Bài toán:** `GET /booking` và `GET /continent` cùng lỗi 503. Màn hình vẫn nên hiện lời chào, ẩn phần lỗi, thay vì báo lỗi cả trang.
 
 **Luồng chạy:**
 
-1. `Future.wait` mặc định đợi cả ba xong (khoảng 300 ms, theo Future chậm nhất) rồi chỉ báo lỗi **đầu tiên**; giá trị `'Lan'` mất. Với `eagerError: true`, lỗi đến sau khoảng 100 ms.
+1. `Future.wait` mặc định đợi cả ba xong (khoảng 300 ms, theo Future chậm nhất) rồi chỉ báo lỗi **đầu tiên**; giá trị `'Sofie'` mất. Với `eagerError: true`, lỗi đến sau khoảng 100 ms.
 2. Record `.wait` ném `ParallelWaitError`.
 3. `e.values` chứa giá trị của Future thành công, `null` ở vị trí bị lỗi.
 4. `e.errors` chứa `AsyncError` ở vị trí bị lỗi, `null` ở vị trí thành công.
 
 ```mermaid
 sequenceDiagram
-    participant D as Dashboard
+    participant H as Màn hình Home
     participant W as Future.wait
     participant RW as record .wait
-    D->>W: (1) chờ ba Future
-    W-->>D: (1) chỉ lỗi đầu tiên 503 inbox, mất giá trị Lan
-    D->>RW: chờ lại ba Future
-    RW-->>D: (2) ném ParallelWaitError
-    Note over D: (3) e.values - Lan, null, null
-    Note over D: (4) e.errors - null, lỗi inbox, lỗi banner
+    H->>W: (1) chờ ba Future
+    W-->>H: (1) chỉ lỗi đầu tiên 503 booking, mất giá trị Sofie
+    H->>RW: chờ lại ba Future
+    RW-->>H: (2) ném ParallelWaitError
+    Note over H: (3) e.values - Sofie, null, null
+    Note over H: (4) e.errors - null, lỗi booking, lỗi continent
 ```
 
 **Code:**
 
 ```dart
-// dashboard_partial.dart
+// home_partial.dart
 import 'dart:async';
 
-Future<String> fetchUserName() =>
-    Future.delayed(const Duration(milliseconds: 300), () => 'Lan');
-Future<int> fetchUnreadCount() =>
-    Future.delayed(const Duration(milliseconds: 100), () => throw StateError('503 inbox'));
-Future<List<String>> fetchBanners() =>
-    Future.delayed(const Duration(milliseconds: 200), () => throw StateError('503 banner'));
+Future<String> getUser() =>
+    Future.delayed(const Duration(milliseconds: 300), () => 'Sofie');
+Future<List<String>> getBookings() =>
+    Future.delayed(const Duration(milliseconds: 100), () => throw StateError('503 /booking'));
+Future<List<String>> getContinents() =>
+    Future.delayed(const Duration(milliseconds: 200), () => throw StateError('503 /continent'));
 
 Future<void> main() async {
   final sw = Stopwatch()..start();
   // (1) Future.wait: mặc định chờ tất cả xong rồi báo lỗi ĐẦU TIÊN, các lỗi khác bị bỏ.
   try {
-    await Future.wait<Object>([fetchUserName(), fetchUnreadCount(), fetchBanners()]);
+    await Future.wait<Object>([getUser(), getBookings(), getContinents()]);
   } catch (e) {
     print('Future.wait: $e sau ${sw.elapsedMilliseconds ~/ 100 * 100}ms');
   }
@@ -567,7 +569,7 @@ Future<void> main() async {
   sw.reset();
   try {
     await Future.wait<Object>(
-      [fetchUserName(), fetchUnreadCount(), fetchBanners()],
+      [getUser(), getBookings(), getContinents()],
       eagerError: true,
     );
   } catch (e) {
@@ -576,16 +578,16 @@ Future<void> main() async {
 
   // Record .wait: lấy được phần thành công qua ParallelWaitError.
   try {
-    final (name, unread, banners) =
-        await (fetchUserName(), fetchUnreadCount(), fetchBanners()).wait;
-    print('$name $unread $banners');
-  } on ParallelWaitError<(String?, int?, List<String>?),
+    final (user, bookings, continents) =
+        await (getUser(), getBookings(), getContinents()).wait;
+    print('$user $bookings $continents');
+  } on ParallelWaitError<(String?, List<String>?, List<String>?),
       (AsyncError?, AsyncError?, AsyncError?)> catch (e) { // (2)
-    final (name, unread, banners) = e.values; // (3) giá trị của Future thành công, null nếu lỗi
-    final (_, unreadError, bannerError) = e.errors; // (4) lỗi của từng Future, null nếu thành công
-    print('Tên: $name, chưa đọc: ${unread ?? '-'}, banner: ${banners ?? 'ẩn'}');
-    print('Lỗi inbox: ${unreadError?.error}');
-    print('Lỗi banner: ${bannerError?.error}');
+    final (user, bookings, continents) = e.values; // (3) giá trị của Future thành công, null nếu lỗi
+    final (_, bookingsError, continentsError) = e.errors; // (4) lỗi của từng Future, null nếu thành công
+    print('Chào: $user, booking: ${bookings ?? 'ẩn'}, châu lục: ${continents ?? '-'}');
+    print('Lỗi booking: ${bookingsError?.error}');
+    print('Lỗi châu lục: ${continentsError?.error}');
   }
   await Future.delayed(const Duration(milliseconds: 400));
 }
@@ -594,11 +596,11 @@ Future<void> main() async {
 **Kết quả:**
 
 ```text
-Future.wait: Bad state: 503 inbox sau 300ms
-eagerError: Bad state: 503 inbox sau 100ms
-Tên: Lan, chưa đọc: -, banner: ẩn
-Lỗi inbox: Bad state: 503 inbox
-Lỗi banner: Bad state: 503 banner
+Future.wait: Bad state: 503 /booking sau 300ms
+eagerError: Bad state: 503 /booking sau 100ms
+Chào: Sofie, booking: ẩn, châu lục: -
+Lỗi booking: Bad state: 503 /booking
+Lỗi châu lục: Bad state: 503 /continent
 ```
 
 Kiểu trong `on ParallelWaitError<...>` phải khớp đúng hình dạng record: values là các kiểu gốc thêm `?`, errors là `AsyncError?`.
@@ -609,55 +611,60 @@ Kiểu trong `on ParallelWaitError<...>` phải khớp đúng hình dạng recor
 
 `Future.delayed(duration, [computation])` tạo một Future hoàn thành sau `duration`, dùng timer nên nằm trong event queue. `await Future.delayed(...)` là cách "ngủ" mà không chặn event loop, tương đương `delay()` của Kotlin coroutine.
 
-#### Ví dụ: tỷ giá chậm, dùng giá trị trong cache
+#### Ví dụ: server chậm, dùng danh sách điểm đến trong assets
 
-**Bài toán:** API tỷ giá đôi khi mất 2 giây. Màn hình thanh toán chỉ chờ tối đa 1 giây, quá thì báo hết thời gian hoặc dùng tỷ giá cache.
+**Bài toán:** `GET /destination` đôi khi mất 2 giây. Màn hình kết quả tìm kiếm chỉ chờ tối đa 1 giây, quá thì báo hết thời gian, hoặc dùng danh sách điểm đến đóng gói sẵn trong `assets/destinations.json`.
 
 **Luồng chạy:**
 
 1. `timeout` không có `onTimeout`: sau 1 giây ném `TimeoutException`, `catch` xử lý.
-2. `timeout` có `onTimeout`: sau 1 giây dùng giá trị dự phòng.
+2. `timeout` có `onTimeout`: sau 1 giây dùng dữ liệu dự phòng trong assets.
 3. Ở cả hai lần, Future gốc vẫn chạy tiếp và in dòng "server vẫn trả lời" sau 2 giây.
 
 ```mermaid
 sequenceDiagram
-    participant C as Màn hình thanh toán
+    participant R as DestinationRepository
     participant T as Future của timeout
-    participant API as fetchExchangeRate
-    C->>T: await fetchExchangeRate().timeout 1s
+    participant API as fetchDestinations
+    R->>T: await fetchDestinations().timeout 1s
     T->>API: Future gốc bắt đầu chạy
-    T-->>C: (1) sau 1s - TimeoutException, hoặc (2) giá trị từ onTimeout
+    T-->>R: (1) sau 1s - TimeoutException, hoặc (2) danh sách từ onTimeout
     Note over API: (3) vẫn chạy tiếp, trả lời sau 2s, kết quả bị bỏ qua
 ```
 
 **Code:**
 
 ```dart
-// exchange_rate_timeout.dart
+// destinations_timeout.dart
 import 'dart:async';
 
-// Giả lập API tỷ giá chậm: mất 2 giây mới trả lời.
-Future<double> fetchExchangeRate() async {
+// Giả lập ApiClient.getDestinations() trên mạng chậm: mất 2 giây mới trả lời.
+Future<List<String>> fetchDestinations() async {
   await Future.delayed(const Duration(seconds: 2));
-  print('API tỷ giá: server vẫn trả lời sau 2s'); // (3) timeout không huỷ được việc này
-  return 25400;
+  print('ApiClient: server vẫn trả lời sau 2s'); // (3) timeout không huỷ được việc này
+  return ['Alaska', 'Amalfi Coast', 'Amazon Rainforest', 'The Andes Mountains'];
 }
+
+// Giả lập LocalDataService: danh sách đóng gói sẵn trong assets/destinations.json.
+List<String> destinationsFromAssets() =>
+    ['Alaska', 'Amalfi Coast', 'Amazon Rainforest'];
 
 Future<void> main() async {
   // (1) timeout không có onTimeout: ném TimeoutException
   try {
-    final rate = await fetchExchangeRate().timeout(const Duration(seconds: 1));
-    print('Tỷ giá: $rate');
+    final destinations =
+        await fetchDestinations().timeout(const Duration(seconds: 1));
+    print('Điểm đến: $destinations');
   } on TimeoutException catch (e) {
     print('Hết thời gian chờ: ${e.duration}');
   }
 
-  // (2) timeout có onTimeout: dùng giá trị dự phòng (vd tỷ giá trong cache)
-  final rate = await fetchExchangeRate().timeout(
+  // (2) timeout có onTimeout: dùng dữ liệu dự phòng trong assets
+  final destinations = await fetchDestinations().timeout(
     const Duration(seconds: 1),
-    onTimeout: () => 25000,
+    onTimeout: destinationsFromAssets,
   );
-  print('Tỷ giá hiển thị: $rate (từ cache)');
+  print('Hiển thị ${destinations.length} điểm đến (từ assets)');
 
   await Future.delayed(const Duration(seconds: 2));
 }
@@ -667,13 +674,15 @@ Future<void> main() async {
 
 ```text
 Hết thời gian chờ: 0:00:01.000000
-API tỷ giá: server vẫn trả lời sau 2s
-Tỷ giá hiển thị: 25000.0 (từ cache)
-API tỷ giá: server vẫn trả lời sau 2s
+ApiClient: server vẫn trả lời sau 2s
+Hiển thị 3 điểm đến (từ assets)
+ApiClient: server vẫn trả lời sau 2s
 ```
 
+Chuyển thể từ `compass_app`: sample có hai nguồn điểm đến, `DestinationRepositoryRemote` (gọi `ApiClient.getDestinations()`) và `DestinationRepositoryLocal` (đọc `assets/destinations.json` qua `LocalDataService`), chọn một trong hai theo cấu hình lúc khởi động. Ví dụ ghép chúng thành "remote trước, quá 1 giây thì dùng assets" để minh hoạ `onTimeout`; sample không làm đúng như vậy.
+
 > [!WARNING]
-> Với thao tác có side effect (ghi dữ liệu, thanh toán), timeout ở client **không** có nghĩa là thao tác không xảy ra. Server có thể vẫn xử lý xong. Đừng tự động gửi lại một thao tác không idempotent chỉ vì timeout.
+> Với thao tác có side effect (ghi dữ liệu, như `ApiClient.postBooking` tạo một booking mới), timeout ở client **không** có nghĩa là thao tác không xảy ra. Server có thể vẫn xử lý xong. Đừng tự động gửi lại một thao tác không idempotent chỉ vì timeout.
 
 Muốn dừng công việc bên dưới, API đó phải tự hỗ trợ huỷ (như `CancelToken` của Dio, 5.1.1 REST APIs with http and Dio (chưa có bài)); `CancelableOperation` của `package:async` chỉ giúp ngừng xử lý kết quả.
 
@@ -782,68 +791,79 @@ Có việc bạn thật sự không muốn chờ: gửi analytics, ghi cache n�
 
 Vì `unawaited` không bắt lỗi, mẫu an toàn là: **xử lý lỗi bên trong** việc chạy nền, rồi mới `unawaited` nó. `try`/`catch` bao quanh lời gọi `unawaited(...)` không bắt được gì, cùng lý do với mục 4.
 
-#### Ví dụ: gửi analytics khi bấm thanh toán
+#### Ví dụ: báo lượt tải ảnh cho Unsplash mà không chờ
 
-**Bài toán:** bấm "Thanh toán" thì mở màn hình thanh toán ngay, đồng thời gửi một event analytics. Server analytics lỗi không được làm phiền người dùng, nhưng cũng không được biến mất không dấu vết.
+**Bài toán:** app tìm ảnh `desktop_photo_search` tải ảnh từ Unsplash. Theo guideline của Unsplash, mỗi lần tải phải gọi thêm `download_location` của ảnh để Unsplash đếm lượt tải. Request đếm này không được làm chậm việc tải ảnh, và nếu nó lỗi thì người dùng không cần biết, nhưng lỗi cũng không được biến mất không dấu vết.
 
 **Luồng chạy:**
 
-1. `logEventSafely` bọc `logEvent` trong `try`/`catch`, nên Future của nó không bao giờ hoàn thành với lỗi.
-2. `unawaited(...)` khởi động việc gửi log mà không chờ.
-3. Màn hình thanh toán mở ngay; khoảng 100 ms sau, lỗi analytics được ghi nhận ở (1).
+1. `trackDownloadSafely` bọc `pingDownloadLocation` trong `try`/`catch`, nên Future của nó không bao giờ hoàn thành với lỗi.
+2. `unawaited(...)` khởi động request đếm lượt tải mà không chờ.
+3. `download` đi tiếp ngay, không đợi request đếm.
+4. Ảnh tải xong và được lưu; trước đó khoảng 100 ms, lỗi của request đếm đã được ghi log ở (1).
 
 ```mermaid
 sequenceDiagram
-    participant C as onCheckoutPressed
-    participant S as logEventSafely
-    participant A as logEvent
-    C->>S: (2) unawaited - khởi động, không chờ
-    S->>A: await logEvent
-    Note over C: (3) mở màn hình thanh toán ngay
-    A-->>S: 100 ms sau - lỗi analytics 500
-    Note over S: (1) catch bên trong ghi nhận lỗi
+    participant D as download
+    participant S as trackDownloadSafely
+    participant P as pingDownloadLocation
+    D->>S: (2) unawaited - khởi động, không chờ
+    S->>P: await pingDownloadLocation
+    Note over D: (3) đi tiếp ngay, chờ byte ảnh
+    P-->>S: 100 ms sau - lỗi 500
+    Note over S: (1) catch bên trong ghi log lỗi
+    Note over D: (4) 200 ms - ảnh tải xong, lưu file
 ```
 
 **Code:**
 
 ```dart
-// checkout_analytics.dart
+// photo_download_tracking.dart
 import 'dart:async';
 
-// AnalyticsService: gửi log, server analytics đôi khi lỗi.
-Future<void> logEvent(String name) async {
+// Giả lập http: tải byte ảnh mất 200ms; ping download_location bị lỗi 500.
+Future<List<int>> readBytes(String url) =>
+    Future.delayed(const Duration(milliseconds: 200), () => List.filled(2048, 0));
+
+Future<void> pingDownloadLocation(String url) async {
   await Future.delayed(const Duration(milliseconds: 100));
-  throw StateError('analytics 500 khi gửi $name');
+  throw StateError('500 khi gọi $url');
 }
 
 // (1) Bọc an toàn: tự bắt lỗi bên trong rồi mới bỏ qua Future
-Future<void> logEventSafely(String name) async {
+Future<void> trackDownloadSafely(String url) async {
   try {
-    await logEvent(name);
+    await pingDownloadLocation(url);
   } catch (e) {
-    print('Ghi nhận lỗi analytics, không làm phiền người dùng: $e');
+    print('Ghi log lỗi tracking, việc tải ảnh không bị ảnh hưởng: $e');
   }
 }
 
-Future<void> onCheckoutPressed() async {
-  unawaited(logEventSafely('checkout_tap')); // (2) không chờ, nhưng lỗi đã có chỗ xử lý
-  print('Mở màn hình thanh toán ngay'); // (3)
+// Rút gọn Unsplash.download() của desktop_photo_search.
+Future<List<int>> download(String photoId) async {
+  final futureBytes = readBytes('https://images.unsplash.com/$photoId');
+  unawaited(trackDownloadSafely( // (2) không chờ, nhưng lỗi đã có chỗ xử lý
+    'https://api.unsplash.com/photos/$photoId/download',
+  ));
+  print('Đang tải ảnh $photoId, không chờ tracking'); // (3)
+  return futureBytes;
 }
 
 Future<void> main() async {
-  await onCheckoutPressed();
-  await Future.delayed(const Duration(milliseconds: 300));
+  final bytes = await download('abc123');
+  print('Đã tải ${bytes.length} byte, lưu file'); // (4)
 }
 ```
 
 **Kết quả:**
 
 ```text
-Mở màn hình thanh toán ngay
-Ghi nhận lỗi analytics, không làm phiền người dùng: Bad state: analytics 500 khi gửi checkout_tap
+Đang tải ảnh abc123, không chờ tracking
+Ghi log lỗi tracking, việc tải ảnh không bị ảnh hưởng: Bad state: 500 khi gọi https://api.unsplash.com/photos/abc123/download
+Đã tải 2048 byte, lưu file
 ```
 
-Nếu viết thẳng `unawaited(logEvent('checkout_tap'))`, chương trình CLI in `Unhandled exception: Bad state: analytics 500 khi gửi checkout_tap` và dừng với exit code 255; trên Flutter, lỗi rơi vào `PlatformDispatcher.instance.onError`.
+Chuyển thể từ `desktop_photo_search/material/lib/src/unsplash/unsplash.dart` (`Unsplash.download`). Sample gọi thẳng `unawaited(http.get(...))` cho request đếm lượt tải. Nếu viết như vậy với `pingDownloadLocation` ở trên (`unawaited(pingDownloadLocation(...))`), chương trình CLI in `Unhandled exception: Bad state: 500 khi gọi ...` và dừng với exit code 255; trên Flutter, lỗi rơi vào `PlatformDispatcher.instance.onError`. Bản ở trên thêm lớp bắt lỗi theo mẫu an toàn.
 
 ### 9. Async không phải đa luồng
 
@@ -987,12 +1007,12 @@ Trên UI, Flutter có widget `FutureBuilder` vẽ lại theo ba trạng thái c�
 
 ### Ví dụ: thử lại request với backoff tăng dần
 
-**Bài toán:** tải danh sách sản phẩm trên mạng di động chập chờn. Mỗi lần thử có giới hạn 2 giây; lỗi thì chờ một khoảng tăng dần (200 ms, 400 ms, ...) rồi thử lại, tối đa 3 lần; hết lượt thì báo lỗi cho người dùng. Đây là request đọc (GET), gọi lại nhiều lần vẫn an toàn.
+**Bài toán:** tải danh sách điểm đến (`GET /destination` của `compass_app`) trên mạng di động chập chờn. Mỗi lần thử có giới hạn 2 giây; lỗi thì chờ một khoảng tăng dần (200 ms, 400 ms, ...) rồi thử lại, tối đa 3 lần; hết lượt thì báo lỗi cho người dùng. Đây là request đọc (GET), gọi lại nhiều lần vẫn an toàn.
 
 **Luồng chạy:**
 
 1. Mỗi lần thử: `await action().timeout(timeout)`.
-2. Lỗi là `Exception` (`TimeoutException`, lỗi mạng) thì xử lý; `Error` (lỗi lập trình) đi thẳng ra ngoài.
+2. Lỗi là `Exception` (`TimeoutException`, `SocketException` khi mất mạng) thì xử lý; `Error` (lỗi lập trình) đi thẳng ra ngoài.
 3. Lần cuối vẫn lỗi: `rethrow` cho caller.
 4. Chưa hết lượt: `await Future.delayed(delay)`, event loop rảnh trong lúc chờ.
 5. Nhân đôi `delay` cho lần sau.
@@ -1013,6 +1033,7 @@ flowchart TD
 ```dart
 // retry.dart
 import 'dart:async';
+import 'dart:io';
 
 // retry: thử lại một thao tác async với backoff tăng dần.
 Future<T> retry<T>(
@@ -1026,7 +1047,7 @@ Future<T> retry<T>(
     try {
       return await action().timeout(timeout); // (1) mỗi lần thử có giới hạn thời gian
     } on Exception catch (e) {
-      // (2) TimeoutException, lỗi mạng... đều là Exception
+      // (2) TimeoutException, SocketException... đều là Exception
       if (attempt == maxAttempts) rethrow; // (3) hết lượt: ném lỗi cho caller
       print('Lần $attempt lỗi ($e), thử lại sau ${delay.inMilliseconds}ms');
       await Future.delayed(delay); // (4) chờ mà không chặn event loop
@@ -1035,26 +1056,19 @@ Future<T> retry<T>(
   }
 }
 
-// Giả lập API danh sách sản phẩm (GET, gọi lại nhiều lần vẫn an toàn): hai lần đầu lỗi mạng.
+// Giả lập GET /destination của compass_app (gọi lại nhiều lần vẫn an toàn): hai lần đầu mất mạng.
 var _calls = 0;
-Future<List<String>> fetchProducts() async {
+Future<List<String>> getDestinations() async {
   _calls++;
   await Future.delayed(const Duration(milliseconds: 100));
-  if (_calls < 3) throw const SocketLikeException('mất kết nối');
-  return ['Áo thun', 'Quần jean', 'Giày chạy bộ'];
-}
-
-class SocketLikeException implements Exception {
-  final String message;
-  const SocketLikeException(this.message);
-  @override
-  String toString() => 'SocketLikeException: $message';
+  if (_calls < 3) throw const SocketException('mất kết nối');
+  return ['Alaska', 'Amalfi Coast', 'Amazon Rainforest'];
 }
 
 Future<void> main() async {
   try {
-    final products = await retry(fetchProducts); // (6)
-    print('Đã tải ${products.length} sản phẩm sau $_calls lần gọi');
+    final destinations = await retry(getDestinations); // (6)
+    print('Đã tải ${destinations.length} điểm đến sau $_calls lần gọi');
   } on Exception catch (e) {
     print('Báo lỗi cho người dùng: $e');
   }
@@ -1064,10 +1078,12 @@ Future<void> main() async {
 **Kết quả:**
 
 ```text
-Lần 1 lỗi (SocketLikeException: mất kết nối), thử lại sau 200ms
-Lần 2 lỗi (SocketLikeException: mất kết nối), thử lại sau 400ms
-Đã tải 3 sản phẩm sau 3 lần gọi
+Lần 1 lỗi (SocketException: mất kết nối), thử lại sau 200ms
+Lần 2 lỗi (SocketException: mất kết nối), thử lại sau 400ms
+Đã tải 3 điểm đến sau 3 lần gọi
 ```
+
+Chuyển thể từ `compass_app/app/lib/data/services/api/api_client.dart`: `ApiClient.getDestinations()` của sample bắt `on Exception` và trả `Result.error`, không thử lại. Ở đây hàm được rút gọn thành bản ném lỗi để `retry` bọc bên ngoài; dùng với bản trả `Result` thì `retry` kiểm tra `Result.error` thay vì bắt exception.
 
 Để ý `return await action()...` bên trong `try`: thiếu `await` ở đây thì lỗi của Future không được ném lại trong `try`, và `catch` không bao giờ chạy. Đây là trường hợp `return await` khác `return`.
 
@@ -1119,7 +1135,7 @@ for (final photo in photos) {
 await Future.wait(photos.map(uploadPhoto));
 ```
 
-Việc sau cần kết quả việc trước (lấy `userId` rồi mới lấy đơn hàng) thì bắt buộc tuần tự. Danh sách rất dài thì chia nhóm (batch), đừng khởi động hàng nghìn request cùng lúc.
+Việc sau cần kết quả việc trước (đăng nhập lấy token rồi mới gọi `GET /booking`) thì bắt buộc tuần tự. Danh sách rất dài thì chia nhóm (batch), đừng khởi động hàng nghìn request cùng lúc.
 
 **3. Tưởng `Future.wait` dừng ngay khi có lỗi, hoặc trả về đủ lỗi.** Mặc định nó đợi tất cả rồi chỉ báo lỗi đầu tiên (mục 5). Dùng `eagerError: true` hoặc record `.wait` tuỳ nhu cầu.
 
@@ -1182,3 +1198,5 @@ Lint `use_build_context_synchronously` (có trong bộ `flutter` của `flutter_
 - Linter rules: [danh sách và rule set](https://dart.dev/tools/linter-rules), [unawaited_futures](https://dart.dev/tools/linter-rules/unawaited_futures), [discarded_futures](https://dart.dev/tools/linter-rules/discarded_futures), [use_build_context_synchronously](https://dart.dev/tools/linter-rules/use_build_context_synchronously).
 - [Handling errors in Flutter](https://docs.flutter.dev/testing/errors): `PlatformDispatcher.instance.onError`.
 - [dart-lang/sdk#30345](https://github.com/dart-lang/sdk/issues/30345): đề xuất và thay đổi để hàm `async` chạy đồng bộ tới `await` đầu tiên (Dart 2.0).
+- flutter/samples, `compass_app`: [api_client.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/data/services/api/api_client.dart) (`Future<Result<T>>` cho từng endpoint), [home_viewmodel.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/home/view_models/home_viewmodel.dart), [search_form_viewmodel.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/search_form/view_models/search_form_viewmodel.dart), [destination_repository_remote.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/data/repositories/destination/destination_repository_remote.dart), [destination_repository_local.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/data/repositories/destination/destination_repository_local.dart): nguồn của các ví dụ tải song song, timeout và retry.
+- flutter/samples, `desktop_photo_search`: [unsplash.dart](https://github.com/flutter/samples/blob/main/desktop_photo_search/material/lib/src/unsplash/unsplash.dart) (`Unsplash.download` dùng `unawaited`); [Unsplash guideline: triggering a download](https://help.unsplash.com/en/articles/2511258-guideline-triggering-a-download).

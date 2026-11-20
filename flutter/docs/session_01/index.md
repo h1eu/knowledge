@@ -31,6 +31,8 @@ Lộ trình này có hai điểm cần biết:
 - **Bất đồng bộ nằm ngay Session 01**, trước Networking (Session 05). Gọi API, đọc file, lắng nghe dữ liệu đều đòi hỏi hiểu `Future`, `Stream` và event loop trước.
 - **Session mở đầu bằng một bản đồ chuyển đổi cho Kotlin developer**: người đã biết Kotlin không cần học lại "biến", "hàm", "class" từ đầu, mà cần biết chỗ nào giống, chỗ nào giống tên nhưng khác nghĩa, chỗ nào phải đổi tư duy.
 
+Ví dụ trong các bài ưu tiên lấy hoặc chuyển thể từ sample chính chủ của Flutter team ([flutter/samples](https://github.com/flutter/samples), vd app lịch trình du lịch `compass_app`) để bạn tra lại được code gốc; mỗi bài ghi nguồn trong mục "Tham khảo".
+
 ```mermaid
 flowchart LR
     A["1.1 Dart for Kotlin Devs<br/>cửa ngõ cho Android Dev"] --> B["1.2 Fundamentals<br/>biến · hàm · flow · collections · OOP"]
@@ -81,7 +83,7 @@ Mỗi isolate có bộ nhớ riêng và một thread chạy event loop. IO (mạ
 
 Bạn sẵn sàng sang Session 02 khi làm được các việc sau mà không cần tra cứu:
 
-- Giải thích vì sao `final cart = <String>[]; cart.add('KB-01');` hợp lệ, và cách tạo một list thật sự không sửa được (1.2.1, 1.2.4).
+- Giải thích vì sao `final tags = <String>[]; tags.add('Beach');` hợp lệ, và cách tạo một list thật sự không sửa được (1.2.1, 1.2.4).
 - Khai báo một hàm với named parameter `required` và giải thích tham số named không `required` thì người gọi được phép bỏ qua (1.2.2).
 - Viết một `sealed class` cho trạng thái màn hình và một `switch` expression mà compiler xác nhận đủ nhánh (1.2.3, 1.2.5).
 - Viết model có `==` và `hashCode` đúng, hoặc chọn record khi chỉ cần nhóm giá trị (1.2.1, 1.2.5).

@@ -5,7 +5,7 @@ summary: Isolate là đơn vị thực thi độc lập của Dart, có bộ nh�
 status: published
 difficulty: advanced
 depth: deep-dive
-estimated_reading_time: 35 phút
+estimated_reading_time: 40 phút
 tags: [flutter, dart, session-01, async, isolate, concurrency, performance]
 prerequisites: [flutter.async.futures_async_await, flutter.dart.control_flow_patterns]
 related: [flutter.async.streams, flutter.dart.dart_for_kotlin_devs, flutter.dart.variables_types]
@@ -23,16 +23,20 @@ knowledge_gap: >
 
 ## Vấn đề cần giải quyết
 
-Bài [1.3.1 Futures and Async/Await](futures_async_await.md) cho thấy `await` giúp main isolate không phải **chờ**: trong lúc request mạng hay đọc file chưa xong, event loop vẫn xử lý được việc khác. Nhưng `await` không giúp gì cho việc **tính**. Một hàm đồng bộ như `jsonDecode` trên chuỗi 15 MB chạy từ đầu tới cuối mà không nhường event loop. Trong thời gian đó, không event nào khác được xử lý, kể cả event vẽ frame.
+Bài [1.3.1 Futures and Async/Await](futures_async_await.md) cho thấy `await` giúp main isolate không phải **chờ**: trong lúc request mạng hay đọc file chưa xong, event loop vẫn xử lý được việc khác. Nhưng `await` không giúp gì cho việc **tính**. Một hàm đồng bộ như `jsonDecode` trên chuỗi 16 MB chạy từ đầu tới cuối mà không nhường event loop. Trong thời gian đó, không event nào khác được xử lý, kể cả event vẽ frame.
 
 ```dart
-Future<List<Product>> loadCatalog() async {
-  final body = await api.get('/products'); // chờ I/O: event loop vẫn rảnh
-  return parseCatalog(body);               // tính toán đồng bộ: event loop bị chiếm
+Future<List<Photo>> fetchPhotos(http.Client client) async {
+  final response = await client.get(
+    Uri.parse('https://jsonplaceholder.typicode.com/photos'),
+  ); // chờ I/O: event loop vẫn rảnh
+  return parsePhotos(response.body); // tính toán đồng bộ: event loop bị chiếm
 }
 ```
 
-Hàm có `async` không có nghĩa phần thân chạy ở "luồng khác". Đo trên MacBook Apple M5 (macOS, Dart 3.12, `dart run`), parse 14,8 MB JSON mất khoảng 180–200 ms, và trong thời gian đó một timer 16 ms giả lập frame không chạy được lần nào. Ở 60 Hz mỗi frame có khoảng 16,7 ms (120 Hz: 8,3 ms), nên UI đứng hình hơn chục frame. Hiện tượng này gọi là jank (giật khung hình). Từ Flutter 3.29, trên Android và iOS main isolate còn chạy trên main thread của platform, nên chặn main isolate là chặn luôn main thread của app.
+Đoạn trên là bước 3 của cookbook "Parse JSON in the background" trên docs.flutter.dev, trước khi cookbook chuyển việc parse sang isolate.
+
+Hàm có `async` không có nghĩa phần thân chạy ở "luồng khác". Đo trên MacBook Apple M5 (macOS, Dart 3.12, `dart run`), parse 15,9 MB JSON (100.000 object `Photo`) mất khoảng 90 ms, và trong thời gian đó một timer 16 ms giả lập frame không chạy được lần nào. Ở 60 Hz mỗi frame có khoảng 16,7 ms (120 Hz: 8,3 ms), nên UI đứng hình khoảng 5 frame ở 60 Hz, hơn chục frame ở 120 Hz. Hiện tượng này gọi là jank (giật khung hình). Từ Flutter 3.29, trên Android và iOS main isolate còn chạy trên main thread của platform, nên chặn main isolate là chặn luôn main thread của app.
 
 Kotlin developer sẽ nghĩ tới `withContext(Dispatchers.Default)`: đẩy việc sang thread khác dùng chung heap. Code Dart không có thread chia sẻ bộ nhớ, không có `synchronized`, không có `Mutex`. Cần một cách chạy việc nặng **song song thật sự** trên core CPU khác mà vẫn giữ điều Dart hứa: không có race condition trên object Dart. Isolate giải quyết vấn đề này.
 
@@ -80,54 +84,54 @@ Mỗi isolate có:
 
 Vì không object nào bị hai isolate cùng giữ, Dart không cần lock cho object Dart; cái giá là mọi thứ muốn qua lại phải đóng gói thành message. So với Kotlin: coroutine trên `Dispatchers.Default` là nhiều thread **chia sẻ** heap, an toàn nhờ `Mutex` hay dữ liệu bất biến; isolate là nhiều vùng **không chia sẻ**, an toàn nhờ cấu trúc chứ không nhờ kỷ luật người viết. Bảng ánh xạ đầy đủ ở [1.1.1 Dart for Kotlin Developers](../dart/dart_for_kotlin_devs.md).
 
-#### Ví dụ: cache tỉ giá toàn cục không được chia sẻ
+#### Ví dụ: cờ cấu hình toàn cục không được chia sẻ
 
-**Bài toán:** app lưu tỉ giá trong một `Map` top-level để mọi màn hình dùng chung. Một developer cập nhật tỉ giá bên trong worker và mong main isolate thấy giá mới.
+**Bài toán:** app giữ cờ cấu hình (feature flag) trong một `Map` top-level để mọi màn hình dùng chung, ví dụ cờ `isDebug` bật log chi tiết. Một developer bật cờ bên trong worker và mong main isolate thấy giá trị mới.
 
 **Luồng chạy:**
 
 1. Main isolate gọi `Isolate.run` để chạy một hàm trong isolate mới.
-2. Trong worker, biến `exchangeRates` là bản của worker, khởi tạo lại từ giá trị ban đầu; worker sửa bản này.
-3. Main isolate đọc `exchangeRates` của chính nó và vẫn thấy giá cũ.
+2. Trong worker, biến `featureFlags` là bản của worker, khởi tạo lại từ giá trị ban đầu; worker sửa bản này.
+3. Main isolate đọc `featureFlags` của chính nó và vẫn thấy giá trị cũ.
 
 ```mermaid
 sequenceDiagram
     participant Main as Main isolate
     participant W as Worker isolate
     Main->>W: (1) Isolate.run
-    W->>W: (2) sửa exchangeRates của worker
-    W-->>Main: trả 26000
-    Main->>Main: (3) exchangeRates của main vẫn là 25400
+    W->>W: (2) sửa featureFlags của worker
+    W-->>Main: trả true
+    Main->>Main: (3) featureFlags của main vẫn có isDebug là false
 ```
 
 ```dart
-// global_cache.dart
+// global_flags.dart
 import 'dart:isolate';
 
-// Cache tỉ giá dùng chung trong isolate hiện tại (biến top-level)
-final Map<String, double> exchangeRates = {'USD': 25400};
+// Cờ cấu hình dùng chung trong isolate hiện tại (biến top-level)
+final Map<String, bool> featureFlags = {'isDebug': false};
 
 Future<void> main() async {
-  // (1) Worker cập nhật tỉ giá trong cache của chính nó
+  // (1) Worker bật cờ debug trong bản featureFlags của chính nó
   final seenInWorker = await Isolate.run(() {
-    exchangeRates['USD'] = 26000; // (2) sửa bản của worker
-    return exchangeRates['USD'];
+    featureFlags['isDebug'] = true; // (2) sửa bản của worker
+    return featureFlags['isDebug'];
   });
 
   // (3) Main isolate vẫn thấy giá trị cũ
-  print('Worker thấy USD = $seenInWorker');
-  print('Main thấy USD   = ${exchangeRates['USD']}');
+  print('Worker thấy isDebug = $seenInWorker');
+  print('Main thấy isDebug   = ${featureFlags['isDebug']}');
 }
 ```
 
-**Kết quả** (`dart run global_cache.dart`):
+**Kết quả** (`dart run global_flags.dart`):
 
 ```text
-Worker thấy USD = 26000.0
-Main thấy USD   = 25400.0
+Worker thấy isDebug = true
+Main thấy isDebug   = false
 ```
 
-Muốn main thấy giá mới thì worker phải **gửi** giá trị về, và main tự gán vào cache của nó. Đây là hệ quả trực tiếp của định nghĩa: không có object dùng chung, chỉ có message.
+Muốn main thấy giá trị mới thì worker phải **gửi** giá trị về, và main tự gán vào `featureFlags` của nó. Đây là hệ quả trực tiếp của định nghĩa: không có object dùng chung, chỉ có message.
 
 ### 2. Isolate.run: tác vụ một lần
 
@@ -147,9 +151,9 @@ Một lần gọi làm trọn vòng đời của một worker ngắn hạn:
 
 `Isolate.run` **không làm việc chạy nhanh hơn**: nó chuyển việc sang core khác để main isolate rảnh, và cộng thêm chi phí tạo isolate, gửi input, kiểm tra kết quả.
 
-#### Ví dụ: parse response JSON 15 MB mà không làm đứng frame
+#### Ví dụ: parse response JSON 16 MB mà không làm đứng frame
 
-**Bài toán:** API trả về danh mục 200.000 sản phẩm. Cần biến JSON thành `List<Product>` mà trong lúc đó UI vẫn vẽ frame đều.
+**Bài toán:** màn hình lưới ảnh tải danh sách ảnh từ API `/photos` (cấu trúc của JSONPlaceholder mà cookbook "Parse JSON in the background" dùng: `albumId`, `id`, `title`, `url`, `thumbnailUrl`). Response có 100.000 ảnh. Cần biến JSON thành `List<Photo>` mà trong lúc đó UI vẫn vẽ frame đều.
 
 **Luồng chạy:**
 
@@ -161,47 +165,69 @@ sequenceDiagram
     participant Frame as Timer 16 ms
     participant Main as Main isolate
     participant W as Worker isolate
-    Main->>Main: (1) có body 14,8 MB
-    Main->>Main: (2a) parseCatalog(body) chiếm event loop
-    Note over Frame,Main: không frame nào chạy trong khoảng 180 ms
+    Main->>Main: (1) có body 15,9 MB
+    Main->>Main: (2a) parsePhotos(body) chiếm event loop
+    Note over Frame,Main: không frame nào chạy trong khoảng 90 ms
     Main->>W: (2b) Isolate.run gửi closure kèm body
     loop trong lúc worker parse
         Frame->>Main: tick mỗi khoảng 16 ms
     end
-    W-->>Main: (2b) List Product qua Isolate.exit
+    W-->>Main: (2b) List Photo qua Isolate.exit
 ```
 
 ```dart
-// parse_catalog.dart
+// parse_photos.dart
 import 'dart:async';
 import 'dart:convert';
 import 'dart:isolate';
 
-class Product {
+// Model và hàm parse theo cookbook "Parse JSON in the background"
+class Photo {
+  final int albumId;
   final int id;
-  final String name;
-  final int priceVnd;
-  Product(this.id, this.name, this.priceVnd);
+  final String title;
+  final String url;
+  final String thumbnailUrl;
 
-  factory Product.fromJson(Map<String, dynamic> json) =>
-      Product(json['id'] as int, json['name'] as String, json['price'] as int);
+  const Photo({
+    required this.albumId,
+    required this.id,
+    required this.title,
+    required this.url,
+    required this.thumbnailUrl,
+  });
+
+  factory Photo.fromJson(Map<String, Object?> json) => Photo(
+        albumId: json['albumId'] as int,
+        id: json['id'] as int,
+        title: json['title'] as String,
+        url: json['url'] as String,
+        thumbnailUrl: json['thumbnailUrl'] as String,
+      );
 }
 
-// Hàm thuần: chỉ nhận String, trả List<Product>, không đụng state bên ngoài
-List<Product> parseCatalog(String body) {
-  final list = jsonDecode(body) as List<dynamic>;
-  return [for (final item in list) Product.fromJson(item as Map<String, dynamic>)];
+// Hàm thuần: chỉ nhận String, trả List<Photo>, không đụng state bên ngoài
+List<Photo> parsePhotos(String responseBody) {
+  final parsed = (jsonDecode(responseBody) as List<Object?>)
+      .cast<Map<String, Object?>>();
+  return parsed.map<Photo>(Photo.fromJson).toList();
 }
 
-// Giả lập response 200.000 sản phẩm từ API
+// Giả lập response /photos cùng cấu trúc JSONPlaceholder, 100.000 ảnh
 String fakeResponse() => jsonEncode([
-      for (var i = 0; i < 200000; i++)
-        {'id': i, 'name': 'Sản phẩm số $i', 'price': 10000 + i, 'tags': ['sale', 'new']}
+      for (var i = 1; i <= 100000; i++)
+        {
+          'albumId': (i - 1) ~/ 50 + 1,
+          'id': i,
+          'title': 'Ảnh số $i trong album ${(i - 1) ~/ 50 + 1}',
+          'url': 'https://via.placeholder.com/600/${i.toRadixString(16)}',
+          'thumbnailUrl': 'https://via.placeholder.com/150/${i.toRadixString(16)}',
+        }
     ]);
 
 /// Đo khoảng cách lớn nhất giữa hai "frame" giả lập (Timer 16 ms)
 /// trong lúc [work] chạy.
-Future<void> measure(String label, Future<List<Product>> Function() work) async {
+Future<void> measure(String label, Future<List<Photo>> Function() work) async {
   var lastTick = DateTime.now();
   var maxGapMs = 0;
   final frames = Timer.periodic(const Duration(milliseconds: 16), (_) {
@@ -212,37 +238,39 @@ Future<void> measure(String label, Future<List<Product>> Function() work) async 
   });
 
   final watch = Stopwatch()..start();
-  final products = await work();
+  final photos = await work();
   watch.stop();
   frames.cancel();
   final tail = DateTime.now().difference(lastTick).inMilliseconds;
   if (tail > maxGapMs) maxGapMs = tail;
-  print('$label: ${products.length} sản phẩm, ${watch.elapsedMilliseconds} ms, '
+  print('$label: ${photos.length} ảnh, ${watch.elapsedMilliseconds} ms, '
       'frame bị trễ lâu nhất ${maxGapMs} ms');
 }
 
 Future<void> main() async {
   final body = fakeResponse(); // (1) có body JSON lớn
   print('Body: ${(body.length / 1024 / 1024).toStringAsFixed(1)} MB');
-  await Isolate.run(() => parseCatalog('[]')); // khởi động trước một lần
+  await Isolate.run(() => parsePhotos('[]')); // khởi động trước một lần
 
   // (2a) Parse ngay trên main isolate: event loop bị chiếm
-  await measure('Main isolate  ', () async => parseCatalog(body));
+  await measure('Main isolate  ', () async => parsePhotos(body));
 
   // (2b) Parse trong isolate mới bằng Isolate.run
-  await measure('Isolate.run   ', () => Isolate.run(() => parseCatalog(body)));
+  await measure('Isolate.run   ', () => Isolate.run(() => parsePhotos(body)));
 }
 ```
 
-**Kết quả** (`dart run parse_catalog.dart`, Apple M5, Dart 3.12, số đo dao động vài chục ms giữa các lần chạy):
+Chuyển thể từ cookbook "Parse JSON in the background" (`examples/cookbook/networking/background_parsing/lib/main.dart` trong repo flutter/website): giữ nguyên `Photo` và `parsePhotos`, thay request mạng bằng chuỗi giả lập lớn hơn và thêm phần đo frame.
+
+**Kết quả** (`dart run parse_photos.dart`, Apple M5, Dart 3.12, bốn lần chạy cho số gần như nhau, dao động vài ms):
 
 ```text
-Body: 14.8 MB
-Main isolate  : 200000 sản phẩm, 179 ms, frame bị trễ lâu nhất 180 ms
-Isolate.run   : 200000 sản phẩm, 157 ms, frame bị trễ lâu nhất 21 ms
+Body: 15.9 MB
+Main isolate  : 100000 ảnh, 91 ms, frame bị trễ lâu nhất 91 ms
+Isolate.run   : 100000 ảnh, 84 ms, frame bị trễ lâu nhất 20 ms
 ```
 
-Tổng thời gian của hai cách gần như nhau. Khác biệt nằm ở cột cuối: trên main isolate, "frame" bị trễ đúng bằng thời gian parse; với `Isolate.run`, frame chỉ trễ vài ms so với nhịp 16 ms. Đó chính là thứ isolate mua được: **main isolate rảnh**, không phải việc xong sớm hơn.
+Tổng thời gian của hai cách gần như nhau. Khác biệt nằm ở cột cuối: trên main isolate, "frame" bị trễ đúng bằng thời gian parse; với `Isolate.run`, frame chỉ trễ vài ms so với nhịp 16 ms. Đó chính là thứ isolate đem lại: **main isolate rảnh**, không phải việc xong sớm hơn.
 
 ### 3. compute: Isolate.run phiên bản Flutter
 
@@ -255,12 +283,20 @@ Future<R> compute<M, R>(ComputeCallback<M, R> callback, M message, {String? debu
 Trên mobile và desktop, `await compute(fn, message)` tương đương `await Isolate.run(() => fn(message))`: từ Flutter 3.7, bản cài đặt cho nền tảng native (`_isolates_io.dart`) gọi thẳng `Isolate.run`, nên cũng trả kết quả bằng `Isolate.exit`. Khác biệt nằm ở web: `compute` chỉ nhường một nhịp (`await null`) rồi chạy `callback` trên chính event loop hiện tại, không có isolate nào, còn `Isolate.run` ném lỗi `Unsupported operation` (mục 8).
 
 ```dart
-// catalog_repository.dart (code Flutter)
+// photo_api.dart (code Flutter, cần package http)
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
 
-Future<List<Product>> parseCatalogInBackground(String body) =>
-    compute(parseCatalog, body, debugLabel: 'parse-catalog');
+Future<List<Photo>> fetchPhotos(http.Client client) async {
+  final response = await client.get(
+    Uri.parse('https://jsonplaceholder.typicode.com/photos'),
+  );
+  // compute chạy parsePhotos trong isolate khác và trả kết quả về
+  return compute(parsePhotos, response.body, debugLabel: 'parse-photos');
+}
 ```
+
+Đây là bước cuối của cookbook "Parse JSON in the background" (thêm `debugLabel`): `parsePhotos` là hàm top-level nhận `String`, nên truyền thẳng làm `callback` được.
 
 App Flutter có build web thì dùng `compute` để cùng đoạn code không crash ở mọi platform. Package Dart thuần, server, hoặc app chỉ nhắm mobile/desktop thì dùng `Isolate.run` vì nhận closure, gọn hơn. Việc chỉ tốn cỡ một mili giây thì API docs của `compute` gợi ý `SchedulerBinding.scheduleTask` thay vì tạo isolate.
 
@@ -396,35 +432,35 @@ Lần gọi thứ hai cho thấy vì sao cần `onError`: file không tồn tạ
 
 Worker sống lâu phải tự làm bốn việc mà `Isolate.run` làm hộ: **bắt tay** (trao `SendPort` cho nhau), **ghép yêu cầu với kết quả** (mỗi yêu cầu mang một `id`, main giữ `Map<int, Completer>`; `Completer` ở [1.3.1](futures_async_await.md)), **báo lỗi** từng yêu cầu bằng `RemoteError` thay vì để lỗi giết worker, và **đóng** đúng cách. Cách tổ chức dưới đây theo ví dụ "robust ports" của tài liệu Dart: bước bắt tay dùng `RawReceivePort` (nhận một `handler` gọi trực tiếp), sau đó bọc thành `ReceivePort` bằng `ReceivePort.fromRawReceivePort`.
 
-#### Ví dụ: worker giữ chỉ mục tìm kiếm sản phẩm
+#### Ví dụ: database chạy trong background isolate
 
-**Bài toán:** màn hình tìm kiếm cần tra từ khoá trên hơn 100.000 tên sản phẩm. Dựng chỉ mục (index) tốn thời gian và chỉ nên làm một lần; mỗi lần tìm chỉ gửi từ khoá sang và nhận danh sách kết quả về.
+**Bài toán:** sample `background_isolate_channels` của flutter/samples có một `SimpleDatabase`: mỗi entry là một chuỗi lưu thành bản ghi 256 byte trong một file; màn hình chính có ô tìm kiếm gọi `find(query)` mỗi lần người dùng gõ phím và nút thêm gọi `addEntry`. Mọi thao tác file và tìm kiếm chạy trong background isolate; main isolate chỉ gửi lệnh và nhận kết quả. Ở bản dưới, worker nạp toàn bộ entry vào bộ nhớ của nó một lần lúc mở, nên mỗi lần tìm chỉ gửi từ khoá sang và nhận danh sách kết quả về.
 
 **Luồng chạy:**
 
-1. Main tạo `RawReceivePort` làm cổng khởi tạo, spawn worker và gửi kèm `SendPort` của cổng đó cùng danh sách tên sản phẩm (copy một lần duy nhất).
-2. Worker dựng index trong bộ nhớ của nó, tạo `ReceivePort` riêng (`inbox`) và gửi `inbox.sendPort` về main.
+1. Main tạo `RawReceivePort` làm cổng khởi tạo, spawn worker và gửi kèm `SendPort` của cổng đó cùng **đường dẫn** file database.
+2. Worker đọc file và nạp mọi entry vào bộ nhớ của nó, tạo `ReceivePort` riêng (`inbox`) và gửi `inbox.sendPort` về main.
 3. Main nhận `SendPort` của worker, bọc cổng khởi tạo thành `ReceivePort` để nghe kết quả. Kênh hai chiều đã sẵn sàng.
-4. Mỗi lần `search`, main tạo `id`, lưu `Completer` vào `_pending`, gửi `(id, query)`.
-5. Worker tra index và gửi `(id, kết quả)`, hoặc `(id, RemoteError)` nếu yêu cầu lỗi.
+4. Mỗi lần `find` hay `addEntry`, main tạo `id`, lưu `Completer` vào `_pending`, gửi `(id, lệnh)`.
+5. Worker thực hiện lệnh và gửi `(id, kết quả)`, hoặc `(id, RemoteError)` nếu lệnh lỗi (entry dài quá 256 byte).
 6. Main nhận message, lấy `Completer` theo `id` và hoàn thành `Future` của đúng lời gọi đó.
 7. `close()`: main gửi `'shutdown'`.
 8. (8a) Worker đóng `inbox`; không còn port nào mở nên worker tự kết thúc. (8b) Main đóng port nhận khi `_pending` rỗng.
 
 ```mermaid
 sequenceDiagram
-    participant Caller as Code gọi search
+    participant Caller as Code gọi database
     participant Main as Main isolate
     participant W as Worker isolate
-    Main->>W: (1) Isolate.spawn với initPort.sendPort và names
-    W->>W: (2) dựng index, tạo ReceivePort inbox
+    Main->>W: (1) Isolate.spawn với initPort.sendPort và path
+    W->>W: (2) nạp entry từ file, tạo ReceivePort inbox
     W-->>Main: (2) gửi inbox.sendPort
     Main->>Main: (3) bọc initPort thành ReceivePort responses
-    Caller->>Main: search("trắng") và search("áo")
-    Main->>W: (4) send (0, "trắng")
-    Main->>W: (4) send (1, "áo")
-    W-->>Main: (5) send (0, kết quả)
-    W-->>Main: (5) send (1, kết quả)
+    Caller->>Main: find("2026-10-01T09:0") và addEntry(...)
+    Main->>W: (4) send (0, find)
+    Main->>W: (4) send (1, add)
+    W-->>Main: (5) send (0, danh sách entry)
+    W-->>Main: (5) send (1, null)
     Main-->>Caller: (6) complete đúng Completer theo id
     Caller->>Main: close()
     Main->>W: (7) send "shutdown"
@@ -432,26 +468,33 @@ sequenceDiagram
     Main->>Main: (8b) responses.close() khi hết request treo
 ```
 
-<!-- archify: s01-flutter-isolate-worker | Worker isolate sống lâu: trao đổi hai chiều -->
+<!-- archify: s01-flutter-isolate-worker | Worker isolate sống lâu: cơ sở dữ liệu nền -->
 
 ```dart
-// search_index_worker.dart
+// simple_database.dart
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 import 'dart:isolate';
+import 'dart:typed_data';
 
-class SearchIndexWorker {
+/// Mỗi entry chiếm đúng 256 byte trong file, như sample.
+const int _entrySize = 256;
+
+/// Phía main isolate: chỉ gửi lệnh và nhận kết quả, không đụng file.
+class SimpleDatabase {
   final SendPort _commands; // cổng gửi lệnh sang worker
   final ReceivePort _responses; // cổng nhận kết quả từ worker
-  final Map<int, Completer<List<String>>> _pending = {};
+  final Map<int, Completer<Object?>> _pending = {};
   int _nextId = 0;
   bool _closed = false;
 
-  SearchIndexWorker._(this._responses, this._commands) {
+  SimpleDatabase._(this._responses, this._commands) {
     _responses.listen(_handleResponse);
   }
 
-  static Future<SearchIndexWorker> spawn(List<String> productNames) async {
-    // (1) Main tạo cổng khởi tạo rồi spawn worker, gửi kèm dữ liệu cần index
+  static Future<SimpleDatabase> open(String path) async {
+    // (1) Main tạo cổng khởi tạo rồi spawn worker, gửi kèm đường dẫn file
     final initPort = RawReceivePort();
     final connection = Completer<(ReceivePort, SendPort)>.sync();
     initPort.handler = (SendPort commandPort) {
@@ -459,34 +502,39 @@ class SearchIndexWorker {
       connection.complete((ReceivePort.fromRawReceivePort(initPort), commandPort));
     };
     try {
-      await Isolate.spawn(_workerMain, (initPort.sendPort, productNames),
-          debugName: 'search-index');
+      await Isolate.spawn(_SimpleDatabaseServer.run, (initPort.sendPort, path),
+          debugName: 'simple-database');
     } on Object {
       initPort.close();
       rethrow;
     }
     final (responses, commands) = await connection.future;
-    return SearchIndexWorker._(responses, commands);
+    return SimpleDatabase._(responses, commands);
   }
 
-  Future<List<String>> search(String query) {
-    if (_closed) throw StateError('Worker đã đóng');
-    // (4) Main gắn id cho request, lưu Completer, gửi (id, query)
+  Future<void> addEntry(String value) => _request(('add', value));
+
+  Future<List<String>> find(String query) async =>
+      (await _request(('find', query))) as List<String>;
+
+  Future<Object?> _request(Object command) {
+    if (_closed) throw StateError('Database đã đóng');
+    // (4) Main gắn id cho request, lưu Completer, gửi (id, lệnh)
     final id = _nextId++;
-    final completer = Completer<List<String>>();
+    final completer = Completer<Object?>();
     _pending[id] = completer;
-    _commands.send((id, query));
+    _commands.send((id, command));
     return completer.future;
   }
 
   void _handleResponse(dynamic message) {
     // (6) Main nhận (id, kết quả), tìm đúng Completer để hoàn thành
-    final (int id, Object result) = message as (int, Object);
+    final (int id, Object? result) = message as (int, Object?);
     final completer = _pending.remove(id)!;
     if (result is RemoteError) {
       completer.completeError(result);
     } else {
-      completer.complete(result as List<String>);
+      completer.complete(result);
     }
     if (_closed && _pending.isEmpty) _responses.close(); // (8b)
   }
@@ -498,18 +546,25 @@ class SearchIndexWorker {
     _commands.send('shutdown');
     if (_pending.isEmpty) _responses.close(); // (8b)
   }
+}
 
-  // ===== Phần dưới chạy trong worker isolate =====
-  static void _workerMain((SendPort, List<String>) args) {
-    final (SendPort mainPort, List<String> names) = args;
+/// Phía worker isolate: giữ đường dẫn file và mọi entry trong bộ nhớ của nó.
+class _SimpleDatabaseServer {
+  final String _path;
+  final List<String> _entries;
+  _SimpleDatabaseServer(this._path, this._entries);
 
-    // (2) Worker dựng index một lần (việc nặng), giữ trong bộ nhớ của nó
-    final index = <String, Set<String>>{};
-    for (final name in names) {
-      for (final word in name.toLowerCase().split(' ')) {
-        index.putIfAbsent(word, () => {}).add(name);
-      }
-    }
+  static void run((SendPort, String) args) {
+    final (SendPort mainPort, String path) = args;
+
+    // (2) Worker đọc file một lần, nạp mọi entry vào bộ nhớ của nó
+    final file = File(path);
+    final bytes = file.existsSync() ? file.readAsBytesSync() : Uint8List(0);
+    final entries = [
+      for (var i = 0; i + _entrySize <= bytes.length; i += _entrySize)
+        utf8.decode(bytes.sublist(i, i + _entrySize).takeWhile((b) => b != 0).toList()),
+    ];
+    final server = _SimpleDatabaseServer(path, entries);
 
     // (2) Tạo cổng nhận lệnh riêng và gửi SendPort của nó về main
     final inbox = ReceivePort();
@@ -520,59 +575,85 @@ class SearchIndexWorker {
         inbox.close(); // (8a) hết cổng mở, worker tự kết thúc
         return;
       }
-      // (5) Worker tra index rồi gửi (id, kết quả) hoặc (id, RemoteError)
-      final (int id, String query) = message as (int, String);
+      // (5) Worker xử lý lệnh rồi gửi (id, kết quả) hoặc (id, RemoteError)
+      final (int id, Object command) = message as (int, Object);
       try {
-        if (query.trim().isEmpty) throw ArgumentError('Từ khoá rỗng');
-        final hits = index[query.toLowerCase()] ?? const <String>{};
-        mainPort.send((id, hits.toList()..sort()));
+        mainPort.send((id, server._handle(command)));
       } catch (e, s) {
         mainPort.send((id, RemoteError(e.toString(), s.toString())));
       }
     });
   }
+
+  Object? _handle(Object command) {
+    switch (command) {
+      case ('add', String value):
+        final bytes = utf8.encode(value);
+        if (bytes.length > _entrySize) {
+          throw ArgumentError('Entry dài ${bytes.length} byte, tối đa $_entrySize');
+        }
+        File(_path).writeAsBytesSync(
+            [...bytes, ...List.filled(_entrySize - bytes.length, 0)],
+            mode: FileMode.append);
+        _entries.add(value);
+        return null;
+      case ('find', String query):
+        return [for (final entry in _entries) if (entry.contains(query)) entry];
+      default:
+        throw ArgumentError('Lệnh không hỗ trợ: $command');
+    }
+  }
 }
 
 Future<void> main() async {
-  final names = [
-    'Áo thun cotton trắng',
-    'Áo khoác gió',
-    'Quần jean xanh',
-    'Giày chạy bộ trắng',
-    for (var i = 0; i < 100000; i++) 'Mã hàng $i',
-  ];
+  // Dữ liệu ghi từ các lần mở app trước: 100.000 entry dấu thời gian
+  final path = '${Directory.systemTemp.path}/database.db';
+  final seed = BytesBuilder();
+  for (var i = 0; i < 100000; i++) {
+    final entry = utf8.encode(
+        DateTime.utc(2026, 9, 1).add(Duration(minutes: i)).toIso8601String());
+    seed..add(entry)..add(List.filled(_entrySize - entry.length, 0));
+  }
+  File(path).writeAsBytesSync(seed.takeBytes());
 
   final watch = Stopwatch()..start();
-  final worker = await SearchIndexWorker.spawn(names);
-  print('Worker sẵn sàng sau ${watch.elapsedMilliseconds} ms');
+  final database = await SimpleDatabase.open(path);
+  print('Database sẵn sàng sau ${watch.elapsedMilliseconds} ms');
 
   // Hai request gửi gần như cùng lúc, kết quả về đúng chỗ nhờ id
-  final results = await Future.wait([worker.search('trắng'), worker.search('áo')]);
-  print('trắng -> ${results[0]}');
-  print('áo    -> ${results[1]}');
+  final [found as List<String>, _] = await Future.wait([
+    database.find('2026-10-01T09:0'),
+    database.addEntry('2026-11-21T10:15:00.000Z ghi chú mới'),
+  ]);
+  print('find("2026-10-01T09:0") -> ${found.length} entry, đầu tiên ${found.first}');
+  print('find("ghi chú")          -> ${await database.find('ghi chú')}');
 
   try {
-    await worker.search('  ');
+    await database.addEntry('x' * 300);
   } on RemoteError catch (e) {
     print('Lỗi từ worker: $e');
   }
 
-  worker.close();
+  database.close();
   print('Đã gửi shutdown, chương trình kết thúc khi mọi port đã đóng');
 }
 ```
 
-**Kết quả** (`dart run search_index_worker.dart`; số ms thay đổi theo lần chạy):
+Chuyển thể từ flutter/samples `background_isolate_channels/lib/simple_database.dart`: giữ bài toán, tên `SimpleDatabase`/`_SimpleDatabaseServer`, bản ghi 256 byte và hai lệnh add/find; phần plugin (`RootIsolateToken`) để ở mục 7. Những chỗ bài này đổi so với sample: worker giữ entry trong bộ nhớ thay vì đọc lại file mỗi lần tìm; message là record `(id, lệnh)` và kết quả được ghép theo `id` theo ví dụ "robust ports" của dart.dev, thay cho class `_Command`/`_Codes` của sample; `find` trả `Future<List<String>>` thay vì `Stream<String>` (sample gửi từng entry khớp bằng lệnh `result` rồi kết thúc bằng `done`); entry dài quá 256 byte bị từ chối bằng `RemoteError` để minh hoạ báo lỗi từng yêu cầu, còn sample cắt bớt cho vừa 256 byte; lệnh `'shutdown'` cũng là phần bài thêm.
+
+**Kết quả** (`dart run simple_database.dart`, Apple M5, Dart 3.12; số ms thay đổi theo lần chạy):
 
 ```text
-Worker sẵn sàng sau 52 ms
-trắng -> [Giày chạy bộ trắng, Áo thun cotton trắng]
-áo    -> [Áo khoác gió, Áo thun cotton trắng]
-Lỗi từ worker: Invalid argument(s): Từ khoá rỗng
+Database sẵn sàng sau 35 ms
+find("2026-10-01T09:0") -> 10 entry, đầu tiên 2026-10-01T09:00:00.000Z
+find("ghi chú")          -> [2026-11-21T10:15:00.000Z ghi chú mới]
+Lỗi từ worker: Invalid argument(s): Entry dài 300 byte, tối đa 256
 Đã gửi shutdown, chương trình kết thúc khi mọi port đã đóng
 ```
 
-Process thoát ngay sau dòng cuối. Đó là cách kiểm chứng bước (8b): quên đóng `_responses` thì chương trình treo ở đó, vì port của main isolate còn mở. Quên đóng `inbox` thì process vẫn thoát, vì chương trình Dart kết thúc khi main isolate kết thúc và isolate con bị dừng theo; lỗi đó chỉ lộ ra khi main sống lâu (như app Flutter): worker không bao giờ tự kết thúc và chiếm bộ nhớ. Thứ tự sắp xếp đặt "Giày" trước "Áo" vì `sort()` so sánh theo code unit Unicode, không theo bảng chữ cái tiếng Việt.
+Process thoát ngay sau dòng cuối. Đó là cách kiểm chứng bước (8b): quên đóng `_responses` thì chương trình treo ở đó, vì port của main isolate còn mở. Quên đóng `inbox` thì process vẫn thoát, vì chương trình Dart kết thúc khi main isolate kết thúc và isolate con bị dừng theo; lỗi đó chỉ lộ ra khi main sống lâu (như app Flutter): worker không bao giờ tự kết thúc và chiếm bộ nhớ.
+
+Sample gốc ghép kết quả theo cách khác: main giữ một `Queue` các `Completer` và lấy ra theo thứ tự, vì worker xử lý lệnh tuần tự nên kết quả về đúng thứ tự gửi. Cách đó gọn nhưng phụ thuộc vào thứ tự; `id` vẫn đúng khi worker trả lời không theo thứ tự (ví dụ một lệnh phải `await` lâu hơn lệnh sau nó). Sample cũng dừng worker bằng `Isolate.kill()` trong `dispose` của màn hình thay vì gửi `'shutdown'`: với mặc định `priority: Isolate.beforeNextEvent`, worker dừng trước event kế tiếp, bỏ qua mọi lệnh còn trong hàng đợi, nên `Future` của các lệnh đó không bao giờ hoàn thành. Điều này chấp nhận được khi màn hình đã bị huỷ; còn khi code khác vẫn có thể đang `await` kết quả thì `'shutdown'` như trên an toàn hơn.
 
 Viết tay worker như trên giúp hiểu cơ chế. Trong dự án thật, tài liệu Flutter gợi ý các package như `worker_manager` hoặc `isolate_agents` khi cần quản lý nhiều worker; chúng xây trên đúng các API vừa học.
 
@@ -710,62 +791,125 @@ Giới hạn cần biết ở mức nhận biết:
 - Background isolate gửi được message tới platform và nhận phản hồi, nhưng **không nhận được message do platform chủ động gửi**. Một truy vấn một lần chạy được; một listener sống lâu như snapshot listener của Firestore thì không.
 - Không dùng được `rootBundle` để đọc asset, và không làm được bất kỳ việc gì liên quan tới widget hay UI trong isolate khác. Toàn bộ UI gắn với main isolate.
 
-#### Ví dụ: xuất CSV đơn hàng, đọc cấu hình từ SharedPreferences trong worker
+#### Ví dụ: database nền đọc cờ isDebug từ SharedPreferences
 
-**Bài toán:** dựng file CSV hàng chục nghìn đơn hàng là việc nặng; ký tự phân cách do người dùng chọn và được lưu trong `shared_preferences` (một plugin, học ở 6.1.1 SharedPreferences and Secure Storage (chưa có bài)). Worker cần đọc cấu hình đó.
+**Bài toán:** đây là phần còn lại của sample `background_isolate_channels`, phần đặt tên cho sample. Trước khi mở `SimpleDatabase`, màn hình chính ghi cờ `isDebug` bằng `SharedPreferencesAsync` (plugin `shared_preferences`, học ở 6.1.1 SharedPreferences and Secure Storage (chưa có bài)), với chú thích rằng giá trị này sẽ được đọc trong isolate của database. Code worker của sample dừng ở bước đăng ký `ensureInitialized`; bài này thêm bước đọc cờ (dùng để quyết định có ghi log chi tiết hay không), tức là worker phải gọi được plugin.
 
 **Luồng chạy:**
 
-1. Main lấy `RootIsolateToken.instance!`; token gửi được qua port.
-2. Closure của `Isolate.run` bắt token và danh sách đơn; trong worker gọi `ensureInitialized(token)` trước tiên.
-3. Worker gọi plugin `SharedPreferences` để đọc ký tự phân cách.
-4. Worker dựng chuỗi CSV và trả về main.
+1. Main spawn worker kèm `SendPort` của main; worker tạo `ReceivePort` và gửi lệnh `init` chứa `SendPort` của nó về.
+2. Main lấy `RootIsolateToken.instance!` và gửi lệnh `init` chứa đường dẫn file cùng token sang worker; token gửi được qua port.
+3. Worker gọi `BackgroundIsolateBinaryMessenger.ensureInitialized(token)` trước mọi lời gọi plugin.
+4. Worker gọi plugin để đọc `isDebug`; message đi qua platform channel tới code native và phản hồi về event loop của worker.
+5. Worker gửi `ack`; main hoàn thành `Future` của `open()`.
 
 ```mermaid
 sequenceDiagram
     participant Main as Main isolate
     participant W as Worker isolate
     participant Native as Platform Kotlin hoặc Swift
-    Main->>Main: (1) RootIsolateToken.instance
-    Main->>W: (2) Isolate.run với token và orders
-    W->>W: (2) ensureInitialized(token)
-    W->>Native: (3) SharedPreferences.getInstance
-    Native-->>W: (3) giá trị csv_separator
-    W-->>Main: (4) chuỗi CSV
+    Main->>W: (1) Isolate.spawn(_run, receivePort.sendPort)
+    W-->>Main: (1) init với SendPort của worker
+    Main->>Main: (2) RootIsolateToken.instance
+    Main->>W: (2) init với path và token
+    W->>W: (3) ensureInitialized(token)
+    W->>Native: (4) SharedPreferencesAsync getBool isDebug
+    Native-->>W: (4) true
+    W-->>Main: (5) ack
+    Main->>Main: (5) open() hoàn thành
 ```
 
 ```dart
-// order_export.dart (code Flutter, cần package shared_preferences)
+// simple_database.dart (code Flutter, cần package shared_preferences)
+import 'dart:async';
+import 'dart:collection';
 import 'dart:isolate';
 
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class OrderRow {
-  final String id;
-  final int totalVnd;
-  const OrderRow(this.id, this.totalVnd);
+enum _Codes { init, add, query, ack, result, done }
+
+class _Command {
+  const _Command(this.code, {this.arg0, this.arg1});
+  final _Codes code;
+  final Object? arg0;
+  final Object? arg1;
 }
 
-Future<String> exportOrdersCsv(List<OrderRow> orders) {
-  final token = RootIsolateToken.instance!; // (1) chỉ có giá trị ở main isolate
-  return _buildCsvInBackground(token, orders);
+class SimpleDatabase {
+  SimpleDatabase._(this._isolate, this._path);
+
+  final Isolate _isolate;
+  final String _path;
+  late final SendPort _sendPort;
+  final Queue<Completer<void>> _completers = Queue<Completer<void>>();
+
+  static Future<SimpleDatabase> open(String path) async {
+    final receivePort = ReceivePort();
+    // (1) Spawn worker, gửi kèm SendPort của main
+    final isolate = await Isolate.spawn(_SimpleDatabaseServer._run, receivePort.sendPort);
+    final result = SimpleDatabase._(isolate, path);
+    final completer = Completer<void>();
+    result._completers.addFirst(completer);
+    receivePort.listen((message) => result._handleCommand(message as _Command));
+    await completer.future; // (5) chờ ack của bước khởi tạo
+    return result;
+  }
+
+  void _handleCommand(_Command command) {
+    switch (command.code) {
+      case _Codes.init:
+        _sendPort = command.arg0 as SendPort; // (1) nhận SendPort của worker
+        // (2) Token chỉ lấy được ở root isolate; gửi sang worker qua port
+        final rootIsolateToken = RootIsolateToken.instance!;
+        _sendPort.send(_Command(_Codes.init, arg0: _path, arg1: rootIsolateToken));
+      case _Codes.ack:
+        _completers.removeLast().complete(); // (5)
+      default:
+        break; // result, done: xử lý kết quả find, lược bỏ
+    }
+  }
+
+  void stop() => _isolate.kill();
 }
 
-// Hàm top-level: closure chỉ bắt token và orders
-Future<String> _buildCsvInBackground(RootIsolateToken token, List<OrderRow> orders) =>
-    Isolate.run(() async {
-      BackgroundIsolateBinaryMessenger.ensureInitialized(token); // (2)
-      final prefs = await SharedPreferences.getInstance(); // (3) gọi plugin
-      final separator = prefs.getString('csv_separator') ?? ',';
-      return [
-        'id${separator}total', // (4) dựng CSV
-        for (final order in orders) '${order.id}$separator${order.totalVnd}',
-      ].join('\n');
+class _SimpleDatabaseServer {
+  _SimpleDatabaseServer(this._sendPort);
+
+  final SendPort _sendPort;
+  late final String _path;
+  bool _isDebug = false; // bài thêm: add/query có thể dựa vào cờ này để debugPrint (sample luôn in)
+
+  static void _run(SendPort sendPort) {
+    final receivePort = ReceivePort();
+    sendPort.send(_Command(_Codes.init, arg0: receivePort.sendPort)); // (1)
+    final server = _SimpleDatabaseServer(sendPort);
+    receivePort.listen((message) async {
+      await server._handleCommand(message as _Command);
     });
+  }
+
+  Future<void> _handleCommand(_Command command) async {
+    switch (command.code) {
+      case _Codes.init:
+        _path = command.arg0 as String;
+        final rootIsolateToken = command.arg1 as RootIsolateToken;
+        // (3) Đăng ký worker với root isolate, trước mọi lời gọi plugin
+        BackgroundIsolateBinaryMessenger.ensureInitialized(rootIsolateToken);
+        // (4) Gọi plugin từ worker: đọc cờ mà main isolate đã ghi
+        _isDebug = await SharedPreferencesAsync().getBool('isDebug') ?? false;
+        _sendPort.send(const _Command(_Codes.ack)); // (5)
+      default:
+        break; // add, query: đọc/ghi file như sample, lược bỏ
+    }
+  }
+}
 ```
 
-**Kết quả:** gọi `exportOrdersCsv` trên Android hoặc iOS trả về chuỗi CSV dùng đúng ký tự phân cách đã lưu. Bỏ dòng (2) thì lời gọi plugin ở (3) ném `StateError` báo `BackgroundIsolateBinaryMessenger.instance` chưa hợp lệ. Đây là code Flutter (không chạy bằng `dart run`), viết theo mẫu trong tài liệu "Concurrency and isolates" của Flutter.
+Chuyển thể từ flutter/samples `background_isolate_channels/lib/simple_database.dart` (giao thức `_Command`/`_Codes` và bước `init` giữ nguyên; các lệnh `add`/`query` lược bỏ) và `background_isolate_channels/lib/main.dart` (ghi `isDebug` trước khi gọi `SimpleDatabase.open`). Bản sample hiện tại chỉ gọi `ensureInitialized` trong worker, chưa có dòng đọc plugin; dòng (4) lấy theo ví dụ `isolate_binary_messenger.dart` của trang "Concurrency and isolates". Ví dụ đó dùng API cũ `SharedPreferences.getInstance()`; ở đây dùng `SharedPreferencesAsync` vì sample ghi cờ bằng API này. Trên Android, README của `shared_preferences` cho biết `SharedPreferencesAsync` mặc định lưu bằng DataStore và cung cấp tiện ích migrate dữ liệu từ API cũ; API cũ `SharedPreferences` vẫn lưu bằng Android SharedPreferences, nên đọc bằng API cũ không thấy giá trị ghi bằng API mới. README cũng lưu ý API có cache (`SharedPreferences`, `SharedPreferencesWithCache`) giữ cache riêng cho từng isolate, nên giá trị main ghi sau khi worker đã đọc sẽ không tự cập nhật trong worker; `SharedPreferencesAsync` không có cache nên luôn đọc giá trị mới nhất.
+
+**Kết quả:** chạy trên Android hoặc iOS, `open()` chỉ hoàn thành sau khi worker đọc được `isDebug` (ở đây là `true`). Bỏ dòng (3) thì lời gọi plugin ở (4) ném `StateError` báo `BackgroundIsolateBinaryMessenger.instance` chưa hợp lệ. Đây là code Flutter (không chạy bằng `dart run`); token ở đây đi qua `SendPort`, còn với `Isolate.run` thì closure bắt token cũng được, vì `RootIsolateToken` gửi được qua port theo cả hai cách.
 
 ### 8. Isolate trên web
 
@@ -794,95 +938,104 @@ Hệ quả cho app Flutter có build web:
 
 ### Repository chỉ chuyển sang isolate khi response đủ lớn
 
-Đây là bài toán gặp nhiều nhất: lớp data nhận JSON từ API và cần parse thành model. Phần lớn response nhỏ, parse trực tiếp rẻ hơn tạo isolate; chỉ số ít response lớn (danh mục đầy đủ, lịch sử giao dịch) mới đáng chuyển đi.
+Đây là bài toán gặp nhiều nhất: lớp data nhận JSON từ API và cần parse thành model. Phần lớn response nhỏ, parse trực tiếp rẻ hơn tạo isolate; chỉ số ít response lớn (toàn bộ thư viện ảnh, lịch sử tin nhắn nhiều năm) mới đáng chuyển đi. Cookbook "Parse JSON in the background" luôn gọi `compute`; repository dưới đây thêm một ngưỡng để response nhỏ khỏi trả chi phí isolate.
 
 **Luồng chạy:**
 
 1. Repository `await` lớp network. Đây là chờ I/O, async là đủ, không cần isolate.
 2. Nếu body nhỏ hơn ngưỡng, parse ngay trên main isolate.
 3. Nếu body lớn, gọi một hàm `static` nhận `body` qua tham số rồi `Isolate.run`, để closure không bắt `this`.
-4. Danh sách `Product` về main qua `Isolate.exit`, không copy lại.
+4. Danh sách `Photo` về main qua `Isolate.exit`, không copy lại.
 
 ```mermaid
 flowchart TD
-    A["(1) await _get('/products')"] --> B{"body.length nhỏ hơn ngưỡng?"}
-    B -- "có" --> C["(2) parseProducts(body) trên main isolate"]
+    A["(1) await _get(path)"] --> B{"body.length nhỏ hơn ngưỡng?"}
+    B -- "có" --> C["(2) parsePhotos(body) trên main isolate"]
     B -- "không" --> D["(3) _parseInBackground(body) gọi Isolate.run"]
-    D --> E["(4) List Product về main qua Isolate.exit"]
+    D --> E["(4) List Photo về main qua Isolate.exit"]
     C --> F["Trả kết quả cho UI"]
     E --> F
 ```
 
 ```dart
-// product_repository.dart
+// photo_repository.dart
 import 'dart:convert';
 import 'dart:isolate';
 
-class Product {
+class Photo {
   final int id;
-  final String name;
-  final int priceVnd;
-  const Product(this.id, this.name, this.priceVnd);
+  final String title;
+  final String thumbnailUrl;
+  const Photo(this.id, this.title, this.thumbnailUrl);
 
-  factory Product.fromJson(Map<String, dynamic> json) =>
-      Product(json['id'] as int, json['name'] as String, json['price'] as int);
+  factory Photo.fromJson(Map<String, Object?> json) => Photo(
+      json['id'] as int, json['title'] as String, json['thumbnailUrl'] as String);
 }
 
-// Hàm top-level thuần: input là String, output là List<Product>
-List<Product> parseProducts(String body) => [
-      for (final item in jsonDecode(body) as List<dynamic>)
-        Product.fromJson(item as Map<String, dynamic>),
+// Hàm top-level thuần: input là String, output là List<Photo>
+List<Photo> parsePhotos(String responseBody) => [
+      for (final item in jsonDecode(responseBody) as List<Object?>)
+        Photo.fromJson(item as Map<String, Object?>),
     ];
 
-class ProductRepository {
+class PhotoRepository {
   // Ngưỡng tính theo số ký tự của body, chọn bằng cách đo trên thiết bị yếu nhất app hỗ trợ
   static const offloadThreshold = 256 * 1024;
 
   final Future<String> Function(String path) _get; // lớp network (giả lập)
-  ProductRepository(this._get);
+  PhotoRepository(this._get);
 
-  Future<List<Product>> fetchCatalog() async {
-    final body = await _get('/products'); // (1) chờ I/O: async là đủ
+  // Một album thường vài chục ảnh; cả thư viện có thể hàng chục nghìn ảnh
+  Future<List<Photo>> fetchPhotos({int? albumId}) async {
+    final path = albumId == null ? '/photos' : '/albums/$albumId/photos';
+    final body = await _get(path); // (1) chờ I/O: async là đủ
 
     if (body.length < offloadThreshold) {
-      return parseProducts(body); // (2) body nhỏ: parse ngay trên main isolate
+      return parsePhotos(body); // (2) body nhỏ: parse ngay trên main isolate
     }
     return _parseInBackground(body); // (3) body lớn: chuyển sang isolate khác
   }
 
   // (3) Hàm static: closure chỉ bắt `body`, không bắt `this`
-  static Future<List<Product>> _parseInBackground(String body) =>
-      Isolate.run(() => parseProducts(body), debugName: 'parse-products');
+  static Future<List<Photo>> _parseInBackground(String body) =>
+      Isolate.run(() => parsePhotos(body), debugName: 'parse-photos');
   // (4) Kết quả về main qua Isolate.exit, không copy lại danh sách
 }
 
 String fakeBody(int count) => jsonEncode([
-      for (var i = 0; i < count; i++) {'id': i, 'name': 'Sản phẩm $i', 'price': 10000 + i}
+      for (var i = 1; i <= count; i++)
+        {
+          'id': i,
+          'title': 'Ảnh số $i',
+          'thumbnailUrl': 'https://via.placeholder.com/150/${i.toRadixString(16)}',
+        }
     ]);
 
 Future<void> main() async {
-  for (final count in [100, 50000]) {
+  for (final (albumId, count) in [(1, 50), (null, 30000)]) {
     final body = fakeBody(count);
-    final repo = ProductRepository((_) async => body);
+    final repo = PhotoRepository((_) async => body);
     final watch = Stopwatch()..start();
-    final products = await repo.fetchCatalog();
-    final route = body.length < ProductRepository.offloadThreshold
+    final photos = await repo.fetchPhotos(albumId: albumId);
+    final route = body.length < PhotoRepository.offloadThreshold
         ? 'main isolate'
         : 'Isolate.run';
-    print('${(body.length / 1024).round()} KB -> ${products.length} sản phẩm '
+    print('${(body.length / 1024).round()} KB -> ${photos.length} ảnh '
         'qua $route (${watch.elapsedMilliseconds} ms)');
   }
 }
 ```
 
-**Kết quả** (`dart run product_repository.dart`; số ms thay đổi theo lần chạy):
+Chuyển thể từ cookbook "Parse JSON in the background": `Photo` rút gọn còn ba field, đường dẫn `/photos` và `/albums/{id}/photos` theo API JSONPlaceholder mà cookbook gọi.
+
+**Kết quả** (`dart run photo_repository.dart`, Apple M5, Dart 3.12; số ms thay đổi theo lần chạy):
 
 ```text
-4 KB -> 100 sản phẩm qua main isolate (3 ms)
-2469 KB -> 50000 sản phẩm qua Isolate.run (28 ms)
+4 KB -> 50 ảnh qua main isolate (2 ms)
+2611 KB -> 30000 ảnh qua Isolate.run (25 ms)
 ```
 
-`body` là `String`, bất biến, nên việc closure bắt `body` không copy chuỗi 2,4 MB: worker nhận tham chiếu. App Flutter có build web thì thay dòng (3) bằng `compute(parseProducts, body)`. Khi model được sinh bằng `json_serializable` (5.1.2 JSON Serialization and Codegen (chưa có bài)), cách chuyển sang isolate vẫn y hệt: hàm `fromJson` sinh ra là hàm thường, gọi được trong worker.
+`body` là `String`, bất biến, nên việc closure bắt `body` không copy chuỗi 2,6 MB: worker nhận tham chiếu. App Flutter có build web thì thay dòng (3) bằng `compute(parsePhotos, body)`. Khi model được sinh bằng `json_serializable` (5.1.2 JSON Serialization and Codegen (chưa có bài)), cách chuyển sang isolate vẫn y hệt: hàm `fromJson` sinh ra là hàm thường, gọi được trong worker.
 
 ### Các bài toán khác
 
@@ -926,33 +1079,33 @@ flowchart TD
 ### 1. Closure bắt `this` kéo theo object không gửi được
 
 ```dart
-// product_search_controller.dart
+// photo_search_controller.dart
 import 'dart:async';
 import 'dart:isolate';
 
-List<String> filterByKeyword(List<String> names, String keyword) =>
-    names.where((n) => n.toLowerCase().contains(keyword)).toList();
+List<String> filterByKeyword(List<String> titles, String keyword) =>
+    titles.where((t) => t.toLowerCase().contains(keyword)).toList();
 
-class ProductSearchController {
-  final List<String> _names;
+class PhotoSearchController {
+  final List<String> _titles;
   Timer? _debounce; // Timer giữ tài nguyên của event loop: không gửi được
-  ProductSearchController(this._names);
+  PhotoSearchController(this._titles);
 
   void onQueryChanged(String query) {
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 300), () => search(query));
   }
 
-  // SAI: closure đọc field `_names` nên bắt luôn `this` (kèm `_debounce`)
+  // SAI: closure đọc field `_titles` nên bắt luôn `this` (kèm `_debounce`)
   Future<List<String>> search(String query) =>
-      Isolate.run(() => filterByKeyword(_names, query.toLowerCase()));
+      Isolate.run(() => filterByKeyword(_titles, query.toLowerCase()));
 
   // ĐÚNG: hàm static nhận đủ dữ liệu qua tham số
   Future<List<String>> searchFixed(String query) =>
-      _filterInBackground(_names, query.toLowerCase());
+      _filterInBackground(_titles, query.toLowerCase());
 
-  static Future<List<String>> _filterInBackground(List<String> names, String keyword) =>
-      Isolate.run(() => filterByKeyword(names, keyword));
+  static Future<List<String>> _filterInBackground(List<String> titles, String keyword) =>
+      Isolate.run(() => filterByKeyword(titles, keyword));
 }
 ```
 
@@ -960,29 +1113,29 @@ class ProductSearchController {
 
 ```text
 Illegal argument in isolate message: object is unsendable - Library:'dart:isolate' Class: _Timer@1026248 (see restrictions listed at `SendPort.send()` documentation for more information)
- <- _debounce in Instance of 'ProductSearchController' (from file:///.../product_search_controller.dart)
- <- field this in ProductSearchController.search.<anonymous closure> (from file:///.../product_search_controller.dart)
+ <- _debounce in Instance of 'PhotoSearchController' (from file:///.../photo_search_controller.dart)
+ <- field this in PhotoSearchController.search.<anonymous closure> (from file:///.../photo_search_controller.dart)
 ```
 
-Đọc từ dưới lên: closure bắt `this`, `this` có field `_debounce`, `_debounce` là `Timer` không gửi được. **Cách sửa:** `searchFixed` chuyển dữ liệu qua tham số của một hàm static, nên closure chỉ bắt `names` và `keyword`. Ngay cả khi `this` gửi được, bắt `this` vẫn có thể copy cả một object lớn mỗi lần gọi.
+Đọc từ dưới lên: closure bắt `this`, `this` có field `_debounce`, `_debounce` là `Timer` không gửi được. **Cách sửa:** `searchFixed` chuyển dữ liệu qua tham số của một hàm static, nên closure chỉ bắt `titles` và `keyword`. Ngay cả khi `this` gửi được, bắt `this` vẫn có thể copy cả một object lớn mỗi lần gọi.
 
 ### 2. Worker chết, main chờ mãi, process không thoát
 
 ```dart
-// report_worker.dart (SAI)
+// entry_count_worker.dart (SAI)
 import 'dart:io';
 import 'dart:isolate';
 
-void reportWorker(SendPort port) {
-  final rows = File('/khong-ton-tai/orders.csv').readAsLinesSync(); // ném lỗi
-  port.send(rows.length);
+void entryCountWorker(SendPort port) {
+  final bytes = File('/khong-ton-tai/database.db').readAsBytesSync(); // ném lỗi
+  port.send(bytes.length ~/ 256);
 }
 
 Future<void> main() async {
   final port = ReceivePort();
-  await Isolate.spawn(reportWorker, port.sendPort); // không có onError/onExit
+  await Isolate.spawn(entryCountWorker, port.sendPort); // không có onError/onExit
   final count = await port.first; // chờ một message không bao giờ tới
-  print('Số dòng: $count');
+  print('Số entry: $count');
 }
 ```
 
@@ -992,11 +1145,11 @@ Future<void> main() async {
 
 ### 3. Tưởng object đã gửi là object dùng chung
 
-Worker `add` vào một `List` nhận được, hay sửa biến top-level, không ảnh hưởng gì tới main isolate (ví dụ tỉ giá ở mục 1). **Cách sửa:** coi message là dữ liệu một chiều; worker gửi kết quả về và main tự cập nhật state của nó.
+Worker `add` vào một `List` nhận được, hay sửa biến top-level, không ảnh hưởng gì tới main isolate (ví dụ cờ cấu hình ở mục 1). **Cách sửa:** coi message là dữ liệu một chiều; worker gửi kết quả về và main tự cập nhật state của nó.
 
 ### 4. Gửi đi gửi lại dữ liệu lớn
 
-Gọi `Isolate.run(() => search(allProducts, query))` mỗi lần người dùng gõ phím nghĩa là copy toàn bộ `allProducts` mỗi lần. **Cách sửa:** dữ liệu lớn và cố định thì gửi một lần vào worker sống lâu (mục 5); dữ liệu nằm trên đĩa thì gửi đường dẫn và để worker tự đọc (mục 4); dữ liệu nhị phân thì giữ ở dạng `Uint8List`.
+Gọi `Isolate.run(() => search(allEntries, query))` mỗi lần người dùng gõ phím nghĩa là copy toàn bộ `allEntries` mỗi lần. **Cách sửa:** dữ liệu lớn và cố định thì gửi một lần vào worker sống lâu (mục 5); dữ liệu nằm trên đĩa thì gửi đường dẫn và để worker tự đọc (mục 4); dữ liệu nhị phân thì giữ ở dạng `Uint8List`.
 
 ### 5. Đưa I/O hoặc việc nhỏ vào isolate "cho chắc"
 
@@ -1042,7 +1195,10 @@ Gọi `SharedPreferences.getInstance()` hay bất kỳ plugin nào trong worker 
 - [Better isolate management with Isolate.run()](https://dart.dev/blog/better-isolate-management-with-isolate-run) - Dart blog
 - [Isolate.run](https://api.dart.dev/dart-isolate/Isolate/run.html), [Isolate.exit](https://api.dart.dev/dart-isolate/Isolate/exit.html), [SendPort.send](https://api.dart.dev/dart-isolate/SendPort/send.html), [TransferableTypedData](https://api.dart.dev/dart-isolate/TransferableTypedData-class.html) - api.dart.dev
 - [Dart SDK CHANGELOG](https://github.com/dart-lang/sdk/blob/main/CHANGELOG.md) - các mục `dart:isolate` của 2.0, 2.4, 2.12, 2.15, 2.19
-- [Concurrency and isolates](https://docs.flutter.dev/perf/isolates) - docs.flutter.dev
+- [Concurrency and isolates](https://docs.flutter.dev/perf/isolates) - docs.flutter.dev; ví dụ plugin trong background isolate: [isolate_binary_messenger.dart](https://github.com/flutter/website/blob/main/examples/perf/concurrency/isolates/lib/isolate_binary_messenger.dart)
+- [Parse JSON in the background](https://docs.flutter.dev/cookbook/networking/background-parsing) - docs.flutter.dev cookbook; code: [background_parsing/lib/main.dart](https://github.com/flutter/website/blob/main/examples/cookbook/networking/background_parsing/lib/main.dart) (ví dụ mục 2, 3 và "Ví dụ thực tế")
+- [background_isolate_channels/lib/simple_database.dart](https://github.com/flutter/samples/blob/main/background_isolate_channels/lib/simple_database.dart) và [background_isolate_channels/lib/main.dart](https://github.com/flutter/samples/blob/main/background_isolate_channels/lib/main.dart) - flutter/samples (ví dụ mục 5 và 7)
+- [shared_preferences README](https://github.com/flutter/packages/blob/main/packages/shared_preferences/shared_preferences/README.md) - so sánh `SharedPreferences`, `SharedPreferencesAsync`, `SharedPreferencesWithCache`, cache theo isolate, backend trên Android
 - [compute](https://api.flutter.dev/flutter/foundation/compute.html), [BackgroundIsolateBinaryMessenger](https://api.flutter.dev/flutter/services/BackgroundIsolateBinaryMessenger-class.html) - api.flutter.dev
 - [Introducing background isolate channels](https://medium.com/flutter/introducing-background-isolate-channels-7a299609cad8) - Flutter blog
 - [What's new in Flutter 3.29](https://flutter.dev/blog/whats-new-in-flutter-3-29) - Flutter blog (hợp nhất UI thread và platform thread)

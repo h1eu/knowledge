@@ -47,7 +47,7 @@ Dùng Future cho những thứ này buộc bạn hỏi lại liên tục, hoặc
 
 `Stream<T>` (luồng sự kiện) là một chuỗi **sự kiện bất đồng bộ** được đẩy (push) tới listener theo thời gian: các **data event** mang giá trị `T`, các **error event**, và tối đa một **done event** báo kết thúc. Future là *một* giá trị sẽ có; Stream là *nhiều* giá trị sẽ đến.
 
-**Mental model: băng chuyền.** Nguồn dữ liệu đặt từng món lên băng chuyền; listener đứng cuối băng nhận từng món theo thứ tự. Băng chuyền chỉ giao hàng khi có người đứng cuối (listen). Người nhận có thể bảo băng tạm dừng (pause), chạy lại (resume) hoặc rời đi (cancel). Món hỏng (error) vẫn đi trên băng như một món đặc biệt; tấm biển "hết hàng" (done) là món cuối cùng.
+**Mental model: băng chuyền.** Nguồn dữ liệu đặt từng món lên băng chuyền; listener đứng cuối băng nhận từng món theo thứ tự. Băng chuyền chỉ chạy khi có người đứng cuối (listen). Người nhận có thể bảo băng tạm dừng (pause), chạy lại (resume) hoặc rời đi (cancel). Món hỏng (error) vẫn đi trên băng như một món đặc biệt; tấm biển "hết" (done) là món cuối cùng.
 
 Stream là bản bất đồng bộ của `Iterable` ([1.2.4 Collections and Functional APIs](../dart/collections_functional.md)): với `Iterable`, consumer **kéo** phần tử đồng bộ (`for`, `sync*`); với Stream, nguồn **đẩy** sự kiện khi có (`await for`/`listen`, `async*`), và lỗi là một loại sự kiện.
 
@@ -177,14 +177,14 @@ Dòng "Đã tạo stream" in trước "Generator bắt đầu chạy": tạo Str
 | Số listener | Đúng **một** trong suốt vòng đời. Listen lần hai ném `StateError` | Nhiều listener cùng lúc, đến và đi lúc nào cũng được |
 | Sự kiện trước khi có listener | `StreamController()`: **được buffer**, listener đầu tiên nhận đủ. `async*`: chưa chạy nên chưa có sự kiện | **Mất**; listener chỉ nhận sự kiện xảy ra sau khi nó listen |
 | Pause | Báo về nguồn để nguồn ngừng tạo sự kiện | Chỉ subscription đó dừng (sự kiện được buffer riêng cho nó); nguồn vẫn phát cho listener khác |
-| Hợp với | Một chuỗi dữ liệu có thứ tự, ý nghĩa khi đầy đủ: đọc file, response HTTP, tiến độ một lần tải | Sự kiện riêng lẻ nhiều nơi quan tâm: trạng thái đăng nhập, thay đổi giỏ hàng, sự kiện hệ thống |
+| Hợp với | Một chuỗi dữ liệu có thứ tự, ý nghĩa khi đầy đủ: đọc file, response HTTP, tiến độ một lần tải | Sự kiện riêng lẻ nhiều nơi quan tâm: trạng thái đăng nhập, thay đổi kết nối mạng, sự kiện hệ thống |
 | Tạo bằng | `async*`, `StreamController()`, đa số API I/O | `StreamController.broadcast()`, `stream.asBroadcastStream()` |
 
 Kiểm tra bằng `stream.isBroadcast`.
 
 #### Ví dụ: tiến độ upload và trạng thái đăng nhập
 
-**Bài toán:** tiến độ upload là một chuỗi dành cho đúng một thanh tiến độ, và không được mất các mốc đầu. Trạng thái đăng nhập thì header và giỏ hàng cùng cần nghe.
+**Bài toán:** tiến độ upload là một chuỗi dành cho đúng một thanh tiến độ, và không được mất các mốc đầu. Trạng thái đăng nhập thì header và màn hình Settings cùng cần nghe.
 
 **Luồng chạy:**
 
@@ -192,7 +192,7 @@ Kiểm tra bằng `stream.isBroadcast`.
 2. Listener đầu tiên nhận cả hai mốc đã buffer.
 3. Listener thứ hai bị từ chối bằng `StateError`. Dòng báo lỗi in **trước** các mốc tiến độ vì sự kiện được giao bất đồng bộ.
 4. Broadcast: `add` khi chưa ai nghe, sự kiện mất.
-5. Header và giỏ hàng cùng listen.
+5. Header và Settings cùng listen.
 6. Sự kiện sau đó tới cả hai.
 
 ```mermaid
@@ -206,9 +206,9 @@ sequenceDiagram
     U-->>M: StateError ngay lập tức
     U-->>M: (2) microtask sau - giao 10 và 50
     M->>A: (4) add signedIn - không ai nghe, mất
-    M->>A: (5) header và giỏ hàng listen
+    M->>A: (5) header và Settings listen
     M->>A: (6) add signedOut
-    A-->>M: header và giỏ hàng cùng nhận signedOut
+    A-->>M: header và Settings cùng nhận signedOut
 ```
 
 **Code:**
@@ -238,11 +238,11 @@ Future<void> main() async {
   final authChanges = StreamController<AuthState>.broadcast();
   authChanges.add(AuthState.signedIn); // (4) chưa có ai nghe: sự kiện mất
   final header = authChanges.stream.listen((s) => print('Header: $s')); // (5)
-  final cart = authChanges.stream.listen((s) => print('Giỏ hàng: $s'));
+  final settings = authChanges.stream.listen((s) => print('Settings: $s'));
   authChanges.add(AuthState.signedOut); // (6) cả hai cùng nhận
   await Future<void>.delayed(Duration.zero);
   await header.cancel();
-  await cart.cancel();
+  await settings.cancel();
   await authChanges.close();
 }
 ```
@@ -254,7 +254,7 @@ Listen lần hai: Bad state: Stream has already been listened to.
 Upload: 10%
 Upload: 50%
 Header: AuthState.signedOut
-Giỏ hàng: AuthState.signedOut
+Settings: AuthState.signedOut
 ```
 
 `AuthState.signedIn` không ai nhận được: broadcast stream **không nhớ giá trị hiện tại**, màn hình mở sau khi đăng nhập không biết trạng thái cho tới lần thay đổi kế tiếp. Dart core không có tương đương Kotlin `StateFlow`; trong Flutter, giá trị hiện tại thường do `ValueNotifier` (4.1.1 ChangeNotifier and ValueNotifier (chưa có bài)) hoặc `BehaviorSubject` của rxdart (4.2.4 RxDart and Reactive Streams (chưa có bài)) giữ.
@@ -399,56 +399,56 @@ Stream có các phép biến đổi giống `Iterable`, mỗi phép trả về *
 
 Biến đổi một stream single-subscription cho ra stream single-subscription: cả pipeline vẫn chỉ có một listener ở cuối.
 
-#### Ví dụ: chuẩn hoá từ khoá tìm kiếm trước khi gọi API
+#### Ví dụ: chuẩn hoá từ khoá tìm ảnh trước khi gọi API
 
-**Bài toán:** mỗi lần người dùng gõ, ô tìm kiếm phát toàn bộ nội dung hiện tại. Cần bỏ khoảng trắng, bỏ từ khoá quá ngắn, không gọi API lại cho cùng từ khoá, gọi API tuần tự và hiện từng sản phẩm.
+**Bài toán:** app tìm ảnh trên Unsplash có ô tìm kiếm; mỗi lần người dùng gõ, ô phát toàn bộ nội dung hiện tại. Cần bỏ khoảng trắng, bỏ từ khoá quá ngắn, không gọi API lại cho cùng từ khoá, gọi API tuần tự và hiện từng ảnh.
 
 **Luồng chạy:**
 
 1. `map`: bỏ khoảng trắng hai đầu.
 2. `where`: dưới 2 ký tự thì bỏ.
-3. `distinct`: `'iph'` lặp lại và `' iph '` (sau trim) trùng giá trị liền trước, bị bỏ.
+3. `distinct`: `'cat'` lặp lại và `' cat '` (sau trim) trùng giá trị liền trước, bị bỏ.
 4. `asyncMap`: gọi API, chờ xong mới nhận từ khoá kế tiếp.
-5. `expand`: một `List` kết quả thành nhiều sự kiện, mỗi sự kiện một sản phẩm.
-6. `await for` hiển thị từng sản phẩm.
+5. `expand`: một `List` kết quả thành nhiều sự kiện, mỗi sự kiện một ảnh.
+6. `await for` hiển thị từng ảnh.
 
 ```mermaid
 flowchart LR
-    IN["i, ip, iph, iph, ' iph ', ipho"] --> M["(1) map trim"]
+    IN["c, ca, cat, cat, ' cat ', cats"] --> M["(1) map trim"]
     M --> W["(2) where length >= 2"]
     W --> D["(3) distinct"]
     D --> A["(4) asyncMap gọi API"]
-    A --> E["(5) expand từng item"]
+    A --> E["(5) expand từng ảnh"]
     E --> UI["(6) await for hiển thị"]
 ```
 
 **Code:**
 
 ```dart
-// search_pipeline.dart
+// photo_query_pipeline.dart
 import 'dart:async';
 
-// Giả lập API tìm kiếm: mất 100ms mỗi request.
-Future<List<String>> searchProducts(String keyword) async {
+// Giả lập Unsplash.searchPhotos: mất 100ms mỗi request, trả mô tả của từng ảnh.
+Future<List<String>> searchPhotos(String query) async {
   await Future.delayed(const Duration(milliseconds: 100));
-  print('  API: tìm "$keyword"');
-  return ['$keyword case', '$keyword sạc'];
+  print('  API: GET /search/photos?query=$query');
+  return ['$query #1', '$query #2'];
 }
 
-// Người dùng gõ vào ô tìm kiếm (mỗi giá trị là toàn bộ nội dung ô).
+// Người dùng gõ vào ô tìm ảnh (mỗi giá trị là toàn bộ nội dung ô).
 Stream<String> typedQueries() =>
-    Stream.fromIterable(['i', 'ip', 'iph', 'iph', ' iph ', 'ipho']);
+    Stream.fromIterable(['c', 'ca', 'cat', 'cat', ' cat ', 'cats']);
 
 Future<void> main() async {
-  final results = typedQueries()
+  final photos = typedQueries()
       .map((q) => q.trim()) // (1) chuẩn hoá: bỏ khoảng trắng hai đầu
       .where((q) => q.length >= 2) // (2) chưa đủ 2 ký tự thì không tìm
       .distinct() // (3) bỏ giá trị trùng với giá trị liền trước
-      .asyncMap(searchProducts) // (4) gọi API, chờ xong mới xử lý query kế
-      .expand((items) => items); // (5) một List kết quả -> nhiều event, mỗi event một item
+      .asyncMap(searchPhotos) // (4) gọi API, chờ xong mới xử lý query kế
+      .expand((results) => results); // (5) một List kết quả -> nhiều event, mỗi event một ảnh
 
-  await for (final item in results) {
-    print('Hiển thị: $item'); // (6)
+  await for (final photo in photos) {
+    print('Hiển thị ảnh: $photo'); // (6)
   }
 }
 ```
@@ -456,16 +456,18 @@ Future<void> main() async {
 **Kết quả:**
 
 ```text
-  API: tìm "ip"
-Hiển thị: ip case
-Hiển thị: ip sạc
-  API: tìm "iph"
-Hiển thị: iph case
-Hiển thị: iph sạc
-  API: tìm "ipho"
-Hiển thị: ipho case
-Hiển thị: ipho sạc
+  API: GET /search/photos?query=ca
+Hiển thị ảnh: ca #1
+Hiển thị ảnh: ca #2
+  API: GET /search/photos?query=cat
+Hiển thị ảnh: cat #1
+Hiển thị ảnh: cat #2
+  API: GET /search/photos?query=cats
+Hiển thị ảnh: cats #1
+Hiển thị ảnh: cats #2
 ```
+
+`searchPhotos` giả lập `Unsplash.searchPhotos` trong `desktop_photo_search/material/lib/src/unsplash/unsplash.dart` (gọi `GET /search/photos`, trả `SearchPhotosResponse`); ở đây chỉ trả mô tả ảnh dạng chuỗi.
 
 Sáu lần gõ chỉ tạo ba request, nhưng vẫn gọi API cho mọi từ khoá trung gian khi gõ nhanh; chờ ngừng gõ (debounce) cần một transformer, xem "Ví dụ thực tế".
 
@@ -666,25 +668,25 @@ Mỗi `listen` tạo một tham chiếu từ nguồn tới callback của bạn.
 // leak_demo.dart
 import 'dart:async';
 
-// CartService sống suốt vòng đời app.
-class CartService {
-  final _changes = StreamController<int>.broadcast();
-  Stream<int> get itemCount => _changes.stream;
-  bool get hasListener => _changes.hasListener;
-  void add(int count) => _changes.add(count);
+// Nguồn cảm biến gia tốc sống suốt vòng đời app (thay cho EventChannel ở phía Flutter).
+class Accelerometer {
+  final _readings = StreamController<double>.broadcast();
+  Stream<double> get readings => _readings.stream;
+  bool get hasListener => _readings.hasListener;
+  void emit(double x) => _readings.add(x);
 }
 
-// Màn hình chi tiết sản phẩm: mở rồi đóng.
-class ProductDetailScreen {
-  final CartService cart;
+// Màn hình hiện số đo cảm biến: mở rồi đóng.
+class SensorScreen {
+  final Accelerometer sensor;
   final String name;
-  StreamSubscription<int>? _sub;
+  StreamSubscription<double>? _sub;
   bool _mounted = false;
-  ProductDetailScreen(this.cart, this.name);
+  SensorScreen(this.sensor, this.name);
 
   void open() {
     _mounted = true;
-    _sub = cart.itemCount.listen((count) {
+    _sub = sensor.readings.listen((x) {
       if (!_mounted) print('$name: cập nhật UI sau khi đã đóng màn hình!');
     });
   }
@@ -696,21 +698,21 @@ class ProductDetailScreen {
 }
 
 Future<void> main() async {
-  final cart = CartService();
+  final sensor = Accelerometer();
 
-  final leaky = ProductDetailScreen(cart, 'Màn hình A')..open();
+  final leaky = SensorScreen(sensor, 'Màn hình A')..open();
   await leaky.close(cancel: false); // ❌ quên cancel
-  cart.add(1);
+  sensor.emit(0.12);
   await Future<void>.delayed(Duration.zero);
-  print('Còn listener sau khi đóng A? ${cart.hasListener}');
+  print('Còn listener sau khi đóng A? ${sensor.hasListener}');
 
   await leaky._sub?.cancel(); // dọn để demo tiếp
 
-  final fixed = ProductDetailScreen(cart, 'Màn hình B')..open();
+  final fixed = SensorScreen(sensor, 'Màn hình B')..open();
   await fixed.close(cancel: true); // ✅
-  cart.add(2);
+  sensor.emit(0.15);
   await Future<void>.delayed(Duration.zero);
-  print('Còn listener sau khi đóng B? ${cart.hasListener}');
+  print('Còn listener sau khi đóng B? ${sensor.hasListener}');
 }
 ```
 
@@ -719,6 +721,8 @@ Màn hình A: cập nhật UI sau khi đã đóng màn hình!
 Còn listener sau khi đóng A? true
 Còn listener sau khi đóng B? false
 ```
+
+`Accelerometer` ở đây đóng vai `Accelerometer.readings` của sample `platform_channels`: stream đó lấy từ `EventChannel.receiveBroadcastStream()`, nên cũng là broadcast stream. Với `EventChannel` thật, còn listener nghĩa là phía native chưa nhận lệnh huỷ, cảm biến vẫn bật và tốn pin.
 
 Lint `cancel_subscriptions` (không bật mặc định) cảnh báo subscription được tạo mà không thấy `cancel`. Bản Flutter của lỗi này ở Sai lầm 2.
 
@@ -823,19 +827,19 @@ Với stream trạng thái cho UI, mẫu hay dùng là **biến lỗi thành d�
 
 ## Ví dụ thực tế
 
-1. **Ô tìm kiếm có debounce**: chỉ gọi API khi người dùng ngừng gõ, phát trạng thái loading/kết quả/lỗi cho UI (bài toán chính dưới đây).
+1. **Ô tìm ảnh có debounce**: chỉ gọi API khi người dùng ngừng gõ, phát trạng thái loading/kết quả/lỗi cho UI (bài toán chính dưới đây).
 2. **Dữ liệu realtime** (WebSocket, Firestore snapshot, GPS): nguồn đã là Stream; việc của bạn là biến đổi và quản lý subscription theo vòng đời màn hình (WebSocket ở 5.1.4 WebSockets and GraphQL (chưa có bài)).
 3. **Hiện Stream lên UI**: widget `StreamBuilder` tự listen và cancel theo vòng đời widget ([3.1.1 Stateless and Stateful Widgets](../../session_03/widgets/stateless_stateful.md)); tạo Stream một lần, không tạo trong `build`. Kiến trúc BLoC ở 4.2.3 BLoC and Cubit (chưa có bài).
 
-### Ví dụ: ô tìm kiếm sản phẩm có debounce
+### Ví dụ: ô tìm ảnh có debounce
 
-**Bài toán:** người dùng gõ "i", "ip", "iph", "ipho" liên tục. Chỉ gọi API khi họ ngừng gõ 300 ms, không gọi lại cho cùng từ khoá, hiện loading, và lỗi API không làm hỏng ô tìm kiếm.
+**Bài toán:** người dùng gõ "c", "ca", "cat", "cats" liên tục vào ô tìm ảnh. Chỉ gọi API tìm ảnh khi họ ngừng gõ 300 ms, không gọi lại cho cùng từ khoá, hiện loading, và lỗi API không làm hỏng ô tìm kiếm.
 
 **Luồng chạy:**
 
 1. Ô tìm kiếm gọi `onTextChanged`, đưa text vào `StreamController<String>`.
-2. `debounce` chỉ cho giá trị đi qua khi 300 ms không có giá trị mới; "i", "ip", "iph" bị thay thế trước khi kịp đi qua.
-3. `distinct` bỏ từ khoá trùng lần trước (`'ipho '` sau khi trim).
+2. `debounce` chỉ cho giá trị đi qua khi 300 ms không có giá trị mới; "c", "ca", "cat" bị thay thế trước khi kịp đi qua.
+3. `distinct` bỏ từ khoá trùng lần trước (`'cats '` sau khi trim).
 4. `asyncExpand` biến mỗi từ khoá thành một chuỗi trạng thái con.
 5. Chuỗi con phát `SearchLoading` trước.
 6. Có kết quả: phát `SearchSuccess`.
@@ -847,13 +851,13 @@ sequenceDiagram
     participant UI as SearchScreen
     participant Q as StreamController
     participant P as Pipeline
-    participant API as searchApi
-    UI->>Q: (1) onTextChanged i, ip, iph, ipho
-    Q->>P: (2) debounce 300ms - chỉ ipho đi qua
+    participant API as searchPhotos
+    UI->>Q: (1) onTextChanged c, ca, cat, cats
+    Q->>P: (2) debounce 300ms - chỉ cats đi qua
     Note over P: (3) distinct
     P->>API: (4) asyncExpand gọi API
     P-->>UI: (5) SearchLoading
-    API-->>P: danh sách sản phẩm
+    API-->>P: danh sách ảnh
     P-->>UI: (6) SearchSuccess
     P-->>UI: (7) SearchFailure khi API lỗi
     UI->>Q: (8) dispose - close
@@ -863,7 +867,7 @@ sequenceDiagram
 **Code:**
 
 ```dart
-// product_search.dart
+// photo_search.dart
 import 'dart:async';
 
 // debounce: chỉ cho giá trị đi qua khi nguồn "im lặng" đủ lâu.
@@ -897,28 +901,35 @@ StreamTransformer<T, T> debounce<T>(Duration quiet) {
 
 sealed class SearchState {}
 class SearchLoading extends SearchState {
-  final String keyword;
-  SearchLoading(this.keyword);
+  final String query;
+  SearchLoading(this.query);
 }
 class SearchSuccess extends SearchState {
-  final String keyword;
-  final List<String> items;
-  SearchSuccess(this.keyword, this.items);
+  final String query;
+  final List<String> photos;
+  SearchSuccess(this.query, this.photos);
 }
 class SearchFailure extends SearchState {
   final String message;
   SearchFailure(this.message);
 }
 
-// Giả lập API: "lỗi" thì server trả 500.
-Future<List<String>> searchApi(String keyword) async {
-  await Future.delayed(const Duration(milliseconds: 100));
-  if (keyword == 'lỗi') throw StateError('500');
-  return ['$keyword #1', '$keyword #2'];
+class UnsplashException implements Exception {
+  UnsplashException(this.message);
+  final String message;
+  @override
+  String toString() => 'UnsplashException: $message';
 }
 
-// ProductSearchController: nhận text từ ô tìm kiếm, phát SearchState cho UI.
-class ProductSearchController {
+// Giả lập Unsplash.searchPhotos: với query "lake", server trả body không phải JSON.
+Future<List<String>> searchPhotos(String query) async {
+  await Future.delayed(const Duration(milliseconds: 100));
+  if (query == 'lake') throw UnsplashException('Invalid JSON received');
+  return ['$query #1', '$query #2'];
+}
+
+// PhotoSearchController: nhận text từ ô tìm ảnh, phát SearchState cho UI.
+class PhotoSearchController {
   final _queries = StreamController<String>(); // (1) nguồn: mỗi lần người dùng gõ
   late final Stream<SearchState> states = _queries.stream
       .map((q) => q.trim())
@@ -927,12 +938,12 @@ class ProductSearchController {
       .distinct() // (3) cùng từ khoá với lần trước thì không gọi lại
       .asyncExpand(_search); // (4) mỗi từ khoá -> một chuỗi trạng thái
 
-  Stream<SearchState> _search(String keyword) async* {
-    yield SearchLoading(keyword); // (5) UI hiện loading
+  Stream<SearchState> _search(String query) async* {
+    yield SearchLoading(query); // (5) UI hiện loading
     try {
-      yield SearchSuccess(keyword, await searchApi(keyword)); // (6) có kết quả
+      yield SearchSuccess(query, await searchPhotos(query)); // (6) có kết quả
     } catch (e) {
-      yield SearchFailure('Không tìm được "$keyword": $e'); // (7) lỗi thành state, stream không chết
+      yield SearchFailure('Không tìm được "$query": $e'); // (7) lỗi thành state, stream không chết
     }
   }
 
@@ -944,10 +955,10 @@ class ProductSearchController {
 Future<void> render(Stream<SearchState> states) async {
   await for (final state in states) {
     switch (state) {
-      case SearchLoading(:final keyword):
-        print('UI: đang tìm "$keyword"...');
-      case SearchSuccess(:final keyword, :final items):
-        print('UI: "$keyword" -> $items');
+      case SearchLoading(:final query):
+        print('UI: đang tìm ảnh "$query"...');
+      case SearchSuccess(:final query, :final photos):
+        print('UI: "$query" -> $photos');
       case SearchFailure(:final message):
         print('UI: $message');
     }
@@ -956,18 +967,18 @@ Future<void> render(Stream<SearchState> states) async {
 }
 
 Future<void> main() async {
-  final controller = ProductSearchController();
+  final controller = PhotoSearchController();
   final rendering = render(controller.states);
 
-  // Người dùng gõ nhanh "i", "ip", "iph", "ipho" (cách nhau 100ms) rồi dừng.
-  for (final text in ['i', 'ip', 'iph', 'ipho']) {
+  // Người dùng gõ nhanh "c", "ca", "cat", "cats" (cách nhau 100ms) rồi dừng.
+  for (final text in ['c', 'ca', 'cat', 'cats']) {
     controller.onTextChanged(text);
     await Future.delayed(const Duration(milliseconds: 100));
   }
   await Future.delayed(const Duration(milliseconds: 600));
-  controller.onTextChanged('ipho '); // trim xong trùng từ khoá cũ -> distinct bỏ qua
+  controller.onTextChanged('cats '); // trim xong trùng từ khoá cũ -> distinct bỏ qua
   await Future.delayed(const Duration(milliseconds: 600));
-  controller.onTextChanged('lỗi');
+  controller.onTextChanged('lake');
   await Future.delayed(const Duration(milliseconds: 600));
 
   await controller.dispose(); // (8)
@@ -978,14 +989,14 @@ Future<void> main() async {
 **Kết quả:**
 
 ```text
-UI: đang tìm "ipho"...
-UI: "ipho" -> [ipho #1, ipho #2]
-UI: đang tìm "lỗi"...
-UI: Không tìm được "lỗi": Bad state: 500
+UI: đang tìm ảnh "cats"...
+UI: "cats" -> [cats #1, cats #2]
+UI: đang tìm ảnh "lake"...
+UI: Không tìm được "lake": UnsplashException: Invalid JSON received
 UI: stream đã đóng
 ```
 
-Bốn lần gõ nhanh chỉ tạo một request. `sealed class` và `switch` với object pattern dùng để UI xử lý đủ mọi trạng thái; chúng thuộc [1.2.5 Classes, Mixins and Sealed Types](../dart/classes_mixins_sealed.md) và [1.2.3 Control Flow and Patterns](../dart/control_flow_patterns.md).
+Bốn lần gõ nhanh chỉ tạo một request. Chuyển thể từ `desktop_photo_search`: sample tìm khi người dùng bấm Search trong hộp thoại (`PhotoSearchModel.addSearch` trong `desktop_photo_search/material/lib/src/model/photo_search_model.dart`), không có debounce; `UnsplashException` và thông điệp `Invalid JSON received` lấy từ `unsplash.dart`. Ví dụ thêm debounce để tìm ngay trong lúc gõ. `sealed class` và `switch` với object pattern dùng để UI xử lý đủ mọi trạng thái; chúng thuộc [1.2.5 Classes, Mixins and Sealed Types](../dart/classes_mixins_sealed.md) và [1.2.3 Control Flow and Patterns](../dart/control_flow_patterns.md).
 
 > [!NOTE]
 > `asyncExpand` xử lý từng từ khoá **tuần tự**: từ khoá mới đến khi request cũ chưa xong thì phải chờ, và kết quả cũ vẫn được hiển thị. Muốn huỷ request cũ khi có từ khoá mới (Kotlin `flatMapLatest`), rxdart có `switchMap`, cùng `debounceTime` dựng sẵn thay cho transformer tự viết; xem 4.2.4 RxDart and Reactive Streams (chưa có bài).
@@ -1043,23 +1054,25 @@ Sửa: thiết kế nguồn là broadcast (`StreamController.broadcast()`), ho�
 **2. Quên cancel subscription.** Trong Flutter là lỗi `setState() called after dispose()` và rò rỉ bộ nhớ (mục 8). Mỗi `listen` trong `initState` có `cancel` trong `dispose`. Code Flutter:
 
 ```dart
-// Code Flutter: _OrderTrackingScreenState
-StreamSubscription<OrderStatus>? _statusSub;
+// Code Flutter: _SensorScreenState, đọc cảm biến qua Accelerometer.readings của platform_channels
+StreamSubscription<AccelerometerReadings>? _readingsSub;
 
 @override
 void initState() {
   super.initState();
-  _statusSub = orderService.statusChanges(orderId).listen((status) {
-    setState(() => _status = status);
+  _readingsSub = Accelerometer.readings.listen((reading) {
+    setState(() => _reading = reading);
   });
 }
 
 @override
 void dispose() {
-  _statusSub?.cancel(); // đối xứng với listen trong initState
+  _readingsSub?.cancel(); // đối xứng với listen trong initState
   super.dispose();
 }
 ```
+
+Sample `platform_channels/lib/src/event_channel_demo.dart` hiện cùng stream này bằng `StreamBuilder`, widget tự listen và cancel theo vòng đời nên không mắc lỗi trên.
 
 **3. Quên close StreamController, hoặc `await close()` khi chưa ai listen.** Cả hai đều treo: trường hợp đầu `await for` của listener không bao giờ thoát; trường hợp sau Future của `close()` chờ một listener không bao giờ đến (mục 4). Ai tạo controller thì close nó, thường trong `dispose()` của lớp sở hữu.
 
@@ -1071,10 +1084,10 @@ void dispose() {
 
 ```dart
 // ❌ ra Stream<Future<List<String>>>: request chạy chồng, UI nhận Future chứ không nhận kết quả
-queries.map((q) => searchProducts(q));
+queries.map((q) => searchPhotos(q));
 
 // ✅ ra Stream<List<String>>: chờ từng request
-queries.asyncMap(searchProducts);
+queries.asyncMap(searchPhotos);
 ```
 
 **7. Bọc `listen` trong `try`/`catch` để bắt lỗi của stream.** Không bắt được (mục 9); dùng `onError`, `handleError`, hoặc `try`/`catch` quanh `await for`.
@@ -1115,3 +1128,5 @@ queries.asyncMap(searchProducts);
 - [StreamController constructor](https://api.dart.dev/dart-async/StreamController/StreamController.html): `onListen`, `onPause`, `onResume`, `onCancel`, buffer trước khi listen.
 - [Stream.asBroadcastStream](https://api.dart.dev/dart-async/Stream/asBroadcastStream.html): giữ subscription gốc cho tới khi stream kết thúc hoặc callback huỷ nó.
 - Linter rules: [danh sách và rule set](https://dart.dev/tools/linter-rules) (`cancel_subscriptions`, `close_sinks`).
+- flutter/samples, `desktop_photo_search`: [unsplash.dart](https://github.com/flutter/samples/blob/main/desktop_photo_search/material/lib/src/unsplash/unsplash.dart) (`searchPhotos`, `UnsplashException`), [photo_search_model.dart](https://github.com/flutter/samples/blob/main/desktop_photo_search/material/lib/src/model/photo_search_model.dart): nguồn của ví dụ pipeline và ô tìm ảnh.
+- flutter/samples, `platform_channels`: [accelerometer_event_channel.dart](https://github.com/flutter/samples/blob/main/platform_channels/lib/src/accelerometer_event_channel.dart) (`EventChannel` thành `Stream<AccelerometerReadings>`), [event_channel_demo.dart](https://github.com/flutter/samples/blob/main/platform_channels/lib/src/event_channel_demo.dart) (`StreamBuilder`): nguồn của ví dụ subscription bị leak và Sai lầm 2.

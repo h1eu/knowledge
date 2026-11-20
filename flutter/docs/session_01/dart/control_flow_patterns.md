@@ -5,7 +5,7 @@ summary: Control flow là các cấu trúc quyết định câu lệnh nào ch�
 status: published
 difficulty: intermediate
 depth: standard
-estimated_reading_time: 25 phút
+estimated_reading_time: 27 phút
 tags: [flutter, dart, session-01, control-flow, switch, patterns, exhaustiveness, exceptions]
 prerequisites: [flutter.dart.variables_types, flutter.dart.functions_operators]
 related: [flutter.dart.classes_mixins_sealed, flutter.dart.collections_functional, flutter.dart.dart_for_kotlin_devs, flutter.async.futures_async_await]
@@ -48,7 +48,7 @@ String greet(Object? json) {
 }
 ```
 
-Code dài, dễ sót một bước kiểm tra, và compiler không biết bạn đã xử lý hết các trường hợp hay chưa. Ngoài ra, khi luồng chạy bình thường **không thể tiếp tục** (dữ liệu sai định dạng, hết hàng), cần một cách thoát ra và đưa lỗi lên chỗ biết cách xử lý: exception.
+Code dài, dễ sót một bước kiểm tra, và compiler không biết bạn đã xử lý hết các trường hợp hay chưa. Ngoài ra, khi luồng chạy bình thường **không thể tiếp tục** (dữ liệu sai định dạng, file không đọc được), cần một cách thoát ra và đưa lỗi lên chỗ biết cách xử lý: exception.
 
 ## Sau khi học xong
 
@@ -75,28 +75,28 @@ Phần này giống Kotlin và Java, chỉ khác vài điểm:
 - **Vòng lặp**: `for (var i = 0; i < n; i++)` khi cần chỉ số; `for (final item in items)` duyệt mọi `Iterable`; `while` kiểm tra điều kiện trước, `do-while` chạy ít nhất một lần.
 - **`break`** thoát vòng lặp gần nhất, **`continue`** bỏ qua phần còn lại của lượt hiện tại. Gắn **label** (`rows:`) trước vòng lặp để `break rows;` / `continue rows;` tác động thẳng vào vòng ngoài, thay vì dùng biến cờ.
 
-#### Ví dụ: tìm ghế trống đầu tiên trong sơ đồ rạp
+#### Ví dụ: tìm khung giờ trống đầu tiên trong lịch tuần
 
-**Bài toán:** sơ đồ ghế là danh sách các hàng; mỗi ô là ghế đã bán, ghế trống hoặc lối đi. Cần tìm ghế trống đầu tiên rồi dừng ngay. `break` thường chỉ thoát vòng trong, nên cần label.
+**Bài toán:** lịch tuần là danh sách các ngày; mỗi ô là một khung giờ đã có lịch, còn trống hoặc giờ nghỉ trưa. Cần tìm khung trống đầu tiên để xếp cuộc họp rồi dừng ngay. `break` thường chỉ thoát vòng trong, nên cần label.
 
 **Luồng chạy:**
 
-1. Vòng ngoài (gắn label `rows`) duyệt từng hàng.
-2. Vòng trong duyệt từng ô của hàng.
-3. Ô là lối đi thì `continue` sang ô kế tiếp.
-4. Ô là ghế trống thì ghi lại vị trí và `break rows`: thoát **cả hai** vòng.
-5. In kết quả (hoặc "Hết ghế").
+1. Vòng ngoài (gắn label `days`) duyệt từng ngày.
+2. Vòng trong duyệt từng khung giờ của ngày.
+3. Khung là giờ nghỉ trưa thì `continue` sang khung kế tiếp.
+4. Khung còn trống thì ghi lại vị trí và `break days`: thoát **cả hai** vòng.
+5. In kết quả (hoặc "Không còn khung trống").
 
 ```mermaid
 flowchart TD
-    A["(1) Hàng tiếp theo"] --> B["(2) Ô tiếp theo trong hàng"]
-    B --> C{"(3) Lối đi?"}
+    A["(1) Ngày tiếp theo"] --> B["(2) Khung giờ tiếp theo trong ngày"]
+    B --> C{"(3) Nghỉ trưa?"}
     C -->|"có: continue"| B
-    C -->|không| D{"(4) Ghế trống?"}
-    D -->|"có: break rows"| E["(5) In kết quả"]
-    D -->|không| F{"Hết ô trong hàng?"}
+    C -->|không| D{"(4) Khung trống?"}
+    D -->|"có: break days"| E["(5) In kết quả"]
+    D -->|không| F{"Hết khung trong ngày?"}
     F -->|chưa| B
-    F -->|rồi| G{"Hết hàng?"}
+    F -->|rồi| G{"Hết ngày?"}
     G -->|chưa| A
     G -->|rồi| E
 ```
@@ -104,10 +104,10 @@ flowchart TD
 **Code:**
 
 ```dart
-// seat_finder.dart
+// free_slot.dart
 void main() {
-  // 'X' = đã bán, 'O' = còn trống, '_' = lối đi
-  const seatMap = [
+  // 'X' = đã có lịch, 'O' = còn trống, '_' = nghỉ trưa
+  const week = [
     ['X', 'X', '_', 'X', 'X'],
     ['X', 'X', '_', 'O', 'X'],
     ['O', 'O', '_', 'O', 'O'],
@@ -116,32 +116,32 @@ void main() {
   String? firstFree;
   var checked = 0;
 
-  rows:
-  for (var row = 0; row < seatMap.length; row++) {     // (1) duyệt từng hàng
-    for (var col = 0; col < seatMap[row].length; col++) { // (2) duyệt từng ô
-      final cell = seatMap[row][col];
-      if (cell == '_') continue;                        // (3) lối đi: bỏ qua ô này
+  days:
+  for (var day = 0; day < week.length; day++) {         // (1) duyệt từng ngày
+    for (var slot = 0; slot < week[day].length; slot++) { // (2) duyệt từng khung giờ
+      final cell = week[day][slot];
+      if (cell == '_') continue;                         // (3) nghỉ trưa: bỏ qua khung này
       checked++;
       if (cell == 'O') {
-        firstFree = 'Hàng ${row + 1}, ghế ${col + 1}';  // (4) tìm thấy
-        break rows;                                     //     thoát cả hai vòng lặp
+        firstFree = 'Thứ ${day + 2}, khung ${slot + 1}'; // (4) tìm thấy
+        break days;                                      //     thoát cả hai vòng lặp
       }
     }
   }
 
-  print(firstFree ?? 'Hết ghế');                        // (5) sau vòng lặp
-  print('Đã kiểm tra $checked ghế');
+  print(firstFree ?? 'Không còn khung trống');           // (5) sau vòng lặp
+  print('Đã kiểm tra $checked khung');
 }
 ```
 
-**Kết quả:** `dart run seat_finder.dart` in:
+**Kết quả:** `dart run free_slot.dart` in:
 
 ```text
-Hàng 2, ghế 4
-Đã kiểm tra 7 ghế
+Thứ 3, khung 4
+Đã kiểm tra 7 khung
 ```
 
-Hàng 3 không được duyệt vì `break rows` dừng cả vòng ngoài. Chỉ viết `break` thì vòng ngoài chạy tiếp sang hàng 3 và `firstFree` bị ghi đè.
+Thứ 4 (hàng thứ ba) không được duyệt vì `break days` dừng cả vòng ngoài. Chỉ viết `break` thì vòng ngoài chạy tiếp sang Thứ 4 và `firstFree` bị ghi đè.
 
 ### Switch statement
 
@@ -271,7 +271,7 @@ Các loại pattern chính, xếp theo độ ưu tiên từ thấp tới cao (d�
 | Cast | `p as int` | Ép kiểu rồi khớp tiếp; **ném lỗi** nếu giá trị không đúng kiểu |
 | Null-check | `p?` | Giá trị khác `null` (null chỉ là không khớp) |
 | Null-assert | `p!` | Giá trị khác `null`; **ném lỗi** nếu là `null` |
-| Constant | `304`, `'ok'`, `null`, `Zone.inner`, `const (1 + 2)` | Giá trị `==` hằng số |
+| Constant | `304`, `'ok'`, `null`, `TimeOfDay.night`, `const (1 + 2)` | Giá trị `==` hằng số |
 | Variable | `var x`, `final String s`, `int n` | Luôn khớp (có kiểu thì phải đúng kiểu), bind giá trị vào biến |
 | Wildcard | `_`, `int _` | Luôn khớp (có kiểu thì phải đúng kiểu), không bind gì |
 | List | `[a, b]`, `[first, ...rest]` | Là `List` và **đúng số phần tử** (trừ khi có một rest element `...`) |
@@ -293,8 +293,8 @@ Destructuring là dùng pattern ở irrefutable context để **khai báo nhiề
 
 ```dart
 // Record: hàm trả nhiều giá trị, nơi gọi tách ra ngay
-(String, int) topSeller() => ('Áo thun', 120);
-final (name, sold) = topSeller();               // name = 'Áo thun', sold = 120
+(String, int) serverAddress() => ('api.example.com', 443);
+final (host, port) = serverAddress();           // host = 'api.example.com', port = 443
 
 // Record có field tên
 final ({String city, int zip}) address = (city: 'Huế', zip: 49000);
@@ -517,6 +517,36 @@ error - The type 'ProfileState' isn't exhaustively matched by the switch cases s
 
 Exhaustiveness đi sâu cả vào field: nếu bỏ case `followers: 0` và đổi case còn lại thành `ProfileLoaded(:final name, followers: > 0)`, compiler báo thiếu `ProfileLoaded(followers: int())`, vì `> 0` không phủ hết `int`.
 
+Sample `compass_app` dựa vào đúng cơ chế này cho kết quả của mọi repository: `Result<T>` là sealed class với hai subtype `Ok` (có `value`) và `Error` (có `error`), và ViewModel xử lý nó bằng switch statement. Vì `Result` là sealed type, switch statement cũng phải đầy đủ:
+
+```dart
+// Rút gọn từ compass_app/app/lib/utils/result.dart
+sealed class Result<T> {
+  const Result();
+}
+
+final class Ok<T> extends Result<T> {
+  const Ok(this.value);
+  final T value;
+}
+
+final class Error<T> extends Result<T> { // che Error của dart:core trong file này
+  const Error(this.error);
+  final Exception error;
+}
+
+void showActivities(Result<List<String>> result) {
+  switch (result) {
+    case Ok():
+      print('Đã tải ${result.value.length} hoạt động'); // result đã được promote thành Ok
+    case Error():
+      print('Lỗi: ${result.error}');
+  }
+}
+```
+
+Trong thân `case Ok():`, biến cục bộ `result` được promote sang `Ok<List<String>>` nên đọc được `value` mà không cần cast. Bỏ `case Error():` thì `dart analyze` báo `non_exhaustive_switch_statement`: thiếu `Error<List<String>>()`.
+
 ### Exception đồng bộ
 
 Khi một hàm không thể tiếp tục luồng bình thường, nó **ném** (throw) một object. Luồng chạy dừng tại đó và đi ngược lên chuỗi lời gọi tới khối `try` gần nhất có mệnh đề bắt phù hợp. Không ai bắt thì chương trình Dart dòng lệnh in lỗi kèm stack trace rồi dừng; trong Flutter, framework nhận lỗi qua cơ chế báo lỗi của nó.
@@ -541,14 +571,14 @@ Chỉ class **extend** `Error` mới tự ghi stack trace vào getter `stackTrac
 **Bắt:**
 
 ```dart
-// Đặt giữ hàng từ ô nhập số lượng
+// Đọc file cài đặt đã lưu (dart:io, dart:convert)
 try {
-  final quantity = int.parse(input);
-  reserve(quantity);
+  final text = File(path).readAsStringSync();
+  applySettings(jsonDecode(text));
 } on FormatException catch (e) {     // on: lọc theo kiểu; catch: lấy object
-  showError('Số lượng không hợp lệ: ${e.source}');
-} on OutOfStockException {           // chỉ cần kiểu, không cần object
-  showError('Hết hàng');
+  showError('File cài đặt hỏng: ${e.message}');
+} on FileSystemException {           // chỉ cần kiểu, không cần object
+  showError('Không đọc được file cài đặt');
 } catch (e, stackTrace) {            // không có on: bắt mọi thứ còn lại
   logger.severe('Lỗi không mong đợi', e, stackTrace);
   rethrow;                           // ném tiếp đúng object và stack trace gốc
@@ -567,25 +597,25 @@ try {
 > [!IMPORTANT]
 > Bài này chỉ nói về exception **đồng bộ**: lỗi ném ra trong lúc khối `try` đang chạy. Lỗi bên trong một `Future` hay `Stream` chỉ bắt được bằng `try`/`catch` khi bạn `await` nó; chi tiết ở [1.3.1 Futures and Async/Await](../async/futures_async_await.md).
 
-#### Ví dụ: nhập đơn hàng từ file CSV
+#### Ví dụ: nhập danh mục sách từ file CSV
 
-**Bài toán:** nhập đơn từ CSV, mỗi dòng `mã,tên,số lượng`. Dòng sai định dạng thì bỏ qua, ghi lỗi, đi tiếp; bản tổng kết luôn được in, kể cả khi một bug (một `Error`) làm vỡ vòng lặp.
+**Bài toán:** nhập sách vào thư viện từ CSV, mỗi dòng `tên sách,tác giả,năm xuất bản`. Dòng sai định dạng thì bỏ qua, ghi lỗi, đi tiếp; bản tổng kết luôn được in, kể cả khi một bug (một `Error`) làm vỡ vòng lặp. Dữ liệu sách lấy từ sample `navigation_and_routing`.
 
 **Luồng chạy:**
 
 1. Duyệt từng dòng.
-2. `parseQuantity` kiểm tra số cột; sai thì ném `InvalidOrderLine` (implement `Exception`).
-3. `int.parse` ném `FormatException` nếu số lượng không phải số.
+2. `parseBook` kiểm tra số cột; sai thì ném `InvalidBookLine` (implement `Exception`).
+3. `int.parse` ném `FormatException` nếu năm xuất bản không phải số.
 4. Hai mệnh đề `on ... catch` bắt đúng hai loại lỗi dữ liệu, ghi lại rồi đi tiếp. Một `Error` (bug) không khớp mệnh đề nào nên lọt ra ngoài.
 5. `finally` của khối `try` ngoài luôn in tổng kết.
 
 ```mermaid
 flowchart TD
     A["(1) Dòng tiếp theo"] --> B{"(2) Đủ 3 cột?"}
-    B -->|"không: throw InvalidOrderLine"| E["(4) on InvalidOrderLine: ghi lỗi"]
+    B -->|"không: throw InvalidBookLine"| E["(4) on InvalidBookLine: ghi lỗi"]
     B -->|có| C{"(3) int.parse thành công?"}
     C -->|"không: FormatException"| F["(4) on FormatException: ghi lỗi"]
-    C -->|có| D["Cộng vào tổng"]
+    C -->|có| D["Thêm vào danh sách đã nhập"]
     D --> H{"Hết dòng?"}
     E --> H
     F --> H
@@ -596,9 +626,9 @@ flowchart TD
 **Code:**
 
 ```dart
-// order_import.dart
-class InvalidOrderLine implements Exception {
-  InvalidOrderLine(this.lineNumber, this.reason);
+// book_import.dart
+class InvalidBookLine implements Exception {
+  InvalidBookLine(this.lineNumber, this.reason);
   final int lineNumber;
   final String reason;
 
@@ -606,29 +636,29 @@ class InvalidOrderLine implements Exception {
   String toString() => 'Dòng $lineNumber: $reason';
 }
 
-int parseQuantity(String line, int lineNumber) {
+({String title, int year}) parseBook(String line, int lineNumber) {
   final columns = line.split(',');
   if (columns.length != 3) {
-    throw InvalidOrderLine(lineNumber, 'cần 3 cột, có ${columns.length}'); // (2)
+    throw InvalidBookLine(lineNumber, 'cần 3 cột, có ${columns.length}'); // (2)
   }
-  return int.parse(columns[2]); // (3) có thể ném FormatException
+  return (title: columns[0], year: int.parse(columns[2])); // (3) có thể ném FormatException
 }
 
-void importOrders(List<String> lines) {
-  var total = 0;
+void importBooks(List<String> lines) {
+  final books = <({String title, int year})>[];
   final errors = <String>[];
   try {
     for (var i = 0; i < lines.length; i++) {           // (1) từng dòng
       try {
-        total += parseQuantity(lines[i], i + 1);
-      } on InvalidOrderLine catch (e) {                // (4) lỗi dữ liệu: ghi lại, đi tiếp
+        books.add(parseBook(lines[i], i + 1));
+      } on InvalidBookLine catch (e) {                 // (4) lỗi dữ liệu: ghi lại, đi tiếp
         errors.add(e.toString());
       } on FormatException catch (e) {
-        errors.add('Dòng ${i + 1}: số lượng "${e.source}" không phải số');
+        errors.add('Dòng ${i + 1}: năm "${e.source}" không phải số');
       }
     }
   } finally {
-    print('Tổng số lượng: $total, lỗi: ${errors.length}'); // (5) luôn chạy
+    print('Đã nhập ${books.length} sách, lỗi: ${errors.length}'); // (5) luôn chạy
   }
   for (final error in errors) {
     print(error);
@@ -636,36 +666,40 @@ void importOrders(List<String> lines) {
 }
 
 void main() {
-  importOrders([
-    'SKU-01,Áo thun,2',
-    'SKU-02,Quần jean',
-    'SKU-03,Mũ,ba',
-    'SKU-04,Tất,5',
+  importBooks([
+    'Left Hand of Darkness,Ursula K. Le Guin,1969',
+    'Kindred,Octavia E. Butler',
+    'Too Like the Lightning,Ada Palmer,năm 2016',
+    'The Lathe of Heaven,Ursula K. Le Guin,1971',
   ]);
 }
 ```
 
+Tên sách và tác giả lấy từ `navigation_and_routing/lib/src/data/library.dart`; cột năm xuất bản thêm vào để có dữ liệu cần parse.
+
 **Kết quả:**
 
 ```text
-Tổng số lượng: 7, lỗi: 2
+Đã nhập 2 sách, lỗi: 2
 Dòng 2: cần 3 cột, có 2
-Dòng 3: số lượng "ba" không phải số
+Dòng 3: năm "năm 2016" không phải số
 ```
 
-Dòng 1 và 4 được cộng (2 + 5). Nếu thay hai mệnh đề `on` bằng một `catch (e)`, hai dòng lỗi vẫn bị bỏ qua, nhưng một bug như đọc nhầm `columns[3]` (`RangeError`) cũng bị ghi thành "lỗi dữ liệu" và vòng lặp chạy tiếp như không có gì. Đó là lý do lọc bằng `on`.
+Dòng 1 và 4 được nhập. Nếu thay hai mệnh đề `on` bằng một `catch (e)`, hai dòng lỗi vẫn bị bỏ qua, nhưng một bug như đọc nhầm `columns[3]` (`RangeError`) cũng bị ghi thành "lỗi dữ liệu" và vòng lặp chạy tiếp như không có gì. Đó là lý do lọc bằng `on`.
 
 ## Ví dụ thực tế
 
-### Định tuyến deep link sang màn hình
+### Định tuyến đường dẫn sang màn hình
 
-**Bài toán chính:** app nhận deep link như `https://shop.example/product/42` hoặc `https://shop.example/search?q=giày&page=3` và phải chọn đúng màn hình. Đường dẫn là list các segment, query là map: đúng địa bàn của list pattern và map pattern. Kết quả định tuyến là sealed class, nên nơi hiển thị bị compiler bắt xử lý đủ mọi route.
+**Bài toán chính:** app thư viện sách nhận đường dẫn (từ deep link hoặc thanh địa chỉ trên web) như `/books/popular`, `/books/all/book/2` hay `/search?q=le guin&page=2` và phải chọn đúng màn hình. Đường dẫn là list các segment, query là map: đúng địa bàn của list pattern và map pattern. Kết quả định tuyến là sealed class, nên nơi hiển thị bị compiler bắt xử lý đủ mọi route.
+
+Các đường dẫn `/books/<tab>` và `/books/<tab>/book/<bookId>` theo đúng route của sample `navigation_and_routing`; sample dùng package `go_router` để khớp đường dẫn, ví dụ dưới đây tự khớp bằng pattern để thấy cơ chế. Route `/search` thêm vào để minh hoạ map pattern trên query.
 
 **Luồng chạy:**
 
 1. Switch expression trên `uri.pathSegments` (`List<String>`).
-2. List rỗng (`/`) là trang chủ.
-3. `['product' || 'p', final idText]`: đúng hai segment, segment đầu là `product` hoặc alias cũ `p`. Switch lồng trên `int.tryParse(idText)`: null-check pattern `final id?` cộng guard `id > 0`.
+2. List rỗng (`/`) mở tab sách phổ biến, như `initialLocation` của sample. `['books', final tab && ('popular' || 'new' || 'all')]`: logical-and vừa bind `tab` vừa kiểm tra nó thuộc ba tab hợp lệ.
+3. `['books', 'popular' || 'new' || 'all', 'book', final idText]`: đúng bốn segment, segment thứ hai là một trong ba tab. Switch lồng trên `int.tryParse(idText)`: null-check pattern `final id?` cộng guard `id >= 0` (id sách trong sample bắt đầu từ 0).
 4. `['search']`: switch lồng trên `uri.queryParameters`. Case có `page` đặt **trước** case chỉ có `q`, vì map pattern bỏ qua key thừa (Sai lầm 2).
 5. Mọi đường dẫn khác: `NotFoundRoute`.
 6. `screenTitle` switch trên sealed `AppRoute` không có `_`: quên xử lý route mới là lỗi compile.
@@ -673,16 +707,16 @@ Dòng 1 và 4 được cộng (2 + 5). Nếu thay hai mệnh đề `on` bằng m
 ```mermaid
 flowchart TD
     U["Uri.parse(link)"] --> S{"(1) pathSegments"}
-    S -->|"(2) rỗng"| H["HomeRoute"]
-    S -->|"(3) product hoặc p, idText"| P{"id là số > 0?"}
-    P -->|có| PR["ProductRoute(id)"]
+    S -->|"(2) rỗng hoặc books, tab"| B["BooksRoute(tab)"]
+    S -->|"(3) books, tab, book, idText"| P{"id là số >= 0?"}
+    P -->|có| BD["BookDetailsRoute(id)"]
     P -->|không| NF["NotFoundRoute"]
     S -->|"(4) search"| Q{"query có q?"}
     Q -->|có| SR["SearchRoute(query, page)"]
     Q -->|không| NF
     S -->|"(5) còn lại"| NF
-    H --> T["(6) screenTitle: switch đầy đủ trên AppRoute"]
-    PR --> T
+    B --> T["(6) screenTitle: switch đầy đủ trên AppRoute"]
+    BD --> T
     SR --> T
     NF --> T
 ```
@@ -690,14 +724,17 @@ flowchart TD
 **Code:**
 
 ```dart
-// deep_link.dart
+// library_route.dart
 sealed class AppRoute {}
 
-class HomeRoute extends AppRoute {}
+class BooksRoute extends AppRoute {
+  BooksRoute(this.tab);
+  final String tab; // 'popular', 'new' hoặc 'all'
+}
 
-class ProductRoute extends AppRoute {
-  ProductRoute(this.id);
-  final int id;
+class BookDetailsRoute extends AppRoute {
+  BookDetailsRoute(this.bookId);
+  final int bookId;
 }
 
 class SearchRoute extends AppRoute {
@@ -711,11 +748,12 @@ class NotFoundRoute extends AppRoute {
   final Uri uri;
 }
 
-AppRoute parseDeepLink(Uri uri) => switch (uri.pathSegments) { // (1)
-      [] => HomeRoute(),                                        // (2)
-      ['product' || 'p', final idText] =>                       // (3)
+AppRoute parseLocation(Uri uri) => switch (uri.pathSegments) { // (1)
+      [] => BooksRoute('popular'),                              // (2)
+      ['books', final tab && ('popular' || 'new' || 'all')] => BooksRoute(tab), // (2)
+      ['books', 'popular' || 'new' || 'all', 'book', final idText] => // (3)
         switch (int.tryParse(idText)) {
-          final id? when id > 0 => ProductRoute(id),
+          final id? when id >= 0 => BookDetailsRoute(id),
           _ => NotFoundRoute(uri),
         },
       ['search'] => switch (uri.queryParameters) {              // (4)
@@ -728,8 +766,10 @@ AppRoute parseDeepLink(Uri uri) => switch (uri.pathSegments) { // (1)
     };
 
 String screenTitle(AppRoute route) => switch (route) {          // (6)
-      HomeRoute() => 'Trang chủ',
-      ProductRoute(:final id) => 'Sản phẩm #$id',
+      BooksRoute(tab: 'popular') => 'Sách phổ biến',
+      BooksRoute(tab: 'new') => 'Sách mới',
+      BooksRoute() => 'Tất cả sách',
+      BookDetailsRoute(:final bookId) => 'Chi tiết sách #$bookId',
       SearchRoute(:final query, page: 1) => 'Tìm "$query"',
       SearchRoute(:final query, :final page) => 'Tìm "$query" · trang $page',
       NotFoundRoute(:final uri) => 'Không tìm thấy ${uri.path}',
@@ -737,51 +777,56 @@ String screenTitle(AppRoute route) => switch (route) {          // (6)
 
 void main() {
   const links = [
-    'https://shop.example/',
-    'https://shop.example/product/42',
-    'https://shop.example/p/42',
-    'https://shop.example/product/abc',
-    'https://shop.example/search?q=giày&page=3',
-    'https://shop.example/search?q=áo',
-    'https://shop.example/cart/checkout',
+    'https://books.example/',
+    'https://books.example/books/new',
+    'https://books.example/books/popular/book/0',
+    'https://books.example/books/all/book/-1',
+    'https://books.example/search?q=le guin&page=2',
+    'https://books.example/search?q=kindred',
+    'https://books.example/books/old',
   ];
   for (final link in links) {
-    print(screenTitle(parseDeepLink(Uri.parse(link))));
+    print(screenTitle(parseLocation(Uri.parse(link))));
   }
 }
 ```
 
+Chuyển thể từ `navigation_and_routing/lib/src/app.dart` (cấu trúc route).
+
 **Kết quả:**
 
 ```text
-Trang chủ
-Sản phẩm #42
-Sản phẩm #42
-Không tìm thấy /product/abc
-Tìm "giày" · trang 3
-Tìm "áo"
-Không tìm thấy /cart/checkout
+Sách phổ biến
+Sách mới
+Chi tiết sách #0
+Không tìm thấy /books/all/book/-1
+Tìm "le guin" · trang 2
+Tìm "kindred"
+Không tìm thấy /books/old
 ```
 
-Trong app Flutter, `screenTitle` sẽ trả về widget màn hình tương ứng; thư viện router làm việc này ở quy mô lớn hơn với cùng ý tưởng khớp đường dẫn.
+Trong app Flutter, `screenTitle` sẽ trả về widget màn hình tương ứng; thư viện router như `go_router` làm việc này ở quy mô lớn hơn với cùng ý tưởng khớp đường dẫn. Bản thân sample cũng dùng switch expression kèm guard để chọn tab đang sáng trên thanh điều hướng: `switch (state.uri.path) { var p when p.startsWith('/books') => 0, ... }`.
 
-### Tính phí vận chuyển theo hai tiêu chí
+### Xếp hoạt động vào nhóm theo hai tiêu chí
 
-Kết quả phụ thuộc **tổ hợp** nhiều giá trị thì gom thành record rồi switch trên record. `Zone` là enum nên compiler kiểm tra được mọi vùng đã có giá; khối lượng là `double` nên phủ bằng `_`.
+Kết quả phụ thuộc **tổ hợp** nhiều giá trị thì gom thành record rồi switch trên record. Màn hình chọn hoạt động của sample `compass_app` chia hoạt động thành nhóm ban ngày và buổi tối theo enum `TimeOfDay`; thêm tiêu chí `familyFriendly` để gắn nhãn. `TimeOfDay` là enum và `familyFriendly` là `bool`, nên compiler kiểm tra được mọi tổ hợp đã có nhãn; ở nhóm buổi tối, `_` phủ cả `true` lẫn `false`.
 
 ```dart
-enum Zone { inner, suburb, province }
+enum TimeOfDay { any, morning, afternoon, evening, night }
 
-int shippingFee(Zone zone, double kg) => switch ((zone, kg)) {
-      (Zone.inner, <= 3) => 15000,
-      (Zone.inner, _) => 25000,
-      (Zone.suburb, <= 3) => 25000,
-      (Zone.suburb || Zone.province, _) => 40000,
+String sectionOf(TimeOfDay timeOfDay, bool familyFriendly) =>
+    switch ((timeOfDay, familyFriendly)) {
+      (TimeOfDay.any || TimeOfDay.morning || TimeOfDay.afternoon, true) =>
+        'Ban ngày · hợp gia đình',
+      (TimeOfDay.any || TimeOfDay.morning || TimeOfDay.afternoon, false) =>
+        'Ban ngày',
+      (TimeOfDay.evening || TimeOfDay.night, _) => 'Buổi tối',
     };
-// shippingFee(Zone.inner, 2) == 15000, shippingFee(Zone.suburb, 5) == 40000
+// sectionOf(TimeOfDay.morning, true) == 'Ban ngày · hợp gia đình'
+// sectionOf(TimeOfDay.night, true) == 'Buổi tối'
 ```
 
-Thêm `Zone.island` vào enum mà quên thêm giá là lỗi compile ngay tại hàm này.
+Enum `TimeOfDay` lấy từ `compass_app/app/lib/domain/models/activity/activity.dart`. Thêm một giá trị mới vào enum mà quên xếp nhóm là lỗi compile ngay tại hàm này.
 
 ## So sánh với các cách tiếp cận khác
 
@@ -802,7 +847,7 @@ Switch expression gần với `when` của Kotlin. Điểm khác cần nhớ (b�
 
 - **`if`/`else`**: điều kiện `bool` đơn giản, một hai nhánh. Đừng đổi `if (count > 0)` thành switch chỉ vì có pattern.
 - **if-case**: chỉ quan tâm **một** hình dạng và cần lấy dữ liệu ra (một key trong JSON, một loại message).
-- **Switch expression**: từ một giá trị **tính ra** một giá trị (chuỗi hiển thị, widget, route, phí); lựa chọn mặc định khi mọi nhánh trả về cùng một kiểu.
+- **Switch expression**: từ một giá trị **tính ra** một giá trị (chuỗi hiển thị, widget, route, nhãn); lựa chọn mặc định khi mọi nhánh trả về cùng một kiểu.
 - **Switch statement**: mỗi nhánh **thực thi** câu lệnh có side effect (ghi log, gọi API, cập nhật state).
 
 **Có dùng `_` hay không:**
@@ -820,18 +865,18 @@ Switch expression gần với `when` của Kotlin. Điểm khác cần nhớ (b�
 ### 1. Dùng record pattern để tách MapEntry
 
 ```dart
-for (final (:key, :value) in prices.entries) {
+for (final (:key, :value) in headers.entries) {
   print('$key: $value');
 }
-// error - The matched value of type 'MapEntry<String, int>' isn't assignable to the
+// error - The matched value of type 'MapEntry<String, String>' isn't assignable to the
 // required type '({Object? key, Object? value})'.
 ```
 
-`MapEntry` là class có getter `key`, `value`, không phải record. Sửa: `for (final MapEntry(:key, :value) in prices.entries)`.
+`MapEntry` là class có getter `key`, `value`, không phải record. Sửa: `for (final MapEntry(:key, :value) in headers.entries)`.
 
 ### 2. Tưởng list pattern cũng bỏ qua phần thừa như map pattern
 
-`case ['search', final keyword]:` không khớp `['search', 'giày', 'nam']` vì list pattern đòi đúng số phần tử; cần chấp nhận phần đuôi thì thêm rest: `['search', final keyword, ...]`. Ngược lại, map pattern bỏ qua key thừa, nên case ít key đặt trước sẽ nuốt case nhiều key đặt sau: đặt case cụ thể hơn lên trên.
+`case ['books', final tab]:` không khớp `['books', 'all', 'book', '2']` vì list pattern đòi đúng số phần tử; cần chấp nhận phần đuôi thì thêm rest: `['books', final tab, ...]`. Ngược lại, map pattern bỏ qua key thừa, nên case ít key đặt trước sẽ nuốt case nhiều key đặt sau: đặt case cụ thể hơn lên trên.
 
 ### 3. Destructure dữ liệu chưa kiểm chứng ở irrefutable context
 
@@ -859,7 +904,7 @@ Trong case, tên trần là constant pattern. Sửa bằng guard: `final n when 
 
 ### 6. `catch (e)` không lọc kiểu
 
-Bắt cả `Error` (`RangeError`, `TypeError`) rồi hiện "Có lỗi, thử lại" làm bug bị che đi. Lọc bằng `on FormatException`, `on OutOfStockException`...; chỉ bắt tất cả ở tầng ngoài cùng để ghi log, báo crash, rồi `rethrow`.
+Bắt cả `Error` (`RangeError`, `TypeError`) rồi hiện "Có lỗi, thử lại" làm bug bị che đi. Lọc bằng `on FormatException`, `on FileSystemException`...; chỉ bắt tất cả ở tầng ngoài cùng để ghi log, báo crash, rồi `rethrow`.
 
 ### 7. `throw e` thay vì `rethrow`
 
@@ -867,7 +912,7 @@ Stack trace bắt đầu lại từ dòng `throw e`, báo cáo crash chỉ tới
 
 ### 8. Ném String, hoặc dùng assert để kiểm tra input
 
-`throw 'Sai mật khẩu'` chạy được, nhưng `on Exception` không bắt được nó và nó không mang ý nghĩa Exception hay Error. `assert(amount > 0)` để chặn số tiền âm từ người dùng thì ở bản release kiểm tra biến mất. Định nghĩa `class InvalidAmount implements Exception` và `throw` thật.
+`throw 'Sai mật khẩu'` chạy được, nhưng `on Exception` không bắt được nó và nó không mang ý nghĩa Exception hay Error. `assert(guests > 0)` để chặn số khách người dùng nhập vào thì ở bản release kiểm tra biến mất. Định nghĩa `class InvalidGuestCount implements Exception` và `throw` thật.
 
 ## Lịch sử phát triển
 
@@ -898,3 +943,5 @@ Stack trace bắt đầu lại từ dòng `throw e`, báo cáo crash chỉ tới
 - [Error handling: throw, catch, finally, assert](https://dart.dev/language/error-handling) (dart.dev)
 - [Error class](https://api.dart.dev/dart-core/Error-class.html) và [Exception class](https://api.dart.dev/dart-core/Exception-class.html) (api.dart.dev)
 - [Dart SDK CHANGELOG](https://github.com/dart-lang/sdk/blob/main/CHANGELOG.md): các mục 3.10.0, 3.7.0, 3.0.0, 2.16.0
+- Sample [`navigation_and_routing/lib/src/app.dart`](https://github.com/flutter/samples/blob/main/navigation_and_routing/lib/src/app.dart) (route `/books/<tab>/book/<bookId>`) và [`navigation_and_routing/lib/src/data/library.dart`](https://github.com/flutter/samples/blob/main/navigation_and_routing/lib/src/data/library.dart) (dữ liệu sách) (flutter/samples)
+- Sample [`compass_app/app/lib/utils/result.dart`](https://github.com/flutter/samples/blob/main/compass_app/app/lib/utils/result.dart) (sealed `Result`) và [`compass_app/app/lib/domain/models/activity/activity.dart`](https://github.com/flutter/samples/blob/main/compass_app/app/lib/domain/models/activity/activity.dart) (enum `TimeOfDay`) (flutter/samples)

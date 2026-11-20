@@ -35,17 +35,17 @@ UI phải phản ánh dữ liệu đang thay đổi. View system của Android l
 Hiểu sai sẽ gặp lỗi như đoạn dưới: biên dịch được (analyzer chỉ cảnh báo `must_be_immutable`), nhưng bấm nút thì con số không bao giờ đổi.
 
 ```dart
-// quantity_label.dart: phản ví dụ
-class QuantityLabel extends StatelessWidget {
-  QuantityLabel({super.key});
+// tap_counter.dart: phản ví dụ (bộ đếm của app mẫu `flutter create`, viết sai)
+class TapCounter extends StatelessWidget {
+  TapCounter({super.key});
 
-  int quantity = 1; // field có thể đổi trong một widget
+  int counter = 0; // field có thể đổi trong một widget
 
   @override
   Widget build(BuildContext context) {
     return TextButton(
-      onPressed: () => quantity++, // dữ liệu đổi, nhưng không ai báo framework build lại
-      child: Text('Số lượng: $quantity'),
+      onPressed: () => counter++, // dữ liệu đổi, nhưng không ai báo framework build lại
+      child: Text('Đã bấm $counter lần'),
     );
   }
 }
@@ -84,7 +84,7 @@ Widget bị bỏ sau mỗi lần build, nên cần thứ sống lâu hơn để 
 ```mermaid
 flowchart LR
     subgraph W["Widget tree (tạo lại mỗi build)"]
-        W1["OrderCard"] --> W2["Padding"] --> W3["Text"] --> W4["RichText"]
+        W1["SectionTitle"] --> W2["Padding"] --> W3["Text"] --> W4["RichText"]
     end
     subgraph E["Element tree (sống lâu)"]
         E1["StatelessElement"] --> E2["SingleChildRenderObjectElement"] --> E3["StatelessElement"] --> E4["MultiChildRenderObjectElement"]
@@ -120,54 +120,63 @@ Chi tiết ba cây thuộc 10.1.1 Three Trees: Widget, Element, RenderObject (ch
 
 "Stateless" không có nghĩa là không bao giờ build lại, mà là widget **không tự yêu cầu** build lại.
 
-#### Ví dụ: huy hiệu trạng thái đơn hàng
+#### Ví dụ: nhãn tag của điểm đến du lịch
 
-**Bài toán:** danh sách đơn hàng cần nhãn trạng thái tô màu theo theme. Trạng thái do cha truyền, màu lấy từ theme: không có dữ liệu riêng, nên là `StatelessWidget`.
+**Bài toán:** app đặt chuyến du lịch `compass_app` hiển thị trên mỗi điểm đến các nhãn như "Beach", "Hiking", "Skiing", mỗi nhãn có icon riêng và màu theo theme. Tên tag do cha truyền, icon suy ra từ tên, màu lấy từ theme: không có dữ liệu riêng, nên là `StatelessWidget`.
 
 **Code:**
 
 ```dart
-// order_status_badge.dart
+// tag_chip.dart
 import 'package:material_ui/material_ui.dart';
 
-enum OrderStatus { pending, shipping, delivered, cancelled }
+class TagChip extends StatelessWidget {
+  const TagChip({super.key, required this.tag});
 
-class OrderStatusBadge extends StatelessWidget {
-  const OrderStatusBadge({super.key, required this.status});
-
-  final OrderStatus status; // cấu hình duy nhất, do cha truyền vào
+  final String tag; // cấu hình duy nhất, do cha truyền vào
 
   @override
   Widget build(BuildContext context) {
     // Theme.of đọc ColorScheme từ vị trí của widget này trong cây (cơ chế ở 3.1.2)
     final colors = Theme.of(context).colorScheme;
-    final (label, background) = switch (status) {
-      OrderStatus.pending => ('Chờ xác nhận', colors.secondaryContainer),
-      OrderStatus.shipping => ('Đang giao', colors.primaryContainer),
-      OrderStatus.delivered => ('Đã giao', colors.tertiaryContainer),
-      OrderStatus.cancelled => ('Đã huỷ', colors.errorContainer),
-    };
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(12),
+        color: colors.secondaryContainer,
+        borderRadius: BorderRadius.circular(10),
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        child: Text(label, style: Theme.of(context).textTheme.labelMedium),
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(_iconFrom(tag), size: 12, color: colors.onSecondaryContainer),
+            const SizedBox(width: 4),
+            Text(tag, style: Theme.of(context).textTheme.labelSmall),
+          ],
+        ),
       ),
     );
   }
+
+  IconData _iconFrom(String tag) => switch (tag) {
+        'Beach' => Icons.beach_access_outlined,
+        'Hiking' => Icons.hiking,
+        'Skiing' => Icons.downhill_skiing_outlined,
+        'City' => Icons.location_city_outlined,
+        _ => Icons.label_outlined,
+      };
 }
 ```
 
+Chuyển thể từ `compass_app/app/lib/ui/core/ui/tag_chip.dart`. Bản gốc lấy màu từ `TagChipTheme` (một `ThemeExtension`, học ở 3.2.1) và thêm hiệu ứng blur; ở đây rút gọn về `ColorScheme`.
+
 Từ Flutter 3.50, `package:flutter/material.dart` bị deprecate; widget Material (`Theme`, `Icons`, `ListTile`…) import từ package `material_ui` (có từ 3.47). Việc tách này và `ThemeData` được học ở [3.2.1 Material 3 and Cupertino Styling](../styling/material_cupertino_styling.md).
 
-**Kết quả:** truyền `OrderStatus.shipping` thì nhãn hiện "Đang giao" trên nền `primaryContainer`; chuyển app sang dark mode thì nhãn tự đổi màu (trường hợp 3), không cần code thêm.
+**Kết quả:** truyền `tag: 'Hiking'` thì nhãn hiện icon người leo núi và chữ "Hiking" trên nền `secondaryContainer`; chuyển app sang dark mode thì nhãn tự đổi màu (trường hợp 3), không cần code thêm.
 
 ### 4. StatefulWidget và State: vì sao tách hai object
 
-Dữ liệu **tự thay đổi** (số lượng đang chọn, text đang gõ) không thể nằm trong widget, vì widget bất biến và bị tạo lại mỗi lần cha build. Flutter tách làm hai:
+Dữ liệu **tự thay đổi** (số lần đã bấm, text đang gõ) không thể nằm trong widget, vì widget bất biến và bị tạo lại mỗi lần cha build. Flutter tách làm hai:
 
 - **`StatefulWidget`**: vẫn là bản vẽ bất biến chứa cấu hình từ cha; việc duy nhất là `createState()`.
 - **`State<T>`**: object có thể thay đổi, chứa dữ liệu cục bộ và hàm `build()`. Nó được tạo **một lần** cùng Element và sống cùng Element đó.
@@ -175,70 +184,86 @@ Dữ liệu **tự thay đổi** (số lượng đang chọn, text đang gõ) kh
 Constructor của `StatefulElement` gọi `widget.createState()` rồi gán `state._element = this`, `state._widget = widget`. Từ đó `state.widget` luôn trỏ tới **widget mới nhất** ở vị trí này (cha build lại chỉ đổi tham chiếu này), `state.context` là Element, và `State` chỉ mất khi Element bị gỡ vĩnh viễn.
 
 > [!NOTE]
-> Compose lưu `remember { mutableStateOf(1) }` trong slot table theo **vị trí gọi**; Flutter lưu dữ liệu trong `State` theo **vị trí trong cây**. Cả hai dựa trên vị trí, nên đều cần key khi danh sách đổi thứ tự (mục 7). Khác biệt: Compose tự theo dõi nơi đọc `MutableState`, còn Flutter chỉ build lại khi bạn gọi `setState` (mục 6). Xem [Remember and Recomposition](../../../../knowledge/android/docs/jetpack_compose_ui/remember_and_recomposition.md).
+> Compose lưu `remember { mutableStateOf(0) }` trong slot table theo **vị trí gọi**; Flutter lưu dữ liệu trong `State` theo **vị trí trong cây**. Cả hai dựa trên vị trí, nên đều cần key khi danh sách đổi thứ tự (mục 7). Khác biệt: Compose tự theo dõi nơi đọc `MutableState`, còn Flutter chỉ build lại khi bạn gọi `setState` (mục 6). Xem [Remember and Recomposition](../../../../knowledge/android/docs/jetpack_compose_ui/remember_and_recomposition.md).
 
-#### Ví dụ: ô chọn số lượng giữ giá trị khi tồn kho cập nhật
+#### Ví dụ: ô màu giữ số lần bấm khi cha đổi màu
 
-**Bài toán:** trang sản phẩm có ô chọn số lượng "−"/"+". Số tối đa (tồn kho) do trang cha truyền và đổi khi server cập nhật; số người dùng đang chọn phải giữ nguyên khi cha build lại.
+**Bài toán:** một ô vuông hiển thị số lần được bấm. Màu ô do màn hình cha truyền vào và đổi khi người dùng bấm "Đổi màu"; số lần bấm phải giữ nguyên khi cha build lại với màu mới.
 
 **Luồng chạy:**
 
-1. Lần đầu, framework tạo `StatefulElement` và gọi `createState()`; `_quantity` bằng 1.
-2. Bấm "+": `setState` tăng `_quantity`, State build lại.
-3. Tồn kho đổi, cha tạo một `QuantityStepper` **mới** với `maxQuantity: 3`. Cùng kiểu, cùng key, nên framework giữ Element và `State` cũ, chỉ gán `state.widget` mới.
-4. `build()` đọc `widget.maxQuantity` mới và `_quantity` cũ.
+1. Lần đầu, framework tạo `StatefulElement` và gọi `createState()`; `_count` bằng 0.
+2. Bấm vào ô: `setState` tăng `_count`, State build lại.
+3. Bấm "Đổi màu": cha tạo một `ColoredWidgetsList` **mới** với `color` khác. Cùng kiểu, cùng key, nên framework giữ Element và `State` cũ, chỉ gán `state.widget` mới.
+4. `build()` đọc `widget.color` mới và `_count` cũ.
 
 ```mermaid
 sequenceDiagram
-    participant Page as ProductPage
+    participant Page as _ColorPageState
     participant El as StatefulElement
-    participant St as _QuantityStepperState
-    Page->>El: (1) QuantityStepper(maxQuantity: 5) lần đầu
-    El->>St: (1) createState(), _quantity = 1
-    Note over St: (2) bấm "+" thì setState, _quantity = 2
-    Page->>El: (3) QuantityStepper(maxQuantity: 3) mới
+    participant St as ColoredWidgetsListState
+    Page->>El: (1) ColoredWidgetsList(color: red) lần đầu
+    El->>St: (1) createState(), _count = 0
+    Note over St: (2) bấm ô thì setState, _count = 1
+    Page->>El: (3) ColoredWidgetsList(color: pink) mới
     El->>St: (3) cùng type và key nên giữ State, gán widget mới
-    El->>St: (4) build() đọc widget.maxQuantity = 3, _quantity = 2
+    El->>St: (4) build() đọc widget.color = pink, _count = 1
 ```
 
 **Code:**
 
 ```dart
-// quantity_stepper.dart
+// colored_widgets_list.dart
 import 'package:material_ui/material_ui.dart';
 
-class QuantityStepper extends StatefulWidget {
-  const QuantityStepper({super.key, required this.maxQuantity});
+class ColoredWidgetsList extends StatefulWidget {
+  const ColoredWidgetsList({super.key, required this.color});
 
-  final int maxQuantity; // cấu hình từ cha, có thể khác ở mỗi lần cha build
+  final Color color; // cấu hình từ cha, có thể khác ở mỗi lần cha build
 
   @override
-  State<QuantityStepper> createState() => _QuantityStepperState(); // (1)
+  State<ColoredWidgetsList> createState() => ColoredWidgetsListState(); // (1)
 }
 
-class _QuantityStepperState extends State<QuantityStepper> {
-  int _quantity = 1; // (1) dữ liệu sống cùng Element, không mất khi widget được tạo lại
-
-  void _change(int delta) {
-    setState(() {
-      _quantity = (_quantity + delta).clamp(1, widget.maxQuantity); // (2)
-    });
-  }
+class ColoredWidgetsListState extends State<ColoredWidgetsList> {
+  int _count = 0; // (1) dữ liệu sống cùng Element, không mất khi widget được tạo lại
 
   @override
   Widget build(BuildContext context) {
-    // (4) widget luôn là cấu hình mới nhất, _quantity là state được giữ lại
-    return Row(
+    // (4) widget luôn là cấu hình mới nhất, _count là state được giữ lại
+    return Container(
+      width: 100,
+      height: 100,
+      color: widget.color,
+      child: TextButton(
+        onPressed: () => setState(() => _count++), // (2)
+        child: Text('$_count', style: const TextStyle(color: Colors.white, fontSize: 24)),
+      ),
+    );
+  }
+}
+
+class ColorPage extends StatefulWidget {
+  const ColorPage({super.key});
+
+  @override
+  State<ColorPage> createState() => _ColorPageState();
+}
+
+class _ColorPageState extends State<ColorPage> {
+  int _colorIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        IconButton(
-          onPressed: _quantity > 1 ? () => _change(-1) : null,
-          icon: const Icon(Icons.remove),
-        ),
-        Text('$_quantity'),
-        IconButton(
-          onPressed: _quantity < widget.maxQuantity ? () => _change(1) : null,
-          icon: const Icon(Icons.add),
+        ColoredWidgetsList(color: Colors.primaries[_colorIndex]), // (3) instance mới mỗi lần build
+        TextButton(
+          onPressed: () => setState(() {
+            _colorIndex = (_colorIndex + 1) % Colors.primaries.length; // (3)
+          }),
+          child: const Text('Đổi màu'),
         ),
       ],
     );
@@ -246,7 +271,9 @@ class _QuantityStepperState extends State<QuantityStepper> {
 }
 ```
 
-**Kết quả:** bấm "+" lên 2, rồi tồn kho đổi từ 5 xuống 3: ô vẫn hiện 2. Nếu tồn kho giảm **dưới** số đang chọn, `_quantity` vẫn giữ giá trị cũ; điều chỉnh theo cấu hình mới là việc của `didUpdateWidget` (mục 5).
+Chuyển thể từ examples/api của Flutter: `examples/api/lib/foundation/key/value_key.0.dart` (`ColoredWidgetsList`); `ColorPage` là phần thêm vào để cha đổi cấu hình.
+
+**Kết quả:** bấm ô một lần (hiện 1), rồi bấm "Đổi màu": ô chuyển từ đỏ sang hồng và vẫn hiện 1. Nếu cấu hình mới đòi state phải đổi theo (vd mỗi màu đếm lại từ 0), đó là việc của `didUpdateWidget` (mục 5) hoặc Key (mục 7).
 
 ### 5. Vòng đời của State
 
@@ -287,70 +314,60 @@ stateDiagram-v2
 
 `inactive` là trạng thái của Element, vẽ riêng để thấy khoảng giữa `deactivate` và `dispose`.
 
-#### Ví dụ: thẻ theo dõi giao hàng realtime
+#### Ví dụ: tự viết lõi của StreamBuilder để hiển thị cảm biến gia tốc
 
-**Bài toán:** thẻ trạng thái giao hàng nhận dữ liệu từ một `Stream` theo `orderId`; trên tablet, chọn đơn khác ở danh sách bên trái thì thẻ bên phải nhận `orderId` mới. Thẻ phải mở kết nối khi xuất hiện, **đổi kết nối** khi `orderId` đổi, đóng khi biến mất. `StreamSubscription` được học ở [1.3.2 Streams](../../session_01/async/streams.md).
+**Bài toán:** màn hình `EventChannelDemo` của sample `platform_channels` hiển thị số đo cảm biến gia tốc từ `Accelerometer.readings`, một `Stream` đi qua `EventChannel` từ native. Sample dùng `StreamBuilder`; để thấy vòng đời mà `StreamBuilder` giấu đi, ta viết lại phần lõi của nó: widget nhận `stream` từ cha, phải mở subscription khi xuất hiện, **đổi subscription** khi cha truyền stream khác, đóng khi biến mất. `StreamSubscription` được học ở [1.3.2 Streams](../../session_01/async/streams.md).
 
 **Luồng chạy:**
 
 1. Framework gọi `createState()`.
-2. `initState()` đăng ký stream của `widget.orderId`.
-3. `build()` lần đầu: chưa có dữ liệu, hiện "Đang kết nối…".
-4. Mỗi sự kiện: `setState` lưu trạng thái mới, thẻ build lại.
-5. Chọn đơn khác: framework gọi `didUpdateWidget(oldWidget)`; thẻ huỷ subscription cũ, đăng ký stream mới, rồi framework tự gọi `build()`.
-6. Thẻ bị gỡ: cuối frame, `dispose()` huỷ subscription.
+2. `initState()` đăng ký `widget.stream` (stream A).
+3. `build()` lần đầu: chưa có giá trị, hiện "No Data Available".
+4. Mỗi sự kiện: `setState` lưu giá trị mới, widget build lại.
+5. Cha truyền stream khác (stream B): framework gọi `didUpdateWidget(oldWidget)`; widget huỷ subscription cũ, đăng ký stream mới, rồi framework tự gọi `build()`.
+6. Widget bị gỡ: cuối frame, `dispose()` huỷ subscription.
 
 ```mermaid
 sequenceDiagram
-    participant Parent as OrderDetailPane
-    participant St as _DeliveryTrackerCardState
-    participant Repo as DeliveryRepository
+    participant Parent as EventChannelDemo
+    participant St as _LatestValueBuilderState
+    participant S as Stream
     Parent->>St: (1) createState()
-    St->>Repo: (2) initState() gọi watchDelivery(A1).listen
-    St->>St: (3) build() hiện Đang kết nối
-    Repo-->>St: (4) DeliveryStatus thì setState rồi build()
-    Parent->>St: (5) didUpdateWidget(old) với orderId B7
-    St->>Repo: (5) cancel subscription A1, listen B7
+    St->>S: (2) initState() gọi streamA.listen
+    St->>St: (3) build() hiện No Data Available
+    S-->>St: (4) AccelerometerReadings thì setState rồi build()
+    Parent->>St: (5) didUpdateWidget(old) với streamB
+    St->>S: (5) cancel subscription A, listen B
     St->>St: (5) framework gọi build()
-    Parent->>St: (6) thẻ bị gỡ, cuối frame dispose()
-    St->>Repo: (6) cancel subscription B7
+    Parent->>St: (6) widget bị gỡ, cuối frame dispose()
+    St->>S: (6) cancel subscription B
 ```
 
 **Code:**
 
 ```dart
-// delivery_tracker_card.dart
+// latest_value_builder.dart
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/widgets.dart';
 
-class DeliveryStatus {
-  const DeliveryStatus({required this.description, required this.etaMinutes});
-  final String description;
-  final int etaMinutes;
-}
-
-abstract interface class DeliveryRepository {
-  Stream<DeliveryStatus> watchDelivery(String orderId);
-}
-
-class DeliveryTrackerCard extends StatefulWidget {
-  const DeliveryTrackerCard({
+class LatestValueBuilder<T> extends StatefulWidget {
+  const LatestValueBuilder({
     super.key,
-    required this.orderId,
-    required this.repository,
+    required this.stream,
+    required this.builder,
   });
 
-  final String orderId;
-  final DeliveryRepository repository;
+  final Stream<T> stream;
+  final Widget Function(BuildContext context, T? latest) builder;
 
   @override
-  State<DeliveryTrackerCard> createState() => _DeliveryTrackerCardState(); // (1)
+  State<LatestValueBuilder<T>> createState() => _LatestValueBuilderState<T>(); // (1)
 }
 
-class _DeliveryTrackerCardState extends State<DeliveryTrackerCard> {
-  StreamSubscription<DeliveryStatus>? _subscription;
-  DeliveryStatus? _status;
+class _LatestValueBuilderState<T> extends State<LatestValueBuilder<T>> {
+  StreamSubscription<T>? _subscription;
+  T? _latest;
 
   @override
   void initState() {
@@ -359,19 +376,18 @@ class _DeliveryTrackerCardState extends State<DeliveryTrackerCard> {
   }
 
   @override
-  void didUpdateWidget(DeliveryTrackerCard oldWidget) {
+  void didUpdateWidget(LatestValueBuilder<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.orderId != widget.orderId ||
-        oldWidget.repository != widget.repository) {
-      _subscription?.cancel(); // (5) bỏ stream của đơn cũ
-      _status = null; // không cần setState: framework luôn build sau didUpdateWidget
+    if (oldWidget.stream != widget.stream) {
+      _subscription?.cancel(); // (5) bỏ stream cũ
+      _latest = null; // không cần setState: framework luôn build sau didUpdateWidget
       _subscribe();
     }
   }
 
   void _subscribe() {
-    _subscription = widget.repository.watchDelivery(widget.orderId).listen(
-      (status) => setState(() => _status = status), // (4)
+    _subscription = widget.stream.listen(
+      (value) => setState(() => _latest = value), // (4)
     );
   }
 
@@ -382,21 +398,25 @@ class _DeliveryTrackerCardState extends State<DeliveryTrackerCard> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final status = _status;
-    if (status == null) {
-      return const ListTile(title: Text('Đang kết nối…')); // (3)
-    }
-    return ListTile(
-      leading: const Icon(Icons.local_shipping),
-      title: Text(status.description),
-      subtitle: Text('Dự kiến còn ${status.etaMinutes} phút'),
-    );
-  }
+  Widget build(BuildContext context) => widget.builder(context, _latest); // (3)(4)
 }
 ```
 
-**Kết quả:** chọn B7 thì thẻ về "Đang kết nối…" rồi hiện trạng thái B7, không còn sự kiện nào của A1 lọt vào. Xoá thân `didUpdateWidget`: thẻ của B7 vẫn hiện trạng thái A1, vì `State` được giữ lại và `initState` không chạy lần nữa.
+Cách dùng trong `EventChannelDemo`:
+
+```dart
+// event_channel_demo.dart
+LatestValueBuilder<AccelerometerReadings>(
+  stream: Accelerometer.readings,
+  builder: (context, reading) => reading == null
+      ? const Text('No Data Available')
+      : Text('x axis: ${reading.x.toStringAsFixed(3)}'),
+)
+```
+
+Chuyển thể từ `platform_channels/lib/src/event_channel_demo.dart` và `platform_channels/lib/src/accelerometer_event_channel.dart`; phần lõi rút gọn từ `_StreamBuilderBaseState` trong `packages/flutter/lib/src/widgets/async.dart` (Flutter 3.50).
+
+**Kết quả:** số đo trục x cập nhật liên tục; khi cha truyền stream khác, widget về "No Data Available" rồi hiện giá trị của stream mới, không còn sự kiện nào của stream cũ lọt vào. Xoá thân `didUpdateWidget`: widget vẫn nghe stream cũ, vì `State` được giữ lại và `initState` không chạy lần nữa. Lưu ý `Accelerometer.readings` là getter tạo stream **mới** mỗi lần gọi (`receiveBroadcastStream().map(...)`), nên mỗi lần `EventChannelDemo` build lại, `didUpdateWidget` thấy stream khác và đăng ký lại kênh; cha build lại thường xuyên thì giữ stream trong một field của State cha. `StreamBuilder` thật làm đúng các bước đăng ký, đổi và huỷ subscription trên, xử lý thêm `onError`, `onDone`, và khi đổi stream thì **giữ** dữ liệu cũ trong `AsyncSnapshot` (chỉ chuyển `connectionState` sang `none` rồi `waiting`) thay vì xoá như `LatestValueBuilder`.
 
 ### 6. setState: từ một lần chạm tới frame mới
 
@@ -447,11 +467,11 @@ Bốn hệ quả thực tế:
 **Nhiều `setState` trong một frame chỉ build một lần.** Lần đầu đưa Element vào dirty list; các lần sau dừng ở bước 3. Ba lời gọi dưới đây gây một lần `build` (gộp vào một `setState` vẫn dễ đọc hơn):
 
 ```dart
-// checkout_summary.dart: _CheckoutSummaryState
-void _applyCoupon(Coupon coupon) {
-  setState(() => _coupon = coupon);
-  setState(() => _discount = coupon.amountOff);
-  setState(() => _total = _subtotal - _discount); // vẫn chỉ một lần build ở frame sau
+// form_widgets.dart: _FormWidgetsDemoState (form_app), thêm nút "Đặt lại"
+void _resetForm() {
+  setState(() => title = '');
+  setState(() => date = DateTime.now());
+  setState(() => maxValue = 0); // vẫn chỉ một lần build ở frame sau
 }
 ```
 
@@ -589,94 +609,84 @@ Ba quy tắc:
 - **Key cục bộ (`LocalKey`) chỉ cần duy nhất giữa anh em**; trùng thì debug báo "Duplicate keys found".
 - **Không tạo `UniqueKey()` hay `GlobalKey()` trong `build()`**: key mới mỗi lần build làm `canUpdate` luôn sai, State bị tạo lại, text đang gõ và focus mất.
 
-#### Ví dụ: checklist chuyến đi bị lệch checkbox khi xoá dòng
+#### Ví dụ: danh sách yêu thích bị lệch ô chọn khi bỏ một mục
 
-**Bài toán:** checklist "Chuẩn bị chuyến đi" có ba dòng (Hộ chiếu, Sạc điện thoại, Vé máy bay), mỗi dòng tự giữ trạng thái "đã xong" trong `State` và có nút xoá. Tích "Hộ chiếu" rồi xoá nó: dòng "Sạc điện thoại" bỗng hiện đã tích.
+**Bài toán:** trang Favorites của `testing_app` liệt kê các mục đã yêu thích (Item 3, Item 7, Item 12), mỗi dòng có nút "×" để bỏ khỏi danh sách. Thêm chế độ chọn nhiều: mỗi dòng tự giữ trạng thái "đã chọn" trong `State`. Chọn "Item 3" rồi bấm "×" trên nó: dòng "Item 7" bỗng hiện đã chọn.
 
 **Luồng chạy:**
 
-1. Cha build ba `ChecklistTile` không key; framework tạo Element E0, E1, E2, mỗi cái có `State` với `_done = false`.
-2. Tích "Hộ chiếu": State của E0 có `_done = true`.
-3. Xoá "Hộ chiếu": cha `setState`, `build` trả về [Sạc điện thoại, Vé máy bay].
-4. `Column` ghép từ đầu danh sách: E0 (đang mang "Hộ chiếu") với widget "Sạc điện thoại". `canUpdate` đúng vì cùng kiểu và hai key đều `null`.
-5. E0 được cập nhật bằng "Sạc điện thoại" và **giữ State cũ** (`_done = true`); E1 nhận "Vé máy bay"; E2 bị gỡ và `dispose`.
-6. Màn hình: "Sạc điện thoại" đã tích. Dữ liệu đúng, nhưng State lệch một dòng.
+1. Cha build ba `FavoriteItemTile` không key; framework tạo Element E0, E1, E2, mỗi cái có `State` với `_selected = false`.
+2. Chọn "Item 3": State của E0 có `_selected = true`.
+3. Bỏ "Item 3": cha `setState`, `build` trả về [Item 7, Item 12].
+4. `Column` ghép từ đầu danh sách: E0 (đang mang "Item 3") với widget "Item 7". `canUpdate` đúng vì cùng kiểu và hai key đều `null`.
+5. E0 được cập nhật bằng "Item 7" và **giữ State cũ** (`_selected = true`); E1 nhận "Item 12"; E2 bị gỡ và `dispose`.
+6. Màn hình: "Item 7" đã chọn. Dữ liệu đúng, nhưng State lệch một dòng.
 
-Có `key: ValueKey(item.id)` thì ở bước 4 key `passport` khác `charger`, `canUpdate` sai; framework ghép tiếp từ cuối danh sách và theo key: E1 nhận `charger`, E2 nhận `ticket`, E0 không khớp key nào nên bị gỡ cùng State đã tích của nó.
+Có `key: ValueKey(itemNo)` thì ở bước 4 key `3` khác `7`, `canUpdate` sai; framework ghép tiếp từ cuối danh sách và theo key: E1 nhận `7`, E2 nhận `12`, E0 không khớp key nào nên bị gỡ cùng State đã chọn của nó.
 
 ```mermaid
 flowchart TD
-    A["(3) cha build lại với 2 widget"] --> B{"(4) canUpdate(E0, Sạc điện thoại)?"}
-    B -->|"không key: cùng type, null == null"| C["(5) E0 nhận widget Sạc, giữ State _done = true"]
-    C --> D["(6) Sạc điện thoại hiện đã tích"]
-    B -->|"ValueKey: passport khác charger"| E["ghép từ cuối danh sách, so theo key"]
-    E --> F["E1 nhận charger, E2 nhận ticket, giữ đúng State"]
+    A["(3) cha build lại với 2 widget"] --> B{"(4) canUpdate(E0, Item 7)?"}
+    B -->|"không key: cùng type, null == null"| C["(5) E0 nhận widget Item 7, giữ State _selected = true"]
+    C --> D["(6) Item 7 hiện đã chọn"]
+    B -->|"ValueKey: 3 khác 7"| E["ghép từ cuối danh sách, so theo key"]
+    E --> F["E1 nhận 7, E2 nhận 12, giữ đúng State"]
     E --> G["E0 không khớp key nào: gỡ và dispose"]
 ```
 
 **Code (phiên bản lỗi, dòng sửa được đánh dấu):**
 
 ```dart
-// trip_checklist.dart
+// favorites.dart
 import 'package:material_ui/material_ui.dart';
 
-class ChecklistItem {
-  const ChecklistItem({required this.id, required this.title});
-  final String id;
-  final String title;
-}
+class FavoriteItemTile extends StatefulWidget {
+  const FavoriteItemTile(this.itemNo, {super.key, required this.onRemove});
 
-class ChecklistTile extends StatefulWidget {
-  const ChecklistTile({super.key, required this.title, required this.onDelete});
-
-  final String title;
-  final VoidCallback onDelete;
+  final int itemNo;
+  final VoidCallback onRemove;
 
   @override
-  State<ChecklistTile> createState() => _ChecklistTileState();
+  State<FavoriteItemTile> createState() => _FavoriteItemTileState();
 }
 
-class _ChecklistTileState extends State<ChecklistTile> {
-  bool _done = false; // (1) state cục bộ của từng dòng
+class _FavoriteItemTileState extends State<FavoriteItemTile> {
+  bool _selected = false; // (1) state cục bộ của từng dòng
 
   @override
   Widget build(BuildContext context) {
     return CheckboxListTile(
-      value: _done,
-      onChanged: (value) => setState(() => _done = value ?? false), // (2)
-      title: Text(widget.title),
+      value: _selected,
+      onChanged: (value) => setState(() => _selected = value ?? false), // (2)
+      title: Text('Item ${widget.itemNo}'),
       secondary: IconButton(
-        icon: const Icon(Icons.delete_outline),
-        onPressed: widget.onDelete,
+        icon: const Icon(Icons.close),
+        onPressed: widget.onRemove,
       ),
     );
   }
 }
 
-class TripChecklist extends StatefulWidget {
-  const TripChecklist({super.key});
+class FavoritesPage extends StatefulWidget {
+  const FavoritesPage({super.key});
 
   @override
-  State<TripChecklist> createState() => _TripChecklistState();
+  State<FavoritesPage> createState() => _FavoritesPageState();
 }
 
-class _TripChecklistState extends State<TripChecklist> {
-  final List<ChecklistItem> _items = [
-    const ChecklistItem(id: 'passport', title: 'Hộ chiếu'),
-    const ChecklistItem(id: 'charger', title: 'Sạc điện thoại'),
-    const ChecklistItem(id: 'ticket', title: 'Vé máy bay'),
-  ];
+class _FavoritesPageState extends State<FavoritesPage> {
+  final List<int> _favoriteItems = [3, 7, 12];
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        for (final item in _items)
-          ChecklistTile(
+        for (final itemNo in _favoriteItems)
+          FavoriteItemTile(
+            itemNo,
             // (4) thiếu dòng dưới: Element được ghép theo vị trí, State lệch dòng
-            // key: ValueKey(item.id), // sửa: ghép theo id
-            title: item.title,
-            onDelete: () => setState(() => _items.remove(item)), // (3)
+            // key: ValueKey(itemNo), // sửa: ghép theo số hiệu của mục
+            onRemove: () => setState(() => _favoriteItems.remove(itemNo)), // (3)
           ),
       ],
     );
@@ -684,10 +694,12 @@ class _TripChecklistState extends State<TripChecklist> {
 }
 ```
 
-**Kết quả:** bỏ comment dòng `key` thì hai dòng còn lại giữ đúng trạng thái. Sắp xếp lại danh sách khi thiếu key cho cùng lỗi, cùng cách sửa.
+Chuyển thể từ `testing_app/lib/screens/favorites.dart` (`FavoritesPage`, `FavoriteItemTile`). Bản gốc giữ danh sách trong `Favorites` (`ChangeNotifier` đọc qua Provider, học ở Session 04), dựng bằng `ListView.builder` và tile là `StatelessWidget`; ở đây danh sách nằm trong `State` của trang, dùng `Column` để luồng ghép ở trên đúng từng bước (với `ListView.builder` lỗi vẫn xảy ra, cơ chế ở Deep Dive), và tile có thêm state "đã chọn" để tái hiện lỗi.
+
+**Kết quả:** bỏ comment dòng `key` thì hai dòng còn lại giữ đúng trạng thái. Sắp xếp lại danh sách khi thiếu key cho cùng lỗi, cùng cách sửa; sample `examples/api/lib/foundation/key/value_key.0.dart` đảo ngược một dãy ô đếm có `ValueKey(color)`: số đếm đi theo màu; bỏ key thì màu đổi chỗ còn số đếm ở lại vị trí cũ.
 
 > [!TIP]
-> `ValueKey(index)` không sửa được lỗi này: sau khi xoá, index của "Sạc điện thoại" là 0, trùng key cũ của "Hộ chiếu". Key phải đi theo **dữ liệu**, không theo vị trí.
+> `ValueKey(index)` không sửa được lỗi này: sau khi bỏ "Item 3", index của "Item 7" là 0, trùng key cũ của "Item 3". Key phải đi theo **dữ liệu**, không theo vị trí.
 
 Danh sách lazy (`ListView.builder`) có cơ chế ghép riêng nhưng cùng nguyên tắc; phần "Ví dụ thực tế" dùng `findChildIndexCallback` để giữ `State` trong trường hợp đó.
 
@@ -695,53 +707,53 @@ Danh sách lazy (`ListView.builder`) có cơ chế ghép riêng nhưng cùng ngu
 
 `updateChild` kiểm tra **trước tiên** `child.widget == newWidget`, tức `identical`. Cùng instance với lần trước thì framework bỏ qua hoàn toàn subtree đó. Instance mới (dù field giống hệt) luôn qua `update`, và `StatelessElement.update` gọi `rebuild(force: true)`: con build lại, rồi cháu, cho tới khi gặp widget cùng instance hoặc khác kiểu.
 
-`const` là cách đơn giản nhất để có cùng instance: lời gọi `const` với cùng đối số được Dart **canonicalize** thành một instance lúc biên dịch ([1.2.5 Classes, Mixins and Sealed Types](../../session_01/dart/classes_mixins_sealed.md)). Vì vậy nên tách phần tĩnh thành `StatelessWidget` có `const` constructor thay vì hàm helper `Widget _buildTerms()` (tạo cây mới mỗi lần gọi, không có Element riêng). Widget phụ thuộc dữ liệu runtime thì không `const` được; khi đó cắt rebuild bằng cách đẩy state xuống thấp hơn. Đo và tối ưu sâu hơn thuộc 10.2.2 Build Cost Optimization and Const (chưa có bài).
+`const` là cách đơn giản nhất để có cùng instance: lời gọi `const` với cùng đối số được Dart **canonicalize** thành một instance lúc biên dịch ([1.2.5 Classes, Mixins and Sealed Types](../../session_01/dart/classes_mixins_sealed.md)). Vì vậy nên tách phần tĩnh thành `StatelessWidget` có `const` constructor thay vì hàm helper `Widget _buildHelp()` (tạo cây mới mỗi lần gọi, không có Element riêng). Widget phụ thuộc dữ liệu runtime thì không `const` được; khi đó cắt rebuild bằng cách đẩy state xuống thấp hơn. Đo và tối ưu sâu hơn thuộc 10.2.2 Build Cost Optimization and Const (chưa có bài).
 
-#### Ví dụ: đồng hồ đếm ngược flash sale
+#### Ví dụ: đồng hồ đếm ngược gửi lại mã xác thực
 
-**Bài toán:** đầu trang flash sale có đồng hồ cập nhật mỗi giây, bên dưới là khối điều khoản không đổi; mỗi giây chỉ chữ đếm ngược nên build lại.
+**Bài toán:** sau khi đăng nhập bằng email, màn hình nhập mã xác thực có dòng "Gửi lại mã sau mm:ss" cập nhật mỗi giây, bên dưới là khối hướng dẫn không đổi; mỗi giây chỉ chữ đếm ngược nên build lại.
 
 **Luồng chạy:**
 
 1. `Timer.periodic` gọi `setState` mỗi giây.
-2. `build()` trả về cây mới: `Text` đếm ngược là instance mới, `const FlashSaleTerms()` là instance cũ.
-3. `updateChild` thấy `FlashSaleTerms` cùng instance nên bỏ qua cả subtree; chỉ `Text` được cập nhật.
+2. `build()` trả về cây mới: `Text` đếm ngược là instance mới, `const VerificationHelp()` là instance cũ.
+3. `updateChild` thấy `VerificationHelp` cùng instance nên bỏ qua cả subtree; chỉ `Text` được cập nhật.
 
 ```mermaid
 flowchart TD
     A["(1) Timer mỗi giây gọi setState"] --> B["(2) build() trả về cây widget mới"]
     B --> C{"(3) child.widget == newWidget?"}
     C -->|"Text mới: khác instance"| D["update, RenderParagraph vẽ lại số giây"]
-    C -->|"const FlashSaleTerms: cùng instance"| E["bỏ qua cả subtree điều khoản"]
+    C -->|"const VerificationHelp: cùng instance"| E["bỏ qua cả subtree hướng dẫn"]
 ```
 
 **Code:**
 
 ```dart
-// flash_sale_header.dart
+// resend_code_countdown.dart
 import 'dart:async';
 
 import 'package:flutter/widgets.dart'; // chỉ dùng widget nền tảng
 
-class FlashSaleHeader extends StatefulWidget {
-  const FlashSaleHeader({super.key, required this.endsAt});
+class ResendCodeCountdown extends StatefulWidget {
+  const ResendCodeCountdown({super.key, required this.availableAt});
 
-  final DateTime endsAt;
+  final DateTime availableAt; // thời điểm được phép gửi lại mã
 
   @override
-  State<FlashSaleHeader> createState() => _FlashSaleHeaderState();
+  State<ResendCodeCountdown> createState() => _ResendCodeCountdownState();
 }
 
-class _FlashSaleHeaderState extends State<FlashSaleHeader> {
+class _ResendCodeCountdownState extends State<ResendCodeCountdown> {
   late final Timer _ticker;
   late Duration _remaining;
 
   @override
   void initState() {
     super.initState();
-    _remaining = widget.endsAt.difference(DateTime.now());
+    _remaining = widget.availableAt.difference(DateTime.now());
     _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
-      setState(() => _remaining = widget.endsAt.difference(DateTime.now())); // (1)
+      setState(() => _remaining = widget.availableAt.difference(DateTime.now())); // (1)
     });
   }
 
@@ -758,36 +770,36 @@ class _FlashSaleHeaderState extends State<FlashSaleHeader> {
     final ss = (seconds % 60).toString().padLeft(2, '0');
     return Column(
       children: [
-        Text('Kết thúc sau $mm:$ss'), // (2) instance mới mỗi giây
-        const FlashSaleTerms(), // (2)(3) cùng instance: không build lại
+        Text('Gửi lại mã sau $mm:$ss'), // (2) instance mới mỗi giây
+        const VerificationHelp(), // (2)(3) cùng instance: không build lại
       ],
     );
   }
 }
 
-class FlashSaleTerms extends StatelessWidget {
-  const FlashSaleTerms({super.key});
+class VerificationHelp extends StatelessWidget {
+  const VerificationHelp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return const Padding(
       padding: EdgeInsets.all(16),
       child: Text(
-        'Mỗi khách hàng mua tối đa 2 sản phẩm. Không áp dụng cùng mã giảm giá khác. '
-        'Đơn huỷ sau khi thanh toán được hoàn tiền trong 7 ngày làm việc.',
+        'Mã gồm 6 chữ số đã được gửi tới email của bạn và có hiệu lực trong 10 phút. '
+        'Không thấy thư thì kiểm tra thư mục Spam.',
       ),
     );
   }
 }
 ```
 
-**Kết quả:** đặt `debugPrint('build FlashSaleTerms')` trong `FlashSaleTerms.build`: log chỉ in một lần. Bỏ `const` trước `FlashSaleTerms()`: log in mỗi giây.
+**Kết quả:** đặt `debugPrint('build VerificationHelp')` trong `VerificationHelp.build`: log chỉ in một lần. Bỏ `const` trước `VerificationHelp()`: log in mỗi giây.
 
 ### 9. Lifting state up và chọn Stateless hay Stateful
 
 Câu hỏi thiết kế quan trọng nhất là **state nên nằm ở đâu**. Quy tắc (chung với Compose): đặt state ở **widget cha chung thấp nhất** của mọi widget cần đọc hoặc ghi nó. Chuyển state từ con lên cha gọi là **lifting state up (nâng state lên)**: cha giữ state; con thành `StatelessWidget` nhận **giá trị** và **callback** (`ValueChanged<T>`, `VoidCallback`); con gọi callback, cha `setState` và truyền giá trị mới xuống.
 
-Tài liệu Flutter phân biệt **ephemeral state** (của một widget: tab đang chọn, text đang gõ), hợp với `setState`, với **app state** (nhiều màn hình cần: giỏ hàng, phiên đăng nhập), thường cần công cụ khác: [3.1.2 InheritedWidget](inherited_widget.md), rồi 4.1.1 ChangeNotifier and ValueNotifier, 4.2.1 Provider (chưa có bài).
+Tài liệu Flutter phân biệt **ephemeral state** (của một widget: tab đang chọn, text đang gõ), hợp với `setState`, với **app state** (nhiều màn hình cần: danh sách yêu thích, phiên đăng nhập), thường cần công cụ khác (`testing_app` giữ `Favorites` trong một `ChangeNotifier` vì cả `HomePage` lẫn `FavoritesPage` đều đọc nó): [3.1.2 InheritedWidget](inherited_widget.md), rồi 4.1.1 ChangeNotifier and ValueNotifier, 4.2.1 Provider (chưa có bài).
 
 | Tình huống | Chọn |
 |---|---|
@@ -797,106 +809,105 @@ Tài liệu Flutter phân biệt **ephemeral state** (của một widget: tab đ
 | Nhiều widget anh em hoặc widget cha cần cùng dữ liệu | Nâng state lên cha chung |
 | Dữ liệu dùng ở nhiều màn hình hoặc qua nhiều tầng | State management (3.1.2, Session 04) |
 
-#### Ví dụ: checklist hiển thị tiến độ "Đã chuẩn bị 2/3"
+#### Ví dụ: trang yêu thích hiển thị "Đã chọn 2/3" và bỏ các mục đã chọn
 
-**Bài toán:** checklist ở mục 7 cần thêm tiêu đề "Đã chuẩn bị 2/3". Cha không đọc được `_done` nằm trong State của từng dòng, nên state phải được nâng lên.
+**Bài toán:** trang Favorites ở mục 7 cần thêm tiêu đề "Đã chọn 2/3" và nút "Bỏ mục đã chọn". Cha không đọc được `_selected` nằm trong State của từng dòng, nên state phải được nâng lên.
 
 **Luồng chạy:**
 
-1. `ChecklistTile` thành `StatelessWidget`, nhận `item` và `onChanged`.
-2. Tích một dòng: `CheckboxListTile` gọi `onChanged(true)`, dòng chuyển lên cha.
-3. Cha `setState`, thay item bằng bản sao có `done: true`.
-4. Cha build lại: tiêu đề tính lại tiến độ, các dòng nhận `done` mới.
+1. `FavoriteItemTile` thành `StatelessWidget`, nhận `selected` và `onSelectedChanged`.
+2. Chọn một dòng: `CheckboxListTile` gọi `onSelectedChanged(true)`, giá trị chuyển lên cha.
+3. Cha `setState`, thêm số hiệu của mục vào `_selected`.
+4. Cha build lại: tiêu đề tính lại số mục đã chọn, các dòng nhận `selected` mới.
 
 ```mermaid
 sequenceDiagram
     participant U as Người dùng
-    participant Tile as ChecklistTile
-    participant Parent as _TripChecklistState
-    U->>Tile: (2) tích "Hộ chiếu"
-    Tile->>Parent: (2) onChanged(true)
-    Parent->>Parent: (3) setState, item.copyWith(done: true)
-    Parent->>Tile: (4) build lại, truyền done = true
-    Parent->>Parent: (4) tiêu đề "Đã chuẩn bị 1/3"
+    participant Tile as FavoriteItemTile
+    participant Parent as _FavoritesPageState
+    U->>Tile: (2) chọn "Item 3"
+    Tile->>Parent: (2) onSelectedChanged(true)
+    Parent->>Parent: (3) setState, _selected.add(3)
+    Parent->>Tile: (4) build lại, truyền selected = true
+    Parent->>Parent: (4) tiêu đề "Đã chọn 1/3"
 ```
 
 **Code:**
 
 ```dart
-// trip_checklist.dart (phiên bản nâng state lên)
+// favorites.dart (phiên bản nâng state lên)
 import 'package:material_ui/material_ui.dart';
 
-class ChecklistItem {
-  const ChecklistItem({required this.id, required this.title, this.done = false});
-  final String id;
-  final String title;
-  final bool done;
-
-  ChecklistItem copyWith({bool? done}) =>
-      ChecklistItem(id: id, title: title, done: done ?? this.done);
-}
-
-class ChecklistTile extends StatelessWidget {
-  const ChecklistTile({
+class FavoriteItemTile extends StatelessWidget {
+  const FavoriteItemTile(
+    this.itemNo, {
     super.key,
-    required this.item,
-    required this.onChanged,
-    required this.onDelete,
+    required this.selected,
+    required this.onSelectedChanged,
+    required this.onRemove,
   });
 
-  final ChecklistItem item; // (1) giá trị từ cha
-  final ValueChanged<bool> onChanged; // (1) callback lên cha
-  final VoidCallback onDelete;
+  final int itemNo;
+  final bool selected; // (1) giá trị từ cha
+  final ValueChanged<bool> onSelectedChanged; // (1) callback lên cha
+  final VoidCallback onRemove;
 
   @override
   Widget build(BuildContext context) {
     return CheckboxListTile(
-      value: item.done,
-      onChanged: (value) => onChanged(value ?? false), // (2)
-      title: Text(item.title),
+      value: selected,
+      onChanged: (value) => onSelectedChanged(value ?? false), // (2)
+      title: Text('Item $itemNo'),
       secondary: IconButton(
-        icon: const Icon(Icons.delete_outline),
-        onPressed: onDelete,
+        icon: const Icon(Icons.close),
+        onPressed: onRemove,
       ),
     );
   }
 }
 
-class TripChecklist extends StatefulWidget {
-  const TripChecklist({super.key});
+class FavoritesPage extends StatefulWidget {
+  const FavoritesPage({super.key});
 
   @override
-  State<TripChecklist> createState() => _TripChecklistState();
+  State<FavoritesPage> createState() => _FavoritesPageState();
 }
 
-class _TripChecklistState extends State<TripChecklist> {
-  List<ChecklistItem> _items = const [
-    ChecklistItem(id: 'passport', title: 'Hộ chiếu'),
-    ChecklistItem(id: 'charger', title: 'Sạc điện thoại'),
-    ChecklistItem(id: 'ticket', title: 'Vé máy bay'),
-  ];
+class _FavoritesPageState extends State<FavoritesPage> {
+  List<int> _favoriteItems = [3, 7, 12];
+  final Set<int> _selected = {};
 
-  void _setDone(String id, bool done) {
+  void _setSelected(int itemNo, bool selected) {
     setState(() { // (3)
-      _items = [
-        for (final item in _items) item.id == id ? item.copyWith(done: done) : item,
-      ];
+      selected ? _selected.add(itemNo) : _selected.remove(itemNo);
+    });
+  }
+
+  void _removeSelected() {
+    setState(() {
+      _favoriteItems = _favoriteItems.where((n) => !_selected.contains(n)).toList();
+      _selected.clear();
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    final doneCount = _items.where((item) => item.done).length;
     return Column(
       children: [
-        Text('Đã chuẩn bị $doneCount/${_items.length}'), // (4)
-        for (final item in _items)
-          ChecklistTile(
-            key: ValueKey(item.id), // vẫn giữ key: danh tính theo dữ liệu
-            item: item,
-            onChanged: (done) => _setDone(item.id, done),
-            onDelete: () => setState(() {
-              _items = _items.where((other) => other.id != item.id).toList();
+        Text('Đã chọn ${_selected.length}/${_favoriteItems.length}'), // (4)
+        TextButton(
+          onPressed: _selected.isEmpty ? null : _removeSelected,
+          child: const Text('Bỏ mục đã chọn'),
+        ),
+        for (final itemNo in _favoriteItems)
+          FavoriteItemTile(
+            itemNo,
+            key: ValueKey(itemNo), // vẫn giữ key: danh tính theo dữ liệu
+            selected: _selected.contains(itemNo),
+            onSelectedChanged: (selected) => _setSelected(itemNo, selected),
+            onRemove: () => setState(() {
+              _favoriteItems = _favoriteItems.where((n) => n != itemNo).toList();
+              _selected.remove(itemNo);
             }),
           ),
       ],
@@ -905,7 +916,7 @@ class _TripChecklistState extends State<TripChecklist> {
 }
 ```
 
-**Kết quả:** tích hai dòng thì tiêu đề hiện "Đã chuẩn bị 2/3"; xoá một dòng đã tích thì tiêu đề và các dòng còn lại đều đúng. Key vẫn nên giữ cho dòng có state cục bộ khác (animation, text đang gõ).
+**Kết quả:** chọn hai dòng thì tiêu đề hiện "Đã chọn 2/3"; bấm "Bỏ mục đã chọn" thì còn một dòng, tiêu đề về "Đã chọn 0/1". Key vẫn nên giữ cho dòng có state cục bộ khác (animation, text đang gõ).
 
 ## Deep Dive: đọc updateChild và updateChildren trong framework.dart
 
@@ -919,16 +930,16 @@ class _TripChecklistState extends State<TripChecklist> {
 
 ## Ví dụ thực tế
 
-### Ví dụ: giỏ hàng sửa số lượng và vuốt để xoá
+### Ví dụ: form nhập nhiều email, sửa tại chỗ và vuốt để xoá
 
-**Bài toán:** giỏ hàng có các dòng sản phẩm, mỗi dòng có ô nhập số lượng (có thể đang gõ dở) và vuốt trái để xoá; tổng tiền phải luôn khớp. Ví dụ gom bốn quyết định: nâng danh sách lên `_CartScreenState`, text đang gõ là ephemeral state trong `TextEditingController` của từng dòng, controller theo đúng vòng đời, key đặt trên `Dismissible` (widget trực tiếp do `itemBuilder` trả về) kèm `findChildIndexCallback`.
+**Bài toán:** màn hình "Mời thành viên" cho nhập nhiều email; mỗi dòng có ô nhập (có thể đang gõ dở), xác nhận bằng phím Enter, vuốt trái để xoá; nút "Gửi lời mời (N)" phải luôn đếm đúng số email đã xác nhận. Ví dụ gom bốn quyết định: nâng danh sách lên `_InviteFormState`, text đang gõ và lỗi validate là ephemeral state của từng dòng (`TextEditingController`, `_errorText`), controller theo đúng vòng đời, key đặt trên `Dismissible` (widget trực tiếp do `itemBuilder` trả về) kèm `findChildIndexCallback`.
 
 **Luồng chạy:**
 
-1. `_CartScreenState` giữ `_lines`, tính `_total` trong `build`.
-2. `ListView.builder` dựng `Dismissible` có `ValueKey(productId)` bọc `CartLineTile`.
-3. Sửa số lượng và bấm xác nhận: `_CartLineTileState` kiểm tra giá trị, gọi `onQuantityChanged`; cha `setState`.
-4. Cha build lại: tổng tiền mới; `CartLineTile` nhận `line` mới, `didUpdateWidget` đồng bộ controller nếu số lượng bị đổi từ bên ngoài.
+1. `_InviteFormState` giữ `_entries`, đếm email đã xác nhận trong `build`.
+2. `ListView.builder` dựng `Dismissible` có `ValueKey(entry.id)` bọc `InviteEmailTile`.
+3. Gõ email rồi bấm Enter: `_InviteEmailTileState` kiểm tra định dạng; sai thì `setState` hiện lỗi ngay tại dòng, đúng thì gọi `onEmailChanged`; cha `setState` lưu email đã chuẩn hoá (bỏ khoảng trắng, chữ thường).
+4. Cha build lại: nút đếm lại; `InviteEmailTile` nhận `entry` mới, `didUpdateWidget` đồng bộ controller khi email cha lưu khác chữ đang hiện.
 5. Vuốt xoá dòng đầu: `onDismissed` gọi `_remove`, cha `setState`.
 6. Sliver gọi `findChildIndexCallback` với key của từng Element cũ để tìm index mới, nên các dòng còn lại **giữ nguyên** `State`, kể cả text đang gõ dở.
 7. Element của dòng bị xoá bị gỡ; cuối frame, `dispose` huỷ controller của nó.
@@ -936,15 +947,15 @@ class _TripChecklistState extends State<TripChecklist> {
 ```mermaid
 sequenceDiagram
     participant U as Người dùng
-    participant Cart as _CartScreenState
+    participant Form as _InviteFormState
     participant List as SliverList
-    participant Tile as _CartLineTileState
-    Cart->>List: (1)(2) build ListView.builder, key = ValueKey(productId)
-    U->>Tile: (3) nhập số lượng, bấm xác nhận
-    Tile->>Cart: (3) onQuantityChanged(4), setState
-    Cart->>Tile: (4) line mới, didUpdateWidget đồng bộ controller
-    U->>Cart: (5) vuốt xoá dòng đầu, setState
-    Cart->>List: (6) build lại, findChildIndexCallback(key)
+    participant Tile as _InviteEmailTileState
+    Form->>List: (1)(2) build ListView.builder, key = ValueKey(entry.id)
+    U->>Tile: (3) gõ email, bấm Enter
+    Tile->>Form: (3) onEmailChanged(email), setState
+    Form->>Tile: (4) entry mới, didUpdateWidget đồng bộ controller
+    U->>Form: (5) vuốt xoá dòng đầu, setState
+    Form->>List: (6) build lại, findChildIndexCallback(key)
     List->>Tile: (6) dòng còn lại giữ State ở index mới
     List->>Tile: (7) dòng bị xoá, cuối frame dispose() controller
 ```
@@ -952,91 +963,80 @@ sequenceDiagram
 **Code:**
 
 ```dart
-// cart_screen.dart
-import 'package:flutter/services.dart';
+// invite_form.dart
 import 'package:material_ui/material_ui.dart';
 
-class CartLine {
-  const CartLine({
-    required this.productId,
-    required this.name,
-    required this.unitPrice,
-    required this.quantity,
-  });
+class InviteEntry {
+  const InviteEntry({required this.id, this.email = ''});
 
-  final String productId;
-  final String name;
-  final int unitPrice; // VND
-  final int quantity;
+  final int id; // danh tính ổn định của dòng, không phải vị trí
+  final String email; // email đã xác nhận, rỗng nếu chưa
 
-  CartLine copyWith({int? quantity}) => CartLine(
-        productId: productId,
-        name: name,
-        unitPrice: unitPrice,
-        quantity: quantity ?? this.quantity,
-      );
+  InviteEntry copyWith({String? email}) =>
+      InviteEntry(id: id, email: email ?? this.email);
 }
 
-class CartScreen extends StatefulWidget {
-  const CartScreen({super.key, required this.initialLines});
-
-  final List<CartLine> initialLines;
+class InviteForm extends StatefulWidget {
+  const InviteForm({super.key});
 
   @override
-  State<CartScreen> createState() => _CartScreenState();
+  State<InviteForm> createState() => _InviteFormState();
 }
 
-class _CartScreenState extends State<CartScreen> {
-  late List<CartLine> _lines; // (1) state được nâng lên: tổng tiền cần nó
+class _InviteFormState extends State<InviteForm> {
+  List<InviteEntry> _entries = const [ // (1) state được nâng lên: nút gửi cần nó
+    InviteEntry(id: 1),
+    InviteEntry(id: 2),
+    InviteEntry(id: 3),
+  ];
+  int _nextId = 4;
 
-  @override
-  void initState() {
-    super.initState();
-    _lines = List.of(widget.initialLines);
+  void _add() {
+    setState(() => _entries = [..._entries, InviteEntry(id: _nextId++)]);
   }
 
-  int get _total =>
-      _lines.fold(0, (sum, line) => sum + line.unitPrice * line.quantity);
-
-  void _updateQuantity(String productId, int quantity) {
-    setState(() { // (3)
-      _lines = [
-        for (final line in _lines)
-          line.productId == productId ? line.copyWith(quantity: quantity) : line,
+  void _updateEmail(int id, String email) {
+    setState(() { // (3) lưu bản đã chuẩn hoá
+      _entries = [
+        for (final entry in _entries)
+          entry.id == id ? entry.copyWith(email: email.trim().toLowerCase()) : entry,
       ];
     });
   }
 
-  void _remove(String productId) {
+  void _remove(int id) {
     setState(() { // (5)
-      _lines = _lines.where((line) => line.productId != productId).toList();
+      _entries = _entries.where((entry) => entry.id != id).toList();
     });
   }
 
   int? _indexOfKey(Key key) { // (6) cho sliver biết Element có key này giờ ở index nào
-    if (key is! ValueKey<String>) return null;
-    final index = _lines.indexWhere((line) => line.productId == key.value);
+    if (key is! ValueKey<int>) return null;
+    final index = _entries.indexWhere((entry) => entry.id == key.value);
     return index == -1 ? null : index;
   }
 
   @override
   Widget build(BuildContext context) {
+    final confirmed = _entries.where((entry) => entry.email.isNotEmpty).length;
     return Scaffold(
-      appBar: AppBar(title: const Text('Giỏ hàng')),
+      appBar: AppBar(
+        title: const Text('Mời thành viên'),
+        actions: [IconButton(onPressed: _add, icon: const Icon(Icons.add))],
+      ),
       body: ListView.builder(
-        itemCount: _lines.length,
+        itemCount: _entries.length,
         findChildIndexCallback: _indexOfKey,
         itemBuilder: (context, index) {
-          final line = _lines[index];
+          final entry = _entries[index];
           return Dismissible( // (2) widget trực tiếp trong danh sách mang key
-            key: ValueKey(line.productId),
+            key: ValueKey(entry.id),
             direction: DismissDirection.endToStart,
             background: const ColoredBox(color: Colors.red),
-            onDismissed: (_) => _remove(line.productId),
-            child: CartLineTile(
-              line: line,
-              onQuantityChanged: (quantity) =>
-                  _updateQuantity(line.productId, quantity),
+            onDismissed: (_) => _remove(entry.id),
+            child: InviteEmailTile(
+              entry: entry,
+              onEmailChanged: (email) => _updateEmail(entry.id, email),
             ),
           );
         },
@@ -1045,8 +1045,8 @@ class _CartScreenState extends State<CartScreen> {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: FilledButton(
-            onPressed: _lines.isEmpty ? null : () {},
-            child: Text('Thanh toán $_total đ'), // (1)(4)
+            onPressed: confirmed == 0 ? null : () {},
+            child: Text('Gửi lời mời ($confirmed)'), // (1)(4)
           ),
         ),
       ),
@@ -1054,91 +1054,87 @@ class _CartScreenState extends State<CartScreen> {
   }
 }
 
-class CartLineTile extends StatefulWidget {
-  const CartLineTile({
+class InviteEmailTile extends StatefulWidget {
+  const InviteEmailTile({
     super.key,
-    required this.line,
-    required this.onQuantityChanged,
+    required this.entry,
+    required this.onEmailChanged,
   });
 
-  final CartLine line;
-  final ValueChanged<int> onQuantityChanged;
+  final InviteEntry entry;
+  final ValueChanged<String> onEmailChanged;
 
   @override
-  State<CartLineTile> createState() => _CartLineTileState();
+  State<InviteEmailTile> createState() => _InviteEmailTileState();
 }
 
-class _CartLineTileState extends State<CartLineTile> {
-  late final TextEditingController _quantityController;
+class _InviteEmailTileState extends State<InviteEmailTile> {
+  static final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
+
+  late final TextEditingController _emailController;
+  String? _errorText; // ephemeral state: chỉ dòng này cần biết
 
   @override
   void initState() {
     super.initState();
-    _quantityController = TextEditingController(text: '${widget.line.quantity}');
+    _emailController = TextEditingController(text: widget.entry.email);
   }
 
   @override
-  void didUpdateWidget(CartLineTile oldWidget) {
+  void didUpdateWidget(InviteEmailTile oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final text = '${widget.line.quantity}';
-    // (4) số lượng đổi từ bên ngoài (ví dụ server điều chỉnh tồn kho): đồng bộ ô nhập
-    if (oldWidget.line.quantity != widget.line.quantity &&
-        _quantityController.text != text) {
-      _quantityController.text = text;
+    // (4) cha chuẩn hoá email (" An@Example.com " thành "an@example.com"): đồng bộ ô nhập
+    if (oldWidget.entry.email != widget.entry.email &&
+        _emailController.text != widget.entry.email) {
+      _emailController.text = widget.entry.email;
     }
   }
 
   @override
   void dispose() {
-    _quantityController.dispose(); // (7)
+    _emailController.dispose(); // (7)
     super.dispose();
   }
 
   void _submit(String value) { // (3)
-    final quantity = int.tryParse(value);
-    if (quantity == null || quantity < 1) {
-      _quantityController.text = '${widget.line.quantity}'; // nhập sai: trả lại giá trị cũ
+    if (!_emailPattern.hasMatch(value.trim())) {
+      setState(() => _errorText = 'Email không hợp lệ'); // lỗi hiện tại dòng, cha không biết
       return;
     }
-    widget.onQuantityChanged(quantity);
+    setState(() => _errorText = null);
+    widget.onEmailChanged(value);
   }
 
   @override
   Widget build(BuildContext context) {
-    final line = widget.line;
     return ListTile(
-      title: Text(line.name),
-      subtitle: Text('${line.unitPrice} đ x ${line.quantity}'),
-      trailing: SizedBox(
-        width: 56,
-        child: TextField(
-          controller: _quantityController,
-          keyboardType: TextInputType.number,
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-          textAlign: TextAlign.center,
-          onSubmitted: _submit,
-        ),
+      title: TextField(
+        controller: _emailController,
+        keyboardType: TextInputType.emailAddress,
+        decoration: InputDecoration(labelText: 'Email', errorText: _errorText),
+        onSubmitted: _submit,
       ),
     );
   }
 }
 ```
 
+Ô email (`InputDecoration(labelText: 'Email')`) và cách giữ dữ liệu form trong `State` lấy từ `form_app/lib/src/sign_in_http.dart`. Phần còn lại tự viết cho bài: `form_app/lib/src/validation.dart` validate bằng `TextFormField.validator` qua `Form`, còn ở đây kiểm tra trong `onSubmitted` và giữ `_errorText` trong `State` của dòng để lỗi là ephemeral state; danh sách động, `Dismissible` và `findChildIndexCallback` được thêm để minh hoạ Key trong danh sách lazy (flutter/samples không có sample tương ứng).
+
 **Kết quả:**
 
-- Sửa số lượng dòng thứ hai thành 4 rồi xác nhận: phụ đề dòng đó và nút "Thanh toán" cập nhật cùng frame.
-- Gõ dở "7" ở dòng thứ hai rồi vuốt xoá dòng đầu: dòng thứ hai trượt lên index 0 và **vẫn giữ** chữ "7".
-- Bỏ `findChildIndexCallback` rồi lặp lại: dòng thứ hai vẫn đúng sản phẩm (key khác nhau nên không lệch), nhưng chữ "7" mất vì `State` bị tạo lại.
-
-Định dạng tiền theo locale thuộc [3.2.3 Localization and Internationalization](../styling/localization_i18n.md); ví dụ dùng số nguyên để tập trung vào widget.
+- Gõ " An@Example.com " ở dòng thứ hai rồi bấm Enter: ô hiện "an@example.com" và nút đổi thành "Gửi lời mời (1)" cùng frame.
+- Gõ "abc" rồi Enter: dòng đó hiện "Email không hợp lệ", nút không đổi.
+- Gõ dở "minh@" ở dòng thứ hai rồi vuốt xoá dòng đầu: dòng thứ hai trượt lên index 0 và **vẫn giữ** chữ "minh@".
+- Bỏ `findChildIndexCallback` rồi lặp lại: dòng thứ hai vẫn đúng dòng (key khác nhau nên không lệch), nhưng chữ "minh@" mất vì `State` bị tạo lại.
 
 ### Ví dụ: reset form khi đổi bản ghi đang sửa
 
-Màn hình "Sửa địa chỉ giao hàng" dùng chung một form cho nhiều địa chỉ; chọn địa chỉ khác thì toàn bộ state của form (text đã sửa, lỗi validate) phải làm mới. Thay vì reset từng controller trong `didUpdateWidget`, đặt `key: ValueKey(address.id)` lên form: id đổi thì `canUpdate` sai, framework `dispose` State cũ và tạo State mới. Đây là dùng key **có chủ đích** để ép tạo state mới, chiều ngược lại của lỗi ở mục 7.
+Form sửa sự kiện kiểu `FormWidgetsDemo` của `form_app` (title, description, date) được dùng chung cho nhiều sự kiện trong một màn hình master-detail; chọn sự kiện khác thì toàn bộ state của form (text đã sửa, lỗi validate) phải làm mới. Thay vì reset từng controller trong `didUpdateWidget`, đặt `key: ValueKey(event.id)` lên form: id đổi thì `canUpdate` sai, framework `dispose` State cũ và tạo State mới. Đây là dùng key **có chủ đích** để ép tạo state mới, chiều ngược lại của lỗi ở mục 7.
 
 ### Ví dụ: gọi validate của Form bằng GlobalKey
 
-Chỗ dùng `GlobalKey` phổ biến và hợp lý nhất là gọi method của một `State` bên dưới từ widget bên trên: `final _formKey = GlobalKey<FormState>();` là **field của State** (tạo một lần), gắn vào `Form(key: _formKey, ...)`, rồi nút "Đăng nhập" gọi `_formKey.currentState!.validate()`.
+Chỗ dùng `GlobalKey` phổ biến và hợp lý nhất là gọi method của một `State` bên dưới từ widget bên trên. Trong `form_app/lib/src/validation.dart`, `_FormValidationDemoState` khai báo `final _formKey = GlobalKey<FormState>();` là **field của State** (tạo một lần), gắn vào `Form(key: _formKey, ...)`, rồi nút "Submit" trên `AppBar` gọi `_formKey.currentState!.validate()`; `validate()` chạy `validator` của mọi `TextFormField` bên dưới và trả `false` nếu có ô lỗi.
 
 ## So sánh với các cách tiếp cận khác
 
@@ -1157,7 +1153,7 @@ Khi chuyển từ Compose, nhớ rằng Flutter **không tự biết** dữ li�
 
 `StatelessWidget` là mặc định; `StatefulWidget` + `setState` khi có ephemeral state hoặc sở hữu object có vòng đời (bảng ở mục 9). **Không nên, hoặc không đủ, khi:**
 
-- **Dữ liệu cần ở nhiều màn hình hoặc nhiều tầng** (giỏ hàng, phiên đăng nhập): nâng `setState` lên gốc làm cả cây build lại và phải truyền callback qua nhiều tầng. Dùng [3.1.2 InheritedWidget](inherited_widget.md) và Session 04.
+- **Dữ liệu cần ở nhiều màn hình hoặc nhiều tầng** (danh sách yêu thích, phiên đăng nhập): nâng `setState` lên gốc làm cả cây build lại và phải truyền callback qua nhiều tầng. Dùng [3.1.2 InheritedWidget](inherited_widget.md) và Session 04.
 - **Logic nghiệp vụ phức tạp** (gọi API, cache, retry) nằm trong `State`: khó test và tái sử dụng; tách ra lớp riêng (8.2.1 App Architecture and Layers, chưa có bài).
 - **Dùng `GlobalKey` để với vào state của widget khác** thay vì truyền dữ liệu: tạo phụ thuộc ẩn. Chỉ dùng cho `Form`, `Navigator`, `ScaffoldMessenger` hoặc khi thật sự cần dời subtree.
 
@@ -1182,7 +1178,7 @@ Widget build(BuildContext context) => Text(widget.name);
 
 Nếu cần bản sao (người dùng sửa được), xử lý cấu hình mới trong `didUpdateWidget` hoặc đổi Key để tạo State mới.
 
-**3. Tạo Future hoặc gọi API trong `build`.** `FutureBuilder(future: api.fetchOrders(), ...)` gửi request mỗi lần build, mà build có thể chạy vì bàn phím hiện lên hay cha `setState`. Sửa: tạo Future một lần trong `initState`, lưu vào field.
+**3. Tạo Future hoặc gọi API trong `build`.** `FutureBuilder(future: repository.fetchBooks(), ...)` gửi request mỗi lần build, mà build có thể chạy vì bàn phím hiện lên hay cha `setState`. Sửa: tạo Future một lần trong `initState`, lưu vào field.
 
 **4. Không huỷ tài nguyên trong `dispose`.** Timer, subscription, listener giữ tham chiếu tới State đã chết (rò rỉ bộ nhớ) và gọi `setState` sau `dispose`. Sửa: mọi thứ tạo trong `initState` huỷ trong `dispose`; sau mỗi `await`, `if (!mounted) return;` (mục 6).
 
@@ -1193,13 +1189,13 @@ Nếu cần bản sao (người dùng sửa được), xử lý cấu hình mớ
 ```dart
 // ❌ debug báo "setState() callback argument returned a Future"
 setState(() async {
-  _orders = await repository.fetchOrders();
+  _books = await repository.fetchBooks();
 });
 
 // ✅ chờ xong bên ngoài, rồi setState đồng bộ
-final orders = await repository.fetchOrders();
+final books = await repository.fetchBooks();
 if (!mounted) return;
-setState(() => _orders = orders);
+setState(() => _books = books);
 ```
 
 `setState` đánh dấu dirty ngay sau khi callback trả về; phần sau `await` chạy ở một event sau đó, khi frame có thể đã build với dữ liệu cũ.
@@ -1245,5 +1241,7 @@ setState(() => _orders = orders);
 - Source Flutter 3.50.0 (đọc trực tiếp tại tag `3.50.0`): [framework.dart](https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/widgets/framework.dart) (`Widget.canUpdate`, `State.setState`, `Element.markNeedsBuild`, `BuildOwner.scheduleBuildFor`, `BuildOwner.buildScope`, `Element.updateChild`, `Element.updateChildren`, `StatefulElement`), `widgets/binding.dart` (`WidgetsBinding.drawFrame`), `rendering/binding.dart` (`RendererBinding.drawFrame`), `widgets/sliver.dart` (`SliverMultiBoxAdaptorElement.performRebuild`).
 - API: [StatelessWidget](https://api.flutter.dev/flutter/widgets/StatelessWidget-class.html), [StatefulWidget](https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html), [State](https://api.flutter.dev/flutter/widgets/State-class.html), [State.setState](https://api.flutter.dev/flutter/widgets/State/setState.html), [BuildContext](https://api.flutter.dev/flutter/widgets/BuildContext-class.html), [BuildContext.mounted](https://api.flutter.dev/flutter/widgets/BuildContext/mounted.html), [BuildOwner](https://api.flutter.dev/flutter/widgets/BuildOwner-class.html), [Widget.canUpdate](https://api.flutter.dev/flutter/widgets/Widget/canUpdate.html), [Key](https://api.flutter.dev/flutter/foundation/Key-class.html), [GlobalKey](https://api.flutter.dev/flutter/widgets/GlobalKey-class.html), [SliverChildBuilderDelegate.findChildIndexCallback](https://api.flutter.dev/flutter/widgets/SliverChildBuilderDelegate/findChildIndexCallback.html).
 - Docs: [Building user interfaces with Flutter](https://docs.flutter.dev/ui), [Adding interactivity](https://docs.flutter.dev/ui/interactivity) (widget tự quản state, cha quản state), [Differentiate between ephemeral state and app state](https://docs.flutter.dev/data-and-backend/state-mgmt/ephemeral-vs-app), [Flutter architectural overview](https://docs.flutter.dev/resources/architectural-overview), [DevTools Inspector](https://docs.flutter.dev/tools/devtools/inspector).
+- Sample chính chủ ([flutter/samples](https://github.com/flutter/samples), nhánh `main`): [compass_app/app/lib/ui/core/ui/tag_chip.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/core/ui/tag_chip.dart) (mục 3), [platform_channels/lib/src/event_channel_demo.dart](https://github.com/flutter/samples/blob/main/platform_channels/lib/src/event_channel_demo.dart) và [accelerometer_event_channel.dart](https://github.com/flutter/samples/blob/main/platform_channels/lib/src/accelerometer_event_channel.dart) (mục 5), [testing_app/lib/screens/favorites.dart](https://github.com/flutter/samples/blob/main/testing_app/lib/screens/favorites.dart) và [testing_app/lib/models/favorites.dart](https://github.com/flutter/samples/blob/main/testing_app/lib/models/favorites.dart) (mục 7, 9), [form_app/lib/src/form_widgets.dart](https://github.com/flutter/samples/blob/main/form_app/lib/src/form_widgets.dart), [form_app/lib/src/sign_in_http.dart](https://github.com/flutter/samples/blob/main/form_app/lib/src/sign_in_http.dart), [form_app/lib/src/validation.dart](https://github.com/flutter/samples/blob/main/form_app/lib/src/validation.dart) (mục 6, Ví dụ thực tế).
+- examples/api của Flutter 3.50: [foundation/key/value_key.0.dart](https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/examples/api/lib/foundation/key/value_key.0.dart) (mục 4, 7); lõi `StreamBuilder` ở [widgets/async.dart](https://github.com/flutter/flutter/blob/3.50.0/packages/flutter/lib/src/widgets/async.dart) (`_StreamBuilderBaseState`, mục 5).
 - Lint: [flutter_lints changelog](https://pub.dev/packages/flutter_lints/changelog), [use_build_context_synchronously](https://dart.dev/tools/linter-rules/use_build_context_synchronously).
 - Lịch sử (repo [flutter/flutter](https://github.com/flutter/flutter)): commit 45c906d "Make fn3 the default widget framework" (10/2015), commit 95fc5ae "[rename fixit] \*Component\* -> \*Widget\*" (3/2016), [#3992](https://github.com/flutter/flutter/pull/3992), [#111619](https://github.com/flutter/flutter/pull/111619), [#147856](https://github.com/flutter/flutter/pull/147856), [#149303](https://github.com/flutter/flutter/pull/149303).

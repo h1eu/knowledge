@@ -5,7 +5,7 @@ summary: InheritedWidget là widget đặt một giá trị vào một vị trí
 status: published
 difficulty: intermediate
 depth: deep-dive
-estimated_reading_time: 26 phút
+estimated_reading_time: 29 phút
 tags: [flutter, session-03, widget, inherited-widget, inherited-model, inherited-notifier, build-context, rebuild]
 prerequisites: [flutter.widgets.stateless_stateful]
 related: [flutter.widgets.responsive_adaptive_layout, flutter.styling.material_cupertino, flutter.styling.localization_i18n, flutter.dart.classes_mixins_sealed]
@@ -26,32 +26,41 @@ knowledge_gap: >
 
 ## Vấn đề cần giải quyết
 
-Ứng dụng nào cũng có những giá trị mà nhiều widget ở nhiều tầng cần đọc: theme, ngôn ngữ, kích thước màn hình, người dùng đang đăng nhập, đơn vị tiền tệ. Cách hiển nhiên nhất là truyền qua constructor, từ gốc xuống tận widget cần dùng:
+Ứng dụng nào cũng có những giá trị mà nhiều widget ở nhiều tầng cần đọc: theme, ngôn ngữ, kích thước màn hình, người dùng đang đăng nhập, định dạng giờ người dùng chọn. Cách hiển nhiên nhất là truyền qua constructor, từ gốc xuống tận widget cần dùng. Lấy sample `date_planner` (lịch sự kiện kiểu iOS): mỗi dòng sự kiện hiện giờ bằng `DateFormat.Hm()` (24 giờ) cố định. Thêm tuỳ chọn 12 giờ/24 giờ theo cách truyền tham số thì thành:
 
 ```dart
-// Mỗi tầng phải nhận và chuyển tiếp currency dù chính nó không dùng tới.
-class CatalogPage extends StatelessWidget {
-  const CatalogPage({super.key, required this.currency});
-  final DisplayCurrency currency;
+// Mỗi tầng phải nhận và chuyển tiếp use24HourFormat dù chính nó không dùng tới.
+class EventList extends StatelessWidget {
+  const EventList({super.key, required this.events, required this.use24HourFormat});
+  final List<Event> events;
+  final bool use24HourFormat;
 
   @override
-  Widget build(BuildContext context) => ProductGrid(currency: currency);
+  Widget build(BuildContext context) => ListView(
+        children: [for (final e in events) EventRow(event: e, use24HourFormat: use24HourFormat)],
+      );
 }
 
-class ProductGrid extends StatelessWidget {
-  const ProductGrid({super.key, required this.currency});
-  final DisplayCurrency currency;
+class EventRow extends StatelessWidget {
+  const EventRow({super.key, required this.event, required this.use24HourFormat});
+  final Event event;
+  final bool use24HourFormat;
 
   @override
-  Widget build(BuildContext context) => ProductCard(currency: currency);
+  Widget build(BuildContext context) => CupertinoListTile(
+        title: Text(event.title),
+        subtitle: EventDateLabel(date: event.date, use24HourFormat: use24HourFormat),
+      );
 }
-// ... ProductCard lại chuyển tiếp xuống PriceLabel, widget duy nhất thật sự cần currency.
+// ... EventDateLabel là widget duy nhất thật sự cần use24HourFormat.
 ```
 
-Cách này gọi là **prop drilling** (khoan tham số xuyên tầng). Nó gây ra hai vấn đề:
+Chuyển thể từ `date_planner/lib/event_list.dart` và `event_row.dart`; tuỳ chọn 12/24 giờ là phần thêm để minh hoạ.
 
-- **Ghép nối sai chỗ**: `CatalogPage`, `ProductGrid`, `ProductCard` phải biết về `currency` chỉ để chuyển tiếp. Thêm một giá trị dùng chung mới là sửa chữ ký của cả chuỗi widget.
-- **Rebuild quá rộng**: khi `currency` đổi, cách duy nhất để giá trị mới tới được `PriceLabel` là build lại toàn bộ chuỗi từ widget giữ state trở xuống, kể cả những widget không dùng giá trị đó.
+Cách này gọi là **prop drilling** (khoan tham số xuyên tầng). Sample `material_3_demo` có một ca thật: `_AppState` truyền chín tham số (`useLightMode`, `useMaterial3`, `colorSelected`, các callback đổi theme…) vào `Home`, rồi `Home` chuyển tiếp tiếp xuống các nút trên thanh tiêu đề. Nó gây ra hai vấn đề:
+
+- **Ghép nối sai chỗ**: `EventList`, `EventRow` phải biết về `use24HourFormat` chỉ để chuyển tiếp. Thêm một giá trị dùng chung mới là sửa chữ ký của cả chuỗi widget.
+- **Rebuild quá rộng**: khi `use24HourFormat` đổi, cách duy nhất để giá trị mới tới được `EventDateLabel` là build lại toàn bộ chuỗi từ widget giữ state trở xuống, kể cả những widget không dùng giá trị đó.
 
 Cần một cơ chế để widget ở sâu **tự tìm** giá trị từ tổ tiên, và khi giá trị đổi thì **chỉ** những widget đã đọc nó build lại. Cơ chế đó là `InheritedWidget`, đứng sau mọi `Theme.of`, `MediaQuery.of`, `Localizations.of` và cả Provider ở Session 04.
 
@@ -85,61 +94,74 @@ Mỗi `Element` giữ một map `_inheritedElements` từ **kiểu** (`Type`) t�
 
 Đối lập với cách này là `findAncestorStateOfType` (dùng bởi `Navigator.of`, `Scaffold.of`): nó đi ngược lên từng element, tốn O(độ sâu), và không đăng ký phụ thuộc.
 
-#### Ví dụ: hiển thị hạng thành viên và xem trước giao diện hạng khác
+#### Ví dụ: định dạng giờ của sự kiện và khung xem trước trong Settings
 
-**Bài toán**: nhiều widget ở sâu cần hạng thành viên của người dùng; trang quản trị có thêm khung "xem trước" giao diện hạng Gold mà không đổi hạng thật.
+**Bài toán**: giờ của sự kiện hiện ở nhiều nơi trong app lịch (danh sách, chi tiết), theo định dạng 12 hoặc 24 giờ người dùng chọn. Màn Settings có khung "xem trước" hiện cùng một mốc giờ ở **cả hai** định dạng, mà không đổi lựa chọn thật.
 
 **Luồng chạy**:
 
-1. `MembershipScope` đặt ở gần gốc chứa hạng thật (`silver`).
-2. `MemberBadge` ở bất kỳ đâu bên dưới gọi `MembershipScope.of(context)`, tra map theo kiểu, thấy scope gần nhất.
-3. Khung xem trước bọc nhánh của nó bằng một `MembershipScope` khác (`gold`); `MemberBadge` trong nhánh đó thấy `gold`, phần còn lại vẫn thấy `silver`.
+1. `HourFormatScope` đặt ở gần gốc chứa lựa chọn thật (`use24HourFormat: true`).
+2. `EventDateLabel` ở bất kỳ đâu bên dưới gọi `HourFormatScope.of(context)`, tra map theo kiểu, thấy scope gần nhất.
+3. Khung xem trước bọc mỗi dòng của nó bằng một `HourFormatScope` khác; `EventDateLabel` trong dòng "12 giờ" thấy `false`, phần còn lại của app vẫn thấy `true`.
 
-Ví dụ trong bài dùng widget Material (`Chip`, `Card`, `MaterialApp`…) nên import `package:material_ui/material_ui.dart`; vì sao Material tách khỏi framework và cách chuyển dự án cũ xem [3.2.1 Material 3 and Cupertino Styling](../styling/material_cupertino_styling.md). Code chỉ dùng widget nền tảng thì import `package:flutter/widgets.dart`.
+Ví dụ trong bài chuyển thể từ sample chính chủ, nên dùng đúng thư viện widget của sample đó: `date_planner` dùng widget Cupertino (`CupertinoListTile`, `CupertinoApp`…) nên import `package:cupertino_ui/cupertino_ui.dart`; `navigation_and_routing` và `form_app` dùng widget Material nên import `package:material_ui/material_ui.dart`. Vì sao Material và Cupertino tách khỏi framework và cách chuyển dự án cũ xem [3.2.1 Material 3 and Cupertino Styling](../styling/material_cupertino_styling.md). Code chỉ dùng widget nền tảng thì import `package:flutter/widgets.dart`. Định dạng giờ bằng `DateFormat` của package `intl` được học ở [3.2.3 Localization and Internationalization](../styling/localization_i18n.md); ở đây chỉ cần biết `DateFormat.Hm()` cho `14:30`, `DateFormat.jm()` cho `2:30 PM`.
 
 ```dart
-// lib/membership/membership_scope.dart
-import 'package:material_ui/material_ui.dart'; // các file khác trong ví dụ cũng import dòng này
+// lib/hour_format_scope.dart
+import 'package:cupertino_ui/cupertino_ui.dart'; // các file khác trong ví dụ cũng import dòng này
+import 'package:intl/intl.dart';
 
-enum MembershipTier { standard, silver, gold }
+class HourFormatScope extends InheritedWidget {
+  const HourFormatScope({super.key, required this.use24HourFormat, required super.child});
 
-class MembershipScope extends InheritedWidget {
-  const MembershipScope({super.key, required this.tier, required super.child});
-
-  final MembershipTier tier;
+  final bool use24HourFormat;
 
   // (2) Tra map theo kiểu: O(1), lấy scope gần nhất phía trên context.
-  static MembershipTier of(BuildContext context) {
-    final scope = context.dependOnInheritedWidgetOfExactType<MembershipScope>();
-    assert(scope != null, 'Không tìm thấy MembershipScope phía trên context này.');
-    return scope!.tier;
+  static bool of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType<HourFormatScope>();
+    assert(scope != null, 'Không tìm thấy HourFormatScope phía trên context này.');
+    return scope!.use24HourFormat;
   }
 
   @override
-  bool updateShouldNotify(MembershipScope oldWidget) => tier != oldWidget.tier;
+  bool updateShouldNotify(HourFormatScope oldWidget) =>
+      use24HourFormat != oldWidget.use24HourFormat;
 }
 
-// lib/membership/member_badge.dart
-class MemberBadge extends StatelessWidget {
-  const MemberBadge({super.key});
+// lib/event_date_label.dart
+class EventDateLabel extends StatelessWidget {
+  const EventDateLabel({super.key, required this.date});
+
+  final DateTime date;
 
   @override
   Widget build(BuildContext context) {
-    final tier = MembershipScope.of(context); // (2)
-    return Chip(label: Text('Hạng ${tier.name.toUpperCase()}'));
+    final time = HourFormatScope.of(context) ? DateFormat.Hm() : DateFormat.jm(); // (2)
+    return Text('${DateFormat.yMMMd().format(date)} at ${time.format(date)}');
   }
 }
 
-// lib/admin/tier_preview_panel.dart
-class TierPreviewPanel extends StatelessWidget {
-  const TierPreviewPanel({super.key});
+// lib/settings/hour_format_preview.dart
+class HourFormatPreview extends StatelessWidget {
+  const HourFormatPreview({super.key, required this.sample});
+
+  final DateTime sample;
 
   @override
   Widget build(BuildContext context) {
-    // (3) Scope lồng bên trong ghi đè scope bên ngoài cho riêng nhánh này.
-    return const MembershipScope(
-      tier: MembershipTier.gold,
-      child: Card(child: Padding(padding: EdgeInsets.all(16), child: MemberBadge())),
+    // (3) Scope lồng bên trong ghi đè scope bên ngoài cho riêng nhánh của nó.
+    return CupertinoListSection(
+      header: const Text('XEM TRƯỚC'),
+      children: [
+        CupertinoListTile(
+          title: const Text('24 giờ'),
+          subtitle: HourFormatScope(use24HourFormat: true, child: EventDateLabel(date: sample)),
+        ),
+        CupertinoListTile(
+          title: const Text('12 giờ'),
+          subtitle: HourFormatScope(use24HourFormat: false, child: EventDateLabel(date: sample)),
+        ),
+      ],
     );
   }
 }
@@ -147,15 +169,17 @@ class TierPreviewPanel extends StatelessWidget {
 // lib/main.dart
 void main() {
   runApp(
-    const MembershipScope(
-      tier: MembershipTier.silver, // (1)
-      child: MaterialApp(home: AdminDashboard()), // AdminDashboard chứa MemberBadge và TierPreviewPanel
+    const HourFormatScope(
+      use24HourFormat: true, // (1)
+      child: CupertinoApp(home: EventList()), // EventList chứa các EventRow, mỗi dòng có EventDateLabel
     ),
   );
 }
 ```
 
-**Kết quả**: huy hiệu ở header hiện "Hạng SILVER", huy hiệu trong khung xem trước hiện "Hạng GOLD". Không widget trung gian nào nhận tham số `tier`.
+Chuyển thể từ `date_planner/lib/event.dart` (getter `dateFormated` dùng `DateFormat.yMMMd()` và `DateFormat.Hm()`) và `event_row.dart`.
+
+**Kết quả**: dòng sự kiện trong danh sách hiện dạng "Nov 21, 2026 at 14:30"; trong khung xem trước, dòng "12 giờ" hiện "… at 2:30 PM". Không widget trung gian nào nhận tham số `use24HourFormat`. Lựa chọn này là của riêng app; tuỳ chọn 24 giờ của hệ điều hành đọc bằng `MediaQuery.alwaysUse24HourFormatOf(context)`.
 
 ### 2. dependOn hay get: có đăng ký phụ thuộc hay không
 
@@ -170,42 +194,47 @@ void main() {
 
 Quy tắc chọn: **giá trị ảnh hưởng tới UI đang vẽ thì phải dependOn**, nếu không UI hiển thị giá trị cũ mãi mãi. **Giá trị chỉ cần đọc lúc một hành động xảy ra** thì dùng `get`: tra cứu đúng lúc đó nên giá trị vẫn mới, và widget không phải build lại theo giá trị. Gọi `dependOn...` trong callback vẫn chạy, nhưng element bị ghi vào sổ dependent từ đó. `getInheritedWidgetOfExactType` có từ Flutter 3.10 để nói đúng ý "đọc mà không phụ thuộc"; trước đó người ta dùng `getElementForInheritedWidgetOfExactType<T>()?.widget`.
 
-#### Ví dụ: nút "Nâng cấp" ghi log hạng hiện tại khi bấm
+#### Ví dụ: nút sao chép giờ sự kiện theo định dạng đang chọn
 
-**Bài toán**: nút "Nâng cấp" có nhãn cố định, khi bấm thì gửi analytics kèm hạng hiện tại; nút không cần build lại khi hạng đổi.
+**Bài toán**: màn chi tiết sự kiện có nút với icon cố định; bấm thì chép tên và giờ sự kiện vào clipboard, theo định dạng 12/24 giờ **đang chọn**. Nút không cần build lại khi định dạng đổi.
 
 **Luồng chạy**:
 
-1. `build` của nút không đọc `MembershipScope`, nên nút không phải dependent.
-2. Khi người dùng bấm, callback tra `MembershipScope` bằng `get`, nhận hạng **tại thời điểm bấm**.
-3. Hạng đổi sau đó không làm nút build lại; lần bấm kế tiếp tra cứu lại nên vẫn đọc được hạng mới.
+1. `build` của nút không đọc `HourFormatScope`, nên nút không phải dependent.
+2. Khi người dùng bấm, callback tra `HourFormatScope` bằng `get`, nhận định dạng **tại thời điểm bấm**.
+3. Định dạng đổi sau đó không làm nút build lại; lần bấm kế tiếp tra cứu lại nên vẫn đọc được lựa chọn mới.
 
 ```dart
-// lib/membership/upgrade_button.dart
-import 'package:material_ui/material_ui.dart';
+// lib/event_copy_button.dart
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flutter/services.dart'; // Clipboard
+import 'package:intl/intl.dart';
 
-class UpgradeButton extends StatelessWidget {
-  const UpgradeButton({super.key, required this.analytics});
+class EventCopyButton extends StatelessWidget {
+  const EventCopyButton({super.key, required this.event});
 
-  final AnalyticsService analytics;
+  final Event event;
 
   @override
   Widget build(BuildContext context) {
-    // (1) build không đọc MembershipScope.
-    return FilledButton(
+    // (1) build không đọc HourFormatScope.
+    return CupertinoButton(
       onPressed: () {
         // (2) Đọc một lần, không ghi tên vào sổ dependent.
-        final scope = context.getInheritedWidgetOfExactType<MembershipScope>();
-        analytics.log('upgrade_tapped', {'tier': scope?.tier.name ?? 'unknown'});
-        // (3) Lần bấm sau tra cứu lại nên luôn thấy hạng mới nhất.
+        final scope = context.getInheritedWidgetOfExactType<HourFormatScope>();
+        final time = (scope?.use24HourFormat ?? true) ? DateFormat.Hm() : DateFormat.jm();
+        Clipboard.setData(ClipboardData(text: '${event.title}, ${time.format(event.date)}'));
+        // (3) Lần bấm sau tra cứu lại nên luôn thấy lựa chọn mới nhất.
       },
-      child: const Text('Nâng cấp'),
+      child: const Icon(CupertinoIcons.doc_on_clipboard),
     );
   }
 }
 ```
 
-**Kết quả**: bật theo dõi rebuild trong DevTools (2.2.2 DevTools and Debugging, chưa có bài): khi hạng đổi, `MemberBadge` build lại còn `UpgradeButton` thì không, nhưng sự kiện log vẫn mang hạng đúng.
+`Event` (có `title`, `date`) là model của `date_planner/lib/event.dart`.
+
+**Kết quả**: bật theo dõi rebuild trong DevTools (2.2.2 DevTools and Debugging, chưa có bài): khi đổi định dạng, `EventDateLabel` build lại còn `EventCopyButton` thì không, nhưng chuỗi chép vào clipboard vẫn theo định dạng đúng (sau khi chuyển sang 12 giờ, chuỗi chép ra có dạng "Game Night, 8:00 PM" thay cho "Game Night, 20:00").
 
 ### 3. updateShouldNotify: quyết định có báo hay không
 
@@ -221,188 +250,189 @@ Hàm này tồn tại vì tổ tiên có thể build lại vì lý do không li�
 
 `==` mặc định của class Dart so sánh danh tính (identity), nên chất lượng của `updateShouldNotify` phụ thuộc vào `==` của dữ liệu (xem [1.2.5 Classes, Mixins and Sealed Types](../../session_01/dart/classes_mixins_sealed.md)). Hai hướng sai ngược nhau (báo quá nhiều, hoặc không bao giờ báo) được phân tích ở Sai lầm thường gặp số 4 và 5.
 
-#### Ví dụ: bộ lọc tìm kiếm dùng record làm dữ liệu
+#### Ví dụ: bộ lọc sự kiện dùng record làm dữ liệu
 
-**Bài toán**: bộ lọc tìm kiếm (từ khoá, khoảng giá) được chip bộ lọc và danh sách kết quả đọc. `State` của màn hình còn giữ trạng thái mở/đóng ngăn kéo bộ lọc; mở ngăn kéo không được làm danh sách build lại.
+**Bài toán**: bộ lọc sự kiện (từ khoá, và khoảng thời gian `Period` của `date_planner`: Next 7 Days, Next 30 Days, Future, Past) được chip bộ lọc và danh sách sự kiện đọc. `State` của màn hình còn giữ trạng thái mở/đóng thanh tìm kiếm; mở thanh tìm kiếm không được làm danh sách build lại.
 
 **Luồng chạy**:
 
-1. Bộ lọc là một record `({String keyword, int? maxPrice})`; record có `==` theo giá trị sẵn.
-2. Người dùng mở ngăn kéo: `setState` đổi `_drawerOpen`, `build` tạo `SearchFilterScope` mới với record **bằng** record cũ.
-3. `updateShouldNotify` trả về `false`, danh sách kết quả không build lại.
-4. Người dùng đổi khoảng giá: record mới khác record cũ, `updateShouldNotify` trả về `true`, chip và danh sách build lại.
+1. Bộ lọc là một record `({String keyword, Period? period})`; record có `==` theo giá trị sẵn.
+2. Người dùng mở thanh tìm kiếm: `setState` đổi `_searchOpen`, `build` tạo `EventFilterScope` mới với record **bằng** record cũ.
+3. `updateShouldNotify` trả về `false`, danh sách sự kiện không build lại.
+4. Người dùng chọn "Next 7 Days": record mới khác record cũ, `updateShouldNotify` trả về `true`, chip và danh sách build lại.
 
 ```dart
-// lib/search/search_filter_scope.dart
+// lib/event_filter_scope.dart
 import 'package:flutter/widgets.dart';
 
-typedef SearchFilter = ({String keyword, int? maxPrice}); // (1)
+import 'event_data.dart'; // enum Period của sample
 
-class SearchFilterScope extends InheritedWidget {
-  const SearchFilterScope({super.key, required this.filter, required super.child});
+typedef EventFilter = ({String keyword, Period? period}); // (1)
 
-  final SearchFilter filter;
+class EventFilterScope extends InheritedWidget {
+  const EventFilterScope({super.key, required this.filter, required super.child});
 
-  static SearchFilter of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<SearchFilterScope>()!.filter;
+  final EventFilter filter;
+
+  static EventFilter of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<EventFilterScope>()!.filter;
 
   @override
-  bool updateShouldNotify(SearchFilterScope oldWidget) =>
+  bool updateShouldNotify(EventFilterScope oldWidget) =>
       filter != oldWidget.filter; // (3) (4) record so sánh theo giá trị
 }
 ```
 
-**Kết quả**: mở/đóng ngăn kéo không làm `SearchResultList` build lại; đổi khoảng giá thì có.
+Chuyển thể từ `date_planner/lib/event_data.dart` (enum `Period` và hàm `sorted(period)` lọc sự kiện theo khoảng thời gian).
+
+**Kết quả**: mở/đóng thanh tìm kiếm không làm `FilteredEventList` build lại; đổi khoảng thời gian thì có.
 
 ### 4. Luồng notify: từ setState phía trên tới rebuild đúng dependent
 
-Ghép ba phần trên lại thành toàn bộ đường đi khi một giá trị dùng chung thay đổi; đây là lý do `InheritedWidget` rebuild **hẹp** hơn prop drilling.
+Ghép ba phần trên lại thành toàn bộ đường đi khi một giá trị dùng chung thay đổi; đây là lý do `InheritedWidget` rebuild **hẹp** hơn prop drilling. Ví dụ đi tiếp `HourFormatScope` của phần 1, nay do một `StatefulWidget` giữ lựa chọn và đổi được bằng công tắc "24-Hour Time" ở màn Settings; scope có thêm field `onChanged` để công tắc gửi lựa chọn mới lên host.
 
-1. Lần build đầu, `PriceLabel` gọi `CurrencyScope.of(context)`.
-2. `of` gọi `dependOnInheritedWidgetOfExactType`, tra map `_inheritedElements` và tìm thấy `InheritedElement` của `CurrencyScope`.
-3. `dependOnInheritedElement`: element của `PriceLabel` thêm `InheritedElement` vào tập `_dependencies` của mình; `InheritedElement` ghi `PriceLabel` vào map `_dependents`. Widget được trả về, `PriceLabel` đọc `currency`.
-4. Người dùng chọn USD. `_CurrencyHostState` gọi `setState`, element của host bị đánh dấu dirty.
-5. Frame sau, `BuildOwner.buildScope` build lại host; `build` trả về một `CurrencyScope` **mới** (`usd`) nhưng với **cùng instance** `child`.
+1. Lần build đầu, `EventDateLabel` gọi `HourFormatScope.of(context)`.
+2. `of` gọi `dependOnInheritedWidgetOfExactType`, tra map `_inheritedElements` và tìm thấy `InheritedElement` của `HourFormatScope`.
+3. `dependOnInheritedElement`: element của `EventDateLabel` thêm `InheritedElement` vào tập `_dependencies` của mình; `InheritedElement` ghi `EventDateLabel` vào map `_dependents`. Widget được trả về, `EventDateLabel` đọc `use24HourFormat`.
+4. Người dùng tắt công tắc "24-Hour Time". `_HourFormatHostState` gọi `setState`, element của host bị đánh dấu dirty.
+5. Frame sau, `BuildOwner.buildScope` build lại host; `build` trả về một `HourFormatScope` **mới** (`false`) nhưng với **cùng instance** `child`.
 6. Host gọi `updateChild`; vì cùng kiểu và key (`Widget.canUpdate`), `InheritedElement` được giữ lại và nhận `update(newWidget)`, rồi gọi `updated(oldWidget)`.
-7. `updated` gọi `updateShouldNotify(oldWidget)`; `vnd != usd` nên trả về `true`. Nếu `false`, luồng dừng ở đây.
+7. `updated` gọi `updateShouldNotify(oldWidget)`; `false != true` nên trả về `true`. Nếu `false`, luồng dừng ở đây.
 8. `notifyClients` duyệt `_dependents`, gọi `notifyDependent` cho từng dependent, mặc định là `dependent.didChangeDependencies()`, tức `markNeedsBuild()`. Với `StatefulElement`, `State.didChangeDependencies()` còn được gọi ngay trước `build` kế tiếp.
-9. `InheritedElement` build lại chính nó (`rebuild(force: true)`): `build()` của nó chỉ trả về `child`, cùng instance với lần trước, nên `updateChild` dừng ngay (`child.widget == newWidget`). `CatalogPage`, `ProductCard`, `ProductImage` **không** build lại.
-10. `buildScope` tiếp tục với dirty list trong cùng frame: `PriceLabel` build lại, `of(context)` trả về `usd`.
-11. Chỉ `RenderParagraph` của các `PriceLabel` đổi nội dung, layout và paint cập nhật vùng đó; frame mới hiện giá bằng USD.
+9. `InheritedElement` build lại chính nó (`rebuild(force: true)`): `build()` của nó chỉ trả về `child`, cùng instance với lần trước, nên `updateChild` dừng ngay (`child.widget == newWidget`). `EventList`, `EventRow`, icon của sự kiện **không** build lại.
+10. `buildScope` tiếp tục với dirty list trong cùng frame: `EventDateLabel` build lại, `of(context)` trả về `false`.
+11. Chỉ `RenderParagraph` của các `EventDateLabel` đổi nội dung, layout và paint cập nhật vùng đó; frame mới hiện giờ dạng 12 giờ.
 
 ```mermaid
 sequenceDiagram
-    participant L as PriceLabel (dependent)
-    participant IE as InheritedElement của CurrencyScope
+    participant L as EventDateLabel (dependent)
+    participant IE as InheritedElement của HourFormatScope
     participant U as Người dùng
-    participant H as _CurrencyHostState
+    participant H as _HourFormatHostState
     participant BO as BuildOwner
-    participant C as Cây con không phụ thuộc (ProductCard)
+    participant C as Cây con không phụ thuộc (EventRow)
     L->>IE: (1)(2) of(context) gọi dependOnInheritedWidgetOfExactType
-    IE-->>L: (3) ghi PriceLabel vào _dependents, trả về widget (vnd)
-    U->>H: (4) chọn USD, setState đánh dấu host dirty
-    BO->>H: (5) buildScope build lại host, tạo CurrencyScope mới (usd) với cùng child
+    IE-->>L: (3) ghi EventDateLabel vào _dependents, trả về widget (24 giờ)
+    U->>H: (4) tắt 24-Hour Time, setState đánh dấu host dirty
+    BO->>H: (5) buildScope build lại host, tạo HourFormatScope mới (12 giờ) với cùng child
     H->>IE: (6) updateChild, canUpdate đúng, update(newWidget) rồi updated(old)
     IE->>IE: (7) updateShouldNotify(old) trả về true
     IE->>L: (8) notifyClients, didChangeDependencies, markNeedsBuild
     IE->>C: (9) build trả về child cùng instance, updateChild dừng ngay
     Note over C: Không build lại
-    BO->>L: (10) build lại dependent trong cùng frame, đọc usd
+    BO->>L: (10) build lại dependent trong cùng frame, đọc 12 giờ
     L-->>BO: (11) RenderParagraph đổi text, layout và paint
 ```
 
 <!-- archify: s03-flutter-inherited-notify | InheritedWidget: đăng ký phụ thuộc và notify -->
 
 ```dart
-// lib/pricing/currency_scope.dart
-import 'package:material_ui/material_ui.dart'; // các file khác trong ví dụ cũng import dòng này
+// lib/hour_format_scope.dart
+import 'package:cupertino_ui/cupertino_ui.dart'; // các file khác trong ví dụ cũng import dòng này
+import 'package:intl/intl.dart';
 
-enum DisplayCurrency { vnd, usd }
-
-class CurrencyScope extends InheritedWidget {
-  const CurrencyScope({
+class HourFormatScope extends InheritedWidget {
+  const HourFormatScope({
     super.key,
-    required this.currency,
-    required this.onSelect,
+    required this.use24HourFormat,
+    required this.onChanged,
     required super.child,
   });
 
-  final DisplayCurrency currency;
-  final ValueChanged<DisplayCurrency> onSelect;
+  final bool use24HourFormat;
+  final ValueChanged<bool> onChanged;
 
   // (1) (2) (3) Đọc và đăng ký phụ thuộc.
-  static DisplayCurrency of(BuildContext context) {
-    final scope = context.dependOnInheritedWidgetOfExactType<CurrencyScope>();
-    assert(scope != null, 'Thiếu CurrencyHost phía trên context này.');
-    return scope!.currency;
+  static bool of(BuildContext context) {
+    final scope = context.dependOnInheritedWidgetOfExactType<HourFormatScope>();
+    assert(scope != null, 'Thiếu HourFormatHost phía trên context này.');
+    return scope!.use24HourFormat;
   }
 
   // Dùng trong callback: không đăng ký phụ thuộc (phần 2).
-  static void select(BuildContext context, DisplayCurrency next) {
-    context.getInheritedWidgetOfExactType<CurrencyScope>()!.onSelect(next);
+  static void select(BuildContext context, bool use24HourFormat) {
+    context.getInheritedWidgetOfExactType<HourFormatScope>()!.onChanged(use24HourFormat);
   }
 
-  // (7) Chỉ báo khi đơn vị tiền thật sự đổi.
+  // (7) Chỉ báo khi định dạng thật sự đổi.
   @override
-  bool updateShouldNotify(CurrencyScope oldWidget) => currency != oldWidget.currency;
+  bool updateShouldNotify(HourFormatScope oldWidget) =>
+      use24HourFormat != oldWidget.use24HourFormat;
 }
 
-// lib/pricing/currency_host.dart
-class CurrencyHost extends StatefulWidget {
-  const CurrencyHost({super.key, required this.child});
+// lib/hour_format_host.dart
+class HourFormatHost extends StatefulWidget {
+  const HourFormatHost({super.key, required this.child});
 
   final Widget child;
 
   @override
-  State<CurrencyHost> createState() => _CurrencyHostState();
+  State<HourFormatHost> createState() => _HourFormatHostState();
 }
 
-class _CurrencyHostState extends State<CurrencyHost> {
-  DisplayCurrency _currency = DisplayCurrency.vnd;
+class _HourFormatHostState extends State<HourFormatHost> {
+  bool _use24HourFormat = true;
 
-  void _select(DisplayCurrency next) {
-    setState(() => _currency = next); // (4)
+  void _select(bool next) {
+    setState(() => _use24HourFormat = next); // (4)
   }
 
   @override
   Widget build(BuildContext context) {
-    // (5) CurrencyScope mới mỗi lần build, nhưng child là CÙNG instance widget.child.
-    return CurrencyScope(
-      currency: _currency,
-      onSelect: _select,
+    // (5) HourFormatScope mới mỗi lần build, nhưng child là CÙNG instance widget.child.
+    return HourFormatScope(
+      use24HourFormat: _use24HourFormat,
+      onChanged: _select,
       child: widget.child, // (9) nhờ vậy cây bên dưới không build lại
     );
   }
 }
 
-// lib/catalog/price_label.dart
-class PriceLabel extends StatelessWidget {
-  const PriceLabel({super.key, required this.amountVnd});
+// lib/event_date_label.dart
+class EventDateLabel extends StatelessWidget {
+  const EventDateLabel({super.key, required this.date});
 
-  final int amountVnd;
-  static const _vndPerUsd = 25000; // tỷ giá minh hoạ
+  final DateTime date;
 
   @override
   Widget build(BuildContext context) {
-    final currency = CurrencyScope.of(context); // (1) (10)
-    final text = switch (currency) {
-      DisplayCurrency.vnd => '$amountVnd ₫',
-      DisplayCurrency.usd => '${(amountVnd / _vndPerUsd).toStringAsFixed(2)} USD',
-    };
-    return Text(text); // (11)
+    final use24Hour = HourFormatScope.of(context); // (1) (10)
+    final time = use24Hour ? DateFormat.Hm() : DateFormat.jm();
+    return Text('${DateFormat.yMMMd().format(date)} at ${time.format(date)}'); // (11)
   }
 }
 
-// lib/catalog/currency_toggle.dart
-class CurrencyToggle extends StatelessWidget {
-  const CurrencyToggle({super.key});
+// lib/settings/hour_format_switch.dart
+class HourFormatSwitch extends StatelessWidget {
+  const HourFormatSwitch({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final current = CurrencyScope.of(context); // nút cũng hiển thị lựa chọn hiện tại
-    return SegmentedButton<DisplayCurrency>(
-      segments: const [
-        ButtonSegment(value: DisplayCurrency.vnd, label: Text('VND')),
-        ButtonSegment(value: DisplayCurrency.usd, label: Text('USD')),
-      ],
-      selected: {current},
-      onSelectionChanged: (selection) => CurrencyScope.select(context, selection.first),
+    final current = HourFormatScope.of(context); // công tắc cũng hiển thị lựa chọn hiện tại
+    return CupertinoListTile(
+      title: const Text('24-Hour Time'),
+      trailing: CupertinoSwitch(
+        value: current,
+        onChanged: (value) => HourFormatScope.select(context, value),
+      ),
     );
   }
 }
 
 // lib/main.dart
 void main() {
-  // CurrencyHost bọc ngoài MaterialApp: mọi route đều thấy scope,
-  // và MaterialApp là child cố định nên không build lại khi đổi tiền tệ.
-  runApp(const CurrencyHost(child: MaterialApp(home: CatalogPage())));
+  // HourFormatHost bọc ngoài CupertinoApp: mọi route đều thấy scope,
+  // và CupertinoApp là child cố định nên không build lại khi đổi định dạng.
+  runApp(const HourFormatHost(child: CupertinoApp(home: EventList())));
 }
 ```
 
-**Kết quả**: bấm "USD" trên `CurrencyToggle`, mọi giá trên lưới sản phẩm đổi sang USD trong frame kế tiếp. Với theo dõi rebuild trong DevTools, ngoài `CurrencyHost` và `CurrencyScope` (bước 5, 9), chỉ `PriceLabel` và `CurrencyToggle` (cùng widget con của chúng) tăng bộ đếm rebuild; `ProductCard`, ảnh sản phẩm và chính `CatalogPage` thì không.
+Chuyển thể từ `date_planner/lib/main.dart`, `event_list.dart`, `event_row.dart`; sample dùng `ChangeNotifierProvider` cho dữ liệu sự kiện, phần đó được lược để chỉ còn đường đi của `HourFormatScope`.
+
+**Kết quả**: tắt "24-Hour Time" trên `HourFormatSwitch`, mọi giờ trong danh sách sự kiện đổi sang dạng `8:00 PM` trong frame kế tiếp. Với theo dõi rebuild trong DevTools, ngoài `HourFormatHost` và `HourFormatScope` (bước 5, 9), chỉ `EventDateLabel` và `HourFormatSwitch` (cùng widget con của chúng) tăng bộ đếm rebuild; `EventRow`, icon sự kiện và chính `EventList` thì không.
 
 > [!IMPORTANT]
-> Bước (9) là lý do pattern "StatefulWidget giữ state, nhận `child` từ bên ngoài, bọc `child` trong `InheritedWidget`" hiệu quả. Nếu `_CurrencyHostState.build` tự tạo `CatalogPage()` (không `const`) thay vì dùng `widget.child`, mỗi lần đổi tiền tệ cả trang build lại. Cơ chế "cùng instance thì dừng" của `updateChild` được học ở [3.1.1 Stateless and Stateful Widgets](stateless_stateful.md) và 10.2.2 Build Cost Optimization and Const (chưa có bài).
+> Bước (9) là lý do pattern "StatefulWidget giữ state, nhận `child` từ bên ngoài, bọc `child` trong `InheritedWidget`" hiệu quả. Nếu `_HourFormatHostState.build` tự tạo `EventList()` (không `const`) thay vì dùng `widget.child`, mỗi lần đổi định dạng cả danh sách build lại. Cơ chế "cùng instance thì dừng" của `updateChild` được học ở [3.1.1 Stateless and Stateful Widgets](stateless_stateful.md) và 10.2.2 Build Cost Optimization and Const (chưa có bài).
 
 ### 5. Quy ước of và maybeOf, và đóng gói InheritedWidget
 
@@ -411,7 +441,7 @@ Quy ước của framework (ghi trong API docs của `InheritedWidget`) là cung
 - `maybeOf(context)`: trả về kiểu nullable, `null` khi không có scope phía trên; dùng khi có giá trị dự phòng.
 - `of(context)`: trả về kiểu non-null, thường gọi `maybeOf` rồi `assert` với thông báo lỗi rõ ràng.
 
-Hai method này thường trả về **dữ liệu** chứ không phải widget (`Theme.of` trả về `ThemeData`), và `InheritedWidget` thường là **class private** nằm sau một widget công khai. `Theme` build ra `_InheritedTheme`; `Form` có `FormState` build ra `_FormScope`, và `Form.of(context)` trả về chính `FormState` để gọi `validate()`. Pattern này tách hai vai: `State` sở hữu dữ liệu và vòng đời (tạo, `dispose`), `InheritedWidget` private chỉ lo phân phối và báo thay đổi. Phần Ví dụ thực tế dựng một scope đăng nhập theo pattern này.
+Hai method này thường trả về **dữ liệu** chứ không phải widget (`Theme.of` trả về `ThemeData`), và `InheritedWidget` thường là **class private** nằm sau một widget công khai. `Theme` build ra `_InheritedTheme`; `Form` có `FormState` build ra `_FormScope`, và `Form.of(context)` trả về chính `FormState` để gọi `validate()`. Pattern này tách hai vai: `State` sở hữu dữ liệu và vòng đời (tạo, `dispose`), `InheritedWidget` private chỉ lo phân phối và báo thay đổi. Phần Ví dụ thực tế xem scope đăng nhập của sample `navigation_and_routing` theo đúng hai vai này: `State` của app sở hữu `BookstoreAuth`, `BookstoreAuthScope` chỉ phân phối.
 
 ### 6. InheritedNotifier: báo theo Listenable
 
@@ -614,44 +644,58 @@ Mọi lỗi khi dùng `of(context)` quy về một câu hỏi: **`context` này 
 - **`context` nằm phía trên scope**: `context` của một `build` là vị trí của **widget đang build**, không phải của những widget nó trả về. `build` vừa tạo scope vừa gọi `of(context)` thì không tìm thấy.
 - **Sau `await`**: widget có thể đã rời cây; kiểm tra `context.mounted` (học ở [3.1.1 Stateless and Stateful Widgets](stateless_stateful.md)).
 
-#### Ví dụ: màn hình checkout tự tạo scope rồi đọc ngay
+#### Ví dụ: form đăng nhập tự tạo Form rồi gọi Form.of ngay
 
-**Bài toán**: màn hình checkout tạo `CheckoutScope` cho các bước con, và trong cùng `build` muốn hiện tổng tiền từ scope đó ở `AppBar`.
+**Bài toán**: màn đăng nhập tạo `Form` bao các ô nhập, và nút "Sign in" nằm trong cùng `build` muốn gọi `Form.of(context).validate()` trước khi gửi. `Form` phân phối `FormState` bằng một `InheritedWidget` private (`_FormScope`, phần 5), nên đây đúng là bài toán "đọc scope do chính mình tạo".
 
 **Luồng chạy**:
 
-1. `CheckoutPage.build` trả về `CheckoutScope(child: Scaffold(...))`.
-2. Bản sai gọi `CheckoutScope.of(context)` với `context` của `CheckoutPage`, vị trí nằm phía trên `CheckoutScope`: assert lỗi "Không tìm thấy CheckoutScope".
-3. Bản đúng tạo một vị trí mới **bên dưới** scope bằng `Builder` (hoặc tách phần đó thành một widget riêng); `context` của `Builder` nhìn thấy scope.
+1. `_SignInHttpDemoState.build` trả về `Scaffold(body: Form(child: ...))`; nút "Sign in" nằm trong `Form`.
+2. Bản sai gọi `Form.of(context)` với `context` của `SignInHttpDemo`, vị trí nằm phía trên `Form`: lỗi "Form.of() was called with a context that does not contain a Form widget."
+3. Bản đúng tạo một vị trí mới **bên dưới** `Form` bằng `Builder` (hoặc tách nút thành một widget riêng); `context` của `Builder` nhìn thấy `_FormScope`.
 
 ```dart
-// lib/checkout/checkout_page.dart
+// lib/src/sign_in_http.dart
 import 'package:material_ui/material_ui.dart';
 
-class CheckoutPage extends StatelessWidget {
-  const CheckoutPage({super.key, required this.order});
-
-  final Order order;
+class _SignInHttpDemoState extends State<SignInHttpDemo> {
+  FormData formData = FormData();
 
   @override
   Widget build(BuildContext context) {
-    return CheckoutScope(
-      order: order, // (1)
-      child: Builder(
-        // (3) innerContext là vị trí của Builder, nằm dưới CheckoutScope.
-        builder: (innerContext) => Scaffold(
-          appBar: AppBar(title: Text('Tổng: ${CheckoutScope.of(innerContext).totalLabel}')),
-          body: const CheckoutSteps(),
+    return Scaffold(
+      appBar: AppBar(title: const Text('Sign in Form')),
+      body: Form(
+        // (1)
+        child: Column(
+          children: [
+            TextFormField(
+              decoration: const InputDecoration(labelText: 'Email'),
+              validator: (value) => (value ?? '').contains('@') ? null : 'Email không hợp lệ',
+              onChanged: (value) => formData.email = value,
+            ),
+            Builder(
+              // (3) innerContext là vị trí của Builder, nằm dưới Form.
+              builder: (innerContext) => TextButton(
+                onPressed: () {
+                  if (Form.of(innerContext).validate()) _submit(); // _submit: phần gửi HTTP của sample
+                },
+                child: const Text('Sign in'),
+              ),
+            ),
+          ],
         ),
       ),
     );
-    // (2) Bản sai: AppBar(title: Text(CheckoutScope.of(context).totalLabel)),
-    // context ở đây là vị trí của CheckoutPage, phía trên CheckoutScope.
+    // (2) Bản sai: TextButton(onPressed: () => Form.of(context).validate(), ...)
+    // context ở đây là vị trí của SignInHttpDemo, phía trên Form.
   }
 }
 ```
 
-**Kết quả**: bản đúng hiện tổng tiền trên `AppBar`; bản sai dừng ở assert ngay lần build đầu (debug) hoặc ném lỗi null check (release).
+Chuyển thể từ `form_app/lib/src/sign_in_http.dart`; sample không validate trước khi gửi, phần `validator` và `Form.of` là phần thêm. Màn `form_widgets.dart` của cùng sample dùng cách thứ ba: gắn `GlobalKey<FormState>` (`_formKey`) vào `Form`, nhờ đó gọi được `_formKey.currentState!.validate()` từ bất kỳ đâu mà không cần `context` nằm dưới `Form`.
+
+**Kết quả**: bản đúng hiện lỗi "Email không hợp lệ" dưới ô nhập khi email thiếu `@`; bản sai ném `FlutterError` ngay lần bấm đầu (debug) hoặc lỗi null check (release, vì assert bị bỏ).
 
 ## Deep Dive: InheritedElement bên trong framework
 
@@ -671,169 +715,153 @@ Phần này đọc trực tiếp `packages/flutter/lib/src/widgets/framework.dar
 
 ## Ví dụ thực tế
 
-### Ví dụ: scope đăng nhập cho toàn app
+### Ví dụ: scope đăng nhập của sample navigation_and_routing
 
-**Bài toán**: cả app cần biết người dùng đã đăng nhập chưa, và nhiều nơi cần **gọi hành động** đăng nhập/đăng xuất. Chỉ widget hiển thị trạng thái mới được build lại khi trạng thái đổi.
+**Bài toán**: app thư viện sách cần biết người dùng đã đăng nhập chưa ở mọi route, và nhiều nơi cần **gọi hành động** đăng nhập/đăng xuất (màn Sign in, nút "Sign out" trong Settings). Chỉ widget hiển thị theo trạng thái đăng nhập mới được build lại khi trạng thái đổi.
 
-Thiết kế: trạng thái là `sealed class AuthState` immutable (xem [1.2.5 Classes, Mixins and Sealed Types](../../session_01/dart/classes_mixins_sealed.md)); `AuthController extends ValueNotifier<AuthState>` sở hữu logic; `AuthScope extends InheritedNotifier<AuthController>` phân phối, với `stateOf` **đăng ký phụ thuộc** để vẽ UI và `controllerOf` **không đăng ký** để gọi hành động.
+Thiết kế của sample: `BookstoreAuth extends ChangeNotifier` giữ trạng thái và logic; `BookstoreAuthScope extends InheritedNotifier<BookstoreAuth>` chỉ phân phối. `ChangeNotifier` là một `Listenable` gọi các listener mỗi khi `notifyListeners()` chạy (học ở 4.1.1 ChangeNotifier and ValueNotifier, chưa có bài), nên nó cắm thẳng vào `InheritedNotifier` của phần 6. Sample chỉ có một hàm `BookstoreAuth.of` **đăng ký phụ thuộc**; bản chuyển thể thêm `BookstoreAuth.read` **không đăng ký** để dùng trong callback (phần 2).
 
 **Luồng chạy**:
 
-1. `_AppState` tạo `AuthController` và đặt `AuthScope` bao ngoài `MaterialApp`.
-2. `AuthGate` gọi `AuthScope.stateOf(context)` trong `build`, trở thành dependent.
-3. Người dùng bấm "Đăng nhập": `SignInButton` lấy controller bằng `controllerOf` (không phụ thuộc) và gọi `signIn`.
-4. `signIn` hoàn tất, gán `value = SignedIn(...)`; `ValueNotifier` gọi listener.
-5. `AuthScope` element đánh dấu chính nó dirty; frame sau `notifyClients`.
-6. `AuthGate` build lại, `switch` trên `AuthState` trả về `HomePage`.
+1. `_BookstoreState` tạo `BookstoreAuth` làm field; `builder` của `MaterialApp` bọc `Navigator` của app trong `BookstoreAuthScope`, nên route nào, dialog nào cũng thấy scope.
+2. `AuthGate` gọi `BookstoreAuth.of(context)` trong `build`, trở thành dependent.
+3. Ở màn Settings, người dùng bấm "Sign out": `SettingsContent` lấy `BookstoreAuth` bằng `read` (không phụ thuộc) và gọi `signOut`.
+4. `signOut` xong, gán `_signedIn = false` rồi `notifyListeners()`; listener của element chạy.
+5. Element của `BookstoreAuthScope` đánh dấu chính nó dirty; frame sau `notifyClients`.
+6. `AuthGate` build lại, thấy `signedIn == false` và trả về `SignInScreen`. `SettingsContent` không build lại vì không phải dependent.
 
 ```mermaid
 flowchart LR
-    A["(1) _AppState tạo AuthController"] --> B["AuthScope bọc MaterialApp"]
-    B --> C["(2) AuthGate gọi stateOf, là dependent"]
-    B --> D["(3) SignInButton gọi controllerOf, không phụ thuộc"]
-    D --> E["(4) signIn xong, value = SignedIn"]
-    E --> F["(5) AuthScope notifyClients"]
+    A["(1) _BookstoreState tạo BookstoreAuth"] --> B["MaterialApp.builder bọc Navigator bằng BookstoreAuthScope"]
+    B --> C["(2) AuthGate gọi of, là dependent"]
+    B --> D["(3) SettingsContent gọi read, không phụ thuộc"]
+    D --> E["(4) signOut xong, notifyListeners"]
+    E --> F["(5) BookstoreAuthScope notifyClients"]
     F --> C
-    C --> G["(6) AuthGate build lại, hiện HomePage"]
+    C --> G["(6) AuthGate build lại, hiện SignInScreen"]
 ```
 
 ```dart
-// lib/auth/auth_state.dart
-sealed class AuthState {
-  const AuthState();
-}
+// lib/src/auth.dart
+import 'package:flutter/widgets.dart';
 
-final class SignedOut extends AuthState {
-  const SignedOut();
-}
+/// Dịch vụ đăng nhập giả lập của sample: chấp nhận mọi mật khẩu.
+class BookstoreAuth extends ChangeNotifier {
+  bool _signedIn = false;
 
-final class SignedIn extends AuthState {
-  const SignedIn({required this.userId, required this.displayName});
-
-  final String userId;
-  final String displayName;
-}
-
-// lib/auth/auth_controller.dart
-import 'package:flutter/foundation.dart'; // ValueNotifier; các file widget bên dưới import material_ui
-
-class AuthController extends ValueNotifier<AuthState> {
-  AuthController(this._api) : super(const SignedOut());
-
-  final AuthApi _api;
-
-  Future<void> signIn(String email, String password) async {
-    final user = await _api.signIn(email: email, password: password);
-    value = SignedIn(userId: user.id, displayName: user.name); // (4)
-  }
+  bool get signedIn => _signedIn;
 
   Future<void> signOut() async {
-    await _api.signOut();
-    value = const SignedOut();
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    _signedIn = false;
+    notifyListeners(); // (4)
   }
+
+  Future<bool> signIn(String username, String password) async {
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    _signedIn = true;
+    notifyListeners();
+    return _signedIn;
+  }
+
+  // (2) Như sample: dùng trong build, đăng ký phụ thuộc.
+  static BookstoreAuth of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<BookstoreAuthScope>()!.notifier!;
+
+  // (3) Thêm so với sample: dùng trong callback, không đăng ký phụ thuộc.
+  static BookstoreAuth read(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<BookstoreAuthScope>()!.notifier!;
 }
 
-// lib/auth/auth_scope.dart
-class AuthScope extends InheritedNotifier<AuthController> {
-  const AuthScope({super.key, required AuthController controller, required super.child})
-      : super(notifier: controller);
-
-  // (2) Dùng trong build: đăng ký phụ thuộc, build lại khi trạng thái đổi.
-  static AuthState stateOf(BuildContext context) {
-    final scope = context.dependOnInheritedWidgetOfExactType<AuthScope>();
-    assert(scope != null, 'Thiếu AuthScope. Hãy bọc AuthScope ngoài MaterialApp.');
-    return scope!.notifier!.value;
-  }
-
-  // (3) Dùng trong callback: không đăng ký phụ thuộc.
-  static AuthController controllerOf(BuildContext context) {
-    final scope = context.getInheritedWidgetOfExactType<AuthScope>();
-    assert(scope != null, 'Thiếu AuthScope. Hãy bọc AuthScope ngoài MaterialApp.');
-    return scope!.notifier!;
-  }
+class BookstoreAuthScope extends InheritedNotifier<BookstoreAuth> {
+  const BookstoreAuthScope({required super.notifier, required super.child, super.key});
 }
 
-// lib/main.dart
-void main() => runApp(App(authApi: HttpAuthApi()));
+// lib/src/app.dart
+import 'package:material_ui/material_ui.dart'; // các file widget bên dưới cũng import dòng này
 
-class App extends StatefulWidget {
-  const App({super.key, required this.authApi});
-
-  final AuthApi authApi;
+class Bookstore extends StatefulWidget {
+  const Bookstore({super.key});
 
   @override
-  State<App> createState() => _AppState();
+  State<Bookstore> createState() => _BookstoreState();
 }
 
-class _AppState extends State<App> {
-  late final AuthController _auth = AuthController(widget.authApi); // (1)
+class _BookstoreState extends State<Bookstore> {
+  final BookstoreAuth auth = BookstoreAuth(); // (1)
 
   @override
   void dispose() {
-    _auth.dispose();
+    auth.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    // (1) Bọc ngoài MaterialApp để route nào cũng thấy AuthScope.
-    return AuthScope(
-      controller: _auth,
-      child: const MaterialApp(home: AuthGate()),
+    return MaterialApp(
+      // (1) builder nằm phía trên Navigator: mọi route đều là con cháu của scope.
+      builder: (context, child) => BookstoreAuthScope(notifier: auth, child: child!),
+      home: const AuthGate(),
     );
   }
 }
 
-// lib/auth/auth_gate.dart
+// lib/src/auth_gate.dart
 class AuthGate extends StatelessWidget {
   const AuthGate({super.key});
 
   @override
   Widget build(BuildContext context) {
     // (2) (6)
-    return switch (AuthScope.stateOf(context)) {
-      SignedIn(:final displayName) => HomePage(greeting: 'Xin chào, $displayName'),
-      SignedOut() => const SignInPage(),
-    };
+    if (BookstoreAuth.of(context).signedIn) return const BookstoreHome();
+    return SignInScreen(
+      onSignIn: (credentials) async {
+        final auth = BookstoreAuth.read(context); // lấy trước await
+        final ok = await auth.signIn(credentials.username, credentials.password);
+        if (!ok && context.mounted) {
+          // widget có thể đã rời cây sau await
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Đăng nhập thất bại')),
+          );
+        }
+      },
+    );
   }
 }
 
-// lib/auth/sign_in_button.dart
-class SignInButton extends StatelessWidget {
-  const SignInButton({super.key, required this.email, required this.password});
-
-  final TextEditingController email;
-  final TextEditingController password;
+// lib/src/screens/settings.dart
+class SettingsContent extends StatelessWidget {
+  const SettingsContent({super.key});
 
   @override
   Widget build(BuildContext context) {
     return FilledButton(
-      onPressed: () async {
-        final auth = AuthScope.controllerOf(context); // (3) lấy trước await
-        try {
-          await auth.signIn(email.text, password.text);
-        } on AuthException catch (e) {
-          if (!context.mounted) return; // widget có thể đã rời cây sau await
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
-        }
-      },
-      child: const Text('Đăng nhập'),
+      // (3) Sample gọi BookstoreAuth.of ở đây; read không ghi SettingsContent vào sổ dependent.
+      onPressed: () => BookstoreAuth.read(context).signOut(),
+      child: const Text('Sign out'),
     );
   }
 }
 ```
 
-**Kết quả**: đăng nhập thành công thì `AuthGate` chuyển sang `HomePage` ngay frame kế tiếp; `SignInButton` không build lại vì không phải dependent. Đăng xuất từ bất kỳ màn hình nào (`AuthScope.controllerOf(context).signOut()`) đưa app về `SignInPage`. Ở app thật, việc chuyển màn hình theo trạng thái đăng nhập thường giao cho redirect của router (8.1.1 GoRouter and Navigator 2.0, chưa có bài); scope vẫn giữ vai trò như trên.
+Chuyển thể từ `navigation_and_routing/lib/src/auth.dart`, `app.dart` và `screens/settings.dart`; sample dùng `MaterialApp.router` và không override `dispose` (`Bookstore` sống suốt vòng đời app), bản chuyển thể dùng `MaterialApp` với `home` và thêm `dispose` cho đúng vòng đời của notifier. `SignInScreen` (nhận callback `onSignIn` với `Credentials`) giữ nguyên từ `screens/sign_in.dart`; `BookstoreHome` đại diện cho phần màn hình sách, tác giả, Settings của sample.
 
-Cặp `stateOf`/`controllerOf` chính là ý tưởng của `context.watch<T>()`/`context.read<T>()` trong Provider: `watch` đăng ký phụ thuộc, `read` thì không. Hiểu điểm này thì Provider ở 4.2.1 Provider (chưa có bài) chỉ còn là cú pháp gọn hơn.
+**Kết quả**: bấm "Sign out" ở Settings thì `AuthGate` chuyển sang `SignInScreen` ngay frame kế tiếp; `SettingsContent` không build lại vì không phải dependent. Đăng nhập ở `SignInScreen` đưa app về `BookstoreHome` theo cùng đường đi. Sample thật không dùng `AuthGate`: việc chuyển màn hình theo trạng thái đăng nhập giao cho `redirect` của GoRouter, với `refreshListenable: auth` để router chạy lại `redirect` mỗi khi `BookstoreAuth` phát tín hiệu (8.1.1 GoRouter and Navigator 2.0, chưa có bài); `redirect` cũng đọc trạng thái bằng `BookstoreAuth.of(context)`, nên scope vẫn giữ vai trò như trên.
+
+> [!NOTE]
+> Hai chỗ bản chuyển thể khác sample, đều để khớp kiến thức của bài. Thứ nhất, sample gọi `BookstoreAuth.of` (có đăng ký phụ thuộc) ngay trong `onPressed` của nút "Sign out" và trong `onSignIn`; code vẫn chạy, nhưng theo phần 2, từ lần bấm đầu widget đó bị ghi vào sổ dependent và build lại theo mọi lần đổi trạng thái đăng nhập. Thứ hai, sample override `==`/`hashCode` của `BookstoreAuth` theo `_signedIn`; bản rút gọn bỏ đi vì `InheritedNotifier` dùng `!=` giữa notifier cũ và mới để quyết định cả việc chuyển listener lẫn `updateShouldNotify`, nên `==` theo giá trị trên một object mutable có thể khiến hai instance khác nhau bị coi là một. Sample không vướng vì chỉ tạo đúng một instance.
+
+Cặp `of`/`read` chính là ý tưởng của `context.watch<T>()`/`context.read<T>()` trong Provider: `watch` đăng ký phụ thuộc, `read` thì không. Hiểu điểm này thì Provider ở 4.2.1 Provider (chưa có bài) chỉ còn là cú pháp gọn hơn.
 
 ### Ví dụ: inject repository không bao giờ đổi
 
-App cần đưa `OrderRepository`, `AnalyticsService` xuống các màn hình mà không dùng biến global (để test có thể thay bằng bản giả). Một `InheritedWidget` giữ các object này với `updateShouldNotify` trả về `false`, đọc bằng `getInheritedWidgetOfExactType` vì không cần build lại. Trong widget test (11.1.2 Widget Testing, chưa có bài), chỉ cần bọc widget cần test trong scope chứa bản giả.
+Sample `compass_app` (app lên lịch trình du lịch) đưa các repository (`DestinationRepository`, `ActivityRepository`, `UserRepository`…) xuống cây ở `config/dependencies.dart`, với hai bộ cài đặt chọn theo entrypoint: `main_development.dart` gọi `runApp(MultiProvider(providers: providersLocal, child: const MainApp()))` với repository đọc dữ liệu local, còn `main_staging.dart` dùng `providersRemote` với repository gọi server. Sample dùng Provider (Session 04), vốn xây trên `InheritedWidget`; riêng `AuthRepository` phát tín hiệu khi trạng thái đăng nhập đổi nên được đưa xuống bằng `ChangeNotifierProvider`, tức trường hợp `InheritedNotifier` của phần 6, không thuộc nhóm "không bao giờ đổi". Viết tay thì là một `InheritedWidget` giữ các object này với `updateShouldNotify` trả về `false`, đọc bằng `getInheritedWidgetOfExactType` vì không cần build lại. Trong widget test (11.1.2 Widget Testing, chưa có bài), chỉ cần bọc widget cần test trong scope chứa bản giả, đúng như cách sample đổi local/remote mà không sửa màn hình nào.
 
 ### Ví dụ: scope theo luồng nhiều màn hình
 
-Luồng checkout gồm ba màn hình (địa chỉ, thanh toán, xác nhận) dùng chung một giỏ hàng tạm. Đặt scope ở `CheckoutPage` đầu tiên rồi `Navigator.push` màn hình thứ hai thì màn hình thứ hai **không** thấy scope: các route nằm cạnh nhau dưới `Navigator`, không lồng nhau. Hai cách đúng: đặt scope phía trên `Navigator` của luồng (một `Navigator` lồng chỉ cho checkout), hoặc bọc scope quanh widget của route mới khi push (`MaterialPageRoute(builder: (_) => CheckoutScope(order: order, child: const PaymentPage()))`).
+Luồng đăng ký tài khoản gồm ba màn hình (thông tin cơ bản, hồ sơ, xác nhận) dùng chung một bản nháp. Đặt scope ở màn đầu tiên rồi `Navigator.push` màn hình thứ hai thì màn hình thứ hai **không** thấy scope: các route nằm cạnh nhau dưới `Navigator`, không lồng nhau. Hai cách đúng: đặt scope phía trên `Navigator` của luồng (một `Navigator` lồng chỉ cho luồng đăng ký), hoặc bọc scope quanh widget của route mới khi push (`MaterialPageRoute(builder: (_) => SignUpDraftScope(draft: draft, child: const ProfileStepPage()))`).
+
+Sample chính thức `inherited_theme.0.dart` cho thấy cùng hiện tượng với theme: `DefaultTextStyle` bọc `body` của màn đầu không áp dụng cho route được push từ đó, nên sample chụp các theme bằng `InheritedTheme.capture(from: context, to: navigator.context)` trước khi push rồi `themes.wrap(...)` nội dung route mới (phần 8).
 
 ## So sánh với các cách tiếp cận khác
 
@@ -858,7 +886,7 @@ Provider (package `provider` 6.x) xây trực tiếp trên cơ chế này: `Inhe
 
 **Nên dùng** `InheritedWidget` (hoặc biến thể) khi:
 
-- Dữ liệu mang tính **môi trường** cho cả một nhánh: theme riêng, cấu hình tenant/brand, đơn vị tiền, người dùng hiện tại, quyền truy cập.
+- Dữ liệu mang tính **môi trường** cho cả một nhánh: theme riêng, cấu hình tenant/brand, định dạng giờ hoặc đơn vị đo người dùng chọn, người dùng hiện tại, quyền truy cập.
 - Nhiều widget ở **nhiều tầng khác nhau** cần đọc, và tầng giữa không quan tâm.
 - Cần **ghi đè cho một nhánh** (xem trước giao diện, một khu vực dùng theme tối).
 - Bạn viết package/widget có thể tái sử dụng và không muốn ép người dùng chọn thư viện state management.
@@ -893,18 +921,19 @@ void didChangeDependencies() {
 **4. Sửa object mutable tại chỗ rồi `setState`.**
 
 ```dart
-// Sai: _cart là cùng một object, widget cũ và mới cùng trỏ vào nó.
-setState(() => _cart.items.add(item));
-// updateShouldNotify: cart != oldWidget.cart  → false, không dependent nào được báo.
+// Sai: _event là cùng một object (Event của date_planner có field mutable),
+// widget cũ và mới cùng trỏ vào nó.
+setState(() => _event.tasks.add(EventTask(text: 'Mang theo áo mưa')));
+// updateShouldNotify: event != oldWidget.event  → false, không dependent nào được báo.
 ```
 
-Giỏ hàng trên header không cập nhật dù dữ liệu đã đổi. Sửa: tạo object mới (`_cart = _cart.copyWith(items: [..._cart.items, item])`), hoặc chuyển sang `InheritedNotifier` để notifier tự phát tín hiệu.
+Số việc còn lại (`remainingTaskCount`) trên dòng sự kiện không cập nhật dù dữ liệu đã đổi. Sửa: tạo object mới mang list mới thay vì sửa tại chỗ (class immutable kèm `copyWith`, xem [1.2.5 Classes, Mixins and Sealed Types](../../session_01/dart/classes_mixins_sealed.md)), hoặc để một `Listenable` tự phát tín hiệu qua `InheritedNotifier`. Sample `date_planner` đi theo hướng thứ hai: `EventData` là `ChangeNotifier`, sửa `Event` tại chỗ (`updateWith`) rồi gọi `notifyListeners()` sau mỗi lần thêm, sửa, xoá sự kiện; nó được đưa xuống cây bằng `ChangeNotifierProvider` của package `provider` (Session 04) thay cho một `InheritedNotifier` tự viết, cùng nguyên lý: tín hiệu đến từ notifier chứ không từ so sánh widget cũ/mới.
 
-**5. `updateShouldNotify` luôn đúng vì dữ liệu là object mới mỗi lần build.** Ví dụ `CurrencyScope(config: CurrencyConfig(currency: _currency), ...)` với `CurrencyConfig` không override `==`: mọi lần tổ tiên build đều làm mọi dependent build lại. Override `==`/`hashCode`, dùng record, hoặc so sánh từng field.
+**5. `updateShouldNotify` luôn đúng vì dữ liệu là object mới mỗi lần build.** Ví dụ `HourFormatScope(config: TimeDisplayConfig(use24HourFormat: _use24HourFormat), ...)` với `TimeDisplayConfig` không override `==`: mọi lần tổ tiên build đều làm mọi dependent build lại. Override `==`/`hashCode`, dùng record, hoặc so sánh từng field.
 
-**6. Đọc `MediaQuery.of(context).size` thay cho `MediaQuery.sizeOf(context)`.** Widget build lại theo mọi thay đổi của `MediaQueryData` (phần 7). Thay bằng các hàm `xxxOf` theo aspect.
+**6. Đọc `MediaQuery.of(context).size` thay cho `MediaQuery.sizeOf(context)`.** Widget build lại theo mọi thay đổi của `MediaQueryData` (phần 7). Thay bằng các hàm `xxxOf` theo aspect. Sample `material_3_demo` có đúng mẫu này: `Home` đọc `MediaQuery.of(context).size.width` trong `didChangeDependencies` để chọn bố cục, nên logic đó chạy lại cả khi chỉ inset bàn phím hay padding đổi; `MediaQuery.widthOf(context)` (từ 3.35) thu hẹp phụ thuộc về đúng chiều rộng.
 
-**7. Tạo object có vòng đời (controller, notifier) ngay trong `build` rồi đưa vào scope.** Mỗi lần build tạo notifier mới, `InheritedNotifier` thấy `notifier` khác và báo hết dependent, còn notifier cũ không được `dispose`. Tạo trong `State` (field hoặc `initState`) và `dispose` trong `dispose`, như `_AppState` ở phần Ví dụ thực tế.
+**7. Tạo object có vòng đời (controller, notifier) ngay trong `build` rồi đưa vào scope.** Mỗi lần build tạo notifier mới, `InheritedNotifier` thấy `notifier` khác và báo hết dependent, còn notifier cũ không được `dispose`. Tạo trong `State` (field hoặc `initState`) và `dispose` trong `dispose`, như `_BookstoreState` ở phần Ví dụ thực tế.
 
 ## Lịch sử phát triển
 
@@ -940,7 +969,7 @@ Giỏ hàng trên header không cập nhật dù dữ liệu đã đổi. Sửa:
 
 - Vì sao tra cứu `Theme.of(context)` không phải đi ngược lên từng tầng cây, còn `Navigator.of(context)` thì có?
 - `updateShouldNotify` được gọi trên widget cũ hay mới, và nếu nó trả về `false` thì chuyện gì không xảy ra?
-- Trong luồng notify, vì sao `ProductCard` không build lại dù `CurrencyScope` (cha của nó) vừa build lại?
+- Trong luồng notify, vì sao `EventRow` không build lại dù `HourFormatScope` (tổ tiên của nó) vừa build lại?
 - Viết `InheritedNotifier` mà tạo `ValueNotifier` mới trong `build` thì hậu quả là gì?
 
 ## Tham khảo
@@ -949,7 +978,13 @@ Giỏ hàng trên header không cập nhật dù dữ liệu đã đổi. Sửa:
 - [BuildContext.dependOnInheritedWidgetOfExactType](https://api.flutter.dev/flutter/widgets/BuildContext/dependOnInheritedWidgetOfExactType.html), [BuildContext.getInheritedWidgetOfExactType](https://api.flutter.dev/flutter/widgets/BuildContext/getInheritedWidgetOfExactType.html).
 - [InheritedNotifier class](https://api.flutter.dev/flutter/widgets/InheritedNotifier-class.html), [InheritedModel class](https://api.flutter.dev/flutter/widgets/InheritedModel-class.html), [MediaQuery.sizeOf](https://api.flutter.dev/flutter/widgets/MediaQuery/sizeOf.html).
 - Source framework (Flutter 3.50): [framework.dart](https://github.com/flutter/flutter/blob/master/packages/flutter/lib/src/widgets/framework.dart) (`Element._updateInheritance`, `dependOnInheritedElement`, `ProxyElement.update`, `InheritedElement.updated`/`notifyClients`, `StatefulElement.performRebuild`), [inherited_model.dart](https://github.com/flutter/flutter/blob/master/packages/flutter/lib/src/widgets/inherited_model.dart), [inherited_notifier.dart](https://github.com/flutter/flutter/blob/master/packages/flutter/lib/src/widgets/inherited_notifier.dart), [media_query.dart](https://github.com/flutter/flutter/blob/master/packages/flutter/lib/src/widgets/media_query.dart), [basic.dart](https://github.com/flutter/flutter/blob/master/packages/flutter/lib/src/widgets/basic.dart) (`_UbiquitousInheritedElement`).
-- Sample chính thức trong `examples/api`: [inherited_model.0.dart](https://github.com/flutter/flutter/blob/master/examples/api/lib/widgets/inherited_model/inherited_model.0.dart), [inherited_notifier.0.dart](https://github.com/flutter/flutter/blob/master/examples/api/lib/widgets/inherited_notifier/inherited_notifier.0.dart).
+- Sample chính thức trong `packages/flutter/examples/api` (Flutter 3.50): [inherited_model.0.dart](https://github.com/flutter/flutter/blob/master/packages/flutter/examples/api/lib/widgets/inherited_model/inherited_model.0.dart), [inherited_notifier.0.dart](https://github.com/flutter/flutter/blob/master/packages/flutter/examples/api/lib/widgets/inherited_notifier/inherited_notifier.0.dart), [inherited_theme.0.dart](https://github.com/flutter/flutter/blob/master/packages/flutter/examples/api/lib/widgets/inherited_theme/inherited_theme.0.dart) (`InheritedTheme.capture`/`wrap` cho route được push).
+- [flutter/samples](https://github.com/flutter/samples), nguồn của các ví dụ trong bài:
+  - `navigation_and_routing`: [lib/src/auth.dart](https://github.com/flutter/samples/blob/main/navigation_and_routing/lib/src/auth.dart) (`BookstoreAuth`, `BookstoreAuthScope`), [lib/src/app.dart](https://github.com/flutter/samples/blob/main/navigation_and_routing/lib/src/app.dart) (scope trong `MaterialApp.router` `builder`, `redirect` và `refreshListenable`), [lib/src/screens/settings.dart](https://github.com/flutter/samples/blob/main/navigation_and_routing/lib/src/screens/settings.dart), [lib/src/screens/sign_in.dart](https://github.com/flutter/samples/blob/main/navigation_and_routing/lib/src/screens/sign_in.dart).
+  - `date_planner`: [lib/event.dart](https://github.com/flutter/samples/blob/main/date_planner/lib/event.dart) (`Event`, `dateFormated`), [lib/event_row.dart](https://github.com/flutter/samples/blob/main/date_planner/lib/event_row.dart), [lib/event_list.dart](https://github.com/flutter/samples/blob/main/date_planner/lib/event_list.dart), [lib/event_data.dart](https://github.com/flutter/samples/blob/main/date_planner/lib/event_data.dart) (`EventData`, `Period`), [lib/main.dart](https://github.com/flutter/samples/blob/main/date_planner/lib/main.dart).
+  - `form_app`: [lib/src/sign_in_http.dart](https://github.com/flutter/samples/blob/main/form_app/lib/src/sign_in_http.dart), [lib/src/form_widgets.dart](https://github.com/flutter/samples/blob/main/form_app/lib/src/form_widgets.dart) (`GlobalKey<FormState>`).
+  - `compass_app`: [app/lib/config/dependencies.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/config/dependencies.dart) (`providersLocal`, `providersRemote`), [app/lib/main_development.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/main_development.dart), [app/lib/main_staging.dart](https://github.com/flutter/samples/blob/main/compass_app/app/lib/main_staging.dart).
+  - `material_3_demo`: [lib/main.dart](https://github.com/flutter/samples/blob/main/material_3_demo/lib/main.dart) (`_AppState` truyền tham số vào `Home`), [lib/src/home.dart](https://github.com/flutter/samples/blob/main/material_3_demo/lib/src/home.dart) (`MediaQuery.of(context).size.width` trong `didChangeDependencies`).
 - [Simple app state management](https://docs.flutter.dev/data-and-backend/state-mgmt/simple): vị trí của `InheritedWidget`, `InheritedNotifier`, `InheritedModel` so với `provider`.
 - [Flutter 3.10.0 release notes](https://docs.flutter.dev/release/release-notes/release-notes-3.10.0): "MediaQuery as InheritedModel" (#114459), "Add getInheritedWidgetOfExactType to BuildContext" (#121276).
 - Pull request: [#107068](https://github.com/flutter/flutter/pull/107068) (PersistentHashMap), [#102336](https://github.com/flutter/flutter/pull/102336) (Directionality), [#44189](https://github.com/flutter/flutter/pull/44189) (đổi sang dependOn generic), [#69620](https://github.com/flutter/flutter/pull/69620) (xoá API inheritFrom).
