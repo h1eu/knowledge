@@ -1138,7 +1138,7 @@ Tương tự, `emit.forEach(...)` không `await`/`return` sẽ gây assertion "A
 
 **6. Bloc nghe trực tiếp bloc khác.** Truyền `FirstBloc` vào `SecondBloc` rồi `firstBloc.stream.listen(...)` tạo phụ thuộc chặt giữa hai thành phần cùng tầng. Tài liệu Architecture khuyên dùng `BlocListener` ở tầng presentation để chuyển state bloc này thành event bloc kia, hoặc cho cả hai cùng nghe một stream của repository (như `flutter_todos` ở Ví dụ thực tế).
 
-**7. Tin rằng `restartable` huỷ được request.** Lượt cũ chỉ bị bỏ `emit` (phần 5). Thêm `if (emit.isDone) return;` sau mỗi `await` trước việc tốn kém tiếp theo; cần huỷ thật thì dùng client hỗ trợ huỷ (5.1.1 REST APIs with http and Dio (chưa có bài)).
+**7. Tin rằng `restartable` huỷ được request.** Lượt cũ chỉ bị bỏ `emit` (phần 5). Thêm `if (emit.isDone) return;` sau mỗi `await` trước việc tốn kém tiếp theo; cần huỷ thật thì dùng client hỗ trợ huỷ ([5.1.1 REST APIs with http and Dio](../../session_05/networking/http_rest_dio.md)).
 
 **8. Gán `Bloc.observer` muộn.** Bloc tạo trước đó không bao giờ báo về observer mới (phần 8). Gán ở dòng đầu `main()`; `Bloc.transformer` cũng được đọc lúc khởi tạo bloc nên có cùng quy tắc.
 

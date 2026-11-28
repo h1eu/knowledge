@@ -702,11 +702,11 @@ const KNOWLEDGE_DATA = {
           id: 'flutter-session-05',
           name: 'Session 05: Networking & APIs',
           topics: [
-            { id: 'flutter-session-05-overview', title: 'Session 05 Overview', status: 'draft', tags: ['flutter', 'overview'] },
-            { id: 'flutter-http-rest-dio', title: '5.1.1 REST APIs with http and Dio', status: 'draft', tags: ['flutter', 'networking'] },
-            { id: 'flutter-json-serialization-codegen', title: '5.1.2 JSON Serialization and Codegen', status: 'draft', tags: ['flutter', 'json', 'codegen'] },
-            { id: 'flutter-authentication-tokens', title: '5.1.3 Authentication and Token Handling', status: 'draft', tags: ['flutter', 'auth'] },
-            { id: 'flutter-websockets-graphql', title: '5.1.4 WebSockets and GraphQL', status: 'draft', tags: ['flutter', 'networking'] }
+            { id: 'flutter-session-05-overview', title: 'Session 05 Overview', status: 'published', tags: ['flutter', 'overview'] },
+            { id: 'flutter-http-rest-dio', title: '5.1.1 REST APIs with http and Dio', status: 'published', tags: ['flutter', 'networking'] },
+            { id: 'flutter-json-serialization-codegen', title: '5.1.2 JSON Serialization and Codegen', status: 'published', tags: ['flutter', 'json', 'codegen'] },
+            { id: 'flutter-authentication-tokens', title: '5.1.3 Authentication and Token Handling', status: 'published', tags: ['flutter', 'auth'] },
+            { id: 'flutter-websockets-graphql', title: '5.1.4 WebSockets and GraphQL', status: 'published', tags: ['flutter', 'networking'] }
           ]
         },
         {

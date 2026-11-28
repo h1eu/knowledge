@@ -1035,7 +1035,7 @@ Chuyển thể từ cookbook "Parse JSON in the background": `Photo` rút gọn 
 2611 KB -> 30000 ảnh qua Isolate.run (25 ms)
 ```
 
-`body` là `String`, bất biến, nên việc closure bắt `body` không copy chuỗi 2,6 MB: worker nhận tham chiếu. App Flutter có build web thì thay dòng (3) bằng `compute(parsePhotos, body)`. Khi model được sinh bằng `json_serializable` (5.1.2 JSON Serialization and Codegen (chưa có bài)), cách chuyển sang isolate vẫn y hệt: hàm `fromJson` sinh ra là hàm thường, gọi được trong worker.
+`body` là `String`, bất biến, nên việc closure bắt `body` không copy chuỗi 2,6 MB: worker nhận tham chiếu. App Flutter có build web thì thay dòng (3) bằng `compute(parsePhotos, body)`. Khi model được sinh bằng `json_serializable` ([5.1.2 JSON Serialization and Codegen](../../session_05/networking/json_serialization_codegen.md)), cách chuyển sang isolate vẫn y hệt: hàm `fromJson` sinh ra là hàm thường, gọi được trong worker.
 
 ### Các bài toán khác
 
@@ -1185,7 +1185,7 @@ Gọi `SharedPreferences.getInstance()` hay bất kỳ plugin nào trong worker 
 **Học tiếp:**
 
 - 2.2.2 DevTools and Debugging (chưa có bài): đo jank và xem các isolate trong DevTools trước khi quyết định tối ưu.
-- 5.1.2 JSON Serialization and Codegen (chưa có bài): parse model sinh bằng codegen, thường kết hợp với `compute`.
+- [5.1.2 JSON Serialization and Codegen](../../session_05/networking/json_serialization_codegen.md): parse model sinh bằng codegen, thường kết hợp với `compute`.
 - 10.2.1 Memory Management and Profiling (chưa có bài): đọc timeline và bộ nhớ khi có nhiều isolate.
 
 ## Tham khảo

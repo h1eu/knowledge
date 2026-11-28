@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Nhiều request cùng 401: một lần refresh",
+    "output": "website/archify/flutter/s05-flutter-token-refresh.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "default": {
+          "label": "request gửi vào tầng auth"
+        },
+        "emphasis": {
+          "label": "refresh: đúng một lần cho cả lứa 401"
+        },
+        "security": {
+          "label": "refresh bị từ chối: đăng xuất"
+        },
+        "return": {
+          "label": "kết quả trả về nơi gọi"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "req-a",
+      "type": "frontend",
+      "label": "Request A",
+      "sublabel": "GET /user"
+    },
+    {
+      "id": "req-b",
+      "type": "frontend",
+      "label": "Request B",
+      "sublabel": "GET /booking"
+    },
+    {
+      "id": "auth",
+      "type": "security",
+      "label": "Auth layer",
+      "sublabel": "AuthClient + RefreshGate"
+    },
+    {
+      "id": "token-ep",
+      "type": "external",
+      "label": "Token endpoint",
+      "sublabel": "OAuth 2.0 server"
+    },
+    {
+      "id": "repo",
+      "type": "backend",
+      "label": "AuthRepository",
+      "sublabel": "và GoRouter"
+    }
+  ],
+  "segments": [
+    {
+      "from": 160,
+      "to": 365,
+      "label": "(1)–(4) Hai request cùng 401, một lần refresh"
+    },
+    {
+      "from": 380,
+      "to": 560,
+      "label": "(5)–(6) Refresh thành công"
+    },
+    {
+      "from": 575,
+      "to": 790,
+      "label": "(7)–(8) Nhánh lỗi: invalid_grant"
+    }
+  ],
+  "messages": [
+    {
+      "id": "a-401",
+      "from": "req-a",
+      "to": "auth",
+      "y": 180,
+      "label": "(1) 401 với T1",
+      "note": "(2) A vào trước: token đã dùng T1 bằng token hiện tại, nên A khởi động refresh"
+    },
+    {
+      "id": "b-401",
+      "from": "req-b",
+      "to": "auth",
+      "y": 250,
+      "label": "(1) 401 với T1",
+      "note": "(3) B vào khi refresh đang chạy: nhận lại đúng Future của A, không gọi thêm"
+    },
+    {
+      "id": "refresh-call",
+      "from": "auth",
+      "to": "token-ep",
+      "y": 320,
+      "label": "(4) grant_type=refresh_token",
+      "variant": "emphasis",
+      "note": "Gọi qua client riêng, không có logic auth"
+    },
+    {
+      "id": "refresh-ok",
+      "from": "token-ep",
+      "to": "auth",
+      "y": 400,
+      "label": "(5) T2 + refresh token mới",
+      "variant": "return",
+      "note": "Tầng auth lưu cặp token mới vào secure storage"
+    },
+    {
+      "id": "a-retry",
+      "from": "auth",
+      "to": "req-a",
+      "y": 460,
+      "label": "(6) gửi lại một lần với T2 → 200",
+      "variant": "return",
+      "note": "Kết quả về ViewModel như chưa từng có 401"
+    },
+    {
+      "id": "b-retry",
+      "from": "auth",
+      "to": "req-b",
+      "y": 525,
+      "label": "(6) gửi lại một lần với T2 → 200",
+      "variant": "return"
+    },
+    {
+      "id": "refresh-denied",
+      "from": "token-ep",
+      "to": "auth",
+      "y": 595,
+      "label": "(7) 400 invalid_grant",
+      "variant": "return",
+      "note": "Refresh token đã vô hiệu (RFC 6749 mục 5.2); mất mạng thì không đăng xuất"
+    },
+    {
+      "id": "logout",
+      "from": "auth",
+      "to": "repo",
+      "y": 672,
+      "label": "(7) xoá token, logged out, notifyListeners",
+      "variant": "security",
+      "note": "(8) Router nghe repository, chạy lại redirect, đưa người dùng về /login"
+    },
+    {
+      "id": "a-fail",
+      "from": "auth",
+      "to": "req-a",
+      "y": 742,
+      "label": "refreshAfter401 trả null → 401 cho caller",
+      "variant": "return"
+    },
+    {
+      "id": "b-fail",
+      "from": "auth",
+      "to": "req-b",
+      "y": 772,
+      "label": "401 cho caller",
+      "variant": "return"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "auth",
+      "from": 175,
+      "to": 778,
+      "type": "security"
+    },
+    {
+      "participant": "token-ep",
+      "from": 315,
+      "to": 406,
+      "type": "external"
+    },
+    {
+      "participant": "token-ep",
+      "from": 590,
+      "to": 601,
+      "type": "external"
+    },
+    {
+      "participant": "repo",
+      "from": 667,
+      "to": 678,
+      "type": "backend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Đúng một lần refresh",
+      "items": [
+        "RefreshGate giữ Future đang chạy trong _inFlight",
+        "Request đến sau nhận chung Future, không gọi token endpoint lần nữa",
+        "Event loop của Dart không chen ngang giữa hai await, không cần lock"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "So token và retry một lần",
+      "items": [
+        "Token đã dùng khác token hiện tại thì chỉ gửi lại, không refresh",
+        "Mỗi request retry đúng một lần với T2",
+        "T2 vẫn bị 401 thì trả lỗi, không lặp vô hạn"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Từ chối khác lỗi mạng",
+      "items": [
+        "400 invalid_grant: xoá token, đăng xuất, router về /login",
+        "Mất mạng lúc refresh: giữ phiên, chỉ báo lỗi request đó",
+        "Tầng mạng chỉ làm repository đổi state, không tự điều hướng"
+      ]
+    }
+  ]
+}

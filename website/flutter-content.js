@@ -211,7 +211,7 @@ Object.assign(FLUTTER_CONTENT, {
       'Áp dụng được bảng ánh xạ và bộ công cụ `dart`/pub để dịch một đoạn code Kotlin quen thuộc sang Dart và chạy được nó.'
     ],
     knowledgeGap: 'Kotlin developer dịch Dart từng dòng theo thói quen sẽ tin `final` khoá luôn nội dung list, quên `required` nên tham số bị bỏ qua mà không lỗi, so sánh model bằng `==` khi không có data class, chạy tính toán nặng trên main isolate làm UI giật, đo hiệu năng trên bản debug rồi kết luận sai, và đi tìm reflection vốn không có trong Flutter.',
-    updatedAt: '2026-11-28',
+    updatedAt: '2026-11-29',
     readTime: '27 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -1488,7 +1488,7 @@ true false</code></pre>
   <li>Thêm một subclass thứ ba cho <code>Result</code> mà không sửa <code>messageOf</code> thì <code>dart analyze</code> báo <code>non_exhaustive_switch_expression</code>, giống <code>when</code> của Kotlin báo thiếu nhánh.</li>
 </ul>
 
-<p>Subclass tên <code>Error</code> (giống compass_app) che class <code>Error</code> của <code>dart:core</code> trong file này, vì khai báo trong library được ưu tiên hơn tên import. compass_app không viết <code>==</code>, <code>hashCode</code>, <code>fromJson</code> tay như bước (1)–(2) mà khai báo <code>Destination</code> bằng Freezed và <code>json_serializable</code>, để <code>build_runner</code> sinh các hàm đó (<a href="classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5</a>; JSON codegen học ở 5.1.2 JSON Serialization and Codegen (chưa có bài)). JSON lớn thì parse trong <code>Isolate.run</code> thay vì trên main isolate (<a href="../async/isolates.md" target="_blank" rel="noopener">1.3.3</a>).</p>
+<p>Subclass tên <code>Error</code> (giống compass_app) che class <code>Error</code> của <code>dart:core</code> trong file này, vì khai báo trong library được ưu tiên hơn tên import. compass_app không viết <code>==</code>, <code>hashCode</code>, <code>fromJson</code> tay như bước (1)–(2) mà khai báo <code>Destination</code> bằng Freezed và <code>json_serializable</code>, để <code>build_runner</code> sinh các hàm đó (<a href="classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5</a>; JSON codegen học ở <a href="../../session_05/networking/json_serialization_codegen.md" target="_blank" rel="noopener">5.1.2 JSON Serialization and Codegen</a>). JSON lớn thì parse trong <code>Isolate.run</code> thay vì trên main isolate (<a href="../async/isolates.md" target="_blank" rel="noopener">1.3.3</a>).</p>
 
 <p>Chuyển thể từ <code>compass_app/app/lib/utils/result.dart</code>, <code>data/repositories/destination/</code> và <code>domain/models/destination/destination.dart</code> trong flutter/samples. <code>DestinationRepositoryLocal</code> ở đây gộp hai bản của sample: đọc JSON như bản local (bản gốc đọc asset qua <code>LocalDataService</code> và bắt <code>on Exception</code>), giữ cache <code>_cachedData</code> như <code>DestinationRepositoryRemote</code>. <code>Result</code> của sample tạo bằng <code>Result.ok(...)</code> / <code>Result.error(...)</code> (constructor của <code>Ok</code>, <code>Error</code> là private); ví dụ dùng constructor public cho ngắn.</p>
 
@@ -6072,7 +6072,7 @@ print(grid); // [[7], [7]]: hai ô là cùng một list</code></pre>
       'Áp dụng được value equality (== và hashCode), immutability và copyWith cho model, và nhận diện được khi nào nên chuyển sang codegen.'
     ],
     knowledgeGap: 'Không nắm mô hình class của Dart, Kotlin developer sẽ để class public mở cho mọi package kế thừa mà không biết (Dart mở mặc định), dùng abstract class kèm nhánh default cho state nên thêm trạng thái mới mà compiler không báo, trộn mixin sai thứ tự làm retry bọc ngoài hoặc bọc trong logging ngoài ý muốn, và viết model thiếu hashCode khiến Set, Map và việc so sánh state trong Flutter hoạt động sai.',
-    updatedAt: '2026-11-28',
+    updatedAt: '2026-11-29',
     readTime: '30 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -7037,7 +7037,7 @@ String</code></pre>
 <ul>
   <li><strong>Record</strong> (<code>(destination: 'alaska', guests: 2)</code>) có sẵn value equality, hợp cho dữ liệu nhỏ, cục bộ (xem <a href="variables_and_types.md" target="_blank" rel="noopener">1.2.1 Variables and Types</a>).</li>
   <li>Field kiểu <code>List</code>/<code>Map</code> không có deep equality: <code>[1] == [1]</code> là <code>false</code>. So sánh nội dung cần <code>package:collection</code> (xem <a href="collections_functional.md" target="_blank" rel="noopener">1.2.4 Collections and Functional APIs</a>).</li>
-  <li><strong>Codegen</strong> khi model nhiều và lớn: <code>freezed</code> sinh <code>==</code>, <code>hashCode</code>, <code>copyWith</code>, <code>toString</code> và cả sealed union; <code>json_serializable</code> sinh <code>fromJson</code>/<code>toJson</code>; <code>equatable</code> giảm boilerplate <code>==</code>/<code>hashCode</code> mà không cần sinh code. Cách cấu hình nằm ở 5.1.2 JSON Serialization and Codegen (chưa có bài).</li>
+  <li><strong>Codegen</strong> khi model nhiều và lớn: <code>freezed</code> sinh <code>==</code>, <code>hashCode</code>, <code>copyWith</code>, <code>toString</code> và cả sealed union; <code>json_serializable</code> sinh <code>fromJson</code>/<code>toJson</code>; <code>equatable</code> giảm boilerplate <code>==</code>/<code>hashCode</code> mà không cần sinh code. Cách cấu hình nằm ở <a href="../../session_05/networking/json_serialization_codegen.md" target="_blank" rel="noopener">5.1.2 JSON Serialization and Codegen</a>.</li>
 </ul>
 
 <h4>Ví dụ: cấu hình chuyến đi người dùng đang chọn</h4>
@@ -7426,7 +7426,7 @@ print(tags.contains(tag)); // false</code></pre>
 <ul>
   <li><strong>Tiên quyết</strong>: <a href="variables_and_types.md" target="_blank" rel="noopener">1.2.1 Variables and Types</a> (<code>final</code>, <code>late</code>, null safety, generics, records) và <a href="functions_operators.md" target="_blank" rel="noopener">1.2.2 Functions and Operators</a> (named parameter, tear-off, operator overloading như <code>operator ==</code>).</li>
   <li><strong>Liên quan</strong>: <a href="control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Patterns</a> giải thích cơ chế exhaustiveness và object pattern dùng với sealed; <a href="collections_functional.md" target="_blank" rel="noopener">1.2.4 Collections and Functional APIs</a> về equality và mutability của <code>List</code>/<code>Map</code> bên trong model; <a href="dart_for_kotlin_devs.md" target="_blank" rel="noopener">1.1.1 Dart for Kotlin Developers</a> có bảng ánh xạ Kotlin → Dart.</li>
-  <li><strong>Học tiếp</strong>: <a href="../async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a> mở đầu phần Asynchronous Dart. Ở các Session sau, kiến thức bài này được dùng trực tiếp trong <a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>, <a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>, <a href="../../session_04/state/bloc_cubit.md" target="_blank" rel="noopener">4.2.3 BLoC and Cubit</a>, 5.1.2 JSON Serialization and Codegen (chưa có bài) và 11.1.1 Unit Testing and Mocking (chưa có bài).</li>
+  <li><strong>Học tiếp</strong>: <a href="../async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a> mở đầu phần Asynchronous Dart. Ở các Session sau, kiến thức bài này được dùng trực tiếp trong <a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>, <a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>, <a href="../../session_04/state/bloc_cubit.md" target="_blank" rel="noopener">4.2.3 BLoC and Cubit</a>, <a href="../../session_05/networking/json_serialization_codegen.md" target="_blank" rel="noopener">5.1.2 JSON Serialization and Codegen</a> và 11.1.1 Unit Testing and Mocking (chưa có bài).</li>
 </ul>
 
 <h2>Developer Curiosity Checklist</h2>
@@ -7490,7 +7490,7 @@ print(tags.contains(tag)); // false</code></pre>
       'Biết khi nào dùng unawaited một cách có chủ đích, và vì sao async không phải đa luồng.'
     ],
     knowledgeGap: 'Không hiểu event loop khiến lập trình viên tưởng async là "chạy nền" rồi đặt phép tính nặng vào hàm async làm giật UI, quên await khiến try/catch không bắt được lỗi và màn hình báo "Đã lưu" khi việc lưu thất bại, và await tuần tự các request độc lập làm màn hình chậm gấp nhiều lần cần thiết.',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-11-29',
     readTime: '27 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -8249,7 +8249,7 @@ ApiClient: server vẫn trả lời sau 2s</code></pre>
 
 <div class="callout callout-warn"><span class="callout-icon">⚠️</span><div class="callout-body">Với thao tác có side effect (ghi dữ liệu, như <code>ApiClient.postBooking</code> tạo một booking mới), timeout ở client <strong>không</strong> có nghĩa là thao tác không xảy ra. Server có thể vẫn xử lý xong. Đừng tự động gửi lại một thao tác không idempotent chỉ vì timeout.</div></div>
 
-<p>Muốn dừng công việc bên dưới, API đó phải tự hỗ trợ huỷ (như <code>CancelToken</code> của Dio, 5.1.1 REST APIs with http and Dio (chưa có bài)); <code>CancelableOperation</code> của <code>package:async</code> chỉ giúp ngừng xử lý kết quả.</p>
+<p>Muốn dừng công việc bên dưới, API đó phải tự hỗ trợ huỷ (như <code>CancelToken</code> của Dio, <a href="../../session_05/networking/http_rest_dio.md" target="_blank" rel="noopener">5.1.1 REST APIs with http and Dio</a>); <code>CancelableOperation</code> của <code>package:async</code> chỉ giúp ngừng xử lý kết quả.</p>
 
 <h3>7. Completer: biến callback thành Future</h3>
 
@@ -8845,7 +8845,7 @@ Future&lt;void&gt; _onRefresh() async {
   <li><a href="streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>: khi cần nhiều giá trị theo thời gian thay vì một.</li>
   <li><a href="isolates.md" target="_blank" rel="noopener">1.3.3 Isolates</a>: khi việc cần làm là tính toán nặng, không phải chờ.</li>
   <li><a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>: <code>FutureBuilder</code>, <code>setState</code> sau <code>await</code>.</li>
-  <li>5.1.1 REST APIs with http and Dio (chưa có bài): Future trong request thật, <code>CancelToken</code>.</li>
+  <li><a href="../../session_05/networking/http_rest_dio.md" target="_blank" rel="noopener">5.1.1 REST APIs with http and Dio</a>: Future trong request thật, <code>CancelToken</code>.</li>
 </ul>
 
 <h2>Tham khảo</h2>
@@ -8884,7 +8884,7 @@ Future&lt;void&gt; _onRefresh() async {
       'Xử lý được lỗi trong Stream và nhận diện được subscription bị leak khi listen mà không cancel.'
     ],
     knowledgeGap: 'Không hiểu Stream khiến lập trình viên listen một stream hai lần và gặp StateError, quên cancel subscription làm màn hình đã đóng vẫn nhận sự kiện và rò rỉ bộ nhớ, quên close StreamController làm await for treo mãi, và tưởng một lỗi trong stream luôn làm hỏng cả luồng dữ liệu (hoặc ngược lại, tưởng nó không bao giờ dừng await for).',
-    updatedAt: '2026-11-28',
+    updatedAt: '2026-11-29',
     readTime: '23 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -9784,7 +9784,7 @@ failing: done</code></pre>
 
 <ol>
   <li><strong>Ô tìm ảnh có debounce</strong>: chỉ gọi API khi người dùng ngừng gõ, phát trạng thái loading/kết quả/lỗi cho UI (bài toán chính dưới đây).</li>
-  <li><strong>Dữ liệu realtime</strong> (WebSocket, Firestore snapshot, GPS): nguồn đã là Stream; việc của bạn là biến đổi và quản lý subscription theo vòng đời màn hình (WebSocket ở 5.1.4 WebSockets and GraphQL (chưa có bài)).</li>
+  <li><strong>Dữ liệu realtime</strong> (WebSocket, Firestore snapshot, GPS): nguồn đã là Stream; việc của bạn là biến đổi và quản lý subscription theo vòng đời màn hình (WebSocket ở <a href="../../session_05/networking/websockets_graphql.md" target="_blank" rel="noopener">5.1.4 WebSockets and GraphQL</a>).</li>
   <li><strong>Hiện Stream lên UI</strong>: widget <code>StreamBuilder</code> tự listen và cancel theo vòng đời widget (<a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>); tạo Stream một lần, không tạo trong <code>build</code>. Kiến trúc BLoC ở <a href="../../session_04/state/bloc_cubit.md" target="_blank" rel="noopener">4.2.3 BLoC and Cubit</a>.</li>
 </ol>
 
@@ -10121,7 +10121,7 @@ queries.asyncMap(searchPhotos);</code></pre>
   <li><a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>: giữ giá trị hiện tại cho UI.</li>
   <li><a href="../../session_04/state/bloc_cubit.md" target="_blank" rel="noopener">4.2.3 BLoC and Cubit</a>: kiến trúc state dựa trên Stream.</li>
   <li><a href="../../session_04/state/rxdart_reactive_streams.md" target="_blank" rel="noopener">4.2.4 RxDart and Reactive Streams</a>: <code>BehaviorSubject</code>, <code>switchMap</code>, <code>debounceTime</code>.</li>
-  <li>5.1.4 WebSockets and GraphQL (chưa có bài): Stream từ kết nối realtime.</li>
+  <li><a href="../../session_05/networking/websockets_graphql.md" target="_blank" rel="noopener">5.1.4 WebSockets and GraphQL</a>: Stream từ kết nối realtime.</li>
 </ul>
 
 <h2>Tham khảo</h2>
@@ -10158,7 +10158,7 @@ queries.asyncMap(searchPhotos);</code></pre>
       'Debug được các lỗi isolate thường gặp - closure bắt object không gửi được, worker chết làm main chờ mãi, port không đóng giữ isolate sống.'
     ],
     knowledgeGap: 'Không hiểu isolate thì hoặc để việc nặng (parse JSON lớn, xử lý ảnh, mã hoá) chạy trên main isolate làm UI giật, hoặc rải isolate cho cả I/O và việc nhỏ khiến app chậm hơn và khó bảo trì. Với worker sống lâu, thiếu kiến thức này dẫn tới main chờ mãi khi worker chết, port bị rò rỉ giữ isolate sống, và crash lúc runtime vì closure vô tình bắt theo object không gửi được.',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-11-29',
     readTime: '40 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -11331,7 +11331,7 @@ Future&lt;void&gt; main() async {
 <pre data-lang="text"><code>4 KB -&gt; 50 ảnh qua main isolate (2 ms)
 2611 KB -&gt; 30000 ảnh qua Isolate.run (25 ms)</code></pre>
 
-<p><code>body</code> là <code>String</code>, bất biến, nên việc closure bắt <code>body</code> không copy chuỗi 2,6 MB: worker nhận tham chiếu. App Flutter có build web thì thay dòng (3) bằng <code>compute(parsePhotos, body)</code>. Khi model được sinh bằng <code>json_serializable</code> (5.1.2 JSON Serialization and Codegen (chưa có bài)), cách chuyển sang isolate vẫn y hệt: hàm <code>fromJson</code> sinh ra là hàm thường, gọi được trong worker.</p>
+<p><code>body</code> là <code>String</code>, bất biến, nên việc closure bắt <code>body</code> không copy chuỗi 2,6 MB: worker nhận tham chiếu. App Flutter có build web thì thay dòng (3) bằng <code>compute(parsePhotos, body)</code>. Khi model được sinh bằng <code>json_serializable</code> (<a href="../../session_05/networking/json_serialization_codegen.md" target="_blank" rel="noopener">5.1.2 JSON Serialization and Codegen</a>), cách chuyển sang isolate vẫn y hệt: hàm <code>fromJson</code> sinh ra là hàm thường, gọi được trong worker.</p>
 
 <h3>Các bài toán khác</h3>
 
@@ -11488,7 +11488,7 @@ Future&lt;void&gt; main() async {
 
 <ul>
   <li>2.2.2 DevTools and Debugging (chưa có bài): đo jank và xem các isolate trong DevTools trước khi quyết định tối ưu.</li>
-  <li>5.1.2 JSON Serialization and Codegen (chưa có bài): parse model sinh bằng codegen, thường kết hợp với <code>compute</code>.</li>
+  <li><a href="../../session_05/networking/json_serialization_codegen.md" target="_blank" rel="noopener">5.1.2 JSON Serialization and Codegen</a>: parse model sinh bằng codegen, thường kết hợp với <code>compute</code>.</li>
   <li>10.2.1 Memory Management and Profiling (chưa có bài): đọc timeline và bộ nhớ khi có nhiều isolate.</li>
 </ul>
 
@@ -19381,7 +19381,7 @@ String buildBookingShareText({
       'Biết khi nào chọn ChangeNotifier kèm provider, Riverpod hay BLoC cho dự án mới, và nên làm gì khi nhận một dự án đang dùng GetX, Redux hoặc MobX.'
     ],
     knowledgeGap: 'Không có bản đồ chung thì người mới hay chọn thư viện theo độ "hot" trên mạng thay vì theo bài toán: kéo cả BLoC vào để giữ trạng thái một tab, hoặc ngược lại dồn mọi state dùng chung vào setState ở widget gốc khiến cả cây rebuild. Khi nhận dự án cũ dùng GetX hay Redux, họ không đọc được luồng dữ liệu và không biết nên giữ nguyên hay migrate, migrate sang đâu.',
-    updatedAt: '2026-11-28',
+    updatedAt: '2026-11-29',
     readTime: '8 phút',
     content: `
 <h2>Giới thiệu</h2>
@@ -19683,7 +19683,7 @@ flowchart TD
 
 <h2>Học tiếp</h2>
 
-<p>Session 05 đưa dữ liệu thật vào các ViewModel và Bloc ở đây qua mạng: 5.1.1 REST APIs with http and Dio (chưa có bài) và 5.1.2 JSON Serialization and Codegen (chưa có bài). Kiến trúc tầng UI/data và DI được học đầy đủ ở 8.2.1 App Architecture and Layers (chưa có bài) và 8.2.2 Dependency Injection (chưa có bài); test ViewModel và widget ở 11.1.1 Unit Testing and Mocking (chưa có bài) và 11.1.2 Widget Testing (chưa có bài).</p>
+<p>Session 05 đưa dữ liệu thật vào các ViewModel và Bloc ở đây qua mạng: <a href="../session_05/networking/http_rest_dio.md" target="_blank" rel="noopener">5.1.1 REST APIs with http and Dio</a> và <a href="../session_05/networking/json_serialization_codegen.md" target="_blank" rel="noopener">5.1.2 JSON Serialization and Codegen</a>. Kiến trúc tầng UI/data và DI được học đầy đủ ở 8.2.1 App Architecture and Layers (chưa có bài) và 8.2.2 Dependency Injection (chưa có bài); test ViewModel và widget ở 11.1.1 Unit Testing and Mocking (chưa có bài) và 11.1.2 Widget Testing (chưa có bài).</p>
 
 <h2>Tham khảo</h2>
 
@@ -21953,7 +21953,7 @@ final items = context.select((Favorites f) =&gt; f.items);</code></pre>
       'Áp dụng được AsyncValue với pattern matching, override provider trong test, và đọc được code Riverpod không codegen hoặc code 2.x.'
     ],
     knowledgeGap: 'Không hiểu Riverpod thì chỉ học thuộc "watch trong build, read trong callback" mà không giải thích được vì sao một màn hình tìm kiếm bắn request cho mọi ký tự gõ vào, vì sao state biến mất khi rời màn hình (autoDispose), vì sao provider không rebuild dù đã sửa list bên trong state, hay vì sao code dùng ref sau await bắt đầu ném lỗi khi lên Riverpod 3. Khi đọc code cũ dùng StateNotifierProvider hoặc AutoDisposeFamilyNotifier, cũng không biết phải chuyển sang cú pháp hiện tại thế nào.',
-    updatedAt: '2026-11-28',
+    updatedAt: '2026-11-29',
     readTime: '30 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -23083,7 +23083,7 @@ class PackageDetailPage extends ConsumerWidget {
 <p><strong>Học tiếp:</strong></p>
 
 <ul>
-  <li>5.1.1 REST APIs with http and Dio (chưa có bài): repository và <code>CancelToken</code> dùng trong ví dụ.</li>
+  <li><a href="../../session_05/networking/http_rest_dio.md" target="_blank" rel="noopener">5.1.1 REST APIs with http and Dio</a>: repository và <code>CancelToken</code> dùng trong ví dụ.</li>
   <li>8.2.1 App Architecture and Layers (chưa có bài), 8.2.2 Dependency Injection (chưa có bài): đặt provider theo tầng, provider làm DI.</li>
   <li>11.1.1 Unit Testing and Mocking (chưa có bài), 11.1.2 Widget Testing (chưa có bài).</li>
   <li>2.2.2 DevTools and Debugging (chưa có bài): Riverpod có DevTools extension để xem state từng provider.</li>
@@ -23138,7 +23138,7 @@ class PackageDetailPage extends ConsumerWidget {
       'Triển khai được test cho Cubit và Bloc bằng bloc_test, và quan sát mọi thay đổi state của app bằng BlocObserver.'
     ],
     knowledgeGap: 'Không hiểu Bloc bên trong là các Stream thì developer không giải thích được vì sao kết quả tìm kiếm cũ đè lên kết quả mới (handler mặc định chạy song song), vì sao emit một List vừa sửa tại chỗ không làm UI đổi (state bằng nhau bị bỏ qua), vì sao BlocBuilder mới gắn vào không nhận được state "lần đầu" qua stream, hay vì sao điều hướng đặt trong builder bị gọi nhiều lần. Kết quả là màn hình nhấp nháy, request thừa, bloc không được close, và code test phải dựng cả cây widget chỉ để kiểm một chuỗi state.',
-    updatedAt: '2026-11-28',
+    updatedAt: '2026-11-29',
     readTime: '30 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -24407,7 +24407,7 @@ on&lt;TodosSaved&gt;((event, emit) async {
 
 <p><strong>6. Bloc nghe trực tiếp bloc khác.</strong> Truyền <code>FirstBloc</code> vào <code>SecondBloc</code> rồi <code>firstBloc.stream.listen(...)</code> tạo phụ thuộc chặt giữa hai thành phần cùng tầng. Tài liệu Architecture khuyên dùng <code>BlocListener</code> ở tầng presentation để chuyển state bloc này thành event bloc kia, hoặc cho cả hai cùng nghe một stream của repository (như <code>flutter_todos</code> ở Ví dụ thực tế).</p>
 
-<p><strong>7. Tin rằng <code>restartable</code> huỷ được request.</strong> Lượt cũ chỉ bị bỏ <code>emit</code> (phần 5). Thêm <code>if (emit.isDone) return;</code> sau mỗi <code>await</code> trước việc tốn kém tiếp theo; cần huỷ thật thì dùng client hỗ trợ huỷ (5.1.1 REST APIs with http and Dio (chưa có bài)).</p>
+<p><strong>7. Tin rằng <code>restartable</code> huỷ được request.</strong> Lượt cũ chỉ bị bỏ <code>emit</code> (phần 5). Thêm <code>if (emit.isDone) return;</code> sau mỗi <code>await</code> trước việc tốn kém tiếp theo; cần huỷ thật thì dùng client hỗ trợ huỷ (<a href="../../session_05/networking/http_rest_dio.md" target="_blank" rel="noopener">5.1.1 REST APIs with http and Dio</a>).</p>
 
 <p><strong>8. Gán <code>Bloc.observer</code> muộn.</strong> Bloc tạo trước đó không bao giờ báo về observer mới (phần 8). Gán ở dòng đầu <code>main()</code>; <code>Bloc.transformer</code> cũng được đọc lúc khởi tạo bloc nên có cùng quy tắc.</p>
 
@@ -24495,7 +24495,7 @@ on&lt;TodosSaved&gt;((event, emit) async {
       'Nhận diện được các bẫy Subject không close, pipeline cold chạy lại cho mỗi listener, error event lọt tới UI, và chọn được giữa rxdart, async*, stream_transform và thư viện bloc.'
     ],
     knowledgeGap: 'Thiếu kiến thức này, lập trình viên tự viết debounce bằng Timer ở mọi màn hình, dùng asyncExpand hoặc flatMap cho ô tìm kiếm nên kết quả cũ đè kết quả mới khi mạng chậm, để hai widget cùng listen một pipeline khiến API bị gọi hai lần, quên close Subject làm rò rỉ listener, và đọc code BLoC cũ dùng BehaviorSubject mà không hiểu vì sao nó khác thư viện bloc hiện tại.',
-    updatedAt: '2026-11-28',
+    updatedAt: '2026-11-29',
     readTime: '28 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -25381,7 +25381,7 @@ shareValueSeeded: API được gọi 1 lần</code></pre>
 
 <h2>Ví dụ thực tế</h2>
 
-<p>Ngoài ô tìm kiếm dưới đây (ghép mọi mục ở trên vào một BLoC), hai chỗ rxdart hay xuất hiện trong app thật: <strong>form đăng nhập</strong> (<code>Rx.combineLatest2(emailValid, passwordValid, (a, b) =&gt; a &amp;&amp; b)</code> bật nút, <code>exhaustMap</code> chặn gửi hai lần) và <strong>gộp nguồn realtime</strong> trong repository (<code>Rx.merge</code> các stream WebSocket/Firestore, <code>scan</code> thành danh sách, <code>shareValueSeeded</code> cho nhiều widget; WebSocket ở 5.1.4 WebSockets and GraphQL (chưa có bài)).</p>
+<p>Ngoài ô tìm kiếm dưới đây (ghép mọi mục ở trên vào một BLoC), hai chỗ rxdart hay xuất hiện trong app thật: <strong>form đăng nhập</strong> (<code>Rx.combineLatest2(emailValid, passwordValid, (a, b) =&gt; a &amp;&amp; b)</code> bật nút, <code>exhaustMap</code> chặn gửi hai lần) và <strong>gộp nguồn realtime</strong> trong repository (<code>Rx.merge</code> các stream WebSocket/Firestore, <code>scan</code> thành danh sách, <code>shareValueSeeded</code> cho nhiều widget; WebSocket ở <a href="../../session_05/networking/websockets_graphql.md" target="_blank" rel="noopener">5.1.4 WebSockets and GraphQL</a>).</p>
 
 <h3>Ví dụ: SearchBloc của example github_search</h3>
 
@@ -25723,7 +25723,7 @@ StreamBuilder(stream: repository.watchPhotos().debounceTime(d), builder: ...)</c
 
 <ul>
   <li><a href="alternatives_getx_redux.md" target="_blank" rel="noopener">4.2.5 Alternatives: GetX, Redux, MobX</a>: các mô hình khác để đọc code cũ.</li>
-  <li>5.1.4 WebSockets and GraphQL (chưa có bài): nguồn Stream realtime để <code>merge</code>/<code>scan</code>.</li>
+  <li><a href="../../session_05/networking/websockets_graphql.md" target="_blank" rel="noopener">5.1.4 WebSockets and GraphQL</a>: nguồn Stream realtime để <code>merge</code>/<code>scan</code>.</li>
   <li>8.2.1 App Architecture and Layers (chưa có bài): đặt pipeline ở repository hay ở tầng state.</li>
   <li>11.1.1 Unit Testing and Mocking (chưa có bài): test pipeline thời gian bằng <code>fake_async</code> và matcher <code>emitsInOrder</code>.</li>
 </ul>
@@ -26573,6 +26573,5748 @@ AppState addNote(AppState state, AddNoteAction action) {
 </ul>
     `
   },
+  'flutter-session-05-overview': {
+    title: 'Session 05 Overview: Networking and APIs',
+    summary: 'Tổng quan Session 05 — đường đi của dữ liệu từ server tới UI trong app Flutter (HTTP client, JSON, model, repository trả Result, ViewModel), cách chọn REST, WebSocket hay GraphQL theo nhu cầu, bản đồ từ stack mạng Android (Retrofit, OkHttp, Moshi/kotlinx.serialization, AppAuth) sang Flutter, và cách nhìn lỗi mạng, trải nghiệm offline ở mức bản đồ.',
+    status: 'published',
+    difficulty: 'intermediate',
+    estimatedReadingTime: '8 phút',
+    depth: 'overview',
+    tags: ['flutter', 'overview', 'session-05', 'networking', 'rest', 'json', 'authentication', 'websocket', 'graphql', 'architecture'],
+    domain: 'Flutter Development',
+    module: 'Session 05: Networking & APIs',
+    prerequisites: ['flutter.session04.overview', 'flutter.async.futures_async_await', 'flutter.state.changenotifier_valuenotifier'],
+    related: ['flutter.async.streams', 'flutter.async.isolates', 'flutter.dart.classes_mixins_sealed', 'flutter.state.provider', 'flutter.session01.overview'],
+    learningOutcomes: [
+      'Giải thích được dữ liệu đi từ server tới UI qua những tầng nào (HTTP client, JSON, model, service, repository, ViewModel) và Topic nào trong Session 05 sở hữu từng tầng.',
+      'Biết khi nào chọn REST, WebSocket hay GraphQL cho một tính năng, dựa trên hướng dữ liệu, độ trễ và hình dạng dữ liệu.',
+      'Phân biệt được các thành phần mạng của Android (Retrofit, OkHttp Interceptor và Authenticator, Moshi/kotlinx.serialization, AppAuth, OkHttp WebSocket, Apollo Kotlin) với thành phần tương ứng trong Flutter.',
+      'Nhận diện được các loại lỗi mạng (không có kết nối, timeout, lỗi HTTP, lỗi parse, token hết hạn) và tầng nào chịu trách nhiệm đổi chúng thành trạng thái UI.'
+    ],
+    knowledgeGap: 'Không có bản đồ chung, người mới gọi http.get thẳng trong widget, để Map JSON lan vào UI, nhét token vào từng lời gọi và bắt lỗi rải rác ở mỗi màn hình. App chạy được trên máy dev, nhưng gặp mạng chập chờn, token hết hạn hay server đổi một field là treo spinner hoặc crash, và không ai biết sửa ở tầng nào. Người từ Android thì tìm "Retrofit của Flutter" mà không biết các vai trò đó được chia cho những package nào.',
+    updatedAt: '2026-11-29',
+    readTime: '8 phút',
+    content: `
+<h2>Giới thiệu</h2>
+
+<p>Session 04 trả lời câu hỏi state nằm ở đâu và UI biết nó đổi bằng cách nào. Session 05 trả lời câu hỏi tiếp theo: <strong>state đó đến từ server thế nào</strong>. Một lần tải dữ liệu thật đi qua nhiều bước: mở kết nối HTTP, gắn token, nhận byte, đổi JSON thành model có kiểu, xử lý lỗi, rồi đưa kết quả cho ViewModel. Mỗi bước có một chủ, và Session này dạy từng chủ một.</p>
+
+<p>Session giả định bạn đã quen <code>Future</code>, <code>async</code>/<code>await</code>, timeout và retry (<a href="../session_01/async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a>), <code>Stream</code> (<a href="../session_01/async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>), <code>Result</code> và sealed class (<a href="../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>), và ViewModel <code>ChangeNotifier</code> kèm <code>Command</code> (<a href="../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>). Các bài không dạy lại những thứ đó.</p>
+
+<p>Ví dụ chính chuyển thể từ nguồn chính chủ: <code>compass_app</code> trong <a href="https://github.com/flutter/samples" target="_blank" rel="noopener">flutter/samples</a> (app mẫu của hướng dẫn kiến trúc, có cả backend Dart trong <code>compass_app/server/</code>), <code>desktop_photo_search</code> (client Unsplash), các bài <a href="https://docs.flutter.dev/cookbook/networking" target="_blank" rel="noopener">networking cookbook</a> và thư mục example của từng package.</p>
+
+<div class="mermaid">
+flowchart LR
+    S["Server&lt;br/&gt;REST, WebSocket, GraphQL"] &lt;--&gt;|"byte qua HTTP"| H["HTTP client&lt;br/&gt;http, dio · 5.1.1"]
+    A["Auth: gắn token,&lt;br/&gt;refresh khi 401 · 5.1.3"] -.-&gt; H
+    H --&gt; J["JSON → model&lt;br/&gt;5.1.2"]
+    J --&gt; C["Service / ApiClient&lt;br/&gt;trả Result"]
+    W["WebSocket, GraphQL&lt;br/&gt;5.1.4"] --&gt; R
+    C --&gt; R["Repository&lt;br/&gt;nguồn sự thật, cache"]
+    R --&gt; V["ViewModel + Command&lt;br/&gt;4.1.1"]
+    V --&gt; U["UI"]
+    R -.-&gt;|"trạng thái đăng nhập"| G["Router redirect&lt;br/&gt;5.1.3, 8.1.1"]
+</div>
+
+<p>Sơ đồ theo luồng của <code>compass_app</code> (sample không có WebSocket hay GraphQL; nhánh 5.1.4 là phần thêm): <code>ApiClient</code> và <code>AuthApiClient</code> (tầng service) gọi server và trả <code>Result</code>; repository là thứ duy nhất ViewModel biết, như <code>UserRepositoryRemote</code> đổi <code>UserApiModel</code> thành domain <code>User</code> rồi cache, <code>AuthRepositoryRemote</code> giữ token và trạng thái đăng nhập; provider nối các tầng ở <code>lib/config/dependencies.dart</code>. Cùng file đó có <code>providersLocal</code>, thay repository remote bằng bản đọc dữ liệu local mà ViewModel không đổi một dòng, nhờ ViewModel chỉ phụ thuộc interface repository.</p>
+
+<h2>Nội dung Session</h2>
+
+<ul>
+  <li><strong>5.1 Networking</strong>:
+<ul>
+  <li><a href="networking/http_rest_dio.md" target="_blank" rel="noopener">5.1.1 REST APIs with http and Dio</a>: <code>package:http</code> làm nền (<code>get</code>/<code>post</code>/<code>put</code>/<code>delete</code>, <code>Client</code>, <code>Response</code>, timeout, map lỗi sang <code>Result</code>, <code>MockClient</code>), <code>HttpClient</code> của <code>dart:io</code> như compass_app dùng, Dio cho production (<code>BaseOptions</code>, chuỗi interceptor, <code>CancelToken</code>, retry, upload/download có tiến độ, <code>DioException</code>), cấu hình platform.</li>
+  <li><a href="networking/json_serialization_codegen.md" target="_blank" rel="noopener">5.1.2 JSON Serialization and Codegen</a>: <code>dart:convert</code>, viết tay <code>fromJson</code>/<code>toJson</code> bằng pattern matching, <code>json_serializable</code>, <code>freezed</code>, <code>build_runner</code>, parse trên isolate, API model và domain model, trạng thái Dart macros.</li>
+  <li><a href="networking/authentication_tokens.md" target="_blank" rel="noopener">5.1.3 Authentication and Token Handling</a>: access/refresh token, JWT, gắn <code>Authorization</code>, refresh khi 401 kể cả nhiều request đồng thời, logout khi refresh thất bại, trạng thái đăng nhập làm nguồn cho router, OAuth 2.0/OIDC với PKCE, lỗi bảo mật thường gặp.</li>
+  <li><a href="networking/websockets_graphql.md" target="_blank" rel="noopener">5.1.4 WebSockets and GraphQL</a>: giao thức WebSocket, <code>web_socket_channel</code>, heartbeat, reconnect có exponential backoff và jitter; GraphQL với schema, normalized cache, codegen, subscription, phân trang.</li>
+</ul></li>
+</ul>
+
+<h2>Chọn REST, WebSocket hay GraphQL</h2>
+
+<p>Ba lựa chọn không loại trừ nhau; một app thường dùng REST làm chính và thêm một kênh khác cho đúng tính năng cần nó. Tiêu chí là <strong>ai khởi động việc truyền dữ liệu</strong>, <strong>dữ liệu cần tới nhanh cỡ nào</strong>, và <strong>hình dạng dữ liệu do ai quyết định</strong>.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Tiêu chí</th>
+      <th style="padding:8px 12px;text-align:left;">REST qua HTTP</th>
+      <th style="padding:8px 12px;text-align:left;">WebSocket</th>
+      <th style="padding:8px 12px;text-align:left;">GraphQL</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Ai khởi động</td>
+      <td style="padding:8px 12px;">Client hỏi, server trả lời</td>
+      <td style="padding:8px 12px;">Hai chiều, server tự đẩy khi có sự kiện</td>
+      <td style="padding:8px 12px;">Client gửi query; subscription cho phép server đẩy</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Độ trễ cập nhật</td>
+      <td style="padding:8px 12px;">Tới lần hỏi kế tiếp (kéo làm mới, polling)</td>
+      <td style="padding:8px 12px;">Gần như tức thì trên kết nối đang mở</td>
+      <td style="padding:8px 12px;">Như REST với query/mutation; như WebSocket với subscription</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Hình dạng dữ liệu</td>
+      <td style="padding:8px 12px;">Server quyết định theo endpoint</td>
+      <td style="padding:8px 12px;">Tuỳ giao thức bạn định nghĩa trên từng message</td>
+      <td style="padding:8px 12px;">Client chọn field cần lấy theo schema</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Cache</td>
+      <td style="padding:8px 12px;">Cache HTTP và cache theo URL dễ hiểu</td>
+      <td style="padding:8px 12px;">Không có sẵn, tự đồng bộ lại sau reconnect</td>
+      <td style="padding:8px 12px;">Normalized cache theo object của client GraphQL</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Chi phí vận hành</td>
+      <td style="padding:8px 12px;">Thấp nhất, mọi hạ tầng hiểu</td>
+      <td style="padding:8px 12px;">Giữ kết nối sống, xử lý background, reconnect</td>
+      <td style="padding:8px 12px;">Schema, codegen, tầng resolver ở server</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Tình huống điển hình</td>
+      <td style="padding:8px 12px;">Hồ sơ, danh sách, form, upload</td>
+      <td style="padding:8px 12px;">Chat, trạng thái "đang gõ", vị trí theo thời gian thực</td>
+      <td style="padding:8px 12px;">Màn hình gom dữ liệu từ nhiều nguồn, nhiều client khác nhau dùng chung backend</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout callout-tip"><span class="callout-icon">💡</span><div class="callout-body">Câu hỏi thực dụng: "Nếu dữ liệu tới chậm 30 giây có sao không?" Không sao thì REST kèm kéo làm mới là đủ. Có sao, và chỉ server biết khi nào có thay đổi, thì cần một kênh server đẩy (WebSocket, subscription, hoặc push notification ở 7.1.4 Push Notifications (FCM) (chưa có bài) khi app không mở). GraphQL là câu hỏi về hình dạng dữ liệu, không phải về thời gian thực.</div></div>
+
+<h2>Lỗi mạng và trải nghiệm offline</h2>
+
+<p>Mạng trên điện thoại là thứ không đáng tin nhất trong app. Session này đi theo một nguyên tắc: <strong>lỗi được đổi thành giá trị càng sớm càng tốt, và chỉ đổi một lần</strong>. Service trả <code>Result.error</code> thay vì ném exception lên trên; repository quyết định thử lại, trả cache hay báo lỗi; ViewModel chỉ đổi <code>Result</code> thành trạng thái UI qua <code>Command</code> (running, error, completed).</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Loại lỗi</th>
+      <th style="padding:8px 12px;text-align:left;">Lộ ra thế nào</th>
+      <th style="padding:8px 12px;text-align:left;">Tầng xử lý</th>
+      <th style="padding:8px 12px;text-align:left;">Học ở</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Không có kết nối, DNS lỗi</td>
+      <td style="padding:8px 12px;"><code>SocketException</code>, <code>ClientException</code>, <code>DioException</code> loại connection</td>
+      <td style="padding:8px 12px;">Service đổi thành <code>Result.error</code>; UI cho phép thử lại</td>
+      <td style="padding:8px 12px;">5.1.1</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Timeout</td>
+      <td style="padding:8px 12px;"><code>TimeoutException</code> hoặc <code>DioException</code> loại timeout</td>
+      <td style="padding:8px 12px;">Service; retry có giới hạn và backoff ở repository hoặc interceptor</td>
+      <td style="padding:8px 12px;">5.1.1, 1.3.1</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">HTTP 4xx/5xx</td>
+      <td style="padding:8px 12px;">Status code, body lỗi của server</td>
+      <td style="padding:8px 12px;">Service đọc status, map sang lỗi có nghĩa</td>
+      <td style="padding:8px 12px;">5.1.1</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">JSON sai hình dạng</td>
+      <td style="padding:8px 12px;"><code>TypeError</code>, <code>CheckedFromJsonException</code></td>
+      <td style="padding:8px 12px;">Trạm <code>fromJson</code>, bắt tại service</td>
+      <td style="padding:8px 12px;">5.1.2</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Token hết hạn (401)</td>
+      <td style="padding:8px 12px;">Status 401</td>
+      <td style="padding:8px 12px;">Interceptor refresh, refresh thất bại thì logout</td>
+      <td style="padding:8px 12px;">5.1.3</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Kết nối realtime rớt</td>
+      <td style="padding:8px 12px;">Stream đóng, <code>WebSocketChannelException</code></td>
+      <td style="padding:8px 12px;">Reconnect có backoff, đồng bộ lại</td>
+      <td style="padding:8px 12px;">5.1.4</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Trải nghiệm offline thật (đọc dữ liệu cũ khi mất mạng, ghi tạm rồi đồng bộ sau) cần lưu trữ cục bộ, là nội dung Session 06: 6.1.1 SharedPreferences and Secure Storage (chưa có bài) và 6.1.2 SQLite, Drift and Hive (chưa có bài). Ở Session 05, repository là chỗ đặt quyết định đó, nên khi thêm cache cục bộ, ViewModel không đổi.</p>
+
+<div class="callout callout-warn"><span class="callout-icon">⚠️</span><div class="callout-body">Biết thiết bị đang có Wi-Fi hay dữ liệu di động không có nghĩa là gọi được server: mạng có thể bị chặn bởi captive portal hoặc server có thể đang lỗi. Dùng trạng thái kết nối để gợi ý UI ("Đang offline") và để thử lại khi có mạng, không dùng nó thay cho việc xử lý lỗi của từng request.</div></div>
+
+<h2>Bản đồ từ Android sang Flutter</h2>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Android</th>
+      <th style="padding:8px 12px;text-align:left;">Flutter</th>
+      <th style="padding:8px 12px;text-align:left;">Học ở</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">OkHttp (<code>OkHttpClient</code>, connection pool)</td>
+      <td style="padding:8px 12px;"><code>http.Client</code>, <code>HttpClient</code> của <code>dart:io</code>, <code>Dio</code>; trên Android/iOS cũng có client native qua <code>cronet_http</code>, <code>cupertino_http</code></td>
+      <td style="padding:8px 12px;">5.1.1</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Retrofit (interface + annotation, sinh implementation lúc runtime)</td>
+      <td style="padding:8px 12px;">Không có tương đương trong SDK: tự viết lớp service như <code>ApiClient</code> của compass, hoặc package <code>retrofit</code> (port sinh code trên Dio, không học trong Session)</td>
+      <td style="padding:8px 12px;">5.1.1</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">OkHttp <code>Interceptor</code></td>
+      <td style="padding:8px 12px;">Dio <code>Interceptor</code> (<code>onRequest</code>/<code>onResponse</code>/<code>onError</code>); với <code>http</code>, một <code>BaseClient</code> bọc client gốc</td>
+      <td style="padding:8px 12px;">5.1.1</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">OkHttp <code>Authenticator</code> (tự refresh khi 401)</td>
+      <td style="padding:8px 12px;">Dio <code>QueuedInterceptor</code>, hoặc logic refresh tự viết quanh client</td>
+      <td style="padding:8px 12px;">5.1.3</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Moshi, kotlinx.serialization, Gson</td>
+      <td style="padding:8px 12px;"><code>json_serializable</code>, <code>freezed</code>; không có thư viện dựa trên reflection</td>
+      <td style="padding:8px 12px;">5.1.2</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">AppAuth-Android (OAuth 2.0 + PKCE qua Custom Tabs)</td>
+      <td style="padding:8px 12px;">Package OAuth dùng trình duyệt hệ thống, chọn và xác minh ở 5.1.3</td>
+      <td style="padding:8px 12px;">5.1.3</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">OkHttp <code>WebSocket</code></td>
+      <td style="padding:8px 12px;"><code>web_socket_channel</code> (<code>WebSocketChannel</code>, <code>stream</code>, <code>sink</code>)</td>
+      <td style="padding:8px 12px;">5.1.4</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Apollo Kotlin</td>
+      <td style="padding:8px 12px;">Client GraphQL của Dart, chọn theo tình trạng bảo trì ở 5.1.4</td>
+      <td style="padding:8px 12px;">5.1.4</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ConnectivityManager</code> + <code>NetworkCallback</code></td>
+      <td style="padding:8px 12px;">Plugin cộng đồng như <code>connectivity_plus</code></td>
+      <td style="padding:8px 12px;">Ngoài Session</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>INTERNET</code> permission, Network Security Config</td>
+      <td style="padding:8px 12px;">Vẫn là <code>AndroidManifest.xml</code> của module Android; iOS có App Transport Security, macOS cần entitlement <code>network.client</code></td>
+      <td style="padding:8px 12px;">5.1.1</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Bài Android tương ứng nếu cần ôn: <a href="../../../knowledge/android/docs/session_05/networking.md" target="_blank" rel="noopener">Android 5.3 Networking</a>, <a href="../../../knowledge/android/docs/session_08/networks/okhttp.md" target="_blank" rel="noopener">Android 8.1.3 OkHttp</a>, <a href="../../../knowledge/android/docs/session_08/networks/retrofit.md" target="_blank" rel="noopener">Android 8.1.1 Retrofit</a>, <a href="../../../knowledge/android/docs/session_08/networks/gson.md" target="_blank" rel="noopener">Android 8.1.2 Gson</a>, <a href="../../../knowledge/android/docs/session_08/networks/ktor_apollo.md" target="_blank" rel="noopener">Android 8.1.5 Ktor and Apollo Android</a>.</p>
+
+<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">Khác biệt lớn nhất với Android không nằm ở API mà ở thread: Flutter không cấm gọi mạng trên main isolate vì I/O của Dart là bất đồng bộ, không chặn event loop. Thứ chặn UI là <strong>xử lý</strong> dữ liệu lớn sau khi nhận (decode JSON vài MB), và đó là lúc dùng isolate (<a href="../session_01/async/isolates.md" target="_blank" rel="noopener">1.3.3 Isolates</a>, 5.1.2).</div></div>
+
+<h2>Thứ tự học đề xuất</h2>
+
+<ul>
+  <li><strong>Mọi người đọc 5.1.1 rồi 5.1.2.</strong> Hai bài này là đường đi của mọi request REST; mọi thứ khác gắn thêm vào đó.</li>
+  <li><strong>App có đăng nhập</strong>: tiếp 5.1.3. Đọc sau 5.1.1 vì phần refresh token dựa trên cơ chế interceptor của Dio.</li>
+  <li><strong>App có chat, cập nhật thời gian thực, hoặc backend GraphQL</strong>: 5.1.4, sau khi đã nắm Stream ở 1.3.2.</li>
+  <li><strong>Từ Android sang</strong>: đọc bảng bản đồ trên trước, rồi đọc phần so sánh ở cuối mỗi bài; đừng tìm một package "giống Retrofit" trước khi hiểu lớp service tự viết của compass_app làm gì.</li>
+</ul>
+
+<h2>Tiêu chí hoàn thành</h2>
+
+<p>Bạn sẵn sàng sang Session 06 khi làm được các việc sau mà không cần tra cứu:</p>
+
+<ul>
+  <li>Viết một service gọi REST API bằng <code>http</code> có timeout, đổi lỗi kết nối, timeout và status lỗi thành <code>Result.error</code>, và test nó bằng <code>MockClient</code> (5.1.1).</li>
+  <li>Cấu hình một <code>Dio</code> có interceptor log và gắn header, giải thích thứ tự chạy của <code>onRequest</code>, <code>onResponse</code>, <code>onError</code> và khi nào dùng <code>handler.next</code>, <code>resolve</code>, <code>reject</code> (5.1.1).</li>
+  <li>Viết một model freezed có <code>fromJson</code>, đọc được file <code>.g.dart</code> sinh ra, và đảm bảo JSON sai hình dạng thành <code>Result.error</code> chứ không crash (5.1.2).</li>
+  <li>Tách API model khỏi domain model và giải thích lợi ích khi server đổi tên field (5.1.2).</li>
+  <li>Triển khai refresh token khi nhiều request cùng nhận 401 mà chỉ gọi refresh một lần, và đưa app về màn đăng nhập khi refresh thất bại (5.1.3).</li>
+  <li>Giải thích luồng OAuth 2.0 với PKCE và vì sao app mobile không được nhúng client secret (5.1.3).</li>
+  <li>Giữ một kết nối WebSocket có heartbeat và reconnect với exponential backoff kèm jitter, đồng bộ lại dữ liệu sau khi nối lại (5.1.4).</li>
+  <li>Giải thích normalized cache của client GraphQL và vì sao một mutation có thể tự cập nhật màn hình khác (5.1.4).</li>
+</ul>
+
+<h2>Học tiếp</h2>
+
+<p>Session 06 đưa dữ liệu đã tải vào lưu trữ cục bộ: 6.1.1 SharedPreferences and Secure Storage (chưa có bài) cho tuỳ chọn và token, 6.1.2 SQLite, Drift and Hive (chưa có bài) cho cache offline, 6.1.3 File System and Path Provider (chưa có bài) cho file tải về. Firebase như một backend thay cho REST tự viết ở 7.1.1 Firebase Setup and Authentication (chưa có bài). Điều hướng theo trạng thái đăng nhập ở 8.1.1 GoRouter and Navigator 2.0 (chưa có bài); tầng service, repository và DI được hệ thống hoá ở 8.2.1 App Architecture and Layers (chưa có bài) và 8.2.2 Dependency Injection (chưa có bài); test service bằng mock ở 11.1.1 Unit Testing and Mocking (chưa có bài).</p>
+
+<h2>Tham khảo</h2>
+
+<ul>
+  <li><a href="https://docs.flutter.dev/data-and-backend/networking" target="_blank" rel="noopener">Networking</a>, docs.flutter.dev (Flutter 3.50): <code>package:http</code>, quyền <code>INTERNET</code> trên Android, entitlement trên macOS.</li>
+  <li><a href="https://docs.flutter.dev/cookbook/networking" target="_blank" rel="noopener">Networking cookbook</a>, docs.flutter.dev: fetch, send, update, delete data, authenticated requests, WebSockets, parse JSON in the background.</li>
+  <li><a href="https://docs.flutter.dev/data-and-backend/serialization/json" target="_blank" rel="noopener">JSON and serialization</a>, docs.flutter.dev.</li>
+  <li><a href="https://docs.flutter.dev/app-architecture/guide" target="_blank" rel="noopener">Guide to app architecture</a>, docs.flutter.dev: tầng service, repository, ViewModel.</li>
+  <li>flutter/samples <a href="https://github.com/flutter/samples/tree/main/compass_app" target="_blank" rel="noopener">compass_app</a>: <code>app/lib/config/dependencies.dart</code> (<code>providersRemote</code>, <code>providersLocal</code>), <code>app/lib/data/services/api/api_client.dart</code>, <code>app/lib/data/repositories/user/user_repository_remote.dart</code>, <code>server/</code>.</li>
+  <li>flutter/samples <a href="https://github.com/flutter/samples/tree/main/desktop_photo_search" target="_blank" rel="noopener">desktop_photo_search</a>: <code>material/lib/src/unsplash/unsplash.dart</code>.</li>
+  <li>Trang pub.dev (truy cập 2026-11-29): <a href="https://pub.dev/packages/http" target="_blank" rel="noopener">http</a> 1.6.0 (dart.dev), <a href="https://pub.dev/packages/dio" target="_blank" rel="noopener">dio</a> 5.11.1 (flutter.cn), <a href="https://pub.dev/packages/web_socket_channel" target="_blank" rel="noopener">web_socket_channel</a> 3.0.3 (tools.dart.dev), <a href="https://pub.dev/packages/json_serializable" target="_blank" rel="noopener">json_serializable</a> 6.15.2, <a href="https://pub.dev/packages/freezed" target="_blank" rel="noopener">freezed</a> 4.0.3, <a href="https://pub.dev/packages/build_runner" target="_blank" rel="noopener">build_runner</a> 2.17.1, <a href="https://pub.dev/packages/retrofit" target="_blank" rel="noopener">retrofit</a> 4.10.0, <a href="https://pub.dev/packages/connectivity_plus" target="_blank" rel="noopener">connectivity_plus</a> 7.3.2.</li>
+</ul>
+    `
+  },
+  'flutter-http-rest-dio': {
+    title: 'REST APIs with http and Dio',
+    summary: 'Gọi REST API trong Flutter là chuyển một lời gọi Dart thành HTTP request đi qua ba tầng (lời gọi API của app, pipeline của client, adapter gửi lên mạng) rồi chuyển response ngược lại thành giá trị hoặc lỗi có kiểu. Package http cho hợp đồng tối giản Client.send làm nền; Dio thêm cấu hình chung, chuỗi interceptor, CancelToken và tiến độ upload/download cho app production. Bài đi từ dart:io HttpClient của compass_app sang http rồi Dio, kèm phân loại lỗi về Result, test bằng MockClient và cấu hình platform.',
+    status: 'published',
+    difficulty: 'intermediate',
+    estimatedReadingTime: '32 phút',
+    depth: 'deep-dive',
+    tags: ['flutter', 'session-05', 'networking', 'rest', 'http', 'dio', 'interceptor', 'cancel-token', 'mock-client', 'error-handling'],
+    domain: 'Flutter Development',
+    module: 'Session 05: Networking & APIs',
+    prerequisites: ['flutter.async.futures_async_await', 'flutter.dart.classes_mixins_sealed', 'flutter.state.changenotifier_valuenotifier'],
+    related: ['flutter.session05.overview', 'flutter.networking.json_serialization_codegen', 'flutter.networking.authentication_tokens', 'flutter.networking.websockets_graphql', 'flutter.async.isolates', 'flutter.dart.control_flow_patterns'],
+    learningOutcomes: [
+      'Giải thích được một request đi qua ba tầng (lời gọi API của app, pipeline của client, adapter gửi lên mạng) trong dart:io HttpClient, package http và Dio, và vì sao app nên giữ một client sống lâu thay vì tạo mới mỗi request.',
+      'Triển khai được ApiClient bằng package http trả về Result - gửi GET, POST, PUT, DELETE với body JSON, đặt timeout huỷ thật bằng AbortableRequest, phân loại lỗi mạng, lỗi status và lỗi parse, và test bằng MockClient.',
+      'Giải thích được cách Dio dựng chuỗi interceptor (onRequest, onResponse, onError chạy theo thứ tự thêm vào) và tác dụng của handler.next, handler.resolve, handler.reject; triển khai được interceptor gắn header, log và retry có giới hạn.',
+      'Áp dụng được CancelToken, FormData và callback tiến độ của Dio cho tìm kiếm huỷ request cũ, upload và download file.',
+      'Nhận diện được các lỗi cấu hình và sử dụng thường gặp - thiếu quyền INTERNET ở bản release, body Map bị gửi dạng form, giải mã sai charset, retry request không idempotent, interceptor không gọi handler.'
+    ],
+    knowledgeGap: 'Thiếu kiến thức này, lập trình viên gọi http.get rải rác trong widget, không phân biệt được mất mạng với server trả 500 hay JSON sai dạng, nên màn hình chỉ có một thông báo "Có lỗi xảy ra" cho mọi trường hợp. App chạy tốt khi debug nhưng bản release trên Android không gọi được mạng vì thiếu quyền INTERNET; ô tìm kiếm hiện kết quả của từ khoá cũ vì request trước về sau; interceptor retry gửi lại một POST hai lần; request treo mãi vì một interceptor quên gọi handler. Khi chuyển từ Retrofit và OkHttp, họ mang theo giả định "response đi ngược chuỗi interceptor" vốn không đúng với Dio.',
+    updatedAt: '2026-11-29',
+    readTime: '32 phút',
+    content: `
+<h2>Vấn đề cần giải quyết</h2>
+
+<p>Gần như mọi app đọc và ghi dữ liệu qua REST API. Viết một lời gọi HTTP chạy được thì dễ; viết <strong>tầng mạng</strong> cho cả app thì khó. Đoạn code dưới đây chạy đúng lần đầu, nhưng chứa gần đủ vấn đề của bài:</p>
+
+<pre data-lang="dart"><code>// Gọi API thẳng trong State: chạy được, nhưng không dùng được ở production.
+Future&lt;void&gt; _loadProfile() async {
+  final response = await http.get(Uri.parse('https://api.example.com/user')); // mỗi lần gọi một client mới
+  final user = User.fromJson(jsonDecode(response.body));                      // 404 hay 500 vẫn parse như 200
+  setState(() =&gt; _user = user);                                               // mất mạng: exception bay lên UI
+}</code></pre>
+
+<ul>
+  <li><strong>Không có ranh giới lỗi</strong>: mất mạng, 500, HTML thay vì JSON đều thành exception không phân loại; UI không biết hiện "Kiểm tra kết nối" hay "Thử lại sau".</li>
+  <li><strong>Không có cấu hình chung</strong>: base URL, <code>Authorization</code>, timeout, log lặp ở mỗi lời gọi.</li>
+  <li><strong>Không kiểm soát vòng đời</strong>: không timeout, không huỷ được khi rời màn hình hoặc gõ tiếp từ khoá.</li>
+  <li><strong>Không test được</strong> nếu không dựng server thật.</li>
+</ul>
+
+<p>Cần một <strong>lớp client</strong> sống lâu, nhận lời gọi kiểu Dart (<code>getUser()</code>), áp cấu hình chung, rồi trả giá trị hoặc lỗi <strong>đã phân loại</strong>, để repository và ViewModel ở <a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a> chỉ làm việc với <code>Result</code>. Bài dựng lớp đó bằng <code>http</code>, rồi nâng lên Dio cho production.</p>
+
+<h2>Sau khi học xong</h2>
+
+<ul>
+  <li>Giải thích được một request đi qua ba tầng (lời gọi API của app, pipeline của client, adapter gửi lên mạng) trong dart:io HttpClient, package http và Dio, và vì sao app nên giữ một client sống lâu thay vì tạo mới mỗi request.</li>
+  <li>Triển khai được ApiClient bằng package http trả về Result - gửi GET, POST, PUT, DELETE với body JSON, đặt timeout huỷ thật bằng AbortableRequest, phân loại lỗi mạng, lỗi status và lỗi parse, và test bằng MockClient.</li>
+  <li>Giải thích được cách Dio dựng chuỗi interceptor (onRequest, onResponse, onError chạy theo thứ tự thêm vào) và tác dụng của handler.next, handler.resolve, handler.reject; triển khai được interceptor gắn header, log và retry có giới hạn.</li>
+  <li>Áp dụng được CancelToken, FormData và callback tiến độ của Dio cho tìm kiếm huỷ request cũ, upload và download file.</li>
+  <li>Nhận diện được các lỗi cấu hình và sử dụng thường gặp - thiếu quyền INTERNET ở bản release, body Map bị gửi dạng form, giải mã sai charset, retry request không idempotent, interceptor không gọi handler.</li>
+</ul>
+
+<h2>REST APIs with http and Dio là gì?</h2>
+
+<p>Gọi REST API trong Flutter là <strong>chuyển một lời gọi Dart thành HTTP request rồi chuyển response ngược lại thành giá trị hoặc lỗi có kiểu</strong>; <code>http</code> cung cấp hợp đồng tối giản cho việc đó (<code>Client.send(BaseRequest)</code> trả về <code>StreamedResponse</code>), còn Dio bọc cùng việc đó trong một pipeline có cấu hình chung và chuỗi <strong>interceptor</strong> (bộ chặn: đoạn code chạy trước khi request đi và sau khi response hoặc lỗi về).</p>
+
+<p><strong>Mental model: đường ống ba tầng.</strong></p>
+
+<ol>
+  <li><strong>Lời gọi API của app</strong>: <code>ApiClient.getDestinations()</code> biết endpoint, model, và trả <code>Result</code>.</li>
+  <li><strong>Pipeline của client</strong>: áp thứ chung cho mọi request (base URL, header, timeout, log, retry); với <code>http</code> là các <code>Client</code> bọc nhau, với Dio là <code>BaseOptions</code> cộng chuỗi interceptor.</li>
+  <li><strong>Adapter gửi lên mạng</strong>: mở socket và nói HTTP; mặc định <code>dart:io HttpClient</code> (mobile, desktop) hoặc Fetch API (web), thay được bằng stack native (Cronet, <code>NSURLSession</code>).</li>
+</ol>
+
+<p>dart:io, <code>http</code> và Dio đều có đủ ba tầng; khác nhau ở chỗ tầng 2 dày hay mỏng, và bạn phải tự viết bao nhiêu ở tầng 1.</p>
+
+<div class="mermaid">
+flowchart LR
+    A["(1) Lời gọi API của app&lt;br/&gt;ApiClient.getUser()"] --&gt; B["(2) Pipeline của client&lt;br/&gt;http: Client bọc Client&lt;br/&gt;Dio: BaseOptions + interceptors"]
+    B --&gt; C["(3) Adapter&lt;br/&gt;dart:io HttpClient / Fetch / Cronet / NSURLSession"]
+    C --&gt; S[("REST API")]
+    S --&gt; C
+    C --&gt; B
+    B --&gt; A
+</div>
+
+<h2>Cách hoạt động</h2>
+
+<h3>1. dart:io HttpClient: tầng thấp nhất mà compass_app dùng</h3>
+
+<p><code>dart:io</code> có sẵn <code>HttpClient</code>, không cần package: mở request, ghi header và body, <code>close()</code> request để nhận <code>HttpClientResponse</code>, rồi tự đọc body như một <code>Stream&lt;List&lt;int&gt;&gt;</code> (<a href="../../session_01/async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>). <code>HttpClient</code> giữ một <strong>connection pool</strong> (nhóm kết nối TCP/TLS dùng lại cho cùng host); tạo client mới cho mỗi request nghĩa là bắt tay TCP và TLS lại từ đầu. <code>dart:io</code> không chạy trên web, nên tài liệu Flutter khuyên tránh gọi HTTP thẳng bằng nó.</p>
+
+<h4>Ví dụ: compass_app tải danh sách điểm đến bằng dart:io</h4>
+
+<p><strong>Bài toán:</strong> <code>compass_app</code> (app mẫu lên lịch trình du lịch của Flutter team) có server Dart riêng; <code>ApiClient</code> gọi <code>GET /destination</code> và trả <code>Result&lt;List&lt;Destination&gt;&gt;</code>, với tầng 2 gần như trống.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Tạo một <code>HttpClient</code> mới từ <code>_clientFactory</code>.</li>
+  <li>Mở request <code>GET host:port/destination</code>.</li>
+  <li>Gắn header <code>Authorization</code> nếu đã đăng nhập.</li>
+  <li><code>request.close()</code> gửi request và chờ response.</li>
+  <li>Status 200: đọc stream byte, giải mã UTF-8, <code>jsonDecode</code>, map sang <code>Destination</code>.</li>
+  <li>Status khác 200: trả <code>Result.error</code>. Mọi <code>Exception</code> (mất mạng, JSON hỏng) cũng thành <code>Result.error</code>.</li>
+  <li><code>finally</code> đóng client.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant Repo as DestinationRepository
+    participant Api as ApiClient
+    participant IO as dart:io HttpClient
+    participant S as compass server
+    Repo-&gt;&gt;Api: getDestinations()
+    Api-&gt;&gt;IO: (1) _clientFactory()
+    Api-&gt;&gt;IO: (2) get(host, port, '/destination')
+    Api-&gt;&gt;IO: (3) headers.add(authorization)
+    IO-&gt;&gt;S: (4) request.close() gửi GET
+    S--&gt;&gt;IO: 200 + JSON
+    IO--&gt;&gt;Api: (5) transform(utf8.decoder).join() rồi jsonDecode
+    Api--&gt;&gt;Repo: Result.ok(destinations) hoặc (6) Result.error
+    Api-&gt;&gt;IO: (7) client.close()
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// compass_app/app/lib/data/services/api/api_client.dart (trích, thêm comment (n))
+Future&lt;Result&lt;List&lt;Destination&gt;&gt;&gt; getDestinations() async {
+  final client = _clientFactory();                                     // (1)
+  try {
+    final request = await client.get(_host, _port, '/destination');    // (2)
+    await _authHeader(request.headers);                                // (3)
+    final response = await request.close();                            // (4)
+    if (response.statusCode == 200) {
+      final stringData = await response.transform(utf8.decoder).join(); // (5)
+      final json = jsonDecode(stringData) as List&lt;dynamic&gt;;
+      return Result.ok(
+        json.map((element) =&gt; Destination.fromJson(element)).toList(),
+      );
+    } else {
+      return const Result.error(HttpException("Invalid response"));    // (6)
+    }
+  } on Exception catch (error) {
+    return Result.error(error);                                        // (6)
+  } finally {
+    client.close();                                                    // (7)
+  }
+}</code></pre>
+
+<p>Nguồn: <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/data/services/api/api_client.dart" target="_blank" rel="noopener">flutter/samples <code>compass_app/app/lib/data/services/api/api_client.dart</code></a>; chỉ thêm comment đánh số.</p>
+
+<p><strong>Kết quả:</strong> chạy đúng với server của sample và test được nhờ nhận <code>HttpClient Function()</code> qua constructor (<code>testing/mocks.dart</code> mock bốn class <code>dart:io</code> bằng <code>mocktail</code>). Nhưng mỗi method lặp cùng 15 dòng, mỗi request tạo và đóng một <code>HttpClient</code> nên không dùng lại kết nối, không có timeout, status lỗi nào cũng là <code>"Invalid response"</code>, và không build được cho web.</p>
+
+<h3>2. Package http: Client, Response và vòng đời client</h3>
+
+<p><a href="https://pub.dev/packages/http" target="_blank" rel="noopener"><code>package:http</code></a> (publisher <code>dart.dev</code>, bản 1.6.0) là lựa chọn tài liệu Flutter giới thiệu đầu tiên, chạy trên mọi platform kể cả web. Thiết kế xoay quanh một interface:</p>
+
+<ul>
+  <li><code>Client</code> khai báo <code>get</code>, <code>post</code>, <code>put</code>, <code>patch</code>, <code>delete</code>, <code>head</code>, <code>read</code>, <code>readBytes</code>, và hai method nền <code>send(BaseRequest)</code>, <code>close()</code>.</li>
+  <li><code>BaseClient</code> cài mọi method tiện ích bằng cách dựng một <code>Request</code> rồi gọi <code>send</code>; client mới chỉ cần viết <code>send</code>, điểm mở rộng duy nhất của <code>http</code>.</li>
+  <li><code>Client()</code> là factory: mobile và desktop trả <code>IOClient</code> (bọc <code>dart:io HttpClient</code>), web trả <code>BrowserClient</code> (Fetch API từ 1.3.0), nên <code>ApiClient</code> không import <code>dart:io</code> và build được cho web.</li>
+  <li><code>Response</code> có <code>statusCode</code>, <code>headers</code> (tên viết thường), <code>bodyBytes</code> (byte thô) và <code>body</code> (chuỗi giải mã theo <code>charset</code> trong <code>content-type</code>).</li>
+</ul>
+
+<p><strong>Vòng đời client.</strong> Hàm top-level <code>http.get(...)</code> tạo một <code>Client()</code> mới và đóng trong <code>finally</code> ở mỗi lần gọi (<code>_withClient</code> trong <code>lib/http.dart</code>), nên không dùng lại kết nối. Nên giữ một <code>Client</code> cho nhiều request tới cùng server và <code>close()</code> khi object sở hữu nó bị huỷ (ví dụ <code>Provider(dispose: ...)</code>); gọi client đã đóng ném <code>ClientException: HTTP request failed. Client is already closed.</code></p>
+
+<p>Status thành công hay gặp: <code>get</code> 200, <code>post</code> 201 (tạo mới), <code>delete</code> 204. <strong>Idempotent</strong> (gọi nhiều lần cho cùng kết quả như một lần) quyết định retry ở phần 7: theo RFC 9110, <code>GET</code>, <code>HEAD</code>, <code>PUT</code>, <code>DELETE</code> là idempotent; <code>POST</code>, <code>PATCH</code> thì không.</p>
+
+<h4>Ví dụ: chuyển ApiClient của compass_app sang package http</h4>
+
+<p><strong>Bài toán:</strong> giữ chữ ký <code>Future&lt;Result&lt;...&gt;&gt;</code> để repository không đổi, nhưng dùng một <code>http.Client</code> sống lâu, bỏ <code>dart:io</code>, tách lỗi status khỏi lỗi mạng.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>ApiClient</code> nhận <code>baseUrl</code> và <code>http.Client</code> qua constructor (mặc định <code>http.Client()</code>).</li>
+  <li>Mỗi request ghép đường dẫn vào <code>baseUrl</code>, gắn header chung.</li>
+  <li>Status khác mong đợi thì trả <code>HttpStatusException</code>.</li>
+  <li>Giải mã <code>bodyBytes</code> bằng UTF-8, <code>jsonDecode</code>, map sang model.</li>
+  <li><code>close()</code> đóng client.</li>
+</ol>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// lib/data/services/api/api_client.dart (phiên bản dùng package:http)
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+
+import '../../../domain/models/destination/destination.dart';
+import '../../../utils/result.dart';
+import 'model/user/user_api_model.dart';
+
+typedef AuthHeaderProvider = String? Function();
+
+final class HttpStatusException implements Exception {
+  const HttpStatusException(this.statusCode);
+  final int statusCode;
+  @override
+  String toString() =&gt; 'HttpStatusException($statusCode)';
+}
+
+class ApiClient {
+  ApiClient({required Uri baseUrl, http.Client? client})          // (1)
+    : _baseUrl = baseUrl,
+      _client = client ?? http.Client();
+
+  final Uri _baseUrl;
+  final http.Client _client;
+  AuthHeaderProvider? authHeaderProvider;
+
+  Map&lt;String, String&gt; get _headers =&gt; {                           // (2)
+    'accept': 'application/json',
+    if (authHeaderProvider?.call() case final auth?) 'authorization': auth,
+  };
+
+  Future&lt;Result&lt;List&lt;Destination&gt;&gt;&gt; getDestinations() async {
+    try {
+      final response = await _client.get(
+        _baseUrl.resolve('/destination'),                          // (2)
+        headers: _headers,
+      );
+      if (response.statusCode != 200) {
+        return Result.error(HttpStatusException(response.statusCode)); // (3)
+      }
+      final json = jsonDecode(utf8.decode(response.bodyBytes)) as List&lt;dynamic&gt;; // (4)
+      return Result.ok(
+        json.map((e) =&gt; Destination.fromJson(e as Map&lt;String, Object?&gt;)).toList(),
+      );
+    } on Exception catch (error) {
+      return Result.error(error);
+    }
+  }
+
+  Future&lt;Result&lt;UserApiModel&gt;&gt; getUser() async {
+    try {
+      final response = await _client.get(_baseUrl.resolve('/user'), headers: _headers);
+      if (response.statusCode != 200) {
+        return Result.error(HttpStatusException(response.statusCode));
+      }
+      final json = jsonDecode(utf8.decode(response.bodyBytes)) as Map&lt;String, Object?&gt;;
+      return Result.ok(UserApiModel.fromJson(json));
+    } on Exception catch (error) {
+      return Result.error(error);
+    }
+  }
+
+  void close() =&gt; _client.close();                                 // (5)
+}</code></pre>
+
+<p>Chuyển thể từ <code>compass_app/app/lib/data/services/api/api_client.dart</code>; phần thêm: dùng <code>package:http</code>, <code>baseUrl</code> kiểu <code>Uri</code>, <code>HttpStatusException</code>, <code>close()</code>. Model <code>Destination</code>, <code>UserApiModel</code> giữ nguyên (freezed + json_serializable, học ở <a href="json_serialization_codegen.md" target="_blank" rel="noopener">5.1.2 JSON Serialization and Codegen</a>).</p>
+
+<p><strong>Kết quả:</strong> <code>DestinationRepositoryRemote</code> không sửa dòng nào; kết nối được dùng lại vì <code>IOClient</code> giữ một <code>HttpClient</code> duy nhất; build được cho web (nếu server cho phép CORS, phần 10). Code lặp và timeout để phần 4.</p>
+
+<h3>3. Gửi body JSON: header, encoding và bẫy body Map</h3>
+
+<p>Với <code>post</code>, <code>put</code>, <code>patch</code>, <code>delete</code>, tham số <code>body</code> nhận ba kiểu, và <code>BaseClient._sendUnstreamed</code> xử lý mỗi kiểu khác nhau:</p>
+
+<ul>
+  <li><code>String</code>: gán vào <code>request.body</code>, mã hoá theo <code>encoding</code> (mặc định UTF-8). Đây là cách gửi JSON: <code>body: jsonEncode(data)</code> kèm header <code>content-type: application/json</code>.</li>
+  <li><code>List&lt;int&gt;</code>: gửi nguyên byte.</li>
+  <li><code>Map</code>: gán vào <code>request.bodyFields</code>, tức <strong>form-urlencoded</strong> (<code>email=a%40b.com&amp;password=...</code>) và tự đặt <code>content-type: application/x-www-form-urlencoded</code>. Nếu header đã đặt <code>content-type</code> khác (vd <code>application/json</code>), setter <code>bodyFields</code> ném <code>StateError: Cannot set the body fields of a Request with content-type "application/json"</code> ngay ở client. Map phải là <code>Map&lt;String, String&gt;</code>; giá trị số gây lỗi cast lúc chạy.</li>
+</ul>
+
+<p>Chiều về, <code>Response.body</code> giải mã theo <code>charset</code> trong <code>content-type</code>. Từ 1.4.0, <code>application/json</code> không có charset được giải mã UTF-8; kiểu khác không có charset vẫn rơi về <strong>latin1</strong>, nên <code>text/plain</code> tiếng Việt không kèm charset ra chữ vỡ. Giải mã <code>bodyBytes</code> bằng <code>utf8.decode</code> (hoặc <code>json.fuse(utf8).decode(bodyBytes)</code> như client Unsplash trong sample <code>desktop_photo_search</code>) bỏ hẳn sự phụ thuộc vào header đó.</p>
+
+<h4>Ví dụ: đăng nhập gửi email và mật khẩu dạng JSON</h4>
+
+<p><strong>Bài toán:</strong> form đăng nhập của sample <code>form_app</code> gửi <code>POST /signin</code> với body JSON. Bản đúng và bản sai chỉ khác kiểu của <code>body</code>.</p>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// form_app/lib/src/sign_in_http.dart (trích)
+var result = await widget.httpClient!.post(
+  Uri.parse('https://example.com/signin'),
+  body: json.encode(formData.toJson()),               // String → gửi đúng JSON
+  headers: {'content-type': 'application/json'},
+);
+
+_showDialog(switch (result.statusCode) {
+  200 =&gt; 'Successfully signed in.',
+  401 =&gt; 'Unable to sign in.',
+  _ =&gt; 'Something went wrong. Please try again.',
+});</code></pre>
+
+<pre data-lang="dart"><code>// Sai: truyền Map, http gửi form-urlencoded; server chờ JSON trả 400 hoặc 415.
+await client.post(
+  Uri.parse('https://example.com/signin'),
+  body: {'email': email, 'password': password},
+);
+// Thêm headers: {'content-type': 'application/json'} cũng không "sửa" được:
+// http ném StateError trước khi gửi vì content-type không phải form.</code></pre>
+
+<p>Nguồn: <a href="https://github.com/flutter/samples/blob/main/form_app/lib/src/sign_in_http.dart" target="_blank" rel="noopener">flutter/samples <code>form_app/lib/src/sign_in_http.dart</code></a>; đoạn "Sai" là phần thêm để đối chiếu.</p>
+
+<p><strong>Kết quả:</strong> bản đúng gửi <code>{"email":"...","password":"..."}</code>, bản sai gửi <code>email=...&amp;password=...</code>. Sample còn cho thấy <code>http</code> <strong>không ném exception khi status là 401</strong>: status lỗi chỉ là giá trị trong <code>Response</code>, code phải tự xét. Chỉ <code>read()</code> và <code>readBytes()</code> ném <code>ClientException</code> khi status từ 400 trở lên.</p>
+
+<h3>4. Lỗi và timeout: phân loại rồi map sang Result</h3>
+
+<p>Một request có thể hỏng ở ba chỗ khác nhau, và UI cần phản ứng khác nhau với từng chỗ:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Loại lỗi</th>
+      <th style="padding:8px 12px;text-align:left;">Ví dụ</th>
+      <th style="padding:8px 12px;text-align:left;"><code>http</code> báo thế nào</th>
+      <th style="padding:8px 12px;text-align:left;">UI nên làm gì</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><strong>Transport</strong> (không có response)</td>
+      <td style="padding:8px 12px;">Mất mạng, DNS lỗi, TLS lỗi, server không chạy</td>
+      <td style="padding:8px 12px;">Ném <code>ClientException</code>; trên <code>IOClient</code>, lỗi socket là một class vừa là <code>ClientException</code> vừa là <code>SocketException</code></td>
+      <td style="padding:8px 12px;">"Kiểm tra kết nối", cho thử lại</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><strong>Status</strong> (có response, nhưng không thành công)</td>
+      <td style="padding:8px 12px;">400, 401, 404, 409, 500, 503</td>
+      <td style="padding:8px 12px;">Không ném gì; <code>statusCode</code> mang giá trị đó</td>
+      <td style="padding:8px 12px;">Tuỳ status: 401 đăng nhập lại (5.1.3), 404 "không tìm thấy", 5xx "thử lại sau"</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><strong>Parse</strong> (response 2xx nhưng sai dạng)</td>
+      <td style="padding:8px 12px;">Server trả HTML của proxy, thiếu field</td>
+      <td style="padding:8px 12px;"><code>FormatException</code> từ <code>jsonDecode</code>, hoặc lỗi từ <code>fromJson</code></td>
+      <td style="padding:8px 12px;">Báo lỗi và gửi log; thử lại thường vô ích</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Bắt <code>on ClientException</code> thay vì <code>on SocketException</code>: <code>ClientException</code> có trên mọi platform, còn <code>SocketException</code> chỉ có trong <code>dart:io</code> (trên web không tồn tại).</p>
+
+<p><strong>Timeout.</strong> <code>http</code> không có tham số timeout. <code>.timeout(...)</code> trên <code>Future</code> (<a href="../../session_01/async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a>) chỉ <strong>ngừng chờ</strong>: request vẫn chạy và chiếm kết nối. Từ 1.5.0 có <code>AbortableRequest</code> với <code>abortTrigger</code> là một <code>Future</code>; khi nó hoàn thành, <code>IOClient</code>, <code>BrowserClient</code> và <code>RetryClient</code> <strong>huỷ thật</strong> request, <code>send</code> (hoặc stream body nếu đang đọc dở) ném <code>RequestAbortedException</code> (lớp con của <code>ClientException</code>). Huỷ phải đi qua <code>client.send(request)</code>; <code>get</code>, <code>post</code> chưa nhận <code>abortTrigger</code>. <code>MockClient</code> không hỗ trợ huỷ.</p>
+
+<p>Phân loại xong, gom vào một kiểu lỗi sealed (<a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>) để <code>switch</code> ở ViewModel được kiểm tra đủ trường hợp.</p>
+
+<h4>Ví dụ: một hàm _send cho mọi request của ApiClient</h4>
+
+<p><strong>Bài toán:</strong> bỏ try/catch lặp; mọi request có timeout huỷ thật; mọi lỗi về một trong bốn kiểu: mạng, timeout, status, dữ liệu sai.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Hẹn giờ: hết <code>_timeout</code> thì hoàn thành <code>abortTrigger</code>.</li>
+  <li>Dựng <code>AbortableRequest</code>, gắn header chung; có body thì <code>jsonEncode</code> và đặt <code>content-type</code>.</li>
+  <li><code>client.send</code> rồi <code>Response.fromStream</code> đọc hết body.</li>
+  <li>Status không nằm trong tập mong đợi → <code>HttpStatusException</code>.</li>
+  <li>Giải mã UTF-8 và JSON, gọi hàm <code>decode</code> của từng endpoint; hỏng ở đây → <code>InvalidResponseException</code>.</li>
+  <li><code>RequestAbortedException</code> → <code>ApiTimeoutException</code>; <code>ClientException</code> khác → <code>NetworkException</code>.</li>
+  <li><code>finally</code> huỷ timer.</li>
+</ol>
+
+<div class="mermaid">
+flowchart TD
+    A["(1) Timer(_timeout) hoàn thành abortTrigger"] --&gt; B["(2) AbortableRequest + header + jsonEncode(body)"]
+    B --&gt; C{"(3) client.send + Response.fromStream"}
+    C --&gt;|"RequestAbortedException"| T["(6) ApiTimeoutException"]
+    C --&gt;|"ClientException khác"| N["(6) NetworkException"]
+    C --&gt;|có response| D{"(4) status thuộc expected?"}
+    D --&gt;|không| H["HttpStatusException(status)"]
+    D --&gt;|có| E{"(5) utf8 + jsonDecode + decode()"}
+    E --&gt;|lỗi| I["InvalidResponseException"]
+    E --&gt;|ok| OK["Result.ok(model)"]
+    T &amp; N &amp; H &amp; I --&gt; ERR["Result.error(ApiException)"]
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// lib/data/services/api/api_exception.dart
+sealed class ApiException implements Exception {
+  const ApiException();
+}
+
+final class NetworkException extends ApiException {
+  const NetworkException(this.cause);
+  final Object cause;
+}
+
+final class ApiTimeoutException extends ApiException {
+  const ApiTimeoutException();
+}
+
+final class HttpStatusException extends ApiException {
+  const HttpStatusException(this.statusCode);
+  final int statusCode;
+}
+
+final class InvalidResponseException extends ApiException {
+  const InvalidResponseException(this.cause);
+  final Object cause;
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/data/services/api/api_client.dart (phần _send, thay cho try/catch ở từng method)
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:http/http.dart' as http;
+
+class ApiClient {
+  // ... constructor, _baseUrl, _client, _headers như phần 2
+  static const _timeout = Duration(seconds: 10);
+
+  Future&lt;Result&lt;T&gt;&gt; _send&lt;T&gt;(
+    String method,
+    String path, {
+    Object? jsonBody,
+    Set&lt;int&gt; expected = const {200},
+    required T Function(Object? json) decode,
+  }) async {
+    final abort = Completer&lt;void&gt;();
+    final timer = Timer(_timeout, abort.complete);                         // (1)
+    final request = http.AbortableRequest(
+      method,
+      _baseUrl.resolve(path),
+      abortTrigger: abort.future,
+    )..headers.addAll(_headers);                                           // (2)
+    if (jsonBody != null) {
+      request.headers['content-type'] = 'application/json';
+      request.body = jsonEncode(jsonBody);
+    }
+    try {
+      final response = await http.Response.fromStream(
+        await _client.send(request),                                       // (3)
+      );
+      if (!expected.contains(response.statusCode)) {
+        return Result.error(HttpStatusException(response.statusCode));     // (4)
+      }
+      try {
+        final json = response.bodyBytes.isEmpty
+            ? null
+            : jsonDecode(utf8.decode(response.bodyBytes));
+        return Result.ok(decode(json));                                    // (5)
+      } catch (error) {
+        // Ranh giới parse: cả FormatException lẫn lỗi cast trong fromJson.
+        return Result.error(InvalidResponseException(error));              // (5)
+      }
+    } on http.RequestAbortedException {
+      return const Result.error(ApiTimeoutException());                    // (6)
+    } on http.ClientException catch (error) {
+      return Result.error(NetworkException(error));                        // (6)
+    } finally {
+      timer.cancel();                                                      // (7)
+    }
+  }
+
+  Future&lt;Result&lt;List&lt;Destination&gt;&gt;&gt; getDestinations() =&gt; _send(
+    'GET',
+    '/destination',
+    decode: (json) =&gt; [
+      for (final e in json as List&lt;dynamic&gt;) Destination.fromJson(e as Map&lt;String, Object?&gt;),
+    ],
+  );
+
+  Future&lt;Result&lt;UserApiModel&gt;&gt; getUser() =&gt; _send(
+    'GET',
+    '/user',
+    decode: (json) =&gt; UserApiModel.fromJson(json as Map&lt;String, Object?&gt;),
+  );
+
+  Future&lt;Result&lt;void&gt;&gt; deleteBooking(int id) =&gt;
+      _send('DELETE', '/booking/$id', expected: const {204}, decode: (_) {});
+}</code></pre>
+
+<p>Chuyển thể từ <code>compass_app/app/lib/data/services/api/api_client.dart</code> (các endpoint <code>/destination</code>, <code>/user</code>, <code>DELETE /booking/:id</code> trả 204); phần thêm: <code>_send</code>, <code>ApiException</code>, timeout bằng <code>AbortableRequest</code>. Cách bọc lỗi vào <code>Result</code> theo <a href="https://docs.flutter.dev/app-architecture/design-patterns/result" target="_blank" rel="noopener">hướng dẫn kiến trúc của Flutter</a>.</p>
+
+<p><code>HttpStatusException</code> của phần 2 giờ là một nhánh của <code>ApiException</code>. <code>catch (error)</code> trần ở bước 5 là chủ ý: model json_serializable ép kiểu bằng <code>as</code>, JSON thiếu field ném <code>TypeError</code> (một <code>Error</code>, không phải <code>Exception</code>) mà <code>on Exception</code> như compass_app để lọt; khoanh nó trong đúng đoạn parse.</p>
+
+<p><strong>Kết quả:</strong> ViewModel nhận <code>HttpStatusException(404)</code> và <code>NetworkException</code> như hai nhánh riêng của một <code>switch</code> đủ bốn nhánh. Tắt server: nhận <code>NetworkException</code> gần như ngay. Server ngủ 30 giây: sau 10 giây nhận <code>ApiTimeoutException</code> và kết nối bị đóng thật.</p>
+
+<h3>5. Test bằng MockClient</h3>
+
+<p>Vì <code>ApiClient</code> nhận <code>http.Client</code> qua constructor, test chỉ cần truyền client giả. <code>package:http/testing.dart</code> có <code>MockClient</code>: một <code>BaseClient</code> mà <code>send</code> gọi handler của bạn với <code>Request</code> đã đọc hết body và trả <code>Response</code> bạn tạo, không socket, không server. Handler có thể <code>throw http.ClientException(...)</code> để giả mất mạng; <code>MockClient.streaming</code> cho response dạng stream; <code>MockClient.pngResponse()</code> (1.2.0+) trả ảnh PNG 1×1 cho test widget ảnh mạng.</p>
+
+<h4>Ví dụ: test ApiClient với ba tình huống server</h4>
+
+<p><strong>Bài toán:</strong> kiểm chứng <code>_send</code> phân loại đúng 200 hợp lệ, 500 và mất kết nối, dựng mock như <code>form_app/lib/src/http/mock_client.dart</code> (trả 200 hoặc 401 tuỳ email, mật khẩu trong body).</p>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// test/data/services/api/api_client_test.dart
+import 'dart:convert';
+
+import 'package:compass_app/data/services/api/api_client.dart';
+import 'package:compass_app/data/services/api/api_exception.dart';
+import 'package:compass_app/domain/models/destination/destination.dart';
+import 'package:compass_app/utils/result.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+
+void main() {
+  final baseUrl = Uri.parse('http://localhost:8080');
+  const alaska = {
+    'ref': 'alaska', 'name': 'Alaska', 'country': 'United States',
+    'continent': 'North America', 'knownFor': 'Wildlife and glaciers',
+    'tags': ['Mountain', 'Wildlife watching'],
+    'imageUrl': 'https://example.com/alaska.jpg',
+  };
+
+  test('200 với JSON hợp lệ thì trả Ok và gửi đúng header', () async {
+    final client = MockClient((request) async {
+      expect(request.method, 'GET');
+      expect(request.url.path, '/destination');
+      expect(request.headers['authorization'], 'Bearer test-token');
+      return http.Response(jsonEncode([alaska]), 200,
+          headers: {'content-type': 'application/json'});
+    });
+    final api = ApiClient(baseUrl: baseUrl, client: client)
+      ..authHeaderProvider = () =&gt; 'Bearer test-token';
+
+    final result = await api.getDestinations();
+
+    expect(result, isA&lt;Ok&lt;List&lt;Destination&gt;&gt;&gt;());
+    expect((result as Ok&lt;List&lt;Destination&gt;&gt;).value.single.name, 'Alaska');
+  });
+
+  test('500 thì trả HttpStatusException', () async {
+    final api = ApiClient(
+      baseUrl: baseUrl,
+      client: MockClient((_) async =&gt; http.Response('oops', 500)),
+    );
+    final result = await api.getDestinations();
+    expect(
+      (result as Error&lt;List&lt;Destination&gt;&gt;).error,
+      isA&lt;HttpStatusException&gt;().having((e) =&gt; e.statusCode, 'statusCode', 500),
+    );
+  });
+
+  test('mất kết nối thì trả NetworkException', () async {
+    final api = ApiClient(
+      baseUrl: baseUrl,
+      client: MockClient((_) async =&gt; throw http.ClientException('Connection refused')),
+    );
+    final result = await api.getDestinations();
+    expect((result as Error&lt;List&lt;Destination&gt;&gt;).error, isA&lt;NetworkException&gt;());
+  });
+}</code></pre>
+
+<p>Chuyển thể từ cách dùng <code>MockClient</code> trong <code>form_app/lib/src/http/mock_client.dart</code>; dữ liệu <code>alaska</code> lấy từ ví dụ trong model <code>Destination</code> của compass_app.</p>
+
+<p><strong>Kết quả:</strong> ba test chạy trong vài mili giây, không cần mạng. So với mock bốn class <code>dart:io</code> bằng <code>mocktail</code> như compass_app, <code>MockClient</code> gọn hơn hẳn: lý do chọn <code>http</code> ngay cả khi không cần web. Tổ chức test đầy đủ thuộc 11.1.1 Unit Testing and Mocking (chưa có bài).</p>
+
+<h3>6. Dio: cùng ba tầng, tầng giữa dày hơn</h3>
+
+<p><a href="https://pub.dev/packages/dio" target="_blank" rel="noopener">Dio</a> (publisher <code>flutter.cn</code>, bản 5.11.1) giữ mô hình ba tầng nhưng đưa vào tầng 2 những thứ <code>http</code> bắt bạn tự viết:</p>
+
+<ul>
+  <li><strong><code>BaseOptions</code></strong>: cấu hình chung của một instance <code>Dio</code> (<code>baseUrl</code>, <code>headers</code>, <code>queryParameters</code>, <code>responseType</code>, <code>validateStatus</code>, timeout); mỗi request ghi đè bằng <code>Options</code>. Hai lớp gộp thành <code>RequestOptions</code>, object đi suốt pipeline, có <code>extra</code> (một <code>Map</code> để interceptor gửi dữ liệu cho nhau).</li>
+  <li><strong>Ba timeout</strong> kiểu <code>Duration</code> (từ 5.0.0; <code>null</code> hoặc <code>Duration.zero</code> là không giới hạn), huỷ thật request: <code>connectTimeout</code> (mở kết nối), <code>sendTimeout</code> (gửi body), <code>receiveTimeout</code> (khoảng giữa hai lần nhận dữ liệu, <strong>không</strong> phải tổng thời gian tải).</li>
+  <li><strong><code>validateStatus</code></strong>: mặc định chỉ 200–299 thành công; khác <code>http</code>, status ngoài khoảng đó <strong>ném</strong> <code>DioException</code> với <code>type == badResponse</code>, kèm <code>response</code>.</li>
+  <li><strong><code>Response&lt;T&gt;.data</code> đã giải mã</strong>: <code>responseType: json</code> (mặc định) thì Dio tự <code>jsonDecode</code>. <code>Dio</code> mặc định dùng <code>FusedTransformer(contentLengthIsolateThreshold: 50 * 1024)</code> (từ 5.5.0): <code>content-length</code> trên 50 KB thì giải mã trên isolate khác (<a href="../../session_01/async/isolates.md" target="_blank" rel="noopener">1.3.3 Isolates</a>).</li>
+  <li><strong><code>DioExceptionType</code></strong>: <code>connectionTimeout</code>, <code>sendTimeout</code>, <code>receiveTimeout</code>, <code>badCertificate</code>, <code>badResponse</code>, <code>cancel</code>, <code>connectionError</code>, <code>unknown</code>, <code>transformTimeout</code> (5.10.0).</li>
+  <li><strong>Adapter</strong>: <code>IOHttpClientAdapter</code> (mobile, desktop; bọc <code>dart:io HttpClient</code>), web ở package <code>dio_web_adapter</code> (tách từ 5.5.0), <code>native_dio_adapter</code> cho Cronet (Android) và <code>NSURLSession</code> (iOS, macOS).</li>
+</ul>
+
+<p><code>DioException</code> chỉ nên sống trong <code>ApiClient</code>; repository và ViewModel chỉ thấy <code>ApiException</code> qua <code>Result</code>, nên đổi <code>http</code> sang Dio không lan ra ngoài.</p>
+
+<h4>Ví dụ: map DioException sang ApiException</h4>
+
+<p><strong>Bài toán:</strong> giữ hợp đồng <code>Result</code> với <code>ApiException</code> khi đổi tầng dưới sang Dio.</p>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// lib/data/services/api/dio_errors.dart
+import 'package:dio/dio.dart';
+
+import 'api_exception.dart';
+
+ApiException toApiException(DioException e) =&gt; switch (e.type) {
+  DioExceptionType.connectionTimeout ||
+  DioExceptionType.sendTimeout ||
+  DioExceptionType.receiveTimeout =&gt; const ApiTimeoutException(),
+  DioExceptionType.badResponse =&gt; HttpStatusException(e.response?.statusCode ?? -1),
+  DioExceptionType.connectionError ||
+  DioExceptionType.badCertificate =&gt; NetworkException(e),
+  DioExceptionType.transformTimeout =&gt; InvalidResponseException(e),
+  DioExceptionType.cancel =&gt; RequestCancelledException(e),
+  DioExceptionType.unknown =&gt; e.error is FormatException
+      ? InvalidResponseException(e)
+      : NetworkException(e),
+};</code></pre>
+
+<p><code>RequestCancelledException</code> là kiểu thứ năm (<code>final class RequestCancelledException extends ApiException</code>, cùng dạng <code>NetworkException</code>), thêm vào <code>api_exception.dart</code> cho <code>CancelToken</code> ở phần 8. Vì <code>switch</code> trên enum không có nhánh <code>_</code>, lần nâng Dio nào thêm giá trị mới (như <code>transformTimeout</code>) sẽ báo lỗi biên dịch ngay tại đây.</p>
+
+<p><strong>Kết quả:</strong> ViewModel và test của nó không đổi; chỉ test <code>ApiClient</code> đổi.</p>
+
+<h3>7. Chuỗi interceptor của Dio</h3>
+
+<p>Interceptor là class kế thừa <code>Interceptor</code> và override tối đa ba callback:</p>
+
+<ul>
+  <li><code>onRequest(RequestOptions options, RequestInterceptorHandler handler)</code>: trước khi request đi.</li>
+  <li><code>onResponse(Response response, ResponseInterceptorHandler handler)</code>: khi có response thành công (qua <code>validateStatus</code>).</li>
+  <li><code>onError(DioException err, ErrorInterceptorHandler handler)</code>: khi có lỗi ở bất kỳ đâu phía trước.</li>
+</ul>
+
+<p>Mỗi callback <strong>phải gọi đúng một lần</strong> một method của <code>handler</code>: gọi lần hai ném <code>StateError</code>, không gọi thì request treo (từ 5.10.0, callback async <em>ném lỗi</em> trước khi gọi handler được chuyển thành lỗi, nhưng callback <em>quên</em> gọi vẫn treo).</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Gọi trong</th>
+      <th style="padding:8px 12px;text-align:left;"><code>next(...)</code></th>
+      <th style="padding:8px 12px;text-align:left;"><code>resolve(response)</code></th>
+      <th style="padding:8px 12px;text-align:left;"><code>reject(error)</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>onRequest</code></td>
+      <td style="padding:8px 12px;">Đi tiếp tới interceptor sau, cuối cùng là adapter</td>
+      <td style="padding:8px 12px;">Dừng: không gửi mạng, trả <code>response</code> cho caller (cache, dữ liệu giả). <code>resolve(r, true)</code> cho chạy tiếp các <code>onResponse</code></td>
+      <td style="padding:8px 12px;">Dừng: trả lỗi cho caller, <strong>bỏ qua</strong> mọi <code>onError</code>. <code>reject(e, true)</code> cho chạy các <code>onError</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>onResponse</code></td>
+      <td style="padding:8px 12px;">Đi tiếp tới <code>onResponse</code> sau</td>
+      <td style="padding:8px 12px;">Dừng, trả <code>response</code> ngay cho caller</td>
+      <td style="padding:8px 12px;">Biến thành công thành lỗi; <code>reject(e, true)</code> cho chạy các <code>onError</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>onError</code></td>
+      <td style="padding:8px 12px;">Chuyển lỗi tới <code>onError</code> sau; hết chuỗi thì caller nhận lỗi</td>
+      <td style="padding:8px 12px;">Cứu lỗi: trả <code>response</code> (vd kết quả retry) cho caller</td>
+      <td style="padding:8px 12px;">Dừng, trả lỗi cho caller, bỏ qua các <code>onError</code> sau</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Thứ tự chạy</strong>, chỗ người từ OkHttp hay nhầm: <code>DioMixin.fetch</code> duyệt <strong>cùng một danh sách</strong> <code>interceptors</code> ba lần: <code>onRequest</code> của 1, 2, 3, rồi adapter, rồi <code>onResponse</code> của 1, 2, 3, rồi <code>onError</code> của 1, 2, 3. Cả ba chiều đều theo <strong>thứ tự thêm vào</strong> (FIFO). Ở OkHttp, interceptor lồng nhau nên response đi <strong>ngược</strong> thứ tự. Hệ quả: interceptor log đặt sau interceptor gắn header thấy header đầy đủ ở chiều đi, và cũng là cái thứ hai (không phải cuối cùng) thấy response.</p>
+
+<p><strong>Luồng chạy</strong> của một <code>GET /destination</code> qua ba interceptor <code>AuthHeaderInterceptor</code>, <code>LogInterceptor</code>, <code>RetryInterceptor</code> (thêm theo thứ tự đó):</p>
+
+<ol>
+  <li><code>ApiClient</code> gọi <code>dio.get('/destination')</code>; Dio gộp <code>BaseOptions</code> và <code>Options</code> thành <code>RequestOptions</code>.</li>
+  <li><code>AuthHeaderInterceptor.onRequest</code> gắn <code>Authorization</code>, <code>handler.next(options)</code>.</li>
+  <li><code>LogInterceptor.onRequest</code> in method, URL, <code>next</code> (<code>RetryInterceptor</code> không override <code>onRequest</code>, mặc định <code>next</code>).</li>
+  <li>Adapter gửi request.</li>
+  <li>Server trả 200: <code>onResponse</code> chạy theo thứ tự 1, 2, 3, mỗi cái <code>next</code>.</li>
+  <li>Caller nhận <code>Response</code>.</li>
+  <li>Nếu server trả 503 (hoặc mất kết nối): <code>DioException</code> đi qua <code>onError</code> theo thứ tự; Auth và Log <code>next(err)</code>.</li>
+  <li><code>RetryInterceptor.onError</code> thấy lỗi tạm thời và method idempotent: chờ backoff, tăng bộ đếm trong <code>options.extra</code>.</li>
+  <li><code>dio.fetch(options)</code>: request đi lại <strong>toàn bộ chuỗi</strong> từ bước 2.</li>
+  <li>Thành công: <code>handler.resolve(response)</code>, caller nhận response như chưa từng lỗi.</li>
+  <li>Hết lượt hoặc lỗi không đáng thử: <code>handler.next(err)</code>, caller nhận <code>DioException</code>.</li>
+</ol>
+
+<div class="archify-embed" data-src="archify/flutter/s05-flutter-dio-interceptors.html" data-title="Một request đi qua chuỗi interceptor của Dio">
+  <a class="archify-full" href="archify/flutter/s05-flutter-dio-interceptors.html" target="_blank" rel="noopener">Mở toàn màn hình ↗</a>
+</div>
+
+<h4>Ví dụ: interceptor gắn header, log và retry có giới hạn</h4>
+
+<p><strong>Bài toán:</strong> mọi request của compass_app cần <code>Authorization</code> khi đã đăng nhập, log khi debug, và thử lại tối đa hai lần khi lỗi mạng tạm thời hoặc 503, <strong>chỉ</strong> với method idempotent. Refresh token thuộc <a href="authentication_tokens.md" target="_blank" rel="noopener">5.1.3 Authentication and Token Handling</a>; ở đây chỉ đọc token hiện có.</p>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// lib/data/services/api/interceptors.dart
+import 'package:dio/dio.dart';
+
+typedef AuthHeaderProvider = String? Function();
+
+class AuthHeaderInterceptor extends Interceptor {
+  AuthHeaderInterceptor(this._authHeader);
+  final AuthHeaderProvider _authHeader;
+
+  @override
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+    if (_authHeader() case final header?) {
+      options.headers['authorization'] = header;                    // (2)
+    }
+    handler.next(options);
+  }
+}
+
+class RetryInterceptor extends Interceptor {
+  RetryInterceptor({required Dio dio, this.maxRetries = 2}) : _dio = dio;
+
+  final Dio _dio;
+  final int maxRetries;
+  static const _attemptKey = 'retry_attempt';
+  static const _idempotent = {'GET', 'HEAD', 'PUT', 'DELETE'};
+
+  @override
+  Future&lt;void&gt; onError(DioException err, ErrorInterceptorHandler handler) async {
+    final options = err.requestOptions;
+    final attempt = options.extra[_attemptKey] as int? ?? 0;
+    if (attempt &gt;= maxRetries || !_shouldRetry(err)) {
+      return handler.next(err);                                      // (11)
+    }
+    await Future&lt;void&gt;.delayed(Duration(milliseconds: 300 * (1 &lt;&lt; attempt))); // (8)
+    options.extra[_attemptKey] = attempt + 1;
+    try {
+      final response = await _dio.fetch&lt;dynamic&gt;(options);          // (9)
+      handler.resolve(response);                                     // (10)
+    } on DioException catch (e) {
+      handler.next(e);                                               // (11)
+    }
+  }
+
+  bool _shouldRetry(DioException err) {
+    if (!_idempotent.contains(err.requestOptions.method.toUpperCase())) return false;
+    return switch (err.type) {
+      DioExceptionType.connectionTimeout ||
+      DioExceptionType.receiveTimeout ||
+      DioExceptionType.connectionError =&gt; true,
+      DioExceptionType.badResponse =&gt; err.response?.statusCode == 503,
+      _ =&gt; false,
+    };
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/data/services/api/api_dio.dart
+import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
+
+import 'interceptors.dart';
+
+Dio createApiDio({required String baseUrl, required AuthHeaderProvider authHeader}) {
+  final dio = Dio(
+    BaseOptions(
+      baseUrl: baseUrl,                                               // (1)
+      connectTimeout: const Duration(seconds: 5),
+      receiveTimeout: const Duration(seconds: 10),
+      sendTimeout: const Duration(seconds: 10),
+      headers: {'accept': 'application/json'},
+    ),
+  );
+  dio.interceptors.addAll([
+    AuthHeaderInterceptor(authHeader),                                // (2)
+    if (kDebugMode) LogInterceptor(requestHeader: false, responseHeader: false), // (3)
+    RetryInterceptor(dio: dio),                                       // (8)
+  ]);
+  return dio;
+}</code></pre>
+
+<p>Chuyển thể từ <code>AuthHeaderProvider</code> trong <code>compass_app/app/lib/data/services/api/api_client.dart</code>; retry theo mẫu "<code>dio.fetch(err.requestOptions)</code> rồi <code>handler.resolve</code>" trong README của Dio, phần thêm: giới hạn lượt, kiểm tra idempotent, backoff (xem <a href="../../session_01/async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a>).</p>
+
+<p><code>dio.fetch</code> ở bước 9 đi lại cả chuỗi, kể cả <code>RetryInterceptor.onError</code> của chính nó; bộ đếm trong <code>extra</code> đi theo <code>RequestOptions</code> nên lần lồng trong tự dừng ở <code>maxRetries</code> (tối đa <code>1 + maxRetries</code> lần gửi). <code>LogInterceptor</code> mặc định in <strong>cả header</strong>, tức in token; <code>logPrint</code> mặc định chỉ in trong debug (qua <code>assert</code>), nhưng tắt <code>requestHeader</code> vẫn đúng khi log bị chuyển sang công cụ khác.</p>
+
+<p><strong>Kết quả:</strong> server trả 503 hai lần rồi 200: log in ba lượt <code>GET /destination</code>, caller nhận 200 sau khoảng 900 ms chờ thêm. <code>POST /login</code> gặp 503: không retry, lỗi về ngay.</p>
+
+<h3>8. CancelToken: huỷ request không còn cần</h3>
+
+<p><code>CancelToken</code> bọc một <code>Completer&lt;DioException&gt;</code>. Truyền vào request (<code>cancelToken: token</code>); <code>token.cancel(reason)</code> dừng mọi request dùng token đó, kể cả khi đang ở giữa interceptor async (mỗi callback được bọc bằng <code>listenCancelForAsyncTask</code>). Request bị huỷ kết thúc bằng <code>DioException</code> có <code>type == cancel</code> (<code>CancelToken.isCancel(e)</code>). Một token dùng chung được cho nhiều request (example <code>cancel_request.dart</code> huỷ ba request bằng một token) nhưng <strong>không dùng lại được</strong> sau khi huỷ. Với <code>http</code>, vai trò tương đương là <code>abortTrigger</code> ở phần 4.</p>
+
+<h4>Ví dụ: ô tìm ảnh Unsplash huỷ request của từ khoá cũ</h4>
+
+<p><strong>Bài toán:</strong> gõ "mount" rồi "mountain"; request "mount" có thể về <strong>sau</strong> và ghi đè kết quả. Lấy từ client Unsplash của sample <code>desktop_photo_search</code> (<code>/search/photos</code>, header <code>Accept-Version</code> và <code>Authorization: Client-ID</code>).</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Mỗi lần tìm, huỷ token của lượt trước (nếu còn đang chạy).</li>
+  <li>Tạo token mới cho lượt này.</li>
+  <li>Gọi API với token đó.</li>
+  <li>Nhận <code>Result</code>: lỗi do huỷ thì bỏ qua lặng lẽ; còn lại cập nhật state.</li>
+  <li>ViewModel bị dispose thì huỷ request đang chạy.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant UI as Ô tìm kiếm
+    participant VM as PhotoSearchViewModel
+    participant Api as UnsplashApi (Dio)
+    UI-&gt;&gt;VM: search("mount")
+    VM-&gt;&gt;Api: (2)(3) searchPhotos("mount", tokenA)
+    UI-&gt;&gt;VM: search("mountain")
+    VM-&gt;&gt;Api: (1) tokenA.cancel()
+    Api--&gt;&gt;VM: (4) Result.error(RequestCancelled) bỏ qua
+    VM-&gt;&gt;Api: (2)(3) searchPhotos("mountain", tokenB)
+    Api--&gt;&gt;VM: (4) Result.ok(ảnh "mountain")
+    VM--&gt;&gt;UI: notifyListeners()
+    Note over VM,Api: (5) dispose() thì tokenB.cancel()
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// lib/data/services/unsplash_api.dart
+class UnsplashApi {
+  UnsplashApi({required Dio dio}) : _dio = dio; // baseUrl: https://api.unsplash.com/
+  final Dio _dio;
+
+  Future&lt;Result&lt;SearchPhotosResponse&gt;&gt; searchPhotos(
+    String query, {
+    CancelToken? cancelToken,
+  }) async {
+    try {
+      final response = await _dio.get&lt;Map&lt;String, dynamic&gt;&gt;(
+        '/search/photos',
+        queryParameters: {'query': query},
+        cancelToken: cancelToken,                                    // (3)
+      );
+      return Result.ok(SearchPhotosResponse.fromMap(response.data!));
+    } on DioException catch (e) {
+      return Result.error(toApiException(e));
+    }
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/ui/search/photo_search_view_model.dart
+class PhotoSearchViewModel extends ChangeNotifier {
+  PhotoSearchViewModel({required UnsplashApi api}) : _api = api;
+
+  final UnsplashApi _api;
+  CancelToken? _inFlight;
+  List&lt;Photo&gt; photos = const [];
+  ApiException? error;
+  bool loading = false;
+
+  Future&lt;void&gt; search(String query) async {
+    _inFlight?.cancel('query changed');                              // (1)
+    final token = _inFlight = CancelToken();                         // (2)
+    loading = true;
+    notifyListeners();
+
+    final result = await _api.searchPhotos(query, cancelToken: token); // (3)
+    if (token.isCancelled) return;                                   // (4) lượt cũ, bỏ
+    loading = false;
+    switch (result) {
+      case Ok(:final value):
+        photos = value.results;
+        error = null;
+      case Error(:final error):
+        this.error = error as ApiException;
+    }
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _inFlight?.cancel('disposed');                                   // (5)
+    super.dispose();
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>desktop_photo_search/material/lib/src/unsplash/unsplash.dart</code> (sample dùng <code>package:http</code> và model <code>built_value</code>); phần thêm: chuyển sang Dio, <code>CancelToken</code>, ViewModel. <code>SearchPhotosResponse.fromMap</code> là tên minh hoạ cho hàm parse model; cách sinh model thuộc 5.1.2. Header <code>Authorization: Client-ID ...</code> gắn bằng interceptor như phần 7.</p>
+
+<p><strong>Kết quả:</strong> gõ nhanh năm ký tự thì bốn request đầu bị huỷ (tab Network của DevTools cho thấy chúng kết thúc sớm), danh sách luôn khớp từ khoá cuối, và thoát màn hình giữa lúc tìm không còn lỗi "used after being disposed". Thực tế thường thêm debounce 300 ms trước <code>search</code>.</p>
+
+<h3>9. Upload, download và tiến độ</h3>
+
+<p>Dio có sẵn ba thứ mà <code>http</code> phải tự dựng từ <code>MultipartRequest</code> và stream:</p>
+
+<ul>
+  <li><strong><code>FormData</code></strong> dựng body <code>multipart/form-data</code> từ <code>Map</code>, file là <code>MultipartFile.fromFile(path, filename: ...)</code> hoặc <code>fromBytes(...)</code>; từ 5.9.0 <code>content-type</code> của file được đoán từ <code>filename</code> bằng <code>package:mime</code>. Một <code>FormData</code> chỉ gửi được một lần; retry phải <code>formData.clone()</code> (5.10.0 sửa <code>clone()</code> làm mất <code>boundaryName</code>).</li>
+  <li><strong><code>onSendProgress(sent, total)</code></strong>, <strong><code>onReceiveProgress(received, total)</code></strong>: <code>total</code> là <code>-1</code> khi không có <code>content-length</code> (thường do gzip); example <code>download.dart</code> đặt <code>accept-encoding: *</code> để có <code>total</code> thật.</li>
+  <li><strong><code>dio.download(url, savePath, ...)</code></strong> ghi response ra file theo chunk, không giữ cả file trong RAM.</li>
+</ul>
+
+<h4>Ví dụ: tải ảnh đại diện mới lên hồ sơ người dùng</h4>
+
+<p><strong>Bài toán:</strong> màn sửa hồ sơ upload ảnh lên <code>POST /user/avatar</code>, hiện tiến độ, cho huỷ giữa chừng. Widget Material import theo <a href="../../session_03/styling/material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Dựng <code>FormData</code> với file ảnh.</li>
+  <li>Gửi <code>POST</code> kèm <code>onSendProgress</code> và <code>CancelToken</code>.</li>
+  <li>Mỗi chunk gửi đi, cập nhật <code>ValueNotifier&lt;double&gt;</code> tiến độ.</li>
+  <li>Widget <code>ValueListenableBuilder</code> vẽ <code>LinearProgressIndicator</code>; nút "Huỷ" gọi <code>cancel()</code>.</li>
+</ol>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// lib/data/services/api/api_client.dart (phần upload, Dio)
+Future&lt;Result&lt;UserApiModel&gt;&gt; uploadAvatar(
+  String filePath, {
+  required void Function(double progress) onProgress,
+  CancelToken? cancelToken,
+}) async {
+  try {
+    final form = FormData.fromMap({
+      'avatar': await MultipartFile.fromFile(filePath, filename: 'avatar.jpg'), // (1)
+    });
+    final response = await _dio.post&lt;Map&lt;String, dynamic&gt;&gt;(
+      '/user/avatar',
+      data: form,
+      cancelToken: cancelToken,                                         // (2)
+      onSendProgress: (sent, total) {
+        if (total &gt; 0) onProgress(sent / total);                        // (3)
+      },
+    );
+    return Result.ok(UserApiModel.fromJson(response.data!));
+  } on DioException catch (e) {
+    return Result.error(toApiException(e));
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/ui/profile/avatar_upload_progress.dart
+import 'package:material_ui/material_ui.dart';
+
+class AvatarUploadProgress extends StatelessWidget {
+  const AvatarUploadProgress({super.key, required this.progress, required this.onCancel});
+
+  final ValueListenable&lt;double&gt; progress;
+  final VoidCallback onCancel;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: ValueListenableBuilder&lt;double&gt;(
+            valueListenable: progress,
+            builder: (context, value, _) =&gt; LinearProgressIndicator(value: value), // (4)
+          ),
+        ),
+        TextButton(onPressed: onCancel, child: const Text('Huỷ')),     // (4)
+      ],
+    );
+  }
+}</code></pre>
+
+<p>Chuyển thể từ example <code>example_dart/lib/formdata.dart</code> của Dio (<code>FormData.fromMap</code>, <code>MultipartFile.fromFile</code>, <code>onSendProgress</code>); phần thêm: endpoint hồ sơ, <code>Result</code>, widget tiến độ. Endpoint <code>/user/avatar</code> không có trong server của compass_app, đây là phần mở rộng minh hoạ.</p>
+
+<p>Download dùng cùng mẫu: <code>await dio.download(photoUrl, savePath, onReceiveProgress: (r, t) { ... }, cancelToken: token)</code>, với <code>savePath</code> lấy từ thư mục của app (package <code>path_provider</code>).</p>
+
+<p><strong>Kết quả:</strong> ảnh 4 MB thì thanh tiến độ chạy từ 0 tới 1; bấm "Huỷ" thì <code>uploadAvatar</code> trả <code>Result.error(RequestCancelledException)</code>. Tiến độ đo byte <strong>đã ghi vào socket</strong>, có thể đạt 100% trước khi server xử lý xong; "đang xử lý" nên hiện riêng sau mốc đó.</p>
+
+<h3>10. Cấu hình platform: quyền, cleartext và CORS</h3>
+
+<p>Code mạng giống nhau trên mọi platform, nhưng mỗi platform có cổng riêng phải mở:</p>
+
+<ul>
+  <li><strong>Android: quyền <code>INTERNET</code>.</strong> Template Flutter 3.50 chỉ khai báo <code>android.permission.INTERNET</code> trong <code>src/debug</code> và <code>src/profile</code> (công cụ Flutter cần nó cho hot reload, debugger), <strong>không</strong> có trong <code>src/main/AndroidManifest.xml</code>. Debug gọi mạng bình thường, release thì mọi request lỗi kết nối; phải tự thêm vào manifest <code>main</code>.</li>
+  <li><strong>macOS: entitlement.</strong> Thêm <code>com.apple.security.network.client</code> vào cả <code>DebugProfile.entitlements</code> và <code>Release.entitlements</code>.</li>
+  <li><strong>HTTP không mã hoá (cleartext).</strong> Hai lớp chặn khác nhau:
+<ul>
+  <li><em>Socket của Dart (<code>dart:io</code>, tức <code>IOClient</code> và <code>IOHttpClientAdapter</code>)</em>: Flutter 3.50 <strong>không chặn</strong> <code>http://</code>. <code>dart:io</code> hỏi một hook do engine cài (<code>_getHttpConnectionHookClosure</code> trong <code>lib/ui/hooks.dart</code>); hook chỉ ném <code>UnsupportedError</code> khi engine tắt <code>may_insecurely_connect_to_all_domains</code>, mà iOS đặt cứng <code>true</code> ("Disabled in" issue #72723) còn Android không truyền cờ <code>--disallow-insecure-connections</code>. Chính sách chặn của Flutter 2.0 đã bị gỡ (trang breaking change ghi "Reverted in version: 2.2.0 (proposed)" và nói rõ socket do Dart sở hữu không bị áp policy nào).</li>
+  <li><em>Stack native</em>: Android (API 28+, <code>cleartextTrafficPermitted</code>) và iOS ATS (App Transport Security) chặn <code>http://</code> của <code>HttpURLConnection</code>/OkHttp, <code>NSURLSession</code>, WebView và mọi plugin native dùng chúng (<code>cupertino_http</code>, <code>native_dio_adapter</code>, <code>webview_flutter</code>, video player…). <code>network_security_config.xml</code> hay <code>NSAppTransportSecurity</code> chỉ ảnh hưởng lớp này, không ảnh hưởng <code>dart:io</code>.
+<p>Vì vậy cùng một URL <code>http://</code> có thể chạy qua <code>IOClient</code> nhưng hỏng khi đổi sang adapter native. Đừng dựa vào khác biệt đó (engine có thể bật lại chặn, issue #54448): bản release dùng HTTPS; cần gọi server local qua HTTP thì chỉ mở cleartext ở bản debug cho các stack native.</p></li>
+</ul></li>
+  <li><strong>Android emulator gọi máy dev</strong>: <code>localhost</code> trong emulator là chính emulator; máy dev là <code>10.0.2.2</code> (compass_app mặc định <code>localhost:8080</code>).</li>
+  <li><strong>Web: CORS</strong> (Cross-Origin Resource Sharing: trình duyệt chỉ cho trang đọc response từ origin khác khi server trả <code>Access-Control-Allow-Origin</code> phù hợp). Request đi qua Fetch API nên chịu CORS; không sửa được ở phía Flutter, server phải trả header đúng hoặc gọi qua proxy cùng origin. Triệu chứng: <code>ClientException</code> kiểu <code>Failed to fetch</code> (bản cũ <code>XMLHttpRequest error</code>) trong khi URL chạy tốt trên mobile. Trình duyệt còn tự quản lý cookie và cấm đặt một số header.</li>
+</ul>
+
+<h4>Ví dụ: khai báo quyền mạng cho bản release</h4>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="xml"><code>&lt;!-- android/app/src/main/AndroidManifest.xml --&gt;
+&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"&gt;
+    &lt;!-- Required to fetch data from the internet. --&gt;
+    &lt;uses-permission android:name="android.permission.INTERNET" /&gt;
+    &lt;application ...&gt;
+    &lt;/application&gt;
+&lt;/manifest&gt;</code></pre>
+
+<pre data-lang="xml"><code>&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;!-- android/app/src/debug/res/xml/network_security_config.xml:
+     chỉ bản debug cho stack native (WebView, OkHttp, plugin) gọi http:// --&gt;
+&lt;network-security-config&gt;
+    &lt;base-config cleartextTrafficPermitted="true" /&gt;
+&lt;/network-security-config&gt;</code></pre>
+
+<p>Nguồn: <a href="https://docs.flutter.dev/data-and-backend/networking" target="_blank" rel="noopener">Networking</a>, <a href="https://docs.flutter.dev/cookbook/networking/fetch-data" target="_blank" rel="noopener">Fetch data from the internet</a> và <a href="https://docs.flutter.dev/release/breaking-changes/network-policy-ios-android" target="_blank" rel="noopener">Insecure HTTP connections are disabled by default on iOS and Android</a>; file <code>network_security_config.xml</code> còn cần <code>android:networkSecurityConfig="@xml/network_security_config"</code> trên thẻ <code>&lt;application&gt;</code> của manifest debug.</p>
+
+<p><strong>Kết quả:</strong> <code>flutter run --release</code> trên thiết bị Android thật gọi được API. Kiểm tra nhanh bằng <code>aapt dump permissions build/app/outputs/flutter-apk/app-release.apk</code> (hoặc mở APK trong Android Studio) để thấy <code>android.permission.INTERNET</code>.</p>
+
+<h2>Deep Dive: Dio dựng chuỗi interceptor bằng Future như thế nào</h2>
+
+<p>Đọc <code>DioMixin.fetch</code> (<code>dio/lib/src/dio_mixin.dart</code>) giải thích bảng ở phần 7.</p>
+
+<p><strong>Trạng thái.</strong> Mỗi handler giữ một <code>Completer&lt;InterceptorState&gt;</code>; state gồm <code>data</code> (<code>RequestOptions</code>, <code>Response</code> hoặc <code>DioException</code>) và <code>type</code> thuộc <code>InterceptorResultType { next, resolve, resolveCallFollowing, reject, rejectCallFollowing }</code>. <code>next</code>, <code>resolve</code> hoàn thành completer <strong>thành công</strong>; <code>reject</code> và <code>next</code> của <code>ErrorInterceptorHandler</code> hoàn thành <strong>bằng lỗi</strong>.</p>
+
+<p><strong>Dựng chuỗi.</strong> Từ <code>Future(() =&gt; InterceptorState(requestOptions))</code>, <code>fetch</code> nối lần lượt: một <code>then(requestWrapper(onRequest))</code> cho mỗi interceptor; một <code>then</code> gọi adapter (<code>_dispatchRequest</code>, thành công thì <code>resolve(response, true)</code>, lỗi thì <code>reject(e, true)</code>); một <code>then(responseWrapper(onResponse))</code> cho mỗi interceptor; một <code>catchError(errorWrapper(onError))</code> cho mỗi interceptor. Wrapper chỉ gọi callback khi <code>type</code> hợp lệ (<code>onRequest</code>: <code>next</code>; <code>onResponse</code>: <code>next</code> hoặc <code>resolveCallFollowing</code>; <code>onError</code>: <code>next</code> hoặc <code>rejectCallFollowing</code>), còn lại cho state đi xuyên qua (<code>errorWrapper</code> thì <code>throw</code> lại). Từ đó:</p>
+
+<ul>
+  <li><code>resolve(r)</code> trong <code>onRequest</code>: các <code>onRequest</code> sau, bước adapter và mọi <code>onResponse</code> đều đi xuyên qua.</li>
+  <li><code>reject(e)</code> trong <code>onRequest</code>: future lỗi nên mọi <code>then</code> sau bị bỏ, <code>errorWrapper</code> thấy <code>reject</code> nên ném lại; không <code>onError</code> nào chạy.</li>
+  <li>Adapter dùng <code>..., true</code>, nên response thật luôn qua <code>onResponse</code>, lỗi thật luôn qua <code>onError</code>.</li>
+  <li><code>resolve(r)</code> trong <code>onError</code> trả giá trị cho <code>catchError</code>: future thành công trở lại, <code>catchError</code> sau không chạy.</li>
+</ul>
+
+<p><strong>Huỷ.</strong> <code>listenCancelForAsyncTask</code> là <code>Future.any([callback, cancelToken.whenCancel.then((e) =&gt; throw e)])</code>, nên huỷ giữa chuỗi kết thúc bước hiện tại ngay. <strong><code>QueuedInterceptor</code></strong> (4.0.2) thêm hàng đợi cho mỗi loại callback: request sau chỉ vào callback khi request trước đã gọi handler, nền cho "nhiều request cùng 401 nhưng refresh một lần" ở <a href="authentication_tokens.md" target="_blank" rel="noopener">5.1.3 Authentication and Token Handling</a>.</p>
+
+<p>Với <code>http</code>, "interceptor" là một <code>BaseClient</code> bọc client khác và override <code>send</code>, như <code>RetryClient</code> bọc <code>_inner</code>.</p>
+
+<h2>Ví dụ thực tế</h2>
+
+<h3>Ví dụ: tầng mạng production cho compass_app bằng Dio</h3>
+
+<p><strong>Bài toán:</strong> gom các phần trên: một <code>Dio</code> cho cả app, <code>ApiClient</code> trả <code>Result</code> có lỗi phân loại, đăng ký qua <code>provider</code> để có một instance và được đóng đúng lúc; repository, ViewModel giữ nguyên.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>dependencies.dart</code> tạo một <code>Dio</code> bằng <code>createApiDio</code> (phần 7), đọc token từ <code>AuthRepository</code> qua callback.</li>
+  <li><code>ApiClient</code> nhận <code>Dio</code>; mỗi method chỉ còn endpoint và hàm parse, phần bắt lỗi nằm trong <code>_guard</code>.</li>
+  <li><code>_guard</code> map <code>DioException</code> sang <code>ApiException</code> (phần 6); lỗi khi parse thành <code>InvalidResponseException</code>.</li>
+  <li>Repository giữ cache như cũ và trả <code>Result</code>.</li>
+  <li>ViewModel chạy qua <code>Command</code> và hiện thông báo theo kiểu lỗi.</li>
+  <li><code>Provider(dispose:)</code> đóng <code>Dio</code> khi cây provider bị huỷ.</li>
+</ol>
+
+<div class="mermaid">
+flowchart LR
+    VM["(5) HomeViewModel&lt;br/&gt;Command0"] --&gt; R["(4) DestinationRepositoryRemote"]
+    R --&gt; A["(2) ApiClient._guard"]
+    A --&gt; D["(1) Dio: BaseOptions&lt;br/&gt;Auth → Log → Retry"]
+    D --&gt; N["IOHttpClientAdapter"]
+    A -.-&gt;|"(3) DioException → ApiException"| R
+    P["(6) Provider dispose"] -.-&gt; D
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// lib/data/services/api/api_client.dart (phiên bản Dio)
+import 'package:dio/dio.dart';
+
+import '../../../domain/models/destination/destination.dart';
+import '../../../utils/result.dart';
+import 'api_exception.dart';
+import 'dio_errors.dart';
+import 'model/user/user_api_model.dart';
+
+class ApiClient {
+  ApiClient({required Dio dio}) : _dio = dio;
+  final Dio _dio;
+
+  Future&lt;Result&lt;List&lt;Destination&gt;&gt;&gt; getDestinations() =&gt; _guard(() async {   // (2)
+    final response = await _dio.get&lt;List&lt;dynamic&gt;&gt;('/destination');
+    return [
+      for (final e in response.data!) Destination.fromJson(e as Map&lt;String, Object?&gt;),
+    ];
+  });
+
+  Future&lt;Result&lt;UserApiModel&gt;&gt; getUser() =&gt; _guard(() async {
+    final response = await _dio.get&lt;Map&lt;String, Object?&gt;&gt;('/user');
+    return UserApiModel.fromJson(response.data!);
+  });
+
+  Future&lt;Result&lt;void&gt;&gt; deleteBooking(int id) =&gt; _guard(() async {
+    await _dio.delete&lt;void&gt;('/booking/$id');                                // 204, retry được vì DELETE idempotent
+  });
+
+  Future&lt;Result&lt;T&gt;&gt; _guard&lt;T&gt;(Future&lt;T&gt; Function() call) async {
+    try {
+      return Result.ok(await call());
+    } on DioException catch (e) {
+      return Result.error(toApiException(e));                               // (3)
+    } catch (e) {
+      return Result.error(InvalidResponseException(e));                     // (3) lỗi parse model
+    }
+  }
+
+  void close() =&gt; _dio.close();
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/config/dependencies.dart (trích, phần mạng)
+List&lt;SingleChildWidget&gt; get providersRemote =&gt; [
+  Provider&lt;SharedPreferencesService&gt;(create: (_) =&gt; SharedPreferencesService()),
+  ChangeNotifierProvider&lt;AuthRepository&gt;(
+    create: (context) =&gt; AuthRepositoryRemote(                             // bản sửa: không nhận apiClient
+      authApiClient: AuthApiClient(),
+      sharedPreferencesService: context.read(),
+    ),
+  ),
+  Provider&lt;ApiClient&gt;(
+    create: (context) {
+      final auth = context.read&lt;AuthRepository&gt;();
+      return ApiClient(
+        dio: createApiDio(
+          baseUrl: 'https://compass.example.com',                          // (1)
+          authHeader: () =&gt; auth.authHeader,                                // token hiện tại; refresh ở 5.1.3
+        ),
+      );
+    },
+    dispose: (_, client) =&gt; client.close(),                                 // (6)
+  ),
+  Provider&lt;DestinationRepository&gt;(
+    create: (context) =&gt; DestinationRepositoryRemote(apiClient: context.read()), // (4) không đổi
+  ),
+];</code></pre>
+
+<pre data-lang="dart"><code>// lib/ui/home/widgets/home_screen.dart (trích: hiện lỗi theo kiểu)
+String messageFor(Exception error) =&gt; switch (error) {                        // (5)
+  NetworkException() =&gt; 'Không có kết nối mạng. Kiểm tra Wi-Fi hoặc dữ liệu di động.',
+  ApiTimeoutException() =&gt; 'Máy chủ phản hồi chậm. Thử lại sau ít phút.',
+  HttpStatusException(statusCode: 404) =&gt; 'Không tìm thấy dữ liệu.',
+  HttpStatusException(statusCode: &gt;= 500) =&gt; 'Máy chủ đang gặp sự cố.',
+  HttpStatusException() || InvalidResponseException() =&gt; 'Có lỗi khi tải dữ liệu.',
+  RequestCancelledException() =&gt; '',
+  _ =&gt; 'Có lỗi không xác định.',
+};</code></pre>
+
+<p>Chuyển thể từ <code>compass_app/app/lib/data/services/api/api_client.dart</code> và <code>compass_app/app/lib/config/dependencies.dart</code>. Phần thêm: Dio, <code>_guard</code>, <code>ApiException</code>, <code>dispose</code>, và <strong>đảo chiều phụ thuộc auth</strong>: trong sample, <code>AuthRepositoryRemote</code> nhận <code>apiClient</code> (tham số bắt buộc) rồi gán <code>_apiClient.authHeaderProvider = _authHeaderProvider</code>; ở đây <code>AuthRepositoryRemote</code> được sửa để bỏ tham số <code>apiClient</code> và có getter <code>authHeader</code> (không có trong sample, minh hoạ; lưu và refresh token thuộc 5.1.3), còn <code>ApiClient</code> đọc header qua callback truyền vào <code>createApiDio</code>. Repository, ViewModel và <code>Command</code> giữ nguyên như ở <a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1</a>; tổ chức tầng và DI thuộc 8.2.1 App Architecture and Layers và 8.2.2 Dependency Injection (chưa có bài).</p>
+
+<p><strong>Kết quả:</strong> tắt Wi-Fi rồi mở Home: thấy "Không có kết nối mạng" sau hai lần retry; server trả 404: thấy "Không tìm thấy dữ liệu" ngay, không retry. Test ViewModel cũ vẫn chạy (fake repository); test <code>ApiClient</code> viết lại bằng <code>HttpClientAdapter</code> giả (hoặc <code>http_mock_adapter</code>).</p>
+
+<h3>Các bài toán khác cùng kiến thức</h3>
+
+<ul>
+  <li><strong>Giữ <code>http</code> nhưng cần "interceptor"</strong>: <code>class AuthClient extends http.BaseClient</code> giữ <code>_inner</code>, override <code>send</code> thêm header rồi <code>return _inner.send(request)</code>; bọc <code>RetryClient(AuthClient(http.Client()))</code> để retry (mặc định 3 lần khi 503, chờ 500 ms × 1,5^n). <code>googleapis_auth</code> gắn token vào <code>http</code> theo cách này.</li>
+  <li><strong>Dùng stack native</strong> (HTTP/3, cache và proxy hệ thống, VPN, chứng chỉ doanh nghiệp): thay adapter bằng <code>cronet_http</code>, <code>cupertino_http</code> (cho <code>http</code>) hoặc <code>native_dio_adapter</code>; tầng 1 và 2 không đổi. Lưu ý stack native chịu cleartext policy (phần 10).</li>
+</ul>
+
+<h2>So sánh với các cách tiếp cận khác</h2>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Tiêu chí</th>
+      <th style="padding:8px 12px;text-align:left;"><code>dart:io HttpClient</code></th>
+      <th style="padding:8px 12px;text-align:left;"><code>package:http</code></th>
+      <th style="padding:8px 12px;text-align:left;">Dio</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Web</td>
+      <td style="padding:8px 12px;">Không</td>
+      <td style="padding:8px 12px;">Có (<code>BrowserClient</code>, Fetch)</td>
+      <td style="padding:8px 12px;">Có (<code>dio_web_adapter</code>)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Cấu hình chung (base URL, header)</td>
+      <td style="padding:8px 12px;">Tự viết</td>
+      <td style="padding:8px 12px;">Tự viết, hoặc bọc <code>BaseClient</code></td>
+      <td style="padding:8px 12px;"><code>BaseOptions</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Interceptor</td>
+      <td style="padding:8px 12px;">Không</td>
+      <td style="padding:8px 12px;">Bọc <code>BaseClient</code> và override <code>send</code></td>
+      <td style="padding:8px 12px;">Chuỗi <code>onRequest</code>/<code>onResponse</code>/<code>onError</code> có handler</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Status lỗi</td>
+      <td style="padding:8px 12px;">Tự kiểm tra</td>
+      <td style="padding:8px 12px;">Tự kiểm tra (không ném)</td>
+      <td style="padding:8px 12px;">Ném <code>DioException.badResponse</code> theo <code>validateStatus</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Timeout</td>
+      <td style="padding:8px 12px;"><code>connectionTimeout</code>, <code>idleTimeout</code></td>
+      <td style="padding:8px 12px;">Tự làm, huỷ thật bằng <code>AbortableRequest</code> (1.5.0+)</td>
+      <td style="padding:8px 12px;"><code>connectTimeout</code>, <code>sendTimeout</code>, <code>receiveTimeout</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Huỷ request</td>
+      <td style="padding:8px 12px;"><code>HttpClientRequest.abort()</code></td>
+      <td style="padding:8px 12px;"><code>abortTrigger</code></td>
+      <td style="padding:8px 12px;"><code>CancelToken</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Upload multipart, tiến độ</td>
+      <td style="padding:8px 12px;">Tự làm</td>
+      <td style="padding:8px 12px;"><code>MultipartRequest</code>, tiến độ tự đếm stream</td>
+      <td style="padding:8px 12px;"><code>FormData</code>, <code>onSendProgress</code>, <code>onReceiveProgress</code>, <code>download</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">JSON</td>
+      <td style="padding:8px 12px;">Tự <code>jsonDecode</code></td>
+      <td style="padding:8px 12px;">Tự <code>jsonDecode</code></td>
+      <td style="padding:8px 12px;">Tự động, body lớn hơn 50 KB giải mã trên isolate</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Test</td>
+      <td style="padding:8px 12px;">Mock 4 class <code>dart:io</code></td>
+      <td style="padding:8px 12px;"><code>MockClient</code> có sẵn</td>
+      <td style="padding:8px 12px;"><code>HttpClientAdapter</code> giả hoặc package bên thứ ba</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Dependency</td>
+      <td style="padding:8px 12px;">Không</td>
+      <td style="padding:8px 12px;">Nhỏ, <code>dart.dev</code></td>
+      <td style="padding:8px 12px;">Lớn hơn, <code>flutter.cn</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Với người từ Android:</strong></p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Android</th>
+      <th style="padding:8px 12px;text-align:left;">Flutter</th>
+      <th style="padding:8px 12px;text-align:left;">Ghi chú</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>OkHttpClient</code> dùng chung cả app</td>
+      <td style="padding:8px 12px;">Một <code>http.Client</code> hoặc một <code>Dio</code> cho cả app</td>
+      <td style="padding:8px 12px;">Cùng lý do: connection pool (<a href="../../../../knowledge/android/docs/session_08/networks/okhttp.md" target="_blank" rel="noopener">Android 8.1.3 OkHttp</a>)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">OkHttp <code>Interceptor</code> (<code>chain.proceed</code>)</td>
+      <td style="padding:8px 12px;">Dio <code>Interceptor</code> (<code>handler.next</code>)</td>
+      <td style="padding:8px 12px;">OkHttp lồng nhau, response đi ngược; Dio ba vòng FIFO</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">OkHttp <code>Authenticator</code></td>
+      <td style="padding:8px 12px;">Dio <code>QueuedInterceptor</code> + <code>onError</code> 401</td>
+      <td style="padding:8px 12px;">Xem 5.1.3</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Retrofit interface + annotation</td>
+      <td style="padding:8px 12px;">Tự viết <code>ApiClient</code>, hoặc package <code>retrofit</code> (codegen trên Dio, bên thứ ba)</td>
+      <td style="padding:8px 12px;"><a href="../../../../knowledge/android/docs/session_08/networks/retrofit.md" target="_blank" rel="noopener">Android 8.1.1 Retrofit</a></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Call.cancel()</code>, huỷ coroutine</td>
+      <td style="padding:8px 12px;"><code>CancelToken.cancel()</code>, <code>abortTrigger</code></td>
+      <td style="padding:8px 12px;">Dart không có structured concurrency: phải tự huỷ khi <code>dispose</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Response&lt;T&gt;.isSuccessful</code>, <code>HttpException</code> của Retrofit</td>
+      <td style="padding:8px 12px;"><code>validateStatus</code>, <code>DioExceptionType.badResponse</code></td>
+      <td style="padding:8px 12px;">Mô hình "status lỗi là exception" của Dio gần Retrofit <code>suspend fun</code> hơn <code>http</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Moshi / kotlinx.serialization converter</td>
+      <td style="padding:8px 12px;"><code>jsonDecode</code> + <code>fromJson</code> sinh bởi json_serializable/freezed</td>
+      <td style="padding:8px 12px;">Xem 5.1.2</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Khác biệt sâu nhất là <strong>huỷ</strong>: coroutine của Kotlin tự huỷ request khi <code>viewModelScope</code> bị huỷ; <code>Future</code> của Dart không huỷ được, nên huỷ request là việc chủ động bằng <code>CancelToken</code> hoặc <code>abortTrigger</code>.</p>
+
+<h2>Khi nào nên và không nên dùng</h2>
+
+<p><strong>Dùng <code>package:http</code> khi:</strong></p>
+
+<ul>
+  <li>App gọi vài endpoint REST, hoặc bạn viết package Dart dùng lại được (phụ thuộc nhẹ, chạy cả server Dart).</li>
+  <li>Muốn thay stack native (<code>cronet_http</code>, <code>cupertino_http</code>) sau một interface chuẩn mà nhiều package (<code>googleapis</code>, client OAuth) cũng nhận.</li>
+  <li><code>MockClient</code> và một hàm <code>_send</code> tự viết là đủ.</li>
+</ul>
+
+<p><strong>Dùng Dio khi:</strong></p>
+
+<ul>
+  <li>App production nhiều endpoint, cần header chung, log, retry, refresh token: chuỗi interceptor có quy ước giúp cả team viết một kiểu.</li>
+  <li>Cần upload multipart có tiến độ, download file lớn, huỷ request theo màn hình.</li>
+  <li>Team quen OkHttp/Retrofit, muốn sinh client từ annotation bằng package <code>retrofit</code>.</li>
+</ul>
+
+<p><strong>Không nên:</strong></p>
+
+<ul>
+  <li>Dùng thẳng <code>dart:io HttpClient</code> trong app: mất web, mất <code>MockClient</code>.</li>
+  <li>Trộn <code>http</code> và Dio cho cùng một API: hai cấu hình timeout, hai nơi gắn token, hai kiểu lỗi.</li>
+  <li>Thêm Dio cho app gọi ba endpoint chỉ vì "nhiều tính năng".</li>
+  <li>Viết REST client khi API thật ra là realtime hoặc GraphQL: xem <a href="websockets_graphql.md" target="_blank" rel="noopener">5.1.4 WebSockets and GraphQL</a>.</li>
+</ul>
+
+<h2>Sai lầm thường gặp</h2>
+
+<p><strong>1. Tạo client mới cho mỗi request, hoặc quên <code>close()</code>.</strong> <code>http.get(...)</code> top-level trong vòng lặp hay <code>Dio()</code> trong mỗi method: bắt tay TCP/TLS lại mỗi lần, cấu hình không áp chung. Sửa: một client cho mỗi server, do object sống lâu sở hữu và đóng ở <code>Provider(dispose:)</code>.</p>
+
+<p><strong>2. Truyền <code>Map</code> làm body và tưởng là JSON.</strong> <code>http</code> gửi form-urlencoded (server trả 400 hoặc 415), còn kèm header JSON thì ném <code>StateError</code> (phần 3). Sửa: <code>body: jsonEncode(map)</code> kèm <code>content-type: application/json</code>. Dio ngược lại: <code>data: map</code> được encode JSON tự động.</p>
+
+<p><strong>3. Đọc <code>response.body</code> khi không có charset, hoặc bỏ qua <code>statusCode</code>.</strong> <code>text/plain</code> không charset ra latin1 ("Ä‘"); 404 hay 500 không ném nên parse thẳng body thành <code>FormatException</code> khó hiểu. Sửa: <code>utf8.decode(response.bodyBytes)</code> và kiểm status trong <code>_send</code> (phần 4).</p>
+
+<p><strong>4. Chỉ có quyền <code>INTERNET</code> ở bản debug.</strong> Sửa: khai báo trong <code>src/main/AndroidManifest.xml</code> (phần 10), kiểm APK release trước khi phát hành.</p>
+
+<p><strong>5. Retry mọi lỗi, kể cả <code>POST</code>.</strong> Retry <code>POST /messages</code> sau <code>receiveTimeout</code> có thể tạo tin nhắn trùng vì server đã xử lý lần đầu. Sửa: chỉ retry method idempotent và lỗi tạm thời; <code>POST</code> cần retry thì server phải hỗ trợ <code>Idempotency-Key</code>, quyết định của API chứ không phải client.</p>
+
+<p><strong>6. Retry không giới hạn, hoặc bằng <code>Dio</code> khác.</strong> Không có bộ đếm thì thành vòng lặp vô hạn; <code>Dio()</code> trống thì lần hai mất <code>Authorization</code>. Sửa: bộ đếm trong <code>options.extra</code>, retry bằng chính <code>Dio</code> đã cấu hình.</p>
+
+<p><strong>7. Interceptor không gọi handler, hoặc gọi hai lần.</strong></p>
+
+<pre data-lang="dart"><code>// Sai: không có token thì return mà không gọi handler → request treo mãi.
+@override
+void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+  final token = _authHeader();
+  if (token == null) return;
+  options.headers['authorization'] = token;
+  handler.next(options);
+}</code></pre>
+
+<p>Sửa: mọi nhánh kết thúc bằng đúng một lời gọi <code>next</code>, <code>resolve</code> hoặc <code>reject</code>; gọi hai lần ném <code>StateError</code> ("The <code>handler</code> has already been called").</p>
+
+<p><strong>8. Tưởng <code>.timeout()</code> huỷ request.</strong> Request vẫn chạy và chiếm kết nối, gọi liên tục API chậm thì chồng chất. Sửa: <code>AbortableRequest</code> (<code>http</code> 1.5.0+) hoặc timeout của Dio.</p>
+
+<p><strong>9. Để <code>DioException</code> lọt ra ngoài tầng data.</strong> ViewModel đọc <code>e.response?.statusCode</code> thì đổi thư viện phải sửa mọi màn hình. Sửa: map sang <code>ApiException</code> trong <code>ApiClient</code>, chỉ trả <code>Result</code>.</p>
+
+<h2>Lịch sử phát triển</h2>
+
+<ul>
+  <li><strong>11/2012</strong>: <code>package:http</code> 0.2.7 lên pub, do Dart team duy trì. <strong>04/2018</strong>: Dio 0.0.1 (tác giả wendux, cộng đồng Flutter Trung Quốc); repo hiện ở <code>cfug</code>, publisher <code>flutter.cn</code>.</li>
+  <li><strong>02/2021</strong>: <code>http</code> 0.13.0 null safety, API nhận <code>Uri</code> thay <code>String</code>; <strong>04/2021</strong> 0.13.2 thêm <code>RetryClient</code>.</li>
+  <li><strong>03/2021</strong>: Dio 4.0.0 đổi interceptor sang <code>handler</code> (<code>next</code>/<code>resolve</code>/<code>reject</code>); <strong>11/2021</strong> 4.0.2 thêm <code>QueuedInterceptor</code>.</li>
+  <li><strong>03/2021</strong>: Flutter 2.0 chặn HTTP cleartext từ <code>dart:io</code> trên Android và iOS; chặn này bị gỡ (trang breaking change ghi "Reverted in version: 2.2.0 (proposed)"), và engine 3.50 vẫn cho socket của Dart kết nối <code>http://</code> trên cả hai platform.</li>
+  <li><strong>02/2023</strong>: Dio 5.0.0: timeout đổi sang <code>Duration</code>, tách import <code>dio/io.dart</code> và <code>dio/browser.dart</code>, <code>HttpClientAdapter</code> phải <code>implements</code>. <strong>05/2023</strong>: <code>http</code> 1.0.0 yêu cầu Dart 3, thêm class modifier. <strong>07/2023</strong>: Dio 5.3.0 đổi <code>DioError</code> thành <code>DioException</code>.</li>
+  <li><strong>07/2024</strong>: Dio 5.5.0 dùng <code>FusedTransformer</code> làm mặc định và tách web sang <code>dio_web_adapter</code>.</li>
+  <li><strong>2025</strong>: <code>http</code> 1.3.0 (01) <code>BrowserClient</code> sang Fetch API; 1.4.0 (05) <code>application/json</code> không charset giải mã UTF-8; 1.5.0 (08) <code>AbortableRequest</code>; 1.6.0 (11) chỉ thêm charset vào <code>content-type</code> cho kiểu text và XML (RFC 8259).</li>
+  <li><strong>2026</strong>: Dio 5.10.0 (06) thêm <code>transformTimeout</code>, sửa treo khi interceptor async ném lỗi; 5.11.0 (07) thêm method <code>QUERY</code>; 5.11.1 (09) sửa backpressure của response stream và class <code>implements Interceptor</code>.</li>
+</ul>
+
+<p>Xu hướng: <code>http</code> giữ interface tối giản, đẩy năng lực xuống adapter; Dio vá dần độ tin cậy của chuỗi interceptor (treo, huỷ, hàng đợi).</p>
+
+<h2>Kết nối hệ thống</h2>
+
+<p><strong>Tiên quyết:</strong></p>
+
+<ul>
+  <li><a href="../../session_01/async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a>: mọi request là một <code>Future</code>; timeout, retry với backoff, <code>Completer</code>.</li>
+  <li><a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>: <code>Result</code> và <code>ApiException</code> sealed, <code>switch</code> đủ nhánh.</li>
+  <li><a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>: ViewModel, <code>Command</code>, repository trả <code>Result</code>, <code>dispose</code>.</li>
+</ul>
+
+<p><strong>Liên quan:</strong></p>
+
+<ul>
+  <li><a href="../index.md" target="_blank" rel="noopener">Tổng quan Session 05</a>: bản đồ từ HTTP client tới UI và lựa chọn REST, WebSocket, GraphQL.</li>
+  <li><a href="../../session_01/async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>: body response là <code>Stream&lt;List&lt;int&gt;&gt;</code>; download theo chunk.</li>
+  <li><a href="../../session_01/async/isolates.md" target="_blank" rel="noopener">1.3.3 Isolates</a>: giải mã JSON lớn ngoài main isolate (Dio tự làm khi body lớn hơn 50 KB).</li>
+  <li><a href="../../session_01/dart/control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Patterns</a>: pattern matching trong <code>switch</code> theo status và kiểu lỗi.</li>
+  <li>Android: <a href="../../../../knowledge/android/docs/session_08/networks/retrofit.md" target="_blank" rel="noopener">8.1.1 Retrofit</a>, <a href="../../../../knowledge/android/docs/session_08/networks/okhttp.md" target="_blank" rel="noopener">8.1.3 OkHttp</a>.</li>
+</ul>
+
+<p><strong>Học tiếp:</strong></p>
+
+<ul>
+  <li><a href="json_serialization_codegen.md" target="_blank" rel="noopener">5.1.2 JSON Serialization and Codegen</a>: <code>fromJson</code>/<code>toJson</code> của các model trong bài.</li>
+  <li><a href="authentication_tokens.md" target="_blank" rel="noopener">5.1.3 Authentication and Token Handling</a>: token, refresh khi 401 bằng <code>QueuedInterceptor</code>, OAuth với PKCE.</li>
+  <li><a href="websockets_graphql.md" target="_blank" rel="noopener">5.1.4 WebSockets and GraphQL</a>: khi REST không đủ.</li>
+  <li>6.1.1 SharedPreferences and Secure Storage (chưa có bài), 6.1.2 SQLite, Drift and Hive (chưa có bài): lưu token và cache offline.</li>
+  <li>2.2.2 DevTools and Debugging (chưa có bài): tab Network để xem request thật.</li>
+  <li>8.2.1 App Architecture and Layers (chưa có bài), 8.2.2 Dependency Injection (chưa có bài), 11.1.1 Unit Testing and Mocking (chưa có bài).</li>
+</ul>
+
+<h2>Tham khảo</h2>
+
+<ul>
+  <li><a href="https://docs.flutter.dev/data-and-backend/networking" target="_blank" rel="noopener">Networking (docs.flutter.dev)</a>: <code>http</code> đa nền tảng, quyền Android, entitlement macOS.</li>
+  <li><a href="https://docs.flutter.dev/cookbook/networking/fetch-data" target="_blank" rel="noopener">Cookbook: Fetch data from the internet</a>, <a href="https://docs.flutter.dev/cookbook/networking/send-data" target="_blank" rel="noopener">Send data to the internet</a>, <a href="https://docs.flutter.dev/cookbook/networking/background-parsing" target="_blank" rel="noopener">Parse JSON in the background</a>.</li>
+  <li><a href="https://docs.flutter.dev/release/breaking-changes/network-policy-ios-android" target="_blank" rel="noopener">Insecure HTTP connections are disabled by default on iOS and Android</a>: cleartext, cấu hình debug, timeline revert.</li>
+  <li><a href="https://docs.flutter.dev/app-architecture/design-patterns/result" target="_blank" rel="noopener">Result pattern trong hướng dẫn kiến trúc Flutter</a>.</li>
+  <li><a href="https://pub.dev/packages/http" target="_blank" rel="noopener">package:http trên pub.dev</a> và source <a href="https://github.com/dart-lang/http/tree/master/pkgs/http/lib/src" target="_blank" rel="noopener">dart-lang/http <code>pkgs/http/lib/src</code></a>: <code>client.dart</code>, <code>base_client.dart</code>, <code>io_client.dart</code>, <code>abortable.dart</code>, <code>mock_client.dart</code>, <code>lib/retry.dart</code>, <code>CHANGELOG.md</code>.</li>
+  <li><a href="https://pub.dev/packages/dio" target="_blank" rel="noopener">Dio trên pub.dev</a> và source <a href="https://github.com/cfug/dio/tree/main/dio/lib/src" target="_blank" rel="noopener">cfug/dio <code>dio/lib/src</code></a>: <code>dio_mixin.dart</code> (<code>fetch</code>), <code>interceptor.dart</code>, <code>cancel_token.dart</code>, <code>dio_exception.dart</code>, <code>options.dart</code>, <code>interceptors/log.dart</code>, <code>CHANGELOG.md</code>; example <a href="https://github.com/cfug/dio/tree/main/example_dart/lib" target="_blank" rel="noopener"><code>example_dart/lib</code></a> (<code>cancel_request.dart</code>, <code>download.dart</code>, <code>formdata.dart</code>, <code>request_interceptors.dart</code>).</li>
+  <li>flutter/samples: <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/data/services/api/api_client.dart" target="_blank" rel="noopener"><code>compass_app/app/lib/data/services/api/api_client.dart</code></a>, <code>auth_api_client.dart</code>, <code>lib/config/dependencies.dart</code>, <code>lib/data/repositories/destination/destination_repository_remote.dart</code>, <code>testing/mocks.dart</code>; <a href="https://github.com/flutter/samples/blob/main/form_app/lib/src/sign_in_http.dart" target="_blank" rel="noopener"><code>form_app/lib/src/sign_in_http.dart</code></a> và <code>form_app/lib/src/http/mock_client.dart</code>; <a href="https://github.com/flutter/samples/blob/main/desktop_photo_search/material/lib/src/unsplash/unsplash.dart" target="_blank" rel="noopener"><code>desktop_photo_search/material/lib/src/unsplash/unsplash.dart</code></a>.</li>
+  <li>Template Android của Flutter 3.50: <code>packages/flutter_tools/templates/app/android.tmpl/app/src/{main,debug,profile}/AndroidManifest.xml.tmpl</code>; engine 3.50: <code>engine/src/flutter/lib/ui/hooks.dart</code> (<code>_getHttpConnectionHookClosure</code>), <code>shell/common/switches.cc</code> (<code>--disallow-insecure-connections</code>), <code>shell/platform/darwin/ios/framework/Source/FlutterDartProject.mm</code>.</li>
+  <li><a href="https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2" target="_blank" rel="noopener">RFC 9110 HTTP Semantics, mục 9.2.2 Idempotent Methods</a>.</li>
+  <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS" target="_blank" rel="noopener">MDN: Cross-Origin Resource Sharing (CORS)</a>.</li>
+</ul>
+    `
+  },
+  'flutter-json-serialization-codegen': {
+    title: 'JSON Serialization and Codegen',
+    summary: 'JSON serialization là việc chuyển đổi hai chiều giữa văn bản JSON không kiểu và object Dart có kiểu, thực hiện tại biên giữa app và thế giới bên ngoài. Vì Flutter không có reflection lúc runtime, mỗi model phải có code chuyển đổi tường minh, viết tay bằng dart:convert và pattern matching, hoặc sinh trước khi build bằng build_runner với json_serializable và freezed. Bài giải thích code sinh ra trông thế nào, các tuỳ chọn hay dùng, union có fromJson, parse trên isolate, tách API model khỏi domain model, và so sánh với built_value, dart_mappable, kotlinx.serialization, Moshi.',
+    status: 'published',
+    difficulty: 'intermediate',
+    estimatedReadingTime: '27 phút',
+    depth: 'deep-dive',
+    tags: ['flutter', 'session-05', 'networking', 'json', 'serialization', 'dart-convert', 'json-serializable', 'freezed', 'build-runner', 'codegen', 'built-value'],
+    domain: 'Flutter Development',
+    module: 'Session 05: Networking & APIs',
+    prerequisites: ['flutter.dart.variables_types', 'flutter.dart.control_flow_patterns', 'flutter.dart.classes_mixins_sealed', 'flutter.async.isolates'],
+    related: ['flutter.session04.overview', 'flutter.dart.dart_for_kotlin_devs', 'flutter.state.changenotifier_valuenotifier', 'flutter.state.riverpod', 'flutter.styling.assets_fonts_images'],
+    learningOutcomes: [
+      'Giải thích được vì sao Flutter không có thư viện JSON dựa trên reflection như Gson hay Moshi reflect, và code chuyển đổi phải tồn tại tường minh lúc biên dịch.',
+      'Triển khai được fromJson/toJson viết tay an toàn kiểu bằng dart:convert và pattern matching, báo lỗi rõ ràng khi JSON sai hình dạng.',
+      'Áp dụng được json_serializable và freezed (build_runner, part, @JsonSerializable, @JsonKey, fieldRename, explicitToJson, converter, generic, union có unionKey) và đọc hiểu được file .g.dart, .freezed.dart sinh ra.',
+      'Thiết kế được tầng parse ở data layer - tách API model khỏi domain model, bắt lỗi parse vào Result, parse JSON lớn trên isolate.',
+      'Phân biệt được viết tay, json_serializable, freezed, built_value và dart_mappable theo boilerplate, tính bất biến, union, tốc độ build, và biết trạng thái của Dart macros.'
+    ],
+    knowledgeGap: 'Thiếu kiến thức này, developer coi fromJson như hộp đen: server đổi một field từ int sang chuỗi là app văng lỗi TypeError lọt qua khối catch on Exception, enum mới phía server làm cả danh sách không hiện, số thập phân bị cắt im lặng thành số nguyên, DateTime giờ địa phương gửi lên bị hiểu sai múi giờ. Họ sửa tay file .g.dart rồi mất thay đổi ở lần build sau, dùng chung một class cho API và UI nên mỗi lần backend đổi tên field phải sửa cả màn hình, và vẫn chờ macros trong khi dự án đã dừng từ đầu năm 2025.',
+    updatedAt: '2026-11-29',
+    readTime: '27 phút',
+    content: `
+<h2>Vấn đề cần giải quyết</h2>
+
+<p>Gần như mọi API REST trả JSON. Thứ đến tay app là một chuỗi byte; <code>dart:convert</code> biến nó thành <code>Map&lt;String, dynamic&gt;</code> và <code>List&lt;dynamic&gt;</code> lồng nhau. Từ đó đến một object có kiểu mà ViewModel dùng được là một đoạn đường mà compiler không bảo vệ:</p>
+
+<pre data-lang="dart"><code>// Đọc thẳng từ Map: compiler không biết key nào tồn tại, kiểu gì.
+final json = jsonDecode(body) as Map&lt;String, dynamic&gt;;
+final name = json['nmae'];                 // gõ sai key: null, không ai báo
+final likes = json['likes'] + 1;           // dynamic: server trả "12" là lỗi lúc chạy
+final createdAt = json['created_at'];      // String, không phải DateTime
+showProfile(json);                         // Map đi khắp app, mọi màn hình tự đoán cấu trúc</code></pre>
+
+<p>Ba vấn đề lộ ra:</p>
+
+<ul>
+  <li><strong>Mất an toàn kiểu</strong>: <code>dynamic</code> cho phép mọi phép toán và chỉ nổ lúc chạy, thường ở máy người dùng chứ không ở máy dev.</li>
+  <li><strong>Không có nơi kiểm tra tập trung</strong>: nếu <code>Map</code> lan vào UI, mỗi chỗ đọc là một chỗ có thể sai; server đổi tên field thì phải tìm khắp code.</li>
+  <li><strong>Boilerplate tăng theo số model</strong>: viết tay <code>fromJson</code>/<code>toJson</code>, <code>==</code>, <code>hashCode</code>, <code>copyWith</code> cho vài chục model là hàng nghìn dòng dễ sai và phải giữ đồng bộ với field.</li>
+</ul>
+
+<p>Trên Android, Gson hay Moshi (bản reflect) đọc field của class lúc runtime nên bạn chỉ khai báo class. Flutter không có lựa chọn đó. Bài này giải thích Flutter giải bài toán bằng gì, code đó chạy thế nào, và đặt nó ở đâu trong kiến trúc.</p>
+
+<h2>Sau khi học xong</h2>
+
+<ul>
+  <li>Giải thích được vì sao Flutter không có thư viện JSON dựa trên reflection như Gson hay Moshi reflect, và code chuyển đổi phải tồn tại tường minh lúc biên dịch.</li>
+  <li>Triển khai được fromJson/toJson viết tay an toàn kiểu bằng dart:convert và pattern matching, báo lỗi rõ ràng khi JSON sai hình dạng.</li>
+  <li>Áp dụng được json_serializable và freezed (build_runner, part, @JsonSerializable, @JsonKey, fieldRename, explicitToJson, converter, generic, union có unionKey) và đọc hiểu được file .g.dart, .freezed.dart sinh ra.</li>
+  <li>Thiết kế được tầng parse ở data layer - tách API model khỏi domain model, bắt lỗi parse vào Result, parse JSON lớn trên isolate.</li>
+  <li>Phân biệt được viết tay, json_serializable, freezed, built_value và dart_mappable theo boilerplate, tính bất biến, union, tốc độ build, và biết trạng thái của Dart macros.</li>
+</ul>
+
+<h2>JSON Serialization and Codegen là gì?</h2>
+
+<p><strong>JSON serialization</strong> (tuần tự hoá JSON) là việc chuyển đổi hai chiều giữa văn bản JSON không kiểu và object Dart có kiểu: chiều vào gồm <em>decode</em> văn bản thành <code>Map</code>/<code>List</code> rồi kiểm tra và dựng model (<code>fromJson</code>), chiều ra gồm đổi model thành <code>Map</code> (<code>toJson</code>) rồi <em>encode</em> thành văn bản. Vì Flutter không có reflection lúc runtime, code chuyển đổi của mỗi model phải tồn tại tường minh lúc biên dịch: viết tay, hoặc <strong>codegen</strong> (sinh code) trước khi build bằng <code>build_runner</code>.</p>
+
+<p><strong>Mental model: trạm kiểm tra ở biên.</strong> JSON là hàng đi qua biên giới giữa app và server, chưa ai kiểm. <code>fromJson</code> là trạm kiểm tra: mọi thứ qua được trạm đều có kiểu đúng; thứ gì sai bị chặn lại ngay tại trạm với một lỗi rõ ràng, không được lọt vào trong. Bên trong app chỉ có model có kiểu. Codegen không đổi mô hình này, nó chỉ là cách xây trạm tự động từ khai báo của model.</p>
+
+<div class="mermaid">
+flowchart LR
+    S["Server&lt;br/&gt;bytes UTF-8"] --&gt;|"utf8.decode + jsonDecode"| M["Map/List&lt;br/&gt;không kiểu"]
+    M --&gt;|"fromJson: trạm kiểm tra"| D["Model Dart&lt;br/&gt;có kiểu"]
+    D --&gt;|"toJson"| M2["Map/List&lt;br/&gt;kiểu JSON"]
+    M2 --&gt;|"jsonEncode + utf8.encode"| S
+    D --&gt; R["Repository, ViewModel, UI&lt;br/&gt;chỉ thấy model"]
+</div>
+
+<p>Thuật ngữ trong bài theo trang <a href="https://docs.flutter.dev/data-and-backend/serialization/json" target="_blank" rel="noopener">JSON and serialization</a>: <em>encoding/decoding</em> là chuyển giữa cấu trúc dữ liệu và chuỗi; <em>serialization</em> chỉ cả quá trình.</p>
+
+<h2>Cách hoạt động</h2>
+
+<h3>1. dart:convert: văn bản và Map/List</h3>
+
+<p><code>dart:convert</code> có hai hàm cấp cao: <code>jsonDecode(String)</code> trả <code>dynamic</code>, và <code>jsonEncode(Object?)</code> trả <code>String</code>. Hai điều cần biết về kiểu:</p>
+
+<ul>
+  <li><strong>Kết quả decode chỉ gồm sáu loại</strong>: <code>Map&lt;String, dynamic&gt;</code>, <code>List&lt;dynamic&gt;</code>, <code>String</code>, <code>num</code> (<code>int</code> hoặc <code>double</code>), <code>bool</code>, <code>null</code>. Trên native, <code>1</code> thành <code>int</code> còn <code>1.0</code> thành <code>double</code>; trên web biên dịch sang JavaScript, cả hai là number của JavaScript nên <code>1.0 is int</code> là <code>true</code>. Đừng dựa vào việc server viết <code>1</code> hay <code>1.0</code>.</li>
+  <li><strong>Encode chỉ hiểu đúng sáu loại đó</strong>. Gặp object khác, <code>jsonEncode</code> gọi method <code>toJson()</code> của nó nếu có; không có thì ném <code>JsonUnsupportedObjectError</code>. Tham số <code>toEncodable</code> cho phép tự đổi kiểu lạ.</li>
+</ul>
+
+<p>Ở mức byte, response HTTP là UTF-8. <code>json.fuse(utf8)</code> tạo một codec decode thẳng từ <code>List&lt;int&gt;</code> mà không tạo chuỗi trung gian lớn; client Unsplash của sample <code>desktop_photo_search</code> dùng đúng cách này với <code>response.bodyBytes</code>. Với <code>package:http</code> bạn cũng có <code>response.body</code> đã decode sẵn (chi tiết ở <a href="http_rest_dio.md" target="_blank" rel="noopener">5.1.1 REST APIs with http and Dio</a>).</p>
+
+<h4>Ví dụ: lưu cấu hình hành trình có ngày đi</h4>
+
+<p><strong>Bài toán:</strong> cấu hình hành trình (châu lục, ngày đi, ngày về, số khách) cần ghi ra chuỗi JSON để gửi lên server. <code>DateTime</code> không thuộc sáu kiểu JSON, nên <code>jsonEncode</code> không biết ghi nó thế nào.</p>
+
+<pre data-lang="dart"><code>// itinerary_encode.dart
+import 'dart:convert';
+
+void main() {
+  final config = {'continent': 'Europe', 'startDate': DateTime.utc(2026, 11, 29), 'guests': 2};
+
+  try {
+    jsonEncode(config);                          // DateTime không có toJson()
+  } on JsonUnsupportedObjectError catch (e) {
+    print(e);
+  }
+
+  final text = jsonEncode(
+    config,
+    toEncodable: (value) =&gt; value is DateTime
+        ? value.toIso8601String()                // tự đổi kiểu lạ thành String
+        : throw UnsupportedError('Không encode được $value'),
+  );
+  print(text);
+}</code></pre>
+
+<p><strong>Kết quả:</strong></p>
+
+<pre data-lang="text"><code>Converting object to an encodable object failed: Instance of 'DateTime'
+{"continent":"Europe","startDate":"2026-11-29T00:00:00.000Z","guests":2}</code></pre>
+
+<p><code>toEncodable</code> giải được một chỗ, nhưng nếu mỗi chỗ gọi API phải nhớ cách đổi <code>DateTime</code>, quy ước sẽ lệch nhau. Đó là lý do mỗi model nên tự biết cách đổi mình thành JSON (<code>toJson</code>) và dựng mình từ JSON (<code>fromJson</code>).</p>
+
+<h3>2. fromJson/toJson viết tay an toàn kiểu</h3>
+
+<p>Cách viết tay của docs.flutter.dev dùng <code>as</code>: <code>name = json['name'] as String</code>. Cách đó gọn nhưng lỗi chỉ là <code>TypeError</code> chung chung kiểu "type 'Null' is not a subtype of type 'String'", không nói key nào. Từ Dart 3, <strong>map pattern</strong> trong <code>switch</code> kiểm tra hình dạng và kiểu của nhiều key một lúc, và chỉ bind biến khi tất cả đều khớp (<a href="../../session_01/dart/control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Patterns</a> giải thích cơ chế; cách nhận <code>jsonDecode</code> vào <code>Object?</code> thay vì <code>dynamic</code> ở <a href="../../session_01/dart/variables_and_types.md" target="_blank" rel="noopener">1.2.1 Variables and Types</a>).</p>
+
+<p>Ba quy tắc khi viết tay:</p>
+
+<ul>
+  <li><strong>Kiểm tra cả phần tử của collection.</strong> Pattern <code>'tags': List&lt;Object?&gt; tags</code> chỉ biết đó là list; phần tử phải kiểm từng cái. <code>as List&lt;String&gt;</code> không dùng được vì list từ <code>jsonDecode</code> có kiểu runtime <code>List&lt;dynamic&gt;</code>.</li>
+  <li><strong>Ném lỗi có ngữ cảnh.</strong> <code>FormatException</code> kèm hình dạng nhận được giúp debug ngay từ log; quan trọng hơn, <code>FormatException</code> là <code>Exception</code>, nên tầng repository bắt được bằng <code>on Exception</code> (mục 7 và Sai lầm 1 giải thích vì sao điều này quan trọng).</li>
+  <li><strong><code>toJson</code> chỉ trả kiểu JSON hiểu được.</strong> <code>DateTime</code> thành chuỗi ISO 8601, enum thành <code>name</code>, object lồng nhau thành <code>Map</code>.</li>
+</ul>
+
+<h4>Ví dụ: Destination viết tay bằng map pattern</h4>
+
+<p><strong>Bài toán:</strong> endpoint <code>GET /destination</code> của server compass_app trả danh sách điểm đến (<code>ref</code>, <code>name</code>, <code>country</code>, <code>continent</code>, <code>tags</code>, <code>imageUrl</code>…). Trước khi có codegen, cần một <code>Destination.fromJson</code> viết tay mà JSON sai hình dạng thì báo lỗi rõ.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Nhận kết quả <code>jsonDecode</code> dưới dạng <code>Object?</code>, chưa giả định gì.</li>
+  <li>Case đầu khớp khi đó là map có đủ các key với đúng kiểu; key thừa (<code>knownFor</code>) không cản việc khớp.</li>
+  <li>Trong nhánh khớp, duyệt <code>tags</code> và kiểm từng phần tử là <code>String</code>.</li>
+  <li>Mọi hình dạng khác rơi vào wildcard và ném <code>FormatException</code> kèm dữ liệu nhận được.</li>
+  <li><code>toJson</code> dựng lại map chỉ gồm kiểu JSON.</li>
+</ol>
+
+<div class="mermaid">
+flowchart TD
+    A["(1) Object? json"] --&gt; B{"(2) Map có đủ key&lt;br/&gt;đúng kiểu?"}
+    B --&gt;|có| C{"(3) Mọi phần tử tags&lt;br/&gt;là String?"}
+    C --&gt;|có| OK["Destination"]
+    C --&gt;|không| E1["FormatException: tag sai kiểu"]
+    B --&gt;|không| E2["(4) FormatException: sai hình dạng"]
+    OK --&gt; T["(5) toJson: Map kiểu JSON"]
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// destination.dart (viết tay)
+class Destination {
+  const Destination({
+    required this.ref,
+    required this.name,
+    required this.country,
+    required this.continent,
+    required this.tags,
+    required this.imageUrl,
+  });
+
+  final String ref;
+  final String name;
+  final String country;
+  final String continent;
+  final List&lt;String&gt; tags;
+  final String imageUrl;
+
+  factory Destination.fromJson(Object? json) {        // (1) chưa giả định hình dạng
+    return switch (json) {
+      // (2) khớp đúng hình dạng và kiểu từng key
+      {
+        'ref': String ref,
+        'name': String name,
+        'country': String country,
+        'continent': String continent,
+        'tags': List&lt;Object?&gt; tags,
+        'imageUrl': String imageUrl,
+      } =&gt;
+        Destination(
+          ref: ref,
+          name: name,
+          country: country,
+          continent: continent,
+          // (3) kiểm từng phần tử của list
+          tags: [
+            for (final tag in tags)
+              if (tag is String) tag else throw FormatException('tag không phải String: $tag'),
+          ],
+          imageUrl: imageUrl,
+        ),
+      // (4) mọi hình dạng khác: lỗi có thông điệp rõ ràng
+      _ =&gt; throw FormatException('Destination JSON sai hình dạng: $json'),
+    };
+  }
+
+  // (5) chiều ngược lại: chỉ dùng kiểu JSON hiểu được
+  Map&lt;String, Object?&gt; toJson() =&gt; {
+        'ref': ref,
+        'name': name,
+        'country': country,
+        'continent': continent,
+        'tags': tags,
+        'imageUrl': imageUrl,
+      };
+}</code></pre>
+
+<p>Chuyển thể từ <code>compass_app/app/lib/domain/models/destination/destination.dart</code> (sample dùng freezed; bản viết tay và map pattern là phần thêm, bỏ field <code>knownFor</code> cho gọn).</p>
+
+<p><strong>Kết quả:</strong> với JSON đúng của Alaska, <code>jsonEncode(destination)</code> cho lại <code>{"ref":"alaska","name":"Alaska",...,"tags":["Mountain","Wildlife watching"],...}</code> (<code>jsonEncode</code> tự gọi <code>toJson()</code>). Với <code>{"ref":"alaska","name":null}</code>, lỗi là <code>FormatException: Destination JSON sai hình dạng: {ref: alaska, name: null}</code>.</p>
+
+<p>Viết tay đủ tốt cho vài model. Khi có hàng chục model, mỗi model thêm <code>==</code>, <code>hashCode</code>, <code>copyWith</code>, chi phí giữ chúng đồng bộ với field mới là lúc codegen đáng giá.</p>
+
+<h3>3. build_runner: sinh code trước khi build</h3>
+
+<p>Flutter không có thư viện kiểu Gson vì cần <strong>reflection</strong> (đọc cấu trúc class lúc runtime), mà reflection (<code>dart:mirrors</code>) bị tắt trong Flutter. Lý do chính là <strong>tree shaking</strong> (loại bỏ code không dùng khỏi bản release): nếu code nào cũng có thể được gọi qua reflection, compiler AOT không chứng minh được phần nào vô dụng để bỏ, app phình to. Docs.flutter.dev nói rõ: không có tương đương GSON/Jackson/Moshi; thay vào đó là thư viện sinh code cho bạn.</p>
+
+<p><code>build_runner</code> (publisher <code>tools.dart.dev</code>, bản 2.17.1 ngày 2026-10-14) là công cụ chạy các <strong>builder</strong> (bộ sinh code). Mỗi builder đọc file nguồn qua analyzer, tìm annotation, và ghi ra file mới cạnh file nguồn. File sinh ra gắn vào file gốc bằng cặp <code>part</code>/<code>part of</code>: hai file là <strong>một library</strong>, nên code sinh ra thấy được member private (<code>_$PhotoFromJson</code>, <code>_LoginResponse</code>) và ngược lại.</p>
+
+<p><strong>Luồng chạy của một lần build:</strong></p>
+
+<ol>
+  <li>Bạn chạy <code>dart run build_runner build</code> (hoặc <code>watch</code> để build lại mỗi khi lưu file).</li>
+  <li><code>build_runner</code> tìm các builder được khai báo trong dev_dependencies (<code>freezed</code>, <code>json_serializable</code>) và biên dịch chúng (từ 2.10 có thể biên dịch AOT để chạy nhanh hơn).</li>
+  <li>Builder <code>freezed</code> đọc class có <code>@freezed</code>, ghi <code>*.freezed.dart</code>.</li>
+  <li>Builder <code>json_serializable</code> đọc class có <code>@JsonSerializable</code>, kể cả class mà freezed vừa sinh, và đóng góp phần code của nó vào một "shared part".</li>
+  <li><code>source_gen:combining_builder</code> gộp mọi shared part của một file thành <code>*.g.dart</code>.</li>
+  <li>Compiler Flutter build app từ file nguồn và file sinh ra như code bình thường; lúc runtime không còn bước nào đặc biệt.</li>
+</ol>
+
+<div class="mermaid">
+flowchart LR
+    A["(1) dart run build_runner build"] --&gt; B["(2) Biên dịch builder&lt;br/&gt;trong dev_dependencies"]
+    B --&gt; C["(3) freezed&lt;br/&gt;→ user.freezed.dart"]
+    C --&gt; D["(4) json_serializable&lt;br/&gt;→ shared part"]
+    D --&gt; E["(5) combining_builder&lt;br/&gt;→ user.g.dart"]
+    E --&gt; F["(6) flutter build&lt;br/&gt;code thường, không reflection"]
+</div>
+
+<p>Log thật của một lần build cho thấy thứ tự này: <code>freezed on 6 inputs: 3 output</code>, rồi <code>json_serializable on 12 inputs</code> (đầu vào gồm cả file <code>.freezed.dart</code> vừa sinh), rồi <code>source_gen:combining_builder</code>.</p>
+
+<p>Lệnh và cấu hình hay dùng:</p>
+
+<pre data-lang="bash"><code>dart run build_runner build                 # build một lần
+dart run build_runner watch                 # build lại mỗi khi file nguồn đổi
+dart run build_runner build --delete-conflicting-outputs   # xoá output xung đột, docs.flutter.dev dùng lệnh này
+dart run build_runner build --only-check    # từ 2.16: không ghi gì, báo lỗi nếu file sinh ra đã cũ (dùng cho CI)</code></pre>
+
+<pre data-lang="yaml"><code># build.yaml ở gốc package: tuỳ chọn áp cho cả project
+targets:
+  $default:
+    builders:
+      json_serializable:
+        generate_for:
+          - lib/data/**/*.dart          # chỉ chạy cho thư mục model, build nhanh hơn
+        options:
+          explicit_to_json: true
+          field_rename: snake</code></pre>
+
+<p>Có nên commit file sinh ra? <code>build_runner</code> để bạn tự chọn. compass_app commit cả <code>.g.dart</code> và <code>.freezed.dart</code>: người clone build được ngay, review thấy được code sinh ra thay đổi gì. Nếu commit, thêm <code>--only-check</code> vào CI để bắt trường hợp quên chạy lại build. Thư mục <code>.dart_tool/build</code> thì luôn bỏ qua.</p>
+
+<h3>4. json_serializable: trạm kiểm tra sinh tự động</h3>
+
+<p><code>json_serializable</code> (publisher <code>google.dev</code>, bản 6.15.2 ngày 2026-10-20) đi cùng <code>json_annotation</code> (annotation, là dependency thường) và chỉ sinh hai hàm: <code>_$XFromJson</code> và <code>_$XToJson</code>. Model tự khai báo factory và method gọi tới chúng:</p>
+
+<pre data-lang="yaml"><code># pubspec.yaml
+dependencies:
+  json_annotation: ^4.12.0
+dev_dependencies:
+  build_runner: ^2.17.1
+  json_serializable: ^6.15.2</code></pre>
+
+<p>Đọc file <code>.g.dart</code> là cách nhanh nhất để hiểu thư viện làm gì. Đây là <code>Activity</code> của compass_app (rút gọn):</p>
+
+<pre data-lang="dart"><code>// activity.g.dart (sinh ra, rút gọn)
+_Activity _$ActivityFromJson(Map&lt;String, dynamic&gt; json) =&gt; _Activity(
+  name: json['name'] as String,                                  // cast thẳng, null là TypeError
+  duration: (json['duration'] as num).toInt(),                   // nhận cả int lẫn double
+  timeOfDay: $enumDecode(_$TimeOfDayEnumMap, json['timeOfDay']), // tra bảng, giá trị lạ là ArgumentError
+  familyFriendly: json['familyFriendly'] as bool,
+  imageUrl: json['imageUrl'] as String,
+);
+
+const _$TimeOfDayEnumMap = {
+  TimeOfDay.any: 'any',
+  TimeOfDay.morning: 'morning',
+  // ...
+};</code></pre>
+
+<p>Code sinh ra là đúng thứ bạn viết tay theo kiểu <code>as</code>: không reflection, không magic. Từ đó suy ra hành vi mặc định:</p>
+
+<ul>
+  <li><strong>Key thừa bị bỏ qua</strong>, key thiếu ở field non-null là <code>TypeError</code> (<code>null as String</code>). Field nullable (<code>String?</code>) nhận được cả key thiếu.</li>
+  <li><strong>Số</strong>: field <code>int</code> đi qua <code>(x as num).toInt()</code>, nên <code>35.7</code> thành <code>35</code> <strong>không báo lỗi</strong>; field <code>double</code> đi qua <code>.toDouble()</code>.</li>
+  <li><strong><code>DateTime</code></strong> đọc bằng <code>DateTime.parse</code>, ghi bằng <code>toIso8601String()</code>.</li>
+  <li><strong>Enum</strong> đọc qua bảng tra; giá trị server mới thêm mà app chưa biết ném <code>ArgumentError</code>.</li>
+  <li><strong>Object lồng nhau</strong>: <code>fromJson</code> gọi <code>Inner.fromJson(...)</code>; còn <code>toJson</code> mặc định <strong>đặt nguyên object</strong> vào map, chỉ khi <code>explicitToJson: true</code> mới gọi <code>inner.toJson()</code>.</li>
+</ul>
+
+<p>Tuỳ chọn hay dùng (đặt trên class bằng <code>@JsonSerializable(...)</code>, trên field bằng <code>@JsonKey(...)</code>, hoặc toàn project trong <code>build.yaml</code>):</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Tuỳ chọn</th>
+      <th style="padding:8px 12px;text-align:left;">Tác dụng</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>fieldRename: FieldRename.snake</code></td>
+      <td style="padding:8px 12px;"><code>likedByUser</code> ↔ <code>liked_by_user</code> cho mọi field, thay cho <code>@JsonKey(name:)</code> từng field</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>@JsonKey(name: 'temp')</code></td>
+      <td style="padding:8px 12px;">Đổi tên một field</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>@JsonKey(defaultValue: ...)</code>, hoặc giá trị mặc định của tham số constructor</td>
+      <td style="padding:8px 12px;">Dùng khi key thiếu hoặc <code>null</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>@JsonKey(includeFromJson: false, includeToJson: false)</code></td>
+      <td style="padding:8px 12px;">Bỏ qua field (<code>ignore: true</code> cũ đã deprecated)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>@JsonKey(unknownEnumValue: ...)</code></td>
+      <td style="padding:8px 12px;">Giá trị enum lạ thành một giá trị dự phòng thay vì ném lỗi</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>@JsonValue('clear-day')</code> trên hằng enum</td>
+      <td style="padding:8px 12px;">Giá trị JSON khác tên hằng</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>@JsonKey(readValue: ...)</code></td>
+      <td style="padding:8px 12px;">Tự lấy giá trị từ map (vd đọc từ key lồng nhau)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>JsonConverter&lt;T, S&gt;</code></td>
+      <td style="padding:8px 12px;">Đổi kiểu mà JSON không có sẵn (epoch giây ↔ <code>DateTime</code>, <code>Color</code>, <code>Duration</code>)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>explicitToJson: true</code></td>
+      <td style="padding:8px 12px;"><code>toJson</code> gọi <code>toJson()</code> của object lồng nhau</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>genericArgumentFactories: true</code></td>
+      <td style="padding:8px 12px;">Class generic <code>Page&lt;T&gt;</code> nhận hàm đổi <code>T</code> từ ngoài</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>checked: true</code></td>
+      <td style="padding:8px 12px;">Bọc lỗi thành <code>CheckedFromJsonException</code> có tên class và key lỗi</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>disallowUnrecognizedKeys: true</code></td>
+      <td style="padding:8px 12px;">Key lạ là lỗi (mặc định bỏ qua)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>@JsonKey(explicitJsonNullWhenNonNullField: true)</code></td>
+      <td style="padding:8px 12px;">Từ 6.14: phân biệt "không gửi key" với "gửi <code>null</code>" cho request PATCH</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4>Ví dụ: kết quả tìm ảnh Unsplash có phân trang</h4>
+
+<p><strong>Bài toán:</strong> <code>GET /search/photos</code> của Unsplash trả <code>total</code>, <code>total_pages</code> và <code>results</code> là danh sách ảnh; key viết snake_case, <code>created_at</code> có offset múi giờ, <code>urls</code> là object lồng nhau. App cần <code>SearchPage&lt;Photo&gt;</code> dùng lại được cho các endpoint phân trang khác (<code>SearchPage&lt;Collection&gt;</code>…).</p>
+
+<pre data-lang="dart"><code>// photo.dart
+import 'package:json_annotation/json_annotation.dart';
+
+part 'photo.g.dart';
+
+@JsonSerializable(fieldRename: FieldRename.snake)   // created_at, liked_by_user...
+class Photo {
+  Photo({
+    required this.id,
+    this.createdAt,
+    this.width,
+    this.height,
+    this.description,
+    this.likedByUser = false,                         // key thiếu hoặc null: false
+    required this.urls,
+  });
+
+  final String id;
+  final DateTime? createdAt;
+  final int? width;
+  final int? height;
+  final String? description;
+  final bool likedByUser;
+  final PhotoUrls urls;                               // object lồng nhau, cũng có @JsonSerializable
+
+  factory Photo.fromJson(Map&lt;String, Object?&gt; json) =&gt; _$PhotoFromJson(json);
+  Map&lt;String, Object?&gt; toJson() =&gt; _$PhotoToJson(this);
+}
+
+@JsonSerializable()
+class PhotoUrls {
+  PhotoUrls({required this.small, required this.regular, required this.full});
+
+  final String small;
+  final String regular;
+  final String full;
+
+  factory PhotoUrls.fromJson(Map&lt;String, Object?&gt; json) =&gt; _$PhotoUrlsFromJson(json);
+  Map&lt;String, Object?&gt; toJson() =&gt; _$PhotoUrlsToJson(this);
+}
+
+@JsonSerializable(genericArgumentFactories: true, fieldRename: FieldRename.snake)
+class SearchPage&lt;T&gt; {
+  SearchPage({required this.total, required this.totalPages, required this.results});
+
+  final int total;
+  final int totalPages;
+  final List&lt;T&gt; results;
+
+  // Người gọi đưa vào cách đổi từng phần tử T
+  factory SearchPage.fromJson(Map&lt;String, Object?&gt; json, T Function(Object? json) fromJsonT) =&gt;
+      _$SearchPageFromJson(json, fromJsonT);
+
+  Map&lt;String, Object?&gt; toJson(Object? Function(T value) toJsonT) =&gt; _$SearchPageToJson(this, toJsonT);
+}</code></pre>
+
+<pre data-lang="dart"><code>// Gọi ở data layer
+final page = SearchPage&lt;Photo&gt;.fromJson(
+  jsonDecode(body) as Map&lt;String, Object?&gt;,
+  (item) =&gt; Photo.fromJson(item as Map&lt;String, Object?&gt;),
+);</code></pre>
+
+<p>Phần sinh ra đáng chú ý:</p>
+
+<pre data-lang="dart"><code>// photo.g.dart (sinh ra, trích)
+Photo _$PhotoFromJson(Map&lt;String, dynamic&gt; json) =&gt; Photo(
+  id: json['id'] as String,
+  createdAt: json['created_at'] == null ? null : DateTime.parse(json['created_at'] as String),
+  likedByUser: json['liked_by_user'] as bool? ?? false,
+  urls: PhotoUrls.fromJson(json['urls'] as Map&lt;String, dynamic&gt;),
+  // ...
+);
+
+Map&lt;String, dynamic&gt; _$PhotoToJson(Photo instance) =&gt; &lt;String, dynamic&gt;{
+  'created_at': instance.createdAt?.toIso8601String(),
+  'urls': instance.urls,                               // không có explicitToJson: vẫn là object PhotoUrls
+  // ...
+};
+
+SearchPage&lt;T&gt; _$SearchPageFromJson&lt;T&gt;(Map&lt;String, dynamic&gt; json, T Function(Object? json) fromJsonT) =&gt;
+    SearchPage&lt;T&gt;(
+      total: (json['total'] as num).toInt(),
+      totalPages: (json['total_pages'] as num).toInt(),
+      results: (json['results'] as List&lt;dynamic&gt;).map(fromJsonT).toList(),
+    );</code></pre>
+
+<p>Chuyển thể từ <code>desktop_photo_search/material/lib/src/unsplash/photo.dart</code>, <code>urls.dart</code> và <code>search_photos_response.dart</code> (sample dùng built_value; bản json_serializable và <code>SearchPage&lt;T&gt;</code> generic là phần thêm, chỉ giữ một phần field).</p>
+
+<p><strong>Kết quả:</strong> với <code>"created_at":"2014-11-18T14:35:36-05:00"</code>, <code>photo.createdAt</code> là <code>2014-11-18 19:35:36.000Z</code> (<code>DateTime.parse</code> đổi về UTC khi chuỗi có offset). <code>photo.toJson()['urls']</code> có kiểu <code>PhotoUrls</code>: <code>jsonEncode(photo)</code> vẫn ra JSON đúng vì <code>jsonEncode</code> tự gọi <code>toJson()</code> lồng nhau, nhưng nếu đưa map đó cho thứ không biết gọi <code>toJson()</code> (lưu vào database dạng map, so sánh map trong test) thì nhận một object lạ. Cần map thuần thì bật <code>explicitToJson: true</code>.</p>
+
+<h4>Ví dụ: dự báo thời tiết theo giờ với converter và enum lạ</h4>
+
+<p><strong>Bài toán:</strong> một API thời tiết trả thời điểm dạng epoch giây, nhiệt độ ở key <code>temp</code> (có lúc <code>21</code>, có lúc <code>21.5</code>) và <code>condition</code> là chuỗi như <code>clear-day</code>, <code>rain</code>. Server có thể thêm giá trị mới (<code>fog</code>) trước khi app cập nhật; một giá trị lạ không được làm hỏng cả danh sách dự báo.</p>
+
+<pre data-lang="dart"><code>// forecast.dart
+import 'package:json_annotation/json_annotation.dart';
+
+part 'forecast.g.dart';
+
+enum WeatherCondition {
+  @JsonValue('clear-day')
+  clearDay,
+  @JsonValue('rain')
+  rain,
+  @JsonValue('snow')
+  snow,
+  unknown,                                  // dự phòng cho giá trị server mới thêm
+}
+
+class EpochSecondsConverter implements JsonConverter&lt;DateTime, int&gt; {
+  const EpochSecondsConverter();
+
+  @override
+  DateTime fromJson(int json) =&gt; DateTime.fromMillisecondsSinceEpoch(json * 1000, isUtc: true);
+
+  @override
+  int toJson(DateTime object) =&gt; object.toUtc().millisecondsSinceEpoch ~/ 1000;
+}
+
+@JsonSerializable(fieldRename: FieldRename.snake)
+class HourlyForecast {
+  HourlyForecast({
+    required this.time,
+    required this.temperatureC,
+    required this.condition,
+    this.precipitationProbability = 0,
+  });
+
+  @EpochSecondsConverter()
+  final DateTime time;
+
+  @JsonKey(name: 'temp')
+  final double temperatureC;                // double: nhận cả 21 lẫn 21.5
+
+  @JsonKey(unknownEnumValue: WeatherCondition.unknown)
+  final WeatherCondition condition;
+
+  final int precipitationProbability;
+
+  factory HourlyForecast.fromJson(Map&lt;String, Object?&gt; json) =&gt; _$HourlyForecastFromJson(json);
+  Map&lt;String, Object?&gt; toJson() =&gt; _$HourlyForecastToJson(this);
+}</code></pre>
+
+<p><strong>Kết quả:</strong> với <code>{"time":1795000000,"temp":21,"condition":"fog","precipitation_probability":35.7}</code>:</p>
+
+<pre data-lang="text"><code>2026-11-18 11:06:40.000Z 21.0 WeatherCondition.unknown 35</code></pre>
+
+<p><code>fog</code> thành <code>unknown</code> thay vì <code>ArgumentError</code>. Nhưng <code>35.7</code> thành <code>35</code> mà không ai báo: nếu số đó có thể là số thập phân, khai báo <code>double</code>. <code>unknownEnumValue</code> chỉ xử lý giá trị lạ; key <code>condition</code> bị thiếu hoặc <code>null</code> trên field non-null vẫn là <code>ArgumentError</code> ("A value must be provided").</p>
+
+<h3>5. freezed: data class bất biến và union</h3>
+
+<p><code>json_serializable</code> chỉ lo phần JSON. Model trong app còn cần <strong>value equality</strong> (hai object cùng giá trị thì <code>==</code>), <code>hashCode</code>, <code>toString</code>, <code>copyWith</code> (tạo bản sao đổi vài field), và thường cần <strong>union</strong> (một kiểu có nhiều dạng loại trừ nhau, như sealed class). Viết tay các thứ đó là nội dung của <a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>; <code>freezed</code> (publisher <code>dash-overflow.net</code>, bản 4.0.3 ngày 2026-10-17, annotation <code>freezed_annotation</code> 3.1.0) sinh chúng, và khi class có <code>fromJson</code> thì tự gọi <code>json_serializable</code>.</p>
+
+<p>Đây là model đăng nhập của compass_app:</p>
+
+<pre data-lang="dart"><code>// login_response.dart (compass_app)
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'login_response.freezed.dart';
+part 'login_response.g.dart';
+
+@freezed
+abstract class LoginResponse with _$LoginResponse {
+  const factory LoginResponse({
+    required String token,
+    required String userId,
+  }) = _LoginResponse;
+
+  factory LoginResponse.fromJson(Map&lt;String, Object?&gt; json) =&gt; _$LoginResponseFromJson(json);
+}</code></pre>
+
+<p>Mở <code>login_response.freezed.dart</code> để thấy freezed thật sự sinh gì:</p>
+
+<ul>
+  <li><strong>Mixin <code>_$LoginResponse</code></strong>: khai báo getter <code>token</code>, <code>userId</code>, <code>toJson()</code>, <code>copyWith</code>, và cài <code>==</code> (so <code>runtimeType</code> và từng field), <code>hashCode</code> (<code>Object.hash(runtimeType, token, userId)</code>), <code>toString</code> (<code>LoginResponse(token: ..., userId: ...)</code>).</li>
+  <li><strong>Class <code>_LoginResponse implements LoginResponse</code></strong>: class thật chứa field <code>final</code>, có <code>@JsonSerializable()</code> đặt sẵn. Vì annotation nằm trên class sinh ra, <code>json_serializable</code> chạy sau sẽ sinh <code>_$LoginResponseFromJson</code> trả về <code>_LoginResponse</code>. Đây là cách hai builder phối hợp.</li>
+  <li><strong><code>copyWith</code></strong> là một object có method <code>call</code>. Tham số mặc định là sentinel: field non-null dùng <code>null</code> (vì <code>null</code> không thể là giá trị hợp lệ), field nullable dùng hằng <code>freezed</code>. Nhờ vậy <code>profile.copyWith(bio: null)</code> đặt <code>bio</code> về <code>null</code> được, điều mà <code>copyWith</code> viết tay kiểu <code>bio ?? this.bio</code> không làm được.</li>
+</ul>
+
+<pre data-lang="dart"><code>// Kết quả chạy với một model freezed khác: UserProfile(name, String? bio, @Default([]) interests)
+const profile = UserProfile(name: 'Lan', bio: 'Thích leo núi');
+print(profile.copyWith(bio: null));        // UserProfile(name: Lan, bio: null, interests: [])
+print(profile == const UserProfile(name: 'Lan', bio: 'Thích leo núi'));   // true
+UserProfile.fromJson({'name': 'Lan', 'interests': ['hiking']}).interests.add('x');  // UnsupportedError</code></pre>
+
+<p>Dòng cuối: mặc định (<code>makeCollectionsUnmodifiable: true</code>) freezed bọc <code>List</code>/<code>Map</code>/<code>Set</code> thành view không sửa được, để "bất biến" đúng nghĩa cả với collection.</p>
+
+<p>Ba thay đổi version cần biết khi đọc code freezed:</p>
+
+<ul>
+  <li><strong>freezed 3.0 (2025-02-25)</strong>: class phải là <code>abstract</code> hoặc <code>sealed</code> (vì thế compass viết <code>abstract class LoginResponse</code>); bỏ <code>when</code>/<code>map</code> vì Dart đã có pattern matching (3.1 thêm lại cho code cũ); thêm "mixed mode" cho phép viết class thường có constructor thật thay vì cú pháp <code>factory ... = _X</code>.</li>
+  <li><strong>Dart 3.13 (2026-08-12)</strong> có <strong>primary constructors</strong> (khai báo field ngay trên header class) và cấm <code>final</code>/<code>var</code> trên tham số không khai báo field.</li>
+  <li><strong>freezed 4.0 (2026-08-22)</strong> hỗ trợ primary constructors và, theo breaking change của Dart 3.13, không còn nhận <code>final</code> trong tham số constructor (hệ quả ghi trong CHANGELOG: <code>@unfreezed</code> không còn khai báo được field bất biến). freezed 4 yêu cầu SDK <code>&gt;=3.13.0</code>; annotation vẫn là <code>freezed_annotation</code> 3.1.0 (freezed 4.0.3 ghim đúng bản này), nên pubspec là <code>freezed_annotation: ^3.1.0</code> cùng <code>freezed: ^4.0.3</code>. Cú pháp <code>factory ... = _X</code> vẫn chạy; compass_app khai báo <code>freezed: '&gt;=3.0.0 &lt;5.0.0'</code> và giữ cú pháp đó.</li>
+</ul>
+
+<pre data-lang="dart"><code>// freezed 4 + Dart 3.13: primary constructor (theo README của freezed)
+@freezed
+class Person({
+  required final String firstName,
+  required final String lastName,
+}) with _$Person;</code></pre>
+
+<h4>Ví dụ: danh sách thông báo nhiều loại từ một endpoint</h4>
+
+<p><strong>Bài toán:</strong> <code>GET /notifications</code> trả một mảng, mỗi phần tử có key <code>type</code> quyết định hình dạng: <code>new_follower</code> có <code>followerName</code>, <code>photo_liked</code> có <code>photoId</code> và <code>likeCount</code>. Server sẽ thêm loại mới (<code>comment_reply</code>) trong lúc app cũ vẫn chạy; loại lạ phải hiện dòng "Cập nhật app để xem" chứ không làm hỏng cả danh sách.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Model là sealed union, mỗi factory constructor là một loại; <code>unionKey: 'type'</code> chọn key phân loại, <code>unionValueCase: FreezedUnionCase.snake</code> đổi tên constructor <code>newFollower</code> thành giá trị <code>new_follower</code>.</li>
+  <li><code>AppNotification.fromJson</code> sinh ra là một <code>switch</code> trên <code>json['type']</code>.</li>
+  <li>Giá trị khớp thì gọi <code>fromJson</code> của đúng subclass.</li>
+  <li>Giá trị lạ đi vào <code>fallbackUnion: 'unsupported'</code> thay vì ném lỗi; <code>type</code> gốc vẫn được giữ trong field <code>$type</code>.</li>
+  <li>UI dùng <code>switch</code> trên sealed class; compiler bắt buộc xử lý mọi subclass (exhaustiveness, xem 1.2.3).</li>
+</ol>
+
+<div class="mermaid">
+flowchart TD
+    A["(2) json['type']"] --&gt; B{"(3) Giá trị nào?"}
+    B --&gt;|"new_follower"| C["NewFollower.fromJson"]
+    B --&gt;|"photo_liked"| D["PhotoLiked.fromJson"]
+    B --&gt;|"giá trị lạ"| E["(4) UnsupportedNotification.fromJson"]
+    C --&gt; F["(5) switch trên sealed class&lt;br/&gt;ở UI"]
+    D --&gt; F
+    E --&gt; F
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// app_notification.dart
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'app_notification.freezed.dart';
+part 'app_notification.g.dart';
+
+// (1) union phân loại theo key 'type', giá trị viết snake_case
+@Freezed(unionKey: 'type', unionValueCase: FreezedUnionCase.snake, fallbackUnion: 'unsupported')
+sealed class AppNotification with _$AppNotification {
+  const factory AppNotification.newFollower({
+    required String id,
+    required DateTime createdAt,
+    required String followerName,
+  }) = NewFollower;
+
+  const factory AppNotification.photoLiked({
+    required String id,
+    required DateTime createdAt,
+    required String photoId,
+    required int likeCount,
+  }) = PhotoLiked;
+
+  // (4) loại app chưa biết
+  const factory AppNotification.unsupported({
+    required String id,
+    required DateTime createdAt,
+  }) = UnsupportedNotification;
+
+  factory AppNotification.fromJson(Map&lt;String, Object?&gt; json) =&gt; _$AppNotificationFromJson(json);
+}</code></pre>
+
+<pre data-lang="dart"><code>// app_notification.freezed.dart (sinh ra, trích)
+AppNotification _$AppNotificationFromJson(Map&lt;String, dynamic&gt; json) {
+  switch (json['type']) {                              // (2)
+    case 'new_follower':
+      return NewFollower.fromJson(json);               // (3)
+    case 'photo_liked':
+      return PhotoLiked.fromJson(json);
+    default:
+      return UnsupportedNotification.fromJson(json);   // (4)
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// notification_tile.dart: (5) đọc field riêng bằng pattern matching
+String notificationText(AppNotification notification) =&gt; switch (notification) {
+      NewFollower(:final followerName) =&gt; '$followerName đã theo dõi bạn',
+      PhotoLiked(:final likeCount) =&gt; 'Ảnh của bạn có $likeCount lượt thích',
+      UnsupportedNotification() =&gt; 'Cập nhật app để xem thông báo này',
+    };</code></pre>
+
+<p>Union, <code>unionKey</code>, <code>unionValueCase</code>, <code>fallbackUnion</code> theo README và <code>freezed_annotation</code>; bài toán thông báo là phần thêm.</p>
+
+<p><strong>Kết quả:</strong></p>
+
+<pre data-lang="text"><code>Minh đã theo dõi bạn | {"id":"n1","createdAt":"2026-11-28T09:00:00.000Z","followerName":"Minh","type":"new_follower"}
+Ảnh của bạn có 12 lượt thích | {...,"photoId":"eOLpJytrbsQ","likeCount":12,"type":"photo_liked"}
+Cập nhật app để xem thông báo này | {"id":"n3","createdAt":"2026-11-28T11:00:00.000Z","type":"comment_reply"}</code></pre>
+
+<p>Không có <code>fallbackUnion</code>, phần tử <code>comment_reply</code> ném lỗi và nếu parse cả mảng trong một lệnh <code>map</code>, cả danh sách hỏng. Khi JSON không có key phân loại mà phải đoán theo field có mặt, README của freezed hướng dẫn viết một <code>JsonConverter</code> tự chọn subclass.</p>
+
+<h3>6. Parse JSON lớn ngoài UI isolate</h3>
+
+<p><code>jsonDecode</code> và <code>fromJson</code> là code Dart đồng bộ, chạy trên isolate đang gọi. Với vài KB thì không đáng kể; với response vài MB, chúng chiếm UI isolate đủ lâu để mất frame. Cách xử lý là đưa <strong>cả decode lẫn fromJson</strong> sang isolate khác bằng <code>Isolate.run</code> (hoặc <code>compute</code> nếu app chạy cả web). Cơ chế, chi phí copy kết quả về và số đo nằm ở <a href="../../session_01/async/isolates.md" target="_blank" rel="noopener">1.3.3 Isolates</a>; ví dụ đọc file <code>activities.json</code> 2 MB của compass_app trên isolate nằm ở <a href="../../session_03/styling/assets_fonts_images.md" target="_blank" rel="noopener">3.2.2 Assets, Fonts and Images</a>. Ở đây chỉ cần hai lưu ý riêng cho codegen:</p>
+
+<pre data-lang="dart"><code>// photo_repository.dart: closure chỉ bắt biến cục bộ \`body\`
+Future&lt;SearchPage&lt;Photo&gt;&gt; _parseSearchPage(String body) =&gt; Isolate.run(
+      () =&gt; SearchPage&lt;Photo&gt;.fromJson(
+        jsonDecode(body) as Map&lt;String, Object?&gt;,
+        (item) =&gt; Photo.fromJson(item as Map&lt;String, Object?&gt;),
+      ),
+    );</code></pre>
+
+<ul>
+  <li>Hàm <code>_$XFromJson</code> sinh ra là hàm top-level, không phụ thuộc state nào, nên gọi trong isolate khác không vướng gì. Bẫy nằm ở closure của bạn: gọi <code>Isolate.run</code> trong một method và đọc field của <code>this</code> sẽ kéo cả object sang isolate (1.3.3, Sai lầm 1).</li>
+  <li>Object freezed và json_serializable gửi về main isolate được vì chỉ gồm field thường; chi phí là copy cả cây object, nên chỉ đáng khi response đủ lớn.</li>
+</ul>
+
+<h3>7. Lỗi parse và vị trí của model trong kiến trúc</h3>
+
+<p>Hai quyết định thiết kế làm tầng parse bền trong app thật.</p>
+
+<p><strong>Thứ nhất: lỗi parse phải thành <code>Result.error</code>, không thành crash.</strong> Code sinh ra không <code>checked</code> ném <code>TypeError</code> hoặc <code>ArgumentError</code> khi JSON sai. Cả hai là <code>Error</code>, <strong>không phải</strong> <code>Exception</code>: khối <code>on Exception catch</code> mà repository hay dùng không bắt chúng. Có hai cách:</p>
+
+<ul>
+  <li>Bật <code>checked: true</code> (trong <code>@JsonSerializable</code> trên class, trên factory constructor nếu dùng freezed, hoặc trong <code>build.yaml</code>): lỗi được bọc thành <code>CheckedFromJsonException</code>, một <code>Exception</code> có <code>className</code>, <code>key</code> và lỗi gốc (<code>There is a problem with "email".</code>).</li>
+  <li>Hoặc tại ranh giới ApiClient, bắt riêng lỗi parse (<code>on TypeError</code>, <code>on ArgumentError</code>, <code>on FormatException</code>) và đổi thành một exception của bạn.</li>
+</ul>
+
+<p><code>checked: true</code> chỉ bọc lỗi xảy ra <strong>bên trong</strong> <code>_$XFromJson</code>. Cast trước khi gọi nó (<code>jsonDecode(body) as Map&lt;String, Object?&gt;</code> khi server trả mảng hoặc <code>null</code>) vẫn ném <code>TypeError</code> thường; <code>jsonDecode</code> gặp văn bản không phải JSON ném <code>FormatException</code>, vốn là <code>Exception</code>. Muốn chắc mọi lỗi parse thành <code>Result.error</code> thì cast có kiểm tra (<code>if (decoded is! Map&lt;String, Object?&gt;) return Result.error(...)</code>) hoặc dùng cách bắt thứ hai.</p>
+
+<p><strong>Thứ hai: tách API model khỏi domain model.</strong> compass_app có hai loại model:</p>
+
+<ul>
+  <li><code>data/services/api/model/**</code> là <strong>API model</strong>: hình dạng đúng như server trả (<code>UserApiModel</code> có <code>id</code>, <code>name</code>, <code>email</code>, <code>picture</code>; <code>BookingApiModel</code> chỉ giữ <code>destinationRef</code> và <code>activitiesRef</code> dạng chuỗi).</li>
+  <li><code>domain/models/**</code> là <strong>domain model</strong>: thứ app cần (<code>User</code> chỉ có <code>name</code>, <code>picture</code>; <code>Booking</code> chứa cả object <code>Destination</code> và danh sách <code>Activity</code>).</li>
+</ul>
+
+<p>Repository là nơi đổi cái này thành cái kia. Khi server đổi tên một field, chỉ API model và hàm map trong repository đổi; ViewModel và UI không biết. Cái giá là thêm một class và một hàm map cho mỗi tài nguyên; với model mà hai bên trùng hình dạng (compass dùng thẳng <code>Destination</code>, <code>Activity</code> từ API) thì không cần tách. Kiến trúc tầng đầy đủ là nội dung của 8.2.1 App Architecture and Layers (chưa có bài).</p>
+
+<h2>Deep Dive: vì sao Flutter đi đường codegen, và macros đã đi đâu</h2>
+
+<p>Gson đọc field qua reflection lúc runtime; Moshi có hai chế độ: reflect (<code>KotlinJsonAdapterFactory</code>) và codegen qua KSP (<code>@JsonClass(generateAdapter = true)</code>); kotlinx.serialization dùng compiler plugin sinh serializer lúc biên dịch. Hai cách cuối giống Flutter ở chỗ code chuyển đổi tồn tại lúc biên dịch, và cũng vì cùng lý do: R8 (tree shaking của Android) và reflection không hợp nhau, nên dùng Gson với R8 phải giữ class bằng rule ProGuard (xem <a href="../../../../knowledge/android/docs/session_08/networks/gson.md" target="_blank" rel="noopener">Android 8.1.2 Gson</a>).</p>
+
+<p>Khác biệt của Dart là codegen nằm <strong>ngoài</strong> compiler: <code>build_runner</code> là một chương trình Dart riêng, đọc code qua package <code>analyzer</code>, chạy builder rồi ghi file nguồn thật. Hệ quả thực tế:</p>
+
+<ul>
+  <li>Bạn <strong>thấy và debug được</strong> code sinh ra, breakpoint đặt được trong <code>_$PhotoFromJson</code>.</li>
+  <li>Phải <strong>chạy một bước riêng</strong> và giữ nó đồng bộ; quên chạy là compile lỗi (<code>_$PhotoFromJson</code> chưa tồn tại) hoặc tệ hơn là code cũ âm thầm chạy với field cũ.</li>
+  <li>Build chậm dần theo số file, vì mỗi builder phải phân tích lại library có liên quan. Các bản <code>build_runner</code> từ 2.5 (2025-06) đến 2.17 tập trung vào hiệu năng: biên dịch builder AOT (2.10), build tăng dần nhanh hơn (2.14), ở chế độ <code>watch</code> không build lại khi file được ghi mà nội dung không đổi (2.17).</li>
+</ul>
+
+<p><strong>Macros</strong> là nỗ lực đưa codegen vào trong ngôn ngữ: annotation như <code>@JsonCodable()</code> chạy lúc biên dịch, không cần <code>build_runner</code> và file <code>.g.dart</code>. Ngày 29/1/2025, bài <a href="https://dart.dev/go/macros" target="_blank" rel="noopener">An update on Dart macros &amp; data serialization</a> thông báo <strong>dừng dự án macros</strong>: sau vài năm làm prototype, nhóm Dart không thấy thiết kế hội tụ về một tính năng đủ tin cậy để phát hành trong tương lai gần. Thay vào đó họ hứa cải thiện <code>build_runner</code>, phát hành riêng <strong>augmentations</strong> (phần cho phép một file bổ sung khai báo cho class ở file khác), và tiếp tục cải thiện xử lý dữ liệu bằng các tính năng ngôn ngữ nhỏ, có mục tiêu. Trên pub.dev, package <code>macros</code> và package <code>json</code> (chứa <code>@JsonCodable</code>) đều đã được đánh dấu discontinued. Tính tới Dart 3.13.7 (stable mới nhất khi viết), CHANGELOG của Dart SDK chưa ghi augmentations là tính năng đã phát hành, nên chưa thể dựa vào nó; tính năng gần nhất đã phát hành là primary constructors (giảm boilerplate khai báo class, nhưng không sinh <code>fromJson</code>). Kết luận cho dự án hiện tại: codegen bằng <code>build_runner</code> vẫn là cách chính.</p>
+
+<h2>Ví dụ thực tế</h2>
+
+<h3>Tải hồ sơ người dùng ở compass_app: API model, parse, map sang domain</h3>
+
+<p><strong>Bài toán:</strong> màn hình chính hiện tên và ảnh đại diện của người dùng đăng nhập. Server compass trả <code>{"id":"123","name":"Sofie","email":"email@example.com","picture":"assets/user.jpg"}</code>. App cần: parse an toàn, lỗi mạng <strong>và</strong> lỗi parse đều về <code>Result.error</code>, UI chỉ thấy <code>User(name, picture)</code>.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>HomeViewModel</code> gọi <code>UserRepository.getUser()</code>.</li>
+  <li>Repository trả ngay bản cache nếu đã tải; chưa có thì gọi <code>ApiClient.getUser()</code>.</li>
+  <li><code>ApiClient</code> gửi <code>GET /user</code> (chi tiết HTTP ở 5.1.1), kiểm <code>statusCode == 200</code>, decode UTF-8 rồi <code>jsonDecode</code>.</li>
+  <li><code>UserApiModel.fromJson</code> kiểm tra và dựng API model; với <code>checked: true</code>, JSON sai hình dạng thành <code>CheckedFromJsonException</code>.</li>
+  <li>Mọi <code>Exception</code> (mạng, HTTP, parse) được bắt và trả <code>Result.error</code>.</li>
+  <li>Repository map <code>UserApiModel</code> sang domain <code>User</code>, bỏ <code>id</code> và <code>email</code> mà UI không cần, rồi cache.</li>
+  <li>ViewModel nhận <code>Result&lt;User&gt;</code> và báo UI qua <code>notifyListeners</code> (cơ chế ở <a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>).</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant VM as HomeViewModel
+    participant Repo as UserRepositoryRemote
+    participant Api as ApiClient
+    participant S as compass server
+    VM-&gt;&gt;Repo: (1) getUser()
+    Repo-&gt;&gt;Repo: (2) có cache thì trả ngay
+    Repo-&gt;&gt;Api: (2) getUser()
+    Api-&gt;&gt;S: (3) GET /user
+    S--&gt;&gt;Api: 200 + JSON
+    Api-&gt;&gt;Api: (4) jsonDecode, UserApiModel.fromJson
+    Api--&gt;&gt;Repo: (5) Result.ok hoặc Result.error
+    Repo-&gt;&gt;Repo: (6) map sang User, lưu cache
+    Repo--&gt;&gt;VM: (7) Result of User
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// data/services/api/model/user/user_api_model.dart
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'user_api_model.freezed.dart';
+part 'user_api_model.g.dart';
+
+@freezed
+abstract class UserApiModel with _$UserApiModel {
+  @JsonSerializable(checked: true)                    // (4) lỗi parse thành CheckedFromJsonException
+  const factory UserApiModel({
+    required String id,
+    required String name,
+    required String email,
+    required String picture,
+  }) = _UserApiModel;
+
+  factory UserApiModel.fromJson(Map&lt;String, Object?&gt; json) =&gt; _$UserApiModelFromJson(json);
+}</code></pre>
+
+<pre data-lang="dart"><code>// domain/models/user/user.dart: thứ UI cần, không có fromJson vì không đi qua mạng
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+part 'user.freezed.dart';
+
+@freezed
+abstract class User with _$User {
+  const factory User({required String name, required String picture}) = _User;
+}</code></pre>
+
+<pre data-lang="dart"><code>// data/services/api/api_client.dart (trích)
+Future&lt;Result&lt;UserApiModel&gt;&gt; getUser() async {
+  final client = _clientFactory();
+  try {
+    final request = await client.get(_host, _port, '/user');          // (3)
+    await _authHeader(request.headers);
+    final response = await request.close();
+    if (response.statusCode == 200) {
+      final stringData = await response.transform(utf8.decoder).join();
+      final json = jsonDecode(stringData) as Map&lt;String, Object?&gt;;
+      return Result.ok(UserApiModel.fromJson(json));                  // (4)
+    } else {
+      return const Result.error(HttpException('Invalid response'));
+    }
+  } on Exception catch (error) {                                      // (5) gồm cả CheckedFromJsonException
+    return Result.error(error);
+  } finally {
+    client.close();
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// data/repositories/user/user_repository_remote.dart
+class UserRepositoryRemote implements UserRepository {
+  UserRepositoryRemote({required ApiClient apiClient}) : _apiClient = apiClient;
+
+  final ApiClient _apiClient;
+  User? _cachedData;
+
+  @override
+  Future&lt;Result&lt;User&gt;&gt; getUser() async {
+    if (_cachedData != null) return Result.ok(_cachedData!);         // (2)
+
+    final result = await _apiClient.getUser();
+    switch (result) {
+      case Ok&lt;UserApiModel&gt;():
+        final user = User(name: result.value.name, picture: result.value.picture);  // (6)
+        _cachedData = user;
+        return Result.ok(user);
+      case Error&lt;UserApiModel&gt;():
+        return Result.error(result.error);
+    }
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>compass_app/app/lib/data/services/api/model/user/user_api_model.dart</code>, <code>domain/models/user/user.dart</code>, <code>data/services/api/api_client.dart</code> và <code>data/repositories/user/user_repository_remote.dart</code>; JSON lấy từ <code>compass_app/server/lib/config/constants.dart</code> và <code>server/lib/routes/user.dart</code>. Phần thêm: <code>@JsonSerializable(checked: true)</code> và cast <code>as Map&lt;String, Object?&gt;</code> (sample không có). Sample giữ <code>fromJson</code> trên <code>User</code> domain; ở đây bỏ vì domain model này không đi qua mạng.</p>
+
+<p><strong>Kết quả:</strong> server trả đúng JSON thì UI hiện "Sofie". Sửa server cho <code>email</code> thành số <code>7</code>: không có <code>checked</code>, <code>TypeError</code> thoát khỏi <code>on Exception</code> của ApiClient và đi lên như một lỗi chưa xử lý, ViewModel không nhận được <code>Result</code> nào; có <code>checked: true</code>, <code>getUser()</code> trả <code>Result.error(CheckedFromJsonException)</code> với thông điệp <code>There is a problem with "email"</code>, ViewModel hiện trạng thái lỗi như với lỗi mạng. Unit test cho trường hợp này chỉ cần gọi <code>UserApiModel.fromJson({...})</code> với map sai, không cần server.</p>
+
+<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">Server của compass_app (<code>compass_app/server/</code>, dùng shelf) có bản model freezed <strong>riêng</strong> trong <code>server/lib/model/</code>, không dùng chung package với app. Một package model dùng chung cho app và backend Dart là lựa chọn hợp lý khi cùng team sở hữu cả hai, nhưng nó buộc hai bên phát hành cùng nhịp; API model riêng ở app cho phép app cũ tiếp tục đọc response mới.</div></div>
+
+<h3>Các bài toán khác</h3>
+
+<ul>
+  <li><strong>Ghép nhiều endpoint thành một domain model</strong>: <code>BookingRepositoryRemote.getBooking</code> của compass đọc <code>BookingApiModel</code> (chỉ có <code>destinationRef</code>, <code>activitiesRef</code>), tải danh sách <code>Destination</code> và <code>Activity</code>, rồi dựng <code>Booking</code> chứa object đầy đủ. Đây là trường hợp API model và domain model khác nhau thật sự, không chỉ khác tên field.</li>
+  <li><strong>Request PATCH chỉ gửi field thay đổi</strong>: hồ sơ người dùng cho phép xoá <code>bio</code> (gửi <code>"bio": null</code>) khác với không đụng tới <code>bio</code> (không gửi key). <code>@JsonKey(includeIfNull: false)</code> bỏ key khi giá trị <code>null</code>; khi cần phân biệt ba trạng thái, json_serializable 6.14 có <code>explicitJsonNullWhenNonNullField</code>.</li>
+  <li><strong>Cache response để mở app offline</strong>: lưu chuỗi JSON gốc hoặc <code>jsonEncode(model.toJson())</code> vào storage (6.1.1 SharedPreferences and Secure Storage (chưa có bài) cho dữ liệu nhỏ, 6.1.2 SQLite, Drift and Hive (chưa có bài) cho dữ liệu lớn); đọc lại đi qua đúng <code>fromJson</code>, nên khi model đổi field, dữ liệu cache cũ cũng phải qua được trạm kiểm tra hoặc bị bỏ.</li>
+</ul>
+
+<h2>So sánh với các cách tiếp cận khác</h2>
+
+<p>Tiêu chí: lượng code tự viết, model có bất biến và value equality không, union/đa hình, cần codegen không, API trông thế nào, bảo trì (pub.dev ngày 2026-11-29).</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Cách</th>
+      <th style="padding:8px 12px;text-align:left;">Code tự viết</th>
+      <th style="padding:8px 12px;text-align:left;">Bất biến, <code>==</code>, <code>copyWith</code></th>
+      <th style="padding:8px 12px;text-align:left;">Union / đa hình</th>
+      <th style="padding:8px 12px;text-align:left;">Codegen</th>
+      <th style="padding:8px 12px;text-align:left;">Đặc điểm API</th>
+      <th style="padding:8px 12px;text-align:left;">Bảo trì</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Viết tay (<code>dart:convert</code> + pattern)</td>
+      <td style="padding:8px 12px;">Nhiều nhất, tăng theo field</td>
+      <td style="padding:8px 12px;">Tự viết</td>
+      <td style="padding:8px 12px;">Tự viết bằng sealed class</td>
+      <td style="padding:8px 12px;">Không</td>
+      <td style="padding:8px 12px;">Toàn quyền, lỗi rõ ràng nếu viết cẩn thận</td>
+      <td style="padding:8px 12px;">Một phần SDK</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>json_serializable</code></td>
+      <td style="padding:8px 12px;">Factory + <code>toJson</code> một dòng</td>
+      <td style="padding:8px 12px;">Không (class thường)</td>
+      <td style="padding:8px 12px;">Qua converter tự viết</td>
+      <td style="padding:8px 12px;"><code>.g.dart</code></td>
+      <td style="padding:8px 12px;"><code>fromJson(Map)</code>, <code>toJson() → Map</code>; docs.flutter.dev hướng dẫn</td>
+      <td style="padding:8px 12px;">6.15.2 (2026-10), google.dev</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>freezed</code> + <code>json_serializable</code></td>
+      <td style="padding:8px 12px;">Chỉ khai báo constructor</td>
+      <td style="padding:8px 12px;">Có, collection unmodifiable</td>
+      <td style="padding:8px 12px;">Có, <code>unionKey</code>, <code>fallbackUnion</code></td>
+      <td style="padding:8px 12px;"><code>.freezed.dart</code> + <code>.g.dart</code></td>
+      <td style="padding:8px 12px;">Như trên, thêm <code>copyWith</code>; compass_app dùng</td>
+      <td style="padding:8px 12px;">freezed 4.0.3 (2026-10), dash-overflow.net</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>built_value</code></td>
+      <td style="padding:8px 12px;">Getter abstract + <code>Builder</code></td>
+      <td style="padding:8px 12px;">Có (<code>rebuild</code>, <code>BuiltList</code>)</td>
+      <td style="padding:8px 12px;">Có (polymorphism qua serializers)</td>
+      <td style="padding:8px 12px;"><code>.g.dart</code></td>
+      <td style="padding:8px 12px;">Một <code>Serializers</code> trung tâm khai báo mọi kiểu; sample đặt <code>fromJson(String)</code>; desktop_photo_search dùng</td>
+      <td style="padding:8px 12px;">8.13.1 (2026-11), dart.dev</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>dart_mappable</code></td>
+      <td style="padding:8px 12px;"><code>@MappableClass()</code> + mixin</td>
+      <td style="padding:8px 12px;">Có</td>
+      <td style="padding:8px 12px;">Có, mạnh về generic và kế thừa</td>
+      <td style="padding:8px 12px;"><code>.mapper.dart</code></td>
+      <td style="padding:8px 12px;"><code>XMapper.fromMap</code>, <code>XMapper.fromJson(String)</code>, <code>toMap()</code></td>
+      <td style="padding:8px 12px;">4.11.0 (2026-11), schultek.dev</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Bản đồ sang Android:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Android</th>
+      <th style="padding:8px 12px;text-align:left;">Flutter</th>
+      <th style="padding:8px 12px;text-align:left;">Khác biệt cần nhớ</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Gson (reflection)</td>
+      <td style="padding:8px 12px;">Không có tương đương</td>
+      <td style="padding:8px 12px;">Gson bỏ qua constructor nên field non-null của Kotlin có thể là <code>null</code>; Dart không có đường này</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Moshi codegen (KSP)</td>
+      <td style="padding:8px 12px;"><code>json_serializable</code></td>
+      <td style="padding:8px 12px;">Moshi sinh adapter lúc build Gradle; Dart chạy <code>build_runner</code> riêng</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">kotlinx.serialization</td>
+      <td style="padding:8px 12px;"><code>json_serializable</code> (+ freezed cho data class)</td>
+      <td style="padding:8px 12px;">kotlinx dùng compiler plugin, không có file sinh ra để đọc; mặc định <strong>lỗi</strong> khi gặp key lạ (<code>ignoreUnknownKeys = false</code>), json_serializable mặc định <strong>bỏ qua</strong></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>data class</code></td>
+      <td style="padding:8px 12px;">freezed, hoặc record/class tự viết <code>==</code></td>
+      <td style="padding:8px 12px;">Dart class mặc định so <code>==</code> theo identity</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>sealed class</code> + <code>@SerialName</code> / class discriminator</td>
+      <td style="padding:8px 12px;">freezed union + <code>unionKey</code></td>
+      <td style="padding:8px 12px;">kotlinx mặc định dùng key <code>type</code>, freezed mặc định <code>runtimeType</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Retrofit chọn converter (Gson, Moshi, kotlinx) bằng <code>Converter.Factory</code> (<a href="../../../../knowledge/android/docs/session_08/networks/retrofit.md" target="_blank" rel="noopener">Android 8.1.1 Retrofit</a>); ở Flutter, bước parse là lời gọi <code>fromJson</code> tường minh trong ApiClient hoặc repository.</p>
+
+<h2>Khi nào nên và không nên dùng</h2>
+
+<p><strong>Viết tay khi:</strong></p>
+
+<ul>
+  <li>Có ít model, hoặc một model có quy tắc parse đặc biệt mà annotation diễn đạt vụng (JSON không có key phân loại, phải đoán theo field).</li>
+  <li>Package nhỏ muốn không phụ thuộc <code>build_runner</code>.</li>
+</ul>
+
+<p><strong>json_serializable khi:</strong></p>
+
+<ul>
+  <li>Model là class thường đã có sẵn (hoặc không cần <code>==</code>/<code>copyWith</code>), chỉ thiếu phần JSON. Đây là lựa chọn docs.flutter.dev hướng dẫn cho dự án vừa và lớn.</li>
+</ul>
+
+<p><strong>freezed khi:</strong></p>
+
+<ul>
+  <li>Model dùng làm state (Riverpod 3 và <code>emit</code> của BLoC so state mới với state cũ bằng <code>==</code> để quyết định có báo thay đổi không, xem <a href="../../session_04/state/riverpod.md" target="_blank" rel="noopener">4.2.2 Riverpod</a>, <a href="../../session_04/state/bloc_cubit.md" target="_blank" rel="noopener">4.2.3 BLoC and Cubit</a>), cần <code>copyWith</code>, hoặc cần union. Đây là cấu hình của compass_app.</li>
+</ul>
+
+<p><strong>built_value hoặc dart_mappable khi:</strong></p>
+
+<ul>
+  <li>Dự án đã dùng sẵn (desktop_photo_search, nhiều codebase Google cũ dùng built_value), hoặc cần đa hình và generic phức tạp hơn mức freezed hỗ trợ dễ dàng. Không có lý do đổi một dự án đang ổn định sang thư viện khác chỉ vì cú pháp.</li>
+</ul>
+
+<p><strong>Không nên:</strong></p>
+
+<ul>
+  <li>Đưa <code>Map&lt;String, dynamic&gt;</code> lên quá tầng ApiClient/repository.</li>
+  <li>Dùng model freezed có <code>fromJson</code> cho mọi thứ "cho chắc": domain model không đi qua mạng không cần <code>fromJson</code>, bỏ đi để không ai vô tình dùng nó làm API model.</li>
+  <li>Chờ macros hay một tính năng ngôn ngữ chưa phát hành.</li>
+</ul>
+
+<h2>Sai lầm thường gặp</h2>
+
+<h3>1. Tưởng <code>on Exception</code> bắt được lỗi parse</h3>
+
+<pre data-lang="dart"><code>try {
+  return Result.ok(LoginResponse.fromJson(jsonDecode('{"token":"abc"}')));
+} on Exception catch (e) {
+  return Result.error(e);              // không bao giờ tới đây
+}
+// _TypeError: type 'Null' is not a subtype of type 'String' in type cast</code></pre>
+
+<p><strong>Lỗi lộ ra:</strong> server bỏ field <code>userId</code>, app báo lỗi chưa xử lý (đỏ màn hình ở debug, crash report ở release) thay vì màn hình lỗi. <code>TypeError</code>, <code>ArgumentError</code> là <code>Error</code>. <strong>Sửa:</strong> <code>checked: true</code> (lỗi thành <code>CheckedFromJsonException</code>), hoặc bắt lỗi parse tường minh tại ApiClient. compass_app chỉ bắt <code>on Exception</code>, nên trường hợp này lọt qua trong sample; khi chuyển thể vào app thật, thêm một trong hai cách.</p>
+
+<h3>2. Sửa tay file <code>.g.dart</code> hoặc quên chạy lại build</h3>
+
+<p>Từ <code>build_runner</code> 2.16, mỗi lần build sửa lại file sinh ra bị sửa tay (trừ khi chạy với <code>--keep-modified-outputs</code>), nên thay đổi tay mất. Ngược lại, với class thường dùng json_serializable, thêm một field có giá trị mặc định mà quên build thì <code>_$XFromJson</code> cũ vẫn compile được và field mới luôn mang giá trị mặc định, dù server đã gửi giá trị thật. <strong>Sửa:</strong> đổi hành vi qua annotation/<code>build.yaml</code>; chạy <code>watch</code> khi phát triển và <code>--only-check</code> trong CI.</p>
+
+<h3>3. Field <code>int</code> cho dữ liệu có thể là số thập phân</h3>
+
+<p><code>(json['x'] as num).toInt()</code> cắt <code>35.7</code> thành <code>35</code> mà không báo. <strong>Sửa:</strong> dùng <code>double</code> (hoặc <code>num</code>) cho mọi giá trị server không cam kết là số nguyên; nhiệt độ, toạ độ, phần trăm thường là trường hợp này.</p>
+
+<h3>4. Enum không có giá trị dự phòng</h3>
+
+<p>Server thêm <code>"condition":"fog"</code>, <code>$enumDecode</code> ném <code>ArgumentError</code>, và nếu parse cả danh sách bằng <code>map(...).toList()</code>, một phần tử làm hỏng cả danh sách. <strong>Sửa:</strong> <code>@JsonKey(unknownEnumValue: X.unknown)</code>, hoặc <code>JsonKey.nullForUndefinedEnumValue</code> cho field nullable; với union freezed dùng <code>fallbackUnion</code>.</p>
+
+<h3>5. Quên <code>explicitToJson</code> khi cần map thuần</h3>
+
+<p><code>toJson()</code> của object có object lồng nhau trả map chứa instance chứ không phải map con. <code>jsonEncode</code> vẫn đúng, nhưng so sánh <code>toJson()</code> trong test, hoặc đưa map cho API nhận <code>Map</code> thuần (Firestore là ví dụ docs.flutter.dev nêu) thì sai. <strong>Sửa:</strong> <code>explicitToJson: true</code> trên class hoặc <code>explicit_to_json: true</code> trong <code>build.yaml</code>.</p>
+
+<h3>6. <code>DateTime</code> giờ địa phương gửi lên server</h3>
+
+<p><code>DateTime(2026, 11, 29, 9).toIso8601String()</code> cho <code>2026-11-29T09:00:00.000</code>, không có <code>Z</code> hay offset; server mỗi nơi hiểu một kiểu. Ngược lại, chuỗi có offset khi đọc về đã thành UTC, hiển thị thẳng sẽ lệch giờ. <strong>Sửa:</strong> quy ước gửi UTC (<code>toUtc()</code>, hoặc <code>dateTimeUtc: true</code> của json_serializable từ 6.13), chỉ đổi sang giờ địa phương khi hiển thị (định dạng theo locale ở <a href="../../session_03/styling/localization_i18n.md" target="_blank" rel="noopener">3.2.3 Localization and Internationalization</a>).</p>
+
+<h3>7. Một class cho cả API, database và UI</h3>
+
+<p>Đổi tên field ở backend buộc sửa UI; thêm field chỉ UI cần (<code>isExpanded</code>) lọt vào JSON gửi lên. <strong>Sửa:</strong> API model ở <code>data/services</code>, domain model ở <code>domain/models</code>, repository map giữa hai bên như compass_app (mục 7).</p>
+
+<h3>8. Viết freezed theo cú pháp cũ</h3>
+
+<p>Code từ blog trước 2025: <code>@freezed class X with _$X</code> không có <code>abstract</code>/<code>sealed</code> báo lỗi với freezed 3+; gọi <code>state.when(...)</code> trên freezed 3.0 không có; <code>factory X(final int a)</code> lỗi với Dart 3.13. <strong>Sửa:</strong> thêm <code>abstract</code> (một constructor) hoặc <code>sealed</code> (union), dùng <code>switch</code> pattern matching, bỏ <code>final</code> trong tham số factory.</p>
+
+<h2>Lịch sử phát triển</h2>
+
+<ul>
+  <li><strong>2015-10</strong>: <code>built_value</code> 0.0.1, một trong những thư viện value type và serialization đầu tiên của Dart, từ đội Dart ở Google.</li>
+  <li><strong>2016-11</strong>: <code>build_runner</code> 0.1.0; <strong>2017-07</strong>: <code>json_serializable</code> 0.1.0; <strong>2018-07</strong>: json_serializable 1.0.</li>
+  <li><strong>2021-02</strong>: json_serializable 4.0 hỗ trợ null safety; code sinh ra phân biệt field nullable và non-null như hiện nay.</li>
+  <li><strong>2020-02</strong>: <code>freezed</code> 0.1.0; <strong>2021-11</strong>: 1.0; <strong>2022-04</strong>: 2.0.</li>
+  <li><strong>2023 (Dart 3.0)</strong>: sealed class, pattern matching và record khiến cả viết tay lẫn freezed thay đổi: union đọc bằng <code>switch</code> thay vì <code>when</code>/<code>map</code>.</li>
+  <li><strong>2025-01-29</strong>: Dart dừng dự án macros; package <code>macros</code> và <code>json</code> (<code>@JsonCodable</code>) sau đó bị đánh dấu discontinued.</li>
+  <li><strong>2025-02-25</strong>: freezed 3.0: class phải <code>abstract</code>/<code>sealed</code>, bỏ <code>when</code>/<code>map</code> (thêm lại ở 3.1, 2025-07), thêm mixed mode và kế thừa.</li>
+  <li><strong>2025-06 đến 2026-10</strong>: <code>build_runner</code> 2.5 đến 2.17 tập trung hiệu năng: builder AOT (2.10, 2025-10), <code>--only-check</code> và tự sửa file sinh ra bị sửa tay (2.16, 2026-07).</li>
+  <li><strong>2026</strong>: json_serializable 6.12 (2026-01) cho phép <code>@JsonKey</code> trên tham số constructor; 6.13 (2026-02) thêm <code>dateTimeUtc</code>; 6.14 (2026-05) thêm <code>explicitJsonNullWhenNonNullField</code>; 6.15 (2026-10) sửa nhiều trường hợp record, enum, converter.</li>
+  <li><strong>2026-08-12</strong>: Dart 3.13 có primary constructors; <strong>2026-08-22</strong>: freezed 4.0 hỗ trợ cú pháp này.</li>
+</ul>
+
+<h2>Kết nối hệ thống</h2>
+
+<ul>
+  <li><strong>Tiên quyết</strong>:
+<ul>
+  <li><a href="../../session_01/dart/variables_and_types.md" target="_blank" rel="noopener">1.2.1 Variables and Types</a>: <code>Object?</code>, <code>dynamic</code>, đọc JSON không để <code>dynamic</code> lan ra.</li>
+  <li><a href="../../session_01/dart/control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Patterns</a>: map pattern, exhaustiveness.</li>
+  <li><a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>: value equality, <code>copyWith</code> viết tay, sealed class, <code>Result</code>.</li>
+  <li><a href="../../session_01/async/isolates.md" target="_blank" rel="noopener">1.3.3 Isolates</a>: parse JSON lớn ngoài UI isolate.</li>
+</ul></li>
+  <li><strong>Trong Session 05</strong>:
+<ul>
+  <li><a href="http_rest_dio.md" target="_blank" rel="noopener">5.1.1 REST APIs with http and Dio</a>: lấy body từ response, xử lý status, đổi lỗi thành <code>Result</code>; bài này nhận body từ đó.</li>
+  <li><a href="authentication_tokens.md" target="_blank" rel="noopener">5.1.3 Authentication and Token Handling</a>: <code>LoginRequest</code>/<code>LoginResponse</code> của compass đi qua chính tầng parse này.</li>
+  <li><a href="websockets_graphql.md" target="_blank" rel="noopener">5.1.4 WebSockets and GraphQL</a>: message WebSocket thường là JSON nhiều loại, dùng union có <code>unionKey</code>; GraphQL client sinh model từ schema thay cho json_serializable.</li>
+  <li><a href="../index.md" target="_blank" rel="noopener">Tổng quan Session 05</a>.</li>
+</ul></li>
+  <li><strong>Liên quan</strong>: <a href="../../session_01/dart/dart_for_kotlin_devs.md" target="_blank" rel="noopener">1.1.1 Dart for Kotlin Developers</a> (vì sao không có reflection), <a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a> (ViewModel nhận <code>Result</code>), <a href="../../session_04/state/riverpod.md" target="_blank" rel="noopener">4.2.2 Riverpod</a> (cũng dùng <code>build_runner</code>).</li>
+  <li><strong>Học tiếp</strong>: 2.2.1 pub.dev and Package Management (chưa có bài) cho dev_dependencies và cách chọn package; 6.1.1 SharedPreferences and Secure Storage (chưa có bài) và 6.1.2 SQLite, Drift and Hive (chưa có bài) cho lưu model; 8.2.1 App Architecture and Layers (chưa có bài) cho API model và domain model; 11.1.1 Unit Testing and Mocking (chưa có bài) cho test <code>fromJson</code>.</li>
+</ul>
+
+<h2>Tham khảo</h2>
+
+<ul>
+  <li><a href="https://docs.flutter.dev/data-and-backend/serialization/json" target="_blank" rel="noopener">JSON and serialization</a>, docs.flutter.dev (phản ánh Flutter 3.50, cập nhật 2026-11-20): viết tay vs codegen, reflection và tree shaking, <code>explicitToJson</code>, lệnh build_runner.</li>
+  <li><a href="https://dart.dev/go/macros" target="_blank" rel="noopener">An update on Dart macros &amp; data serialization</a>, Vijay Menon, dart.dev, 2025-01-29.</li>
+  <li><a href="https://github.com/dart-lang/sdk/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Dart SDK CHANGELOG</a>: Dart 3.13.0 (2026-08-12), primary constructors.</li>
+  <li><a href="https://pub.dev/packages/json_serializable" target="_blank" rel="noopener">json_serializable</a> và <a href="https://github.com/google/json_serializable.dart/blob/master/json_serializable/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG</a>; <a href="https://github.com/google/json_serializable.dart/blob/master/json_annotation/lib/src/json_key.dart" target="_blank" rel="noopener">json_annotation <code>JsonKey</code></a>.</li>
+  <li><a href="https://pub.dev/packages/freezed" target="_blank" rel="noopener">freezed</a>: <a href="https://github.com/rrousselGit/freezed/blob/master/packages/freezed/README.md" target="_blank" rel="noopener">README</a> (primary constructors, <code>copyWith</code>, FromJson/ToJson, union types) và <a href="https://github.com/rrousselGit/freezed/blob/master/packages/freezed/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG</a> (3.0.0, 3.1.0, 4.0.0).</li>
+  <li><a href="https://pub.dev/packages/build_runner" target="_blank" rel="noopener">build_runner</a>: <a href="https://github.com/dart-lang/build/blob/master/build_runner/README.md" target="_blank" rel="noopener">README</a> và <a href="https://github.com/dart-lang/build/blob/master/build_runner/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG</a> (2.10, 2.16, 2.17).</li>
+  <li><a href="https://pub.dev/packages/built_value" target="_blank" rel="noopener">built_value</a>, <a href="https://pub.dev/packages/dart_mappable" target="_blank" rel="noopener">dart_mappable</a> (<a href="https://github.com/schultek/dart_mappable/blob/main/packages/dart_mappable/README.md" target="_blank" rel="noopener">README</a>); <a href="https://pub.dev/packages/macros" target="_blank" rel="noopener">macros</a> và <a href="https://pub.dev/packages/json" target="_blank" rel="noopener">json</a> (discontinued).</li>
+  <li>flutter/samples <a href="https://github.com/flutter/samples/tree/main/compass_app" target="_blank" rel="noopener">compass_app</a>: <code>app/pubspec.yaml</code>, <code>app/lib/data/services/api/model/**</code> (<code>login_response.dart</code> và <code>.freezed.dart</code>, <code>.g.dart</code> sinh ra; <code>user/user_api_model.dart</code>; <code>booking/booking_api_model.dart</code>), <code>app/lib/domain/models/**</code> (<code>activity/activity.g.dart</code>, <code>destination/destination.dart</code>, <code>user/user.dart</code>, <code>booking/booking.dart</code>), <code>app/lib/data/services/api/api_client.dart</code>, <code>app/lib/data/repositories/user/user_repository_remote.dart</code>, <code>app/lib/data/repositories/booking/booking_repository_remote.dart</code>, <code>server/lib/config/constants.dart</code>, <code>server/lib/routes/user.dart</code>, <code>server/lib/model/</code>.</li>
+  <li>flutter/samples <a href="https://github.com/flutter/samples/tree/main/desktop_photo_search" target="_blank" rel="noopener">desktop_photo_search</a>: <code>material/lib/src/unsplash/photo.dart</code>, <code>urls.dart</code>, <code>search_photos_response.dart</code>, <code>unsplash.dart</code>, <code>material/lib/src/serializers.dart</code>, <code>material/pubspec.yaml</code>.</li>
+  <li>Các ví dụ <code>Photo</code>/<code>SearchPage</code>, <code>HourlyForecast</code>, <code>AppNotification</code>, <code>UserProfile</code> và <code>UserApiModel</code> có <code>checked: true</code> đã được build bằng <code>build_runner</code> 2.17.1 với freezed 4.0.3 và json_serializable 6.15.2 trên Dart 3.13.7; output trong bài là output thật.</li>
+</ul>
+    `
+  },
+  'flutter-authentication-tokens': {
+    title: 'Authentication and Token Handling',
+    summary: 'Token-based authentication là cách app chứng minh danh tính trên từng request HTTP bằng một credential có hạn (access token) do authorization server cấp, gửi trong header Authorization; token handling là phần việc của app quanh credential đó - lấy, lưu, gắn, làm mới khi hết hạn và huỷ khi đăng xuất. Bài giải thích access/refresh token và JWT, gắn header tập trung, refresh một lần cho nhiều request cùng nhận 401 (kể cả QueuedInterceptor của Dio), auth state làm nguồn cho router, đăng nhập OAuth 2.0/OpenID Connect với PKCE qua trình duyệt hệ thống, và cách lưu token an toàn.',
+    status: 'published',
+    difficulty: 'advanced',
+    estimatedReadingTime: '32 phút',
+    depth: 'deep-dive',
+    tags: ['flutter', 'session-05', 'networking', 'authentication', 'access-token', 'refresh-token', 'jwt', 'dio', 'queued-interceptor', 'oauth2', 'openid-connect', 'pkce', 'flutter-appauth', 'secure-storage'],
+    domain: 'Flutter Development',
+    module: 'Session 05: Networking & APIs',
+    prerequisites: ['flutter.networking.http_rest_dio', 'flutter.async.futures_async_await', 'flutter.state.changenotifier_valuenotifier'],
+    related: ['flutter.session05.overview', 'flutter.networking.json_serialization_codegen', 'flutter.networking.websockets_graphql', 'flutter.dart.classes_mixins_sealed', 'flutter.state.provider'],
+    learningOutcomes: [
+      'Phân biệt được session cookie và bearer token, vai trò của access token và refresh token, và giải thích được vì sao client không được dựa vào payload của JWT để quyết định quyền.',
+      'Triển khai được tầng gắn header Authorization tập trung bằng wrapper http.BaseClient và interceptor Dio, với auth state trong một repository ChangeNotifier làm nguồn cho router redirect.',
+      'Xử lý được tình huống nhiều request đồng thời nhận 401 bằng đúng một lần refresh, retry mỗi request một lần với token mới, và đăng xuất khi refresh token bị từ chối.',
+      'Triển khai được đăng nhập OAuth 2.0 và OpenID Connect theo Authorization Code + PKCE qua trình duyệt hệ thống bằng flutter_appauth, kèm cấu hình redirect URI trên Android và iOS.',
+      'Nhận diện được các lỗi bảo mật thường gặp - lưu token trong SharedPreferences, log token, nhúng client secret vào app, đăng nhập qua WebView, refresh hoặc retry bằng chính client có interceptor refresh.'
+    ],
+    knowledgeGap: 'Thiếu kiến thức này, lập trình viên gắn token rải rác ở từng hàm gọi API, nên khi access token hết hạn thì ba request song song cùng gọi refresh, refresh token bị xoay vòng làm hai lần sau thất bại và người dùng bị đá ra màn đăng nhập "không rõ lý do". Họ retry bằng chính Dio có interceptor rồi gặp request treo vĩnh viễn, lưu token ở dạng chữ thường trong SharedPreferences (đi theo bản sao lưu của máy), nhúng client secret vào APK, và mở trang đăng nhập Google trong WebView để rồi bị nhà cung cấp chặn.',
+    updatedAt: '2026-11-29',
+    readTime: '32 phút',
+    content: `
+<h2>Vấn đề cần giải quyết</h2>
+
+<p>HTTP là giao thức <strong>stateless</strong> (không giữ trạng thái): server không nhớ request trước đến từ ai. Mỗi request tới một API cần đăng nhập phải tự mang theo bằng chứng danh tính. Ở <a href="http_rest_dio.md" target="_blank" rel="noopener">5.1.1 REST APIs with http and Dio</a> bạn đã gửi được request và map lỗi sang <code>Result</code>; khi API đòi đăng nhập, cách làm "cho chạy được" thường trông như sau:</p>
+
+<pre data-lang="dart"><code>// Mỗi hàm tự đọc token và tự gắn header: chạy được, cho tới ngày token hết hạn.
+Future&lt;List&lt;Destination&gt;&gt; getDestinations() async {
+  final prefs = SharedPreferencesAsync();
+  final token = await prefs.getString('TOKEN');              // token ở dạng chữ thường trên đĩa
+  final response = await http.get(
+    Uri.parse('$baseUrl/destination'),
+    headers: {'Authorization': 'Bearer $token'},             // lặp lại ở mọi hàm
+  );
+  if (response.statusCode == 401) {
+    await refreshToken();                                    // ba hàm song song: ba lần refresh
+    return getDestinations();                                // đệ quy, không giới hạn số lần
+  }
+  // ...
+}</code></pre>
+
+<p>Đoạn code trên lộ ra năm vấn đề mà bài này giải quyết:</p>
+
+<ul>
+  <li><strong>Gắn credential rải rác.</strong> Quên một chỗ là có một API trả 401; đổi kiểu token là sửa hàng chục hàm.</li>
+  <li><strong>Token hết hạn giữa chừng.</strong> Access token sống ngắn có chủ đích. Khi nó hết hạn, màn hình đang tải ba API song song nhận ba lỗi 401 cùng lúc. Nếu mỗi request tự refresh, server nhận ba lần refresh với cùng một refresh token; server bật <strong>refresh token rotation</strong> (mỗi lần refresh cấp refresh token mới và vô hiệu cái cũ) sẽ chấp nhận lần đầu và từ chối hai lần sau, app hiểu nhầm là phiên đã chết và đăng xuất người dùng.</li>
+  <li><strong>Trạng thái đăng nhập không có nguồn sự thật.</strong> Refresh thất bại thì ai báo cho router đưa người dùng về màn đăng nhập, và ai xoá token?</li>
+  <li><strong>Đăng nhập bằng nhà cung cấp bên ngoài</strong> (Google, Microsoft, Keycloak, Auth0...): app không được thấy mật khẩu, cũng không giữ được bí mật nào vì mã của app có thể bị dịch ngược.</li>
+  <li><strong>Lưu trữ.</strong> Token nằm ở đâu để vừa sống qua lần mở app sau, vừa không bị đọc trộm.</li>
+</ul>
+
+<h2>Sau khi học xong</h2>
+
+<ul>
+  <li>Phân biệt được session cookie và bearer token, vai trò của access token và refresh token, và giải thích được vì sao client không được dựa vào payload của JWT để quyết định quyền.</li>
+  <li>Triển khai được tầng gắn header Authorization tập trung bằng wrapper http.BaseClient và interceptor Dio, với auth state trong một repository ChangeNotifier làm nguồn cho router redirect.</li>
+  <li>Xử lý được tình huống nhiều request đồng thời nhận 401 bằng đúng một lần refresh, retry mỗi request một lần với token mới, và đăng xuất khi refresh token bị từ chối.</li>
+  <li>Triển khai được đăng nhập OAuth 2.0 và OpenID Connect theo Authorization Code + PKCE qua trình duyệt hệ thống bằng flutter_appauth, kèm cấu hình redirect URI trên Android và iOS.</li>
+  <li>Nhận diện được các lỗi bảo mật thường gặp - lưu token trong SharedPreferences, log token, nhúng client secret vào app, đăng nhập qua WebView, refresh hoặc retry bằng chính client có interceptor refresh.</li>
+</ul>
+
+<h2>Authentication and Token Handling là gì?</h2>
+
+<p><strong>Token-based authentication</strong> (xác thực bằng token) là cách app chứng minh danh tính trên từng request HTTP bằng một <strong>credential có hạn</strong>, gọi là access token, do authorization server cấp và gửi trong header <code>Authorization: Bearer &lt;token&gt;</code>. <strong>Token handling</strong> là toàn bộ phần việc của app quanh credential đó: lấy, lưu, gắn vào request, làm mới khi hết hạn và huỷ khi đăng xuất.</p>
+
+<p><strong>Mental model: thẻ ra vào toà nhà.</strong> Access token là <strong>thẻ ngày</strong>: quẹt được ở mọi cửa (mọi API), hết hạn sau vài phút đến một giờ, mất thẻ thì thiệt hại có giới hạn. Refresh token là <strong>giấy hẹn đổi thẻ</strong>: không quẹt được ở cửa nào, chỉ mang tới <strong>quầy lễ tân</strong> (token endpoint) để đổi lấy thẻ ngày mới. Đăng nhập OAuth là đi tới <strong>quầy của toà nhà khác</strong> (nhà cung cấp danh tính) bằng trình duyệt, trình giấy tờ ở đó, rồi mang về một mã để đổi thẻ: app không bao giờ cầm giấy tờ gốc (mật khẩu).</p>
+
+<h2>Cách hoạt động</h2>
+
+<h3>1. Session cookie và bearer token</h3>
+
+<p>Có hai cách phổ biến để request mang theo danh tính:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;"></th>
+      <th style="padding:8px 12px;text-align:left;">Session cookie</th>
+      <th style="padding:8px 12px;text-align:left;">Bearer token</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Server lưu gì</td>
+      <td style="padding:8px 12px;">Bảng phiên (session id → người dùng)</td>
+      <td style="padding:8px 12px;">Không bắt buộc (token tự chứa thông tin, hoặc tra ở authorization server)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Client gửi thế nào</td>
+      <td style="padding:8px 12px;">Header <code>Cookie</code>, trình duyệt tự gửi theo domain</td>
+      <td style="padding:8px 12px;">Header <code>Authorization: Bearer ...</code>, app tự gắn</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Ai quản lý vòng đời</td>
+      <td style="padding:8px 12px;">Trình duyệt (cookie jar)</td>
+      <td style="padding:8px 12px;">App</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Rủi ro chính</td>
+      <td style="padding:8px 12px;">CSRF (trình duyệt tự gửi cookie cho request do trang khác tạo)</td>
+      <td style="padding:8px 12px;">Token bị lộ thì ai cầm cũng dùng được tới khi hết hạn</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Hợp với</td>
+      <td style="padding:8px 12px;">Web app cùng domain</td>
+      <td style="padding:8px 12px;">Mobile, SPA, API dùng chung nhiều client</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>"Bearer" nghĩa đen là <strong>người cầm</strong>: ai đưa ra token thì được đối xử như chủ token (RFC 6750). Đó là lý do token phải ngắn hạn và được lưu kỹ.</p>
+
+<p>Với Flutter trên mobile, bearer token là lựa chọn tự nhiên: <code>dart:io</code> <code>HttpClient</code>, package <code>http</code> và Dio <strong>không tự lưu cookie</strong> giữa các request như trình duyệt (Dio cần thêm <code>dio_cookie_manager</code> nếu muốn). Trên Flutter web, request đi qua trình duyệt nên cookie lại do trình duyệt quản lý; bài này tập trung vào mobile.</p>
+
+<h3>2. Access token, refresh token và JWT</h3>
+
+<p>Khi đăng nhập hoặc refresh thành công, token endpoint trả về một <strong>token response</strong> theo RFC 6749 mục 5.1:</p>
+
+<pre data-lang="json"><code>{
+  "access_token": "eyJhbGciOiJSUzI1NiIsImtpZCI6Ij...",
+  "token_type": "Bearer",
+  "expires_in": 3600,
+  "refresh_token": "8xLOxBtZp8",
+  "scope": "openid profile api"
+}</code></pre>
+
+<ul>
+  <li><strong><code>access_token</code></strong>: thẻ ngày. Gửi kèm mọi request tới API.</li>
+  <li><strong><code>expires_in</code></strong>: số giây thẻ còn hiệu lực, tính từ lúc server trả response.</li>
+  <li><strong><code>refresh_token</code></strong>: giấy hẹn đổi thẻ. Chỉ gửi tới token endpoint, với <code>grant_type=refresh_token</code> (RFC 6749 mục 6). Server có thể trả kèm refresh token mới (rotation); khi đó app phải thay cái cũ.</li>
+</ul>
+
+<p><strong>JWT</strong> (JSON Web Token, RFC 7519) là một định dạng token phổ biến: ba phần base64url nối bằng dấu chấm, <code>header.payload.signature</code>. Payload chứa <strong>claim</strong> (khẳng định về người dùng và token) như <code>sub</code> (id người dùng), <code>exp</code> (thời điểm hết hạn, giây Unix), <code>iss</code> (ai cấp), <code>aud</code> (cấp cho ai). Chữ ký giúp <strong>server</strong> kiểm tra token không bị sửa.</p>
+
+<p>Điểm then chốt với client: <strong>app không có khoá để kiểm tra chữ ký</strong>, nên mọi thứ đọc được từ payload chỉ là dữ liệu chưa xác minh. Đọc <code>name</code> để hiện lời chào thì được; dựa vào <code>role: admin</code> trong payload để mở màn quản trị thì sai, vì quyền thật do server quyết định ở mỗi request. Hơn nữa, theo OAuth 2.0, access token là <strong>opaque</strong> (không trong suốt) với client: hôm nay nhà cung cấp dùng JWT, mai có thể đổi sang chuỗi ngẫu nhiên. Muốn biết khi nào hết hạn, dùng <code>expires_in</code> của token response chứ không giải mã access token.</p>
+
+<p>Với OpenID Connect (phần 7), server trả thêm <strong>ID token</strong>: một JWT mô tả người dùng, dành cho <strong>client</strong> đọc (thư viện như AppAuth kiểm tra nó khi đăng nhập). ID token không phải để gửi lên API; API nhận access token.</p>
+
+<h4>Ví dụ: tính thời điểm hết hạn từ token response</h4>
+
+<p><strong>Bài toán</strong>: lưu cặp token sau khi đăng nhập sao cho lần mở app sau biết thẻ ngày đã hết hạn hay chưa, mà không giải mã access token.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li>Nhận token response, đọc <code>access_token</code>, <code>refresh_token</code>, <code>expires_in</code>.</li>
+  <li>Đổi <code>expires_in</code> (tương đối) sang thời điểm tuyệt đối <code>expiresAt</code>, trừ hao 30 giây cho độ lệch đồng hồ và độ trễ mạng.</li>
+  <li>Nếu response không có <code>refresh_token</code> mới (server không xoay vòng), giữ refresh token cũ.</li>
+  <li>Mã hoá thành JSON để lưu; đọc lại bằng <code>fromJson</code>.</li>
+</ol>
+
+<pre data-lang="dart"><code>// token_pair.dart
+final class TokenPair {
+  const TokenPair({
+    required this.accessToken,
+    required this.refreshToken,
+    required this.expiresAt,
+  });
+
+  final String accessToken;
+  final String refreshToken;
+  final DateTime expiresAt;
+
+  static const _clockSkew = Duration(seconds: 30);
+
+  factory TokenPair.fromTokenResponse(
+    Map&lt;String, Object?&gt; json, {
+    String? previousRefreshToken,
+    DateTime? now,
+  }) {
+    return switch (json) {
+      {'access_token': String access, 'expires_in': int expiresIn} =&gt; TokenPair( // (1)
+          accessToken: access,
+          refreshToken: switch (json['refresh_token']) {                         // (3)
+            String rotated =&gt; rotated,
+            _ =&gt; previousRefreshToken ??
+                (throw const FormatException('Thiếu refresh_token')),
+          },
+          expiresAt: (now ?? DateTime.now())                                     // (2)
+              .add(Duration(seconds: expiresIn))
+              .subtract(_clockSkew),
+        ),
+      _ =&gt; throw const FormatException('Token response không hợp lệ'),
+    };
+  }
+
+  bool get isExpired =&gt; DateTime.now().isAfter(expiresAt);
+
+  Map&lt;String, Object?&gt; toJson() =&gt; {                                             // (4)
+        'access_token': accessToken,
+        'refresh_token': refreshToken,
+        'expires_at': expiresAt.toUtc().toIso8601String(),
+      };
+
+  factory TokenPair.fromJson(Map&lt;String, Object?&gt; json) =&gt; switch (json) {
+        {
+          'access_token': String access,
+          'refresh_token': String refresh,
+          'expires_at': String expiresAt,
+        } =&gt;
+          TokenPair(
+            accessToken: access,
+            refreshToken: refresh,
+            expiresAt: DateTime.parse(expiresAt),
+          ),
+        _ =&gt; throw const FormatException('TokenPair đã lưu bị hỏng'),
+      };
+}</code></pre>
+
+<p>Model viết tay bằng pattern matching như <a href="../../session_01/dart/control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Pattern Matching</a>; dùng <code>json_serializable</code> hay <code>freezed</code> thay thế là chuyện của <a href="json_serialization_codegen.md" target="_blank" rel="noopener">5.1.2 JSON Serialization and Codegen</a>.</p>
+
+<p><strong>Kết quả</strong>: <code>TokenPair.fromTokenResponse({'access_token': 'a', 'expires_in': 3600, 'refresh_token': 'r'})</code> cho <code>expiresAt</code> sớm hơn một giờ sau 30 giây; thiếu <code>refresh_token</code> mà không truyền <code>previousRefreshToken</code> thì ném <code>FormatException</code> thay vì lưu một cặp không dùng được.</p>
+
+<h3>3. Gắn header Authorization ở một chỗ</h3>
+
+<p>Quy tắc: <strong>tầng gọi mạng gắn header, tầng auth giữ token</strong>, và hai tầng nối với nhau qua một hợp đồng hẹp. Sample <code>compass_app</code> của Flutter team làm đúng như vậy: <code>ApiClient</code> chỉ biết một hàm <code>AuthHeaderProvider</code> trả về giá trị header (hoặc <code>null</code>), còn <code>AuthRepositoryRemote</code> là nơi duy nhất cầm token và tự "cắm" hàm đó vào <code>ApiClient</code> khi được tạo.</p>
+
+<h4>Ví dụ: compass_app gắn token vào mọi request tới server</h4>
+
+<p><strong>Bài toán</strong>: mọi API của compass (<code>/continent</code>, <code>/destination</code>, <code>/booking</code>...) đòi header <code>Authorization: Bearer &lt;token&gt;</code>; server trả 401 nếu thiếu. <code>ApiClient</code> không được phụ thuộc vào nơi lưu token.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li>Khi tạo <code>AuthRepositoryRemote</code>, constructor gán <code>_apiClient.authHeaderProvider = _authHeaderProvider</code>.</li>
+  <li>Một ViewModel gọi repository, repository gọi <code>apiClient.getDestinations()</code>.</li>
+  <li><code>ApiClient</code> mở request bằng <code>HttpClient</code> của <code>dart:io</code>, rồi gọi <code>_authHeader(request.headers)</code>.</li>
+  <li><code>_authHeader</code> gọi provider: có token thì trả <code>'Bearer &lt;token&gt;'</code>, chưa đăng nhập thì <code>null</code> và không gắn gì.</li>
+  <li>Server (middleware <code>authRequests</code> của <code>compass_app/server</code>) so header với token nó đã cấp: khớp thì cho qua, không khớp trả 401.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant R as AuthRepositoryRemote
+    participant C as ApiClient
+    participant S as compass server
+    R-&gt;&gt;C: (1) authHeaderProvider = _authHeaderProvider
+    Note over C: (2) repository khác gọi getDestinations
+    C-&gt;&gt;C: (3) mở request, gọi _authHeader
+    C-&gt;&gt;R: (4) gọi provider
+    R--&gt;&gt;C: "Bearer token" hoặc null
+    C-&gt;&gt;S: (5) GET /destination kèm Authorization
+    S--&gt;&gt;C: 200 hoặc 401
+</div>
+
+<pre data-lang="dart"><code>// data/services/api/api_client.dart (rút gọn)
+typedef AuthHeaderProvider = String? Function();
+
+class ApiClient {
+  AuthHeaderProvider? _authHeaderProvider;
+
+  set authHeaderProvider(AuthHeaderProvider authHeaderProvider) {
+    _authHeaderProvider = authHeaderProvider;                  // (1) nhận từ repository
+  }
+
+  Future&lt;void&gt; _authHeader(HttpHeaders headers) async {
+    final header = _authHeaderProvider?.call();                // (4)
+    if (header != null) {
+      headers.add(HttpHeaders.authorizationHeader, header);
+    }
+  }
+
+  Future&lt;Result&lt;List&lt;Destination&gt;&gt;&gt; getDestinations() async {  // (2)
+    final client = _clientFactory();
+    try {
+      final request = await client.get(_host, _port, '/destination');
+      await _authHeader(request.headers);                      // (3)
+      final response = await request.close();                  // (5)
+      // ... 200 thì parse, khác 200 thì Result.error
+    } finally {
+      client.close();
+    }
+  }
+}
+
+// data/repositories/auth/auth_repository_remote.dart (rút gọn)
+class AuthRepositoryRemote extends AuthRepository {
+  AuthRepositoryRemote({required ApiClient apiClient, /* ... */})
+      : _apiClient = apiClient {
+    _apiClient.authHeaderProvider = _authHeaderProvider;       // (1)
+  }
+
+  String? _authToken;
+
+  String? _authHeaderProvider() =&gt;
+      _authToken != null ? 'Bearer $_authToken' : null;        // (4)
+}</code></pre>
+
+<p>Chuyển thể từ <code>flutter/samples</code> <code>compass_app/app/lib/data/services/api/api_client.dart</code> và <code>data/repositories/auth/auth_repository_remote.dart</code> (rút gọn, giữ nguyên cơ chế); phía server là <code>compass_app/server/lib/middleware/auth.dart</code>.</p>
+
+<p><strong>Kết quả</strong>: đổi nơi lưu token hay kiểu token chỉ sửa <code>AuthRepositoryRemote</code>; <code>ApiClient</code> không đổi. Trong test, <code>ApiClient</code> nhận một provider giả trả chuỗi cố định.</p>
+
+<p>Server của compass tự ghi rõ token của nó <strong>không hết hạn và không an toàn</strong>, chỉ để minh hoạ kiến trúc. Vì token không hết hạn nên sample không cần refresh; các phần sau bổ sung đúng phần còn thiếu đó. Hai cách gắn header khác dùng cùng nguyên tắc:</p>
+
+<ul>
+  <li><strong>Package <code>http</code></strong>: viết một lớp kế thừa <code>http.BaseClient</code> và override <code>send</code> (phần 5). Mọi <code>get/post</code> của client đó đều đi qua <code>send</code>.</li>
+  <li><strong>Dio</strong>: một <code>Interceptor</code> gắn header trong <code>onRequest</code> (cơ chế chuỗi interceptor ở <a href="http_rest_dio.md" target="_blank" rel="noopener">5.1.1</a>; bản dùng cho auth ở phần 6).</li>
+</ul>
+
+<h3>4. Auth state là nguồn sự thật cho router</h3>
+
+<p>Ai cần biết người dùng đã đăng nhập hay chưa? Router (chặn màn hình cần đăng nhập), màn đăng nhập (chuyển đi khi xong), nút đăng xuất, và tầng mạng (refresh thất bại thì phải đăng xuất). Nếu mỗi nơi tự giữ một cờ <code>isLoggedIn</code>, chúng sẽ lệch nhau. Compass đặt <strong>một</strong> nguồn: <code>AuthRepository</code> là một <code>ChangeNotifier</code> (<a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>); <code>GoRouter</code> nghe nó qua <code>refreshListenable</code> và chạy lại <code>redirect</code> mỗi khi nó <code>notifyListeners()</code>.</p>
+
+<p>GoRouter được học kỹ ở 8.1.1 GoRouter and Navigator 2.0 (chưa có bài). Ở đây chỉ cần hai tham số: <code>redirect</code> là hàm được gọi trước mỗi lần điều hướng, trả về đường dẫn mới hoặc <code>null</code> để giữ nguyên; <code>refreshListenable</code> là một <code>Listenable</code> mà khi nó báo, router chạy lại <code>redirect</code> cho vị trí hiện tại.</p>
+
+<h4>Ví dụ: compass_app tự về màn đăng nhập khi đăng xuất</h4>
+
+<p><strong>Bài toán</strong>: người dùng chưa đăng nhập không được vào màn Home; đăng nhập xong tự vào Home; bấm đăng xuất ở bất kỳ đâu thì về <code>/login</code>.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li>App khởi động, router gọi <code>_redirect</code> cho <code>initialLocation</code> (<code>/</code>).</li>
+  <li><code>_redirect</code> đọc <code>isAuthenticated</code>. Lần đầu repository chưa có cache nên đọc token từ storage; không có token thì trả <code>false</code>.</li>
+  <li>Chưa đăng nhập: <code>_redirect</code> trả <code>/login</code>.</li>
+  <li>Người dùng đăng nhập; <code>login()</code> lưu token, đặt <code>_isAuthenticated = true</code>, và trong <code>finally</code> gọi <code>notifyListeners()</code>.</li>
+  <li>Router (đã đăng ký qua <code>refreshListenable</code>) chạy lại <code>_redirect</code>: đã đăng nhập mà đang ở <code>/login</code> thì trả <code>/</code> (Home).</li>
+  <li>Về sau, <code>logout()</code> hoặc refresh thất bại xoá token, gọi <code>notifyListeners()</code>; <code>_redirect</code> lại trả <code>/login</code>.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant G as GoRouter
+    participant A as AuthRepositoryRemote
+    participant P as Token storage
+    G-&gt;&gt;A: (1)(2) redirect đọc isAuthenticated
+    A-&gt;&gt;P: đọc token lần đầu
+    P--&gt;&gt;A: null
+    A--&gt;&gt;G: false
+    G-&gt;&gt;G: (3) chuyển tới /login
+    Note over A: (4) login thành công, lưu token, notifyListeners
+    A-&gt;&gt;G: (5) refreshListenable báo
+    G-&gt;&gt;A: chạy lại redirect, isAuthenticated = true
+    G-&gt;&gt;G: (5) từ /login chuyển tới /
+    Note over A: (6) logout hoặc refresh thất bại, notifyListeners
+    A-&gt;&gt;G: router lại chuyển tới /login
+</div>
+
+<pre data-lang="dart"><code>// data/repositories/auth/auth_repository.dart
+abstract class AuthRepository extends ChangeNotifier {
+  /// Future vì lần đầu phải đọc trạng thái đã lưu.
+  Future&lt;bool&gt; get isAuthenticated;                                // (2)
+  Future&lt;Result&lt;void&gt;&gt; login({required String email, required String password});
+  Future&lt;Result&lt;void&gt;&gt; logout();
+}
+
+// data/repositories/auth/auth_repository_remote.dart (rút gọn)
+@override
+Future&lt;bool&gt; get isAuthenticated async {
+  if (_isAuthenticated != null) return _isAuthenticated!;          // đã có cache
+  await _fetch();                                                  // (2) đọc token đã lưu
+  return _isAuthenticated ?? false;
+}
+
+@override
+Future&lt;Result&lt;void&gt;&gt; login({required String email, required String password}) async {
+  try {
+    final result = await _authApiClient.login(
+      LoginRequest(email: email, password: password),
+    );
+    switch (result) {
+      case Ok&lt;LoginResponse&gt;():
+        _isAuthenticated = true;
+        _authToken = result.value.token;
+        return await _sharedPreferencesService.saveToken(result.value.token); // (4)
+      case Error&lt;LoginResponse&gt;():
+        return Result.error(result.error);
+    }
+  } finally {
+    notifyListeners();                                             // (4) báo cho router
+  }
+}
+
+// routing/router.dart (rút gọn)
+GoRouter router(AuthRepository authRepository) =&gt; GoRouter(
+      initialLocation: Routes.home,                                // (1)
+      redirect: _redirect,
+      refreshListenable: authRepository,                           // (5)(6)
+      routes: [/* login, home và các route con */],
+    );
+
+Future&lt;String?&gt; _redirect(BuildContext context, GoRouterState state) async {
+  final loggedIn = await context.read&lt;AuthRepository&gt;().isAuthenticated;
+  final loggingIn = state.matchedLocation == Routes.login;
+  if (!loggedIn) return Routes.login;                              // (3)(6)
+  if (loggingIn) return Routes.home;                               // (5)
+  return null;
+}</code></pre>
+
+<p>Chuyển thể từ <code>compass_app/app/lib/data/repositories/auth/auth_repository.dart</code>, <code>auth_repository_remote.dart</code> và <code>routing/router.dart</code> (rút gọn; <code>context.read</code> là của <code>provider</code>, xem <a href="../../session_04/state/provider.md" target="_blank" rel="noopener">4.2.1 Provider</a>).</p>
+
+<p><strong>Kết quả</strong>: <code>LoginViewModel</code> và <code>LogoutViewModel</code> của compass không gọi <code>context.go</code> sau khi đăng nhập hay đăng xuất; chúng chỉ gọi repository qua <code>Command</code>, router tự chuyển màn. Đó cũng là đường mà phần 5 dùng để đăng xuất khi refresh thất bại: tầng mạng chỉ cần làm repository đổi state.</p>
+
+<h3>5. Refresh khi 401, kể cả nhiều request đồng thời</h3>
+
+<p>Có hai thời điểm để đổi thẻ:</p>
+
+<ul>
+  <li><strong>Chủ động (proactive)</strong>: trước khi gửi, thấy <code>expiresAt</code> đã qua thì refresh trước. Tiết kiệm một vòng 401, nhưng không đủ: server có thể thu hồi token sớm, hoặc đồng hồ máy sai.</li>
+  <li><strong>Phản ứng (reactive)</strong>: gửi bình thường, nhận 401 thì refresh rồi gửi lại. Đây là lưới an toàn bắt buộc phải có; refresh chủ động chỉ là tối ưu thêm.</li>
+</ul>
+
+<p>Phần khó là khi <strong>nhiều request cùng nhận 401</strong> (một màn hình thường tải vài API song song). Một tầng refresh đúng phải đảm bảo bốn điều:</p>
+
+<ol>
+  <li><strong>Đúng một lần refresh</strong> cho một lứa 401: các request đến sau chờ kết quả của lần refresh đang chạy, không tự gọi thêm.</li>
+  <li><strong>So token đã dùng với token hiện tại</strong>: request mang token cũ tới sau khi refresh đã xong thì không refresh nữa, chỉ gửi lại với token mới.</li>
+  <li><strong>Retry đúng một lần</strong>: token mới vẫn bị 401 thì trả lỗi, không lặp vô hạn.</li>
+  <li><strong>Phân biệt "refresh bị từ chối" với "refresh lỗi mạng"</strong>: token endpoint trả <code>400 invalid_grant</code> (RFC 6749 mục 5.2) nghĩa là giấy hẹn đổi thẻ đã vô hiệu, phải đăng xuất; mất mạng lúc refresh thì giữ phiên, chỉ báo lỗi cho request đó.</li>
+</ol>
+
+<h4>Ví dụ: hai API của màn hồ sơ cùng nhận 401</h4>
+
+<p><strong>Bài toán</strong>: màn hồ sơ gọi song song <code>GET /user</code> và <code>GET /booking</code>. Access token T1 vừa hết hạn. Yêu cầu: một lần refresh, cả hai request thành công với T2; nếu refresh token đã bị thu hồi thì đăng xuất và router về <code>/login</code>.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li>Request A (<code>/user</code>) và request B (<code>/booking</code>) gửi với T1, cùng nhận 401.</li>
+  <li>A vào tầng refresh trước. Token A đã dùng (T1) đúng bằng token hiện tại, nên A <strong>khởi động</strong> refresh.</li>
+  <li>B vào sau. Refresh đang chạy, nên B <strong>chờ cùng kết quả</strong> thay vì gọi thêm (B nhận lại đúng <code>Future</code> của A).</li>
+  <li>Tầng refresh gọi token endpoint với refresh token, bằng một client <strong>không có</strong> logic auth.</li>
+  <li>Server trả T2 (kèm refresh token mới nếu rotation); tầng auth lưu cặp mới vào secure storage.</li>
+  <li>A và B mỗi request gửi lại <strong>một lần</strong> với T2, nhận 200; kết quả trả về ViewModel như chưa từng có 401.</li>
+  <li>Nhánh lỗi: token endpoint trả <code>400 invalid_grant</code>. Tầng auth xoá token, đặt trạng thái chưa đăng nhập, gọi <code>notifyListeners()</code>; A và B nhận <code>null</code> và trả 401 cho caller.</li>
+  <li>Router nghe repository, chạy lại <code>redirect</code>, đưa người dùng về <code>/login</code>.</li>
+</ol>
+
+<div class="archify-embed" data-src="archify/flutter/s05-flutter-token-refresh.html" data-title="Nhiều request cùng 401: một lần refresh">
+  <a class="archify-full" href="archify/flutter/s05-flutter-token-refresh.html" target="_blank" rel="noopener">Mở toàn màn hình ↗</a>
+</div>
+
+<p>Điều (1) "đúng một lần refresh" trong Dart chỉ cần <strong>giữ lại <code>Future</code> đang chạy</strong>. Dart chạy trên một event loop (<a href="../../session_01/async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and async/await</a>), nên đoạn "kiểm tra có refresh đang chạy chưa, chưa thì tạo" giữa hai <code>await</code> không bị chen ngang; không cần lock như <code>synchronized</code> của Kotlin.</p>
+
+<p>Code dưới đây dùng package <code>http</code>: một <code>TokenSource</code> (hợp đồng hẹp mà tầng auth cung cấp cho tầng mạng), một <code>RefreshGate</code> gói kỹ thuật single-flight, và <code>AuthClient</code> kế thừa <code>http.BaseClient</code>.</p>
+
+<pre data-lang="dart"><code>// auth/token_source.dart
+/// Hợp đồng tầng mạng cần từ tầng auth.
+abstract interface class TokenSource {
+  String? get accessToken;
+
+  /// Gọi khi một request dùng [usedToken] bị 401.
+  /// Trả token mới để retry, hoặc null nếu không retry được
+  /// (đã đăng xuất, hoặc refresh lỗi).
+  Future&lt;String?&gt; refreshAfter401(String usedToken);
+}
+
+// auth/refresh_gate.dart
+/// Single-flight: mọi lời gọi trong lúc một lần refresh đang chạy
+/// nhận chung một Future.
+class RefreshGate {
+  Future&lt;String?&gt;? _inFlight;
+
+  Future&lt;String?&gt; run(Future&lt;String?&gt; Function() refresh) =&gt;
+      _inFlight ??= refresh().whenComplete(() =&gt; _inFlight = null);   // (2)(3)
+}
+
+// data/services/api/auth_client.dart
+class AuthClient extends http.BaseClient {
+  AuthClient(this._tokens, {http.Client? inner}) : _inner = inner ?? http.Client();
+
+  final TokenSource _tokens;
+  final http.Client _inner;
+
+  @override
+  Future&lt;http.StreamedResponse&gt; send(http.BaseRequest request) async {
+    final usedToken = _tokens.accessToken;
+    final response = await _inner.send(_copyWithToken(request, usedToken));
+    if (response.statusCode != 401 || usedToken == null) return response; // (1)
+
+    await response.stream.drain&lt;void&gt;();               // bỏ body 401 để giải phóng kết nối
+    final freshToken = await _tokens.refreshAfter401(usedToken);          // (2)-(5), (7)
+    if (freshToken == null) {
+      return http.StreamedResponse(const Stream.empty(), 401, request: request);
+    }
+    return _inner.send(_copyWithToken(request, freshToken));              // (6) chỉ một lần
+  }
+
+  /// Một BaseRequest chỉ gửi được một lần (bị "finalize"), nên mỗi lần gửi tạo bản sao.
+  http.BaseRequest _copyWithToken(http.BaseRequest original, String? token) {
+    if (original is! http.Request) {
+      throw UnsupportedError('AuthClient chỉ retry được http.Request');
+    }
+    final copy = http.Request(original.method, original.url)
+      ..headers.addAll(original.headers)
+      ..encoding = original.encoding
+      ..bodyBytes = original.bodyBytes;
+    if (token != null) {
+      copy.headers[HttpHeaders.authorizationHeader] = 'Bearer $token';
+    }
+    return copy;
+  }
+
+  @override
+  void close() =&gt; _inner.close();
+}</code></pre>
+
+<p><code>refreshAfter401</code> (so token, phân biệt từ chối với lỗi mạng, đăng xuất) được cài trong repository ở mục Ví dụ thực tế, nơi giữ token và auth state.</p>
+
+<p><strong>Kết quả</strong>: nhiều request (kể cả <code>post</code> có body JSON) cùng nhận 401 chỉ tạo <strong>một</strong> request tới token endpoint rồi mỗi request gửi lại một lần; refresh bị từ chối thì tất cả trả 401. <code>MultipartRequest</code> và <code>StreamedRequest</code> không đọc lại được body nên không được retry; upload lớn nên refresh chủ động trước khi gửi. Điều (2) chính là double-check token trong <code>Authenticator</code> của OkHttp (bài <a href="../../../../knowledge/android/docs/session_08/networks/okhttp.md" target="_blank" rel="noopener">OkHttp</a>, mục "Nhiều request cùng nhận 401"), chỉ khác lock được thay bằng một <code>Future</code> dùng chung.</p>
+
+<h3>6. Dio: interceptor auth với QueuedInterceptor</h3>
+
+<p>Với Dio, gắn token và refresh nằm trong một interceptor. <code>Interceptor</code> thường chạy callback async của các request <strong>song song</strong>, nên <code>onError</code> của A và B có thể cùng refresh. Dio có sẵn <strong><code>QueuedInterceptor</code></strong> (từ 4.0.2): mỗi loại callback có một hàng đợi riêng, callback của request sau chỉ chạy khi request trước đã gọi <code>handler.next</code>, <code>resolve</code> hoặc <code>reject</code> (cơ chế ở Deep Dive). Nhờ đó điều (1) có sẵn, nhưng điều (2) vẫn bắt buộc: tới lượt B thì token hiện tại đã là T2, B phải nhận ra T1 đã cũ và chỉ gửi lại. Ví dụ chính thức <code>queued_interceptor_crsftoken.dart</code> của Dio làm đúng phép so sánh này.</p>
+
+<h4>Ví dụ: AuthInterceptor cho Dio</h4>
+
+<p><strong>Bài toán</strong>: cùng yêu cầu như phần 5, nhưng tầng mạng là Dio; interceptor dùng chung <code>TokenSource</code> với bản <code>http</code>.</p>
+
+<p><strong>Luồng chạy</strong> (số bước như sơ đồ phần 5):</p>
+
+<ol>
+  <li><code>onRequest</code> gắn <code>Authorization: Bearer &lt;token hiện tại&gt;</code>. Request A và B nhận 401; <code>onError</code> của A chạy, của B xếp hàng.</li>
+  <li><code>onError</code> của A lấy token A đã dùng từ header của chính request đó và gọi <code>refreshAfter401</code>; token đó bằng token hiện tại nên refresh chạy.</li>
+  <li><code>onError</code> của B đợi trong hàng đợi của <code>QueuedInterceptor</code>. Tới lượt, <code>refreshAfter401(T1)</code> thấy token hiện tại đã là T2 và trả ngay T2, không refresh.</li>
+  <li>Refresh đi qua client riêng, không qua Dio này.</li>
+  <li>Token mới được lưu (trong repository).</li>
+  <li>Gửi lại bằng <strong><code>retryDio</code></strong>, một Dio khác không có <code>AuthInterceptor</code>; thành công thì <code>handler.resolve(response)</code>.</li>
+  <li><code>refreshAfter401</code> trả <code>null</code>: <code>handler.next(err)</code> để lỗi 401 đi tiếp tới caller (repository đã đăng xuất).</li>
+</ol>
+
+<pre data-lang="dart"><code>// data/services/api/auth_interceptor.dart
+class AuthInterceptor extends QueuedInterceptor {
+  AuthInterceptor({required TokenSource tokens, required Dio retryDio})
+      : _tokens = tokens,
+        _retryDio = retryDio;
+
+  final TokenSource _tokens;
+  final Dio _retryDio; // cùng BaseOptions, KHÔNG có AuthInterceptor
+
+  static const _bearer = 'Bearer ';
+
+  @override
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+    final token = _tokens.accessToken;
+    if (token != null) {
+      options.headers[HttpHeaders.authorizationHeader] = '$_bearer$token'; // (1)
+    }
+    handler.next(options);
+  }
+
+  @override
+  void onError(DioException err, ErrorInterceptorHandler handler) async {
+    final usedHeader =
+        err.requestOptions.headers[HttpHeaders.authorizationHeader] as String?;
+    if (err.response?.statusCode != 401 || usedHeader == null) {
+      return handler.next(err);                                  // không phải lỗi token
+    }
+    final usedToken = usedHeader.substring(_bearer.length);
+    final freshToken = await _tokens.refreshAfter401(usedToken);  // (2)(3)(4)(5)
+    if (freshToken == null) return handler.next(err);            // (7)
+
+    final retryOptions = err.requestOptions
+      ..headers[HttpHeaders.authorizationHeader] = '$_bearer$freshToken';
+    try {
+      final response = await _retryDio.fetch&lt;dynamic&gt;(retryOptions); // (6) một lần
+      handler.resolve(response);
+    } on DioException catch (retryError) {
+      handler.next(retryError);
+    }
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>cfug/dio</code> <code>example_dart/lib/queued_interceptor_crsftoken.dart</code> (giữ phép so sánh token đã dùng với token hiện tại; thêm <code>TokenSource</code>, <code>retryDio</code> và nhánh refresh thất bại).</p>
+
+<p><strong>Kết quả</strong>: ba <code>dio.get</code> song song cùng nhận 401 tạo đúng <strong>một</strong> lần refresh và cả ba trả 200. Đổi <code>_retryDio</code> thành chính <code>dio</code> thì khi request retry lại bị 401, cả nhóm treo vĩnh viễn (Deep Dive).</p>
+
+<h3>7. OAuth 2.0 và OpenID Connect với PKCE</h3>
+
+<p>Khi danh tính do một nhà cung cấp bên ngoài quản lý (Google, Microsoft Entra ID, Keycloak, Auth0, Okta...), app không tự nhận email và mật khẩu nữa. Ba chuẩn ghép lại:</p>
+
+<ul>
+  <li><strong>OAuth 2.0</strong> (RFC 6749): khung <strong>uỷ quyền</strong>. Các vai: <em>resource owner</em> (người dùng), <em>client</em> (app), <em>authorization server</em> (quầy cấp thẻ), <em>resource server</em> (API). Kết quả là access token cho phép app gọi API thay mặt người dùng.</li>
+  <li><strong>OpenID Connect (OIDC)</strong>: lớp <strong>xác thực</strong> trên OAuth 2.0. Thêm scope <code>openid</code>, ID token (JWT mô tả người dùng) và <strong>discovery document</strong> ở <code>&lt;issuer&gt;/.well-known/openid-configuration</code> liệt kê các endpoint.</li>
+  <li><strong>PKCE</strong> (Proof Key for Code Exchange, RFC 7636): chống đánh cắp authorization code trên client không giữ được bí mật.</li>
+</ul>
+
+<p>App mobile là <strong>public client</strong> (client công khai): mọi thứ đóng gói trong APK hoặc IPA đều trích xuất được, nên app <strong>không có client secret</strong>. RFC 8252 (OAuth 2.0 for Native Apps) quy định cách làm cho native app: dùng luồng <strong>Authorization Code + PKCE</strong>, mở trang đăng nhập bằng <strong>trình duyệt hệ thống</strong> (Custom Tabs trên Android, <code>ASWebAuthenticationSession</code> trên iOS), không dùng WebView nhúng trong app. Lý do: trong WebView, app đọc được mọi thứ người dùng gõ, kể cả mật khẩu của nhà cung cấp; trình duyệt hệ thống thì tách biệt, có sẵn phiên đăng nhập và trình quản lý mật khẩu.</p>
+
+<p><strong>PKCE hoạt động thế nào.</strong> Trước khi mở trình duyệt, app sinh một chuỗi ngẫu nhiên <strong><code>code_verifier</code></strong> (43 đến 128 ký tự) và gửi đi bản băm của nó, <strong><code>code_challenge = BASE64URL(SHA256(code_verifier))</code></strong> với <code>code_challenge_method=S256</code>. Khi đổi code lấy token, app gửi <code>code_verifier</code> gốc; server băm lại và so. Kẻ chặn được authorization code trên đường redirect (một app khác đăng ký cùng custom scheme) không có <code>code_verifier</code> nên không đổi được token. Theo mental model: app gửi tới quầy bên kia <strong>ảnh chụp</strong> một chiếc chìa khoá, chỉ người cầm đúng chìa khoá gốc mới lấy được thẻ.</p>
+
+<pre data-lang="dart"><code>// Chỉ để hiểu phép tính; flutter_appauth (qua AppAuth) tự làm bước này.
+import 'dart:convert';
+import 'dart:math';
+import 'package:crypto/crypto.dart';
+
+String createCodeVerifier() {
+  final random = Random.secure();
+  final bytes = List&lt;int&gt;.generate(32, (_) =&gt; random.nextInt(256));
+  return base64UrlEncode(bytes).replaceAll('=', '');        // 43 ký tự
+}
+
+String codeChallengeS256(String verifier) =&gt;
+    base64UrlEncode(sha256.convert(ascii.encode(verifier)).bytes)
+        .replaceAll('=', '');</code></pre>
+
+<p>Với giá trị mẫu ở Phụ lục B của RFC 7636, <code>codeChallengeS256('dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk')</code> cho đúng <code>E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM</code>.</p>
+
+<p><strong>Redirect URI</strong> là địa chỉ trình duyệt chuyển về sau khi đăng nhập, phải được đăng ký trước với nhà cung cấp. RFC 8252 cho ba loại:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Loại</th>
+      <th style="padding:8px 12px;text-align:left;">Ví dụ</th>
+      <th style="padding:8px 12px;text-align:left;">Ghi chú</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Private-use URI scheme</td>
+      <td style="padding:8px 12px;"><code>com.duendesoftware.demo:/oauthredirect</code></td>
+      <td style="padding:8px 12px;">Dễ cấu hình nhất. Dùng tên miền đảo ngược để tránh trùng; app khác vẫn có thể đăng ký cùng scheme, nên PKCE là bắt buộc</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Claimed HTTPS</td>
+      <td style="padding:8px 12px;"><code>https://app.example.com/oauth</code> qua Android App Links hoặc iOS Universal Links</td>
+      <td style="padding:8px 12px;">Hệ điều hành xác minh domain thuộc về app nên app khác không chiếm được; an toàn hơn, cần file xác minh trên server và nhà cung cấp, thư viện hỗ trợ (README của <code>flutter_appauth</code> chỉ hướng dẫn custom scheme)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Loopback</td>
+      <td style="padding:8px 12px;"><code>http://127.0.0.1:&lt;port&gt;/</code></td>
+      <td style="padding:8px 12px;">Cho app desktop</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Package nên dùng là <a href="https://pub.dev/packages/flutter_appauth" target="_blank" rel="noopener"><code>flutter_appauth</code></a> (13.1.0, phát hành 26/11/2026, yêu cầu Flutter 3.44+): cầu nối tới SDK AppAuth chính thức của OpenID Foundation trên Android và iOS, tức cùng thư viện AppAuth-Android mà app Kotlin hay dùng. Nó tự sinh PKCE, mở trình duyệt hệ thống, nhận redirect, kiểm tra <code>state</code> và ID token, rồi đổi code lấy token. <code>state</code> là giá trị ngẫu nhiên gửi đi và phải nhận lại nguyên vẹn trên redirect, chống kẻ khác "bơm" một authorization code lạ vào app (CSRF); <code>nonce</code> được server chép vào ID token, giúp client chắc ID token sinh ra cho đúng lần đăng nhập này chứ không phải bị phát lại. Vì AppAuth làm cả hai, đừng tự dựng URL authorize bằng tay rồi bỏ qua chúng.</p>
+
+<h4>Ví dụ: đăng nhập bằng nhà cung cấp OIDC</h4>
+
+<p><strong>Bài toán</strong>: app đăng nhập qua một authorization server OIDC (ví dụ dùng server demo công khai <code>demo.duendesoftware.com</code> như example chính thức của <code>flutter_appauth</code>), nhận access token, refresh token, ID token, và refresh khi cần.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li>App gọi <code>authorizeAndExchangeCode</code>; AppAuth đọc discovery document từ <code>issuer</code>.</li>
+  <li>AppAuth sinh <code>code_verifier</code>, <code>code_challenge</code>, <code>state</code>, <code>nonce</code>, rồi mở trình duyệt hệ thống tới authorization endpoint.</li>
+  <li>Người dùng đăng nhập <strong>trên trang của nhà cung cấp</strong>; app không thấy mật khẩu.</li>
+  <li>Server redirect về <code>com.duendesoftware.demo:/oauthredirect?code=...&amp;state=...</code>; hệ điều hành mở lại app.</li>
+  <li>AppAuth kiểm tra <code>state</code>, gửi <code>code</code> cùng <code>code_verifier</code> tới token endpoint.</li>
+  <li>Server kiểm tra PKCE, trả access token, refresh token, ID token. App lưu cặp token (phần 8).</li>
+  <li>Sau này, refresh bằng <code>appAuth.token(TokenRequest(..., refreshToken: ...))</code>.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant App
+    participant AA as AppAuth
+    participant Br as Trình duyệt hệ thống
+    participant AS as Authorization server
+    App-&gt;&gt;AA: (1) authorizeAndExchangeCode
+    AA-&gt;&gt;AS: (1) GET discovery document
+    AA-&gt;&gt;Br: (2) mở authorize endpoint kèm code_challenge
+    Br-&gt;&gt;AS: (3) người dùng đăng nhập trên trang nhà cung cấp
+    AS--&gt;&gt;Br: (4) redirect về custom scheme kèm code
+    Br--&gt;&gt;AA: (4) hệ điều hành mở lại app
+    AA-&gt;&gt;AS: (5) đổi code kèm code_verifier
+    AS--&gt;&gt;AA: (6) access, refresh và ID token
+    AA--&gt;&gt;App: (6) AuthorizationTokenResponse
+    App-&gt;&gt;AS: (7) TokenRequest với refreshToken khi cần
+</div>
+
+<pre data-lang="dart"><code>// data/services/oidc_auth_service.dart
+import 'package:flutter_appauth/flutter_appauth.dart';
+
+class OidcAuthService {
+  OidcAuthService({FlutterAppAuth? appAuth}) : _appAuth = appAuth ?? const FlutterAppAuth();
+
+  final FlutterAppAuth _appAuth;
+
+  static const _clientId = 'interactive.public';                 // public client, không có secret
+  static const _redirectUrl = 'com.duendesoftware.demo:/oauthredirect';
+  static const _issuer = 'https://demo.duendesoftware.com';
+  static const _scopes = ['openid', 'profile', 'email', 'offline_access', 'api'];
+
+  Future&lt;Result&lt;TokenResponse&gt;&gt; signIn() async {
+    try {
+      final response = await _appAuth.authorizeAndExchangeCode(  // (1)-(6)
+        AuthorizationTokenRequest(
+          _clientId,
+          _redirectUrl,
+          issuer: _issuer,
+          scopes: _scopes,
+        ),
+      );
+      return Result.ok(response);
+    } on FlutterAppAuthUserCancelledException {
+      return Result.error(const SignInCancelledException());     // người dùng đóng trình duyệt
+    } on FlutterAppAuthPlatformException catch (e) {
+      return Result.error(e);                // e.platformErrorDetails.error: mã lỗi RFC 6749
+    }
+  }
+
+  Future&lt;Result&lt;TokenResponse&gt;&gt; refresh(String refreshToken) async {
+    try {
+      final response = await _appAuth.token(                      // (7)
+        TokenRequest(
+          _clientId,
+          _redirectUrl,
+          issuer: _issuer,
+          refreshToken: refreshToken,
+          scopes: _scopes,
+        ),
+      );
+      return Result.ok(response);
+    } on FlutterAppAuthPlatformException catch (e) {
+      return Result.error(e);
+    }
+  }
+}
+
+class SignInCancelledException implements Exception {
+  const SignInCancelledException();
+}</code></pre>
+
+<p>Cấu hình redirect trên từng nền tảng:</p>
+
+<pre data-lang="kotlin"><code>// android/app/build.gradle.kts
+android {
+    defaultConfig {
+        manifestPlaceholders["appAuthRedirectScheme"] = "com.duendesoftware.demo" // chữ thường
+    }
+}</code></pre>
+
+<pre data-lang="xml"><code>&lt;!-- ios/Runner/Info.plist --&gt;
+&lt;key&gt;CFBundleURLTypes&lt;/key&gt;
+&lt;array&gt;
+    &lt;dict&gt;
+        &lt;key&gt;CFBundleTypeRole&lt;/key&gt;
+        &lt;string&gt;Editor&lt;/string&gt;
+        &lt;key&gt;CFBundleURLSchemes&lt;/key&gt;
+        &lt;array&gt;
+            &lt;string&gt;com.duendesoftware.demo&lt;/string&gt;
+        &lt;/array&gt;
+    &lt;/dict&gt;
+&lt;/array&gt;</code></pre>
+
+<p>Chuyển thể từ <code>MaikuB/flutter_appauth</code> <code>flutter_appauth/example/lib/main.dart</code> và README (giá trị client, redirect, issuer, scopes giữ nguyên; thêm lớp service và <code>Result</code>). <code>offline_access</code> là scope xin refresh token; nhà cung cấp khác có thể dùng tên khác.</p>
+
+<p><strong>Kết quả</strong>: <code>response.accessToken</code>, <code>response.refreshToken</code>, <code>response.idToken</code>, <code>response.accessTokenExpirationDateTime</code> có giá trị; người dùng đóng trình duyệt thì nhận <code>SignInCancelledException</code>, không phải lỗi. <code>TokenResponse</code> đã có sẵn thời điểm hết hạn nên không cần tự tính như phần 2. Đăng xuất phía nhà cung cấp (xoá phiên trong trình duyệt) dùng <code>appAuth.endSession(EndSessionRequest(...))</code> nếu server có end session endpoint.</p>
+
+<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">Trên Android, hệ điều hành có thể huỷ Activity của app trong lúc người dùng đang ở trình duyệt. Bản 13.1.0 thêm <code>resumePendingAuthorization()</code> để nhận lại kết quả sau khi Activity được tạo lại; example chính thức gọi nó mỗi khi app resume.</div></div>
+
+<p>Nếu danh tính nằm ở Firebase Authentication, luồng này do SDK Firebase lo; xem 7.1.1 Firebase Setup and Authentication (chưa có bài).</p>
+
+<h3>8. Lưu token: SharedPreferences hay secure storage</h3>
+
+<p>Compass lưu token bằng <code>SharedPreferencesAsync</code>:</p>
+
+<pre data-lang="dart"><code>// data/services/shared_preferences_service.dart (rút gọn)
+class SharedPreferencesService {
+  static const _tokenKey = 'TOKEN';
+
+  Future&lt;Result&lt;void&gt;&gt; saveToken(String? token) async {
+    final sharedPreferences = SharedPreferencesAsync();
+    if (token == null) {
+      await sharedPreferences.remove(_tokenKey);
+    } else {
+      await sharedPreferences.setString(_tokenKey, token);   // chữ thường trên đĩa
+    }
+    return const Result.ok(null);
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>compass_app/app/lib/data/services/shared_preferences_service.dart</code> (bỏ <code>try/catch</code> và log).</p>
+
+<p>Với token giả của sample thì đủ; với app thật, SharedPreferences không dành cho bí mật: trên Android nó là file XML (hoặc DataStore) <strong>không mã hoá</strong> trong thư mục dữ liệu của app, trên iOS là <code>NSUserDefaults</code> (file plist). Ai có quyền đọc thư mục đó (máy đã root/jailbreak, công cụ debug, bản sao lưu: Auto Backup của Android mặc định gồm shared preferences nếu không loại trừ) là đọc được refresh token, tức "giấy hẹn đổi thẻ" dài hạn.</p>
+
+<p>Production nên lưu token bằng <strong>secure storage</strong>: Keychain trên iOS, và trên Android là dữ liệu mã hoá bằng khoá nằm trong Android Keystore. Package phổ biến là <a href="https://pub.dev/packages/flutter_secure_storage" target="_blank" rel="noopener"><code>flutter_secure_storage</code></a> (11.2.0); từ 10.0.0 trên Android nó dùng cipher riêng (RSA OAEP + AES-GCM) thay cho <code>EncryptedSharedPreferences</code> đã bị deprecate. So sánh các lựa chọn lưu trữ, cấu hình chi tiết và bẫy theo nền tảng là phạm vi của 6.1.1 SharedPreferences and Secure Storage (chưa có bài); bài này chỉ dùng ba thao tác <code>read</code>, <code>write</code>, <code>delete</code>:</p>
+
+<pre data-lang="dart"><code>// data/services/secure_token_store.dart
+import 'dart:convert';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
+class SecureTokenStore {
+  SecureTokenStore({FlutterSecureStorage? storage})
+      : _storage = storage ?? const FlutterSecureStorage();
+
+  final FlutterSecureStorage _storage;
+  static const _key = 'auth_tokens';
+
+  Future&lt;TokenPair?&gt; read() async {
+    final raw = await _storage.read(key: _key);
+    return raw == null
+        ? null
+        : TokenPair.fromJson(jsonDecode(raw) as Map&lt;String, Object?&gt;);
+  }
+
+  Future&lt;void&gt; write(TokenPair tokens) =&gt;
+      _storage.write(key: _key, value: jsonEncode(tokens.toJson()));
+
+  Future&lt;void&gt; clear() =&gt; _storage.delete(key: _key);
+}</code></pre>
+
+<p>Secure storage bảo vệ token <strong>khi nằm trên đĩa</strong>; nó không cứu được token bị in ra log hay gửi nhầm lên server khác (Sai lầm thường gặp). README của <code>flutter_appauth</code> còn lưu ý trên iOS, response của token endpoint có thể nằm trong cache <code>cache.db</code> của URL loading system; app nhạy cảm nên tắt cache đó.</p>
+
+<h2>Deep Dive: bên trong QueuedInterceptor</h2>
+
+<p>Trong source của Dio (<code>dio/lib/src/interceptor.dart</code>), <code>QueuedInterceptor</code> có ba object <code>_TaskQueue</code>, một cho mỗi loại callback. Mỗi <code>_TaskQueue</code> gồm một <code>Queue</code> các cặp (dữ liệu, handler) và một cờ <code>processing</code>.</p>
+
+<ol>
+  <li>Khi một request tới <code>onError</code>, Dio gọi <code>_handleError</code>, hàm này đưa cặp <code>(DioException, handler)</code> vào hàng đợi lỗi.</li>
+  <li>Nếu <code>processing</code> đang là <code>false</code>, nó bật cờ và chạy task đầu hàng ngay; nếu không, task chỉ nằm chờ.</li>
+  <li>Trước khi chạy callback của bạn, Dio gắn vào handler một hàm <code>advance</code>. Khi bạn gọi <code>handler.next</code>, <code>resolve</code> hoặc <code>reject</code>, handler hoàn thành và gọi <code>advance</code>: lấy task tiếp theo ra chạy, hoặc tắt <code>processing</code> nếu hàng rỗng.</li>
+  <li>Hàng đợi chỉ tiến lên <strong>qua handler</strong>. Callback không bao giờ gọi handler thì hàng đứng yên mãi. Các bản gần đây vá hai đường thoát: callback ném exception đồng bộ thì Dio tự hoàn thành handler với lỗi đó (<code>reject</code> ở <code>onRequest</code>/<code>onResponse</code>, <code>next</code> ở <code>onError</code>); request bị huỷ bằng <code>CancelToken</code> trong lúc callback còn chờ thì Dio tự <code>advance</code> (CHANGELOG 5.9.1 và 5.10.0).</li>
+</ol>
+
+<p>Ba hàng đợi chạy độc lập với nhau: request C mới vẫn qua được <code>onRequest</code> trong khi <code>onError</code> của A đang refresh. Nếu muốn C cũng chờ refresh, cách đơn giản là refresh chủ động trong <code>onRequest</code> (hàng đợi request cũng tuần tự) hoặc để C nhận 401 rồi đi vào nhánh so token như B.</p>
+
+<p><strong>Vì sao retry bằng chính Dio đó có thể treo.</strong> <code>onError</code> của A đang chạy (<code>processing = true</code>) và <code>await dio.fetch(retry)</code>. Nếu request retry lại lỗi (401 lần nữa, hoặc 500), lỗi đó đi vào <code>onError</code> của <strong>chính interceptor này</strong>, xếp hàng <strong>sau</strong> A. A chờ retry, retry chờ A gọi handler: hai bên chờ nhau, request treo không có timeout nào cứu. Ví dụ chính thức của Dio retry bằng chính <code>dio</code> nhưng đổi path retry sang endpoint luôn trả 200 nên không lộ ra. Kiểm chứng với Dio 5.11.1 và một <code>HttpServer</code> cục bộ luôn trả 401: dùng <code>retryDio</code> thì ba request kết thúc bằng lỗi 401, dùng chính <code>dio</code> thì <code>Future.wait</code> treo. Vì vậy phần 6 dùng <code>retryDio</code> riêng (thêm vào đó các interceptor log nếu cần), và refresh luôn đi qua một client không có <code>AuthInterceptor</code>.</p>
+
+<div class="mermaid">
+sequenceDiagram
+    participant Q as Hàng đợi onError
+    participant A as onError của A
+    participant D as Cùng Dio
+    Q-&gt;&gt;A: (1) chạy task A, processing = true
+    A-&gt;&gt;D: (2) await dio.fetch retry
+    D--&gt;&gt;Q: (3) retry lại 401, xếp sau A
+    Note over A,Q: (4) A chờ retry, retry chờ A gọi handler, treo
+</div>
+
+<h2>Ví dụ thực tế</h2>
+
+<h3>Ví dụ: nâng tầng auth của compass_app lên access token + refresh token</h3>
+
+<p><strong>Bài toán</strong>: giữ kiến trúc của compass (repository <code>ChangeNotifier</code> làm nguồn cho router, ViewModel gọi qua <code>Command</code>), nhưng server cấp cặp access/refresh token có hạn, tầng mạng là Dio, token lưu trong secure storage, và refresh thất bại thì tự đăng xuất.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li>Dependency injection (DI) tạo <code>SecureTokenStore</code>, <code>AuthApiClient</code>, rồi <code>AuthRepositoryRemote</code> (vừa là <code>AuthRepository</code> cho router và ViewModel, vừa là <code>TokenSource</code> cho tầng mạng).</li>
+  <li>Tạo hai Dio cùng <code>BaseOptions</code>: <code>retryDio</code> trơn, và <code>dio</code> có <code>AuthInterceptor(tokens: authRepository, retryDio: retryDio)</code>.</li>
+  <li>Router nhận <code>authRepository</code> làm <code>refreshListenable</code>, như phần 4.</li>
+  <li>Đăng nhập: repository lưu <code>TokenPair</code> vào secure storage, <code>notifyListeners()</code>, router vào Home.</li>
+  <li>Các API service gọi <code>dio</code>; 401 đi vào <code>refreshAfter401</code>, xử lý theo phần 5.</li>
+  <li>Refresh bị từ chối (<code>RefreshRejectedException</code>): repository xoá token, <code>notifyListeners()</code>, router về <code>/login</code>. Refresh lỗi mạng: giữ phiên, request lỗi như bình thường.</li>
+</ol>
+
+<div class="mermaid">
+flowchart LR
+    DI["(1) DI tạo store, AuthApiClient, AuthRepositoryRemote"] --&gt; Dio["(2) dio với AuthInterceptor, retryDio trơn"]
+    DI --&gt; Router["(3) GoRouter refreshListenable"]
+    Dio --&gt; Repo["(5) refreshAfter401 trong repository"]
+    Repo --&gt; Store["(4) SecureTokenStore"]
+    Repo --&gt;|"(6) notifyListeners"| Router
+</div>
+
+<pre data-lang="dart"><code>// data/services/api/auth_api_client.dart (thêm refresh)
+class RefreshRejectedException implements Exception {
+  const RefreshRejectedException();
+}
+
+class AuthApiClient {
+  AuthApiClient({String? host, int? port, HttpClient Function()? clientFactory})
+      : _host = host ?? 'localhost',
+        _port = port ?? 8080,
+        _clientFactory = clientFactory ?? HttpClient.new;
+
+  final String _host;
+  final int _port;
+  final HttpClient Function() _clientFactory;
+
+  // login(LoginRequest) giữ như compass, trả Result&lt;Map&lt;String, Object?&gt;&gt; token response.
+
+  /// Đổi refresh token lấy cặp mới (RFC 6749 mục 6). Client này KHÔNG đi qua AuthInterceptor.
+  Future&lt;Result&lt;Map&lt;String, Object?&gt;&gt;&gt; refresh(String refreshToken) async {
+    final client = _clientFactory();
+    try {
+      final request = await client.post(_host, _port, '/token');
+      request.headers.contentType =
+          ContentType('application', 'x-www-form-urlencoded', charset: 'utf-8');
+      request.write(Uri(queryParameters: {
+        'grant_type': 'refresh_token',
+        'refresh_token': refreshToken,
+      }).query);
+      final response = await request.close();
+      final body = await response.transform(utf8.decoder).join();
+      return switch (response.statusCode) {
+        200 =&gt; Result.ok(jsonDecode(body) as Map&lt;String, Object?&gt;),
+        400 || 401 =&gt; const Result.error(RefreshRejectedException()), // invalid_grant, client sai
+        _ =&gt; Result.error(HttpException('Refresh lỗi \${response.statusCode}')),
+      };
+    } on Exception catch (error) {
+      return Result.error(error);                                  // mất mạng, timeout
+    } finally {
+      client.close();
+    }
+  }
+}
+
+// data/repositories/auth/auth_repository_remote.dart
+class AuthRepositoryRemote extends AuthRepository implements TokenSource {
+  AuthRepositoryRemote({
+    required AuthApiClient authApiClient,
+    required SecureTokenStore tokenStore,
+  })  : _authApiClient = authApiClient,
+        _tokenStore = tokenStore;
+
+  final AuthApiClient _authApiClient;
+  final SecureTokenStore _tokenStore;
+  final _refreshGate = RefreshGate();
+  final _log = Logger('AuthRepositoryRemote');
+
+  TokenPair? _tokens;
+  bool? _isAuthenticated;
+
+  @override
+  String? get accessToken =&gt; _tokens?.accessToken;
+
+  @override
+  Future&lt;bool&gt; get isAuthenticated async {
+    if (_isAuthenticated != null) return _isAuthenticated!;
+    try {
+      _tokens = await _tokenStore.read();
+    } on Exception catch (e) {
+      _log.severe('Không đọc được token đã lưu', e);               // log lỗi, không log token
+    }
+    return _isAuthenticated = _tokens != null;
+  }
+
+  @override
+  Future&lt;Result&lt;void&gt;&gt; login({required String email, required String password}) async {
+    try {
+      final result = await _authApiClient.login(
+        LoginRequest(email: email, password: password),
+      );
+      switch (result) {
+        case Ok&lt;Map&lt;String, Object?&gt;&gt;():
+          final tokens = TokenPair.fromTokenResponse(result.value);
+          await _tokenStore.write(tokens);                         // (4)
+          _tokens = tokens;
+          _isAuthenticated = true;
+          return const Result.ok(null);
+        case Error&lt;Map&lt;String, Object?&gt;&gt;():
+          return Result.error(result.error);
+      }
+    } finally {
+      notifyListeners();                                           // (4) router vào Home
+    }
+  }
+
+  @override
+  Future&lt;String?&gt; refreshAfter401(String usedToken) {              // (5)
+    final current = _tokens;
+    if (current == null) return Future.value(null);                // đã đăng xuất
+    if (current.accessToken != usedToken) {
+      return Future.value(current.accessToken);                    // người khác đã refresh xong
+    }
+    return _refreshGate.run(() async {
+      final result = await _authApiClient.refresh(current.refreshToken);
+      switch (result) {
+        case Ok&lt;Map&lt;String, Object?&gt;&gt;():
+          final tokens = TokenPair.fromTokenResponse(
+            result.value,
+            previousRefreshToken: current.refreshToken,
+          );
+          await _tokenStore.write(tokens);
+          _tokens = tokens;
+          return tokens.accessToken;
+        case Error&lt;Map&lt;String, Object?&gt;&gt;(error: RefreshRejectedException()):
+          _log.warning('Refresh token bị từ chối, đăng xuất');
+          await _endSession();                                     // (6)
+          return null;
+        case Error&lt;Map&lt;String, Object?&gt;&gt;():
+          _log.warning('Refresh lỗi tạm thời, giữ phiên', result.error);
+          return null;                                             // (6) không đăng xuất
+      }
+    });
+  }
+
+  @override
+  Future&lt;Result&lt;void&gt;&gt; logout() async {
+    await _endSession();
+    return const Result.ok(null);
+  }
+
+  Future&lt;void&gt; _endSession() async {
+    _tokens = null;
+    _isAuthenticated = false;
+    try {
+      await _tokenStore.clear();
+    } finally {
+      notifyListeners();                                           // (6) router về /login
+    }
+  }
+}
+
+// config/dependencies.dart (rút gọn)
+List&lt;SingleChildWidget&gt; get providersRemote {
+  final authRepository = AuthRepositoryRemote(                     // (1)
+    authApiClient: AuthApiClient(),
+    tokenStore: SecureTokenStore(),
+  );
+  final options = BaseOptions(
+    baseUrl: 'https://api.example.com',
+    connectTimeout: const Duration(seconds: 10),
+  );
+  final retryDio = Dio(options);                                   // (2)
+  final dio = Dio(options)
+    ..interceptors.add(AuthInterceptor(tokens: authRepository, retryDio: retryDio));
+
+  return [
+    ChangeNotifierProvider&lt;AuthRepository&gt;.value(value: authRepository), // (3) router đọc
+    Provider.value(value: dio),
+    // các ApiService nhận dio, các repository khác nhận ApiService...
+  ];
+}</code></pre>
+
+<p>Chuyển thể từ <code>compass_app/app/lib/data/repositories/auth/auth_repository_remote.dart</code>, <code>data/services/api/auth_api_client.dart</code> và <code>config/dependencies.dart</code>. Phần thêm vào so với sample: <code>TokenPair</code>, <code>refresh</code>, <code>RefreshGate</code>, <code>TokenSource</code>, <code>SecureTokenStore</code>, Dio. Endpoint <code>/token</code> là giả định: server của compass không có refresh. <code>ChangeNotifierProvider</code>, <code>Provider</code> từ <a href="../../session_04/state/provider.md" target="_blank" rel="noopener">4.2.1 Provider</a>; cách tổ chức DI đầy đủ ở 8.2.2 Dependency Injection (chưa có bài).</p>
+
+<p><strong>Kết quả</strong>:</p>
+
+<ul>
+  <li><code>LoginViewModel</code>, <code>LogoutViewModel</code>, <code>router.dart</code> của compass <strong>không đổi một dòng</strong>: chúng chỉ thấy <code>AuthRepository</code>.</li>
+  <li>Unit test repository không cần mạng: <code>AuthApiClient</code> nhận <code>clientFactory</code> giả (compass có sẵn <code>FakeAuthApiClient</code> trong <code>testing/fakes</code>), <code>SecureTokenStore</code> nhận một <code>FlutterSecureStorage</code> giả. Ca cần test: hai lời gọi <code>refreshAfter401('T1')</code> song song tạo một lần <code>refresh</code>; <code>RefreshRejectedException</code> làm <code>isAuthenticated</code> thành <code>false</code> và listener được gọi; lỗi mạng giữ nguyên token.</li>
+</ul>
+
+<h3>Ví dụ: đăng nhập bằng nhà cung cấp OIDC, dùng chung tầng refresh</h3>
+
+<p>Thay <code>AuthApiClient.login/refresh</code> bằng <code>OidcAuthService.signIn/refresh</code> ở phần 7. <code>TokenPair</code> dựng từ <code>TokenResponse</code> (<code>accessToken</code>, <code>refreshToken</code>, <code>accessTokenExpirationDateTime</code>); <code>FlutterAppAuthPlatformException</code> có <code>platformErrorDetails.error == 'invalid_grant'</code> được map sang <code>RefreshRejectedException</code> (thuộc tính <code>details</code> kế thừa từ <code>PlatformException</code> chỉ là dữ liệu thô kiểu cũ). Interceptor, router và ViewModel giữ nguyên, vì chúng chỉ phụ thuộc <code>TokenSource</code> và <code>AuthRepository</code>. ID token giữ riêng để gọi <code>endSession</code> khi đăng xuất, không gửi lên API.</p>
+
+<h3>Ví dụ: refresh chủ động khi app quay lại foreground</h3>
+
+<p>App nằm nền vài giờ thì access token gần như chắc chắn đã hết hạn; lần mở lại, mọi API đầu tiên đều 401. Cách giảm: trong <code>onRequest</code> của <code>AuthInterceptor</code>, nếu <code>TokenPair.isExpired</code> thì gọi refresh trước khi <code>handler.next</code>. Vì <code>QueuedInterceptor</code> cũng xếp hàng <code>onRequest</code>, các request mở màn đi qua tuần tự và chỉ request đầu thực sự refresh; các request sau thấy token đã mới. Nhánh 401 ở <code>onError</code> vẫn giữ làm lưới an toàn.</p>
+
+<h2>So sánh với các cách tiếp cận khác</h2>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Việc</th>
+      <th style="padding:8px 12px;text-align:left;">Android (Kotlin)</th>
+      <th style="padding:8px 12px;text-align:left;">Flutter</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Gắn header</td>
+      <td style="padding:8px 12px;">OkHttp <code>Interceptor</code></td>
+      <td style="padding:8px 12px;"><code>http.BaseClient.send</code>, Dio <code>Interceptor.onRequest</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Phản ứng 401</td>
+      <td style="padding:8px 12px;">OkHttp <code>Authenticator</code>: điểm móc riêng, đồng bộ, chạy trên thread của call; tự lock + double-check</td>
+      <td style="padding:8px 12px;">Không có điểm móc riêng: tự viết trong <code>send</code> (package <code>http</code>) hoặc <code>onError</code> (Dio)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Một lần refresh</td>
+      <td style="padding:8px 12px;"><code>synchronized</code> hoặc <code>Mutex</code></td>
+      <td style="padding:8px 12px;">Giữ chung một <code>Future</code> (event loop đơn luồng) hoặc <code>QueuedInterceptor</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Giới hạn retry</td>
+      <td style="padding:8px 12px;">Đếm <code>priorResponse</code> để dừng</td>
+      <td style="padding:8px 12px;">Retry một lần bằng client riêng</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">OAuth native</td>
+      <td style="padding:8px 12px;">AppAuth-Android</td>
+      <td style="padding:8px 12px;"><code>flutter_appauth</code>, bọc chính AppAuth-Android và AppAuth-iOS</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Lưu token</td>
+      <td style="padding:8px 12px;">Keystore, DataStore mã hoá (<code>EncryptedSharedPreferences</code> đã deprecate)</td>
+      <td style="padding:8px 12px;"><code>flutter_secure_storage</code> (Keystore, Keychain)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Auth state cho UI</td>
+      <td style="padding:8px 12px;"><code>StateFlow&lt;AuthState&gt;</code> trong repository</td>
+      <td style="padding:8px 12px;"><code>AuthRepository extends ChangeNotifier</code>, GoRouter <code>refreshListenable</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Dart không có lớp tương đương <code>Authenticator</code>, nên bạn tự lo cả bốn điều ở phần 5.</p>
+
+<p>Các lựa chọn khác trong hệ Flutter:</p>
+
+<ul>
+  <li>Package <a href="https://pub.dev/packages/oauth2" target="_blank" rel="noopener"><code>oauth2</code></a> (publisher <code>tools.dart.dev</code>, 2.0.5): client OAuth 2.0 thuần Dart, tự refresh khi gửi request; hợp với CLI hoặc server. Trên mobile nó không lo phần mở trình duyệt hệ thống và nhận redirect, nên bạn phải tự ghép thêm.</li>
+  <li><a href="https://pub.dev/packages/flutter_web_auth_2" target="_blank" rel="noopener"><code>flutter_web_auth_2</code></a>: chỉ mở trình duyệt và bắt redirect; PKCE, đổi code, kiểm tra ID token bạn tự làm. Hợp khi cần hỗ trợ cả web và desktop mà <code>flutter_appauth</code> không phủ.</li>
+  <li>SDK riêng của nhà cung cấp (Firebase Auth, Auth0, Amplify...): ít code hơn, gắn chặt vào nhà cung cấp đó.</li>
+</ul>
+
+<h2>Khi nào nên và không nên dùng</h2>
+
+<ul>
+  <li><strong>Bearer token + refresh token</strong>: nên dùng cho mọi app mobile gọi API riêng cần đăng nhập. Không cần refresh token nếu API chỉ dùng API key công khai theo app (khi đó key cũng không phải bí mật, đừng coi nó là cơ chế bảo mật).</li>
+  <li><strong>Refresh phản ứng khi 401</strong>: luôn có. <strong>Refresh chủ động</strong>: thêm khi app hay vào nền lâu hoặc có upload lớn (không retry được body stream).</li>
+  <li><strong><code>QueuedInterceptor</code></strong>: dùng cho interceptor auth của Dio. Không dùng cho interceptor log hay đo thời gian: xếp hàng chúng làm các request song song bị tuần tự hoá vô ích.</li>
+  <li><strong>OAuth 2.0/OIDC + PKCE với <code>flutter_appauth</code></strong>: dùng khi danh tính nằm ở nhà cung cấp chuẩn OIDC (SSO doanh nghiệp, Keycloak, Entra ID, Auth0...). Không cần khi backend của bạn tự quản lý email và mật khẩu và không có bên thứ ba; khi đó endpoint đăng nhập riêng như compass là đủ, miễn là có refresh và lưu trữ an toàn.</li>
+  <li><strong>Đọc payload JWT ở client</strong>: chỉ để hiển thị (tên, ảnh). Không dùng để quyết định quyền, không dùng thay <code>expires_in</code>.</li>
+</ul>
+
+<h2>Sai lầm thường gặp</h2>
+
+<h3>1. Lưu token trong SharedPreferences ở app thật</h3>
+
+<pre data-lang="dart"><code>await SharedPreferencesAsync().setString('refresh_token', tokens.refreshToken); // sai</code></pre>
+
+<p>Lộ ra thế nào: không lỗi nào lúc chạy, nhưng token nằm dạng chữ thường trong dữ liệu app và bản sao lưu (phần 8); công cụ kiểm thử bảo mật như MobSF gắn cờ ngay. Sửa: <code>SecureTokenStore</code>. Cách lưu của compass chỉ hợp với token giả của sample.</p>
+
+<h3>2. Log token và header Authorization</h3>
+
+<pre data-lang="dart"><code>dio.interceptors.add(LogInterceptor(requestHeader: true, responseBody: true)); // in cả Bearer và token response
+_log.info('Logged in with token \${result.value.token}');                       // sai</code></pre>
+
+<p>Lộ ra thế nào: token xuất hiện trong <code>adb logcat</code>, Console của Xcode, file log gửi kèm báo cáo crash. Sửa: không log giá trị token; tắt <code>requestHeader</code>/<code>responseBody</code> ở bản release hoặc che header <code>Authorization</code> trước khi in. Compass chỉ log "Replaced token" chứ không in giá trị: làm theo đúng cách đó.</p>
+
+<h3>3. Nhúng client secret vào app</h3>
+
+<pre data-lang="dart"><code>const clientSecret = 'k8Yt...';                // sai: ai giải nén APK cũng đọc được
+await http.post(tokenUri, body: {'client_secret': clientSecret, /* ... */});</code></pre>
+
+<p>Lộ ra thế nào: bí mật bị trích xuất bằng công cụ dịch ngược, kẻ khác giả danh app của bạn với authorization server. Sửa: đăng ký app là <strong>public client</strong> và dùng PKCE (phần 7). Nếu nhà cung cấp bắt buộc secret, đặt bước đổi token ở backend của bạn.</p>
+
+<h3>4. Đăng nhập OAuth trong WebView</h3>
+
+<p>Lộ ra thế nào: Google và nhiều nhà cung cấp chặn trang đăng nhập trong WebView nhúng (lỗi kiểu <code>disallowed_useragent</code>); người dùng phải gõ lại mật khẩu vì WebView không có phiên và trình quản lý mật khẩu của trình duyệt; app về nguyên tắc đọc được mọi thứ người dùng gõ. Sửa: trình duyệt hệ thống qua <code>flutter_appauth</code>, đúng RFC 8252.</p>
+
+<h3>5. Mỗi request tự refresh</h3>
+
+<pre data-lang="dart"><code>onError: (err, handler) async {                        // InterceptorsWrapper thường, không xếp hàng
+  if (err.response?.statusCode == 401) {
+    await refreshTokens();                             // ba request song song: ba lần refresh
+    handler.resolve(await dio.fetch(err.requestOptions));
+  }
+}</code></pre>
+
+<p>Lộ ra thế nào: server nhận nhiều lần refresh trong cùng một giây; với rotation, lần thứ hai bị <code>invalid_grant</code> và người dùng bị đăng xuất ngẫu nhiên, thường chỉ khi mạng chậm. Sửa: single-flight cộng so token (phần 5) hoặc <code>QueuedInterceptor</code> cộng so token (phần 6).</p>
+
+<h3>6. Refresh hoặc retry bằng chính client có interceptor refresh</h3>
+
+<p>Lộ ra thế nào: request refresh tự nhận 401 và đi vào nhánh refresh của chính nó, hoặc với <code>QueuedInterceptor</code> thì treo vĩnh viễn (Deep Dive). Sửa: refresh qua client riêng, retry qua <code>retryDio</code>.</p>
+
+<h3>7. Đăng xuất khi refresh lỗi mạng</h3>
+
+<p>Lộ ra thế nào: người dùng đi vào thang máy, mất sóng đúng lúc access token hết hạn, và bị đá ra màn đăng nhập. Sửa: chỉ xoá phiên khi token endpoint <strong>từ chối</strong> (<code>400 invalid_grant</code>); lỗi mạng hay <code>5xx</code> thì giữ phiên và để request thất bại như lỗi mạng thường.</p>
+
+<h2>Lịch sử phát triển</h2>
+
+<ul>
+  <li><strong>10/2012</strong>: OAuth 2.0 ra đời với <a href="https://datatracker.ietf.org/doc/html/rfc6749" target="_blank" rel="noopener">RFC 6749</a> (khung uỷ quyền, các grant, refresh token) và <a href="https://datatracker.ietf.org/doc/html/rfc6750" target="_blank" rel="noopener">RFC 6750</a> (cách dùng bearer token trong header <code>Authorization</code>). Luồng Implicit trong RFC 6749 trả token thẳng qua URL vì thời đó client trình duyệt không gọi được token endpoint khác domain.</li>
+  <li><strong>2/2014</strong>: <a href="https://openid.net/specs/openid-connect-core-1_0.html" target="_blank" rel="noopener">OpenID Connect Core 1.0</a> thêm lớp xác thực (ID token, scope <code>openid</code>, discovery) trên OAuth 2.0.</li>
+  <li><strong>5/2015</strong>: <a href="https://datatracker.ietf.org/doc/html/rfc7519" target="_blank" rel="noopener">RFC 7519</a> chuẩn hoá JWT.</li>
+  <li><strong>9/2015</strong>: <a href="https://datatracker.ietf.org/doc/html/rfc7636" target="_blank" rel="noopener">RFC 7636</a> thêm PKCE, sinh ra vì authorization code của app native bị app khác chặn qua custom scheme.</li>
+  <li><strong>10/2017</strong>: <a href="https://datatracker.ietf.org/doc/html/rfc8252" target="_blank" rel="noopener">RFC 8252</a> (BCP 212) quy định cách làm cho native app: trình duyệt hệ thống, không WebView nhúng, Authorization Code + PKCE, ba loại redirect URI.</li>
+  <li><strong>Dio 4.0.2</strong>: thêm <code>QueuedInterceptor</code> (CHANGELOG). Trước đó, ở Dio 3.x, cách phổ biến là tự khoá hàng đợi bằng <code>interceptors.requestLock</code>/<code>errorLock</code> trong lúc refresh (CHANGELOG 3.0.10 còn nhắc <code>errorLock.lock()</code>); các API khoá này không còn trong Dio 5. Bản 5.9.1 và 5.10.0 vá trường hợp hàng đợi treo khi callback ném exception đồng bộ hoặc request bị huỷ giữa chừng.</li>
+  <li><strong>1/2025</strong>: <a href="https://datatracker.ietf.org/doc/html/rfc9700" target="_blank" rel="noopener">RFC 9700</a> (OAuth 2.0 Security Best Current Practice) khuyên không dùng luồng Implicit, bắt buộc PKCE với public client (khuyến nghị cả với confidential client), và với public client thì refresh token phải được xoay vòng hoặc gắn với client (sender-constrained). Đây là lý do rotation phổ biến và vì sao bài toán "nhiều request cùng refresh" trở nên quan trọng.</li>
+  <li><strong>2024 đến 2026</strong>: sample <code>compass_app</code> minh hoạ auth theo hướng dẫn kiến trúc chính thức (repository <code>ChangeNotifier</code> cộng GoRouter <code>redirect</code>), chủ ý dùng token giả không hết hạn. <code>flutter_appauth</code> 13.0 chuyển lên AppAuth-iOS 3.0 (iOS 15+); 13.1.0 (11/2026) thêm <code>resumePendingAuthorization()</code> cho Android.</li>
+</ul>
+
+<h2>Kết nối hệ thống</h2>
+
+<p><strong>Tiên quyết:</strong></p>
+
+<ul>
+  <li><a href="http_rest_dio.md" target="_blank" rel="noopener">5.1.1 REST APIs with http and Dio</a>: <code>http.Client</code>, Dio <code>BaseOptions</code>, chuỗi interceptor, <code>handler.next/resolve/reject</code>, <code>DioException</code>.</li>
+  <li><a href="../../session_01/async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and async/await</a>: event loop, vì sao một <code>Future</code> dùng chung thay được lock.</li>
+  <li><a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>: repository <code>ChangeNotifier</code>, <code>Command</code>, router nghe qua <code>refreshListenable</code>.</li>
+</ul>
+
+<p><strong>Liên quan:</strong></p>
+
+<ul>
+  <li><a href="../index.md" target="_blank" rel="noopener">Tổng quan Session 05</a>: vị trí của auth trong luồng dữ liệu từ server tới UI.</li>
+  <li><a href="json_serialization_codegen.md" target="_blank" rel="noopener">5.1.2 JSON Serialization and Codegen</a>: model cho token response và các API.</li>
+  <li><a href="websockets_graphql.md" target="_blank" rel="noopener">5.1.4 WebSockets and GraphQL</a>: gắn token khi mở WebSocket và cho GraphQL client.</li>
+  <li><a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>: sealed <code>Result</code>, <code>abstract interface class</code>.</li>
+  <li><a href="../../session_04/state/provider.md" target="_blank" rel="noopener">4.2.1 Provider</a>: cung cấp <code>AuthRepository</code> cho router và ViewModel.</li>
+  <li>Android <a href="../../../../knowledge/android/docs/session_08/networks/okhttp.md" target="_blank" rel="noopener">OkHttp</a> (<code>Interceptor</code>, <code>Authenticator</code>, double-check token) và <a href="../../../../knowledge/android/docs/session_08/networks/retrofit.md" target="_blank" rel="noopener">Retrofit</a>.</li>
+</ul>
+
+<p><strong>Học tiếp:</strong></p>
+
+<ul>
+  <li>6.1.1 SharedPreferences and Secure Storage (chưa có bài): lưu token, cấu hình Keychain/Keystore, sao lưu.</li>
+  <li>7.1.1 Firebase Setup and Authentication (chưa có bài): khi danh tính do Firebase quản lý.</li>
+  <li>8.1.1 GoRouter and Navigator 2.0 (chưa có bài): <code>redirect</code>, <code>refreshListenable</code>, deep link và App Links/Universal Links.</li>
+  <li>8.2.2 Dependency Injection (chưa có bài): nối <code>AuthRepository</code>, <code>TokenSource</code>, các Dio.</li>
+  <li>11.1.1 Unit Testing and Mocking (chưa có bài): test refresh đồng thời bằng client giả.</li>
+</ul>
+
+<h2>Developer Curiosity Checklist</h2>
+
+<ul>
+  <li>Vì sao access token sống ngắn còn refresh token sống dài, và nếu chỉ có access token dài hạn thì mất gì?</li>
+  <li>App đọc được <code>role: admin</code> trong payload JWT. Vì sao không được dùng nó để mở màn quản trị?</li>
+  <li>Trong <code>RefreshGate</code>, vì sao không cần lock dù ba request gọi <code>run</code> gần như cùng lúc?</li>
+  <li>Với <code>QueuedInterceptor</code>, refresh đã chỉ chạy một lần, vậy vì sao vẫn phải so token đã dùng với token hiện tại?</li>
+  <li>Retry bằng chính Dio có <code>AuthInterceptor</code> thì vì sao request có thể treo mà không có timeout nào báo?</li>
+  <li>PKCE chặn được kẻ tấn công nào, và vì sao app mobile không dùng client secret thay cho PKCE?</li>
+  <li>Khi nào refresh thất bại thì nên đăng xuất, khi nào không?</li>
+</ul>
+
+<h2>Tham khảo</h2>
+
+<ul>
+  <li><a href="https://github.com/flutter/samples" target="_blank" rel="noopener">flutter/samples</a> <code>compass_app</code>: <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/data/repositories/auth/auth_repository.dart" target="_blank" rel="noopener">auth_repository.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/data/repositories/auth/auth_repository_remote.dart" target="_blank" rel="noopener">auth_repository_remote.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/data/repositories/auth/auth_repository_dev.dart" target="_blank" rel="noopener">auth_repository_dev.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/data/services/api/api_client.dart" target="_blank" rel="noopener">api_client.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/data/services/api/auth_api_client.dart" target="_blank" rel="noopener">auth_api_client.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/data/services/shared_preferences_service.dart" target="_blank" rel="noopener">shared_preferences_service.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/routing/router.dart" target="_blank" rel="noopener">routing/router.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/auth/login/view_models/login_viewmodel.dart" target="_blank" rel="noopener">login_viewmodel.dart</a>, server <a href="https://github.com/flutter/samples/blob/main/compass_app/server/lib/middleware/auth.dart" target="_blank" rel="noopener">middleware/auth.dart</a> và <a href="https://github.com/flutter/samples/blob/main/compass_app/server/lib/routes/login.dart" target="_blank" rel="noopener">routes/login.dart</a>.</li>
+  <li>Flutter cookbook: <a href="https://docs.flutter.dev/cookbook/networking/authenticated-requests" target="_blank" rel="noopener">Make authenticated requests</a>.</li>
+  <li>Dio (<code>cfug/dio</code>, 5.11.1): source <a href="https://github.com/cfug/dio/blob/main/dio/lib/src/interceptor.dart" target="_blank" rel="noopener">interceptor.dart</a> (<code>QueuedInterceptor</code>, <code>_TaskQueue</code>, <code>_handleQueue</code>), example <a href="https://github.com/cfug/dio/blob/main/example_dart/lib/queued_interceptor_crsftoken.dart" target="_blank" rel="noopener">queued_interceptor_crsftoken.dart</a>, <a href="https://github.com/cfug/dio/blob/main/dio/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG</a>.</li>
+  <li>Package <code>http</code> 1.6.0: <a href="https://pub.dev/documentation/http/latest/http/BaseClient-class.html" target="_blank" rel="noopener">BaseClient</a>.</li>
+  <li><a href="https://pub.dev/packages/flutter_appauth" target="_blank" rel="noopener"><code>flutter_appauth</code></a> 13.1.0: <a href="https://github.com/MaikuB/flutter_appauth/blob/master/flutter_appauth/README.md" target="_blank" rel="noopener">README</a>, <a href="https://github.com/MaikuB/flutter_appauth/blob/master/flutter_appauth/example/lib/main.dart" target="_blank" rel="noopener">example/lib/main.dart</a>, <a href="https://github.com/MaikuB/flutter_appauth/blob/master/flutter_appauth/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG</a>; <a href="https://appauth.io" target="_blank" rel="noopener">AppAuth</a>.</li>
+  <li><a href="https://pub.dev/packages/flutter_secure_storage" target="_blank" rel="noopener"><code>flutter_secure_storage</code></a> 11.2.0: README (mục Android từ 10.0.0). <a href="https://pub.dev/packages/oauth2" target="_blank" rel="noopener"><code>oauth2</code></a> 2.0.5, <a href="https://pub.dev/packages/crypto" target="_blank" rel="noopener"><code>crypto</code></a>.</li>
+  <li><a href="https://pub.dev/packages/go_router" target="_blank" rel="noopener"><code>go_router</code></a>: <code>redirect</code>, <code>refreshListenable</code>.</li>
+  <li>RFC: <a href="https://datatracker.ietf.org/doc/html/rfc6749" target="_blank" rel="noopener">6749 OAuth 2.0</a> (mục 5.1 token response, 5.2 mã lỗi, 6 refresh), <a href="https://datatracker.ietf.org/doc/html/rfc6750" target="_blank" rel="noopener">6750 Bearer Token Usage</a>, <a href="https://datatracker.ietf.org/doc/html/rfc7519" target="_blank" rel="noopener">7519 JWT</a>, <a href="https://datatracker.ietf.org/doc/html/rfc7636" target="_blank" rel="noopener">7636 PKCE</a> (Phụ lục B: giá trị mẫu S256), <a href="https://datatracker.ietf.org/doc/html/rfc8252" target="_blank" rel="noopener">8252 OAuth 2.0 for Native Apps</a>, <a href="https://datatracker.ietf.org/doc/html/rfc9700" target="_blank" rel="noopener">9700 OAuth 2.0 Security BCP</a>; <a href="https://openid.net/specs/openid-connect-core-1_0.html" target="_blank" rel="noopener">OpenID Connect Core 1.0</a>.</li>
+</ul>
+    `
+  },
+  'flutter-websockets-graphql': {
+    title: 'WebSockets and GraphQL',
+    summary: 'WebSocket là một kết nối TCP sống lâu, hai chiều, được nâng cấp từ một request HTTP, trên đó client và server gửi message cho nhau bất cứ lúc nào; GraphQL là ngôn ngữ truy vấn có kiểu trên một schema, cho client tự mô tả đúng hình dạng dữ liệu cần lấy trong một request. WebSocket đổi thời điểm dữ liệu tới (server chủ động đẩy), GraphQL đổi hình dạng dữ liệu tới (client chọn field). Bài đi từ giao thức RFC 6455 và web_socket_channel tới kết nối bền vững (heartbeat, reconnect có backoff và jitter, đồng bộ lại), rồi tới GraphQL với graphql và graphql_codegen (normalized cache, policy, partial data, phân trang cursor, subscription qua graphql-transport-ws).',
+    status: 'published',
+    difficulty: 'advanced',
+    estimatedReadingTime: '42 phút',
+    depth: 'deep-dive',
+    tags: ['flutter', 'session-05', 'networking', 'websocket', 'web-socket-channel', 'realtime', 'reconnect', 'graphql', 'graphql-codegen', 'normalized-cache', 'subscription'],
+    domain: 'Flutter Development',
+    module: 'Session 05: Networking & APIs',
+    prerequisites: ['flutter.async.streams', 'flutter.async.futures_async_await', 'flutter.networking.http_rest_dio', 'flutter.networking.json_serialization_codegen'],
+    related: ['flutter.session05.overview', 'flutter.networking.authentication_tokens', 'flutter.state.changenotifier_valuenotifier', 'flutter.state.rxdart_reactive_streams', 'flutter.dart.classes_mixins_sealed'],
+    learningOutcomes: [
+      'Giải thích được cách một kết nối WebSocket được thiết lập và duy trì theo RFC 6455 (handshake Upgrade, frame, ping/pong, close code), và cách web_socket_channel ánh xạ nó thành ready, stream và sink.',
+      'Triển khai được một kết nối WebSocket bền vững trong app - heartbeat, reconnect với exponential backoff và jitter, đồng bộ lại dữ liệu bị lỡ sau reconnect, đóng và mở lại theo vòng đời app.',
+      'Giải thích được schema, query, mutation, subscription của GraphQL và cách normalized cache chuẩn hoá response theo __typename cộng id để một mutation cập nhật mọi màn hình đang hiển thị cùng object.',
+      'Áp dụng được graphql cùng graphql_codegen để gọi operation có kiểu, chọn fetch policy và error policy, xử lý partial data kèm errors, phân trang theo cursor và nhận subscription qua graphql-transport-ws.',
+      'Phân biệt được khi nào dùng WebSocket, SSE, polling, REST hay GraphQL, và đối chiếu được với OkHttp WebSocket và Apollo Kotlin.'
+    ],
+    knowledgeGap: 'Thiếu kiến thức này, lập trình viên mở WebSocket như mở một request HTTP: không biết kết nối có thể chết im lặng hàng phút, reconnect ngay lập tức theo vòng lặp làm sập server khi nó vừa khởi động lại, mất tin nhắn trong khoảng mất mạng mà không ai nhận ra, và để app giữ socket mở trong background tới khi hệ điều hành cắt. Với GraphQL, họ coi HTTP 200 là thành công trong khi errors có lỗi, quên id hoặc __typename nên cache không chuẩn hoá và màn hình không cập nhật sau mutation, viết lại model bằng tay lệch schema, và dùng nhầm subprotocol cũ khiến subscription không bao giờ nhận được dữ liệu.',
+    updatedAt: '2026-11-29',
+    readTime: '42 phút',
+    content: `
+<h2>Vấn đề cần giải quyết</h2>
+
+<p>Ở <a href="http_rest_dio.md" target="_blank" rel="noopener">5.1.1 REST APIs with http and Dio</a>, mọi tương tác với server đi theo một khuôn: <strong>client hỏi, server trả lời một lần, kết nối xong việc</strong>. Khuôn đó đủ cho đa số màn hình, nhưng vỡ ở hai chỗ.</p>
+
+<p><strong>Chỗ thứ nhất là thời điểm.</strong> Màn chat, bảng thông báo, vị trí tài xế, trạng thái build CI: dữ liệu đổi ở phía server, vào lúc client không biết trước. Với REST, cách duy nhất là hỏi lại liên tục:</p>
+
+<pre data-lang="dart"><code>// Polling: hỏi server mỗi 3 giây xem có tin nhắn mới không.
+final timer = Timer.periodic(const Duration(seconds: 3), (_) async {
+  final response = await client.get(Uri.parse('$baseUrl/rooms/42/messages?after=$lastSeq'));
+  // Đa số lần gọi trả về danh sách rỗng: tốn pin, tốn băng thông, tốn tài nguyên server.
+  // Tin nhắn mới vẫn tới trễ trung bình 1,5 giây.
+});</code></pre>
+
+<p>Polling dày thì tốn pin và đè server; polling thưa thì chậm. Không có điểm cân bằng tốt, vì <strong>client không biết khi nào nên hỏi</strong>. Cần một kênh để server tự đẩy dữ liệu xuống lúc nó có.</p>
+
+<p><strong>Chỗ thứ hai là hình dạng.</strong> Endpoint REST trả một hình dạng cố định do server quyết định. Màn danh sách chỉ cần tên và số sao của repository nhưng nhận về cả trăm field (<strong>over-fetching</strong>, lấy thừa); màn chi tiết cần repository, chủ sở hữu và năm issue mới nhất nên phải gọi ba endpoint nối tiếp (<strong>under-fetching</strong>, lấy thiếu, kéo theo nhiều round trip). Mỗi lần UI đổi, backend phải thêm endpoint hoặc tham số <code>?fields=</code>. Cần một cách để <strong>client tự mô tả</strong> dữ liệu nó cần, và nhận đúng hình dạng đó trong một request.</p>
+
+<p>Bài này giải hai vấn đề đó bằng hai công cụ khác nhau, đôi khi dùng chung: WebSocket cho vấn đề thời điểm, GraphQL cho vấn đề hình dạng, và GraphQL subscription chạy trên WebSocket khi cần cả hai.</p>
+
+<h2>Sau khi học xong</h2>
+
+<ul>
+  <li>Giải thích được cách một kết nối WebSocket được thiết lập và duy trì theo RFC 6455 (handshake Upgrade, frame, ping/pong, close code), và cách web_socket_channel ánh xạ nó thành ready, stream và sink.</li>
+  <li>Triển khai được một kết nối WebSocket bền vững trong app - heartbeat, reconnect với exponential backoff và jitter, đồng bộ lại dữ liệu bị lỡ sau reconnect, đóng và mở lại theo vòng đời app.</li>
+  <li>Giải thích được schema, query, mutation, subscription của GraphQL và cách normalized cache chuẩn hoá response theo __typename cộng id để một mutation cập nhật mọi màn hình đang hiển thị cùng object.</li>
+  <li>Áp dụng được graphql cùng graphql_codegen để gọi operation có kiểu, chọn fetch policy và error policy, xử lý partial data kèm errors, phân trang theo cursor và nhận subscription qua graphql-transport-ws.</li>
+  <li>Phân biệt được khi nào dùng WebSocket, SSE, polling, REST hay GraphQL, và đối chiếu được với OkHttp WebSocket và Apollo Kotlin.</li>
+</ul>
+
+<h2>WebSockets and GraphQL là gì?</h2>
+
+<p><strong>WebSocket</strong> là một kết nối TCP sống lâu và hai chiều, được mở bằng cách <em>nâng cấp</em> (Upgrade) một request HTTP; sau handshake, client và server gửi message cho nhau bất cứ lúc nào trên cùng kết nối đó, cho tới khi một bên đóng. <strong>GraphQL</strong> là một ngôn ngữ truy vấn có kiểu, chạy trên một <strong>schema</strong> do server công bố; client gửi một document mô tả chính xác các field cần lấy, server trả về JSON đúng hình dạng document đó.</p>
+
+<p><strong>Mental model: hai trục của một API.</strong> Mọi API trả lời hai câu: dữ liệu tới <em>khi nào</em>, và dữ liệu tới <em>có hình dạng gì</em>. REST cố định cả hai: tới khi client hỏi, hình dạng do server định. <strong>WebSocket đổi trục thời điểm</strong>: server đẩy lúc có dữ liệu. <strong>GraphQL đổi trục hình dạng</strong>: client chọn field. GraphQL subscription chạy trên WebSocket là điểm đổi cả hai trục cùng lúc.</p>
+
+<p>Hai trục độc lập nên chọn công nghệ cũng độc lập: một app có thể dùng REST cho hầu hết màn hình, WebSocket thô cho chat, và GraphQL cho màn khám phá dữ liệu phức tạp. Phần cuối bài có bảng chọn theo nhu cầu.</p>
+
+<h2>Cách hoạt động</h2>
+
+<p>Phần 1–6 là WebSocket: giao thức, package, rồi các kỹ thuật biến một kết nối dễ vỡ thành một kênh dùng được trong production. Phần 7–13 là GraphQL: ngôn ngữ, client, codegen, cache, lỗi, phân trang và subscription.</p>
+
+<h3>1. Giao thức WebSocket: handshake, frame, ping/pong, close</h3>
+
+<p><a href="https://www.rfc-editor.org/rfc/rfc6455" target="_blank" rel="noopener">RFC 6455</a> (12/2011) định nghĩa WebSocket gồm hai phần: một <strong>handshake</strong> dùng HTTP/1.1 và một <strong>giao thức frame</strong> chạy trên kết nối TCP còn lại sau đó.</p>
+
+<p><strong>Handshake.</strong> Client gửi một request <code>GET</code> bình thường kèm các header xin nâng cấp: <code>Upgrade: websocket</code>, <code>Connection: Upgrade</code>, <code>Sec-WebSocket-Version: 13</code>, và <code>Sec-WebSocket-Key</code> là 16 byte ngẫu nhiên mã hoá base64. Server đồng ý thì trả <strong><code>101 Switching Protocols</code></strong> kèm <code>Sec-WebSocket-Accept</code>, là base64 của SHA-1 (<code>key</code> nối với GUID cố định <code>258EAFA5-E914-47DA-95CA-C5AB0DC85B11</code>). Giá trị này không phải cơ chế bảo mật; nó chứng minh server thật sự hiểu WebSocket chứ không phải một proxy HTTP vô tình trả 101. Từ đây, kết nối TCP không còn nói HTTP nữa.</p>
+
+<p>Có thể quan sát handshake thật với server echo mà cookbook Flutter dùng, <code>echo.websocket.org</code>, bằng chính key ví dụ trong RFC:</p>
+
+<pre data-lang="bash"><code>curl -s --http1.1 -i -N \\
+  -H "Connection: Upgrade" -H "Upgrade: websocket" \\
+  -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" \\
+  https://echo.websocket.org/</code></pre>
+
+<pre data-lang="text"><code>HTTP/1.1 101 Switching Protocols
+upgrade: websocket
+connection: Upgrade
+sec-websocket-accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=</code></pre>
+
+<p><code>s3pPLMBiTxaQ9kYGzzhZRbK+xOo=</code> đúng là giá trị RFC 6455 tính cho key đó ở mục 1.3. Lưu ý <code>--http1.1</code>: handshake của RFC 6455 chỉ định nghĩa trên HTTP/1.1; chạy WebSocket trên HTTP/2 và HTTP/3 là hai RFC riêng (8441, 9220) mà client di động hiện nay ít dùng.</p>
+
+<p>Handshake là HTTP nên mang theo được mọi thứ của HTTP: cookie, header <code>Authorization</code>, và <strong>subprotocol</strong> qua <code>Sec-WebSocket-Protocol</code>. Subprotocol là tên một giao thức tầng ứng dụng chạy bên trong WebSocket (ví dụ <code>graphql-transport-ws</code> ở phần 13); client đề xuất danh sách, server chọn một.</p>
+
+<p><strong>Frame.</strong> Sau handshake, dữ liệu đi theo từng <strong>frame</strong>. Mỗi frame có <code>opcode</code> cho biết loại:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Opcode</th>
+      <th style="padding:8px 12px;text-align:left;">Loại</th>
+      <th style="padding:8px 12px;text-align:left;">Ý nghĩa</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>0x1</code></td>
+      <td style="padding:8px 12px;">text</td>
+      <td style="padding:8px 12px;">Payload là UTF-8 (thường là JSON)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>0x2</code></td>
+      <td style="padding:8px 12px;">binary</td>
+      <td style="padding:8px 12px;">Payload là byte tuỳ ý (protobuf, ảnh)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>0x0</code></td>
+      <td style="padding:8px 12px;">continuation</td>
+      <td style="padding:8px 12px;">Phần tiếp theo của một message bị chia thành nhiều frame</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>0x8</code></td>
+      <td style="padding:8px 12px;">close</td>
+      <td style="padding:8px 12px;">Bắt đầu đóng kết nối, kèm close code và lý do</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>0x9</code></td>
+      <td style="padding:8px 12px;">ping</td>
+      <td style="padding:8px 12px;">Hỏi "còn sống không?"</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>0xA</code></td>
+      <td style="padding:8px 12px;">pong</td>
+      <td style="padding:8px 12px;">Trả lời ping (hoặc heartbeat một chiều)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Ba opcode cuối là <strong>control frame</strong>: payload tối đa 125 byte, có thể chen giữa các frame của một message dài. Một message ở tầng ứng dụng (một chuỗi JSON) có thể đi trong một hoặc nhiều frame; thư viện ghép lại trước khi giao cho code của bạn, nên ở Dart bạn chỉ thấy <code>String</code> hoặc <code>List&lt;int&gt;</code>.</p>
+
+<p><strong>Ping/pong.</strong> Bên nhận ping phải trả pong càng sớm càng tốt. Đây là cách duy nhất ở tầng giao thức để biết đầu kia còn sống: TCP có thể ở trạng thái <strong>half-open</strong> (một bên đã mất, ví dụ điện thoại chuyển từ Wi-Fi sang 4G, nhưng bên kia không nhận được gói FIN nào) hàng phút mà không báo lỗi. Phần 4 dựa vào cơ chế này.</p>
+
+<p><strong>Close.</strong> Một bên gửi frame close kèm <strong>close code</strong> 2 byte và lý do dạng text; bên kia gửi lại frame close; rồi TCP đóng. Các code hay gặp:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Code</th>
+      <th style="padding:8px 12px;text-align:left;">Hằng số trong <code>package:web_socket_channel/status.dart</code></th>
+      <th style="padding:8px 12px;text-align:left;">Ý nghĩa và cách phản ứng</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">1000</td>
+      <td style="padding:8px 12px;"><code>normalClosure</code></td>
+      <td style="padding:8px 12px;">Đóng bình thường, không reconnect</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">1001</td>
+      <td style="padding:8px 12px;"><code>goingAway</code></td>
+      <td style="padding:8px 12px;">Một bên rời đi (server tắt để deploy, trình duyệt rời trang); reconnect sau</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">1002, 1003, 1007</td>
+      <td style="padding:8px 12px;"><code>protocolError</code>, <code>unsupportedData</code>, <code>invalidFramePayloadData</code></td>
+      <td style="padding:8px 12px;">Lỗi giao thức hoặc dữ liệu; reconnect thường không giúp</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">1006</td>
+      <td style="padding:8px 12px;"><code>abnormalClosure</code></td>
+      <td style="padding:8px 12px;">Không bao giờ được gửi trên dây: thư viện tự gán khi kết nối mất mà không có frame close</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">1008</td>
+      <td style="padding:8px 12px;"><code>policyViolation</code></td>
+      <td style="padding:8px 12px;">Server từ chối theo chính sách (thường là auth); đừng reconnect mù quáng</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">1011</td>
+      <td style="padding:8px 12px;"><code>internalServerError</code></td>
+      <td style="padding:8px 12px;">Server gặp lỗi; reconnect có backoff</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">4000–4999</td>
+      <td style="padding:8px 12px;">(không có)</td>
+      <td style="padding:8px 12px;">Dải riêng cho ứng dụng, ví dụ <code>4401</code>, <code>4403</code> của <code>graphql-transport-ws</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Close code là thông tin quan trọng nhất để quyết định có reconnect hay không (phần 5).</p>
+
+<div class="callout callout-warn"><span class="callout-icon">⚠️</span><div class="callout-body">Bảng trên là các code <em>nhận được</em>. Phía client, <code>web_socket_channel</code> 3.x đi qua <code>package:web_socket</code>, và <code>close</code> ở đó chỉ nhận <strong><code>1000</code> hoặc <code>3000–4999</code></strong> (giống API <code>WebSocket</code> của trình duyệt). <code>sink.close(status.goingAway)</code> như README cũ của package ném <code>ArgumentError</code> bất đồng bộ, không gửi frame close và để kết nối treo. Client đóng chủ động bằng <code>normalClosure</code> (1000), hoặc một code riêng trong dải 4000–4999 nếu server cần phân biệt lý do.</div></div>
+
+<p><strong>Luồng chạy của một phiên WebSocket:</strong></p>
+
+<ol>
+  <li>Client gửi <code>GET</code> với <code>Upgrade: websocket</code> và <code>Sec-WebSocket-Key</code>.</li>
+  <li>Server trả <code>101 Switching Protocols</code> với <code>Sec-WebSocket-Accept</code>; kết nối TCP giờ là kênh WebSocket.</li>
+  <li>Hai bên gửi text/binary frame theo cả hai chiều, không cần hỏi trước.</li>
+  <li>Định kỳ một bên gửi ping, bên kia trả pong.</li>
+  <li>Một bên gửi close kèm code, bên kia gửi lại close, TCP đóng.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant C as Client (app)
+    participant S as Server
+    C-&gt;&gt;S: (1) GET /chat, Upgrade websocket, Sec-WebSocket-Key
+    S--&gt;&gt;C: (2) 101 Switching Protocols, Sec-WebSocket-Accept
+    C-&gt;&gt;S: (3) text frame {"type":"send"}
+    S--&gt;&gt;C: (3) text frame {"type":"message"}
+    S--&gt;&gt;C: (3) text frame khi có tin mới, không cần client hỏi
+    C-&gt;&gt;S: (4) ping
+    S--&gt;&gt;C: (4) pong
+    S-&gt;&gt;C: (5) close 1001 going away
+    C--&gt;&gt;S: (5) close, gửi lại code 1001
+</div>
+
+<h3>2. web_socket_channel: WebSocketChannel, ready, stream, sink</h3>
+
+<p><a href="https://pub.dev/packages/web_socket_channel" target="_blank" rel="noopener"><code>web_socket_channel</code></a> (3.0.3, publisher <code>tools.dart.dev</code>, nằm trong monorepo <code>dart-lang/http</code>) là package chính thức để dùng WebSocket trong Dart và Flutter. Nó biểu diễn một kết nối là một <strong><code>StreamChannel</code></strong>: một cặp <code>stream</code> (message nhận được) và <code>sink</code> (nơi bạn đưa message cần gửi). Đây đúng là <code>Stream</code> và <code>StreamSink</code> của <a href="../../session_01/async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>, nên mọi thứ đã học về listen, cancel, <code>await for</code>, <code>StreamBuilder</code> áp dụng nguyên vẹn.</p>
+
+<p>Các thành phần của <code>WebSocketChannel</code>:</p>
+
+<ul>
+  <li><strong><code>WebSocketChannel.connect(uri, protocols: ...)</code></strong>: trả về channel <strong>ngay lập tức, đồng bộ</strong>, trong khi handshake còn đang chạy.</li>
+  <li><strong><code>ready</code></strong>: <code>Future&lt;void&gt;</code> hoàn thành khi handshake xong; hoàn thành với lỗi nếu không kết nối được: <code>WebSocketChannelException</code> (bọc lỗi gốc như <code>SocketException</code>), hoặc <code>TimeoutException</code> khi đặt <code>connectTimeout</code>. Tài liệu yêu cầu <code>await channel.ready</code> trước khi gửi dữ liệu.</li>
+  <li><strong><code>stream</code></strong>: nhận <code>String</code> (text frame) hoặc <code>List&lt;int&gt;</code> (binary frame). Đây là stream <strong>single-subscription</strong>: chỉ listen được một lần. Khi server đóng, stream phát <code>done</code>; khi kết nối thất bại, stream phát một lỗi rồi <code>done</code>.</li>
+  <li><strong><code>sink.add(...)</code></strong>: gửi <code>String</code> thành text frame, <code>List&lt;int&gt;</code> thành binary frame. <strong><code>sink.close([code, reason])</code></strong> gửi frame close (code chỉ được là <code>1000</code> hoặc <code>3000–4999</code>, xem cảnh báo ở phần 1).</li>
+  <li><strong><code>closeCode</code>, <code>closeReason</code></strong>: <code>null</code> khi còn mở; có giá trị sau khi đóng, dùng để quyết định reconnect.</li>
+  <li><strong><code>protocol</code></strong>: subprotocol server đã chọn.</li>
+</ul>
+
+<p><code>WebSocketChannel</code> là một <code>abstract interface</code>. Từ 3.0.0, <code>connect</code> dùng cài đặt trên package <a href="https://pub.dev/packages/web_socket" target="_blank" rel="noopener"><code>web_socket</code></a>: trên mobile/desktop là <code>dart:io WebSocket</code>, trên web là <code>WebSocket</code> của trình duyệt. Các cách tạo channel:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Cách tạo</th>
+      <th style="padding:8px 12px;text-align:left;">Chạy trên</th>
+      <th style="padding:8px 12px;text-align:left;">Thêm được</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>WebSocketChannel.connect</code></td>
+      <td style="padding:8px 12px;">Mọi nền tảng</td>
+      <td style="padding:8px 12px;">Chỉ <code>protocols</code>; không gắn được header</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>IOWebSocketChannel.connect</code> (<code>package:web_socket_channel/io.dart</code>)</td>
+      <td style="padding:8px 12px;">Android, iOS, desktop</td>
+      <td style="padding:8px 12px;"><code>headers</code> (ví dụ <code>Authorization</code>), <code>pingInterval</code>, <code>connectTimeout</code>, <code>customClient</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>HtmlWebSocketChannel</code> (<code>package:web_socket_channel/html.dart</code>)</td>
+      <td style="padding:8px 12px;">Web</td>
+      <td style="padding:8px 12px;">Kiểu binary (<code>BinaryType</code>); trình duyệt không cho gắn header tuỳ ý</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>AdapterWebSocketChannel(socket)</code></td>
+      <td style="padding:8px 12px;">Theo <code>socket</code></td>
+      <td style="padding:8px 12px;">Bọc mọi cài đặt <code>package:web_socket</code>, ví dụ <code>CupertinoWebSocket</code> (NSURLSession) hay <code>OkHttpWebSocket</code> (thử nghiệm)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>API <code>WebSocket</code> của trình duyệt không có tham số header, nên auth trên web đi qua cookie, query parameter (dễ lộ trong log), hoặc message đầu tiên sau khi mở (cách <code>graphql-transport-ws</code> làm). Gắn và làm mới token là phạm vi của <a href="authentication_tokens.md" target="_blank" rel="noopener">5.1.3 Authentication and Token Handling</a>.</p>
+
+<h4>Ví dụ: ô chat với server echo</h4>
+
+<p><strong>Bài toán:</strong> cookbook chính thức "Communicate with WebSockets" dựng một màn hình gửi text lên <code>wss://echo.websocket.org</code> và hiện message server gửi lại. Bản gốc mở channel ngay trong <code>State</code> và không xử lý lỗi kết nối; bản dưới giữ nguyên cấu trúc, thêm chờ <code>ready</code>, hiện lỗi, và lưu lịch sử message để thấy rõ <code>stream</code> là chuỗi sự kiện chứ không phải một giá trị.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>initState</code> gọi <code>WebSocketChannel.connect</code>; channel trả về ngay, handshake chạy nền.</li>
+  <li>Listen <code>stream</code> <strong>một lần</strong> ở <code>initState</code>; mỗi message thêm vào <code>_received</code> và <code>setState</code>.</li>
+  <li><code>ready</code> lỗi (mất mạng, sai URL) thì lưu lỗi để hiện; đồng thời <code>stream</code> cũng phát lỗi rồi <code>done</code>.</li>
+  <li>Bấm gửi: chỉ <code>sink.add</code> khi <code>ready</code> đã xong.</li>
+  <li>Server echo trả lại đúng chuỗi đó: quay lại bước 2.</li>
+  <li><code>dispose</code> đóng channel bằng <code>sink.close(normalClosure)</code>.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant UI as EchoChatScreen
+    participant Ch as WebSocketChannel
+    participant S as echo.websocket.org
+    UI-&gt;&gt;Ch: (1) connect(uri)
+    Ch-&gt;&gt;S: (1) handshake
+    UI-&gt;&gt;Ch: (2) stream.listen
+    S--&gt;&gt;Ch: 101
+    Ch--&gt;&gt;UI: (3) ready hoàn thành
+    UI-&gt;&gt;Ch: (4) sink.add("Xin chào")
+    Ch-&gt;&gt;S: (4) text frame
+    S--&gt;&gt;Ch: (5) text frame "Xin chào"
+    Ch--&gt;&gt;UI: (5) stream phát "Xin chào" rồi setState
+    UI-&gt;&gt;Ch: (6) sink.close(1000)
+</div>
+
+<p>Ví dụ dùng widget Material, xem <a href="../../session_03/styling/material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>.</p>
+
+<pre data-lang="dart"><code>// lib/echo_chat_screen.dart
+import 'dart:async';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:web_socket_channel/status.dart' as ws_status;
+import 'package:web_socket_channel/web_socket_channel.dart';
+
+class EchoChatScreen extends StatefulWidget {
+  const EchoChatScreen({super.key});
+
+  @override
+  State&lt;EchoChatScreen&gt; createState() =&gt; _EchoChatScreenState();
+}
+
+class _EchoChatScreenState extends State&lt;EchoChatScreen&gt; {
+  final _controller = TextEditingController();
+  final _received = &lt;String&gt;[];
+  late final WebSocketChannel _channel;
+  late final StreamSubscription&lt;Object?&gt; _subscription;
+  bool _ready = false;
+  Object? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _channel = WebSocketChannel.connect(Uri.parse('wss://echo.websocket.org')); // (1)
+    _subscription = _channel.stream.listen(                                     // (2) listen đúng một lần
+      (message) =&gt; setState(() =&gt; _received.add('$message')),                 // (5)
+      onError: (Object e) =&gt; setState(() =&gt; _error = e),                      // (3)
+    );
+    _channel.ready.then(
+      (_) { if (mounted) setState(() =&gt; _ready = true); },
+      onError: (Object e) { if (mounted) setState(() =&gt; _error = e); },       // (3)
+    );
+  }
+
+  void _send() {
+    if (!_ready || _controller.text.isEmpty) return;                           // (4)
+    _channel.sink.add(_controller.text);
+    _controller.clear();
+  }
+
+  @override
+  void dispose() {
+    _subscription.cancel();
+    _channel.sink.close(ws_status.normalClosure);                              // (6) client chỉ gửi 1000 hoặc 3000–4999
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text(_ready ? 'Đã kết nối' : 'Đang kết nối...')),
+      body: Column(
+        children: [
+          if (_error != null) Text('Không kết nối được: $_error'),
+          Expanded(
+            child: ListView(children: [for (final m in _received) ListTile(title: Text(m))]),
+          ),
+          TextField(controller: _controller, onSubmitted: (_) =&gt; _send()),
+        ],
+      ),
+    );
+  }
+}</code></pre>
+
+<p>Chuyển thể từ cookbook <a href="https://docs.flutter.dev/cookbook/networking/web-sockets" target="_blank" rel="noopener">Communicate with WebSockets</a>; phần thêm: chờ <code>ready</code>, <code>onError</code>, danh sách <code>_received</code>, close code <code>normalClosure</code>.</p>
+
+<p><strong>Kết quả:</strong> gõ "Xin chào" và gửi, danh sách hiện "Xin chào" do server echo trả về (server này cũng gửi một dòng chào khi vừa kết nối, nên message đầu tiên không phải của bạn). Tắt mạng rồi mở màn hình: tiêu đề giữ "Đang kết nối..." và dòng lỗi hiện <code>WebSocketChannelException</code>.</p>
+
+<p>Cookbook gốc dùng <code>StreamBuilder(stream: _channel.stream)</code>: chạy được, nhưng chỉ giữ message cuối, và không thêm được <code>StreamBuilder</code> thứ hai trên cùng stream (Sai lầm 1).</p>
+
+<h3>3. Đưa WebSocket vào kiến trúc: service, repository, ViewModel</h3>
+
+<p>Ví dụ trên để channel sống trong <code>State</code> của màn hình. App thật không làm vậy, vì ba lý do: kết nối phải sống lâu hơn một màn hình (badge số tin chưa đọc ở tab bar cũng cần nó), logic reconnect không nên nằm trong widget, và cần test được mà không có server thật.</p>
+
+<p>Vị trí hợp lý theo <a href="https://docs.flutter.dev/app-architecture/guide" target="_blank" rel="noopener">hướng dẫn kiến trúc chính thức</a>, giống cách REST được tổ chức ở <a href="http_rest_dio.md" target="_blank" rel="noopener">5.1.1</a>:</p>
+
+<ul>
+  <li><strong>Service</strong> (<code>ChatSocketService</code>) sở hữu <code>WebSocketChannel</code>: mở, đóng, reconnect, encode/decode JSON thành các kiểu sự kiện có tên. Nó là nơi <strong>duy nhất</strong> listen <code>channel.stream</code>, rồi phát lại qua một <code>StreamController.broadcast()</code> cho nhiều người nghe. Trạng thái kết nối đưa ra bằng một <code>ValueNotifier</code>.</li>
+  <li><strong>Repository</strong> (<code>ChatRepository</code>) kết hợp service với REST: lịch sử và đồng bộ lại đi qua HTTP, tin mới đi qua socket.</li>
+  <li><strong>ViewModel</strong> (<code>ChangeNotifier</code> + <code>Command</code> như <a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>) nghe sự kiện, giữ danh sách message, <code>notifyListeners()</code>.</li>
+</ul>
+
+<p>Message trên socket là JSON có trường <code>type</code>; service đổi chúng thành một <strong>sealed class</strong> để ViewModel dùng <code>switch</code> đầy đủ (xem <a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>). Phân tích JSON thành model chi tiết (viết tay hay <code>json_serializable</code>) thuộc <a href="json_serialization_codegen.md" target="_blank" rel="noopener">5.1.2 JSON Serialization and Codegen</a>; ở đây chỉ dùng mức tối thiểu.</p>
+
+<p>Với người đã dùng <code>rxdart</code>, <code>BehaviorSubject</code> thay được cặp <code>StreamController.broadcast</code> + <code>ValueNotifier</code> (xem <a href="../../session_04/state/rxdart_reactive_streams.md" target="_blank" rel="noopener">4.2.5 RxDart and Reactive Streams</a>); bài này giữ thư viện chuẩn.</p>
+
+<h3>4. Heartbeat: phát hiện kết nối đã chết</h3>
+
+<p>Một kết nối WebSocket không tự báo khi nó chết. Điện thoại vào thang máy, đổi mạng, NAT của nhà mạng xoá bảng ánh xạ sau vài phút im lặng: trong các trường hợp này không có frame close nào, không có TCP reset nào tới được app. <code>stream</code> vẫn mở, <code>closeCode</code> vẫn <code>null</code>, và app tin rằng nó đang online trong khi mọi tin nhắn mới đều mất.</p>
+
+<p><strong>Heartbeat</strong> là gửi tín hiệu định kỳ và coi im lặng quá lâu là chết. Có hai tầng để làm:</p>
+
+<ul>
+  <li><strong>Tầng giao thức (ping/pong frame).</strong> <code>IOWebSocketChannel.connect(pingInterval: ...)</code> bật ping của <code>dart:io WebSocket</code>: cứ mỗi <code>pingInterval</code> gửi một ping; không nhận pong trong khoảng đó thì coi kết nối đã mất và đóng với <code>goingAway</code>, <code>stream</code> phát <code>done</code>. Ưu điểm: server không phải làm gì, mọi server tuân thủ RFC đều tự trả pong. Nhược điểm: chỉ có trên <code>dart:io</code>; trình duyệt không cho JavaScript gửi ping frame.</li>
+  <li><strong>Tầng ứng dụng.</strong> Gửi message <code>{"type":"ping"}</code> và chờ <code>{"type":"pong"}</code>, hoặc server tự gửi heartbeat và client đặt timeout cho khoảng im lặng (<code>stream.timeout(...)</code>). Chạy được trên mọi nền tảng, đo được cả việc server còn xử lý message chứ không chỉ còn giữ TCP. <code>graphql-transport-ws</code> có sẵn message <code>ping</code>/<code>pong</code> cho việc này.</li>
+</ul>
+
+<p>Chọn khoảng heartbeat là đánh đổi: ngắn thì phát hiện nhanh nhưng đánh thức radio di động thường xuyên (tốn pin); dài thì có thể vượt timeout NAT. Khoảng 20–30 giây là con số hay gặp (client <code>graphql</code> đặt mặc định 30 giây). Trên mobile, heartbeat chỉ có ý nghĩa khi app ở foreground; phần 6 đóng kết nối khi app vào background.</p>
+
+<h3>5. Reconnect: exponential backoff và jitter</h3>
+
+<p>Khi kết nối mất (stream <code>done</code> không phải do mình đóng, <code>ready</code> lỗi, heartbeat hết hạn), app phải mở lại. Hai cách sai phổ biến:</p>
+
+<ul>
+  <li><strong>Reconnect ngay lập tức trong vòng lặp.</strong> Server đang khởi động lại thì mỗi lần thử thất bại trong vài mili giây, app thử lại hàng trăm lần mỗi giây, đốt pin và CPU.</li>
+  <li><strong>Reconnect sau một khoảng cố định.</strong> Server deploy lại làm 100.000 client mất kết nối cùng một giây; tất cả cùng thử lại sau đúng 5 giây, và server vừa lên đã nhận một cú đánh đồng loạt (<strong>thundering herd</strong>). Nhiều client thất bại lần nữa, lại thử lại cùng lúc.</li>
+</ul>
+
+<p><strong>Exponential backoff</strong> tăng khoảng chờ theo cấp số nhân sau mỗi lần thất bại: <code>base × 2^attempt</code>, chặn trên bởi <code>max</code>. <strong>Jitter</strong> thêm ngẫu nhiên để các client tách nhau ra. Biến thể <strong>full jitter</strong> được AWS phân tích trong bài <a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/" target="_blank" rel="noopener">Exponential Backoff And Jitter</a> chọn khoảng chờ ngẫu nhiên đều trong <code>[0, min(max, base × 2^attempt)]</code>: tổng số lần thử và thời gian hoàn tất của cả đám client đều tốt hơn backoff không jitter.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Lần thử (<code>attempt</code>)</th>
+      <th style="padding:8px 12px;text-align:left;">Trần <code>min(30 s, 1 s × 2^attempt)</code></th>
+      <th style="padding:8px 12px;text-align:left;">Khoảng chờ full jitter</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">0</td>
+      <td style="padding:8px 12px;">1 s</td>
+      <td style="padding:8px 12px;">ngẫu nhiên 0–1 s</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">1</td>
+      <td style="padding:8px 12px;">2 s</td>
+      <td style="padding:8px 12px;">0–2 s</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">3</td>
+      <td style="padding:8px 12px;">8 s</td>
+      <td style="padding:8px 12px;">0–8 s</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">5 trở đi</td>
+      <td style="padding:8px 12px;">30 s</td>
+      <td style="padding:8px 12px;">0–30 s</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Kết nối thành công thì đặt <code>attempt</code> về 0. Close code quyết định có thử lại không: <code>1000</code> do chính app đóng thì dừng; <code>1008</code> hoặc code auth riêng (<code>4401</code>, <code>4403</code>) thì <strong>không</strong> thử lại mù quáng mà làm mới token một lần (theo <a href="authentication_tokens.md" target="_blank" rel="noopener">5.1.3</a>) hoặc báo đăng xuất; còn lại (<code>1001</code>, <code>1006</code>, <code>1011</code>, lỗi mạng) thì backoff.</p>
+
+<h4>Ví dụ: trạng thái của một kết nối tự nối lại</h4>
+
+<p><strong>Bài toán:</strong> một service giữ kết nối tới server thông báo, đưa ra trạng thái <code>connecting</code>, <code>connected</code>, <code>reconnecting</code>, <code>offline</code> để UI hiện banner "Đang kết nối lại...", và tự nối lại theo full jitter.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>start()</code> đặt cờ "muốn kết nối" và mở channel: trạng thái <code>connecting</code>.</li>
+  <li><code>ready</code> xong: <code>connected</code>, đặt <code>attempt = 0</code>.</li>
+  <li>Stream <code>done</code> hoặc <code>ready</code> lỗi khi vẫn muốn kết nối: tính khoảng chờ theo full jitter, tăng <code>attempt</code>, trạng thái <code>reconnecting</code>, hẹn <code>Timer</code>.</li>
+  <li><code>Timer</code> hết: mở lại, quay về bước 2 hoặc 3.</li>
+  <li>Close code thuộc nhóm auth/policy: dừng, <code>offline</code>, báo cho tầng trên.</li>
+  <li><code>stop()</code> (đăng xuất, app vào background): huỷ timer, đóng channel, <code>offline</code>.</li>
+</ol>
+
+<div class="mermaid">
+stateDiagram-v2
+    [*] --&gt; offline
+    offline --&gt; connecting: (1) start
+    connecting --&gt; connected: (2) ready xong
+    connecting --&gt; reconnecting: (3) ready lỗi
+    connected --&gt; reconnecting: (3) stream done
+    reconnecting --&gt; connecting: (4) Timer hết hạn
+    connected --&gt; offline: (5) close 1008 hoặc 4401
+    connected --&gt; offline: (6) stop
+    reconnecting --&gt; offline: (6) stop
+</div>
+
+<pre data-lang="dart"><code>// lib/data/services/backoff.dart
+import 'dart:math';
+
+/// (3) Full jitter: chờ ngẫu nhiên trong [0, min(max, base * 2^attempt)].
+Duration backoffDelay(
+  int attempt, {
+  Duration base = const Duration(seconds: 1),
+  Duration max = const Duration(seconds: 30),
+  Random? random,
+}) {
+  final exponential = base.inMilliseconds * (1 &lt;&lt; attempt.clamp(0, 16)); // chặn để không tràn số
+  final cap = min(max.inMilliseconds, exponential);
+  return Duration(milliseconds: (random ?? Random()).nextInt(cap + 1));
+}</code></pre>
+
+<p>Phần còn lại của service (bước 1, 2, 4, 5, 6) nằm trong ví dụ đầy đủ ở mục Ví dụ thực tế, vì nó cần thêm đồng bộ lại ở phần 6.</p>
+
+<p><strong>Kết quả:</strong> <code>backoffDelay(0)</code> trả trong khoảng 0–1000 ms, <code>backoffDelay(10)</code> không quá 30 000 ms. Test được bằng <code>Random(42)</code> cố định, không cần server.</p>
+
+<h3>6. Đồng bộ lại sau reconnect và vòng đời app</h3>
+
+<p>Reconnect chỉ khôi phục <strong>kênh</strong>, không khôi phục <strong>dữ liệu</strong>. Mọi message server gửi trong lúc mất kết nối đã mất; server WebSocket thông thường không lưu lại để gửi bù. Vì vậy mỗi lần <code>connected</code> (kể cả lần đầu), client phải <strong>đồng bộ lại</strong> (resync):</p>
+
+<ol>
+  <li>Client nhớ mốc cuối cùng đã nhận: một số thứ tự <code>seq</code> tăng dần do server gán, hoặc <code>id</code>/timestamp của message cuối.</li>
+  <li>Khi kết nối mở lại, gọi REST <code>GET /rooms/42/messages?afterSeq=&lt;mốc&gt;</code> để lấy phần bị lỡ.</li>
+  <li>Gộp kết quả với message đang tới qua socket, <strong>khử trùng lặp theo khoá</strong> (<code>seq</code> hoặc <code>id</code>): một message có thể tới qua cả hai đường nếu nó được gửi đúng lúc resync đang chạy.</li>
+</ol>
+
+<p>Không có mốc thứ tự thì không resync chính xác được, nên đây là yêu cầu thiết kế với backend: mọi sự kiện realtime cần một khoá tăng dần hoặc ít nhất một <code>id</code> duy nhất kèm thời điểm. Ý tưởng giống <code>Last-Event-ID</code> của SSE (xem So sánh).</p>
+
+<p><strong>Vòng đời app.</strong> Trên iOS, app ở background bị treo sau thời gian ngắn và kết nối mạng của nó không được đảm bảo; Android có Doze và giới hạn mạng nền. Giữ WebSocket mở trong background vừa không đáng tin vừa tốn pin, và thông báo khi app không mở là việc của push notification (FCM/APNs, xem 7.1.1 Firebase Setup and Authentication (chưa có bài)). Cách thông dụng:</p>
+
+<ul>
+  <li>App rời foreground: đóng kết nối chủ động với <code>1000 normalClosure</code> (client không gửi được <code>1001</code>, xem phần 1), dừng reconnect.</li>
+  <li>App quay lại foreground: mở lại, và <strong>resync</strong> như trên.</li>
+</ul>
+
+<p>Flutter có <a href="https://api.flutter.dev/flutter/widgets/AppLifecycleListener-class.html" target="_blank" rel="noopener"><code>AppLifecycleListener</code></a> (từ 3.13) với các callback <code>onHide</code>, <code>onShow</code>, <code>onPause</code>, <code>onResume</code>, <code>onStateChange</code>. <code>onPause</code> ứng với trạng thái <code>paused</code> (app không còn hiển thị, có thể bị treo bất cứ lúc nào); <code>onHide</code> tới sớm hơn một bước ở trạng thái <code>hidden</code>. Phần Ví dụ thực tế dùng <code>onPause</code>/<code>onResume</code>.</p>
+
+<p>Có thể thêm <code>connectivity_plus</code> để thử lại ngay khi mạng quay về, nhưng đừng dùng nó để quyết định "có mạng": có Wi-Fi không có nghĩa là tới được server.</p>
+
+<h3>7. GraphQL: schema, type và ba loại operation</h3>
+
+<p>Chuyển sang trục hình dạng. GraphQL bắt đầu từ <strong>schema</strong>: server công bố tập <strong>type</strong> và quan hệ giữa chúng bằng SDL (Schema Definition Language). Trích rút gọn từ <a href="https://docs.github.com/en/graphql/overview/public-schema" target="_blank" rel="noopener">schema công khai của GitHub GraphQL API</a>:</p>
+
+<pre data-lang="graphql"><code># Trích rút gọn từ schema.docs.graphql của GitHub, chỉ giữ field bài dùng.
+interface Starrable {
+  id: ID!
+  stargazerCount: Int!
+  viewerHasStarred: Boolean!
+}
+
+type Repository implements Node &amp; Starrable {
+  id: ID!
+  name: String!
+  description: String
+  stargazerCount: Int!
+  viewerHasStarred: Boolean!
+}
+
+type User implements Node {
+  id: ID!
+  login: String!
+  repositories(first: Int, after: String, orderBy: RepositoryOrder): RepositoryConnection!
+}
+
+type RepositoryConnection {
+  nodes: [Repository]
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type PageInfo {
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
+type Query {
+  viewer: User!
+}
+
+type Mutation {
+  addStar(input: AddStarInput!): AddStarPayload
+}</code></pre>
+
+<p><code>!</code> là non-null; <code>[Repository]</code> là list; field có thể nhận <strong>argument</strong> (<code>first</code>, <code>after</code>). Schema là hợp đồng có kiểu giữa client và server, đóng vai trò của OpenAPI với REST nhưng bắt buộc: server từ chối mọi document không hợp lệ với schema trước khi chạy.</p>
+
+<p>Client gửi một <strong>operation</strong>, một trong ba loại:</p>
+
+<ul>
+  <li><strong><code>query</code></strong>: đọc dữ liệu. Tương đương <code>GET</code>, nhưng một query có thể đi qua nhiều quan hệ (viewer → repositories → nodes) trong một request.</li>
+  <li><strong><code>mutation</code></strong>: ghi dữ liệu, rồi trả về dữ liệu sau khi ghi theo lựa chọn field của client.</li>
+  <li><strong><code>subscription</code></strong>: đăng ký nhận một <strong>luồng</strong> kết quả, mỗi khi sự kiện xảy ra ở server. Spec yêu cầu mỗi subscription chỉ có <strong>một root field</strong>. Transport cho subscription không nằm trong spec GraphQL; thực tế gần như luôn là WebSocket (phần 13).</li>
+</ul>
+
+<pre data-lang="graphql"><code>query ViewerRepositories($first: Int!) {
+  viewer {
+    login
+    repositories(first: $first) {
+      nodes { id name stargazerCount }
+    }
+  }
+}</code></pre>
+
+<p>Server trả JSON <strong>đúng hình dạng</strong> đó, không hơn không kém:</p>
+
+<pre data-lang="json"><code>{
+  "data": {
+    "viewer": {
+      "login": "octocat",
+      "repositories": { "nodes": [{ "id": "R_kgDOA", "name": "hello-world", "stargazerCount": 42 }] }
+    }
+  }
+}</code></pre>
+
+<p>Đây là lời giải cho over-fetching và under-fetching: màn hình cần field nào thì hỏi field đó, cần đi qua bao nhiêu quan hệ cũng chỉ một round trip.</p>
+
+<p><strong>Qua HTTP</strong>, GraphQL thường là <strong>một endpoint</strong> (<code>POST https://api.github.com/graphql</code>) với body JSON <code>{"query": "...", "variables": {...}, "operationName": "..."}</code>. Hệ quả cần nhớ:</p>
+
+<ul>
+  <li><strong>HTTP status không còn nói lên kết quả.</strong> Response có thể là <code>200</code> kèm <code>errors</code> (phần 11).</li>
+  <li><strong>HTTP cache theo URL không dùng được</strong> cho <code>POST</code>; cache chuyển vào client (phần 10).</li>
+  <li><strong>Chi phí một request không còn cố định</strong>: một query lồng sâu có thể rất đắt. Server áp giới hạn (GitHub tính "rate limit theo điểm" và bắt buộc <code>first</code>/<code>last</code> từ 1 tới 100 trên connection).</li>
+</ul>
+
+<p><strong>Introspection</strong>: schema tự mô tả được qua query đặc biệt <code>__schema</code>, <code>__type</code>, và mỗi object có field <code>__typename</code> cho biết type cụ thể của nó. Codegen (phần 9) và normalized cache (phần 10) đều dựa vào đây.</p>
+
+<h3>8. Client GraphQL trong Dart: chọn client nào</h3>
+
+<p>Về nguyên tắc, GraphQL qua HTTP chỉ là <code>http.post</code> với một chuỗi JSON. Thư viện client đáng dùng khi bạn cần ba thứ: <strong>cache chuẩn hoá</strong>, <strong>model có kiểu sinh từ schema</strong>, và <strong>subscription</strong>. Tình trạng các lựa chọn trên pub.dev tại thời điểm viết (11/2026):</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Package</th>
+      <th style="padding:8px 12px;text-align:left;">Bản mới nhất</th>
+      <th style="padding:8px 12px;text-align:left;">Publisher</th>
+      <th style="padding:8px 12px;text-align:left;">Vai trò</th>
+      <th style="padding:8px 12px;text-align:left;">Nhận xét</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><a href="https://pub.dev/packages/graphql" target="_blank" rel="noopener"><code>graphql</code></a> / <a href="https://pub.dev/packages/graphql_flutter" target="_blank" rel="noopener"><code>graphql_flutter</code></a></td>
+      <td style="padding:8px 12px;">5.2.4 / 5.3.0 (3/2026)</td>
+      <td style="padding:8px 12px;"><code>zino.company</code></td>
+      <td style="padding:8px 12px;">Client Dart thuần + widget <code>Query</code>, <code>Mutation</code>, <code>Subscription</code></td>
+      <td style="padding:8px 12px;">Phổ biến nhất (repo <code>zino-hofmann/graphql-flutter</code>, ~3,3k sao); 5.2.0 ra năm 2025 sau ba năm beta</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><a href="https://pub.dev/packages/graphql_codegen" target="_blank" rel="noopener"><code>graphql_codegen</code></a></td>
+      <td style="padding:8px 12px;">3.0.2 (7/2026)</td>
+      <td style="padding:8px 12px;"><code>heft.app</code></td>
+      <td style="padding:8px 12px;">Sinh class có kiểu và extension cho <code>graphql</code>/<code>graphql_flutter</code></td>
+      <td style="padding:8px 12px;">Phát hành đều; README của <code>graphql</code> chỉ thẳng sang package này cho codegen</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><a href="https://pub.dev/packages/ferry" target="_blank" rel="noopener"><code>ferry</code></a> + <a href="https://pub.dev/packages/ferry_generator" target="_blank" rel="noopener"><code>ferry_generator</code></a></td>
+      <td style="padding:8px 12px;">0.16.1+2 (1/2025) + 0.12.0+6 (10/2026)</td>
+      <td style="padding:8px 12px;"><code>gql-dart.dev</code></td>
+      <td style="padding:8px 12px;">Client "codegen-first" kiểu Apollo, dùng <code>built_value</code></td>
+      <td style="padding:8px 12px;">Generator còn cập nhật, lõi client đứng yên gần hai năm</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><a href="https://pub.dev/packages/artemis" target="_blank" rel="noopener"><code>artemis</code></a></td>
+      <td style="padding:8px 12px;">7.13.1 (10/2023)</td>
+      <td style="padding:8px 12px;"><code>borges.dev</code></td>
+      <td style="padding:8px 12px;">Codegen</td>
+      <td style="padding:8px 12px;">Đã đánh dấu <strong>discontinued</strong> trên pub.dev; bản cuối phụ thuộc <code>build</code> 2, <code>source_gen</code> 1, <code>http</code> 0.13 nên xung đột với toolchain <code>build_runner</code> hiện tại</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Bài chọn <strong><code>graphql</code> (lõi Dart thuần) + <code>graphql_codegen</code></strong>: cặp được bảo trì gần đây nhất, có đủ normalized cache, link chain, subscription với cả hai subprotocol, và example chính thức dùng <strong>GitHub GraphQL API</strong> thật. Dùng lõi <code>graphql</code> thay vì widget của <code>graphql_flutter</code> để đặt client trong repository và giữ UI theo ViewModel như <a href="../../session_04/index.md" target="_blank" rel="noopener">Session 04</a>; widget <code>Query</code>/<code>Mutation</code> tiện cho prototype nhưng kéo GraphQL vào cây widget. Cả <code>graphql</code> và <code>ferry</code> đều dựa trên hệ sinh thái chung <a href="https://pub.dev/packages/gql" target="_blank" rel="noopener"><code>gql</code></a> (parser, <code>Link</code>), nên phần lớn khái niệm dưới đây dùng được cho <code>ferry</code>.</p>
+
+<p><strong>Link chain.</strong> <code>GraphQLClient</code> cần hai thứ: <code>cache</code> và <code>link</code>. <strong>Link</strong> là một chuỗi bộ xử lý request, mỗi link có thể sửa request rồi chuyển cho link sau, link cuối (<strong>terminating link</strong>: <code>HttpLink</code>, <code>WebSocketLink</code>) thật sự gửi đi. Đây là cùng ý tưởng với chuỗi interceptor của Dio ở <a href="http_rest_dio.md" target="_blank" rel="noopener">5.1.1</a> hay OkHttp <code>Interceptor</code>:</p>
+
+<ul>
+  <li><code>AuthLink(getToken: ...)</code> gắn header <code>Authorization</code> cho mỗi request.</li>
+  <li><code>HttpLink(url)</code> gửi <code>POST</code> và đọc response.</li>
+  <li><code>Link.split(điều kiện, linkA, linkB)</code> rẽ nhánh: subscription đi <code>WebSocketLink</code>, phần còn lại đi HTTP. Hai terminating link mà không <code>split</code> thì link phía sau không bao giờ được gọi.</li>
+</ul>
+
+<pre data-lang="dart"><code>// lib/data/services/github_graphql_client.dart
+import 'package:graphql/client.dart';
+
+/// Client cho GitHub GraphQL API. [readToken] đọc token đã lưu (xem 5.1.3).
+GraphQLClient buildGithubClient(Future&lt;String?&gt; Function() readToken) {
+  final link = AuthLink(getToken: () async =&gt; 'Bearer \${await readToken()}')
+      .concat(HttpLink('https://api.github.com/graphql'));
+  return GraphQLClient(
+    link: link,
+    cache: GraphQLCache(), // mặc định InMemoryStore: chỉ trong bộ nhớ
+  );
+}</code></pre>
+
+<p>Chuyển thể từ <code>graphql</code> <a href="https://github.com/zino-hofmann/graphql-flutter/blob/main/packages/graphql/example/lib/main.dart" target="_blank" rel="noopener">example/lib/main.dart</a> (<code>getGithubGraphQLClient</code>); phần thêm: <code>AuthLink</code> đọc token qua hàm thay vì hằng số.</p>
+
+<p>GitHub GraphQL API yêu cầu token cho mọi request. Để thử nhanh, tạo personal access token và đọc qua <code>--dart-define</code>; <strong>không</strong> nhúng token vào bản phát hành. App thật lấy token qua OAuth như <a href="authentication_tokens.md" target="_blank" rel="noopener">5.1.3</a>. Muốn thử GraphQL không cần token, <code>https://countries.trevorblades.com/graphql</code> là một API công khai trả dữ liệu quốc gia.</p>
+
+<h3>9. Codegen từ schema và file .graphql</h3>
+
+<p>Example chính thức của <code>graphql</code> đọc kết quả như sau:</p>
+
+<pre data-lang="dart"><code>final repositories = result.data!['viewer']['repositories']['nodes'] as List&lt;dynamic&gt;;</code></pre>
+
+<p>Mỗi chỗ <code>['...']</code> là một chuỗi gõ tay không được kiểm tra: đổi tên field trong query, sai chính tả, hoặc server đổi schema thì lỗi chỉ lộ ra lúc chạy. Vì GraphQL có schema đầy đủ, ta sinh được class Dart <strong>đúng hình dạng của từng operation</strong>, giống <code>json_serializable</code> ở <a href="json_serialization_codegen.md" target="_blank" rel="noopener">5.1.2</a> nhưng không cần viết model tay: model sinh từ chính query.</p>
+
+<p><code>graphql_codegen</code> là một builder của <code>build_runner</code>:</p>
+
+<ol>
+  <li>Đặt <strong>schema</strong> (file SDL) trong <code>lib/</code>, ví dụ <code>lib/data/github/schema.graphql</code>. Với GitHub, tải <code>schema.docs.graphql</code> từ trang Public schema; với server khác, chạy introspection hoặc lấy từ backend.</li>
+  <li>Viết mỗi operation vào một file <code>.graphql</code> cạnh nơi dùng.</li>
+  <li>Bật client <code>graphql</code> trong <code>build.yaml</code> để sinh cả extension gọi operation.</li>
+  <li>Chạy <code>dart run build_runner build</code> (hoặc <code>watch</code>): mỗi <code>x.graphql</code> sinh <code>x.graphql.dart</code>.</li>
+</ol>
+
+<pre data-lang="yaml"><code># pubspec.yaml (trích)
+dependencies:
+  graphql: ^5.2.4
+dev_dependencies:
+  build_runner: ^2.9.0 # graphql_codegen 3 cần build 4
+  graphql_codegen: ^3.0.2</code></pre>
+
+<pre data-lang="yaml"><code># build.yaml
+targets:
+  $default:
+    builders:
+      graphql_codegen:
+        options:
+          clients:
+            - graphql</code></pre>
+
+<pre data-lang="graphql"><code># lib/data/github/viewer_repositories.graphql
+query ViewerRepositories($first: Int!, $after: String) {
+  viewer {
+    id
+    login
+    repositories(first: $first, after: $after, orderBy: { field: UPDATED_AT, direction: DESC }) {
+      nodes {
+        id
+        name
+        description
+        stargazerCount
+        viewerHasStarred
+      }
+      pageInfo {
+        endCursor
+        hasNextPage
+      }
+    }
+  }
+}</code></pre>
+
+<p>Từ file này, builder sinh (tên theo quy ước <code>&lt;Loại&gt;$&lt;TênOperation&gt;$&lt;đường dẫn field&gt;</code>):</p>
+
+<ul>
+  <li><code>Query$ViewerRepositories</code>, <code>Query$ViewerRepositories$viewer</code>, <code>Query$ViewerRepositories$viewer$repositories$nodes</code>: class bất biến có <code>fromJson</code>, <code>toJson</code>, <code>copyWith</code>, field nullable đúng như schema (<code>description</code> là <code>String?</code>, <code>name</code> là <code>String</code>).</li>
+  <li><code>Variables$Query$ViewerRepositories(first: 20, after: null)</code>: biến có kiểu, <code>first</code> bắt buộc vì <code>Int!</code>.</li>
+  <li><code>Options$Query$ViewerRepositories</code>, <code>WatchOptions$...</code>, <code>FetchMoreOptions$...</code>: <code>QueryOptions</code> đã gắn sẵn document và hàm parse.</li>
+  <li>Extension trên <code>GraphQLClient</code>: <code>query$ViewerRepositories(...)</code>, <code>watchQuery$ViewerRepositories(...)</code>, <code>readQuery$...</code>, <code>writeQuery$...</code>. Mutation có <code>mutate$X</code>, subscription có <code>subscribe$X</code>.</li>
+</ul>
+
+<p>Kết quả có <code>result.parsedData</code> kiểu <code>Query$ViewerRepositories?</code> thay cho <code>Map&lt;String, dynamic&gt;</code>. Mặc định <code>addTypename: true</code>: builder tự chèn <code>__typename</code> vào mọi selection set của document gửi đi, điều kiện cần cho normalized cache ở phần sau.</p>
+
+<p>Với schema lớn như GitHub (khoảng 1,6 MB SDL), <code>schema.graphql.dart</code> sinh ra cũng rất lớn (mọi enum, input type) và build chậm hơn; đó là chi phí của việc có kiểu cho cả <code>input</code> lẫn enum.</p>
+
+<h3>10. Normalized cache và cache policy</h3>
+
+<p>Màn danh sách và màn chi tiết cùng hiển thị repository <code>hello-world</code> (42 sao); người dùng gắn sao ở màn chi tiết. Với cache theo request (như HTTP cache), hai màn là hai response độc lập, nên danh sách vẫn hiện 42 cho tới khi tải lại.</p>
+
+<p><strong>Normalized cache</strong> (cache chuẩn hoá) không lưu response nguyên khối mà tách thành <strong>bản ghi theo từng object</strong>, khoá là <strong><code>__typename</code> + <code>id</code></strong>; chỗ object xuất hiện trong response được thay bằng <strong>tham chiếu</strong> tới bản ghi. <code>GraphQLCache</code> của <code>graphql</code> làm việc này qua package <code>normalize</code> (cùng hệ <code>gql-dart</code>), hàm tạo khoá mặc định tương đương:</p>
+
+<pre data-lang="dart"><code>String? dataIdFromObject(Map&lt;String, Object?&gt; data) {
+  final typename = data['__typename'];
+  if (typename == null) return null;
+  final id = data['id'] ?? data['_id'];
+  return id == null ? null : '$typename:$id';
+}</code></pre>
+
+<p>Response của <code>ViewerRepositories</code> sau khi chuẩn hoá trông như sau (minh hoạ, khoá field có argument thực tế kèm giá trị argument):</p>
+
+<pre data-lang="json"><code>{
+  "Query": { "viewer": { "$ref": "User:U_kgDOB" } },
+  "User:U_kgDOB": {
+    "__typename": "User", "id": "U_kgDOB", "login": "octocat",
+    "repositories({\\"first\\":20})": {
+      "nodes": [{ "$ref": "Repository:R_kgDOA" }],
+      "pageInfo": { "endCursor": "Y3Vyc29yOjE=", "hasNextPage": true }
+    }
+  },
+  "Repository:R_kgDOA": {
+    "__typename": "Repository", "id": "R_kgDOA", "name": "hello-world",
+    "stargazerCount": 42, "viewerHasStarred": false
+  }
+}</code></pre>
+
+<p><code>RepositoryConnection</code> và <code>PageInfo</code> không có <code>id</code> nên nằm lồng trong bản ghi cha. Mọi query, mutation hay subscription trả về <code>Repository:R_kgDOA</code>, ở bất kỳ vị trí nào trong cây, đều <strong>ghi vào cùng một bản ghi</strong>. Mỗi <code>ObservableQuery</code> (tạo bằng <code>watchQuery</code>) đọc lại kết quả của nó từ cache khi bản ghi liên quan đổi và <strong>phát lại (rebroadcast)</strong> qua <code>stream</code>.</p>
+
+<p><strong>Luồng chạy của cache:</strong></p>
+
+<ol>
+  <li>Response từ link đi vào cache.</li>
+  <li>Cache duyệt response theo document, tính khoá <code>__typename:id</code> cho từng object.</li>
+  <li>Object có khoá được gộp (merge) vào bản ghi tương ứng; vị trí cũ thay bằng tham chiếu.</li>
+  <li>Object không có khoá được lưu lồng trong bản ghi cha.</li>
+  <li>Cache báo cho các <code>ObservableQuery</code> đang theo dõi.</li>
+  <li>Mỗi query đọc lại cây kết quả của mình từ bản ghi (denormalize) và phát qua <code>stream</code> nếu dữ liệu đổi.</li>
+</ol>
+
+<div class="mermaid">
+flowchart LR
+    R["(1) Response từ HttpLink"] --&gt; N["(2) Tính khoá __typename:id"]
+    N --&gt; M["(3) Merge vào bản ghi Repository:R_kgDOA"]
+    N --&gt; E["(4) Object không id: lồng trong bản ghi cha"]
+    M --&gt; B["(5) Báo các ObservableQuery"]
+    E --&gt; B
+    B --&gt; L["(6) Màn danh sách đọc lại, phát stream"]
+    B --&gt; D["(6) Màn chi tiết đọc lại, phát stream"]
+</div>
+
+<p>Điều kiện để chuẩn hoá chạy: <strong>mọi object cần chia sẻ phải được query kèm <code>id</code> và <code>__typename</code></strong>. <code>graphql_codegen</code> tự thêm <code>__typename</code>; còn <code>id</code> thì phải tự chọn trong query. Thiếu <code>id</code>, object bị lưu lồng và mutation không cập nhật được nó. Với fragment trên interface/union (<code>... on Repository</code>), cache còn cần bản đồ <code>possibleTypes</code> (type trừu tượng → type cụ thể), mà <code>graphql_codegen</code> sinh được từ schema.</p>
+
+<p><strong>Fetch policy</strong> quyết định một operation lấy kết quả từ đâu:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;"><code>FetchPolicy</code></th>
+      <th style="padding:8px 12px;text-align:left;">Hành vi</th>
+      <th style="padding:8px 12px;text-align:left;">Mặc định cho</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>cacheFirst</code></td>
+      <td style="padding:8px 12px;">Có trong cache thì trả cache, không thì gọi mạng</td>
+      <td style="padding:8px 12px;"><code>query</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>cacheAndNetwork</code></td>
+      <td style="padding:8px 12px;">Trả cache ngay (nếu có), rồi gọi mạng và phát kết quả mới</td>
+      <td style="padding:8px 12px;"><code>watchQuery</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>networkOnly</code></td>
+      <td style="padding:8px 12px;">Luôn gọi mạng, ghi vào cache</td>
+      <td style="padding:8px 12px;"><code>mutate</code>, <code>watchMutation</code>, <code>subscribe</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>noCache</code></td>
+      <td style="padding:8px 12px;">Luôn gọi mạng, không ghi cache</td>
+      <td style="padding:8px 12px;"></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>cacheOnly</code></td>
+      <td style="padding:8px 12px;">Chỉ đọc cache, không có thì lỗi</td>
+      <td style="padding:8px 12px;"></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code>cacheAndNetwork</code> cho màn hình hiển thị ngay dữ liệu cũ rồi cập nhật, thường là lựa chọn đúng cho màn danh sách. Cache mặc định chỉ trong bộ nhớ (<code>InMemoryStore</code>); <code>HiveStore</code> lưu xuống đĩa để mở app offline vẫn có dữ liệu (lưu trữ cục bộ là 6.1.2 SQLite, Drift and Hive (chưa có bài)).</p>
+
+<h4>Ví dụ: gắn sao một repository, danh sách tự cập nhật</h4>
+
+<p><strong>Bài toán:</strong> example chính thức của <code>graphql</code> có mutation <code>AddStar</code> cho GitHub. Ta dùng nó để thấy normalized cache: màn danh sách đang theo dõi <code>ViewerRepositories</code> bằng <code>watchQuery</code>; gắn sao một repository thì số sao và biểu tượng trong danh sách đổi theo <strong>mà không gọi lại query danh sách</strong>.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Màn danh sách tạo <code>watchQuery$ViewerRepositories</code> với <code>fetchResults: true</code>; listen <code>stream</code>.</li>
+  <li>Kết quả về, cache lưu bản ghi <code>Repository:R_kgDOA</code> với <code>viewerHasStarred: false</code>.</li>
+  <li>Người dùng bấm sao: gọi <code>mutate$AddStar(starrableId: 'R_kgDOA')</code>.</li>
+  <li>Mutation chọn lại <code>id</code>, <code>stargazerCount</code>, <code>viewerHasStarred</code> của <code>starrable</code>; server trả <code>__typename: "Repository"</code> (do codegen thêm) cùng các field đó.</li>
+  <li>Cache chuẩn hoá response mutation, ghi đè vào <strong>cùng</strong> bản ghi <code>Repository:R_kgDOA</code>.</li>
+  <li><code>ObservableQuery</code> của danh sách nhận báo, đọc lại và phát kết quả mới qua <code>stream</code>; ViewModel <code>notifyListeners()</code>.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant VM as RepoListViewModel
+    participant Q as ObservableQuery
+    participant C as GraphQLCache
+    participant GH as api.github.com
+    VM-&gt;&gt;Q: (1) watchQuery, listen stream
+    Q-&gt;&gt;GH: (1) query ViewerRepositories
+    GH--&gt;&gt;C: (2) data, lưu Repository:R_kgDOA
+    C--&gt;&gt;Q: (2) kết quả lần đầu
+    VM-&gt;&gt;GH: (3) mutate AddStar
+    GH--&gt;&gt;C: (4) starrable id, stargazerCount 43, viewerHasStarred true
+    C-&gt;&gt;C: (5) merge vào Repository:R_kgDOA
+    C--&gt;&gt;Q: (6) rebroadcast
+    Q--&gt;&gt;VM: (6) stream phát danh sách mới
+</div>
+
+<pre data-lang="graphql"><code># lib/data/github/add_star.graphql
+mutation AddStar($starrableId: ID!) {
+  addStar(input: { starrableId: $starrableId }) {
+    starrable {
+      id               # (4) bắt buộc để cache biết đây là object nào
+      stargazerCount
+      viewerHasStarred
+    }
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/data/repositories/github_repo_repository.dart (trích)
+import 'package:graphql/client.dart';
+
+import '../github/add_star.graphql.dart';
+import '../github/viewer_repositories.graphql.dart';
+
+ObservableQuery&lt;Query$ViewerRepositories&gt; watchRepositories(GraphQLClient client) {
+  return client.watchQuery$ViewerRepositories(                    // (1)
+    WatchOptions$Query$ViewerRepositories(
+      variables: Variables$Query$ViewerRepositories(first: 20),
+      fetchPolicy: FetchPolicy.cacheAndNetwork,
+      fetchResults: true, // mặc định false: không có dòng này thì không có request nào
+    ),
+  );
+}
+
+Future&lt;bool?&gt; addStar(GraphQLClient client, String repositoryId) async {
+  final result = await client.mutate$AddStar(                     // (3)
+    Options$Mutation$AddStar(
+      variables: Variables$Mutation$AddStar(starrableId: repositoryId),
+    ),
+  );
+  // (5)(6) không cần làm gì thêm: cache đã cập nhật Repository:&lt;id&gt;, danh sách tự phát lại.
+  return result.parsedData?.addStar?.starrable?.viewerHasStarred;
+}</code></pre>
+
+<p>Chuyển thể từ <code>graphql</code> <a href="https://github.com/zino-hofmann/graphql-flutter/blob/main/packages/graphql/example/lib/main.dart" target="_blank" rel="noopener">example/lib/main.dart</a> (<code>readRepositories</code>, <code>starRepository</code>); phần thêm: dùng code sinh bởi <code>graphql_codegen</code>, <code>watchQuery</code> thay <code>query</code>, chọn <code>id</code> và <code>stargazerCount</code> trong <code>starrable</code> (bản gốc chỉ chọn <code>viewerHasStarred</code> nên cache không gộp được vào bản ghi repository).</p>
+
+<p><strong>Kết quả:</strong> gắn sao một repository trong danh sách, biểu tượng sao và số sao đổi gần như ngay khi mutation trả về; network log chỉ có đúng một request <code>AddStar</code>, không có request <code>ViewerRepositories</code> thứ hai. Xoá <code>id</code> khỏi <code>add_star.graphql</code>, chạy lại build: mutation vẫn thành công trên GitHub nhưng danh sách giữ nguyên số cũ.</p>
+
+<h3>11. Lỗi trong GraphQL: request error, execution error, partial data</h3>
+
+<p>GraphQL tách lỗi khỏi HTTP status. <a href="https://spec.graphql.org/September2026/#sec-Errors" target="_blank" rel="noopener">Spec</a> định nghĩa hai loại lỗi trong mảng <code>errors</code> của response:</p>
+
+<ul>
+  <li><strong>Request error</strong>: lỗi trước khi chạy (document sai cú pháp, không khớp schema, biến sai kiểu). Response <strong>không có</strong> <code>data</code>.</li>
+  <li><strong>Execution error</strong> (các bản spec cũ gọi là <em>field error</em>): lỗi khi resolve <strong>một field</strong> cụ thể. Field đó thành <code>null</code>, có <code>path</code> chỉ vị trí lỗi, <strong>các field anh em vẫn chạy</strong>: response có cả <code>data</code> (một phần) và <code>errors</code>. Nếu field lỗi là non-null (<code>!</code>), <code>null</code> lan lên tới cha nullable gần nhất.</li>
+</ul>
+
+<pre data-lang="json"><code>{
+  "data": {
+    "viewer": {
+      "login": "octocat",
+      "repositories": { "nodes": [{ "id": "R_kgDOA", "name": "hello-world", "description": null }] }
+    }
+  },
+  "errors": [
+    {
+      "message": "Description could not be loaded.",
+      "path": ["viewer", "repositories", "nodes", 0, "description"],
+      "locations": [{ "line": 8, "column": 9 }]
+    }
+  ]
+}</code></pre>
+
+<p>Đây là <strong>partial data</strong>: một phần màn hình hiện được. Ngoài ra còn lỗi tầng transport (mất mạng, timeout, HTTP 401/500) không phải lỗi GraphQL. <code>graphql</code> gom cả hai vào <code>QueryResult.exception</code> kiểu <code>OperationException</code>:</p>
+
+<ul>
+  <li><code>exception.graphqlErrors</code>: <code>List&lt;GraphQLError&gt;</code> từ mảng <code>errors</code> (có <code>message</code>, <code>path</code>, <code>locations</code>, <code>extensions</code>).</li>
+  <li><code>exception.linkException</code>: lỗi transport, ví dụ <code>NetworkException</code>, <code>ServerException</code> (response không parse được hoặc status lỗi).</li>
+</ul>
+
+<p><strong>Error policy</strong> quyết định cách xử lý <code>data</code> khi có <code>errors</code>:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;"><code>ErrorPolicy</code></th>
+      <th style="padding:8px 12px;text-align:left;"><code>data</code> khi có <code>errors</code></th>
+      <th style="padding:8px 12px;text-align:left;"><code>exception</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>none</code> (mặc định)</td>
+      <td style="padding:8px 12px;">Bị bỏ, coi như lỗi mạng</td>
+      <td style="padding:8px 12px;">Có</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ignore</code></td>
+      <td style="padding:8px 12px;">Giữ</td>
+      <td style="padding:8px 12px;">Bỏ qua lỗi GraphQL</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>all</code></td>
+      <td style="padding:8px 12px;">Giữ và ghi cache</td>
+      <td style="padding:8px 12px;">Có</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Mặc định <code>none</code> an toàn nhưng làm mất partial data. Màn hình chịu được dữ liệu thiếu (danh sách, feed) nên dùng <code>ErrorPolicy.all</code> và hiện cảnh báo nhỏ; màn hình mà dữ liệu thiếu dẫn tới hành động sai (xác nhận một thao tác không hoàn tác được) giữ <code>none</code>. Khi map sang <code>Result</code> của tầng repository, quy tắc là: <strong>có <code>parsedData</code> thì <code>Ok</code></strong> (kèm danh sách cảnh báo nếu muốn), <strong>không có thì <code>Error</code></strong> với <code>exception</code>.</p>
+
+<p><code>extensions</code> là chỗ server đặt mã lỗi máy đọc được (<code>"code": "UNAUTHENTICATED"</code>, <code>"FORBIDDEN"</code>). Dựa vào <code>extensions.code</code> để rẽ nhánh, không dựa vào chuỗi <code>message</code>.</p>
+
+<h3>12. Phân trang theo cursor: mô hình Connection</h3>
+
+<p>GitHub, và đa số API GraphQL lớn, phân trang theo <strong>cursor</strong> với mô hình <strong>Connection</strong> (từ đặc tả Relay, được <a href="https://graphql.org/learn/pagination/" target="_blank" rel="noopener">graphql.org</a> giới thiệu là cách thực hành tốt): field danh sách nhận <code>first</code> (số phần tử) và <code>after</code> (cursor của phần tử cuối trang trước), trả <code>nodes</code> (hoặc <code>edges { cursor node }</code>) cùng <code>pageInfo { endCursor hasNextPage }</code>.</p>
+
+<p>So với phân trang theo <code>offset</code>/<code>page</code>, cursor không bị lệch khi danh sách thay đổi giữa hai lần tải (thêm một phần tử ở đầu không làm trang sau lặp lại phần tử cuối trang trước), và server tìm được vị trí bằng index thay vì đếm bỏ qua.</p>
+
+<p>Trong <code>graphql</code>, <code>ObservableQuery.fetchMore(FetchMoreOptions(...))</code> gọi lại cùng document với biến mới, rồi để bạn <strong>tự gộp</strong> kết quả qua <code>updateQuery(previous, more)</code>. Bản gộp được ghi vào cache dưới biến của query gốc và phát lại qua <code>stream</code>, nên màn hình vẫn chỉ nghe một nguồn.</p>
+
+<h4>Ví dụ: tải thêm repository khi cuộn tới cuối</h4>
+
+<p><strong>Bài toán:</strong> danh sách repository của người dùng có hàng trăm phần tử; tải 20 phần tử đầu, cuộn tới cuối thì tải 20 tiếp theo, nối vào cùng danh sách.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Đọc <code>pageInfo</code> từ kết quả mới nhất; <code>hasNextPage</code> là <code>false</code> thì dừng.</li>
+  <li>Gọi <code>fetchMore</code> với <code>after: endCursor</code>.</li>
+  <li><code>updateQuery</code> nối <code>nodes</code> mới vào sau <code>nodes</code> cũ và thay <code>pageInfo</code> bằng của trang mới.</li>
+  <li>Kết quả gộp được ghi cache và phát qua <code>stream</code> của cùng <code>ObservableQuery</code>.</li>
+</ol>
+
+<div class="mermaid">
+flowchart TD
+    A["(1) Đọc pageInfo của latestResult"] --&gt; B{"hasNextPage?"}
+    B -- không --&gt; Z["Dừng, hết dữ liệu"]
+    B -- có --&gt; C["(2) fetchMore với after = endCursor"]
+    C --&gt; D["(3) updateQuery: nối nodes, thay pageInfo"]
+    D --&gt; E["(4) Ghi cache, stream phát danh sách dài hơn"]
+</div>
+
+<pre data-lang="dart"><code>// lib/data/repositories/github_repo_repository.dart (trích)
+Future&lt;void&gt; loadMore(ObservableQuery&lt;Query$ViewerRepositories&gt; query) async {
+  final page = query.latestResult?.parsedData?.viewer.repositories.pageInfo;    // (1)
+  if (page == null || !page.hasNextPage) return;
+
+  await query.fetchMore(
+    FetchMoreOptions$Query$ViewerRepositories(
+      variables: Variables$Query$ViewerRepositories(first: 20, after: page.endCursor), // (2)
+      updateQuery: (previous, more) {                                            // (3)
+        if (previous == null || more == null) return previous;
+        final oldConnection = previous['viewer']['repositories'] as Map&lt;String, dynamic&gt;;
+        final newConnection = more['viewer']['repositories'] as Map&lt;String, dynamic&gt;;
+        return {
+          ...previous,
+          'viewer': {
+            ...previous['viewer'] as Map&lt;String, dynamic&gt;,
+            'repositories': {
+              ...oldConnection,
+              'nodes': [...oldConnection['nodes'] as List, ...newConnection['nodes'] as List],
+              'pageInfo': newConnection['pageInfo'],
+            },
+          },
+        };
+      },
+    ),
+  );                                                                              // (4)
+}</code></pre>
+
+<p><code>updateQuery</code> làm việc trên <code>Map</code> thô (API của <code>graphql</code> không có bản có kiểu cho hàm gộp). Giữ hàm này nhỏ, một chỗ, có unit test.</p>
+
+<p><strong>Kết quả:</strong> cuộn tới cuối danh sách, 20 repository mới xuất hiện bên dưới, không giật về đầu; cuộn tiếp tới khi <code>hasNextPage</code> là <code>false</code> thì không còn request nào.</p>
+
+<h3>13. Subscription qua graphql-transport-ws</h3>
+
+<p>Subscription là nơi hai trục gặp nhau: client chọn hình dạng bằng GraphQL, server đẩy kết quả bằng WebSocket. Bên trong WebSocket cần một giao thức nữa để ghép nhiều operation trên một kết nối, xác thực, và kết thúc từng operation. Có hai giao thức, <strong>dễ nhầm vì tên</strong>:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Subprotocol</th>
+      <th style="padding:8px 12px;text-align:left;">Thư viện gốc</th>
+      <th style="padding:8px 12px;text-align:left;">Tình trạng</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>graphql-ws</code></td>
+      <td style="padding:8px 12px;"><code>subscriptions-transport-ws</code> của Apollo (2016)</td>
+      <td style="padding:8px 12px;">Ngừng bảo trì (bản cuối 11/2021), npm đánh dấu deprecated</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>graphql-transport-ws</code></td>
+      <td style="padding:8px 12px;">Thư viện <code>graphql-ws</code> (enisdenjo)</td>
+      <td style="padding:8px 12px;">Giao thức hiện hành, Apollo Server, GraphQL Yoga, Hasura... dùng</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Tên thư viện mới (<code>graphql-ws</code>) trùng tên subprotocol cũ: đó là nguồn của rất nhiều cấu hình sai. Theo <a href="https://github.com/enisdenjo/graphql-ws/blob/master/PROTOCOL.md" target="_blank" rel="noopener">PROTOCOL.md</a>, mọi message là JSON có <code>type</code>:</p>
+
+<p><strong>Luồng chạy của <code>graphql-transport-ws</code>:</strong></p>
+
+<ol>
+  <li>Handshake WebSocket với <code>Sec-WebSocket-Protocol: graphql-transport-ws</code>.</li>
+  <li>Client gửi <code>connection_init</code> (kèm <code>payload</code>, thường chứa token). Server phải nhận nó trong thời gian chờ, không thì đóng với <code>4408</code>.</li>
+  <li>Server gửi <code>connection_ack</code>. Gửi operation trước khi có ack thì bị đóng với <code>4401 Unauthorized</code>; server từ chối auth thì nên đóng với <code>4403 Forbidden</code>.</li>
+  <li>Client gửi <code>subscribe</code> với một <code>id</code> duy nhất và <code>payload</code> là <code>{query, variables}</code>. Trùng <code>id</code> đang chạy thì server đóng với <code>4409</code>.</li>
+  <li>Server gửi <code>next</code> (cùng <code>id</code>) mỗi khi có sự kiện; payload có dạng <code>{data, errors}</code> như response query.</li>
+  <li>Hai bên có thể gửi <code>ping</code>, bên kia trả <code>pong</code>: heartbeat ở tầng ứng dụng.</li>
+  <li>Client gửi <code>complete</code> để huỷ một subscription; server gửi <code>complete</code> khi luồng kết thúc, hoặc <code>error</code> nếu operation thất bại.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant C as WebSocketLink
+    participant S as GraphQL server
+    C-&gt;&gt;S: (1) Upgrade, Sec-WebSocket-Protocol graphql-transport-ws
+    C-&gt;&gt;S: (2) connection_init, payload authToken
+    S--&gt;&gt;C: (3) connection_ack
+    C-&gt;&gt;S: (4) subscribe id 1, query onNotification
+    S--&gt;&gt;C: (5) next id 1, data
+    S--&gt;&gt;C: (5) next id 1, data
+    C-&gt;&gt;S: (6) ping
+    S--&gt;&gt;C: (6) pong
+    C-&gt;&gt;S: (7) complete id 1
+</div>
+
+<p>Trong <code>graphql</code>, <code>WebSocketLink</code> xử lý giao thức này. Hai chi tiết đọc từ source (<code>websocket_link.dart</code>, <code>websocket_client.dart</code>) quan trọng khi dùng thật:</p>
+
+<ul>
+  <li><strong>Subprotocol mặc định là <code>GraphQLProtocol.graphqlWs</code>, tức giao thức cũ.</strong> Server hiện đại thì phải truyền <code>subProtocol: GraphQLProtocol.graphqlTransportWs</code>, không thì server từ chối handshake hoặc đóng kết nối ngay, và subscription không bao giờ có dữ liệu.</li>
+  <li><strong>Reconnect mặc định là khoảng cố định</strong> <code>delayBetweenReconnectionAttempts</code> (5 giây). Callback <code>onConnectionLost(code, reason)</code> trả về <code>Duration</code> cho lần thử kế tiếp, đó là chỗ cắm <code>backoffDelay</code> của phần 5 và xử lý <code>4401</code>/<code>4403</code> (làm mới token rồi trả <code>Duration.zero</code>). Sau khi nối lại, client <strong>tự gửi lại <code>subscribe</code></strong> cho các subscription đang mở, nhưng sự kiện xảy ra trong lúc mất kết nối không được gửi bù: vẫn phải resync như phần 6, ví dụ <code>refetch()</code> các <code>watchQuery</code> liên quan.</li>
+</ul>
+
+<pre data-lang="dart"><code>// lib/data/services/notifications_graphql_client.dart
+import 'package:graphql/client.dart';
+
+import 'backoff.dart';
+
+GraphQLClient buildNotificationsClient({
+  required Uri httpUri,
+  required Uri wsUri,
+  required Future&lt;String?&gt; Function() readToken,
+}) {
+  var attempt = 0;
+  final wsLink = WebSocketLink(
+    wsUri.toString(),
+    subProtocol: GraphQLProtocol.graphqlTransportWs,            // (1) không dùng mặc định cũ
+    config: SocketClientConfig(
+      initialPayload: () async =&gt; {'authToken': await readToken()}, // (2) payload của connection_init
+      inactivityTimeout: const Duration(seconds: 30),           // (6) chu kỳ ping
+      onConnectionLost: (code, reason) async {
+        if (code == 4401 || code == 4403) {
+          attempt = 0;
+          return Duration.zero; // token đã được làm mới ở nơi khác (5.1.3), thử lại ngay
+        }
+        return backoffDelay(attempt++);                         // backoff + jitter
+      },
+    ),
+  );
+
+  final httpLink = AuthLink(getToken: () async =&gt; 'Bearer \${await readToken()}')
+      .concat(HttpLink(httpUri.toString()));
+
+  return GraphQLClient(
+    link: Link.split((request) =&gt; request.isSubscription, wsLink, httpLink),
+    cache: GraphQLCache(),
+  );
+}</code></pre>
+
+<p>Chuyển thể từ README của <code>graphql</code> (mục Subscriptions, "Refreshing headers", "Composing Links"); phần thêm: chọn <code>graphqlTransportWs</code>, nối <code>backoffDelay</code>. Để đặt lại <code>attempt</code> khi nối lại thành công, nghe <code>connectionState</code> của <code>SocketClient</code> (<code>wsLink.getSocketClient</code>). GitHub GraphQL API không có subscription, nên phần này giả định server của chính bạn, ví dụ schema có <code>subscription { notificationAdded { id title createdAt } }</code>.</p>
+
+<h2>Deep Dive: bên trong một frame và vì sao client phải mask</h2>
+
+<p>Phần này cho người muốn hiểu vì sao WebSocket trông như vậy trên dây; bỏ qua vẫn dùng được mọi thứ phía trên.</p>
+
+<p>Một frame theo RFC 6455 mục 5.2 bắt đầu bằng 2 byte header:</p>
+
+<pre data-lang="text"><code> byte 0: FIN(1 bit) RSV1-3(3 bit) opcode(4 bit)
+ byte 1: MASK(1 bit) payload len(7 bit)
+ [2 hoặc 8 byte độ dài mở rộng nếu payload len = 126 hoặc 127]
+ [4 byte masking key nếu MASK = 1]
+ payload</code></pre>
+
+<ul>
+  <li><strong>FIN</strong> = 1 ở frame cuối của một message; message dài gồm frame đầu (FIN = 0), các frame <code>continuation</code>, rồi frame cuối. Control frame không được chia, nên giới hạn 125 byte.</li>
+  <li><strong>Độ dài</strong> 7 bit: 0–125 là độ dài thật, 126 và 127 báo có thêm 2 hoặc 8 byte độ dài. Một message chat ngắn chỉ tốn 2 byte header (server gửi) hoặc 6 byte (client gửi), so với hàng trăm byte header của một request HTTP: lý do WebSocket rẻ cho nhiều message nhỏ.</li>
+  <li><strong>RSV1–3</strong> dành cho extension, ví dụ <code>permessage-deflate</code> (RFC 7692) đánh dấu payload nén.</li>
+</ul>
+
+<p><strong>Mask.</strong> Mọi frame từ client lên server <strong>bắt buộc</strong> được mask: client chọn 4 byte ngẫu nhiên mỗi frame và XOR payload với chúng; frame từ server xuống thì không mask. Đây không phải mã hoá (key nằm ngay trong frame). Mục đích là chống <strong>cache poisoning</strong> ở proxy trung gian cũ: không có mask, một trang web độc có thể gửi qua WebSocket các byte giống hệt một request HTTP, và proxy không hiểu WebSocket có thể cache "response" giả cho một URL thật. Key ngẫu nhiên do client chọn nên kẻ tấn công không kiểm soát được byte trên dây; vì thế key phải khó đoán (<code>web_socket_channel</code> 2.4.5 chuyển sang bộ sinh số ngẫu nhiên an toàn cho masking).</p>
+
+<p>Mã hoá thật đến từ <strong><code>wss://</code></strong> (WebSocket trên TLS). <code>ws://</code> bị chặn giống HTTP cleartext (Android <code>usesCleartextTraffic</code>, iOS ATS) như ở <a href="http_rest_dio.md" target="_blank" rel="noopener">5.1.1</a>; production luôn dùng <code>wss://</code>.</p>
+
+<h2>Ví dụ thực tế</h2>
+
+<p>Phía GraphQL đã có ví dụ GitHub đầy đủ ở phần 10–13. Phần này ghép các kỹ thuật WebSocket ở phần 3–6 thành một màn hình hoàn chỉnh.</p>
+
+<h3>Ví dụ: màn chat realtime có reconnect và đồng bộ lại</h3>
+
+<p><strong>Bài toán:</strong> một phòng chat nhận tin mới qua WebSocket <code>wss://chat.example.com/ws</code> (server riêng của bạn; protocol JSON: server gửi <code>{"type":"message","seq":..,"id":..,"sender":..,"text":..}</code>, client gửi <code>{"type":"send","clientId":..,"text":..}</code>). Lịch sử và phần bị lỡ lấy qua REST <code>GET /rooms/{roomId}/messages?afterSeq=</code> như <a href="http_rest_dio.md" target="_blank" rel="noopener">5.1.1</a>. Mất mạng, server deploy, app vào background đều không được làm mất tin.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Màn hình mở: ViewModel gọi <code>socket.start()</code>; service mở <code>IOWebSocketChannel</code> kèm token và <code>pingInterval</code>.</li>
+  <li><code>ready</code> xong: service phát <code>ChatConnected</code>.</li>
+  <li>ViewModel nhận <code>ChatConnected</code> thì <strong>resync</strong>: gọi REST lấy tin có <code>seq</code> lớn hơn <code>seq</code> cuối đang có.</li>
+  <li>Tin mới qua socket: service decode JSON thành <code>ChatMessageReceived</code>; ViewModel chèn vào <code>SplayTreeMap</code> theo <code>seq</code> (tự sắp xếp, tự khử trùng lặp với kết quả resync).</li>
+  <li>Kết nối mất (stream <code>done</code>, ping không có pong): service hẹn reconnect theo <code>backoffDelay</code>, trạng thái <code>reconnecting</code>, UI hiện banner.</li>
+  <li>Nối lại thành công: quay lại bước 2, nên tin bị lỡ được bù ở bước 3.</li>
+  <li>Close code <code>1008</code> hoặc <code>4401</code>: không thử lại, phát <code>ChatAuthFailed</code>.</li>
+  <li>App vào background (<code>onPause</code>): <code>socket.stop()</code> đóng với <code>1000</code>; quay lại (<code>onResume</code>): <code>socket.start()</code>, quay về bước 1.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant UI as ChatScreen
+    participant VM as ChatViewModel
+    participant WS as ChatSocketService
+    participant API as ChatApi (REST)
+    UI-&gt;&gt;VM: (1) mở màn hình
+    VM-&gt;&gt;WS: (1) start
+    WS--&gt;&gt;VM: (2) ChatConnected
+    VM-&gt;&gt;API: (3) messagesSince(afterSeq)
+    API--&gt;&gt;VM: (3) tin bị lỡ
+    WS--&gt;&gt;VM: (4) ChatMessageReceived seq 57
+    Note over WS: (5) stream done, chờ backoffDelay
+    WS--&gt;&gt;VM: (6) ChatConnected lần nữa
+    VM-&gt;&gt;API: (6) resync từ seq 57
+    UI-&gt;&gt;VM: (8) onPause
+    VM-&gt;&gt;WS: (8) stop, close 1000
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// lib/domain/chat_models.dart
+class ChatMessage {
+  const ChatMessage({required this.seq, required this.id, required this.sender, required this.text});
+
+  final int seq;      // thứ tự tăng dần do server gán: khoá để resync và khử trùng lặp
+  final String id;
+  final String sender;
+  final String text;
+
+  static ChatMessage? tryParse(Object? json) =&gt; switch (json) {
+        {'seq': int seq, 'id': String id, 'sender': String sender, 'text': String text} =&gt;
+          ChatMessage(seq: seq, id: id, sender: sender, text: text),
+        _ =&gt; null,
+      };
+}
+
+sealed class ChatEvent {
+  const ChatEvent();
+}
+
+final class ChatConnected extends ChatEvent {
+  const ChatConnected();
+}
+
+final class ChatMessageReceived extends ChatEvent {
+  const ChatMessageReceived(this.message);
+  final ChatMessage message;
+}
+
+final class ChatAuthFailed extends ChatEvent {
+  const ChatAuthFailed();
+}
+
+enum ConnectionStatus { offline, connecting, connected, reconnecting }</code></pre>
+
+<pre data-lang="dart"><code>// lib/data/services/chat_socket_service.dart
+import 'dart:async';
+import 'dart:convert';
+import 'dart:math';
+
+import 'package:flutter/foundation.dart';
+import 'package:web_socket_channel/io.dart';
+import 'package:web_socket_channel/status.dart' as ws_status;
+import 'package:web_socket_channel/web_socket_channel.dart';
+
+import '../../domain/chat_models.dart';
+import 'backoff.dart';
+
+typedef ChannelFactory = WebSocketChannel Function(Uri uri, String token);
+
+class ChatSocketService {
+  ChatSocketService({
+    required Uri uri,
+    required Future&lt;String?&gt; Function() readToken,
+    ChannelFactory? connect,
+    Random? random,
+  })  : _uri = uri,
+        _readToken = readToken,
+        _connect = connect ?? _ioConnect,
+        _random = random ?? Random();
+
+  // (1) Mobile: header Authorization và heartbeat ở tầng giao thức. Test truyền factory giả.
+  static WebSocketChannel _ioConnect(Uri uri, String token) =&gt; IOWebSocketChannel.connect(
+        uri,
+        headers: {'Authorization': 'Bearer $token'},
+        pingInterval: const Duration(seconds: 25),
+        connectTimeout: const Duration(seconds: 10),
+      );
+
+  final Uri _uri;
+  final Future&lt;String?&gt; Function() _readToken;
+  final ChannelFactory _connect;
+  final Random _random;
+
+  final connection = ValueNotifier(ConnectionStatus.offline);
+  final _events = StreamController&lt;ChatEvent&gt;.broadcast();
+  Stream&lt;ChatEvent&gt; get events =&gt; _events.stream;
+
+  WebSocketChannel? _channel;
+  StreamSubscription&lt;Object?&gt;? _subscription;
+  Timer? _retryTimer;
+  int _attempt = 0;
+  bool _wanted = false;  // tầng trên có muốn kết nối không
+  bool _opening = false;
+
+  Future&lt;void&gt; start() async {
+    _wanted = true;
+    if (_channel != null || _opening || _retryTimer != null) return;
+    await _open();
+  }
+
+  Future&lt;void&gt; _open() async {
+    _retryTimer = null;
+    _opening = true;
+    connection.value = _attempt == 0 ? ConnectionStatus.connecting : ConnectionStatus.reconnecting;
+    try {
+      final token = await _readToken();
+      if (token == null) {
+        _wanted = false;                                           // chưa đăng nhập: không thử lại
+        _events.add(const ChatAuthFailed());
+        connection.value = ConnectionStatus.offline;
+        return;
+      }
+      final channel = _connect(_uri, token);                       // (1)
+      try {
+        await channel.ready;
+      } catch (_) {
+        _scheduleReconnect();                                      // (5) không mở được
+        return;
+      }
+      if (!_wanted) {                                              // stop() được gọi trong lúc chờ
+        await channel.sink.close(ws_status.normalClosure);
+        return;
+      }
+      _channel = channel;
+      _attempt = 0;
+      connection.value = ConnectionStatus.connected;
+      _subscription = channel.stream.listen(
+        _onData,                                                   // (4)
+        onError: (Object _) {},                                    // lỗi luôn đi kèm done: xử lý ở onDone
+        onDone: () =&gt; _onClosed(channel.closeCode),
+      );
+      _events.add(const ChatConnected());                          // (2)
+    } finally {
+      _opening = false;
+    }
+  }
+
+  void _onData(Object? raw) {
+    if (raw is! String) return;
+    final Object? json;
+    try {
+      json = jsonDecode(raw);
+    } on FormatException {
+      return; // message hỏng: bỏ qua, không làm sập kết nối
+    }
+    if (json case {'type': 'message'}) {
+      final message = ChatMessage.tryParse(json);
+      if (message != null) _events.add(ChatMessageReceived(message));
+    }
+  }
+
+  void _onClosed(int? code) {
+    _channel = null;
+    _subscription = null;
+    if (!_wanted) return;
+    if (code == ws_status.policyViolation || code == 4401) {       // (7) không thử lại mù quáng
+      _wanted = false;
+      connection.value = ConnectionStatus.offline;
+      _events.add(const ChatAuthFailed());
+      return;
+    }
+    _scheduleReconnect();                                          // (5)
+  }
+
+  void _scheduleReconnect() {
+    if (!_wanted) return;
+    connection.value = ConnectionStatus.reconnecting;
+    final delay = backoffDelay(_attempt++, random: _random);
+    _retryTimer = Timer(delay, () =&gt; unawaited(_open()));          // (6)
+  }
+
+  void send({required String clientId, required String text}) {
+    final channel = _channel;
+    if (channel == null) throw StateError('Chưa kết nối');
+    channel.sink.add(jsonEncode({'type': 'send', 'clientId': clientId, 'text': text}));
+  }
+
+  Future&lt;void&gt; stop() async {                                      // (8)
+    _wanted = false;
+    _retryTimer?.cancel();
+    _retryTimer = null;
+    final channel = _channel;
+    _channel = null;
+    await _subscription?.cancel();                                 // cancel không gọi onDone
+    _subscription = null;
+    await channel?.sink.close(ws_status.normalClosure);           // không dùng goingAway: bị từ chối
+    connection.value = ConnectionStatus.offline;
+  }
+
+  Future&lt;void&gt; dispose() async {
+    await stop();
+    await _events.close();
+    connection.dispose();
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/ui/chat/view_models/chat_view_model.dart
+import 'dart:async';
+import 'dart:collection';
+
+import 'package:flutter/foundation.dart';
+
+import '../../../data/repositories/chat_repository.dart';
+import '../../../data/services/chat_socket_service.dart';
+import '../../../domain/chat_models.dart';
+import '../../../utils/result.dart';
+
+class ChatViewModel extends ChangeNotifier {
+  ChatViewModel({required this.roomId, required ChatSocketService socket, required ChatRepository repository})
+      : _socket = socket,
+        _repository = repository {
+    _eventSubscription = _socket.events.listen(_onEvent);
+    _socket.connection.addListener(notifyListeners);              // banner trạng thái kết nối
+    unawaited(_socket.start());                                    // (1)
+  }
+
+  final String roomId;
+  final ChatSocketService _socket;
+  final ChatRepository _repository;
+  late final StreamSubscription&lt;ChatEvent&gt; _eventSubscription;
+
+  final _bySeq = SplayTreeMap&lt;int, ChatMessage&gt;();                 // sắp theo seq, khoá trùng thì ghi đè
+  List&lt;ChatMessage&gt; get messages =&gt; List.unmodifiable(_bySeq.values);
+  ConnectionStatus get connection =&gt; _socket.connection.value;
+  bool authFailed = false;
+  bool resyncFailed = false;
+
+  int get _lastSeq =&gt; _bySeq.isEmpty ? 0 : _bySeq.lastKey()!;
+
+  Future&lt;void&gt; _onEvent(ChatEvent event) async {
+    switch (event) {
+      case ChatConnected():
+        await _resync();                                           // (3)(6)
+      case ChatMessageReceived(:final message):
+        _bySeq[message.seq] = message;                             // (4)
+        notifyListeners();
+      case ChatAuthFailed():
+        authFailed = true;                                         // (7) tầng auth (5.1.3) xử lý tiếp
+        notifyListeners();
+    }
+  }
+
+  Future&lt;void&gt; _resync() async {
+    final result = await _repository.messagesSince(roomId, afterSeq: _lastSeq);
+    if (_disposed) return;                                         // màn đã đóng trong lúc chờ API
+    switch (result) {
+      case Ok(:final value):
+        for (final message in value) {
+          _bySeq[message.seq] = message;
+        }
+        resyncFailed = false;
+      case Error():
+        resyncFailed = true;                                       // giữ tin đang có, hiện cảnh báo
+    }
+    notifyListeners();
+  }
+
+  void pauseRealtime() =&gt; unawaited(_socket.stop());               // (8)
+  void resumeRealtime() =&gt; unawaited(_socket.start());             // (8) → (1)
+
+  bool _disposed = false;
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _eventSubscription.cancel();
+    _socket.connection.removeListener(notifyListeners);
+    super.dispose();
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/ui/chat/widgets/chat_screen.dart
+import 'package:material_ui/material_ui.dart';
+
+import '../../../domain/chat_models.dart';
+import '../view_models/chat_view_model.dart';
+
+class ChatScreen extends StatefulWidget {
+  const ChatScreen({super.key, required this.viewModel});
+  final ChatViewModel viewModel;
+
+  @override
+  State&lt;ChatScreen&gt; createState() =&gt; _ChatScreenState();
+}
+
+class _ChatScreenState extends State&lt;ChatScreen&gt; {
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(
+      onPause: widget.viewModel.pauseRealtime,                     // (8)
+      onResume: widget.viewModel.resumeRealtime,
+    );
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: widget.viewModel,
+      builder: (context, _) {
+        final vm = widget.viewModel;
+        return Scaffold(
+          appBar: AppBar(title: const Text('Phòng chat')),
+          body: Column(
+            children: [
+              if (vm.connection == ConnectionStatus.reconnecting)
+                const ListTile(leading: CircularProgressIndicator(), title: Text('Đang kết nối lại...')),
+              if (vm.resyncFailed) const Text('Chưa tải được tin bị lỡ, sẽ thử lại khi kết nối lại.'),
+              Expanded(
+                child: ListView(
+                  children: [
+                    for (final m in vm.messages) ListTile(title: Text(m.text), subtitle: Text(m.sender)),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}</code></pre>
+
+<p>Ví dụ này tự viết dựa trên API của <code>web_socket_channel</code> (<code>IOWebSocketChannel.connect</code>, <code>ready</code>, <code>closeCode</code>, <code>status.dart</code>) và <a href="https://api.flutter.dev/flutter/widgets/AppLifecycleListener-class.html" target="_blank" rel="noopener"><code>AppLifecycleListener</code></a>; flutter/samples không có sample WebSocket. <code>Result</code>/<code>Ok</code>/<code>Error</code> theo <code>compass_app</code> <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/utils/result.dart" target="_blank" rel="noopener">utils/result.dart</a>. <code>ChatRepository.messagesSince</code> là một lời gọi REST như <a href="http_rest_dio.md" target="_blank" rel="noopener">5.1.1</a>; ô nhập và nút gửi (dùng <code>Command1</code> như <a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1</a>) được lược bớt.</p>
+
+<p><strong>Kết quả và cách kiểm chứng:</strong></p>
+
+<ul>
+  <li>Bật chế độ máy bay 20 giây rồi tắt: banner "Đang kết nối lại..." hiện; tắt máy bay, banner mất trong vài giây và tin được gửi trong lúc mất mạng xuất hiện đúng thứ tự (do resync).</li>
+  <li>Cho server khởi động lại khi có nhiều client: log server cho thấy các lần nối lại rải ra trong vài giây chứ không dồn vào một thời điểm.</li>
+  <li>Đưa app vào background: log server ghi close <code>1000</code>; mở lại: kết nối mới và một request resync.</li>
+  <li>Unit test không cần server: truyền <code>ChannelFactory</code> trả về một <code>WebSocketChannel</code> giả (ví dụ dựng bằng <code>StreamChannelController</code> của package <code>stream_channel</code> rồi bọc lại) và <code>Random(0)</code> cố định để kiểm khoảng chờ (xem 11.1.1 Unit Testing and Mocking (chưa có bài)).</li>
+</ul>
+
+<h2>So sánh với các cách tiếp cận khác</h2>
+
+<p><strong>Cách nhận dữ liệu realtime:</strong></p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Cách</th>
+      <th style="padding:8px 12px;text-align:left;">Chiều</th>
+      <th style="padding:8px 12px;text-align:left;">Hạ tầng</th>
+      <th style="padding:8px 12px;text-align:left;">Phù hợp</th>
+      <th style="padding:8px 12px;text-align:left;">Không phù hợp</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Polling định kỳ</td>
+      <td style="padding:8px 12px;">Client hỏi</td>
+      <td style="padding:8px 12px;">HTTP thường</td>
+      <td style="padding:8px 12px;">Dữ liệu đổi chậm (vài phút), số client ít</td>
+      <td style="padding:8px 12px;">Chat, vị trí, độ trễ dưới vài giây</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Long polling</td>
+      <td style="padding:8px 12px;">Client hỏi, server giữ request tới khi có dữ liệu</td>
+      <td style="padding:8px 12px;">HTTP thường</td>
+      <td style="padding:8px 12px;">Môi trường chặn WebSocket</td>
+      <td style="padding:8px 12px;">Tần suất sự kiện cao</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">SSE (Server-Sent Events, <code>text/event-stream</code>)</td>
+      <td style="padding:8px 12px;">Chỉ server → client</td>
+      <td style="padding:8px 12px;">HTTP thường, một response kéo dài</td>
+      <td style="padding:8px 12px;">Thông báo, feed, tiến độ, token stream của LLM</td>
+      <td style="padding:8px 12px;">Client cũng phải gửi nhiều; trên mobile không có <code>EventSource</code> sẵn, phải tự đọc stream (<code>http</code> streamed response)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">WebSocket</td>
+      <td style="padding:8px 12px;">Hai chiều</td>
+      <td style="padding:8px 12px;">Server và proxy phải hỗ trợ Upgrade</td>
+      <td style="padding:8px 12px;">Chat, cộng tác, game, điều khiển thời gian thực</td>
+      <td style="padding:8px 12px;">Dữ liệu đổi hiếm; chỉ cần một chiều</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Push notification (FCM/APNs)</td>
+      <td style="padding:8px 12px;">Server → thiết bị qua hệ điều hành</td>
+      <td style="padding:8px 12px;">Dịch vụ của nền tảng</td>
+      <td style="padding:8px 12px;">App đóng hoặc ở background</td>
+      <td style="padding:8px 12px;">Luồng dữ liệu dày khi app đang mở</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>SSE đáng chú ý vì được đánh giá thấp: <a href="https://html.spec.whatwg.org/multipage/server-sent-events.html" target="_blank" rel="noopener">spec HTML</a> quy định sẵn tự nối lại (<code>retry:</code>) và gửi bù theo <code>Last-Event-ID</code>, đúng hai việc phần 5–6 phải tự làm với WebSocket. Nếu dữ liệu chỉ đi từ server xuống và gửi lên đã có REST, SSE thường đơn giản hơn.</p>
+
+<p><strong>REST và GraphQL:</strong></p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Tiêu chí</th>
+      <th style="padding:8px 12px;text-align:left;">REST</th>
+      <th style="padding:8px 12px;text-align:left;">GraphQL</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Hình dạng response</td>
+      <td style="padding:8px 12px;">Server định theo endpoint</td>
+      <td style="padding:8px 12px;">Client chọn field theo operation</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Số round trip cho màn hình nhiều quan hệ</td>
+      <td style="padding:8px 12px;">Thường nhiều</td>
+      <td style="padding:8px 12px;">Một</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">HTTP caching, CDN</td>
+      <td style="padding:8px 12px;">Tự nhiên (<code>GET</code> + URL)</td>
+      <td style="padding:8px 12px;">Khó (thường <code>POST</code>); cache nằm ở client (normalized)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Mã lỗi</td>
+      <td style="padding:8px 12px;">HTTP status</td>
+      <td style="padding:8px 12px;"><code>errors</code> trong body, partial data</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Hợp đồng</td>
+      <td style="padding:8px 12px;">OpenAPI (tuỳ chọn)</td>
+      <td style="padding:8px 12px;">Schema bắt buộc, introspection</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Codegen</td>
+      <td style="padding:8px 12px;">Từ OpenAPI (tuỳ chọn)</td>
+      <td style="padding:8px 12px;">Từ schema + operation, phổ biến</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Upload file, tải file lớn</td>
+      <td style="padding:8px 12px;">Đơn giản</td>
+      <td style="padding:8px 12px;">Cần spec multipart riêng, thường để lại cho REST</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Chi phí phía server</td>
+      <td style="padding:8px 12px;">Dự đoán được theo endpoint</td>
+      <td style="padding:8px 12px;">Phải giới hạn độ sâu, độ phức tạp query</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Đối chiếu với Android:</strong></p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Flutter</th>
+      <th style="padding:8px 12px;text-align:left;">Android</th>
+      <th style="padding:8px 12px;text-align:left;">Khác biệt đáng nhớ</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>web_socket_channel</code> (<code>IOWebSocketChannel</code>)</td>
+      <td style="padding:8px 12px;">OkHttp <code>client.newWebSocket(request, listener)</code> (xem <a href="../../../../knowledge/android/docs/session_08/networks/okhttp.md" target="_blank" rel="noopener">OkHttp</a>)</td>
+      <td style="padding:8px 12px;">OkHttp dùng callback <code>WebSocketListener</code> (<code>onOpen</code>, <code>onMessage</code>, <code>onClosing</code>, <code>onClosed</code>, <code>onFailure</code>); Dart dùng <code>Stream</code> + <code>ready</code>. Cả hai có <code>pingInterval</code> ở tầng giao thức; cả hai <strong>không</strong> tự reconnect</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>graphql</code> + <code>graphql_codegen</code></td>
+      <td style="padding:8px 12px;">Apollo Kotlin (xem <a href="../../../../knowledge/android/docs/session_08/networks/ktor_apollo.md" target="_blank" rel="noopener">Ktor and Apollo Android</a>)</td>
+      <td style="padding:8px 12px;">Apollo codegen bằng plugin Gradle, model sinh lúc build như <code>build_runner</code>; Apollo trả <code>ApolloResponse</code> với <code>data</code>/<code>errors</code>/<code>exception</code> tương tự <code>QueryResult</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>GraphQLCache</code> khoá mặc định <code>__typename:id</code></td>
+      <td style="padding:8px 12px;">Apollo normalized cache</td>
+      <td style="padding:8px 12px;">Apollo mặc định khoá theo <strong>đường dẫn</strong> trong response, phải khai báo <code>@typePolicy(keyFields: "id")</code> hoặc <code>CacheKeyGenerator</code> để gộp theo id; từ Apollo Kotlin 5 cache là artifact riêng</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ObservableQuery.stream</code></td>
+      <td style="padding:8px 12px;"><code>apolloClient.query(...).watch()</code> trả <code>Flow</code></td>
+      <td style="padding:8px 12px;">Cùng ý tưởng: phát lại khi bản ghi cache đổi</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>WebSocketLink</code> + <code>graphqlTransportWs</code></td>
+      <td style="padding:8px 12px;"><code>WebSocketNetworkTransport</code> với <code>GraphQLWsProtocol</code></td>
+      <td style="padding:8px 12px;">Apollo Kotlin hỗ trợ cả <code>graphql-transport-ws</code> lẫn giao thức cũ, cũng phải chọn đúng</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Khi nào nên và không nên dùng</h2>
+
+<p><strong>Nên dùng WebSocket khi:</strong></p>
+
+<ul>
+  <li>Server cần đẩy dữ liệu xuống với độ trễ dưới một giây, và client cũng gửi lên thường xuyên trên cùng phiên (chat, soạn thảo cộng tác, game, điều khiển thiết bị).</li>
+  <li>Tần suất message cao và message nhỏ: chi phí header gần như bằng không sau handshake.</li>
+</ul>
+
+<p><strong>Không nên dùng WebSocket khi:</strong></p>
+
+<ul>
+  <li>Dữ liệu chỉ cần lúc mở màn hình, hoặc đổi vài phút một lần: REST với pull-to-refresh hay polling thưa đơn giản và rẻ hơn nhiều.</li>
+  <li>Chỉ server → client: cân nhắc SSE trước.</li>
+  <li>App cần nhận khi đang đóng: đó là việc của push notification; WebSocket chỉ bổ sung khi app ở foreground.</li>
+  <li>Hạ tầng (load balancer, proxy) không hỗ trợ kết nối dài, hoặc chưa tính tới chi phí giữ hàng nghìn kết nối đồng thời.</li>
+</ul>
+
+<p><strong>Nên dùng GraphQL khi:</strong></p>
+
+<ul>
+  <li>Backend đã cung cấp GraphQL (GitHub, Hasura, nhiều CMS headless), hoặc nhiều client cần hình dạng dữ liệu khác nhau từ cùng một nguồn.</li>
+  <li>Màn hình đi qua nhiều quan hệ và object được chia sẻ giữa nhiều màn: normalized cache giải đúng bài "sửa một chỗ, mọi chỗ cập nhật".</li>
+  <li>Muốn hợp đồng có kiểu chặt giữa client và server, sinh code thay vì viết model tay.</li>
+</ul>
+
+<p><strong>Không nên dùng GraphQL khi:</strong></p>
+
+<ul>
+  <li>API nhỏ, ổn định, ít quan hệ: một vài endpoint REST với <code>json_serializable</code> đủ và dễ debug hơn.</li>
+  <li>Nặng về file (upload ảnh, tải video): giữ REST cho phần đó, kể cả khi phần còn lại là GraphQL.</li>
+  <li>Cần HTTP cache/CDN công khai cho dữ liệu đọc nhiều mà không có persisted query.</li>
+  <li>Backend không giới hạn được độ phức tạp query: một query lồng sâu có thể làm quá tải server.</li>
+</ul>
+
+<h2>Sai lầm thường gặp</h2>
+
+<p><strong>1. Listen <code>channel.stream</code> hai lần.</strong></p>
+
+<pre data-lang="dart"><code>// SAI: hai StreamBuilder trên cùng một single-subscription stream.
+StreamBuilder(stream: channel.stream, builder: _buildLastMessage),
+StreamBuilder(stream: channel.stream, builder: _buildUnreadBadge), // Bad state: Stream has already been listened to</code></pre>
+
+<p>Lỗi lộ ra khi màn hình build. Sửa: một nơi (service) listen channel và phát lại qua <code>StreamController.broadcast()</code>, hoặc dùng <code>channel.stream.asBroadcastStream()</code> một lần và giữ lại kết quả (không gọi trong <code>build</code>).</p>
+
+<p><strong>2. Gửi trước khi <code>ready</code> và không bắt lỗi kết nối.</strong></p>
+
+<pre data-lang="dart"><code>final channel = WebSocketChannel.connect(uri);
+channel.sink.add(jsonEncode(hello)); // SAI: handshake còn chưa xong; mất mạng thì lỗi bị nuốt</code></pre>
+
+<p>Lỗi lộ ra là "thỉnh thoảng message đầu tiên không tới" và không có log. Sửa: <code>await channel.ready</code> trong <code>try</code>, xử lý <code>WebSocketChannelException</code> (bọc <code>SocketException</code>) và <code>TimeoutException</code>, và đặt <code>connectTimeout</code> với <code>IOWebSocketChannel</code>.</p>
+
+<p><strong>3. Không có heartbeat.</strong> App vẫn báo <code>connected</code> sau khi đổi mạng nhưng không nhận thêm tin nào. Sửa: <code>pingInterval</code> trên <code>IOWebSocketChannel</code>, hoặc ping/pong tầng ứng dụng kèm <code>stream.timeout(...)</code> trên web (phần 4).</p>
+
+<p><strong>4. Reconnect ngay hoặc theo khoảng cố định.</strong></p>
+
+<pre data-lang="dart"><code>onDone: () =&gt; _connect(), // SAI: server đang khởi động lại thì đây là vòng lặp vô hạn, dồn dập</code></pre>
+
+<p>Lộ ra khi server deploy: tải tăng vọt lúc server vừa lên. Sửa: <code>backoffDelay</code> với full jitter, dừng hẳn với close code auth/policy (phần 5).</p>
+
+<p><strong>5. Reconnect mà không resync.</strong> Banner biến mất nhưng tin gửi trong lúc mất mạng không bao giờ hiện. Sửa: resync theo mốc <code>seq</code> mỗi lần <code>connected</code> (phần 6).</p>
+
+<p><strong>6. Quên <code>id</code> (hoặc <code>__typename</code>) trong selection.</strong></p>
+
+<pre data-lang="graphql"><code>mutation AddStar($starrableId: ID!) {
+  addStar(input: { starrableId: $starrableId }) {
+    starrable { viewerHasStarred }   # SAI: không có id, cache không biết object nào cần cập nhật
+  }
+}</code></pre>
+
+<p>Mutation thành công nhưng danh sách vẫn hiện trạng thái cũ, và <code>refetch()</code> bị rải khắp nơi để chữa. Sửa: luôn chọn <code>id</code> cho object có định danh; để <code>addTypename: true</code> của <code>graphql_codegen</code> hoặc tự thêm <code>__typename</code>.</p>
+
+<p><strong>7. Coi HTTP 200 là thành công, hoặc để <code>ErrorPolicy.none</code> rồi thắc mắc vì sao mất dữ liệu.</strong> Một field con lỗi làm cả màn hình báo lỗi dù 95% dữ liệu có sẵn. Sửa: kiểm tra <code>result.hasException</code>, phân biệt <code>linkException</code> và <code>graphqlErrors</code>, chọn <code>ErrorPolicy.all</code> cho màn hình chịu được partial data, rẽ nhánh theo <code>extensions.code</code>.</p>
+
+<p><strong>8. Dùng subprotocol mặc định của <code>WebSocketLink</code> với server hiện đại.</strong> Query/mutation qua HTTP chạy bình thường, chỉ subscription im lặng hoặc socket đóng ngay sau handshake. Sửa: <code>subProtocol: GraphQLProtocol.graphqlTransportWs</code>, và kiểm tra server dùng thư viện nào.</p>
+
+<p><strong>9. <code>watchQuery</code> không phát gì.</strong> <code>WatchQueryOptions</code> (và <code>WatchOptions$...</code> sinh ra) có <code>fetchResults</code> mặc định <code>false</code>: <code>ObservableQuery</code> được tạo, <code>stream</code> được listen, nhưng không có request nào. Sửa: <code>fetchResults: true</code> hoặc gọi <code>observableQuery.fetchResults()</code>. Và nhớ <code>close()</code> <code>ObservableQuery</code> khi repository/ViewModel bị huỷ, không thì nó tiếp tục nghe cache.</p>
+
+<p><strong>10. Giữ socket mở trong background, hoặc đóng bằng <code>goingAway</code>.</strong> Kết nối bị cắt không báo khi app bị treo. Sửa: đóng ở <code>onPause</code> với <code>1000</code> (<code>sink.close(1001)</code> ném <code>ArgumentError</code> và không đóng được), mở lại và resync ở <code>onResume</code>.</p>
+
+<h2>Lịch sử phát triển</h2>
+
+<ul>
+  <li><strong>2011 (12)</strong>: <a href="https://www.rfc-editor.org/rfc/rfc6455" target="_blank" rel="noopener">RFC 6455</a> chuẩn hoá WebSocket (IETF nhóm HyBi), sau nhiều bản nháp không tương thích nhau thời HTML5.</li>
+  <li><strong>2012–2015</strong>: Facebook dùng GraphQL nội bộ cho app mobile từ 2012, công bố bản spec nháp đầu tiên vào <strong>7/2015</strong> (bản "July 2015" trên spec.graphql.org) cùng bản cài đặt tham chiếu <code>graphql-js</code>.</li>
+  <li><strong>2016</strong>: <code>web_socket_channel</code> 1.0.0 (3/2016) đưa WebSocket đa nền tảng vào Dart bằng mô hình <code>StreamChannel</code>. Apollo phát hành <code>subscriptions-transport-ws</code> (8/2016) với subprotocol <code>graphql-ws</code>.</li>
+  <li><strong>2018</strong>: <a href="https://www.rfc-editor.org/rfc/rfc8441" target="_blank" rel="noopener">RFC 8441</a> cho WebSocket chạy trên HTTP/2. GraphQL chuyển sang GraphQL Foundation thuộc Linux Foundation (11/2018). Spec bản June 2018 đưa subscription vào spec. Package <code>graphql</code> cho Dart ra bản 0.0.1 (5/2018).</li>
+  <li><strong>2021</strong>: <code>graphql</code> 4.0 (1/2021) chuyển sang hệ link <code>gql</code> dùng chung với <code>ferry</code>, tách cache khỏi persistence (<code>store</code>), thêm kiểm tra cấu trúc dữ liệu khi ghi cache; 5.0 (6/2021). <code>web_socket_channel</code> 2.0.0 (2/2021) hỗ trợ null safety. <code>graphql_codegen</code> 0.1.0 (5/2021). Spec bản October 2021.</li>
+  <li><strong>2021–2022</strong>: <code>subscriptions-transport-ws</code> ra bản cuối 0.11.0 (11/2021); README của repo ghi thư viện gần như không được bảo trì từ sau 2018, npm đánh dấu deprecated và khuyên chuyển sang <code>graphql-ws</code> (giao thức <code>graphql-transport-ws</code>). <a href="https://www.rfc-editor.org/rfc/rfc9220" target="_blank" rel="noopener">RFC 9220</a> (2022) cho WebSocket trên HTTP/3.</li>
+  <li><strong>2023</strong>: Flutter 3.13 thêm <code>AppLifecycleListener</code>. <code>web_socket_channel</code> 2.4.1 (12/2023) chuyển sang <code>package:web</code> (hỗ trợ WebAssembly) và yêu cầu <code>await ready</code> trong tài liệu.</li>
+  <li><strong>2024</strong>: <code>web_socket_channel</code> 3.0.0 (5/2024): <code>WebSocketChannel</code> thành <code>abstract interface</code>, <code>connect</code> dùng adapter trên package mới <code>web_socket</code> (3/2024), interface chung có conformance test cho <code>dart:io</code>, trình duyệt, <code>cupertino_http</code>, <code>ok_http</code>. <code>graphql_codegen</code> 1.0.0 (8/2024).</li>
+  <li><strong>2025</strong>: <code>graphql</code> 5.2.0 (4/2025), ba năm sau 5.1.0 và một chuỗi bản beta. <code>graphql_codegen</code> 2.0 (8/2025) và 3.0 (10/2025) theo <code>build</code> 3 và 4. Spec bản September 2025.</li>
+  <li><strong>2026</strong>: <code>graphql</code> 5.2.4 / <code>graphql_flutter</code> 5.3.0 (3/2026), <code>graphql_codegen</code> 3.0.2 (7/2026). Spec bản <a href="https://spec.graphql.org/September2026/" target="_blank" rel="noopener">September 2026</a>, bản hiện hành.</li>
+</ul>
+
+<h2>Kết nối hệ thống</h2>
+
+<p><strong>Tiên quyết:</strong></p>
+
+<ul>
+  <li><a href="../../session_01/async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>: <code>stream</code>/<code>sink</code> của channel, single-subscription và broadcast, <code>StreamSubscription.cancel</code>.</li>
+  <li><a href="../../session_01/async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and async/await</a>: <code>ready</code>, timeout, xử lý lỗi bất đồng bộ.</li>
+  <li><a href="http_rest_dio.md" target="_blank" rel="noopener">5.1.1 REST APIs with http and Dio</a>: request HTTP, interceptor (cùng ý tưởng với link chain), cấu hình cleartext/ATS, REST dùng cho resync.</li>
+  <li><a href="json_serialization_codegen.md" target="_blank" rel="noopener">5.1.2 JSON Serialization and Codegen</a>: parse JSON, <code>build_runner</code>.</li>
+</ul>
+
+<p><strong>Liên quan:</strong></p>
+
+<ul>
+  <li><a href="../index.md" target="_blank" rel="noopener">Tổng quan Session 05</a>: chọn REST, WebSocket hay GraphQL trong bức tranh chung từ server tới UI.</li>
+  <li><a href="authentication_tokens.md" target="_blank" rel="noopener">5.1.3 Authentication and Token Handling</a>: token cho handshake WebSocket, <code>connection_init</code>, <code>AuthLink</code>, xử lý <code>4401</code>/<code>4403</code>.</li>
+  <li><a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>: ViewModel, <code>Command</code>, <code>ListenableBuilder</code>.</li>
+  <li><a href="../../session_04/state/rxdart_reactive_streams.md" target="_blank" rel="noopener">4.2.5 RxDart and Reactive Streams</a>: <code>BehaviorSubject</code> cho trạng thái kết nối; <code>graphql</code> dùng <code>rxdart</code> bên trong.</li>
+  <li><a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>: sealed class cho sự kiện socket.</li>
+  <li>Android: <a href="../../../../knowledge/android/docs/session_08/networks/okhttp.md" target="_blank" rel="noopener">OkHttp</a> (WebSocket, <code>pingInterval</code>), <a href="../../../../knowledge/android/docs/session_08/networks/ktor_apollo.md" target="_blank" rel="noopener">Ktor and Apollo Android</a> (Apollo Kotlin, normalized cache).</li>
+</ul>
+
+<p><strong>Học tiếp:</strong></p>
+
+<ul>
+  <li>6.1.2 SQLite, Drift and Hive (chưa có bài): lưu message và cache GraphQL xuống đĩa để mở app offline.</li>
+  <li>7.1.1 Firebase Setup and Authentication (chưa có bài): push notification khi app không mở.</li>
+  <li>8.2.1 App Architecture and Layers (chưa có bài), 8.2.2 Dependency Injection (chưa có bài): vị trí và vòng đời của service giữ kết nối dài.</li>
+  <li>11.1.1 Unit Testing and Mocking (chưa có bài): test service bằng channel giả, test <code>updateQuery</code> và mapping <code>QueryResult</code>.</li>
+</ul>
+
+<h2>Developer Curiosity Checklist</h2>
+
+<ul>
+  <li>Một kết nối mất sóng trong thang máy được phát hiện sau bao lâu nếu <code>pingInterval</code> là 25 giây, và nếu không đặt <code>pingInterval</code> thì sao?</li>
+  <li>Close code <code>1006</code> có bao giờ được server gửi không? App nên reconnect khi gặp nó không?</li>
+  <li>Một tin nhắn tới qua socket đúng lúc resync đang chạy: điều gì đảm bảo nó không hiện hai lần trong ví dụ chat?</li>
+  <li>Mutation <code>AddStar</code> không chọn <code>id</code> thì cache lưu <code>starrable</code> ở đâu, và vì sao danh sách không đổi?</li>
+  <li>Vì sao <code>WebSocketLink</code> vẫn cần resync dù nó tự gửi lại <code>subscribe</code> sau khi nối lại?</li>
+  <li>Trên Flutter web, gắn token cho WebSocket bằng cách nào, và cách nào trong số đó có rủi ro lộ token?</li>
+</ul>
+
+<h2>Tham khảo</h2>
+
+<ul>
+  <li><a href="https://www.rfc-editor.org/rfc/rfc6455" target="_blank" rel="noopener">RFC 6455: The WebSocket Protocol</a> (handshake mục 1.3 và 4, frame mục 5.2, ping/pong mục 5.5, close code mục 7.4); <a href="https://www.rfc-editor.org/rfc/rfc8441" target="_blank" rel="noopener">RFC 8441</a>, <a href="https://www.rfc-editor.org/rfc/rfc9220" target="_blank" rel="noopener">RFC 9220</a>.</li>
+  <li>Flutter cookbook: <a href="https://docs.flutter.dev/cookbook/networking/web-sockets" target="_blank" rel="noopener">Communicate with WebSockets</a> (Flutter 3.50, <code>material_ui</code>, <code>wss://echo.websocket.org</code>).</li>
+  <li><a href="https://pub.dev/packages/web_socket_channel" target="_blank" rel="noopener"><code>web_socket_channel</code></a> 3.0.3, source trong <a href="https://github.com/dart-lang/http/tree/master/pkgs/web_socket_channel" target="_blank" rel="noopener">dart-lang/http/pkgs/web_socket_channel</a>: <code>lib/src/channel.dart</code> (<code>connect</code>, <code>ready</code>, <code>WebSocketSink.close</code>), <code>lib/io.dart</code> (<code>headers</code>, <code>pingInterval</code>, <code>connectTimeout</code>), <code>lib/adapter_web_socket_channel.dart</code>, <code>lib/status.dart</code>, <a href="https://github.com/dart-lang/http/blob/master/pkgs/web_socket_channel/example/example.dart" target="_blank" rel="noopener">example/example.dart</a>, CHANGELOG.</li>
+  <li><a href="https://pub.dev/packages/web_socket" target="_blank" rel="noopener"><code>web_socket</code></a> 1.0.1: README (các cài đặt và conformance test).</li>
+  <li>API Flutter: <a href="https://api.flutter.dev/flutter/widgets/AppLifecycleListener-class.html" target="_blank" rel="noopener">AppLifecycleListener</a>.</li>
+  <li>Marc Brooker, <a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/" target="_blank" rel="noopener">Exponential Backoff And Jitter</a>, AWS Architecture Blog.</li>
+  <li><a href="https://html.spec.whatwg.org/multipage/server-sent-events.html" target="_blank" rel="noopener">HTML Living Standard: Server-sent events</a>.</li>
+  <li><a href="https://spec.graphql.org/September2026/" target="_blank" rel="noopener">GraphQL Specification, September 2026</a>: <a href="https://spec.graphql.org/September2026/#sec-Errors" target="_blank" rel="noopener">Errors</a>, <a href="https://spec.graphql.org/September2026/#sec-Response-Format" target="_blank" rel="noopener">Response Format</a>, <a href="https://spec.graphql.org/September2026/#sec-Single-Root-Field" target="_blank" rel="noopener">Single Root Field</a>; danh sách các bản ở <a href="https://spec.graphql.org/" target="_blank" rel="noopener">spec.graphql.org</a>.</li>
+  <li>graphql.org: <a href="https://graphql.org/learn/pagination/" target="_blank" rel="noopener">Pagination</a>, <a href="https://graphql.org/learn/serving-over-http/" target="_blank" rel="noopener">Serving over HTTP</a>.</li>
+  <li><a href="https://github.com/enisdenjo/graphql-ws/blob/master/PROTOCOL.md" target="_blank" rel="noopener">GraphQL over WebSocket Protocol (<code>graphql-transport-ws</code>)</a>.</li>
+  <li><a href="https://pub.dev/packages/graphql" target="_blank" rel="noopener"><code>graphql</code></a> 5.2.4, repo <a href="https://github.com/zino-hofmann/graphql-flutter" target="_blank" rel="noopener">zino-hofmann/graphql-flutter</a>: <a href="https://github.com/zino-hofmann/graphql-flutter/blob/main/packages/graphql/README.md" target="_blank" rel="noopener">README</a> (Basic Usage, Subscriptions, Normalization, Policies, Exceptions, Links, Code generation), <a href="https://github.com/zino-hofmann/graphql-flutter/blob/main/packages/graphql/example/lib/main.dart" target="_blank" rel="noopener">example/lib/main.dart</a>, source <code>lib/src/links/websocket_link/websocket_link.dart</code> và <code>websocket_client.dart</code> (subprotocol mặc định, <code>onConnectionLost</code>, ping), <code>lib/src/core/policies.dart</code> (policy mặc định), <code>lib/src/core/query_options.dart</code> (<code>fetchResults</code>, <code>FetchMoreOptions</code>, <code>UpdateQuery</code>), <code>lib/src/core/fetch_more.dart</code>.</li>
+  <li><a href="https://pub.dev/packages/graphql_codegen" target="_blank" rel="noopener"><code>graphql_codegen</code></a> 3.0.2, repo <a href="https://github.com/heftapp/graphql_codegen" target="_blank" rel="noopener">heftapp/graphql_codegen</a>: README (Basic Usage, Options, Clients, Add typename), fixture <code>test/assets/graphql_client/document.graphql.dart</code> (tên class và extension sinh ra).</li>
+  <li><a href="https://pub.dev/packages/ferry" target="_blank" rel="noopener"><code>ferry</code></a>, <a href="https://pub.dev/packages/ferry_generator" target="_blank" rel="noopener"><code>ferry_generator</code></a>, <a href="https://pub.dev/packages/artemis" target="_blank" rel="noopener"><code>artemis</code></a>, <a href="https://pub.dev/packages/normalize" target="_blank" rel="noopener"><code>normalize</code></a> (định dạng bản ghi <code>$ref</code>): trang pub.dev, đối chiếu version, ngày phát hành, publisher (11/2026).</li>
+  <li>GitHub GraphQL API: <a href="https://docs.github.com/en/graphql/overview/public-schema" target="_blank" rel="noopener">Public schema</a>, <a href="https://docs.github.com/en/graphql/guides/using-pagination-in-the-graphql-api" target="_blank" rel="noopener">Using pagination in the GraphQL API</a>, <a href="https://docs.github.com/en/graphql/overview/rate-limits-and-query-limits-for-the-graphql-api" target="_blank" rel="noopener">Rate limits and query limits</a>.</li>
+  <li><a href="https://countries.trevorblades.com/graphql" target="_blank" rel="noopener">Countries GraphQL API</a>: API công khai không cần token để thử.</li>
+  <li><a href="https://github.com/flutter/samples" target="_blank" rel="noopener">flutter/samples</a> <code>compass_app</code>: <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/utils/result.dart" target="_blank" rel="noopener">utils/result.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/utils/command.dart" target="_blank" rel="noopener">utils/command.dart</a>; <a href="https://docs.flutter.dev/app-architecture/guide" target="_blank" rel="noopener">Guide to app architecture</a>.</li>
+  <li>Apollo Kotlin: <a href="https://www.apollographql.com/docs/kotlin/caching/normalized-cache" target="_blank" rel="noopener">Normalized cache</a>.</li>
+</ul>
+    `
+  },
 });
 
 // Frontmatter `id` (profile Android, rule 06) → key entry website cũ. tools/sync_flutter_session.js
@@ -26601,3 +32343,8 @@ FLUTTER_CONTENT['flutter.state.riverpod'] = FLUTTER_CONTENT['flutter-riverpod'];
 FLUTTER_CONTENT['flutter.state.bloc_cubit'] = FLUTTER_CONTENT['flutter-bloc-cubit'];
 FLUTTER_CONTENT['flutter.state.rxdart_reactive_streams'] = FLUTTER_CONTENT['flutter-rxdart-reactive-streams'];
 FLUTTER_CONTENT['flutter.state.alternatives'] = FLUTTER_CONTENT['flutter-state-alternatives'];
+FLUTTER_CONTENT['flutter.session05.overview'] = FLUTTER_CONTENT['flutter-session-05-overview'];
+FLUTTER_CONTENT['flutter.networking.http_rest_dio'] = FLUTTER_CONTENT['flutter-http-rest-dio'];
+FLUTTER_CONTENT['flutter.networking.json_serialization_codegen'] = FLUTTER_CONTENT['flutter-json-serialization-codegen'];
+FLUTTER_CONTENT['flutter.networking.authentication_tokens'] = FLUTTER_CONTENT['flutter-authentication-tokens'];
+FLUTTER_CONTENT['flutter.networking.websockets_graphql'] = FLUTTER_CONTENT['flutter-websockets-graphql'];
