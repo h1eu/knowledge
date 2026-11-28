@@ -965,7 +965,7 @@ Tried calling: _expiresAt
 
 ### 1. Kết quả từ repository: sealed `Result` + repository interface + ViewModel
 
-Đây là pattern mà sample kiến trúc chính thức của Flutter (compass_app) dùng xuyên suốt: repository trả về sealed `Result<T>` (`Ok` hoặc `Error`) thay vì ném exception; ViewModel chỉ phụ thuộc vào contract của repository, nên có thể thay implementation local (dữ liệu đi kèm app) bằng remote (gọi API) mà không sửa ViewModel; dữ liệu bên trong là model immutable, mỗi lần tải tạo `Result` mới. Code dưới là Dart thuần và đồng bộ; trong sample, repository trả `Future<Result<T>>` (1.3.1 Futures and Async/Await) và ViewModel `extends ChangeNotifier`, gọi `notifyListeners()` ở chỗ bản này gọi `onChanged()` (4.1.1 ChangeNotifier and ValueNotifier (chưa có bài)).
+Đây là pattern mà sample kiến trúc chính thức của Flutter (compass_app) dùng xuyên suốt: repository trả về sealed `Result<T>` (`Ok` hoặc `Error`) thay vì ném exception; ViewModel chỉ phụ thuộc vào contract của repository, nên có thể thay implementation local (dữ liệu đi kèm app) bằng remote (gọi API) mà không sửa ViewModel; dữ liệu bên trong là model immutable, mỗi lần tải tạo `Result` mới. Code dưới là Dart thuần và đồng bộ; trong sample, repository trả `Future<Result<T>>` (1.3.1 Futures and Async/Await) và ViewModel `extends ChangeNotifier`, gọi `notifyListeners()` ở chỗ bản này gọi `onChanged()` ([4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md)).
 
 **Luồng chạy:**
 
@@ -1208,7 +1208,7 @@ Khi viết package nội bộ hoặc public, chọn modifier cho từng class c�
 
 - **Tiên quyết**: [1.2.1 Variables and Types](variables_and_types.md) (`final`, `late`, null safety, generics, records) và [1.2.2 Functions and Operators](functions_operators.md) (named parameter, tear-off, operator overloading như `operator ==`).
 - **Liên quan**: [1.2.3 Control Flow and Patterns](control_flow_patterns.md) giải thích cơ chế exhaustiveness và object pattern dùng với sealed; [1.2.4 Collections and Functional APIs](collections_functional.md) về equality và mutability của `List`/`Map` bên trong model; [1.1.1 Dart for Kotlin Developers](dart_for_kotlin_devs.md) có bảng ánh xạ Kotlin → Dart.
-- **Học tiếp**: [1.3.1 Futures and Async/Await](../async/futures_async_await.md) mở đầu phần Asynchronous Dart. Ở các Session sau, kiến thức bài này được dùng trực tiếp trong [3.1.1 Stateless and Stateful Widgets](../../session_03/widgets/stateless_stateful.md), 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài), 4.2.3 BLoC and Cubit (chưa có bài), 5.1.2 JSON Serialization and Codegen (chưa có bài) và 11.1.1 Unit Testing and Mocking (chưa có bài).
+- **Học tiếp**: [1.3.1 Futures and Async/Await](../async/futures_async_await.md) mở đầu phần Asynchronous Dart. Ở các Session sau, kiến thức bài này được dùng trực tiếp trong [3.1.1 Stateless and Stateful Widgets](../../session_03/widgets/stateless_stateful.md), [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md), [4.2.3 BLoC and Cubit](../../session_04/state/bloc_cubit.md), 5.1.2 JSON Serialization and Codegen (chưa có bài) và 11.1.1 Unit Testing and Mocking (chưa có bài).
 
 ## Developer Curiosity Checklist
 

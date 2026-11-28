@@ -450,7 +450,7 @@ Icon như `Icons.arrow_back` có `matchTextDirection: true` nên tự lật; ả
 
 ### 9. Đổi ngôn ngữ trong app lúc đang chạy
 
-Mặc định app theo ngôn ngữ thiết bị. Cho người dùng chọn ngôn ngữ riêng: giữ lựa chọn ở **state phía trên `MaterialApp`** và truyền vào `MaterialApp.locale` (`null` là theo thiết bị). Ví dụ dùng `ValueNotifier` (object giữ một giá trị và báo listener khi giá trị đổi, học ở 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài)); app thật đặt state này trong giải pháp state management của Session 04 và lưu bằng 6.1.1 SharedPreferences and Secure Storage (chưa có bài).
+Mặc định app theo ngôn ngữ thiết bị. Cho người dùng chọn ngôn ngữ riêng: giữ lựa chọn ở **state phía trên `MaterialApp`** và truyền vào `MaterialApp.locale` (`null` là theo thiết bị). Ví dụ dùng `ValueNotifier` (object giữ một giá trị và báo listener khi giá trị đổi, học ở [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md)); app thật đặt state này trong giải pháp state management của Session 04 và lưu bằng 6.1.1 SharedPreferences and Secure Storage (chưa có bài).
 
 1. Người dùng chọn "English" trong sheet; `onChanged` gọi `controller.select(Locale('en'))`.
 2. `LocaleController` (một `ValueNotifier<Locale?>`) gán `value` và báo listener.
@@ -1140,8 +1140,8 @@ Khác biệt bản chất: Android giao việc chọn tài nguyên cho **hệ đ
 
 **Học tiếp:**
 
-- 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài): cơ chế của `LocaleController`.
-- 4.2.1 Provider (chưa có bài), 4.2.2 Riverpod (chưa có bài): đặt state ngôn ngữ trong giải pháp state management.
+- [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md): cơ chế của `LocaleController`.
+- [4.2.1 Provider](../../session_04/state/provider.md), [4.2.2 Riverpod](../../session_04/state/riverpod.md): đặt state ngôn ngữ trong giải pháp state management.
 - 6.1.1 SharedPreferences and Secure Storage (chưa có bài): lưu lựa chọn ngôn ngữ giữa các lần mở app.
 - 11.1.2 Widget Testing (chưa có bài): test màn hình với nhiều locale, giả lập `PlatformDispatcher.locales`.
 

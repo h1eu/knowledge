@@ -851,7 +851,7 @@ Chuyển thể từ `navigation_and_routing/lib/src/auth.dart`, `app.dart` và `
 > [!NOTE]
 > Hai chỗ bản chuyển thể khác sample, đều để khớp kiến thức của bài. Thứ nhất, sample gọi `BookstoreAuth.of` (có đăng ký phụ thuộc) ngay trong `onPressed` của nút "Sign out" và trong `onSignIn`; code vẫn chạy, nhưng theo phần 2, từ lần bấm đầu widget đó bị ghi vào sổ dependent và build lại theo mọi lần đổi trạng thái đăng nhập. Thứ hai, sample override `==`/`hashCode` của `BookstoreAuth` theo `_signedIn`; bản rút gọn bỏ đi vì `InheritedNotifier` dùng `!=` giữa notifier cũ và mới để quyết định cả việc chuyển listener lẫn `updateShouldNotify`, nên `==` theo giá trị trên một object mutable có thể khiến hai instance khác nhau bị coi là một. Sample không vướng vì chỉ tạo đúng một instance.
 
-Cặp `of`/`read` chính là ý tưởng của `context.watch<T>()`/`context.read<T>()` trong Provider: `watch` đăng ký phụ thuộc, `read` thì không. Hiểu điểm này thì Provider ở 4.2.1 Provider (chưa có bài) chỉ còn là cú pháp gọn hơn.
+Cặp `of`/`read` chính là ý tưởng của `context.watch<T>()`/`context.read<T>()` trong Provider: `watch` đăng ký phụ thuộc, `read` thì không. Hiểu điểm này thì Provider ở [4.2.1 Provider](../../session_04/state/provider.md) chỉ còn là cú pháp gọn hơn.
 
 ### Ví dụ: inject repository không bao giờ đổi
 
@@ -960,8 +960,8 @@ Số việc còn lại (`remainingTaskCount`) trên dòng sự kiện không c�
 
 **Học tiếp:**
 
-- 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài): `Listenable` dùng với `InheritedNotifier`.
-- 4.2.1 Provider (chưa có bài) và 4.2.2 Riverpod (chưa có bài): giải pháp state management xây trên (hoặc đi qua) cơ chế này.
+- [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md): `Listenable` dùng với `InheritedNotifier`.
+- [4.2.1 Provider](../../session_04/state/provider.md) và [4.2.2 Riverpod](../../session_04/state/riverpod.md): giải pháp state management xây trên (hoặc đi qua) cơ chế này.
 - 10.1.1 Three Trees (chưa có bài): cây Element, `mount`/`activate`/`deactivate`, nơi `_inheritedElements` được dựng.
 - 10.2.2 Build Cost Optimization and Const (chưa có bài): đo và giảm rebuild.
 

@@ -163,7 +163,7 @@ Chi tiết ở [1.2.5 Classes, Mixins and Sealed Types](classes_mixins_sealed.md
 | `delay`, `withTimeout` | `Future.delayed`, `.timeout(…)` | = | ([1.3.1](../async/futures_async_await.md)) |
 | `job.cancel()` | `StreamSubscription.cancel()` | ≈ | `Future` không hủy được ([1.3.2](../async/streams.md)) |
 | `Flow`, `flow { emit(x) }` | `Stream`, `async* { yield x; }` | ≈ | Stream mặc định chỉ listen được một lần ([1.3.2](../async/streams.md)) |
-| `StateFlow` | `ValueNotifier` | ≈ | Học ở 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài) |
+| `StateFlow` | `ValueNotifier` | ≈ | Học ở [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md) |
 | `Mutex`, `synchronized` | Hiếm khi cần | ✗ | Isolate không chia sẻ memory |
 | `runBlocking` | Không có | ✗ | Không có cách chặn thread để chờ `Future` |
 
@@ -639,7 +639,7 @@ class ResultsViewModel extends ChangeNotifier {
 }
 ```
 
-Dòng cuối của bảng là chỗ dễ dính bug nhất: `dispose()` ViewModel khi `_search` còn chờ repository thì `notifyListeners()` sau đó vẫn chạy và báo lỗi ở debug, nên phải kiểm tra object còn được dùng trước khi cập nhật state. Cơ chế `ChangeNotifier` học ở 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài); Command pattern và cách truyền dependency học ở 8.2.3 Design Patterns in Flutter và 8.2.2 Dependency Injection (chưa có bài).
+Dòng cuối của bảng là chỗ dễ dính bug nhất: `dispose()` ViewModel khi `_search` còn chờ repository thì `notifyListeners()` sau đó vẫn chạy và báo lỗi ở debug, nên phải kiểm tra object còn được dùng trước khi cập nhật state. Cơ chế `ChangeNotifier` học ở [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md); Command pattern và cách truyền dependency học ở 8.2.3 Design Patterns in Flutter và 8.2.2 Dependency Injection (chưa có bài).
 
 Chuyển thể từ `compass_app/app/lib/ui/results/view_models/results_viewmodel.dart` và `compass_app/app/lib/utils/command.dart` trong flutter/samples.
 

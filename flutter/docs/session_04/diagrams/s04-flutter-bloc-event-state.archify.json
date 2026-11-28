@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "BLoC: từ event tới state và rebuild",
+    "output": "website/archify/flutter/s04-flutter-bloc-event-state.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "default": {
+          "label": "lời gọi giữa các thành phần"
+        },
+        "emphasis": {
+          "label": "emit: state mới đi ra stream state"
+        },
+        "dashed": {
+          "label": "transformer giữ event theo thời gian"
+        },
+        "return": {
+          "label": "trả kết quả về nơi gọi"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "ui",
+      "type": "external",
+      "label": "SearchBar",
+      "sublabel": "TextField.onChanged"
+    },
+    {
+      "id": "bloc",
+      "type": "backend",
+      "label": "GithubSearchBloc",
+      "sublabel": "nhận event, giữ state"
+    },
+    {
+      "id": "transformer",
+      "type": "messagebus",
+      "label": "Transformer",
+      "sublabel": "debounce + switchMap"
+    },
+    {
+      "id": "handler",
+      "type": "backend",
+      "label": "_onTextChanged",
+      "sublabel": "handler async + Emitter"
+    },
+    {
+      "id": "repo",
+      "type": "database",
+      "label": "GithubRepository",
+      "sublabel": "cache, rồi HTTP"
+    },
+    {
+      "id": "builder",
+      "type": "frontend",
+      "label": "Builder",
+      "sublabel": "BlocConsumer.builder"
+    },
+    {
+      "id": "listener",
+      "type": "frontend",
+      "label": "Listener",
+      "sublabel": "BlocConsumer.listener"
+    }
+  ],
+  "segments": [
+    {
+      "from": 160,
+      "to": 420,
+      "label": "(1)–(4) Event đi qua transformer tới handler"
+    },
+    {
+      "from": 430,
+      "to": 525,
+      "label": "(5)–(6) Phát Loading"
+    },
+    {
+      "from": 535,
+      "to": 730,
+      "label": "(7)–(9) Gọi repository, phát kết quả"
+    },
+    {
+      "from": 740,
+      "to": 855,
+      "label": "(10)–(11) Listener và kết thúc"
+    }
+  ],
+  "messages": [
+    {
+      "id": "s1-add",
+      "from": "ui",
+      "to": "bloc",
+      "y": 180,
+      "label": "(1) add(TextChanged(text))",
+      "note": "(2) add gọi onEvent (observer ghi log) rồi đưa event vào stream event"
+    },
+    {
+      "id": "s3-debounce",
+      "from": "bloc",
+      "to": "transformer",
+      "y": 285,
+      "label": "(3) chờ 300ms không có event mới",
+      "variant": "dashed",
+      "note": "Event mới tới trong 300 ms thay thế event đang chờ"
+    },
+    {
+      "id": "s4-run",
+      "from": "transformer",
+      "to": "handler",
+      "y": 355,
+      "label": "(4) switchMap chạy handler",
+      "note": "Lượt cũ còn chạy thì emitter của nó bị cancel"
+    },
+    {
+      "id": "s5-loading",
+      "from": "handler",
+      "to": "builder",
+      "y": 450,
+      "label": "(5) emit SearchStateLoading",
+      "variant": "emphasis",
+      "note": "Từ khoá rỗng thì emit SearchStateEmpty và dừng. emit kéo theo onTransition, onChange rồi stream state. (6) builder vẽ vòng xoay"
+    },
+    {
+      "id": "s7-search",
+      "from": "handler",
+      "to": "repo",
+      "y": 555,
+      "label": "(7) await search(term)",
+      "note": "Trả từ cache nếu có, nếu không thì gọi HTTP"
+    },
+    {
+      "id": "s7-result",
+      "from": "repo",
+      "to": "handler",
+      "y": 620,
+      "label": "SearchResult hoặc lỗi",
+      "variant": "return"
+    },
+    {
+      "id": "s8-emit",
+      "from": "handler",
+      "to": "builder",
+      "y": 650,
+      "label": "(8) emit Success hoặc Error",
+      "variant": "emphasis",
+      "note": "Lượt đã bị huỷ ở (4) thì emit bị bỏ qua. (9) builder switch trên state: vẽ danh sách, No Results hoặc dòng lỗi"
+    },
+    {
+      "id": "s10-snackbar",
+      "from": "handler",
+      "to": "listener",
+      "y": 755,
+      "label": "(10) listenWhen Error → hiện SnackBar",
+      "variant": "emphasis",
+      "note": "listenWhen chỉ đúng khi state mới là SearchStateError, nên SnackBar hiện một lần"
+    },
+    {
+      "id": "s11-done",
+      "from": "handler",
+      "to": "bloc",
+      "y": 825,
+      "label": "(11) handler kết thúc → onDone"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "bloc",
+      "from": 175,
+      "to": 291,
+      "type": "backend"
+    },
+    {
+      "participant": "transformer",
+      "from": 280,
+      "to": 361,
+      "type": "messagebus"
+    },
+    {
+      "participant": "handler",
+      "from": 350,
+      "to": 831,
+      "type": "backend"
+    },
+    {
+      "participant": "builder",
+      "from": 445,
+      "to": 456,
+      "type": "frontend"
+    },
+    {
+      "participant": "repo",
+      "from": 550,
+      "to": 626,
+      "type": "database"
+    },
+    {
+      "participant": "builder",
+      "from": 645,
+      "to": 656,
+      "type": "frontend"
+    },
+    {
+      "participant": "listener",
+      "from": 750,
+      "to": 761,
+      "type": "frontend"
+    },
+    {
+      "participant": "bloc",
+      "from": 820,
+      "to": 831,
+      "type": "backend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Event vào, state ra",
+      "items": [
+        "UI chỉ gọi add(event), không tự đổi state",
+        "Mọi thay đổi đi qua emit trong handler",
+        "onEvent, onTransition, onChange cho biết vì sao state đổi"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Transformer quyết định lượt nào chạy",
+      "items": [
+        "debounce bỏ các event gõ dồn trong 300 ms",
+        "switchMap cancel emitter lượt cũ ở bước (4)",
+        "Emitter đã cancel thì emit ở bước (8) bị bỏ qua"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Builder và listener",
+      "items": [
+        "Builder vẽ lại theo mọi state: Loading, Success, Error",
+        "Listener chạy side effect một lần, lọc bằng listenWhen",
+        "BlocConsumer gộp cả hai trong một widget"
+      ]
+    }
+  ]
+}

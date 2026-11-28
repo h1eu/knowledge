@@ -689,12 +689,13 @@ const KNOWLEDGE_DATA = {
           id: 'flutter-session-04',
           name: 'Session 04: State Management & Reactive Programming',
           topics: [
-            { id: 'flutter-session-04-overview', title: 'Session 04 Overview', status: 'draft', tags: ['flutter', 'overview'] },
-            { id: 'flutter-changenotifier-valuenotifier', title: '4.1.1 ChangeNotifier and ValueNotifier', status: 'draft', tags: ['flutter', 'state'] },
-            { id: 'flutter-provider', title: '4.2.1 Provider', status: 'draft', tags: ['flutter', 'state', 'provider'] },
-            { id: 'flutter-riverpod', title: '4.2.2 Riverpod', status: 'draft', tags: ['flutter', 'state', 'riverpod'] },
-            { id: 'flutter-bloc-cubit', title: '4.2.3 BLoC and Cubit', status: 'draft', tags: ['flutter', 'state', 'bloc'] },
-            { id: 'flutter-state-alternatives', title: '4.2.4 Alternatives: GetX, Redux, MobX', status: 'draft', tags: ['flutter', 'state'] }
+            { id: 'flutter-session-04-overview', title: 'Session 04 Overview', status: 'published', tags: ['flutter', 'overview'] },
+            { id: 'flutter-changenotifier-valuenotifier', title: '4.1.1 ChangeNotifier and ValueNotifier', status: 'published', tags: ['flutter', 'state'] },
+            { id: 'flutter-provider', title: '4.2.1 Provider', status: 'published', tags: ['flutter', 'state', 'provider'] },
+            { id: 'flutter-riverpod', title: '4.2.2 Riverpod', status: 'published', tags: ['flutter', 'state', 'riverpod'] },
+            { id: 'flutter-bloc-cubit', title: '4.2.3 BLoC and Cubit', status: 'published', tags: ['flutter', 'state', 'bloc'] },
+            { id: 'flutter-rxdart-reactive-streams', title: '4.2.4 RxDart and Reactive Streams', status: 'published', tags: ['flutter', 'state', 'rxdart'] },
+            { id: 'flutter-state-alternatives', title: '4.2.5 Alternatives: GetX, Redux, MobX', status: 'published', tags: ['flutter', 'state'] }
           ]
         },
         {

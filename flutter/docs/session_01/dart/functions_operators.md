@@ -843,7 +843,7 @@ Chia lấy số trang dùng `~/` (hoặc `(totalItems / pageSize).ceil()`); khi 
 
 **6. Tưởng cascade trả về kết quả của thao tác cuối.** `final s = StringBuffer()..write('a')..toString();` cho `s` là `StringBuffer`: cascade luôn trả về receiver.
 
-**7. Override `==` mà không override `hashCode`.** Hai `Offset(5, -2)` bằng nhau theo `==` nhưng khác `hashCode`, nên `Set<Offset>` giữ cả hai và `Map` không tìm thấy key. Luôn override cả hai, như `BookstoreAuth` trong sample `navigation_and_routing` (`lib/src/auth.dart`) override `operator ==` và `hashCode` cùng nhau.
+**7. Override `==` mà không override `hashCode`.** Hai `Offset(5, -2)` bằng nhau theo `==` nhưng khác `hashCode`, nên `Set<Offset>` giữ cả hai và `Map` không tìm thấy key. Luôn override cả hai, như chính `Offset` của `dart:ui`. Chỉ so sánh theo giá trị cho object bất biến; object có trạng thái thay đổi và có listener như `ChangeNotifier` thì đừng override `==`, vì framework dựa vào phép so `!=` để biết khi nào đổi đăng ký (xem Sai lầm 7 của [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md)).
 
 **8. Đọc sai độ ưu tiên của `??`.** `unreadCount ?? 0 + newMessages` là `unreadCount ?? (0 + newMessages)`: khi `unreadCount` khác null thì số tin mới bị bỏ mất. Viết `(unreadCount ?? 0) + newMessages`.
 
@@ -869,7 +869,7 @@ Chia lấy số trang dùng `~/` (hoặc `(totalItems / pageSize).ceil()`); khi 
   - [1.2.4 Collections and Functional APIs](collections_functional.md): `map`, `where`, `fold` nhận chính các function và closure học ở bài này; spread `...`.
   - [1.2.5 Classes, Mixins and Sealed Types](classes_mixins_sealed.md): method, getter/setter, `==`/`hashCode` đầy đủ, constructor dùng tham số named và `this.`.
   - [1.3.1 Futures and Async/Await](../async/futures_async_await.md): hàm `async` và callback bất đồng bộ.
-- **Trong Flutter:** `VoidCallback`, `ValueChanged`, `onPressed`, `builder` ở [3.1 Widget System](../../session_03/index.md); `addListener`/`removeListener` của `ChangeNotifier` ở 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài).
+- **Trong Flutter:** `VoidCallback`, `ValueChanged`, `onPressed`, `builder` ở [3.1 Widget System](../../session_03/index.md); `addListener`/`removeListener` của `ChangeNotifier` ở [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md).
 
 ## Developer Curiosity Checklist
 
