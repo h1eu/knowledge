@@ -166,7 +166,7 @@ Bạn sẵn sàng sang Session 05 khi làm được các việc sau mà không c
 
 ## Học tiếp
 
-Session 05 đưa dữ liệu thật vào các ViewModel và Bloc ở đây qua mạng: 5.1.1 REST APIs with http and Dio (chưa có bài) và 5.1.2 JSON Serialization and Codegen (chưa có bài). Kiến trúc tầng UI/data và DI được học đầy đủ ở 8.2.1 App Architecture and Layers (chưa có bài) và 8.2.2 Dependency Injection (chưa có bài); test ViewModel và widget ở 11.1.1 Unit Testing and Mocking (chưa có bài) và 11.1.2 Widget Testing (chưa có bài).
+Session 05 đưa dữ liệu thật vào các ViewModel và Bloc ở đây qua mạng: [5.1.1 REST APIs with http and Dio](../session_05/networking/http_rest_dio.md) và [5.1.2 JSON Serialization and Codegen](../session_05/networking/json_serialization_codegen.md). Kiến trúc tầng UI/data và DI được học đầy đủ ở 8.2.1 App Architecture and Layers (chưa có bài) và 8.2.2 Dependency Injection (chưa có bài); test ViewModel và widget ở 11.1.1 Unit Testing and Mocking (chưa có bài) và 11.1.2 Widget Testing (chưa có bài).
 
 ## Tham khảo
 

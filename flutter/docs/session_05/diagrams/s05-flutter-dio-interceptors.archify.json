@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Một request đi qua chuỗi interceptor của Dio",
+    "output": "website/archify/flutter/s05-flutter-dio-interceptors.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "default": {
+          "label": "Dio gọi request hoặc callback interceptor"
+        },
+        "emphasis": {
+          "label": "retry: chạy lại toàn bộ chuỗi"
+        },
+        "return": {
+          "label": "response hoặc lỗi trả về"
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "api",
+      "type": "frontend",
+      "label": "ApiClient",
+      "sublabel": "gọi dio.get"
+    },
+    {
+      "id": "dio",
+      "type": "messagebus",
+      "label": "Dio.fetch",
+      "sublabel": "duyệt danh sách interceptors"
+    },
+    {
+      "id": "auth",
+      "type": "security",
+      "label": "AuthHeaderInterceptor",
+      "sublabel": "thêm vào thứ 1"
+    },
+    {
+      "id": "log",
+      "type": "backend",
+      "label": "LogInterceptor",
+      "sublabel": "thêm vào thứ 2"
+    },
+    {
+      "id": "retry",
+      "type": "backend",
+      "label": "RetryInterceptor",
+      "sublabel": "thêm vào thứ 3"
+    },
+    {
+      "id": "net",
+      "type": "external",
+      "label": "Adapter + server",
+      "sublabel": "HTTP thật"
+    }
+  ],
+  "segments": [
+    {
+      "from": 160,
+      "to": 365,
+      "label": "(1)–(4) Chiều đi: onRequest theo thứ tự thêm vào"
+    },
+    {
+      "from": 380,
+      "to": 585,
+      "label": "(5)–(6) Nhánh 200 OK: onResponse 1, 2, 3"
+    },
+    {
+      "from": 600,
+      "to": 830,
+      "label": "(7)–(9) Nhánh 503 hoặc mất kết nối: onError 1, 2, 3"
+    },
+    {
+      "from": 845,
+      "to": 975,
+      "label": "(10)–(11) Kết quả lần thử lại"
+    }
+  ],
+  "messages": [
+    {
+      "id": "get",
+      "from": "api",
+      "to": "dio",
+      "y": 180,
+      "label": "(1) dio.get('/destination')",
+      "note": "Gộp BaseOptions và Options thành RequestOptions"
+    },
+    {
+      "id": "req-auth",
+      "from": "dio",
+      "to": "auth",
+      "y": 245,
+      "label": "(2) onRequest: gắn Authorization, next"
+    },
+    {
+      "id": "req-log",
+      "from": "dio",
+      "to": "log",
+      "y": 285,
+      "label": "(3) onRequest: in GET /destination, next",
+      "note": "RetryInterceptor không override onRequest, mặc định next"
+    },
+    {
+      "id": "send",
+      "from": "dio",
+      "to": "net",
+      "y": 350,
+      "label": "(4) gửi HTTP request"
+    },
+    {
+      "id": "ok",
+      "from": "net",
+      "to": "dio",
+      "y": 400,
+      "label": "200 OK: response",
+      "variant": "return"
+    },
+    {
+      "id": "res-auth",
+      "from": "dio",
+      "to": "auth",
+      "y": 440,
+      "label": "(5) onResponse, next"
+    },
+    {
+      "id": "res-log",
+      "from": "dio",
+      "to": "log",
+      "y": 475,
+      "label": "(5) onResponse, next"
+    },
+    {
+      "id": "res-retry",
+      "from": "dio",
+      "to": "retry",
+      "y": 510,
+      "label": "(5) onResponse, next"
+    },
+    {
+      "id": "response",
+      "from": "dio",
+      "to": "api",
+      "y": 545,
+      "label": "(6) Response",
+      "variant": "return",
+      "note": "Cùng thứ tự FIFO như chiều đi, khác OkHttp đi ngược"
+    },
+    {
+      "id": "fail",
+      "from": "net",
+      "to": "dio",
+      "y": 620,
+      "label": "503 hoặc mất kết nối: DioException",
+      "variant": "return"
+    },
+    {
+      "id": "err-auth",
+      "from": "dio",
+      "to": "auth",
+      "y": 660,
+      "label": "(7) onError, next(err)"
+    },
+    {
+      "id": "err-log",
+      "from": "dio",
+      "to": "log",
+      "y": 695,
+      "label": "(7) onError: in lỗi, next(err)"
+    },
+    {
+      "id": "err-retry",
+      "from": "dio",
+      "to": "retry",
+      "y": 730,
+      "label": "(8) onError: lỗi tạm thời, method idempotent",
+      "note": "Chờ backoff, tăng bộ đếm retry_attempt trong options.extra"
+    },
+    {
+      "id": "refetch",
+      "from": "retry",
+      "to": "dio",
+      "y": 795,
+      "label": "(9) dio.fetch(options): chạy lại từ (2)",
+      "variant": "emphasis",
+      "note": "Request đi lại toàn bộ chuỗi interceptor"
+    },
+    {
+      "id": "resolve",
+      "from": "retry",
+      "to": "api",
+      "y": 865,
+      "label": "(10) handler.resolve(response)",
+      "variant": "return",
+      "note": "Thành công: caller nhận response như chưa từng lỗi"
+    },
+    {
+      "id": "give-up",
+      "from": "retry",
+      "to": "api",
+      "y": 930,
+      "label": "(11) handler.next(err)",
+      "variant": "return",
+      "note": "Hết lượt hoặc lỗi không đáng thử: caller nhận DioException"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "dio",
+      "from": 175,
+      "to": 800,
+      "type": "messagebus"
+    },
+    {
+      "participant": "net",
+      "from": 345,
+      "to": 625,
+      "type": "external"
+    },
+    {
+      "participant": "retry",
+      "from": 725,
+      "to": 935,
+      "type": "backend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Một danh sách, ba lượt FIFO",
+      "items": [
+        "onRequest 1, 2, 3, rồi adapter",
+        "onResponse 1, 2, 3 hoặc onError 1, 2, 3",
+        "Interceptor log đặt sau Auth thấy header đầy đủ"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Gọi handler đúng một lần",
+      "items": [
+        "next: đi tiếp tới interceptor sau",
+        "resolve: dừng, trả response cho caller",
+        "reject: dừng, trả lỗi; không gọi thì request treo"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Retry có giới hạn",
+      "items": [
+        "Chỉ GET, HEAD, PUT, DELETE",
+        "Lỗi mạng tạm thời hoặc 503, tối đa hai lần",
+        "Bộ đếm trong options.extra đi theo request"
+      ]
+    }
+  ]
+}

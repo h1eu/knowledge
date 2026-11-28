@@ -684,7 +684,7 @@ Chuyển thể từ `compass_app`: sample có hai nguồn điểm đến, `Desti
 > [!WARNING]
 > Với thao tác có side effect (ghi dữ liệu, như `ApiClient.postBooking` tạo một booking mới), timeout ở client **không** có nghĩa là thao tác không xảy ra. Server có thể vẫn xử lý xong. Đừng tự động gửi lại một thao tác không idempotent chỉ vì timeout.
 
-Muốn dừng công việc bên dưới, API đó phải tự hỗ trợ huỷ (như `CancelToken` của Dio, 5.1.1 REST APIs with http and Dio (chưa có bài)); `CancelableOperation` của `package:async` chỉ giúp ngừng xử lý kết quả.
+Muốn dừng công việc bên dưới, API đó phải tự hỗ trợ huỷ (như `CancelToken` của Dio, [5.1.1 REST APIs with http and Dio](../../session_05/networking/http_rest_dio.md)); `CancelableOperation` của `package:async` chỉ giúp ngừng xử lý kết quả.
 
 ### 7. Completer: biến callback thành Future
 
@@ -1187,7 +1187,7 @@ Lint `use_build_context_synchronously` (có trong bộ `flutter` của `flutter_
 - [1.3.2 Streams](streams.md): khi cần nhiều giá trị theo thời gian thay vì một.
 - [1.3.3 Isolates](isolates.md): khi việc cần làm là tính toán nặng, không phải chờ.
 - [3.1.1 Stateless and Stateful Widgets](../../session_03/widgets/stateless_stateful.md): `FutureBuilder`, `setState` sau `await`.
-- 5.1.1 REST APIs with http and Dio (chưa có bài): Future trong request thật, `CancelToken`.
+- [5.1.1 REST APIs with http and Dio](../../session_05/networking/http_rest_dio.md): Future trong request thật, `CancelToken`.
 
 ## Tham khảo
 

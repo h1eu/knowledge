@@ -744,7 +744,7 @@ Bước 3 là thay đổi của 0.28.0 (CHANGELOG: "pause the outer subscription
 
 ## Ví dụ thực tế
 
-Ngoài ô tìm kiếm dưới đây (ghép mọi mục ở trên vào một BLoC), hai chỗ rxdart hay xuất hiện trong app thật: **form đăng nhập** (`Rx.combineLatest2(emailValid, passwordValid, (a, b) => a && b)` bật nút, `exhaustMap` chặn gửi hai lần) và **gộp nguồn realtime** trong repository (`Rx.merge` các stream WebSocket/Firestore, `scan` thành danh sách, `shareValueSeeded` cho nhiều widget; WebSocket ở 5.1.4 WebSockets and GraphQL (chưa có bài)).
+Ngoài ô tìm kiếm dưới đây (ghép mọi mục ở trên vào một BLoC), hai chỗ rxdart hay xuất hiện trong app thật: **form đăng nhập** (`Rx.combineLatest2(emailValid, passwordValid, (a, b) => a && b)` bật nút, `exhaustMap` chặn gửi hai lần) và **gộp nguồn realtime** trong repository (`Rx.merge` các stream WebSocket/Firestore, `scan` thành danh sách, `shareValueSeeded` cho nhiều widget; WebSocket ở [5.1.4 WebSockets and GraphQL](../../session_05/networking/websockets_graphql.md)).
 
 ### Ví dụ: SearchBloc của example github_search
 
@@ -1023,7 +1023,7 @@ Sửa: tạo một lần trong `initState`/BLoC và giữ trong field.
 **Học tiếp:**
 
 - [4.2.5 Alternatives: GetX, Redux, MobX](alternatives_getx_redux.md): các mô hình khác để đọc code cũ.
-- 5.1.4 WebSockets and GraphQL (chưa có bài): nguồn Stream realtime để `merge`/`scan`.
+- [5.1.4 WebSockets and GraphQL](../../session_05/networking/websockets_graphql.md): nguồn Stream realtime để `merge`/`scan`.
 - 8.2.1 App Architecture and Layers (chưa có bài): đặt pipeline ở repository hay ở tầng state.
 - 11.1.1 Unit Testing and Mocking (chưa có bài): test pipeline thời gian bằng `fake_async` và matcher `emitsInOrder`.
 
