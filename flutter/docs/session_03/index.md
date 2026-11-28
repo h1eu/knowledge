@@ -117,4 +117,4 @@ Bạn sẵn sàng sang Session 04 khi làm được các việc sau mà không c
 
 ## Học tiếp
 
-Session 04 bắt đầu với 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài), rồi tới các giải pháp như 4.2.1 Provider (chưa có bài) và 4.2.2 Riverpod (chưa có bài). Chúng giải quyết bài toán state dùng chung trên nền `setState` (3.1.1) và `InheritedWidget` (3.1.2): Provider xây trực tiếp trên `InheritedWidget`, còn Riverpod chỉ dùng nó để đưa container xuống cây và tự lo việc báo thay đổi. Cơ chế bên trong của ba cây Widget, Element, RenderObject được học sâu ở 10.1.1 Three Trees (chưa có bài).
+Session 04 bắt đầu với [4.1.1 ChangeNotifier and ValueNotifier](../session_04/state/changenotifier_valuenotifier.md), rồi tới các giải pháp như [4.2.1 Provider](../session_04/state/provider.md) và [4.2.2 Riverpod](../session_04/state/riverpod.md). Chúng giải quyết bài toán state dùng chung trên nền `setState` (3.1.1) và `InheritedWidget` (3.1.2): Provider xây trực tiếp trên `InheritedWidget`, còn Riverpod chỉ dùng nó để đưa container xuống cây và tự lo việc báo thay đổi. Cơ chế bên trong của ba cây Widget, Element, RenderObject được học sâu ở 10.1.1 Three Trees (chưa có bài).

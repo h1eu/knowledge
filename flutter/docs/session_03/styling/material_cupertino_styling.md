@@ -757,7 +757,7 @@ class AppearanceSettings extends StatelessWidget {
 
 Chuyển thể từ `material_3_demo/lib/main.dart` và `material_3_demo/lib/src/constants.dart`. Sample gốc đảo sáng tối bằng một nút hai trạng thái (`_handleBrightnessChange(bool useLightMode)`), chọn seed qua menu trên thanh tiêu đề bằng chỉ số (`_handleColorSelect(int value)`), và có thêm lựa chọn màu từ ảnh (`ColorScheme.fromImageProvider`).
 
-**Kết quả:** chọn "Tối" thì cả màn chuyển tối trong khoảng 200 ms; chọn "Theo hệ thống" thì app theo cài đặt máy, kể cả khi đổi lúc app đang mở; chọn Teal thì `primary`, các container và nền ngả xanh ngọc ở cả hai chế độ. `ThemeData` được tạo lại mỗi lần `App` build, chấp nhận được vì widget gốc chỉ build lại khi người dùng đổi lựa chọn. Sample `dynamic_theme` làm cùng việc bằng `ValueNotifier` và `AnimatedBuilder` thay cho `setState`. Lựa chọn mất khi tắt app: lưu xuống máy là việc của 6.1.1 SharedPreferences and Secure Storage (chưa có bài), đưa `ThemeMode` vào lớp state riêng là của 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài).
+**Kết quả:** chọn "Tối" thì cả màn chuyển tối trong khoảng 200 ms; chọn "Theo hệ thống" thì app theo cài đặt máy, kể cả khi đổi lúc app đang mở; chọn Teal thì `primary`, các container và nền ngả xanh ngọc ở cả hai chế độ. `ThemeData` được tạo lại mỗi lần `App` build, chấp nhận được vì widget gốc chỉ build lại khi người dùng đổi lựa chọn. Sample `dynamic_theme` làm cùng việc bằng `ValueNotifier` và `AnimatedBuilder` thay cho `setState`. Lựa chọn mất khi tắt app: lưu xuống máy là việc của 6.1.1 SharedPreferences and Secure Storage (chưa có bài), đưa `ThemeMode` vào lớp state riêng là của [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md).
 
 ### 8. Override cục bộ: Theme với copyWith
 
@@ -1265,7 +1265,7 @@ Cùng tên nhưng là hai class ở hai thư viện (đường dẫn trong thôn
 **Học tiếp:**
 
 - 2.2.1 pub.dev and Package Management (chưa có bài): thêm `material_ui`, `dynamic_color` và quản lý version.
-- 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài): đưa `ThemeMode` ra khỏi widget gốc.
+- [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md): đưa `ThemeMode` ra khỏi widget gốc.
 - 6.1.1 SharedPreferences and Secure Storage (chưa có bài): lưu lựa chọn giao diện.
 - 9.1.2 Implicit and Explicit Animated Widgets (chưa có bài): `AnimatedTheme` là một implicit animated widget.
 - 11.1.2 Widget Testing and Golden Tests (chưa có bài): golden test cho cả sáng và tối.

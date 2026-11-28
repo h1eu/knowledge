@@ -257,7 +257,7 @@ Header: AuthState.signedOut
 Settings: AuthState.signedOut
 ```
 
-`AuthState.signedIn` không ai nhận được: broadcast stream **không nhớ giá trị hiện tại**, màn hình mở sau khi đăng nhập không biết trạng thái cho tới lần thay đổi kế tiếp. Dart core không có tương đương Kotlin `StateFlow`; trong Flutter, giá trị hiện tại thường do `ValueNotifier` (4.1.1 ChangeNotifier and ValueNotifier (chưa có bài)) hoặc `BehaviorSubject` của rxdart (4.2.4 RxDart and Reactive Streams (chưa có bài)) giữ.
+`AuthState.signedIn` không ai nhận được: broadcast stream **không nhớ giá trị hiện tại**, màn hình mở sau khi đăng nhập không biết trạng thái cho tới lần thay đổi kế tiếp. Dart core không có tương đương Kotlin `StateFlow`; trong Flutter, giá trị hiện tại thường do `ValueNotifier` ([4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md)) hoặc `BehaviorSubject` của rxdart ([4.2.4 RxDart and Reactive Streams](../../session_04/state/rxdart_reactive_streams.md)) giữ.
 
 ### 4. StreamController: đưa nguồn bên ngoài vào Stream
 
@@ -829,7 +829,7 @@ Với stream trạng thái cho UI, mẫu hay dùng là **biến lỗi thành d�
 
 1. **Ô tìm ảnh có debounce**: chỉ gọi API khi người dùng ngừng gõ, phát trạng thái loading/kết quả/lỗi cho UI (bài toán chính dưới đây).
 2. **Dữ liệu realtime** (WebSocket, Firestore snapshot, GPS): nguồn đã là Stream; việc của bạn là biến đổi và quản lý subscription theo vòng đời màn hình (WebSocket ở 5.1.4 WebSockets and GraphQL (chưa có bài)).
-3. **Hiện Stream lên UI**: widget `StreamBuilder` tự listen và cancel theo vòng đời widget ([3.1.1 Stateless and Stateful Widgets](../../session_03/widgets/stateless_stateful.md)); tạo Stream một lần, không tạo trong `build`. Kiến trúc BLoC ở 4.2.3 BLoC and Cubit (chưa có bài).
+3. **Hiện Stream lên UI**: widget `StreamBuilder` tự listen và cancel theo vòng đời widget ([3.1.1 Stateless and Stateful Widgets](../../session_03/widgets/stateless_stateful.md)); tạo Stream một lần, không tạo trong `build`. Kiến trúc BLoC ở [4.2.3 BLoC and Cubit](../../session_04/state/bloc_cubit.md).
 
 ### Ví dụ: ô tìm ảnh có debounce
 
@@ -999,7 +999,7 @@ UI: stream đã đóng
 Bốn lần gõ nhanh chỉ tạo một request. Chuyển thể từ `desktop_photo_search`: sample tìm khi người dùng bấm Search trong hộp thoại (`PhotoSearchModel.addSearch` trong `desktop_photo_search/material/lib/src/model/photo_search_model.dart`), không có debounce; `UnsplashException` và thông điệp `Invalid JSON received` lấy từ `unsplash.dart`. Ví dụ thêm debounce để tìm ngay trong lúc gõ. `sealed class` và `switch` với object pattern dùng để UI xử lý đủ mọi trạng thái; chúng thuộc [1.2.5 Classes, Mixins and Sealed Types](../dart/classes_mixins_sealed.md) và [1.2.3 Control Flow and Patterns](../dart/control_flow_patterns.md).
 
 > [!NOTE]
-> `asyncExpand` xử lý từng từ khoá **tuần tự**: từ khoá mới đến khi request cũ chưa xong thì phải chờ, và kết quả cũ vẫn được hiển thị. Muốn huỷ request cũ khi có từ khoá mới (Kotlin `flatMapLatest`), rxdart có `switchMap`, cùng `debounceTime` dựng sẵn thay cho transformer tự viết; xem 4.2.4 RxDart and Reactive Streams (chưa có bài).
+> `asyncExpand` xử lý từng từ khoá **tuần tự**: từ khoá mới đến khi request cũ chưa xong thì phải chờ, và kết quả cũ vẫn được hiển thị. Muốn huỷ request cũ khi có từ khoá mới (Kotlin `flatMapLatest`), rxdart có `switchMap`, cùng `debounceTime` dựng sẵn thay cho transformer tự viết; xem [4.2.4 RxDart and Reactive Streams](../../session_04/state/rxdart_reactive_streams.md).
 
 ## So sánh với các cách tiếp cận khác
 
@@ -1021,7 +1021,7 @@ Dart không phân loại cold/hot, nên đừng đánh đồng single-subscripti
 **Với các lựa chọn khác trong Dart/Flutter:**
 
 - **Future**: đủ khi chỉ có một kết quả.
-- **`ValueNotifier`/`ChangeNotifier`**: giữ **giá trị hiện tại**, báo đồng bộ khi đổi, không có error hay done; hợp với state UI hơn broadcast stream (4.1.1 ChangeNotifier and ValueNotifier (chưa có bài)).
+- **`ValueNotifier`/`ChangeNotifier`**: giữ **giá trị hiện tại**, báo đồng bộ khi đổi, không có error hay done; hợp với state UI hơn broadcast stream ([4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md)).
 - **Callback thuần**: đơn giản nhất cho một listener cố định, nhưng tự lo đăng ký, huỷ, lỗi, kết thúc.
 
 ## Khi nào nên và không nên dùng
@@ -1116,9 +1116,9 @@ queries.asyncMap(searchPhotos);
 **Học tiếp:**
 
 - [3.1.1 Stateless and Stateful Widgets](../../session_03/widgets/stateless_stateful.md): `StreamBuilder`, `dispose`.
-- 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài): giữ giá trị hiện tại cho UI.
-- 4.2.3 BLoC and Cubit (chưa có bài): kiến trúc state dựa trên Stream.
-- 4.2.4 RxDart and Reactive Streams (chưa có bài): `BehaviorSubject`, `switchMap`, `debounceTime`.
+- [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md): giữ giá trị hiện tại cho UI.
+- [4.2.3 BLoC and Cubit](../../session_04/state/bloc_cubit.md): kiến trúc state dựa trên Stream.
+- [4.2.4 RxDart and Reactive Streams](../../session_04/state/rxdart_reactive_streams.md): `BehaviorSubject`, `switchMap`, `debounceTime`.
 - 5.1.4 WebSockets and GraphQL (chưa có bài): Stream từ kết nối realtime.
 
 ## Tham khảo

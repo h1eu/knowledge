@@ -799,7 +799,7 @@ class VerificationHelp extends StatelessWidget {
 
 Câu hỏi thiết kế quan trọng nhất là **state nên nằm ở đâu**. Quy tắc (chung với Compose): đặt state ở **widget cha chung thấp nhất** của mọi widget cần đọc hoặc ghi nó. Chuyển state từ con lên cha gọi là **lifting state up (nâng state lên)**: cha giữ state; con thành `StatelessWidget` nhận **giá trị** và **callback** (`ValueChanged<T>`, `VoidCallback`); con gọi callback, cha `setState` và truyền giá trị mới xuống.
 
-Tài liệu Flutter phân biệt **ephemeral state** (của một widget: tab đang chọn, text đang gõ), hợp với `setState`, với **app state** (nhiều màn hình cần: danh sách yêu thích, phiên đăng nhập), thường cần công cụ khác (`testing_app` giữ `Favorites` trong một `ChangeNotifier` vì cả `HomePage` lẫn `FavoritesPage` đều đọc nó): [3.1.2 InheritedWidget](inherited_widget.md), rồi 4.1.1 ChangeNotifier and ValueNotifier, 4.2.1 Provider (chưa có bài).
+Tài liệu Flutter phân biệt **ephemeral state** (của một widget: tab đang chọn, text đang gõ), hợp với `setState`, với **app state** (nhiều màn hình cần: danh sách yêu thích, phiên đăng nhập), thường cần công cụ khác (`testing_app` giữ `Favorites` trong một `ChangeNotifier` vì cả `HomePage` lẫn `FavoritesPage` đều đọc nó): [3.1.2 InheritedWidget](inherited_widget.md), rồi 4.1.1 ChangeNotifier and ValueNotifier, [4.2.1 Provider](../../session_04/state/provider.md).
 
 | Tình huống | Chọn |
 |---|---|
@@ -1230,7 +1230,7 @@ setState(() => _books = books);
 
 - [3.1.2 InheritedWidget](inherited_widget.md): `context` tra cứu dữ liệu từ tổ tiên, `didChangeDependencies`, `Builder`.
 - [3.1.3 Responsive and Adaptive Layout](responsive_adaptive_layout.md): RenderObject đo và đặt widget ra sao.
-- 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài): khi `setState` không còn đủ để chia sẻ state.
+- [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md): khi `setState` không còn đủ để chia sẻ state.
 - 9.1.1 Animation Controller, Curves and Ticker (chưa có bài): `AnimationController` trong `State`.
 - 10.1.1 Three Trees: Widget, Element, RenderObject và 10.1.2 Build, Layout and Paint Pipeline (chưa có bài).
 - 10.2.2 Build Cost Optimization and Const (chưa có bài): đo và giảm chi phí build.

@@ -211,7 +211,7 @@ Object.assign(FLUTTER_CONTENT, {
       'Áp dụng được bảng ánh xạ và bộ công cụ `dart`/pub để dịch một đoạn code Kotlin quen thuộc sang Dart và chạy được nó.'
     ],
     knowledgeGap: 'Kotlin developer dịch Dart từng dòng theo thói quen sẽ tin `final` khoá luôn nội dung list, quên `required` nên tham số bị bỏ qua mà không lỗi, so sánh model bằng `==` khi không có data class, chạy tính toán nặng trên main isolate làm UI giật, đo hiệu năng trên bản debug rồi kết luận sai, và đi tìm reflection vốn không có trong Flutter.',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-11-28',
     readTime: '27 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -735,7 +735,7 @@ tags.add('kotlin'); // hợp lệ: final chỉ khoá biến, không khoá list</
       <td style="padding:8px 12px;font-weight:600;"><code>StateFlow</code></td>
       <td style="padding:8px 12px;"><code>ValueNotifier</code></td>
       <td style="padding:8px 12px;">≈</td>
-      <td style="padding:8px 12px;">Học ở 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài)</td>
+      <td style="padding:8px 12px;">Học ở <a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a></td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;"><code>Mutex</code>, <code>synchronized</code></td>
@@ -1564,7 +1564,7 @@ class ResultsViewModel extends ChangeNotifier {
   }
 }</code></pre>
 
-<p>Dòng cuối của bảng là chỗ dễ dính bug nhất: <code>dispose()</code> ViewModel khi <code>_search</code> còn chờ repository thì <code>notifyListeners()</code> sau đó vẫn chạy và báo lỗi ở debug, nên phải kiểm tra object còn được dùng trước khi cập nhật state. Cơ chế <code>ChangeNotifier</code> học ở 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài); Command pattern và cách truyền dependency học ở 8.2.3 Design Patterns in Flutter và 8.2.2 Dependency Injection (chưa có bài).</p>
+<p>Dòng cuối của bảng là chỗ dễ dính bug nhất: <code>dispose()</code> ViewModel khi <code>_search</code> còn chờ repository thì <code>notifyListeners()</code> sau đó vẫn chạy và báo lỗi ở debug, nên phải kiểm tra object còn được dùng trước khi cập nhật state. Cơ chế <code>ChangeNotifier</code> học ở <a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>; Command pattern và cách truyền dependency học ở 8.2.3 Design Patterns in Flutter và 8.2.2 Dependency Injection (chưa có bài).</p>
 
 <p>Chuyển thể từ <code>compass_app/app/lib/ui/results/view_models/results_viewmodel.dart</code> và <code>compass_app/app/lib/utils/command.dart</code> trong flutter/samples.</p>
 
@@ -2734,7 +2734,7 @@ const isProduction = bool.fromEnvironment('PRODUCTION');</code></pre>
       'Triển khai được operator overloading cho kiểu giá trị của domain, giữ == và hashCode nhất quán.'
     ],
     knowledgeGap: 'Flutter dựng UI hoàn toàn bằng lời gọi hàm có tham số named và callback, nên hiểu sai chữ ký hàm thì đọc không nổi widget tree. Thiếu kiến thức này, developer viết onPressed: submit() khiến hàm chạy ngay khi build, để named parameter quan trọng bị bỏ qua vì quên required, huỷ listener bằng một lambda mới nên listener không bao giờ được gỡ, hoặc tin % và / chạy giống Kotlin rồi tính sai phân trang và chỉ số vòng lặp.',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-11-28',
     readTime: '23 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -3691,7 +3691,7 @@ final index = (current - 1) % length;     // current = 0: Kotlin ra -1, Dart ra 
 
 <p><strong>6. Tưởng cascade trả về kết quả của thao tác cuối.</strong> <code>final s = StringBuffer()..write('a')..toString();</code> cho <code>s</code> là <code>StringBuffer</code>: cascade luôn trả về receiver.</p>
 
-<p><strong>7. Override <code>==</code> mà không override <code>hashCode</code>.</strong> Hai <code>Offset(5, -2)</code> bằng nhau theo <code>==</code> nhưng khác <code>hashCode</code>, nên <code>Set&lt;Offset&gt;</code> giữ cả hai và <code>Map</code> không tìm thấy key. Luôn override cả hai, như <code>BookstoreAuth</code> trong sample <code>navigation_and_routing</code> (<code>lib/src/auth.dart</code>) override <code>operator ==</code> và <code>hashCode</code> cùng nhau.</p>
+<p><strong>7. Override <code>==</code> mà không override <code>hashCode</code>.</strong> Hai <code>Offset(5, -2)</code> bằng nhau theo <code>==</code> nhưng khác <code>hashCode</code>, nên <code>Set&lt;Offset&gt;</code> giữ cả hai và <code>Map</code> không tìm thấy key. Luôn override cả hai, như chính <code>Offset</code> của <code>dart:ui</code>. Chỉ so sánh theo giá trị cho object bất biến; object có trạng thái thay đổi và có listener như <code>ChangeNotifier</code> thì đừng override <code>==</code>, vì framework dựa vào phép so <code>!=</code> để biết khi nào đổi đăng ký (xem Sai lầm 7 của <a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>).</p>
 
 <p><strong>8. Đọc sai độ ưu tiên của <code>??</code>.</strong> <code>unreadCount ?? 0 + newMessages</code> là <code>unreadCount ?? (0 + newMessages)</code>: khi <code>unreadCount</code> khác null thì số tin mới bị bỏ mất. Viết <code>(unreadCount ?? 0) + newMessages</code>.</p>
 
@@ -3761,7 +3761,7 @@ final index = (current - 1) % length;     // current = 0: Kotlin ra -1, Dart ra 
   <li><a href="classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>: method, getter/setter, <code>==</code>/<code>hashCode</code> đầy đủ, constructor dùng tham số named và <code>this.</code>.</li>
   <li><a href="../async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a>: hàm <code>async</code> và callback bất đồng bộ.</li>
 </ul></li>
-  <li><strong>Trong Flutter:</strong> <code>VoidCallback</code>, <code>ValueChanged</code>, <code>onPressed</code>, <code>builder</code> ở <a href="../../session_03/index.md" target="_blank" rel="noopener">3.1 Widget System</a>; <code>addListener</code>/<code>removeListener</code> của <code>ChangeNotifier</code> ở 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài).</li>
+  <li><strong>Trong Flutter:</strong> <code>VoidCallback</code>, <code>ValueChanged</code>, <code>onPressed</code>, <code>builder</code> ở <a href="../../session_03/index.md" target="_blank" rel="noopener">3.1 Widget System</a>; <code>addListener</code>/<code>removeListener</code> của <code>ChangeNotifier</code> ở <a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>.</li>
 </ul>
 
 <h2>Developer Curiosity Checklist</h2>
@@ -6072,7 +6072,7 @@ print(grid); // [[7], [7]]: hai ô là cùng một list</code></pre>
       'Áp dụng được value equality (== và hashCode), immutability và copyWith cho model, và nhận diện được khi nào nên chuyển sang codegen.'
     ],
     knowledgeGap: 'Không nắm mô hình class của Dart, Kotlin developer sẽ để class public mở cho mọi package kế thừa mà không biết (Dart mở mặc định), dùng abstract class kèm nhánh default cho state nên thêm trạng thái mới mà compiler không báo, trộn mixin sai thứ tự làm retry bọc ngoài hoặc bọc trong logging ngoài ý muốn, và viết model thiếu hashCode khiến Set, Map và việc so sánh state trong Flutter hoạt động sai.',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-11-28',
     readTime: '30 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -7147,7 +7147,7 @@ Tried calling: _expiresAt</code></pre>
 
 <h3>1. Kết quả từ repository: sealed <code>Result</code> + repository interface + ViewModel</h3>
 
-<p>Đây là pattern mà sample kiến trúc chính thức của Flutter (compass_app) dùng xuyên suốt: repository trả về sealed <code>Result&lt;T&gt;</code> (<code>Ok</code> hoặc <code>Error</code>) thay vì ném exception; ViewModel chỉ phụ thuộc vào contract của repository, nên có thể thay implementation local (dữ liệu đi kèm app) bằng remote (gọi API) mà không sửa ViewModel; dữ liệu bên trong là model immutable, mỗi lần tải tạo <code>Result</code> mới. Code dưới là Dart thuần và đồng bộ; trong sample, repository trả <code>Future&lt;Result&lt;T&gt;&gt;</code> (1.3.1 Futures and Async/Await) và ViewModel <code>extends ChangeNotifier</code>, gọi <code>notifyListeners()</code> ở chỗ bản này gọi <code>onChanged()</code> (4.1.1 ChangeNotifier and ValueNotifier (chưa có bài)).</p>
+<p>Đây là pattern mà sample kiến trúc chính thức của Flutter (compass_app) dùng xuyên suốt: repository trả về sealed <code>Result&lt;T&gt;</code> (<code>Ok</code> hoặc <code>Error</code>) thay vì ném exception; ViewModel chỉ phụ thuộc vào contract của repository, nên có thể thay implementation local (dữ liệu đi kèm app) bằng remote (gọi API) mà không sửa ViewModel; dữ liệu bên trong là model immutable, mỗi lần tải tạo <code>Result</code> mới. Code dưới là Dart thuần và đồng bộ; trong sample, repository trả <code>Future&lt;Result&lt;T&gt;&gt;</code> (1.3.1 Futures and Async/Await) và ViewModel <code>extends ChangeNotifier</code>, gọi <code>notifyListeners()</code> ở chỗ bản này gọi <code>onChanged()</code> (<a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>).</p>
 
 <p><strong>Luồng chạy:</strong></p>
 
@@ -7426,7 +7426,7 @@ print(tags.contains(tag)); // false</code></pre>
 <ul>
   <li><strong>Tiên quyết</strong>: <a href="variables_and_types.md" target="_blank" rel="noopener">1.2.1 Variables and Types</a> (<code>final</code>, <code>late</code>, null safety, generics, records) và <a href="functions_operators.md" target="_blank" rel="noopener">1.2.2 Functions and Operators</a> (named parameter, tear-off, operator overloading như <code>operator ==</code>).</li>
   <li><strong>Liên quan</strong>: <a href="control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Patterns</a> giải thích cơ chế exhaustiveness và object pattern dùng với sealed; <a href="collections_functional.md" target="_blank" rel="noopener">1.2.4 Collections and Functional APIs</a> về equality và mutability của <code>List</code>/<code>Map</code> bên trong model; <a href="dart_for_kotlin_devs.md" target="_blank" rel="noopener">1.1.1 Dart for Kotlin Developers</a> có bảng ánh xạ Kotlin → Dart.</li>
-  <li><strong>Học tiếp</strong>: <a href="../async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a> mở đầu phần Asynchronous Dart. Ở các Session sau, kiến thức bài này được dùng trực tiếp trong <a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>, 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài), 4.2.3 BLoC and Cubit (chưa có bài), 5.1.2 JSON Serialization and Codegen (chưa có bài) và 11.1.1 Unit Testing and Mocking (chưa có bài).</li>
+  <li><strong>Học tiếp</strong>: <a href="../async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a> mở đầu phần Asynchronous Dart. Ở các Session sau, kiến thức bài này được dùng trực tiếp trong <a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>, <a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>, <a href="../../session_04/state/bloc_cubit.md" target="_blank" rel="noopener">4.2.3 BLoC and Cubit</a>, 5.1.2 JSON Serialization and Codegen (chưa có bài) và 11.1.1 Unit Testing and Mocking (chưa có bài).</li>
 </ul>
 
 <h2>Developer Curiosity Checklist</h2>
@@ -8884,7 +8884,7 @@ Future&lt;void&gt; _onRefresh() async {
       'Xử lý được lỗi trong Stream và nhận diện được subscription bị leak khi listen mà không cancel.'
     ],
     knowledgeGap: 'Không hiểu Stream khiến lập trình viên listen một stream hai lần và gặp StateError, quên cancel subscription làm màn hình đã đóng vẫn nhận sự kiện và rò rỉ bộ nhớ, quên close StreamController làm await for treo mãi, và tưởng một lỗi trong stream luôn làm hỏng cả luồng dữ liệu (hoặc ngược lại, tưởng nó không bao giờ dừng await for).',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-11-28',
     readTime: '23 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -9151,7 +9151,7 @@ Upload: 50%
 Header: AuthState.signedOut
 Settings: AuthState.signedOut</code></pre>
 
-<p><code>AuthState.signedIn</code> không ai nhận được: broadcast stream <strong>không nhớ giá trị hiện tại</strong>, màn hình mở sau khi đăng nhập không biết trạng thái cho tới lần thay đổi kế tiếp. Dart core không có tương đương Kotlin <code>StateFlow</code>; trong Flutter, giá trị hiện tại thường do <code>ValueNotifier</code> (4.1.1 ChangeNotifier and ValueNotifier (chưa có bài)) hoặc <code>BehaviorSubject</code> của rxdart (4.2.4 RxDart and Reactive Streams (chưa có bài)) giữ.</p>
+<p><code>AuthState.signedIn</code> không ai nhận được: broadcast stream <strong>không nhớ giá trị hiện tại</strong>, màn hình mở sau khi đăng nhập không biết trạng thái cho tới lần thay đổi kế tiếp. Dart core không có tương đương Kotlin <code>StateFlow</code>; trong Flutter, giá trị hiện tại thường do <code>ValueNotifier</code> (<a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>) hoặc <code>BehaviorSubject</code> của rxdart (<a href="../../session_04/state/rxdart_reactive_streams.md" target="_blank" rel="noopener">4.2.4 RxDart and Reactive Streams</a>) giữ.</p>
 
 <h3>4. StreamController: đưa nguồn bên ngoài vào Stream</h3>
 
@@ -9785,7 +9785,7 @@ failing: done</code></pre>
 <ol>
   <li><strong>Ô tìm ảnh có debounce</strong>: chỉ gọi API khi người dùng ngừng gõ, phát trạng thái loading/kết quả/lỗi cho UI (bài toán chính dưới đây).</li>
   <li><strong>Dữ liệu realtime</strong> (WebSocket, Firestore snapshot, GPS): nguồn đã là Stream; việc của bạn là biến đổi và quản lý subscription theo vòng đời màn hình (WebSocket ở 5.1.4 WebSockets and GraphQL (chưa có bài)).</li>
-  <li><strong>Hiện Stream lên UI</strong>: widget <code>StreamBuilder</code> tự listen và cancel theo vòng đời widget (<a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>); tạo Stream một lần, không tạo trong <code>build</code>. Kiến trúc BLoC ở 4.2.3 BLoC and Cubit (chưa có bài).</li>
+  <li><strong>Hiện Stream lên UI</strong>: widget <code>StreamBuilder</code> tự listen và cancel theo vòng đời widget (<a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>); tạo Stream một lần, không tạo trong <code>build</code>. Kiến trúc BLoC ở <a href="../../session_04/state/bloc_cubit.md" target="_blank" rel="noopener">4.2.3 BLoC and Cubit</a>.</li>
 </ol>
 
 <h3>Ví dụ: ô tìm ảnh có debounce</h3>
@@ -9953,7 +9953,7 @@ UI: stream đã đóng</code></pre>
 
 <p>Bốn lần gõ nhanh chỉ tạo một request. Chuyển thể từ <code>desktop_photo_search</code>: sample tìm khi người dùng bấm Search trong hộp thoại (<code>PhotoSearchModel.addSearch</code> trong <code>desktop_photo_search/material/lib/src/model/photo_search_model.dart</code>), không có debounce; <code>UnsplashException</code> và thông điệp <code>Invalid JSON received</code> lấy từ <code>unsplash.dart</code>. Ví dụ thêm debounce để tìm ngay trong lúc gõ. <code>sealed class</code> và <code>switch</code> với object pattern dùng để UI xử lý đủ mọi trạng thái; chúng thuộc <a href="../dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a> và <a href="../dart/control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Patterns</a>.</p>
 
-<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body"><code>asyncExpand</code> xử lý từng từ khoá <strong>tuần tự</strong>: từ khoá mới đến khi request cũ chưa xong thì phải chờ, và kết quả cũ vẫn được hiển thị. Muốn huỷ request cũ khi có từ khoá mới (Kotlin <code>flatMapLatest</code>), rxdart có <code>switchMap</code>, cùng <code>debounceTime</code> dựng sẵn thay cho transformer tự viết; xem 4.2.4 RxDart and Reactive Streams (chưa có bài).</div></div>
+<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body"><code>asyncExpand</code> xử lý từng từ khoá <strong>tuần tự</strong>: từ khoá mới đến khi request cũ chưa xong thì phải chờ, và kết quả cũ vẫn được hiển thị. Muốn huỷ request cũ khi có từ khoá mới (Kotlin <code>flatMapLatest</code>), rxdart có <code>switchMap</code>, cùng <code>debounceTime</code> dựng sẵn thay cho transformer tự viết; xem <a href="../../session_04/state/rxdart_reactive_streams.md" target="_blank" rel="noopener">4.2.4 RxDart and Reactive Streams</a>.</div></div>
 
 <h2>So sánh với các cách tiếp cận khác</h2>
 
@@ -10017,7 +10017,7 @@ UI: stream đã đóng</code></pre>
 
 <ul>
   <li><strong>Future</strong>: đủ khi chỉ có một kết quả.</li>
-  <li><strong><code>ValueNotifier</code>/<code>ChangeNotifier</code></strong>: giữ <strong>giá trị hiện tại</strong>, báo đồng bộ khi đổi, không có error hay done; hợp với state UI hơn broadcast stream (4.1.1 ChangeNotifier and ValueNotifier (chưa có bài)).</li>
+  <li><strong><code>ValueNotifier</code>/<code>ChangeNotifier</code></strong>: giữ <strong>giá trị hiện tại</strong>, báo đồng bộ khi đổi, không có error hay done; hợp với state UI hơn broadcast stream (<a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>).</li>
   <li><strong>Callback thuần</strong>: đơn giản nhất cho một listener cố định, nhưng tự lo đăng ký, huỷ, lỗi, kết thúc.</li>
 </ul>
 
@@ -10118,9 +10118,9 @@ queries.asyncMap(searchPhotos);</code></pre>
 
 <ul>
   <li><a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>: <code>StreamBuilder</code>, <code>dispose</code>.</li>
-  <li>4.1.1 ChangeNotifier and ValueNotifier (chưa có bài): giữ giá trị hiện tại cho UI.</li>
-  <li>4.2.3 BLoC and Cubit (chưa có bài): kiến trúc state dựa trên Stream.</li>
-  <li>4.2.4 RxDart and Reactive Streams (chưa có bài): <code>BehaviorSubject</code>, <code>switchMap</code>, <code>debounceTime</code>.</li>
+  <li><a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>: giữ giá trị hiện tại cho UI.</li>
+  <li><a href="../../session_04/state/bloc_cubit.md" target="_blank" rel="noopener">4.2.3 BLoC and Cubit</a>: kiến trúc state dựa trên Stream.</li>
+  <li><a href="../../session_04/state/rxdart_reactive_streams.md" target="_blank" rel="noopener">4.2.4 RxDart and Reactive Streams</a>: <code>BehaviorSubject</code>, <code>switchMap</code>, <code>debounceTime</code>.</li>
   <li>5.1.4 WebSockets and GraphQL (chưa có bài): Stream từ kết nối realtime.</li>
 </ul>
 
@@ -11529,7 +11529,7 @@ Future&lt;void&gt; main() async {
       'Áp dụng được tiêu chí hoàn thành để tự đánh giá mức sẵn sàng sang Session 04 State Management.'
     ],
     knowledgeGap: 'Học Flutter bằng cách chép widget từ ví dụ mà không nắm nền tảng thì gặp đủ loại lỗi khó hiểu: checkbox lệch dòng khi xoá item trong list, "RenderFlex overflowed" khi bàn phím hiện lên, Theme.of trả về theme sai, ảnh nặng làm app hết bộ nhớ, chuỗi tiếng Việt bị cắt hoặc ngày giờ, số hiển thị sai định dạng. Sang Session 04 mà chưa hiểu setState và InheritedWidget thì Provider, Riverpod hay BLoC chỉ là cú pháp học thuộc.',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-11-28',
     readTime: '5 phút',
     content: `
 <h2>Giới thiệu</h2>
@@ -11685,7 +11685,7 @@ flowchart LR
 
 <h2>Học tiếp</h2>
 
-<p>Session 04 bắt đầu với 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài), rồi tới các giải pháp như 4.2.1 Provider (chưa có bài) và 4.2.2 Riverpod (chưa có bài). Chúng giải quyết bài toán state dùng chung trên nền <code>setState</code> (3.1.1) và <code>InheritedWidget</code> (3.1.2): Provider xây trực tiếp trên <code>InheritedWidget</code>, còn Riverpod chỉ dùng nó để đưa container xuống cây và tự lo việc báo thay đổi. Cơ chế bên trong của ba cây Widget, Element, RenderObject được học sâu ở 10.1.1 Three Trees (chưa có bài).</p>
+<p>Session 04 bắt đầu với <a href="../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>, rồi tới các giải pháp như <a href="../session_04/state/provider.md" target="_blank" rel="noopener">4.2.1 Provider</a> và <a href="../session_04/state/riverpod.md" target="_blank" rel="noopener">4.2.2 Riverpod</a>. Chúng giải quyết bài toán state dùng chung trên nền <code>setState</code> (3.1.1) và <code>InheritedWidget</code> (3.1.2): Provider xây trực tiếp trên <code>InheritedWidget</code>, còn Riverpod chỉ dùng nó để đưa container xuống cây và tự lo việc báo thay đổi. Cơ chế bên trong của ba cây Widget, Element, RenderObject được học sâu ở 10.1.1 Three Trees (chưa có bài).</p>
     `
   },
   'flutter-widgets-stateless-stateful': {
@@ -11708,7 +11708,7 @@ flowchart LR
       'Thiết kế được cây widget, gồm chọn Stateless hay Stateful, đặt state ở widget cha chung thấp nhất (lifting state up) và dùng const để cắt phạm vi rebuild.'
     ],
     knowledgeGap: 'Không hiểu widget chỉ là cấu hình còn state sống ở Element theo vị trí khiến developer lưu dữ liệu trong field của StatelessWidget rồi thấy UI không đổi, copy widget.x vào State trong initState rồi màn hình hiển thị dữ liệu cũ khi cha truyền giá trị mới, gọi setState sau await khi màn hình đã đóng, quên huỷ Timer hay StreamSubscription trong dispose gây rò rỉ bộ nhớ, và xoá một dòng trong danh sách thì checkbox hay text đang gõ "nhảy" sang dòng khác vì thiếu Key.',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-11-28',
     readTime: '30 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -12539,7 +12539,7 @@ class VerificationHelp extends StatelessWidget {
 
 <p>Câu hỏi thiết kế quan trọng nhất là <strong>state nên nằm ở đâu</strong>. Quy tắc (chung với Compose): đặt state ở <strong>widget cha chung thấp nhất</strong> của mọi widget cần đọc hoặc ghi nó. Chuyển state từ con lên cha gọi là <strong>lifting state up (nâng state lên)</strong>: cha giữ state; con thành <code>StatelessWidget</code> nhận <strong>giá trị</strong> và <strong>callback</strong> (<code>ValueChanged&lt;T&gt;</code>, <code>VoidCallback</code>); con gọi callback, cha <code>setState</code> và truyền giá trị mới xuống.</p>
 
-<p>Tài liệu Flutter phân biệt <strong>ephemeral state</strong> (của một widget: tab đang chọn, text đang gõ), hợp với <code>setState</code>, với <strong>app state</strong> (nhiều màn hình cần: danh sách yêu thích, phiên đăng nhập), thường cần công cụ khác (<code>testing_app</code> giữ <code>Favorites</code> trong một <code>ChangeNotifier</code> vì cả <code>HomePage</code> lẫn <code>FavoritesPage</code> đều đọc nó): <a href="inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>, rồi 4.1.1 ChangeNotifier and ValueNotifier, 4.2.1 Provider (chưa có bài).</p>
+<p>Tài liệu Flutter phân biệt <strong>ephemeral state</strong> (của một widget: tab đang chọn, text đang gõ), hợp với <code>setState</code>, với <strong>app state</strong> (nhiều màn hình cần: danh sách yêu thích, phiên đăng nhập), thường cần công cụ khác (<code>testing_app</code> giữ <code>Favorites</code> trong một <code>ChangeNotifier</code> vì cả <code>HomePage</code> lẫn <code>FavoritesPage</code> đều đọc nó): <a href="inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>, rồi 4.1.1 ChangeNotifier and ValueNotifier, <a href="../../session_04/state/provider.md" target="_blank" rel="noopener">4.2.1 Provider</a>.</p>
 
 <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
   <thead>
@@ -13040,7 +13040,7 @@ setState(() =&gt; _books = books);</code></pre>
 <ul>
   <li><a href="inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>: <code>context</code> tra cứu dữ liệu từ tổ tiên, <code>didChangeDependencies</code>, <code>Builder</code>.</li>
   <li><a href="responsive_adaptive_layout.md" target="_blank" rel="noopener">3.1.3 Responsive and Adaptive Layout</a>: RenderObject đo và đặt widget ra sao.</li>
-  <li>4.1.1 ChangeNotifier and ValueNotifier (chưa có bài): khi <code>setState</code> không còn đủ để chia sẻ state.</li>
+  <li><a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>: khi <code>setState</code> không còn đủ để chia sẻ state.</li>
   <li>9.1.1 Animation Controller, Curves and Ticker (chưa có bài): <code>AnimationController</code> trong <code>State</code>.</li>
   <li>10.1.1 Three Trees: Widget, Element, RenderObject và 10.1.2 Build, Layout and Paint Pipeline (chưa có bài).</li>
   <li>10.2.2 Build Cost Optimization and Const (chưa có bài): đo và giảm chi phí build.</li>
@@ -13080,7 +13080,7 @@ setState(() =&gt; _books = books);</code></pre>
       'Debug được các lỗi context hay gặp: gọi of() trong initState, context nằm phía trên scope, scope không nhìn thấy được từ route khác.'
     ],
     knowledgeGap: 'Không hiểu InheritedWidget thì không giải thích được vì sao Theme.of(context) "tự cập nhật", vì sao gọi of() trong initState báo lỗi, vì sao một màn hình form rebuild liên tục khi bàn phím trượt lên chỉ vì đọc MediaQuery.of(context).size, hay vì sao dữ liệu đặt trong một màn hình lại "biến mất" ở màn hình được push sau đó. Khi lên Provider hoặc Riverpod, lập trình viên chỉ học thuộc watch/read mà không biết hai lệnh đó khác nhau ở việc có đăng ký phụ thuộc hay không.',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-11-28',
     readTime: '29 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -13979,7 +13979,7 @@ class SettingsContent extends StatelessWidget {
 
 <div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">Hai chỗ bản chuyển thể khác sample, đều để khớp kiến thức của bài. Thứ nhất, sample gọi <code>BookstoreAuth.of</code> (có đăng ký phụ thuộc) ngay trong <code>onPressed</code> của nút "Sign out" và trong <code>onSignIn</code>; code vẫn chạy, nhưng theo phần 2, từ lần bấm đầu widget đó bị ghi vào sổ dependent và build lại theo mọi lần đổi trạng thái đăng nhập. Thứ hai, sample override <code>==</code>/<code>hashCode</code> của <code>BookstoreAuth</code> theo <code>_signedIn</code>; bản rút gọn bỏ đi vì <code>InheritedNotifier</code> dùng <code>!=</code> giữa notifier cũ và mới để quyết định cả việc chuyển listener lẫn <code>updateShouldNotify</code>, nên <code>==</code> theo giá trị trên một object mutable có thể khiến hai instance khác nhau bị coi là một. Sample không vướng vì chỉ tạo đúng một instance.</div></div>
 
-<p>Cặp <code>of</code>/<code>read</code> chính là ý tưởng của <code>context.watch&lt;T&gt;()</code>/<code>context.read&lt;T&gt;()</code> trong Provider: <code>watch</code> đăng ký phụ thuộc, <code>read</code> thì không. Hiểu điểm này thì Provider ở 4.2.1 Provider (chưa có bài) chỉ còn là cú pháp gọn hơn.</p>
+<p>Cặp <code>of</code>/<code>read</code> chính là ý tưởng của <code>context.watch&lt;T&gt;()</code>/<code>context.read&lt;T&gt;()</code> trong Provider: <code>watch</code> đăng ký phụ thuộc, <code>read</code> thì không. Hiểu điểm này thì Provider ở <a href="../../session_04/state/provider.md" target="_blank" rel="noopener">4.2.1 Provider</a> chỉ còn là cú pháp gọn hơn.</p>
 
 <h3>Ví dụ: inject repository không bao giờ đổi</h3>
 
@@ -14130,8 +14130,8 @@ setState(() =&gt; _event.tasks.add(EventTask(text: 'Mang theo áo mưa')));
 <p><strong>Học tiếp:</strong></p>
 
 <ul>
-  <li>4.1.1 ChangeNotifier and ValueNotifier (chưa có bài): <code>Listenable</code> dùng với <code>InheritedNotifier</code>.</li>
-  <li>4.2.1 Provider (chưa có bài) và 4.2.2 Riverpod (chưa có bài): giải pháp state management xây trên (hoặc đi qua) cơ chế này.</li>
+  <li><a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>: <code>Listenable</code> dùng với <code>InheritedNotifier</code>.</li>
+  <li><a href="../../session_04/state/provider.md" target="_blank" rel="noopener">4.2.1 Provider</a> và <a href="../../session_04/state/riverpod.md" target="_blank" rel="noopener">4.2.2 Riverpod</a>: giải pháp state management xây trên (hoặc đi qua) cơ chế này.</li>
   <li>10.1.1 Three Trees (chưa có bài): cây Element, <code>mount</code>/<code>activate</code>/<code>deactivate</code>, nơi <code>_inheritedElements</code> được dựng.</li>
   <li>10.2.2 Build Cost Optimization and Const (chưa có bài): đo và giảm rebuild.</li>
 </ul>
@@ -15384,7 +15384,7 @@ SizedBox(height: 48, child: Text(book.title));</code></pre>
       'Xử lý được việc chuyển app từ package:flutter/material.dart và cupertino.dart sang package material_ui và cupertino_ui sau khi Material và Cupertino tách khỏi framework.'
     ],
     knowledgeGap: 'Không hiểu theme, developer viết Color(0xFF...) và fontSize thẳng vào từng widget nên bật dark mode thì chữ tối nằm trên nền tối, đổi màu thương hiệu phải sửa hàng trăm chỗ, nút Material vẫn mang màu tím mặc định vì ColorScheme chưa bao giờ được truyền vào MaterialApp, còn màu riêng của thiết kế (nền chip nhãn trên ảnh, màu biểu đồ) bị nhét vào một vai trò Material không liên quan nên sai khi chuyển sáng tối. Không theo dõi việc tách Material khỏi framework thì nâng Flutter lên 3.50 sẽ gặp hàng loạt cảnh báo deprecated, và trộn hai import cũ mới làm lỗi kiểu khó hiểu như ColorScheme không gán được cho ColorScheme.',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-11-28',
     readTime: '29 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -16202,7 +16202,7 @@ class AppearanceSettings extends StatelessWidget {
 
 <p>Chuyển thể từ <code>material_3_demo/lib/main.dart</code> và <code>material_3_demo/lib/src/constants.dart</code>. Sample gốc đảo sáng tối bằng một nút hai trạng thái (<code>_handleBrightnessChange(bool useLightMode)</code>), chọn seed qua menu trên thanh tiêu đề bằng chỉ số (<code>_handleColorSelect(int value)</code>), và có thêm lựa chọn màu từ ảnh (<code>ColorScheme.fromImageProvider</code>).</p>
 
-<p><strong>Kết quả:</strong> chọn "Tối" thì cả màn chuyển tối trong khoảng 200 ms; chọn "Theo hệ thống" thì app theo cài đặt máy, kể cả khi đổi lúc app đang mở; chọn Teal thì <code>primary</code>, các container và nền ngả xanh ngọc ở cả hai chế độ. <code>ThemeData</code> được tạo lại mỗi lần <code>App</code> build, chấp nhận được vì widget gốc chỉ build lại khi người dùng đổi lựa chọn. Sample <code>dynamic_theme</code> làm cùng việc bằng <code>ValueNotifier</code> và <code>AnimatedBuilder</code> thay cho <code>setState</code>. Lựa chọn mất khi tắt app: lưu xuống máy là việc của 6.1.1 SharedPreferences and Secure Storage (chưa có bài), đưa <code>ThemeMode</code> vào lớp state riêng là của 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài).</p>
+<p><strong>Kết quả:</strong> chọn "Tối" thì cả màn chuyển tối trong khoảng 200 ms; chọn "Theo hệ thống" thì app theo cài đặt máy, kể cả khi đổi lúc app đang mở; chọn Teal thì <code>primary</code>, các container và nền ngả xanh ngọc ở cả hai chế độ. <code>ThemeData</code> được tạo lại mỗi lần <code>App</code> build, chấp nhận được vì widget gốc chỉ build lại khi người dùng đổi lựa chọn. Sample <code>dynamic_theme</code> làm cùng việc bằng <code>ValueNotifier</code> và <code>AnimatedBuilder</code> thay cho <code>setState</code>. Lựa chọn mất khi tắt app: lưu xuống máy là việc của 6.1.1 SharedPreferences and Secure Storage (chưa có bài), đưa <code>ThemeMode</code> vào lớp state riêng là của <a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>.</p>
 
 <h3>8. Override cục bộ: Theme với copyWith</h3>
 
@@ -16791,7 +16791,7 @@ can't be assigned to the parameter type 'ColorScheme (where ColorScheme is defin
 
 <ul>
   <li>2.2.1 pub.dev and Package Management (chưa có bài): thêm <code>material_ui</code>, <code>dynamic_color</code> và quản lý version.</li>
-  <li>4.1.1 ChangeNotifier and ValueNotifier (chưa có bài): đưa <code>ThemeMode</code> ra khỏi widget gốc.</li>
+  <li><a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>: đưa <code>ThemeMode</code> ra khỏi widget gốc.</li>
   <li>6.1.1 SharedPreferences and Secure Storage (chưa có bài): lưu lựa chọn giao diện.</li>
   <li>9.1.2 Implicit and Explicit Animated Widgets (chưa có bài): <code>AnimatedTheme</code> là một implicit animated widget.</li>
   <li>11.1.2 Widget Testing and Golden Tests (chưa có bài): golden test cho cả sáng và tối.</li>
@@ -18007,7 +18007,7 @@ Image.memory(_avatarBytes, cacheWidth: avatarPx)</code></pre>
       'Nhận diện được các lỗi localization hay gặp ở production (ghép chuỗi, suy tiền tệ từ locale, thiếu key, quên cấu hình iOS, layout không theo hướng chữ) và kiểm tra chúng trong quy trình làm việc với translator.'
     ],
     knowledgeGap: 'Không hiểu cơ chế localization khiến app ghép chuỗi bằng tay và sai số nhiều ở ngôn ngữ thứ ba, hiển thị số tiền VND kèm hai chữ số thập phân hoặc đổi ký hiệu tiền theo ngôn ngữ giao diện, để lọt key chưa dịch ra production mà không ai biết, date picker vẫn hiện tiếng Anh dù app đã dịch, và kẹt ở import package:flutter_gen không còn tồn tại khi nâng Flutter.',
-    updatedAt: '2026-11-21',
+    updatedAt: '2026-11-28',
     readTime: '28 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -18560,7 +18560,7 @@ Text(l10n.activityCost(formatMoney(const Money(49.99, 'USD'), l10n.localeName)))
 
 <h3>9. Đổi ngôn ngữ trong app lúc đang chạy</h3>
 
-<p>Mặc định app theo ngôn ngữ thiết bị. Cho người dùng chọn ngôn ngữ riêng: giữ lựa chọn ở <strong>state phía trên <code>MaterialApp</code></strong> và truyền vào <code>MaterialApp.locale</code> (<code>null</code> là theo thiết bị). Ví dụ dùng <code>ValueNotifier</code> (object giữ một giá trị và báo listener khi giá trị đổi, học ở 4.1.1 ChangeNotifier and ValueNotifier (chưa có bài)); app thật đặt state này trong giải pháp state management của Session 04 và lưu bằng 6.1.1 SharedPreferences and Secure Storage (chưa có bài).</p>
+<p>Mặc định app theo ngôn ngữ thiết bị. Cho người dùng chọn ngôn ngữ riêng: giữ lựa chọn ở <strong>state phía trên <code>MaterialApp</code></strong> và truyền vào <code>MaterialApp.locale</code> (<code>null</code> là theo thiết bị). Ví dụ dùng <code>ValueNotifier</code> (object giữ một giá trị và báo listener khi giá trị đổi, học ở <a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>); app thật đặt state này trong giải pháp state management của Session 04 và lưu bằng 6.1.1 SharedPreferences and Secure Storage (chưa có bài).</p>
 
 <ol>
   <li>Người dùng chọn "English" trong sheet; <code>onChanged</code> gọi <code>controller.select(Locale('en'))</code>.</li>
@@ -19338,8 +19338,8 @@ String buildBookingShareText({
 <p><strong>Học tiếp:</strong></p>
 
 <ul>
-  <li>4.1.1 ChangeNotifier and ValueNotifier (chưa có bài): cơ chế của <code>LocaleController</code>.</li>
-  <li>4.2.1 Provider (chưa có bài), 4.2.2 Riverpod (chưa có bài): đặt state ngôn ngữ trong giải pháp state management.</li>
+  <li><a href="../../session_04/state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>: cơ chế của <code>LocaleController</code>.</li>
+  <li><a href="../../session_04/state/provider.md" target="_blank" rel="noopener">4.2.1 Provider</a>, <a href="../../session_04/state/riverpod.md" target="_blank" rel="noopener">4.2.2 Riverpod</a>: đặt state ngôn ngữ trong giải pháp state management.</li>
   <li>6.1.1 SharedPreferences and Secure Storage (chưa có bài): lưu lựa chọn ngôn ngữ giữa các lần mở app.</li>
   <li>11.1.2 Widget Testing (chưa có bài): test màn hình với nhiều locale, giả lập <code>PlatformDispatcher.locales</code>.</li>
 </ul>
@@ -19359,6 +19359,7217 @@ String buildBookingShareText({
   <li><a href="https://developer.apple.com/documentation/bundleresources/information-property-list/cfbundlelocalizations" target="_blank" rel="noopener">CFBundleLocalizations</a> (Apple).</li>
   <li><a href="https://developer.android.com/guide/topics/resources/app-languages" target="_blank" rel="noopener">Per-app language preferences</a> (Android): <code>android:localeConfig</code>, <code>AppCompatDelegate.setApplicationLocales</code>.</li>
   <li><a href="https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html" target="_blank" rel="noopener">Unicode CLDR Language Plural Rules</a>: tập category số nhiều của từng ngôn ngữ.</li>
+</ul>
+    `
+  },
+  'flutter-session-04-overview': {
+    title: 'Session 04 Overview: State Management and Reactive Programming',
+    summary: 'Tổng quan Session 04 — cách một app Flutter giữ, thay đổi và báo thay đổi của state ra UI, đi từ nền tảng có sẵn trong framework (Listenable, ChangeNotifier, ValueNotifier) tới các giải pháp phổ biến (provider, Riverpod, BLoC, RxDart) và các thư viện còn gặp trong code cũ (GetX, Redux, MobX), kèm phân biệt ephemeral state với app state, bảng so sánh và hướng dẫn chọn giải pháp.',
+    status: 'published',
+    difficulty: 'intermediate',
+    estimatedReadingTime: '8 phút',
+    depth: 'overview',
+    tags: ['flutter', 'overview', 'session-04', 'state-management', 'reactive-programming', 'architecture'],
+    domain: 'Flutter Development',
+    module: 'Session 04: State Management & Reactive Programming',
+    prerequisites: ['flutter.session03.overview', 'flutter.widgets.stateless_stateful', 'flutter.widgets.inherited_widget'],
+    related: ['flutter.state.changenotifier_valuenotifier', 'flutter.state.provider', 'flutter.state.riverpod', 'flutter.state.bloc_cubit', 'flutter.state.rxdart_reactive_streams', 'flutter.state.alternatives', 'flutter.async.streams'],
+    learningOutcomes: [
+      'Phân biệt được ephemeral state với app state theo định nghĩa của docs.flutter.dev, và biết khi nào setState là đủ.',
+      'Nhận diện được Topic nào trong Session 04 sở hữu từng kiến thức (Listenable, ViewModel, provider, Riverpod, BLoC, RxDart, GetX, Redux, MobX).',
+      'Phân biệt được các giải pháp state management theo cùng một bộ tiêu chí: mô hình, boilerplate, testability, DI, phạm vi team, mức phổ biến và bảo trì.',
+      'Biết khi nào chọn ChangeNotifier kèm provider, Riverpod hay BLoC cho dự án mới, và nên làm gì khi nhận một dự án đang dùng GetX, Redux hoặc MobX.'
+    ],
+    knowledgeGap: 'Không có bản đồ chung thì người mới hay chọn thư viện theo độ "hot" trên mạng thay vì theo bài toán: kéo cả BLoC vào để giữ trạng thái một tab, hoặc ngược lại dồn mọi state dùng chung vào setState ở widget gốc khiến cả cây rebuild. Khi nhận dự án cũ dùng GetX hay Redux, họ không đọc được luồng dữ liệu và không biết nên giữ nguyên hay migrate, migrate sang đâu.',
+    updatedAt: '2026-11-28',
+    readTime: '8 phút',
+    content: `
+<h2>Giới thiệu</h2>
+
+<p>Session 04 trả lời câu hỏi: <strong>dữ liệu mà UI cần được giữ ở đâu, ai được sửa nó, và UI biết nó đổi bằng cách nào</strong>. Đó là toàn bộ nội dung của state management (quản lý trạng thái). Session 03 đã cho bạn hai công cụ cấp thấp: <code>setState</code> để một widget tự build lại (<a href="../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>) và <code>InheritedWidget</code> để đưa dữ liệu xuống cây (<a href="../session_03/widgets/inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>). Mọi thư viện trong Session này đều xây trên hai thứ đó, hoặc trên <code>Stream</code> của Dart (<a href="../session_01/async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>).</p>
+
+<p>Ví dụ trong Session chuyển thể từ nguồn chính chủ: <a href="https://github.com/flutter/samples" target="_blank" rel="noopener">flutter/samples</a> (đặc biệt là <code>compass_app</code>, app mẫu của hướng dẫn kiến trúc chính thức), <code>examples/api</code> trong repo Flutter, và thư mục example của từng thư viện. Mỗi ví dụ ghi nguồn ngay bên dưới.</p>
+
+<p>Session chia hai phần: nền tảng có sẵn trong framework, rồi các giải pháp xây trên nền đó.</p>
+
+<div class="mermaid">
+flowchart LR
+    subgraph F["4.1 Foundations"]
+        A["4.1.1 ChangeNotifier and ValueNotifier&lt;br/&gt;Listenable, ViewModel kiểu MVVM"]
+    end
+    subgraph S["4.2 Solutions"]
+        B["4.2.1 Provider&lt;br/&gt;InheritedWidget + DI"]
+        C["4.2.2 Riverpod&lt;br/&gt;provider graph, không cần BuildContext"]
+        D["4.2.3 BLoC and Cubit&lt;br/&gt;event → state trên Stream"]
+        E["4.2.4 RxDart&lt;br/&gt;operator, Subject"]
+        G["4.2.5 Alternatives&lt;br/&gt;GetX, Redux, MobX"]
+    end
+    P["3.1.1 setState&lt;br/&gt;3.1.2 InheritedWidget"] --&gt; A
+    Q["1.3.2 Streams"] --&gt; D
+    Q --&gt; E
+    A --&gt; B
+    B --&gt; C
+    B --&gt; D
+    E --&gt; D
+    B --&gt; G
+</div>
+
+<h2>Nội dung Session</h2>
+
+<ul>
+  <li><strong>4.1 Foundations</strong>:
+<ul>
+  <li><a href="state/changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>: <code>Listenable</code>, cơ chế listener và <code>notifyListeners</code>, <code>dispose</code>, <code>ValueNotifier</code> và bẫy so sánh <code>==</code>, <code>ListenableBuilder</code>/<code>ValueListenableBuilder</code>, ViewModel kiểu MVVM với <code>Command</code> theo hướng dẫn kiến trúc chính thức.</li>
+</ul></li>
+  <li><strong>4.2 Solutions</strong>:
+<ul>
+  <li><a href="state/provider.md" target="_blank" rel="noopener">4.2.1 Provider</a>: <code>ChangeNotifierProvider</code> (<code>create</code> và <code>.value</code>), <code>MultiProvider</code>, <code>ProxyProvider</code>, <code>context.watch</code>/<code>read</code>/<code>select</code>, cơ chế dựa trên <code>InheritedWidget</code>, dùng provider làm DI.</li>
+  <li><a href="state/riverpod.md" target="_blank" rel="noopener">4.2.2 Riverpod</a>: Riverpod 3 với codegen <code>@riverpod</code>, <code>Notifier</code>/<code>AsyncNotifier</code>, <code>AsyncValue</code>, đồ thị phụ thuộc và invalidation, autoDispose, override cho test.</li>
+  <li><a href="state/bloc_cubit.md" target="_blank" rel="noopener">4.2.3 BLoC and Cubit</a>: <code>Cubit</code> và <code>Bloc</code>, state bất biến bằng sealed class, <code>EventTransformer</code> và bloc_concurrency, <code>BlocBuilder</code>/<code>BlocListener</code>, test bằng bloc_test.</li>
+  <li><a href="state/rxdart_reactive_streams.md" target="_blank" rel="noopener">4.2.4 RxDart and Reactive Streams</a>: operator trên <code>Stream</code> (<code>debounceTime</code>, <code>switchMap</code>, <code>combineLatest</code>…), Subjects, mẫu BLoC gốc 2018 và vì sao thư viện bloc hiện tại khác.</li>
+  <li><a href="state/alternatives_getx_redux.md" target="_blank" rel="noopener">4.2.5 Alternatives: GetX, Redux, MobX</a>: đủ để đọc code cũ, đánh giá tình trạng bảo trì và migrate.</li>
+</ul></li>
+</ul>
+
+<h2>Ephemeral state và app state</h2>
+
+<p>Trang <a href="https://docs.flutter.dev/data-and-backend/state-mgmt/ephemeral-vs-app" target="_blank" rel="noopener">Differentiate between ephemeral state and app state</a> định nghĩa state hữu ích cho thiết kế là "dữ liệu cần để build lại UI tại bất kỳ thời điểm nào", rồi chia phần state bạn tự quản lý thành hai loại:</p>
+
+<ul>
+  <li><strong>Ephemeral state</strong> (còn gọi UI state, local state): state gói gọn trong một widget, phần khác của cây hiếm khi cần đọc, không cần lưu lại giữa hai lần mở app. Ví dụ: trang hiện tại của <code>PageView</code>, tiến độ một animation, tab đang chọn của thanh điều hướng dưới. Chỉ cần <code>StatefulWidget</code> và <code>setState</code>.</li>
+  <li><strong>App state</strong> (còn gọi shared state): state nhiều phần của app cùng dùng, hoặc cần giữ giữa các phiên. Ví dụ: thông tin đăng nhập, tuỳ chọn người dùng, thông báo trong mạng xã hội, trạng thái đã đọc/chưa đọc của bài báo. Đây là chỗ cần một giải pháp ở 4.1–4.2.</li>
+</ul>
+
+<p>Ranh giới không cố định. Tab đang chọn là ephemeral cho tới khi bạn cần đổi tab từ một thông báo đẩy, hoặc cần mở lại đúng tab sau khi khởi động lại app; lúc đó nó thành app state và phải chuyển ra khỏi widget. Tài liệu trích lời Dan Abramov (tác giả Redux) làm quy tắc ngón tay cái: chọn cách "ít gượng ép hơn". Đội Flutter cũng dùng <code>setState</code> cho toàn bộ state của nhiều sample đơn giản, kể cả app mà <code>flutter create</code> sinh ra.</p>
+
+<div class="callout callout-tip"><span class="callout-icon">💡</span><div class="callout-body">Câu hỏi thực dụng để phân loại: "Nếu widget này bị huỷ và tạo lại, mất giá trị này có sao không? Có widget ở nhánh khác hoặc màn hình khác cần đọc hay sửa nó không?" Hai câu đều "không" thì đó là ephemeral state.</div></div>
+
+<h2>So sánh các giải pháp</h2>
+
+<p>Bảng dưới đặt mọi lựa chọn trên cùng một bộ tiêu chí. Số liệu bảo trì lấy từ pub.dev ngày 2026-11-28; mức phổ biến là nhận xét định tính, vì lượt tải còn tính cả dependency gián tiếp (vd <code>flutter_bloc</code> kéo theo <code>provider</code>) nên không so trực tiếp được.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Giải pháp</th>
+      <th style="padding:8px 12px;text-align:left;">Mô hình</th>
+      <th style="padding:8px 12px;text-align:left;">Boilerplate</th>
+      <th style="padding:8px 12px;text-align:left;">Testability</th>
+      <th style="padding:8px 12px;text-align:left;">DI</th>
+      <th style="padding:8px 12px;text-align:left;">Phạm vi team</th>
+      <th style="padding:8px 12px;text-align:left;">Bảo trì (pub.dev)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>setState</code></td>
+      <td style="padding:8px 12px;">State nằm trong <code>State</code> của một widget, gọi <code>setState</code> để build lại</td>
+      <td style="padding:8px 12px;">Thấp nhất</td>
+      <td style="padding:8px 12px;">Chỉ qua widget test, logic dính vào widget</td>
+      <td style="padding:8px 12px;">Không có</td>
+      <td style="padding:8px 12px;">Ephemeral state ở mọi dự án</td>
+      <td style="padding:8px 12px;">Một phần framework</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ChangeNotifier</code> + provider</td>
+      <td style="padding:8px 12px;">Class mutable gọi <code>notifyListeners()</code>; provider đưa object xuống cây bằng <code>InheritedWidget</code></td>
+      <td style="padding:8px 12px;">Thấp</td>
+      <td style="padding:8px 12px;">Tốt: ViewModel là class Dart thuần, test không cần widget</td>
+      <td style="padding:8px 12px;">provider theo cây widget, thay implementation bằng <code>MultiProvider</code> khác nhau</td>
+      <td style="padding:8px 12px;">Mọi cỡ team; là hướng dẫn chính thức</td>
+      <td style="padding:8px 12px;">provider 6.1.5+1 (2025-08), publisher dash-overflow.net, Flutter Favorite</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Riverpod</td>
+      <td style="padding:8px 12px;">Provider khai báo toàn cục, state sống trong <code>ProviderContainer</code>; phụ thuộc giữa provider thành đồ thị, tự tính lại khi nguồn đổi</td>
+      <td style="padding:8px 12px;">Thấp với codegen, nhưng cần build_runner</td>
+      <td style="padding:8px 12px;">Rất tốt: <code>ProviderContainer</code> và override, không cần cây widget</td>
+      <td style="padding:8px 12px;">Có sẵn, override từng provider</td>
+      <td style="padding:8px 12px;">Team chấp nhận học khái niệm riêng (ref, autoDispose, family)</td>
+      <td style="padding:8px 12px;">flutter_riverpod 3.5.0 (2026-11), publisher dash-overflow.net</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">BLoC / Cubit</td>
+      <td style="padding:8px 12px;"><code>Bloc</code>: event vào, state ra trên <code>Stream</code>; <code>Cubit</code>: gọi method rồi <code>emit</code></td>
+      <td style="padding:8px 12px;">Cao nhất với <code>Bloc</code> (event, state, handler), vừa với <code>Cubit</code></td>
+      <td style="padding:8px 12px;">Rất tốt: bloc_test kiểm chuỗi state theo event</td>
+      <td style="padding:8px 12px;"><code>BlocProvider</code>, <code>RepositoryProvider</code> (xây trên provider)</td>
+      <td style="padding:8px 12px;">Team lớn cần quy ước chặt, log mọi chuyển trạng thái</td>
+      <td style="padding:8px 12px;">flutter_bloc 9.1.2 (2026-11), publisher bloclibrary.dev, Flutter Favorite</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">RxDart</td>
+      <td style="padding:8px 12px;">Không phải giải pháp state hoàn chỉnh: operator và Subject trên <code>Stream</code></td>
+      <td style="padding:8px 12px;">Tuỳ cách dùng</td>
+      <td style="padding:8px 12px;">Tốt nếu tách thành class thuần</td>
+      <td style="padding:8px 12px;">Không có</td>
+      <td style="padding:8px 12px;">Bổ sung cho giải pháp khác khi cần ghép, lọc stream</td>
+      <td style="padding:8px 12px;">rxdart 0.28.0 (2024-06), publisher fluttercommunity.dev, Flutter Favorite</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">GetX</td>
+      <td style="padding:8px 12px;"><code>.obs</code> + <code>Obx</code> tự theo dõi, controller lấy qua service locator toàn cục <code>Get.put</code>/<code>Get.find</code>, gộp cả routing, i18n</td>
+      <td style="padding:8px 12px;">Thấp nhất trong các thư viện</td>
+      <td style="padding:8px 12px;">Khó hơn: phụ thuộc toàn cục, vòng đời gắn route của GetX</td>
+      <td style="padding:8px 12px;">Service locator toàn cục</td>
+      <td style="padding:8px 12px;">Code cũ; không khuyến nghị cho dự án mới</td>
+      <td style="padding:8px 12px;">get 4.7.3 (2025-11), publisher getx.site; 5.0 còn pre-release từ 2022 (release candidate từ 2023)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Redux</td>
+      <td style="padding:8px 12px;">Một store, action, reducer thuần, middleware cho side effect</td>
+      <td style="padding:8px 12px;">Cao</td>
+      <td style="padding:8px 12px;">Rất tốt: reducer là hàm thuần</td>
+      <td style="padding:8px 12px;">Không có sẵn</td>
+      <td style="padding:8px 12px;">Code cũ, team từ web/React</td>
+      <td style="padding:8px 12px;">redux 5.0.0 (2021-02), flutter_redux 0.10.0 (2022-05), cả hai Flutter Favorite</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">MobX</td>
+      <td style="padding:8px 12px;"><code>@observable</code>, <code>@action</code>, <code>@computed</code>, <code>Observer</code> tự theo dõi; cần codegen</td>
+      <td style="padding:8px 12px;">Vừa (annotation + file <code>.g.dart</code>)</td>
+      <td style="padding:8px 12px;">Tốt: store là class Dart</td>
+      <td style="padding:8px 12px;">Không có sẵn (example dùng provider)</td>
+      <td style="padding:8px 12px;">Team từ MobX bên JavaScript</td>
+      <td style="padding:8px 12px;">mobx 2.7.0 (2026-09), publisher vyuh.tech, Flutter Favorite</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">"Bảo trì" ở đây là bản phát hành gần nhất, không phải chất lượng. Một thư viện nhỏ, ổn định như redux có thể ít phát hành mà vẫn chạy tốt; điều cần kiểm tra là nó còn tương thích Dart 3 và Flutter hiện tại không (pub.dev gắn tag <code>is:dart3-compatible</code> cho cả tám package trên). Chi tiết từng thư viện cũ ở <a href="state/alternatives_getx_redux.md" target="_blank" rel="noopener">4.2.5</a>.</div></div>
+
+<h2>Chọn giải pháp thế nào</h2>
+
+<p>Sơ đồ dưới là điểm xuất phát cho dự án mới, không phải luật. Đi từ trên xuống, dừng ở câu đầu tiên trả lời "Có".</p>
+
+<div class="mermaid">
+flowchart TD
+    Q1{"State chỉ một widget dùng&lt;br/&gt;và mất khi widget huỷ cũng không sao?"}
+    Q1 --&gt;|Có| R1["setState&lt;br/&gt;hoặc ValueNotifier cục bộ"]
+    Q1 --&gt;|Không| Q2{"Dự án đang dùng&lt;br/&gt;GetX, Redux hoặc MobX?"}
+    Q2 --&gt;|Có| R2["Giữ nguyên cho code đang chạy&lt;br/&gt;migrate dần từng màn hình, xem 4.2.5"]
+    Q2 --&gt;|Không| Q3{"Team cần mọi thay đổi đi qua event&lt;br/&gt;có tên, log và test theo chuỗi state?"}
+    Q3 --&gt;|Có| R3["BLoC / Cubit"]
+    Q3 --&gt;|Không| Q4{"Nhiều nguồn dữ liệu async phụ thuộc nhau,&lt;br/&gt;cần cache và tự tính lại ngoài cây widget?"}
+    Q4 --&gt;|Có| R4["Riverpod"]
+    Q4 --&gt;|Không| R5["ChangeNotifier ViewModel + provider&lt;br/&gt;theo docs.flutter.dev/app-architecture"]
+    R3 -.-&gt; X["Cần debounce, ghép nhiều stream?&lt;br/&gt;thêm operator của RxDart"]
+    R5 -.-&gt; X
+</div>
+
+<p>Vài nguyên tắc đi kèm:</p>
+
+<ul>
+  <li><strong>Không trộn nhiều giải pháp cho cùng một loại state.</strong> Dùng <code>setState</code> cho ephemeral state cạnh BLoC cho app state là bình thường; dùng cả provider lẫn Riverpod cho state dùng chung thì người đọc code phải học hai mô hình mà không được gì thêm.</li>
+  <li><strong>Chọn theo người duy trì, không theo người viết.</strong> Một app ba màn hình do một người viết thì giải pháp nào cũng chạy; câu hỏi thật là team một năm sau có đọc được không.</li>
+  <li><strong>Lõi ổn định hơn thư viện.</strong> Repository, model bất biến, ViewModel là class Dart thuần thì đổi tầng state management chỉ ảnh hưởng tầng UI. Đây cũng là lý do hướng dẫn chính thức đặt logic vào ViewModel và repository chứ không vào widget.</li>
+</ul>
+
+<h2>Khuyến nghị chính thức của Flutter</h2>
+
+<p><a href="https://docs.flutter.dev/app-architecture/recommendations" target="_blank" rel="noopener">Architecture recommendations</a> (phản ánh Flutter 3.50) xếp hạng từng thực hành theo ba mức "Strongly recommend", "Recommend", "Conditional". Phần liên quan Session này:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Khuyến nghị</th>
+      <th style="padding:8px 12px;text-align:left;">Mức</th>
+      <th style="padding:8px 12px;text-align:left;">Học ở</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Tách UI layer và data layer; dùng ViewModel và View (MVVM)</td>
+      <td style="padding:8px 12px;">Strongly recommend</td>
+      <td style="padding:8px 12px;">4.1.1, 8.2.1 App Architecture and Layers (chưa có bài)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Không đặt logic trong widget</td>
+      <td style="padding:8px 12px;">Strongly recommend</td>
+      <td style="padding:8px 12px;">4.1.1</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Luồng dữ liệu một chiều; model bất biến</td>
+      <td style="padding:8px 12px;">Strongly recommend</td>
+      <td style="padding:8px 12px;">4.1.1, 4.2.3</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Dùng dependency injection, cụ thể là package provider</td>
+      <td style="padding:8px 12px;">Strongly recommend</td>
+      <td style="padding:8px 12px;">4.2.1, 8.2.2 Dependency Injection (chưa có bài)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Dùng Command để xử lý event từ người dùng</td>
+      <td style="padding:8px 12px;">Recommend</td>
+      <td style="padding:8px 12px;">4.1.1</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Dùng <code>ChangeNotifier</code> và <code>Listenable</code> để báo widget cập nhật</td>
+      <td style="padding:8px 12px;"><strong>Conditional</strong></td>
+      <td style="padding:8px 12px;">4.1.1</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Dòng cuối dễ bị đọc nhầm: Flutter <strong>không</strong> bắt buộc <code>ChangeNotifier</code>. Tài liệu ghi rõ có nhiều lựa chọn state management và "quyết định cuối cùng là sở thích cá nhân"; <code>ChangeNotifier</code> được chọn cho hướng dẫn vì nó có sẵn trong SDK. Ngược lại, provider cho DI ở mức "Strongly recommend". App mẫu <code>compass_app</code> của hướng dẫn dùng đúng cặp đó: ViewModel <code>extends ChangeNotifier</code>, <code>Command</code> cho hành động async, và provider (<code>^6.1.2</code>) để nối repository vào ViewModel. Trang <a href="https://docs.flutter.dev/data-and-backend/state-mgmt/options" target="_blank" rel="noopener">Approaches to state management</a> hiện chỉ liệt kê các cách có sẵn (<code>setState</code>, <code>ValueNotifier</code> + <code>InheritedNotifier</code>, <code>InheritedWidget</code>/<code>InheritedModel</code>) và trỏ sang topic <code>#state-management</code> trên pub.dev cho thư viện cộng đồng, không xếp hạng thư viện nào.</p>
+
+<h2>Bản đồ từ Android sang Flutter</h2>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Android</th>
+      <th style="padding:8px 12px;text-align:left;">Flutter</th>
+      <th style="padding:8px 12px;text-align:left;">Học ở</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ViewModel</code> (Jetpack)</td>
+      <td style="padding:8px 12px;">ViewModel là class <code>ChangeNotifier</code>; vòng đời do người tạo quyết định (provider <code>create</code>/<code>dispose</code>), không có <code>ViewModelStore</code> sống qua xoay màn hình vì Flutter không huỷ cây khi đổi cấu hình</td>
+      <td style="padding:8px 12px;">4.1.1, 4.2.1</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>StateFlow</code> / <code>LiveData</code></td>
+      <td style="padding:8px 12px;"><code>ValueNotifier</code>, <code>Stream</code>, state của <code>Cubit</code></td>
+      <td style="padding:8px 12px;">4.1.1, 4.2.3</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>collectAsState()</code> trong Compose</td>
+      <td style="padding:8px 12px;"><code>ListenableBuilder</code>, <code>context.watch</code>, <code>ref.watch</code>, <code>BlocBuilder</code></td>
+      <td style="padding:8px 12px;">4.1.1–4.2.3</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Hilt</td>
+      <td style="padding:8px 12px;">provider, Riverpod (DI có sẵn), <code>RepositoryProvider</code></td>
+      <td style="padding:8px 12px;">4.2.1, 4.2.2, 4.2.3</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">MVI (intent → reducer → state)</td>
+      <td style="padding:8px 12px;"><code>Bloc</code> (event → handler → state), Redux</td>
+      <td style="padding:8px 12px;">4.2.3, 4.2.5</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">RxJava operator</td>
+      <td style="padding:8px 12px;">RxDart, operator có sẵn của <code>Stream</code></td>
+      <td style="padding:8px 12px;">4.2.4</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Bài Android tương ứng nếu bạn cần ôn: <a href="../../../knowledge/android/docs/session_06/viewmodel.md" target="_blank" rel="noopener">Android 6.4 ViewModel</a>, <a href="../../../knowledge/android/docs/session_07/architecture/mvvm.md" target="_blank" rel="noopener">Android 7.2.3 MVVM</a>, <a href="../../../knowledge/android/docs/session_07/architecture/mvi.md" target="_blank" rel="noopener">Android 7.2.4 MVI</a>, <a href="../../../knowledge/android/docs/session_07/design_pattern/di/hilt.md" target="_blank" rel="noopener">Android 7.1.5.3 Hilt</a>.</p>
+
+<h2>Thứ tự học đề xuất</h2>
+
+<ul>
+  <li><strong>Mọi người đọc 4.1.1 trước.</strong> Provider, Riverpod và BLoC đều cuối cùng gọi tới <code>Listenable</code> hoặc <code>Stream</code> để rebuild widget; hiểu <code>notifyListeners</code> đồng bộ và chi phí của nó thì các bài sau dễ hơn nhiều.</li>
+  <li><strong>Dự án mới theo hướng dẫn chính thức</strong>: 4.1.1 → 4.2.1, rồi đọc 4.2.2 hoặc 4.2.3 theo nhu cầu.</li>
+  <li><strong>Quen MVI/RxJava trên Android</strong>: 4.1.1 → 4.2.4 → 4.2.3; mẫu event → state của BLoC sẽ quen thuộc.</li>
+  <li><strong>Nhận dự án cũ</strong>: đọc 4.2.5 để nhận ra thư viện đang dùng, sau đó đọc bài của giải pháp đích trước khi migrate.</li>
+</ul>
+
+<h2>Tiêu chí hoàn thành</h2>
+
+<p>Bạn sẵn sàng sang Session 05 khi làm được các việc sau mà không cần tra cứu:</p>
+
+<ul>
+  <li>Phân loại state của một màn hình bất kỳ thành ephemeral và app state, và giải thích khi nào phải chuyển một giá trị từ loại này sang loại kia.</li>
+  <li>Viết một ViewModel <code>ChangeNotifier</code> có <code>Command</code> cho thao tác tải dữ liệu, và chỉ ra widget nào rebuild khi gọi <code>notifyListeners()</code> (4.1.1).</li>
+  <li>Nối repository vào ViewModel bằng provider, đổi được implementation cho môi trường dev và test mà không sửa ViewModel (4.2.1).</li>
+  <li>Viết một provider Riverpod phụ thuộc provider khác và giải thích vì sao nó tự tính lại khi nguồn đổi (4.2.2).</li>
+  <li>Viết một <code>Bloc</code> tìm kiếm có debounce bằng <code>EventTransformer</code> và test chuỗi state bằng bloc_test (4.2.3).</li>
+  <li>Đọc một màn hình GetX, Redux hoặc MobX và mô tả state nằm đâu, ai sửa, UI biết thay đổi bằng cách nào (4.2.5).</li>
+</ul>
+
+<h2>Học tiếp</h2>
+
+<p>Session 05 đưa dữ liệu thật vào các ViewModel và Bloc ở đây qua mạng: 5.1.1 REST APIs with http and Dio (chưa có bài) và 5.1.2 JSON Serialization and Codegen (chưa có bài). Kiến trúc tầng UI/data và DI được học đầy đủ ở 8.2.1 App Architecture and Layers (chưa có bài) và 8.2.2 Dependency Injection (chưa có bài); test ViewModel và widget ở 11.1.1 Unit Testing and Mocking (chưa có bài) và 11.1.2 Widget Testing (chưa có bài).</p>
+
+<h2>Tham khảo</h2>
+
+<ul>
+  <li><a href="https://docs.flutter.dev/data-and-backend/state-mgmt/ephemeral-vs-app" target="_blank" rel="noopener">Differentiate between ephemeral state and app state</a>, docs.flutter.dev (Flutter 3.50).</li>
+  <li><a href="https://docs.flutter.dev/data-and-backend/state-mgmt/options" target="_blank" rel="noopener">Approaches to state management</a>, docs.flutter.dev.</li>
+  <li><a href="https://docs.flutter.dev/app-architecture/guide" target="_blank" rel="noopener">Guide to app architecture</a> và <a href="https://docs.flutter.dev/app-architecture/recommendations" target="_blank" rel="noopener">Architecture recommendations and resources</a>, docs.flutter.dev.</li>
+  <li><a href="https://github.com/flutter/samples/tree/main/compass_app" target="_blank" rel="noopener">compass_app</a>, flutter/samples: <code>app/pubspec.yaml</code> (provider <code>^6.1.2</code>), <code>app/lib/ui/home/view_models/home_viewmodel.dart</code> (<code>HomeViewModel extends ChangeNotifier</code>, <code>Command0</code>, <code>Command1</code>).</li>
+  <li>Trang pub.dev (truy cập 2026-11-28): <a href="https://pub.dev/packages/provider" target="_blank" rel="noopener">provider</a>, <a href="https://pub.dev/packages/flutter_riverpod" target="_blank" rel="noopener">flutter_riverpod</a>, <a href="https://pub.dev/packages/flutter_bloc" target="_blank" rel="noopener">flutter_bloc</a>, <a href="https://pub.dev/packages/rxdart" target="_blank" rel="noopener">rxdart</a>, <a href="https://pub.dev/packages/get" target="_blank" rel="noopener">get</a>, <a href="https://pub.dev/packages/redux" target="_blank" rel="noopener">redux</a>, <a href="https://pub.dev/packages/flutter_redux" target="_blank" rel="noopener">flutter_redux</a>, <a href="https://pub.dev/packages/mobx" target="_blank" rel="noopener">mobx</a>.</li>
+</ul>
+    `
+  },
+  'flutter-changenotifier-valuenotifier': {
+    title: 'ChangeNotifier and ValueNotifier',
+    summary: 'Listenable là hợp đồng "cho đăng ký nghe tín hiệu thay đổi"; ChangeNotifier là cài đặt chuẩn của hợp đồng đó, giữ một danh sách callback và gọi lần lượt, đồng bộ, mỗi khi notifyListeners() chạy; ValueNotifier<T> là ChangeNotifier giữ một giá trị và tự báo khi được gán giá trị khác theo ==. Bài giải thích cơ chế bên trong (package listen từ Flutter 3.50), vòng đời dispose, các widget lắng nghe như ListenableBuilder, và cách dựng ViewModel kiểu MVVM với Command theo hướng dẫn kiến trúc chính thức.',
+    status: 'published',
+    difficulty: 'intermediate',
+    estimatedReadingTime: '29 phút',
+    depth: 'deep-dive',
+    tags: ['flutter', 'session-04', 'state-management', 'change-notifier', 'value-notifier', 'listenable', 'listenable-builder', 'mvvm', 'view-model', 'command-pattern'],
+    domain: 'Flutter Development',
+    module: 'Session 04: State Management & Reactive Programming',
+    prerequisites: ['flutter.widgets.stateless_stateful', 'flutter.widgets.inherited_widget', 'flutter.async.futures_async_await'],
+    related: ['flutter.session04.overview', 'flutter.state.provider', 'flutter.state.riverpod', 'flutter.dart.classes_mixins_sealed', 'flutter.async.streams'],
+    learningOutcomes: [
+      'Giải thích được Listenable, ChangeNotifier và ValueNotifier khác nhau ở đâu, và vì sao notifyListeners gọi listener đồng bộ nhưng widget chỉ build lại tối đa một lần mỗi frame.',
+      'Phân biệt được ListenableBuilder, ValueListenableBuilder và AnimatedBuilder, và dùng tham số child để giới hạn phần cây bị build lại.',
+      'Triển khai được ViewModel kiểu MVVM bằng ChangeNotifier kết hợp Command để quản lý trạng thái running, error, completed của từng hành động.',
+      'Nhận diện được các bẫy thường gặp - mutate object bên trong ValueNotifier, dùng notifier sau dispose, gọi notifyListeners trong lúc build, tạo notifier trong build, override == trên ChangeNotifier.',
+      'Giải thích được vì sao từ Flutter 3.50 ChangeNotifier được export lại từ package Dart thuần listen, và hệ quả với tầng dữ liệu và unit test.'
+    ],
+    knowledgeGap: 'Thiếu kiến thức này, lập trình viên dùng Provider hay ViewModel như hộp đen: không giải thích được vì sao thêm một phần tử vào list trong ValueNotifier mà màn hình không đổi, vì sao màn hình đã đóng vẫn báo "used after being disposed", vì sao SnackBar lỗi hiện lặp lại mỗi lần ViewModel notify, hay vì sao cả màn hình build lại khi chỉ một con số đổi. Khi lên Provider, Riverpod hay đọc code theo hướng dẫn kiến trúc của Flutter, họ không nhận ra mọi thứ vẫn quy về một danh sách callback được gọi đồng bộ.',
+    updatedAt: '2026-11-28',
+    readTime: '29 phút',
+    content: `
+<h2>Vấn đề cần giải quyết</h2>
+
+<p>Ở <a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>, state sống trong một <code>State</code> và đổi bằng <code>setState</code>. Cách đó đủ cho <strong>ephemeral state</strong> (state cục bộ của một widget); phân biệt với app state và cách chọn giải pháp nằm ở <a href="../index.md" target="_blank" rel="noopener">Tổng quan Session 04</a>. Khi màn hình có logic thật (tải dữ liệu, đang tải, lỗi, xoá rồi tải lại), nhét tất cả vào <code>State</code> gây ra ba vấn đề:</p>
+
+<pre data-lang="dart"><code>// Một màn hình tự tải dữ liệu bằng setState: logic, state và UI dính vào nhau.
+class _TripListScreenState extends State&lt;TripListScreen&gt; {
+  bool _loading = false;
+  Object? _error;
+  List&lt;TripSummary&gt; _trips = [];
+
+  Future&lt;void&gt; _load() async {
+    setState(() =&gt; _loading = true);
+    try {
+      final trips = await widget.repository.getTrips();
+      setState(() =&gt; _trips = trips);          // lỗi nếu màn hình đã bị đóng: cần kiểm tra mounted
+    } catch (e) {
+      setState(() =&gt; _error = e);
+    } finally {
+      setState(() =&gt; _loading = false);
+    }
+  }
+  // ... build() đọc _loading, _error, _trips; một widget khác muốn biết _trips thì không có đường nào.
+}</code></pre>
+
+<ul>
+  <li><strong>Logic không tách được khỏi widget</strong>: muốn test "tải lỗi thì hiện thông báo" phải dựng cả widget; không gọi được <code>_load()</code> từ một unit test thuần.</li>
+  <li><strong>State không chia sẻ được</strong>: một widget ở nhánh khác (badge số chuyến đi trên thanh điều hướng) không có cách nào nghe <code>_trips</code> đổi, trừ khi đẩy state lên tổ tiên chung rồi truyền xuống.</li>
+  <li><strong>Rebuild quá rộng</strong>: <code>setState</code> build lại toàn bộ <code>build()</code> của <code>State</code>, kể cả phần không đọc giá trị vừa đổi.</li>
+</ul>
+
+<p>Cần một <strong>object thường của Dart</strong>, sống ngoài cây widget, giữ state và logic, và <strong>báo cho ai quan tâm</strong> khi nó đổi; chỉ phần widget đăng ký nghe build lại. Đó là vai trò của <code>Listenable</code>, <code>ChangeNotifier</code> và <code>ValueNotifier</code>, nền móng của <code>provider</code>, của hướng dẫn kiến trúc chính thức (MVVM), và của nhiều controller có sẵn trong framework (<code>TextEditingController</code>, <code>ScrollController</code>, <code>FocusNode</code>, <code>AnimationController</code>).</p>
+
+<h2>Sau khi học xong</h2>
+
+<ul>
+  <li>Giải thích được Listenable, ChangeNotifier và ValueNotifier khác nhau ở đâu, và vì sao notifyListeners gọi listener đồng bộ nhưng widget chỉ build lại tối đa một lần mỗi frame.</li>
+  <li>Phân biệt được ListenableBuilder, ValueListenableBuilder và AnimatedBuilder, và dùng tham số child để giới hạn phần cây bị build lại.</li>
+  <li>Triển khai được ViewModel kiểu MVVM bằng ChangeNotifier kết hợp Command để quản lý trạng thái running, error, completed của từng hành động.</li>
+  <li>Nhận diện được các bẫy thường gặp - mutate object bên trong ValueNotifier, dùng notifier sau dispose, gọi notifyListeners trong lúc build, tạo notifier trong build, override == trên ChangeNotifier.</li>
+  <li>Giải thích được vì sao từ Flutter 3.50 ChangeNotifier được export lại từ package Dart thuần listen, và hệ quả với tầng dữ liệu và unit test.</li>
+</ul>
+
+<h2>ChangeNotifier and ValueNotifier là gì?</h2>
+
+<p><code>Listenable</code> là hợp đồng "cho đăng ký nghe tín hiệu thay đổi" (<code>addListener</code>, <code>removeListener</code>); <code>ChangeNotifier</code> là cài đặt chuẩn của hợp đồng đó, giữ một danh sách callback và gọi lần lượt, <strong>đồng bộ</strong>, mỗi khi <code>notifyListeners()</code> chạy; <code>ValueNotifier&lt;T&gt;</code> là <code>ChangeNotifier</code> giữ <strong>một giá trị</strong> và tự gọi <code>notifyListeners()</code> khi được gán giá trị khác giá trị cũ theo <code>==</code>.</p>
+
+<p><strong>Mental model: chuông báo không kèm nội dung.</strong> <code>ChangeNotifier</code> là một cái chuông với danh sách người đăng ký. Khi chuông reo, nó không nói <em>cái gì</em> đổi; mỗi người đăng ký tự quay lại đọc state hiện tại. <code>ValueNotifier</code> là chuông có người gác: chỉ reo khi giá trị mới thật sự khác giá trị cũ.</p>
+
+<p>Vì thế listener không nhận tham số (chỉ <code>VoidCallback</code>), chuông reo bao nhiêu lần thì callback chạy bấy nhiêu lần, và người nghe là widget thì "quay lại đọc" nghĩa là build lại.</p>
+
+<h2>Cách hoạt động</h2>
+
+<p>Từ Flutter 3.50, bốn class <code>Listenable</code>, <code>ValueListenable</code>, <code>ChangeNotifier</code>, <code>ValueNotifier</code> nằm trong package Dart thuần <a href="https://pub.dev/packages/listen" target="_blank" rel="noopener"><code>listen</code></a> (publisher <code>flutter.dev</code>) và được <code>package:flutter/foundation.dart</code> export lại. Code Flutter vẫn import như cũ (<code>foundation.dart</code>, <code>widgets.dart</code> hay <code>material_ui.dart</code> đều có); lý do và hệ quả nằm ở Deep Dive và Lịch sử phát triển.</p>
+
+<h3>1. Listenable: một hợp đồng, nhiều nguồn, nhiều người nghe</h3>
+
+<p><code>Listenable</code> chỉ có hai method: <code>addListener(VoidCallback)</code> và <code>removeListener(VoidCallback)</code>. Không có giá trị, không có kiểu dữ liệu sự kiện. Nhờ tối giản như vậy, rất nhiều thứ trong framework là <code>Listenable</code>:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Nguồn</th>
+      <th style="padding:8px 12px;text-align:left;">Là gì</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ChangeNotifier</code></td>
+      <td style="padding:8px 12px;">cài đặt chuẩn, để bạn kế thừa</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ValueNotifier&lt;T&gt;</code></td>
+      <td style="padding:8px 12px;"><code>ChangeNotifier</code> + <code>value</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>TextEditingController</code></td>
+      <td style="padding:8px 12px;"><code>ValueNotifier&lt;TextEditingValue&gt;</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ScrollController</code>, <code>FocusNode</code></td>
+      <td style="padding:8px 12px;"><code>ChangeNotifier</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Animation&lt;T&gt;</code>, <code>AnimationController</code></td>
+      <td style="padding:8px 12px;"><code>Listenable</code> (học ở 9.1.1 Animation Controller, Curves and Ticker, chưa có bài)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Nhiều thứ <strong>nhận</strong> một <code>Listenable</code> bất kỳ: <code>ListenableBuilder</code> (phần 5), <code>InheritedNotifier</code> (<a href="../../session_03/widgets/inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>), <code>GoRouter(refreshListenable: ...)</code> (8.1.1 GoRouter and Navigator 2.0, chưa có bài), <code>CustomPainter(repaint: ...)</code>. Nguồn và người nghe không cần biết kiểu cụ thể của nhau.</p>
+
+<h4>Ví dụ: một trạng thái đăng nhập, hai người nghe</h4>
+
+<p><strong>Bài toán</strong>: app thư viện sách cần (a) widget đọc trạng thái đăng nhập build lại khi nó đổi, và (b) router tự chuyển về màn đăng nhập khi đăng xuất; cả hai nghe <strong>cùng một</strong> object.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li><code>_BookstoreState</code> tạo một <code>BookstoreAuth</code> (một <code>ChangeNotifier</code>).</li>
+  <li>Nó đưa object đó cho <code>BookstoreAuthScope</code> (một <code>InheritedNotifier</code>): element của scope gọi <code>addListener</code>.</li>
+  <li>Nó cũng đưa object đó cho <code>GoRouter(refreshListenable: auth)</code>: router gọi <code>addListener</code>.</li>
+  <li>Người dùng bấm "Sign out"; <code>signOut()</code> gán <code>_signedIn = false</code> rồi gọi <code>notifyListeners()</code>.</li>
+  <li>Hai callback chạy lần lượt theo thứ tự đăng ký: scope đánh dấu cần notify dependent; router chạy lại <code>redirect</code> và đưa người dùng về <code>/sign-in</code>.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant S as _BookstoreState
+    participant A as BookstoreAuth
+    participant I as BookstoreAuthScope element
+    participant R as GoRouter
+    S-&gt;&gt;A: (1) tạo BookstoreAuth
+    I-&gt;&gt;A: (2) addListener
+    R-&gt;&gt;A: (3) addListener qua refreshListenable
+    S-&gt;&gt;A: (4) signOut, notifyListeners
+    A-&gt;&gt;I: (5) callback 1, đánh dấu notify dependent
+    A-&gt;&gt;R: (5) callback 2, chạy lại redirect
+</div>
+
+<p>Phần <code>app.dart</code> dùng widget Material (<code>MaterialApp.router</code>), import từ <code>package:material_ui/material_ui.dart</code>; vì sao từ Flutter 3.50 không dùng <code>package:flutter/material.dart</code> nữa xem <a href="../../session_03/styling/material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>.</p>
+
+<pre data-lang="dart"><code>// lib/src/auth.dart
+import 'package:flutter/widgets.dart';
+
+class BookstoreAuth extends ChangeNotifier {               // (1)
+  bool _signedIn = false;
+  bool get signedIn =&gt; _signedIn;
+
+  Future&lt;void&gt; signOut() async {
+    await Future&lt;void&gt;.delayed(const Duration(milliseconds: 200));
+    _signedIn = false;
+    notifyListeners();                                     // (4)
+  }
+
+  Future&lt;bool&gt; signIn(String username, String password) async {
+    await Future&lt;void&gt;.delayed(const Duration(milliseconds: 200));
+    _signedIn = true;                                      // sample chấp nhận mọi mật khẩu
+    notifyListeners();
+    return _signedIn;
+  }
+
+  static BookstoreAuth of(BuildContext context) =&gt; context
+      .dependOnInheritedWidgetOfExactType&lt;BookstoreAuthScope&gt;()!
+      .notifier!;
+}
+
+class BookstoreAuthScope extends InheritedNotifier&lt;BookstoreAuth&gt; {
+  const BookstoreAuthScope({required super.notifier, required super.child, super.key});
+}
+
+// lib/src/app.dart (rút gọn)
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+class _BookstoreState extends State&lt;Bookstore&gt; {
+  final BookstoreAuth auth = BookstoreAuth();              // (1)
+
+  late final GoRouter _router = GoRouter(
+    refreshListenable: auth,                               // (3)
+    redirect: (context, state) {
+      final signedIn = BookstoreAuth.of(context).signedIn;
+      if (!signedIn &amp;&amp; state.uri.toString() != '/sign-in') return '/sign-in';
+      return null;
+    },
+    routes: [/* ... */],
+  );
+
+  @override
+  Widget build(BuildContext context) =&gt; MaterialApp.router(
+        routerConfig: _router,
+        builder: (context, child) =&gt;
+            BookstoreAuthScope(notifier: auth, child: child!), // (2)
+      );
+}</code></pre>
+
+<p>Chuyển thể từ <code>navigation_and_routing/lib/src/auth.dart</code> và <code>lib/src/app.dart</code> của flutter/samples. Phần đổi: <code>redirect</code> và <code>routes</code> rút gọn; sample tạo <code>GoRouter</code> ngay trong <code>build</code>, ở đây tạo một lần bằng <code>late final</code> để không dựng router mới mỗi lần <code>_BookstoreState</code> build lại; bỏ override <code>==</code>/<code>hashCode</code> của <code>BookstoreAuth</code> (lý do ở Sai lầm 7).</p>
+
+<p><strong>Kết quả</strong>: bấm "Sign out" ở bất kỳ đâu, router đưa về <code>/sign-in</code>, và mọi widget đọc <code>BookstoreAuth.of(context)</code> build lại. <code>BookstoreAuth</code> không import gì về router hay widget nào nghe nó.</p>
+
+<h3>2. ChangeNotifier: danh sách callback và notifyListeners đồng bộ</h3>
+
+<p><code>ChangeNotifier</code> là một <code>mixin class</code> (từ Dart 3 / Flutter 3.10), nên dùng được cả <code>extends ChangeNotifier</code> lẫn <code>with ChangeNotifier</code> (cú pháp mixin xem <a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>). Bên trong nó chỉ có một mảng callback và một bộ đếm:</p>
+
+<ul>
+  <li><code>addListener(cb)</code>: thêm <code>cb</code> vào cuối mảng, O(1) (mảng gấp đôi khi đầy). Cùng một callback thêm hai lần thì được gọi hai lần.</li>
+  <li><code>removeListener(cb)</code>: tìm từ đầu mảng theo <code>==</code>, xoá <strong>lần xuất hiện đầu tiên</strong>, O(N).</li>
+  <li><code>notifyListeners()</code>: duyệt mảng và gọi từng callback <strong>ngay trong call stack hiện tại</strong>, O(N). Không có hàng đợi, không có microtask, không chờ frame.</li>
+  <li><code>hasListeners</code> (<code>@protected</code>): có ai đang nghe không, hữu ích để bắt đầu hoặc dừng một nguồn tốn tài nguyên.</li>
+</ul>
+
+<p>"Đồng bộ" có hai hệ quả quan trọng:</p>
+
+<ol>
+  <li><strong>Khi <code>notifyListeners()</code> trả về, mọi listener đã chạy xong.</strong> Listener có side effect (log, SnackBar, điều hướng, sửa lại chính notifier) chạy ngay, trước dòng code kế tiếp của người gọi; ví dụ compass ở mục Ví dụ thực tế có một hệ quả bất ngờ của điều này.</li>
+  <li><strong>Widget không build lại ngay.</strong> Listener của widget (trong <code>ListenableBuilder</code>) chỉ gọi <code>setState</code>, tức đánh dấu element dirty; build xảy ra ở frame kế tiếp. Ba lần <code>notifyListeners()</code> liên tiếp trong một đoạn code đồng bộ chỉ cho <strong>một</strong> lần build (dirty list đã học ở 3.1.1).</li>
+</ol>
+
+<p>Quy ước khi viết lớp con: <strong>đổi state trước, notify sau</strong>, và chỉ notify khi state thật sự đổi. Field để private, chỉ lộ getter, để không ai đổi state mà quên notify.</p>
+
+<h4>Ví dụ: đồng hồ bấm giờ có danh sách vòng</h4>
+
+<p><strong>Bài toán</strong>: đồng hồ bấm giờ có nút "Vòng" ghi lại thời điểm mỗi vòng. Màn hình hiện danh sách vòng; một dòng tóm tắt "vòng nhanh nhất" ở chỗ khác cũng phải cập nhật. Logic phải test được không cần widget.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li>Màn hình và dòng tóm tắt cùng <code>addListener</code> vào <code>LapRecorder</code>.</li>
+  <li>Người dùng bấm "Vòng": <code>lap()</code> tính thời lượng vòng, thêm vào list private.</li>
+  <li><code>lap()</code> gọi <code>notifyListeners()</code>: cả hai listener chạy ngay, theo thứ tự đăng ký, trước khi <code>lap()</code> trả về.</li>
+  <li>Listener của widget chỉ <code>setState</code>; frame sau mới build lại.</li>
+  <li><code>reset()</code> khi list đã rỗng thì không notify (state không đổi).</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant U as Nút Vòng
+    participant L as LapRecorder
+    participant W1 as Danh sách vòng
+    participant W2 as Dòng tóm tắt
+    W1-&gt;&gt;L: (1) addListener
+    W2-&gt;&gt;L: (1) addListener
+    U-&gt;&gt;L: (2) lap, thêm vòng vào list
+    L-&gt;&gt;W1: (3) callback, setState
+    L-&gt;&gt;W2: (3) callback, setState
+    Note over W1,W2: (4) frame sau mới build lại
+</div>
+
+<pre data-lang="dart"><code>// lib/stopwatch/lap_recorder.dart
+import 'dart:collection';
+import 'package:flutter/foundation.dart';
+
+class LapRecorder extends ChangeNotifier {
+  LapRecorder(this._stopwatch);
+
+  final Stopwatch _stopwatch;
+  final List&lt;Duration&gt; _laps = [];
+  Duration _lastSplit = Duration.zero;
+
+  UnmodifiableListView&lt;Duration&gt; get laps =&gt; UnmodifiableListView(_laps);
+
+  Duration? get fastest =&gt;
+      _laps.isEmpty ? null : _laps.reduce((a, b) =&gt; a &lt; b ? a : b);
+
+  void lap() {
+    final now = _stopwatch.elapsed;
+    _laps.add(now - _lastSplit);                          // (2) đổi state trước
+    _lastSplit = now;
+    notifyListeners();                                    // (3) rồi mới báo
+  }
+
+  void reset() {
+    if (_laps.isEmpty) return;                            // (5) không đổi thì không báo
+    _laps.clear();
+    _lastSplit = Duration.zero;
+    notifyListeners();
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// test/stopwatch/lap_recorder_test.dart
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  test('lap thêm một vòng và báo đúng một lần', () {
+    final recorder = LapRecorder(Stopwatch()..start());
+    var notified = 0;
+    recorder.addListener(() =&gt; notified++);               // (1)
+
+    recorder.lap();                                       // (2)(3)
+
+    expect(recorder.laps, hasLength(1));
+    expect(notified, 1);                                  // listener đã chạy xong khi lap() trả về
+    recorder.reset();
+    recorder.reset();                                     // (5) lần hai không báo
+    expect(notified, 2);
+    recorder.dispose();
+  });
+}</code></pre>
+
+<p>Tình huống minh hoạ do bài tự dựng. <code>UnmodifiableListView</code> theo khuyến nghị trong <a href="https://docs.flutter.dev/app-architecture/case-study/ui-layer" target="_blank" rel="noopener">UI layer case study</a>: widget đọc được list nhưng không sửa được.</p>
+
+<p><strong>Kết quả</strong>: test chạy bằng <code>test()</code> thường, không cần <code>testWidgets</code>; <code>notified</code> tăng đúng một mỗi lần state đổi. Trên UI, danh sách và dòng tóm tắt cùng cập nhật ở frame kế tiếp.</p>
+
+<h3>3. dispose và vòng đời: ai tạo thì người đó huỷ</h3>
+
+<p><code>ChangeNotifier</code> không biết gì về cây widget hay lifecycle, và mỗi listener giữ tham chiếu tới người nghe (thường là một <code>State</code>). Vì thế có hai nghĩa vụ:</p>
+
+<ul>
+  <li><strong>Người nghe</strong> phải <code>removeListener</code> khi không nghe nữa (thường trong <code>State.dispose</code>). <code>ListenableBuilder</code>, <code>ValueListenableBuilder</code>, <code>InheritedNotifier</code> tự làm việc này; tự <code>addListener</code> thì tự gỡ.</li>
+  <li><strong>Người sở hữu</strong> (nơi gọi constructor) phải gọi <code>dispose()</code> khi hết dùng. <code>dispose()</code> xoá mảng listener và đánh dấu object đã huỷ.</li>
+</ul>
+
+<p>Sau <code>dispose()</code>, trong debug mode, <code>addListener</code>, <code>notifyListeners</code> và <code>dispose</code> lần hai báo lỗi <em>"A X was used after being disposed. Once you have called dispose() on a X, it can no longer be used."</em> <code>removeListener</code> thì <strong>được phép</strong> gọi sau dispose (source ghi rõ: người sở hữu thường bị huỷ sớm hơn người nghe một frame). Gọi <code>dispose()</code> <strong>trong lúc</strong> <code>notifyListeners()</code> đang chạy (listener huỷ chính notifier) cũng bị assert chặn. Ở release mode các assert không chạy và <code>notifyListeners()</code> trên object đã huỷ không làm gì vì mảng rỗng, nên lỗi chỉ lộ ra ở debug.</p>
+
+<p>Lỗi hay gặp nhất là <strong>hành động async kết thúc sau khi màn hình đã đóng</strong>: ViewModel gọi API, người dùng bấm back, <code>State.dispose</code> huỷ ViewModel, rồi API trả về và ViewModel gọi <code>notifyListeners()</code>.</p>
+
+<h4>Ví dụ: màn hồ sơ đóng trước khi tải xong</h4>
+
+<p><strong>Bài toán</strong>: màn hồ sơ tải dữ liệu mất vài giây; người dùng mở rồi bấm back ngay. Không được ném lỗi "used after being disposed".</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li><code>_ProfileScreenState.initState</code> tạo <code>ProfileViewModel</code>, ViewModel bắt đầu <code>load()</code>.</li>
+  <li>Người dùng bấm back; <code>_ProfileScreenState.dispose</code> gọi <code>viewModel.dispose()</code>.</li>
+  <li><code>ProfileViewModel.dispose</code> ghi <code>_disposed = true</code> rồi gọi <code>super.dispose()</code>.</li>
+  <li><code>await</code> trong <code>load()</code> hoàn thành; trước khi notify, ViewModel kiểm tra <code>_disposed</code> và dừng.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant S as _ProfileScreenState
+    participant VM as ProfileViewModel
+    participant R as UserRepository
+    S-&gt;&gt;VM: (1) tạo và load
+    VM-&gt;&gt;R: getUser, đang chờ
+    S-&gt;&gt;VM: (2) back, dispose
+    VM-&gt;&gt;VM: (3) _disposed = true, super.dispose
+    R--&gt;&gt;VM: (4) trả về user
+    VM-&gt;&gt;VM: (4) thấy _disposed, không notify
+</div>
+
+<pre data-lang="dart"><code>// lib/profile/profile_view_model.dart
+import 'package:flutter/foundation.dart';
+
+class ProfileViewModel extends ChangeNotifier {
+  ProfileViewModel(this._userRepository) {
+    load();                                               // (1)
+  }
+
+  final UserRepository _userRepository;
+  User? _user;
+  bool _disposed = false;
+
+  User? get user =&gt; _user;
+
+  Future&lt;void&gt; load() async {
+    final user = await _userRepository.getUser();         // có thể mất vài giây
+    if (_disposed) return;                                // (4) màn hình đã đóng
+    _user = user;
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;                                     // (3)
+    super.dispose();                                      // @mustCallSuper
+  }
+}
+
+// lib/profile/profile_screen.dart
+class _ProfileScreenState extends State&lt;ProfileScreen&gt; {
+  late final ProfileViewModel _viewModel =
+      ProfileViewModel(widget.userRepository);            // (1) State sở hữu ViewModel
+
+  @override
+  void dispose() {
+    _viewModel.dispose();                                 // (2) người tạo thì người huỷ
+    super.dispose();
+  }
+  // build() dùng ListenableBuilder(listenable: _viewModel, ...), xem phần 5
+}</code></pre>
+
+<p>Tình huống minh hoạ do bài tự dựng; cách <code>State</code> sở hữu và huỷ ViewModel giống <code>HomeScreenContainer</code> của <code>compass_app</code> (<code>ui/home/widgets/home_screen_container.dart</code>).</p>
+
+<p><strong>Kết quả</strong>: mở rồi back ngay, console debug không có lỗi. Bỏ dòng kiểm tra <code>_disposed</code> thì debug mode báo "A ProfileViewModel was used after being disposed" khi API trả về. <code>compass_app</code> không chặn trường hợp này (xem ghi chú dưới ví dụ compass). Cách <code>provider</code> tự gọi <code>dispose</code> học ở <a href="provider.md" target="_blank" rel="noopener">4.2.1 Provider</a>.</p>
+
+<h3>4. ValueNotifier: một giá trị, so sánh bằng ==</h3>
+
+<p><code>ValueNotifier&lt;T&gt;</code> thêm đúng một thứ vào <code>ChangeNotifier</code>: field <code>value</code>. Setter của nó, trong source package <code>listen</code>, chỉ có ba dòng:</p>
+
+<pre data-lang="dart"><code>set value(T newValue) {
+  if (_value == newValue) return;   // giống giá trị cũ theo == thì không báo
+  _value = newValue;
+  notifyListeners();
+}</code></pre>
+
+<p>Từ đó suy ra mọi hành vi:</p>
+
+<ul>
+  <li><strong>Gán lại cùng giá trị không báo.</strong> <code>counter.value = 10</code> hai lần chỉ báo lần đầu. Đây là "người gác chuông" của mental model.</li>
+  <li><strong>Mutate bên trong không báo.</strong> <code>ValueNotifier&lt;List&lt;String&gt;&gt;</code> mà gọi <code>value.add('x')</code> thì <code>value</code> vẫn là cùng một list, setter không chạy, không ai được báo. Tài liệu chính thức (bổ sung từ Flutter 3.41) nói rõ: <code>ValueNotifier</code> hợp nhất với kiểu <strong>bất biến</strong>; với dữ liệu mutable, kế thừa <code>ChangeNotifier</code> và tự gọi <code>notifyListeners()</code>.</li>
+  <li><strong><code>==</code> quyết định tất cả.</strong> List, Map, Set mặc định so sánh <strong>danh tính</strong>, nên phải gán một collection mới. Class override <code>==</code> theo nội dung (record, class tạo bằng <code>freezed</code>) thì gán bản sao bằng nội dung cũng không báo (<a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>).</li>
+  <li><code>ValueNotifier</code> cài đặt <code>ValueListenable&lt;T&gt;</code>, giao diện <strong>chỉ đọc</strong>; lộ ra ngoài kiểu này để widget đọc được nhưng không gán được.</li>
+</ul>
+
+<p>Đây gần như đúng ngữ nghĩa của <code>StateFlow</code> bên Android: luôn có giá trị hiện tại, và bỏ qua giá trị mới bằng <code>equals</code> với giá trị cũ (xem bài <a href="../../../../knowledge/android/docs/session_07/design_pattern/observer/flow.md" target="_blank" rel="noopener">Flow</a>). Khác biệt: <code>StateFlow</code> phát <em>giá trị</em> cho collector qua coroutine, còn <code>ValueNotifier</code> chỉ reo chuông đồng bộ, người nghe tự đọc <code>value</code>.</p>
+
+<h4>Ví dụ: bộ lọc nhãn của danh sách việc cần làm</h4>
+
+<p><strong>Bài toán</strong>: danh sách việc cần làm có hàng chip nhãn ("Công việc", "Gia đình"…); chọn hoặc bỏ chọn một chip thì danh sách lọc lại. Tập nhãn đang chọn được giữ trong một <code>ValueNotifier&lt;Set&lt;String&gt;&gt;</code>.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li><code>selectedTags</code> khởi tạo bằng một set rỗng.</li>
+  <li>Cách sai: <code>selectedTags.value.add(tag)</code> sửa chính set cũ; setter không chạy, không ai được báo.</li>
+  <li>Cách đúng: tạo set mới gồm phần tử cũ cộng <code>tag</code>, gán vào <code>value</code>.</li>
+  <li>Setter so sánh set mới với set cũ bằng <code>==</code> (danh tính): khác object nên <code>notifyListeners()</code>.</li>
+</ol>
+
+<div class="mermaid">
+flowchart TD
+    A["(1) selectedTags.value = rỗng"] --&gt; B{"Cách cập nhật"}
+    B --&gt;|"(2) value.add(tag)"| C["Cùng một Set, setter không chạy"]
+    C --&gt; D["Không ai được báo, UI đứng yên"]
+    B --&gt;|"(3) value = {...value, tag}"| E["Set mới được gán"]
+    E --&gt; F["(4) == khác, notifyListeners"]
+    F --&gt; G["Danh sách lọc lại"]
+</div>
+
+<pre data-lang="dart"><code>// lib/todos/tag_filter.dart
+import 'package:flutter/foundation.dart';
+
+final selectedTags = ValueNotifier&lt;Set&lt;String&gt;&gt;(&lt;String&gt;{});  // (1)
+
+void toggleTagWrong(String tag) {
+  selectedTags.value.add(tag);                                // (2) SAI: mutate tại chỗ
+}
+
+void toggleTag(String tag) {
+  final current = selectedTags.value;
+  selectedTags.value = current.contains(tag)                  // (3) gán set mới
+      ? ({...current}..remove(tag))
+      : {...current, tag};                                    // (4) setter so sánh rồi báo
+}</code></pre>
+
+<p>Tình huống minh hoạ do bài tự dựng. Biến top-level ở đây chỉ để ví dụ ngắn; trong app thật notifier thuộc về một <code>State</code> hoặc ViewModel và được <code>dispose</code>.</p>
+
+<p><strong>Kết quả</strong>: dùng <code>toggleTagWrong</code>, chip không phản hồi dù debugger thấy set đã có nhãn mới; chỉ khi thứ khác làm widget build lại thì lọc mới "đột nhiên" đúng. Dùng <code>toggleTag</code>, danh sách lọc lại ngay frame sau.</p>
+
+<h3>5. Lắng nghe trong widget: ListenableBuilder, ValueListenableBuilder, AnimatedBuilder</h3>
+
+<p>Tự <code>addListener</code> trong <code>initState</code>, <code>removeListener</code> trong <code>dispose</code>, gọi <code>setState</code> trong callback, và xử lý cả trường hợp widget cha đưa vào một notifier khác (<code>didUpdateWidget</code>) là đoạn code lặp lại ở mọi nơi. Framework gói nó thành ba widget:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Widget</th>
+      <th style="padding:8px 12px;text-align:left;">Nhận</th>
+      <th style="padding:8px 12px;text-align:left;">Builder</th>
+      <th style="padding:8px 12px;text-align:left;">Dùng khi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ListenableBuilder</code> (từ Flutter 3.10)</td>
+      <td style="padding:8px 12px;"><code>Listenable</code> bất kỳ</td>
+      <td style="padding:8px 12px;"><code>(context, child)</code></td>
+      <td style="padding:8px 12px;">nghe <code>ChangeNotifier</code>, ViewModel, <code>FocusNode</code>, <code>Listenable.merge</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ValueListenableBuilder&lt;T&gt;</code></td>
+      <td style="padding:8px 12px;"><code>ValueListenable&lt;T&gt;</code></td>
+      <td style="padding:8px 12px;"><code>(context, value, child)</code></td>
+      <td style="padding:8px 12px;">nghe một <code>ValueNotifier</code>, nhận sẵn <code>value</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>AnimatedBuilder</code></td>
+      <td style="padding:8px 12px;"><code>Listenable</code> (tham số <code>animation</code>)</td>
+      <td style="padding:8px 12px;"><code>(context, child)</code></td>
+      <td style="padding:8px 12px;">nghe animation; từ 3.10 chỉ là lớp con của <code>ListenableBuilder</code>, khác tên tham số</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Cả ba đều là <code>StatefulWidget</code> mà <code>State</code> làm đúng bốn việc (đọc được trong <code>widgets/transitions.dart</code> và <code>widgets/value_listenable_builder.dart</code>):</p>
+
+<ol>
+  <li><code>initState</code>: <code>addListener(_handleChange)</code>.</li>
+  <li><code>_handleChange</code>: <code>setState(() {})</code> (riêng <code>ValueListenableBuilder</code> chép <code>value</code> mới vào field trong <code>setState</code>).</li>
+  <li><code>didUpdateWidget</code>: nếu <code>oldWidget.listenable != widget.listenable</code> thì gỡ khỏi cái cũ, đăng ký cái mới.</li>
+  <li><code>dispose</code>: <code>removeListener</code>.</li>
+</ol>
+
+<p>Phạm vi rebuild là <strong>chỉ hàm <code>builder</code></strong>: widget cha và anh em không build lại. Tham số <strong><code>child</code></strong> là phần cây tạo <strong>một lần</strong> ở ngoài và chuyển nguyên vào <code>builder</code>; vì là cùng một instance qua các lần build, framework bỏ qua build lại nhánh đó (cơ chế học ở 10.1.1 Three Trees, chưa có bài). Quy tắc: phần nào <strong>không đọc</strong> notifier thì đưa vào <code>child</code>.</p>
+
+<p>So với Android: <code>ListenableBuilder</code> giống <code>collectAsStateWithLifecycle()</code> trong Compose hay <code>LiveData.observe(viewLifecycleOwner)</code>: gắn việc nghe vào vòng đời phần UI. Flutter không có <code>LifecycleOwner</code>; vòng đời là thời gian widget nằm trên cây.</p>
+
+<h4>Ví dụ: viền ô nhập đổi màu khi có focus</h4>
+
+<p><strong>Bài toán</strong>: bọc một nhóm ô nhập trong khung, khung đổi màu nền và viền khi bất kỳ ô nào bên trong có focus. <code>FocusNode</code> là một <code>ChangeNotifier</code>, báo mỗi khi <code>hasFocus</code> đổi. Các ô nhập bên trong không được build lại chỉ vì khung đổi màu.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li><code>_FocusListenerContainerState</code> tạo <code>FocusNode</code> làm field, huỷ trong <code>dispose</code>.</li>
+  <li><code>ListenableBuilder</code> nghe <code>_focusNode</code>; phần <code>Focus(child: widget.child)</code> được tạo một lần và truyền qua <code>child</code>.</li>
+  <li>Người dùng chạm một ô nhập bên trong; <code>_focusNode</code> notify.</li>
+  <li><code>ListenableBuilder</code> <code>setState</code>; frame sau chỉ <code>builder</code> chạy lại, dựng <code>Container</code> với màu mới quanh <strong>cùng</strong> <code>child</code>.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant U as Người dùng
+    participant F as _focusNode
+    participant LB as ListenableBuilder
+    participant C as child gồm các ô nhập
+    LB-&gt;&gt;F: (2) addListener, child tạo một lần
+    U-&gt;&gt;F: (3) chạm ô nhập, hasFocus đổi, notify
+    F-&gt;&gt;LB: (4) callback, setState
+    LB-&gt;&gt;LB: (4) frame sau chạy builder, Container màu mới
+    Note over C: child là cùng instance, không build lại
+</div>
+
+<pre data-lang="dart"><code>// lib/focus_listener_container.dart
+import 'package:material_ui/material_ui.dart';
+
+class FocusListenerContainer extends StatefulWidget {
+  const FocusListenerContainer({
+    super.key,
+    this.focusedSide,
+    this.focusedColor = Colors.black12,
+    required this.child,
+  });
+
+  final BorderSide? focusedSide;
+  final Color? focusedColor;
+  final Widget child;
+
+  @override
+  State&lt;FocusListenerContainer&gt; createState() =&gt; _FocusListenerContainerState();
+}
+
+class _FocusListenerContainerState extends State&lt;FocusListenerContainer&gt; {
+  final FocusNode _focusNode = FocusNode();               // (1)
+
+  @override
+  void dispose() {
+    _focusNode.dispose();                                 // (1) State tạo thì State huỷ
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: _focusNode,                             // (2)
+      child: Focus(                                       // (2) tạo một lần, không đọc _focusNode
+        focusNode: _focusNode,
+        skipTraversal: true,
+        canRequestFocus: false,
+        child: widget.child,
+      ),
+      builder: (context, child) {                         // (4) chỉ phần này chạy lại
+        return Container(
+          padding: const EdgeInsets.all(8),
+          decoration: ShapeDecoration(
+            color: _focusNode.hasFocus ? widget.focusedColor : null,
+            shape: const RoundedRectangleBorder().copyWith(
+              side: _focusNode.hasFocus ? widget.focusedSide : null,
+            ),
+          ),
+          child: child,
+        );
+      },
+    );
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>packages/flutter/examples/api/lib/widgets/transitions/listenable_builder.0.dart</code> (Flutter 3.50), rút gọn tham số <code>border</code>/<code>padding</code>; sample gốc vẫn import <code>package:flutter/material.dart</code>. Với <code>ValueNotifier</code>, <code>examples/api/lib/widgets/value_listenable_builder/value_listenable_builder.0.dart</code> minh hoạ cùng ý: <code>FlutterLogo</code> nằm trong <code>child</code> nên không build lại khi bộ đếm tăng.</p>
+
+<p><strong>Kết quả</strong>: chạm vào một ô nhập, khung đổi màu; "Track widget rebuilds" của Flutter Inspector chỉ thấy <code>ListenableBuilder</code> và <code>Container</code> build lại, các <code>TextField</code> bên trong thì không.</p>
+
+<h3>6. Listenable.merge: nghe nhiều nguồn cùng lúc</h3>
+
+<p><code>Listenable.merge([a, b, c])</code> trả về một <code>Listenable</code> mà <code>addListener(cb)</code> chỉ đơn giản là gọi <code>a.addListener(cb)</code>, <code>b.addListener(cb)</code>… (phần tử <code>null</code> bị bỏ qua). Không có gì được gộp hay khử trùng lặp:</p>
+
+<ul>
+  <li>Hai nguồn cùng notify thì <code>cb</code> chạy <strong>hai lần</strong>. Với <code>ListenableBuilder</code> không sao, vì hai <code>setState</code> trong cùng frame vẫn chỉ cho một lần build.</li>
+  <li>Mỗi lần gọi <code>Listenable.merge</code> tạo <strong>object mới</strong>, và object đó không override <code>==</code>. Gọi nó trong <code>build</code> làm <code>didUpdateWidget</code> của builder thấy "listenable khác" mỗi lần cha build lại, nên gỡ ra rồi đăng ký lại. Đúng về chức năng nhưng lãng phí; tạo một lần trong <code>State</code>.</li>
+</ul>
+
+<h4>Ví dụ: nút "Đăng nhập" chỉ bật khi đã nhập đủ email và mật khẩu</h4>
+
+<p><strong>Bài toán</strong>: form đăng nhập có hai ô; nút "Đăng nhập" chỉ bật khi cả hai ô có nội dung. <code>TextEditingController extends ValueNotifier&lt;TextEditingValue&gt;</code> (gán <code>controller.text</code> tạo <code>TextEditingValue</code> mới và báo), nên gộp hai controller là đủ, không cần <code>onChanged</code> hay <code>setState</code> cho cả form.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li><code>State</code> tạo hai controller và <code>_bothFields = Listenable.merge([...])</code> <strong>một lần</strong>.</li>
+  <li><code>ListenableBuilder</code> chỉ bọc nút, nghe <code>_bothFields</code>, tức nghe cả hai controller.</li>
+  <li>Người dùng gõ vào ô email; controller email notify.</li>
+  <li>Builder chạy lại, tính <code>canSubmit</code> từ text hiện tại của cả hai controller.</li>
+</ol>
+
+<div class="mermaid">
+flowchart LR
+    E["Controller email"] --&gt; M["(1) Listenable.merge"]
+    P["Controller mật khẩu"] --&gt; M
+    M --&gt; B["(2) ListenableBuilder bọc nút"]
+    T["(3) gõ vào ô email"] --&gt; E
+    B --&gt; C["(4) tính canSubmit, bật hoặc tắt nút"]
+</div>
+
+<pre data-lang="dart"><code>// lib/src/sign_in_form.dart
+import 'package:material_ui/material_ui.dart';
+
+class _SignInFormState extends State&lt;SignInForm&gt; {
+  final _email = TextEditingController();
+  final _password = TextEditingController();
+  late final Listenable _bothFields = Listenable.merge([_email, _password]); // (1)
+
+  @override
+  void dispose() {
+    _email.dispose();
+    _password.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        TextFormField(controller: _email, decoration: const InputDecoration(labelText: 'Email')),
+        TextFormField(controller: _password, obscureText: true,
+            decoration: const InputDecoration(labelText: 'Password')),
+        ListenableBuilder(
+          listenable: _bothFields,                                          // (2)
+          builder: (context, _) {
+            final canSubmit = _email.text.isNotEmpty &amp;&amp; _password.text.isNotEmpty; // (4)
+            return FilledButton(
+              onPressed: canSubmit ? () =&gt; widget.onSubmit(_email.text, _password.text) : null,
+              child: const Text('Sign in'),
+            );
+          },
+        ),
+      ],
+    );
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>form_app/lib/src/sign_in_http.dart</code> của flutter/samples: sample gốc lưu giá trị qua <code>onChanged</code> vào <code>FormData</code>; hai controller, <code>Listenable.merge</code> và logic bật nút là phần thêm.</p>
+
+<p><strong>Kết quả</strong>: nút bị tắt đến khi cả hai ô có ký tự; gõ vào ô nào thì chỉ nút build lại, hai <code>TextFormField</code> không build lại theo <code>ListenableBuilder</code> (chúng tự cập nhật theo controller của riêng mình).</p>
+
+<h3>7. ViewModel kiểu MVVM và Command</h3>
+
+<p>Hướng dẫn kiến trúc chính thức (<a href="https://docs.flutter.dev/app-architecture/guide" target="_blank" rel="noopener">Guide to app architecture</a>) chia mỗi tính năng thành <strong>View</strong> (widget) và <strong>ViewModel</strong> (class Dart giữ UI state và logic UI), quan hệ một-một, phía dưới là repository và service (tổ chức tầng học ở 8.2.1 App Architecture and Layers, chưa có bài). Trong <code>compass_app</code>, ViewModel <code>extends ChangeNotifier</code>: cập nhật state rồi <code>notifyListeners()</code>, View bọc trong <code>ListenableBuilder</code> build lại.</p>
+
+<p>Một ViewModel thường có nhiều <strong>hành động</strong> (tải, xoá, sửa), mỗi hành động có trạng thái riêng, dễ thành một đống <code>runningLoad</code>, <code>errorLoad</code>, <code>runningDelete</code>… Hướng dẫn <a href="https://docs.flutter.dev/app-architecture/design-patterns/command" target="_blank" rel="noopener">The command pattern</a> tách mỗi hành động thành một <strong>Command</strong>: một <code>ChangeNotifier</code> nhỏ bọc một hàm async, lộ ra <code>running</code>, <code>error</code>, <code>completed</code>, và tự chặn chạy chồng (bấm nút hai lần). Vì Command cũng là <code>Listenable</code>, View nghe riêng được từng Command.</p>
+
+<p><strong>Luồng chạy của <code>Command._execute</code></strong> (theo <code>compass_app/app/lib/utils/command.dart</code>):</p>
+
+<ol>
+  <li>Đang chạy thì bỏ qua lần gọi mới.</li>
+  <li>Đặt <code>_running = true</code>, xoá kết quả cũ, <code>notifyListeners()</code>: nút chuyển sang trạng thái đang tải.</li>
+  <li><code>await action()</code>; action trả về <code>Result&lt;T&gt;</code> (<code>Ok</code> hoặc <code>Error</code>, một sealed class, học ở <a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5</a>), không ném exception.</li>
+  <li><code>finally</code>: <code>_running = false</code>, <code>notifyListeners()</code>: View đọc <code>completed</code> hoặc <code>error</code>.</li>
+  <li>View xử lý xong kết quả (hiện SnackBar) thì gọi <code>clearResult()</code>, nếu không, lần notify sau lại thấy <code>error</code> và hiện SnackBar lần nữa.</li>
+</ol>
+
+<div class="mermaid">
+stateDiagram-v2
+    [*] --&gt; Idle
+    Idle --&gt; Running: "(2) execute, notify"
+    Running --&gt; Running: "(1) execute lại, bỏ qua"
+    Running --&gt; Completed: "(4) Ok, notify"
+    Running --&gt; Failed: "(4) Error, notify"
+    Completed --&gt; Idle: "(5) clearResult"
+    Failed --&gt; Idle: "(5) clearResult"
+</div>
+
+<pre data-lang="dart"><code>// lib/utils/command.dart
+import 'dart:async';
+import 'package:flutter/foundation.dart';
+import 'result.dart';
+
+typedef CommandAction0&lt;T&gt; = Future&lt;Result&lt;T&gt;&gt; Function();
+typedef CommandAction1&lt;T, A&gt; = Future&lt;Result&lt;T&gt;&gt; Function(A);
+
+abstract class Command&lt;T&gt; extends ChangeNotifier {
+  bool _running = false;
+  bool get running =&gt; _running;
+
+  Result&lt;T&gt;? _result;
+  bool get error =&gt; _result is Error;
+  bool get completed =&gt; _result is Ok;
+  Result? get result =&gt; _result;
+
+  void clearResult() {                                    // (5)
+    _result = null;
+    notifyListeners();
+  }
+
+  Future&lt;void&gt; _execute(CommandAction0&lt;T&gt; action) async {
+    if (_running) return;                                 // (1) chặn bấm hai lần
+
+    _running = true;                                      // (2)
+    _result = null;
+    notifyListeners();
+
+    try {
+      _result = await action();                           // (3)
+    } finally {
+      _running = false;                                   // (4)
+      notifyListeners();
+    }
+  }
+}
+
+class Command0&lt;T&gt; extends Command&lt;T&gt; {
+  Command0(this._action);
+  final CommandAction0&lt;T&gt; _action;
+  Future&lt;void&gt; execute() =&gt; _execute(_action);
+}
+
+class Command1&lt;T, A&gt; extends Command&lt;T&gt; {
+  Command1(this._action);
+  final CommandAction1&lt;T, A&gt; _action;
+  Future&lt;void&gt; execute(A argument) =&gt; _execute(() =&gt; _action(argument));
+}</code></pre>
+
+<p>Lấy từ <code>compass_app/app/lib/utils/command.dart</code> của flutter/samples; chỉ bỏ doc comment và viết <code>execute</code> dạng <code>=&gt;</code> thay cho <code>async { await ... }</code>. <code>Result</code>, <code>Ok</code>, <code>Error</code> nằm ở <code>utils/result.dart</code> cùng sample (lưu ý <code>Error</code> của sample che <code>Error</code> của <code>dart:core</code> trong file import nó). Tài liệu chính thức cũng nhắc package <a href="https://pub.dev/packages/command_it" target="_blank" rel="noopener"><code>command_it</code></a> nếu muốn bản dựng sẵn.</p>
+
+<p>Hai điều đáng chú ý về thiết kế này:</p>
+
+<ul>
+  <li><strong>Hai mức nghe.</strong> Nghe <em>Command</em> để biết hành động đang chạy hay lỗi; nghe <em>ViewModel</em> để biết dữ liệu đổi. Tách hai mức giúp spinner không làm build lại danh sách và ngược lại.</li>
+  <li><strong>Kết quả là state, không phải event.</strong> <code>error</code> tồn tại đến khi có người <code>clearResult()</code>. ChangeNotifier không có kênh event một lần như <code>SharedFlow</code>/<code>Channel</code> bên Android, nên View phải tự "tiêu thụ" kết quả; BLoC có <code>BlocListener</code> (<a href="bloc_cubit.md" target="_blank" rel="noopener">4.2.3 BLoC and Cubit</a>), Riverpod có <code>ref.listen</code> (<a href="riverpod.md" target="_blank" rel="noopener">4.2.2 Riverpod</a>).</li>
+</ul>
+
+<p>Đối chiếu Android: ViewModel ở đây <strong>không</strong> phải <code>androidx.lifecycle.ViewModel</code>. Flutter không tạo lại màn hình khi xoay, nên không cần kho giữ ViewModel qua configuration change; ViewModel chỉ là object thường mà một <code>State</code> (hoặc <code>provider</code>) tạo và huỷ, các getter cộng <code>notifyListeners()</code> thay cho <code>StateFlow&lt;UiState&gt;</code> (xem <a href="../../../../knowledge/android/docs/session_06/viewmodel.md" target="_blank" rel="noopener">ViewModel</a> bên Android).</p>
+
+<h2>Deep Dive: bên trong ChangeNotifier của package listen</h2>
+
+<p>Source <code>listen</code> 1.0.1 (<code>lib/src/listen.dart</code>, cùng mã nguồn với <code>change_notifier.dart</code> trước 3.50) giải thích các hành vi ở trên.</p>
+
+<p><strong>Mảng cố định thay cho list động.</strong> Listener nằm trong <code>List&lt;VoidCallback?&gt;</code> độ dài cố định, kèm <code>_count</code> là số listener thật. Đầy thì cấp phát mảng gấp đôi; xoá ngoài lúc notify thì dồn phần tử về trước, và nếu còn không quá nửa mảng thì cấp phát mảng nhỏ hơn. Mảng rỗng ban đầu là mảng tĩnh dùng chung (<code>_emptyListeners</code>). Thiết kế này có từ PR #71947 (Flutter 2.5); bản cũ chép toàn bộ danh sách mỗi lần notify.</p>
+
+<p><strong>Xoá listener trong lúc đang notify.</strong> <code>notifyListeners()</code> tăng <code>_notificationCallStackDepth</code>, chốt <code>end = _count</code> rồi duyệt <code>0..end</code>. Listener gọi <code>removeListener</code> trong lúc duyệt thì phần tử bị đặt thành <code>null</code> (không dồn mảng); khi lần duyệt ngoài cùng kết thúc (<code>depth</code> về 0) mảng mới được nén. Hệ quả:</p>
+
+<ul>
+  <li>Listener <strong>thêm vào trong lúc notify</strong> không được gọi ở lần đó (nằm sau <code>end</code>).</li>
+  <li>Listener <strong>bị gỡ trong lúc notify</strong> không được gọi nếu chưa tới lượt.</li>
+  <li><code>notifyListeners()</code> <strong>lồng nhau</strong> được phép; vì thế cần bộ đếm độ sâu thay vì một cờ.</li>
+  <li>Callback đăng ký hai lần mà gỡ một lần trong lúc notify vẫn được gọi tiếp (tài liệu <code>addListener</code> ghi rõ).</li>
+</ul>
+
+<p><strong>Lỗi trong listener.</strong> Mỗi lời gọi listener nằm trong <code>try/catch</code>; lỗi được chuyển cho <code>Listenable.onError(error, stack, ErrorContext.listener)</code>. Package <code>listen</code> là Dart thuần nên mặc định <code>onError</code> <strong>ném lại</strong> lỗi. Flutter thay hàm này trong <code>BindingBase.initInstances</code> (<code>_initListenable</code> ở <code>foundation/binding.dart</code>): lỗi listener được <code>FlutterError.reportError</code> với ngữ cảnh <em>"while dispatching notifications for Listenable"</em> rồi vòng duyệt <strong>tiếp tục</strong>; lỗi assert (dùng sau dispose, vốn là <code>StateError</code>) được ném lại dưới dạng <code>FlutterError</code>. Vì vậy trong app đang chạy, hành vi giống trước 3.50. Khác biệt lộ ra khi <strong>chưa có binding</strong> (code Dart thuần, hay <code>test()</code> thường chưa gọi <code>TestWidgetsFlutterBinding.ensureInitialized()</code>). Chạy thử với <code>listen</code> 1.0.1 trên Dart 3.13 cho thấy: lỗi của listener đầu tiên bay ra khỏi <code>notifyListeners()</code>, các listener sau <strong>không chạy</strong>, và vì <code>_notificationCallStackDepth--</code> không nằm trong <code>finally</code>, bộ đếm kẹt ở 1, nên <code>dispose()</code> sau đó (khi bật assert) báo nhầm "called during the call to notifyListeners()". Ở tầng Dart thuần, listener không nên ném lỗi.</p>
+
+<p><strong>Theo dõi rò rỉ.</strong> <code>addListener</code> (và constructor của <code>ValueNotifier</code>) gọi <code>maybeDispatchObjectCreation</code>, còn <code>dispose</code> báo đã huỷ, qua hai hook <code>Listenable.debugMaybeDispatchCreated</code>/<code>debugMaybeDispatchDisposed</code>. Constructor của <code>FlutterMemoryAllocations</code> (<code>foundation/memory_allocations.dart</code>, khi <code>kFlutterMemoryAllocationsEnabled</code>) nối hai hook này vào luồng sự kiện mà <code>leak_tracker</code> và DevTools đọc để phát hiện notifier không bao giờ được <code>dispose</code> (DevTools học ở 2.2.2 DevTools and Debugging, chưa có bài). Các lời gọi nằm trong <code>assert</code>, không tốn gì ở release.</p>
+
+<p><strong>Vì sao không dùng Stream?</strong> Sự kiện của <code>Stream</code> (<a href="../../session_01/async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>) đi qua microtask, có subscription object, có lỗi và done riêng. Với hàng nghìn listener nhỏ trong framework (mỗi <code>FocusNode</code>, <code>ScrollController</code>, animation tick mỗi frame), một mảng callback gọi đồng bộ rẻ hơn và dễ đoán thứ tự hơn; đổi lại là O(N) mỗi lần notify và gỡ (phần 2), nên <code>ChangeNotifier</code> hợp với số ít listener.</p>
+
+<h2>Ví dụ thực tế</h2>
+
+<h3>Ví dụ: màn danh sách chuyến đi của compass_app</h3>
+
+<p><strong>Bài toán</strong>: màn Home của app lên lịch trình du lịch hiện danh sách chuyến đi của người dùng. Khi mở màn hình: hiện spinner trong lúc tải, hiện nút "Thử lại" nếu lỗi. Vuốt một chuyến đi để xoá: chỉ bỏ dòng khỏi danh sách khi xoá thành công, rồi hiện SnackBar báo đã xoá hoặc báo lỗi.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li><code>HomeScreenContainer</code> (một <code>State</code>) tạo <code>HomeViewModel</code> trong <code>initState</code>, huỷ trong <code>dispose</code>.</li>
+  <li>Constructor ViewModel tạo <code>load = Command0(_load)..execute()</code>: tải ngay, <code>load</code> notify <code>running = true</code>.</li>
+  <li><code>ListenableBuilder</code> ngoài nghe <code>load</code>: đang chạy thì spinner, lỗi thì nút "Thử lại", xong thì trả về <code>child</code>.</li>
+  <li><code>child</code> là <code>ListenableBuilder</code> trong nghe <strong>ViewModel</strong>: dựng danh sách từ <code>viewModel.bookings</code>.</li>
+  <li><code>_load</code> lấy dữ liệu từ repository, gán vào field, <code>notifyListeners()</code> trong <code>finally</code>; <code>load</code> notify <code>running = false</code>.</li>
+  <li>Người dùng vuốt một dòng: <code>confirmDismiss</code> gọi <code>deleteBooking.execute(id)</code> và <code>await</code>.</li>
+  <li><code>_deleteBooking</code> xoá rồi tải lại danh sách; thành công thì <code>notifyListeners()</code> của ViewModel (builder trong build lại với danh sách mới).</li>
+  <li><code>finally</code> của <code>_execute</code> notify; <code>_onResult</code> (đăng ký bằng <code>addListener</code> trong <code>initState</code>) chạy <strong>đồng bộ ngay lúc đó</strong>, thấy <code>completed</code> hoặc <code>error</code>, gọi <code>clearResult()</code> rồi hiện SnackBar. Chỉ sau đó <code>await</code> ở bước 6 mới trả về.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant V as HomeScreen
+    participant VM as HomeViewModel
+    participant L as Command load
+    participant D as Command deleteBooking
+    participant R as BookingRepository
+    V-&gt;&gt;VM: (1) container tạo ViewModel
+    VM-&gt;&gt;L: (2) execute, running = true
+    L--&gt;&gt;V: (3) builder ngoài hiện spinner
+    L-&gt;&gt;R: (5) getBookingsList
+    R--&gt;&gt;VM: (5) Ok, gán bookings, notify
+    L--&gt;&gt;V: (3)(4) running = false, hiện danh sách
+    V-&gt;&gt;D: (6) vuốt dòng, execute(id)
+    D-&gt;&gt;R: (7) delete rồi tải lại
+    R--&gt;&gt;VM: (7) Ok, notify, danh sách build lại
+    D--&gt;&gt;V: (8) completed, _onResult, clearResult, SnackBar, rồi execute trả về
+</div>
+
+<pre data-lang="dart"><code>// lib/ui/home/view_models/home_viewmodel.dart
+import 'package:flutter/foundation.dart';
+import '../../../utils/command.dart';
+import '../../../utils/result.dart';
+
+class HomeViewModel extends ChangeNotifier {
+  HomeViewModel({
+    required BookingRepository bookingRepository,
+    required UserRepository userRepository,
+  })  : _bookingRepository = bookingRepository,
+        _userRepository = userRepository {
+    load = Command0(_load)..execute();                    // (2)
+    deleteBooking = Command1(_deleteBooking);
+  }
+
+  final BookingRepository _bookingRepository;             // repository private: View không chạm tới tầng dữ liệu
+  final UserRepository _userRepository;
+  List&lt;BookingSummary&gt; _bookings = [];
+  User? _user;
+
+  late Command0 load;
+  late Command1&lt;void, int&gt; deleteBooking;
+
+  List&lt;BookingSummary&gt; get bookings =&gt; _bookings;
+  User? get user =&gt; _user;
+
+  Future&lt;Result&gt; _load() async {
+    try {
+      final result = await _bookingRepository.getBookingsList();
+      switch (result) {
+        case Ok&lt;List&lt;BookingSummary&gt;&gt;():
+          _bookings = result.value;                       // (5)
+        case Error&lt;List&lt;BookingSummary&gt;&gt;():
+          return result;
+      }
+      final userResult = await _userRepository.getUser();
+      if (userResult case Ok&lt;User&gt;(:final value)) _user = value;
+      return userResult;
+    } finally {
+      notifyListeners();                                  // (5) báo dữ liệu đổi
+    }
+  }
+
+  Future&lt;Result&lt;void&gt;&gt; _deleteBooking(int id) async {
+    final resultDelete = await _bookingRepository.delete(id);
+    if (resultDelete is Error&lt;void&gt;) return resultDelete;
+
+    final reloaded = await _bookingRepository.getBookingsList(); // (7)
+    switch (reloaded) {
+      case Ok&lt;List&lt;BookingSummary&gt;&gt;():
+        _bookings = reloaded.value;
+        notifyListeners();                                // (7) chỉ báo khi dữ liệu đổi
+      case Error&lt;List&lt;BookingSummary&gt;&gt;():
+        return reloaded;
+    }
+    return reloaded;
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// lib/ui/home/widgets/home_screen_container.dart
+class _HomeScreenContainerState extends State&lt;HomeScreenContainer&gt; {
+  late final HomeViewModel _viewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    _viewModel = HomeViewModel(                           // (1)
+      bookingRepository: context.read&lt;BookingRepository&gt;(),
+      userRepository: context.read&lt;UserRepository&gt;(),
+    );
+  }
+
+  @override
+  void dispose() {
+    _viewModel.dispose();                                 // (1)
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =&gt;
+      HomeScreen(viewModel: _viewModel, logoutViewModel: widget.logoutViewModel);
+}</code></pre>
+
+<p><code>context.read&lt;T&gt;()</code> của package <code>provider</code> lấy repository đã được cung cấp ở gốc app mà không đăng ký phụ thuộc; nó được học ở <a href="provider.md" target="_blank" rel="noopener">4.2.1 Provider</a>, ở đây chỉ cần biết nó trả về một instance có sẵn.</p>
+
+<pre data-lang="dart"><code>// lib/ui/home/widgets/home_screen.dart (rút gọn)
+import 'package:material_ui/material_ui.dart';
+
+class _HomeScreenState extends State&lt;HomeScreen&gt; {
+  @override
+  void initState() {
+    super.initState();
+    widget.viewModel.deleteBooking.addListener(_onResult); // (8)
+  }
+
+  @override
+  void didUpdateWidget(covariant HomeScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    oldWidget.viewModel.deleteBooking.removeListener(_onResult);
+    widget.viewModel.deleteBooking.addListener(_onResult);
+  }
+
+  @override
+  void dispose() {
+    widget.viewModel.deleteBooking.removeListener(_onResult);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: ListenableBuilder(
+          listenable: widget.viewModel.load,              // (3) mức Command
+          builder: (context, child) {
+            if (widget.viewModel.load.running) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            if (widget.viewModel.load.error) {
+              return ErrorIndicator(
+                title: 'Không tải được chuyến đi',
+                label: 'Thử lại',
+                onPressed: widget.viewModel.load.execute,
+              );
+            }
+            return child!;
+          },
+          child: ListenableBuilder(
+            listenable: widget.viewModel,                 // (4) mức ViewModel
+            builder: (context, _) {
+              final bookings = widget.viewModel.bookings;
+              return ListView.builder(
+                itemCount: bookings.length,
+                itemBuilder: (_, index) =&gt; Dismissible(
+                  key: ValueKey(bookings[index].id),
+                  direction: DismissDirection.endToStart,
+                  confirmDismiss: (_) async {
+                    await widget.viewModel.deleteBooking.execute(bookings[index].id); // (6)
+                    return widget.viewModel.deleteBooking.completed; // luôn false: (8) đã clearResult
+                  },
+                  child: ListTile(title: Text(bookings[index].name)),
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _onResult() {                                      // (8)
+    final command = widget.viewModel.deleteBooking;
+    if (command.completed) {
+      command.clearResult();
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Đã xoá chuyến đi')),
+      );
+    }
+    if (command.error) {
+      command.clearResult();
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Không xoá được chuyến đi')),
+      );
+    }
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>compass_app/app/lib/ui/home/view_models/home_viewmodel.dart</code>, <code>ui/home/widgets/home_screen_container.dart</code> và <code>ui/home/widgets/home_screen.dart</code> của flutter/samples. Phần đổi: bỏ logging, <code>switch</code> lấy user viết gọn bằng <code>if-case</code>, <code>CustomScrollView</code> thay bằng <code>ListView</code>, chuỗi <code>AppLocalization</code> thay bằng chuỗi cứng (<code>ErrorIndicator</code> là widget của sample); comment "luôn false" là phần thêm.</p>
+
+<p>Đọc kỹ sample thấy ba điểm, đều suy ra từ cơ chế đã học:</p>
+
+<ul>
+  <li><strong><code>confirmDismiss</code> luôn trả về <code>false</code> khi xoá thành công.</strong> Vì notify đồng bộ (phần 2), <code>_onResult</code> đã <code>clearResult()</code> trước khi <code>await execute(...)</code> trả về, nên <code>completed</code> đọc ra <code>false</code> (mô phỏng bằng package <code>listen</code> cho đúng kết quả này). Dòng vẫn biến mất nhờ bước (7): danh sách tải lại không còn mục đó. Muốn <code>confirmDismiss</code> có nghĩa, để <code>_onResult</code> chỉ hiện SnackBar và <code>confirmDismiss</code> đọc <code>completed</code> rồi tự <code>clearResult()</code>.</li>
+  <li><strong><code>_load</code> notify sau dispose.</strong> <code>notifyListeners()</code> trong <code>finally</code> chạy cả khi <code>HomeScreenContainer</code> đã <code>dispose</code> ViewModel; rời màn Home lúc đang tải sẽ gặp assert "used after being disposed" ở debug, dưới dạng lỗi async không được bắt. Chặn bằng cờ <code>_disposed</code> như phần 3.</li>
+  <li><strong>Hai Command không được <code>dispose</code>.</strong> Khi màn hình đóng, các builder đã gỡ listener nên Command không còn ai nghe và được thu gom cùng ViewModel. Thêm <code>load.dispose()</code> vào <code>HomeViewModel.dispose</code> khi action đang chạy thì <code>finally</code> của <code>_execute</code> lại gặp đúng assert đó; dispose Command chỉ an toàn khi chắc không còn action nào chạy.</li>
+</ul>
+
+<p><strong>Kết quả</strong>: mở màn Home thấy spinner rồi danh sách. Vuốt xoá một dòng: dòng chỉ biến mất khi repository xoá thành công (nhờ danh sách tải lại), SnackBar hiện đúng một lần. <code>HomeViewModel</code> test được bằng <code>test()</code> thường với repository giả, như <code>compass_app/app/test/ui/results/results_viewmodel_test.dart</code> làm với <code>ResultsViewModel</code>.</p>
+
+<h3>Ví dụ: repository là nguồn đổi của router</h3>
+
+<p>Trong <code>compass_app</code>, <code>AuthRepository extends ChangeNotifier</code> và được đưa vào <code>GoRouter(refreshListenable: authRepository)</code> (<code>routing/router.dart</code>): đăng xuất ở đâu thì repository notify, router chạy lại <code>redirect</code> và đưa về <code>/login</code>, đúng mô hình "một nguồn, nhiều người nghe" của phần 1. Từ Flutter 3.50, repository ở tầng dữ liệu có thể chỉ phụ thuộc <code>package:listen</code> thay vì cả Flutter.</p>
+
+<h2>So sánh với các cách tiếp cận khác</h2>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Tiêu chí</th>
+      <th style="padding:8px 12px;text-align:left;"><code>setState</code></th>
+      <th style="padding:8px 12px;text-align:left;"><code>ChangeNotifier</code></th>
+      <th style="padding:8px 12px;text-align:left;"><code>ValueNotifier</code></th>
+      <th style="padding:8px 12px;text-align:left;"><code>Stream</code></th>
+      <th style="padding:8px 12px;text-align:left;">Android <code>ViewModel</code> + <code>StateFlow</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">State nằm ở đâu</td>
+      <td style="padding:8px 12px;"><code>State</code> của widget</td>
+      <td style="padding:8px 12px;">object Dart thường</td>
+      <td style="padding:8px 12px;">object Dart thường</td>
+      <td style="padding:8px 12px;">nguồn phát</td>
+      <td style="padding:8px 12px;"><code>ViewModel</code> (sống qua configuration change)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Tín hiệu mang gì</td>
+      <td style="padding:8px 12px;">không (build lại cả <code>build</code>)</td>
+      <td style="padding:8px 12px;">không, người nghe tự đọc</td>
+      <td style="padding:8px 12px;">không, người nghe đọc <code>value</code></td>
+      <td style="padding:8px 12px;">giá trị, lỗi, done</td>
+      <td style="padding:8px 12px;">giá trị</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Thời điểm gọi người nghe</td>
+      <td style="padding:8px 12px;">frame sau</td>
+      <td style="padding:8px 12px;">đồng bộ</td>
+      <td style="padding:8px 12px;">đồng bộ</td>
+      <td style="padding:8px 12px;">microtask (async)</td>
+      <td style="padding:8px 12px;">qua coroutine, trên dispatcher của collector</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Lọc trùng</td>
+      <td style="padding:8px 12px;">không</td>
+      <td style="padding:8px 12px;">tự viết</td>
+      <td style="padding:8px 12px;"><code>==</code></td>
+      <td style="padding:8px 12px;"><code>distinct()</code></td>
+      <td style="padding:8px 12px;"><code>equals</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Event một lần</td>
+      <td style="padding:8px 12px;">không</td>
+      <td style="padding:8px 12px;">tự quản (<code>clearResult</code>)</td>
+      <td style="padding:8px 12px;">không</td>
+      <td style="padding:8px 12px;">có (<code>broadcast</code>)</td>
+      <td style="padding:8px 12px;"><code>SharedFlow</code>/<code>Channel</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Test không cần widget</td>
+      <td style="padding:8px 12px;">không</td>
+      <td style="padding:8px 12px;">có</td>
+      <td style="padding:8px 12px;">có</td>
+      <td style="padding:8px 12px;">có</td>
+      <td style="padding:8px 12px;">có</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>So với <code>LiveData</code>: <code>LiveData</code> tự gỡ observer theo <code>LifecycleOwner</code>, còn <code>ChangeNotifier</code> không biết lifecycle; việc gỡ do widget lắng nghe đảm nhận (xem <a href="../../../../knowledge/android/docs/session_06/livedata.md" target="_blank" rel="noopener">LiveData</a>). <a href="provider.md" target="_blank" rel="noopener">4.2.1 Provider</a> đưa <code>ChangeNotifier</code> vào cây và tự <code>dispose</code>; <a href="riverpod.md" target="_blank" rel="noopener">4.2.2 Riverpod</a> và <a href="bloc_cubit.md" target="_blank" rel="noopener">4.2.3 BLoC and Cubit</a> dùng mô hình riêng. Bảng chọn giải pháp nằm ở <a href="../index.md" target="_blank" rel="noopener">Tổng quan Session 04</a>.</p>
+
+<h2>Khi nào nên và không nên dùng</h2>
+
+<p><strong>Nên dùng:</strong></p>
+
+<ul>
+  <li>ViewModel theo hướng dẫn kiến trúc chính thức (MVVM), đặc biệt khi team mới vào Flutter: không thêm thư viện, đọc source được trong một buổi.</li>
+  <li>Một giá trị đơn lẻ, bất biến cần chia sẻ giữa vài widget (<code>ValueNotifier&lt;ThemeMode&gt;</code>, <code>ValueNotifier&lt;int&gt;</code> số chưa đọc), hoặc state cục bộ mà chỉ một phần nhỏ của <code>build</code> đọc (thay <code>setState</code> bằng <code>ValueListenableBuilder</code> để thu hẹp rebuild).</li>
+  <li>Repository hoặc service cần báo "dữ liệu đổi" cho nhiều người nghe đồng bộ (router, scope).</li>
+  <li>Viết widget tái sử dụng nhận controller từ ngoài (giống <code>TextEditingController</code>).</li>
+</ul>
+
+<p><strong>Không nên dùng:</strong></p>
+
+<ul>
+  <li>Chuỗi sự kiện cần biến đổi theo thời gian (debounce ô tìm kiếm, gộp nhiều nguồn async, huỷ request cũ): dùng <code>Stream</code> và toán tử (<a href="rxdart_reactive_streams.md" target="_blank" rel="noopener">4.2.4 RxDart and Reactive Streams</a>) hoặc <code>EventTransformer</code> của BLoC.</li>
+  <li>Đồ thị state phụ thuộc lẫn nhau, cần cache, tự huỷ khi không ai dùng, tải lại theo tham số: Riverpod giải quyết sẵn, tự làm bằng <code>ChangeNotifier</code> sẽ phải viết lại những thứ đó.</li>
+  <li>Một notifier có rất nhiều người nghe hoặc notify hàng trăm lần mỗi giây với nhiều listener: chi phí O(N) mỗi lần; tách nhỏ hoặc dùng <code>InheritedModel</code>/<code>select</code>.</li>
+  <li>State thuần cục bộ, một widget, không logic (checkbox, tab): <code>setState</code> là đủ.</li>
+</ul>
+
+<h2>Sai lầm thường gặp</h2>
+
+<p><strong>1. Mutate object bên trong <code>ValueNotifier</code>.</strong> <code>notifier.value.add(x)</code> hay <code>notifier.value.name = 'Lan'</code> không gọi setter nên không ai được báo; UI chỉ đúng khi một thứ khác vô tình làm nó build lại. Sửa: gán object mới (<code>value = [...value, x]</code>, <code>value = value.copyWith(...)</code>), hoặc chuyển sang <code>ChangeNotifier</code> và tự <code>notifyListeners()</code>. Gọi <code>notifyListeners()</code> từ ngoài một <code>ValueNotifier</code> để "ép" báo cũng không hợp lệ: method đó <code>@protected</code>, analyzer cảnh báo.</p>
+
+<p><strong>2. Dùng notifier sau khi đã dispose, hoặc dispose notifier không thuộc về mình.</strong> Lỗi đầu thường xảy ra sau một <code>await</code> (phần 3). Lỗi sau: widget con <code>dispose</code> controller được truyền từ cha, làm cha dùng một object đã chết. Chỉ nơi gọi constructor mới <code>dispose</code>.</p>
+
+<p><strong>3. Tạo notifier trong <code>build</code>.</strong></p>
+
+<pre data-lang="dart"><code>// SAI: mỗi lần build tạo ViewModel mới, state mất, ViewModel cũ không bao giờ dispose.
+@override
+Widget build(BuildContext context) {
+  final viewModel = ProfileViewModel(repository);
+  return ListenableBuilder(listenable: viewModel, builder: ...);
+}</code></pre>
+
+<p>Sửa: tạo trong <code>initState</code> hoặc field <code>late final</code> của <code>State</code>, huỷ trong <code>dispose</code>; hoặc để <code>provider</code> tạo bằng <code>create</code>. Cùng loại lỗi: <code>Listenable.merge(...)</code> trong <code>build</code> (phần 6).</p>
+
+<p><strong>4. Gọi <code>notifyListeners()</code> trong lúc build.</strong> Gọi <code>viewModel.refresh()</code> (notify đồng bộ) ngay trong <code>build</code> làm listener <code>setState</code> giữa pha build: lỗi <em>"setState() or markNeedsBuild() called during build"</em>. Sửa: kích hoạt từ sự kiện người dùng, từ constructor/<code>initState</code> của người tạo ViewModel (như <code>Command0(_load)..execute()</code>, lúc chưa ai nghe), hoặc lùi sang sau frame bằng <code>WidgetsBinding.instance.addPostFrameCallback</code>.</p>
+
+<p><strong>5. Một <code>ListenableBuilder</code> bọc cả màn hình.</strong> Mọi notify build lại tất cả. Sửa: bọc đúng phần đọc dữ liệu, đưa phần tĩnh vào <code>child</code>, nghe Command riêng cho spinner như ví dụ compass. Ngược lại, đọc <code>viewModel.x</code> <strong>bên ngoài</strong> builder thì phần đó không bao giờ cập nhật.</p>
+
+<p><strong>6. Kết quả dùng một lần mà không "tiêu thụ".</strong> View <code>addListener</code> vào <strong>cả ViewModel</strong> và hiện SnackBar khi <code>error != null</code> mà không xoá: mọi lần notify sau (dữ liệu khác đổi) lại hiện SnackBar lỗi cũ (<a href="https://docs.flutter.dev/app-architecture/design-patterns/command" target="_blank" rel="noopener">The command pattern</a> mô tả đúng lỗi này). Sửa: xoá kết quả khi xử lý (<code>clearResult()</code> như <code>_onResult</code>), nghe riêng Command; và nhớ rằng sau khi listener đã xoá, code <code>await</code> phía sau sẽ không còn thấy kết quả (điểm <code>confirmDismiss</code> của compass).</p>
+
+<p><strong>7. Override <code>==</code>/<code>hashCode</code> trên <code>ChangeNotifier</code>.</strong> Sample <code>navigation_and_routing</code> so sánh hai <code>BookstoreAuth</code> theo <code>_signedIn</code> (override cả hai cho đúng hợp đồng <code>==</code>/<code>hashCode</code>, nhưng chọn sai loại class để override). <code>ChangeNotifier</code> là object mutable có danh tính, và framework dùng <code>!=</code> để phát hiện "đã đổi sang notifier khác": <code>didUpdateWidget</code> của <code>ListenableBuilder</code>/<code>ValueListenableBuilder</code> (<code>widget.listenable != oldWidget.listenable</code>), <code>InheritedNotifier.updateShouldNotify</code> và <code>update</code> của element (<code>oldNotifier != newNotifier</code>). Nếu cha đổi sang một instance khác đang cùng trạng thái, các chỗ đó coi là "bằng nhau", <strong>không gỡ listener khỏi instance cũ, không đăng ký instance mới</strong>. <code>hashCode</code> đổi theo state còn làm hỏng <code>Set</code>/<code>Map</code> chứa notifier. Trong sample, app chỉ có một <code>BookstoreAuth</code> nên lỗi không lộ ra, nhưng đó là mẫu không nên chép. Sửa: không override; muốn so sánh state thì so sánh dữ liệu (<code>a.signedIn == b.signedIn</code>).</p>
+
+<p><strong>8. Tự <code>addListener</code> mà không <code>removeListener</code>, hoặc bỏ qua <code>didUpdateWidget</code>.</strong> Lần notify sau gọi <code>setState</code> trên <code>State</code> đã dispose (lỗi <em>"setState() called after dispose()"</em>) và rò rỉ bộ nhớ; cha đổi sang ViewModel khác thì widget nghe nhầm object cũ. Sửa: dùng builder có sẵn, hoặc làm đủ bộ ba <code>initState</code>/<code>didUpdateWidget</code>/<code>dispose</code> như <code>_HomeScreenState</code>.</p>
+
+<h2>Lịch sử phát triển</h2>
+
+<ul>
+  <li><strong>2017 (trước 1.0)</strong>: thêm <code>ValueNotifier</code> (PR #8463) vì nhu cầu "một giá trị + báo khi đổi" lặp lại khắp nơi (controller, cờ trạng thái).</li>
+  <li><strong>8/2018</strong>: thêm <code>ValueListenableBuilder</code> (PR #19729), để widget nghe một <code>ValueListenable</code> mà không tự viết <code>StatefulWidget</code> đăng ký/gỡ listener.</li>
+  <li><strong>Flutter 2.5 (2021)</strong>: viết lại phần lưu listener (PR #71947): bỏ việc chép danh sách mỗi lần notify, chuyển sang mảng cố định với cơ chế null-hoá khi gỡ trong lúc notify, vì framework gọi <code>notifyListeners()</code> rất dày (animation, scroll).</li>
+  <li><strong>Flutter 3.7 (1/2023)</strong>: <code>ChangeNotifier</code> phát sự kiện tạo/huỷ object qua <code>MemoryAllocations</code> (PR #110230) cho công cụ phát hiện rò rỉ; Flutter 3.16 thêm <code>maybeDispatchObjectCreation</code> để lớp con báo ngay từ constructor (PR #133060).</li>
+  <li><strong>Flutter 3.10 (5/2023)</strong>: thêm <code>ListenableBuilder</code> (PR #116543), tên đúng nghĩa cho "builder nghe Listenable bất kỳ"; <code>AnimatedBuilder</code> thành lớp con của nó, vì tên cũ làm nhiều người không nghĩ tới việc dùng cho ViewModel. Cùng bản, Dart 3 class modifiers biến <code>ChangeNotifier</code> thành <code>mixin class</code> (PR #122546).</li>
+  <li><strong>2024</strong>: <a href="https://docs.flutter.dev/app-architecture" target="_blank" rel="noopener">Guide to app architecture</a> và sample <code>compass_app</code> khuyến nghị MVVM với ViewModel <code>ChangeNotifier</code>, <code>ListenableBuilder</code>, <code>Command</code> và <code>provider</code> cho DI: lần đầu Flutter có kiến trúc tham chiếu chính thức thay vì chỉ liệt kê lựa chọn.</li>
+  <li><strong>Flutter 3.41</strong>: tài liệu <code>ValueNotifier</code> thêm mục giới hạn về <code>==</code> và dữ liệu mutable (PR #179870).</li>
+  <li><strong>Flutter 3.50 (11/2026)</strong>: bốn class chuyển sang package Dart thuần <a href="https://pub.dev/packages/listen" target="_blank" rel="noopener"><code>listen</code></a> (repo <code>flutter/core-packages</code>, PR #189111, có từ 3.49.0-0.1.pre); <code>foundation.dart</code> export lại nên code Flutter không phải đổi. Lợi ích: tầng dữ liệu, domain, CLI, server dùng được đúng <code>ChangeNotifier</code> đó mà không phụ thuộc Flutter, và vẫn là <strong>cùng một kiểu</strong>. Để giữ hành vi cũ, binding nối <code>Listenable.onError</code> vào <code>FlutterError</code>, còn <code>FlutterMemoryAllocations</code> nối hook bộ nhớ (xem Deep Dive).</li>
+</ul>
+
+<h2>Kết nối hệ thống</h2>
+
+<p><strong>Tiên quyết:</strong></p>
+
+<ul>
+  <li><a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>: <code>setState</code>, dirty list, lifecycle <code>initState</code>/<code>didUpdateWidget</code>/<code>dispose</code>.</li>
+  <li><a href="../../session_03/widgets/inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>: <code>InheritedNotifier</code>, nền của <code>provider</code>.</li>
+  <li><a href="../../session_01/async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and async/await</a>: hành động async trong ViewModel và Command.</li>
+</ul>
+
+<p><strong>Liên quan:</strong></p>
+
+<ul>
+  <li><a href="../index.md" target="_blank" rel="noopener">Tổng quan Session 04</a>: ephemeral state và app state, bảng chọn giải pháp.</li>
+  <li><a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>: <code>mixin class</code>, <code>==</code>/<code>hashCode</code>, sealed <code>Result</code>.</li>
+  <li><a href="../../session_01/async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>: cơ chế báo bất đồng bộ, so với <code>ChangeNotifier</code> đồng bộ.</li>
+  <li>Android <a href="../../../../knowledge/android/docs/session_06/viewmodel.md" target="_blank" rel="noopener">ViewModel</a>, <a href="../../../../knowledge/android/docs/session_06/livedata.md" target="_blank" rel="noopener">LiveData</a>, <a href="../../../../knowledge/android/docs/session_07/design_pattern/observer/flow.md" target="_blank" rel="noopener">Flow</a> (<code>StateFlow</code>): đối chiếu ở mục So sánh.</li>
+</ul>
+
+<p><strong>Học tiếp:</strong></p>
+
+<ul>
+  <li><a href="provider.md" target="_blank" rel="noopener">4.2.1 Provider</a>: <code>ChangeNotifierProvider</code> tạo, phân phối và tự <code>dispose</code> ViewModel; <code>context.watch</code>/<code>select</code>.</li>
+  <li><a href="riverpod.md" target="_blank" rel="noopener">4.2.2 Riverpod</a>, <a href="bloc_cubit.md" target="_blank" rel="noopener">4.2.3 BLoC and Cubit</a>: mô hình state khác, có kênh event và đồ thị phụ thuộc.</li>
+  <li>8.2.1 App Architecture and Layers (chưa có bài): View, ViewModel, repository, service theo hướng dẫn chính thức.</li>
+  <li>8.1.1 GoRouter and Navigator 2.0 (chưa có bài): <code>refreshListenable</code>.</li>
+  <li>9.1.1 Animation Controller, Curves and Ticker (chưa có bài): <code>Animation</code> là <code>Listenable</code>, <code>AnimatedBuilder</code>.</li>
+  <li>11.1.1 Unit Testing and Mocking (chưa có bài): test ViewModel với repository giả.</li>
+</ul>
+
+<h2>Developer Curiosity Checklist</h2>
+
+<ul>
+  <li>Ba lần <code>notifyListeners()</code> liên tiếp trong một method đồng bộ làm listener chạy mấy lần, và <code>ListenableBuilder</code> build lại mấy lần?</li>
+  <li>Vì sao <code>ValueNotifier&lt;List&lt;int&gt;&gt;</code> không báo khi <code>value.add(1)</code>, còn <code>ValueNotifier&lt;int&gt;</code> báo khi <code>value++</code>?</li>
+  <li>Widget nằm trong tham số <code>child</code> của <code>ListenableBuilder</code> có build lại khi notifier báo không, và vì sao?</li>
+  <li>Một listener gỡ chính nó trong lúc đang được gọi thì các listener phía sau có bị bỏ qua không?</li>
+  <li>Từ Flutter 3.50, một listener ném exception trong <code>test()</code> chưa có binding thì khác gì khi app đang chạy?</li>
+  <li>Trong compass, vì sao màn Home nghe <code>load</code> và <code>viewModel</code> bằng hai <code>ListenableBuilder</code> lồng nhau thay vì một?</li>
+</ul>
+
+<h2>Tham khảo</h2>
+
+<ul>
+  <li>Package <a href="https://pub.dev/packages/listen" target="_blank" rel="noopener"><code>listen</code></a> 1.0.1 (publisher <code>flutter.dev</code>): README (ví dụ <code>ValueNotifier</code>, <code>ChangeNotifier</code>, <code>Listenable.merge</code>), CHANGELOG, source <code>lib/src/listen.dart</code> (<code>addListener</code>, <code>_removeAt</code>, <code>notifyListeners</code>, <code>dispose</code>, <code>ValueNotifier.value</code>, <code>_MergingListenable</code>, <code>Listenable.onError</code>).</li>
+  <li>Source Flutter 3.50.0: <code>packages/flutter/pubspec.yaml</code> (dependency <code>listen: ^1.0.1</code>), <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/lib/foundation.dart" target="_blank" rel="noopener">foundation.dart</a> (export lại từ <code>package:listen</code>), <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/lib/src/foundation/binding.dart" target="_blank" rel="noopener">foundation/binding.dart</a> (<code>_initListenable</code>), <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/lib/src/foundation/memory_allocations.dart" target="_blank" rel="noopener">foundation/memory_allocations.dart</a>, <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/lib/src/widgets/transitions.dart" target="_blank" rel="noopener">widgets/transitions.dart</a> (<code>AnimatedWidget</code>, <code>ListenableBuilder</code>, <code>AnimatedBuilder</code>), <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/lib/src/widgets/value_listenable_builder.dart" target="_blank" rel="noopener">widgets/value_listenable_builder.dart</a>.</li>
+  <li>API: <a href="https://api.flutter.dev/flutter/foundation/ChangeNotifier-class.html" target="_blank" rel="noopener">ChangeNotifier</a>, <a href="https://api.flutter.dev/flutter/foundation/ValueNotifier-class.html" target="_blank" rel="noopener">ValueNotifier</a>, <a href="https://api.flutter.dev/flutter/foundation/Listenable-class.html" target="_blank" rel="noopener">Listenable</a>, <a href="https://api.flutter.dev/flutter/widgets/ListenableBuilder-class.html" target="_blank" rel="noopener">ListenableBuilder</a>, <a href="https://api.flutter.dev/flutter/widgets/ValueListenableBuilder-class.html" target="_blank" rel="noopener">ValueListenableBuilder</a>.</li>
+  <li>Sample trong <code>packages/flutter/examples/api</code> (Flutter 3.50): <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/examples/api/lib/widgets/transitions/listenable_builder.0.dart" target="_blank" rel="noopener">listenable_builder.0.dart</a> (focus), <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/examples/api/lib/widgets/transitions/listenable_builder.1.dart" target="_blank" rel="noopener">listenable_builder.1.dart</a> (<code>ValueNotifier</code>), <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/examples/api/lib/widgets/transitions/listenable_builder.2.dart" target="_blank" rel="noopener">listenable_builder.2.dart</a> (<code>ChangeNotifier</code>), <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/examples/api/lib/widgets/transitions/listenable_builder.3.dart" target="_blank" rel="noopener">listenable_builder.3.dart</a> (list), <a href="https://github.com/flutter/flutter/blob/master/packages/flutter/examples/api/lib/widgets/value_listenable_builder/value_listenable_builder.0.dart" target="_blank" rel="noopener">value_listenable_builder.0.dart</a> (<code>child</code>).</li>
+  <li><a href="https://github.com/flutter/samples" target="_blank" rel="noopener">flutter/samples</a>:
+<ul>
+  <li><code>compass_app</code>: <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/utils/command.dart" target="_blank" rel="noopener">utils/command.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/utils/result.dart" target="_blank" rel="noopener">utils/result.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/home/view_models/home_viewmodel.dart" target="_blank" rel="noopener">ui/home/view_models/home_viewmodel.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/home/widgets/home_screen.dart" target="_blank" rel="noopener">ui/home/widgets/home_screen.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/home/widgets/home_screen_container.dart" target="_blank" rel="noopener">ui/home/widgets/home_screen_container.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/auth/logout/widgets/logout_button.dart" target="_blank" rel="noopener">ui/auth/logout/widgets/logout_button.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/routing/router.dart" target="_blank" rel="noopener">routing/router.dart</a> (<code>refreshListenable</code>), <a href="https://github.com/flutter/samples/blob/main/compass_app/app/test/ui/results/results_viewmodel_test.dart" target="_blank" rel="noopener">test/ui/results/results_viewmodel_test.dart</a>.</li>
+  <li><code>navigation_and_routing</code>: <a href="https://github.com/flutter/samples/blob/main/navigation_and_routing/lib/src/auth.dart" target="_blank" rel="noopener">lib/src/auth.dart</a>, <a href="https://github.com/flutter/samples/blob/main/navigation_and_routing/lib/src/app.dart" target="_blank" rel="noopener">lib/src/app.dart</a>.</li>
+  <li><code>form_app</code>: <a href="https://github.com/flutter/samples/blob/main/form_app/lib/src/sign_in_http.dart" target="_blank" rel="noopener">lib/src/sign_in_http.dart</a>.</li>
+</ul></li>
+  <li>Hướng dẫn kiến trúc: <a href="https://docs.flutter.dev/app-architecture/guide" target="_blank" rel="noopener">Guide to app architecture</a>, <a href="https://docs.flutter.dev/app-architecture/case-study/ui-layer" target="_blank" rel="noopener">UI layer case study</a>, <a href="https://docs.flutter.dev/app-architecture/design-patterns/command" target="_blank" rel="noopener">The command pattern</a>.</li>
+  <li><a href="https://docs.flutter.dev/data-and-backend/state-mgmt/simple" target="_blank" rel="noopener">Simple app state management</a> và <a href="https://docs.flutter.dev/data-and-backend/state-mgmt/ephemeral-vs-app" target="_blank" rel="noopener">Ephemeral vs app state</a>.</li>
+  <li>Pull request: <a href="https://github.com/flutter/flutter/pull/189111" target="_blank" rel="noopener">#189111</a> (chuyển sang package <code>listen</code>), <a href="https://github.com/flutter/flutter/pull/71947" target="_blank" rel="noopener">#71947</a> (hiệu năng ChangeNotifier), <a href="https://github.com/flutter/flutter/pull/116543" target="_blank" rel="noopener">#116543</a> (ListenableBuilder), <a href="https://github.com/flutter/flutter/pull/122546" target="_blank" rel="noopener">#122546</a> (class modifiers), <a href="https://github.com/flutter/flutter/pull/133060" target="_blank" rel="noopener">#133060</a> (sự kiện tạo object), <a href="https://github.com/flutter/flutter/pull/179870" target="_blank" rel="noopener">#179870</a> (tài liệu ValueNotifier), <a href="https://github.com/flutter/flutter/pull/19729" target="_blank" rel="noopener">#19729</a> (ValueListenableBuilder), <a href="https://github.com/flutter/flutter/pull/8463" target="_blank" rel="noopener">#8463</a> (ValueNotifier).</li>
+</ul>
+    `
+  },
+  'flutter-provider': {
+    title: 'Provider',
+    summary: 'Provider là package bọc InheritedWidget. Nó đặt một object vào một nhánh của cây widget và quản lý vòng đời của object đó (tạo lazy khi có người đọc lần đầu, dispose khi nhánh rời cây). Widget con cháu lấy object theo kiểu, và tự chọn có đăng ký rebuild hay không bằng watch, read hoặc select. Bài giải thích cơ chế InheritedProvider, cách đọc giá trị, ProxyProvider, và cách dùng provider làm dependency injection như sample compass_app.',
+    status: 'published',
+    difficulty: 'intermediate',
+    estimatedReadingTime: '27 phút',
+    depth: 'deep-dive',
+    tags: ['flutter', 'session-04', 'state-management', 'provider', 'change-notifier', 'dependency-injection', 'inherited-widget', 'rebuild'],
+    domain: 'Flutter Development',
+    module: 'Session 04: State Management & Reactive Programming',
+    prerequisites: ['flutter.widgets.inherited_widget', 'flutter.widgets.stateless_stateful'],
+    related: ['flutter.async.streams', 'flutter.async.futures_async_await', 'flutter.dart.classes_mixins_sealed', 'flutter.styling.material_cupertino'],
+    learningOutcomes: [
+      'Giải thích được provider dựng trên InheritedWidget thế nào, gồm việc InheritedProvider tạo giá trị lazy, nối Listenable vào cơ chế notify bằng markNeedsNotifyDependents, và context.select đăng ký aspect để chỉ rebuild khi giá trị chọn ra thay đổi.',
+      'Phân biệt được context.watch, context.read, context.select, Consumer và Selector, và biết khi nào dùng từng cách.',
+      'Phân biệt được ChangeNotifierProvider(create) với ChangeNotifierProvider.value về quyền sở hữu object và việc dispose.',
+      'Áp dụng được MultiProvider, ProxyProvider và ChangeNotifierProxyProvider để làm dependency injection theo tầng như compass_app, gồm đổi cấu hình local/remote và thay bằng fake trong test.',
+      'Debug được ProviderNotFoundException, lỗi gọi read trong build hoặc watch ngoài build, provider đặt sai tầng và lỗi dùng nhầm .value.'
+    ],
+    knowledgeGap: 'Không hiểu provider thì chỉ học thuộc "watch để rebuild, read để gọi hàm" mà không giải thích được vì sao màn hình được push không thấy provider của màn trước, vì sao ViewModel bị dispose hai lần hoặc không bao giờ được dispose, vì sao context.select trên một List không làm widget rebuild, hay vì sao đăng ký AuthRepositoryRemote rồi đọc AuthRepository lại báo ProviderNotFoundException. Ở tầng kiến trúc, thiếu kiến thức này khiến repository bị tạo rải rác trong widget, không đổi được giữa dữ liệu local và remote, và test phải gọi server thật.',
+    updatedAt: '2026-11-28',
+    readTime: '27 phút',
+    content: `
+<h2>Vấn đề cần giải quyết</h2>
+
+<p>Ở <a href="changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>, state được gom vào một object <code>ChangeNotifier</code> (ViewModel) và UI lắng nghe nó bằng <code>ListenableBuilder</code>. Còn lại ba câu hỏi mà <code>ChangeNotifier</code> không tự trả lời:</p>
+
+<ol>
+  <li><strong>Ai tạo object, và ai dispose nó?</strong> State dùng chung (người dùng đang đăng nhập, danh sách yêu thích) cần sống lâu hơn một màn hình, nhưng vẫn phải được <code>dispose</code> khi không còn ai dùng, nếu không listener và subscription bị rò rỉ.</li>
+  <li><strong>Widget ở sâu lấy object bằng cách nào?</strong> Truyền qua constructor là prop drilling, vấn đề mà <a href="../../session_03/widgets/inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a> đã nêu. Còn tự viết <code>InheritedNotifier</code> thì mỗi kiểu dữ liệu cần một class với một hàm <code>of()</code> riêng:</li>
+</ol>
+
+<pre data-lang="dart"><code>// Tự viết cho từng kiểu: FavoritesScope, AuthScope, SettingsScope...
+class FavoritesScope extends InheritedNotifier&lt;Favorites&gt; {
+  const FavoritesScope({super.key, required super.notifier, required super.child});
+
+  static Favorites of(BuildContext context) =&gt;
+      context.dependOnInheritedWidgetOfExactType&lt;FavoritesScope&gt;()!.notifier!;
+}
+// Còn phải tự giữ Favorites trong một State, tự gọi dispose(),
+// và không có cách nào rebuild chỉ khi "một phần" của Favorites đổi.</code></pre>
+
+<ol>
+  <li><strong>Các tầng nối với nhau thế nào?</strong> Repository cần service (API client, database), ViewModel cần repository. Mỗi ViewModel tự <code>new</code> repository thì không đổi được giữa dữ liệu thật và local, test không thay được bằng bản giả. Android có Hilt; framework Flutter không có DI chuẩn.</li>
+</ol>
+
+<p>Package <code>provider</code> gom cả ba việc: đặt object vào cây kèm vòng đời, cho con cháu lấy theo kiểu với mức rebuild chọn được, và nối các object phụ thuộc nhau. Hướng dẫn kiến trúc chính thức của Flutter dùng nó cho dependency injection.</p>
+
+<h2>Sau khi học xong</h2>
+
+<ul>
+  <li>Giải thích được provider dựng trên InheritedWidget thế nào, gồm việc InheritedProvider tạo giá trị lazy, nối Listenable vào cơ chế notify bằng markNeedsNotifyDependents, và context.select đăng ký aspect để chỉ rebuild khi giá trị chọn ra thay đổi.</li>
+  <li>Phân biệt được context.watch, context.read, context.select, Consumer và Selector, và biết khi nào dùng từng cách.</li>
+  <li>Phân biệt được ChangeNotifierProvider(create) với ChangeNotifierProvider.value về quyền sở hữu object và việc dispose.</li>
+  <li>Áp dụng được MultiProvider, ProxyProvider và ChangeNotifierProxyProvider để làm dependency injection theo tầng như compass_app, gồm đổi cấu hình local/remote và thay bằng fake trong test.</li>
+  <li>Debug được ProviderNotFoundException, lỗi gọi read trong build hoặc watch ngoài build, provider đặt sai tầng và lỗi dùng nhầm .value.</li>
+</ul>
+
+<h2>Provider là gì?</h2>
+
+<p><code>provider</code> là package bọc <code>InheritedWidget</code>. Nó đặt một object vào một nhánh của cây widget và <strong>quản lý vòng đời</strong> của object đó: tạo lazy khi có người đọc lần đầu, dispose khi nhánh rời cây. Widget con cháu lấy object <strong>theo kiểu</strong>, và tự chọn có đăng ký rebuild hay không bằng <code>watch</code>, <code>read</code> hoặc <code>select</code>.</p>
+
+<p><strong>Mental model: bảng tin của 3.1.2, có thêm người giữ kho.</strong> Người giữ kho chỉ mang đồ ra khi có người hỏi lần đầu (lazy), gọi báo những ai trong sổ khi món đồ tự thay đổi (<code>notifyListeners</code>), và dọn đồ khi nhánh bị gỡ (<code>dispose</code>). Người đọc chọn: đọc và ký sổ (<code>watch</code>), đọc lướt (<code>read</code>), hoặc ký sổ chỉ cho một dòng cụ thể (<code>select</code>).</p>
+
+<h2>Cách hoạt động</h2>
+
+<p>Bài dùng package <code>provider</code> 6.1.5+1 (bản mới nhất trên pub.dev, phát hành 8/2025). Ví dụ chuyển thể từ <a href="https://github.com/flutter/samples" target="_blank" rel="noopener">flutter/samples</a>, vốn import Material bằng <code>package:material_ui/material_ui.dart</code> (xem <a href="../../session_03/styling/material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>). <code>ChangeNotifier</code> và <code>Listenable</code> coi như đã biết từ <a href="changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>.</p>
+
+<pre data-lang="yaml"><code># pubspec.yaml
+dependencies:
+  provider: ^6.1.5</code></pre>
+
+<h3>1. Provider&lt;T&gt;: đặt object vào cây, tạo lazy, dispose khi rời cây</h3>
+
+<p>Mọi loại provider trong package đều là lớp con của <code>InheritedProvider&lt;T&gt;</code>. Dạng đơn giản nhất là <code>Provider&lt;T&gt;</code>, nhận ba tham số chính:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Tham số</th>
+      <th style="padding:8px 12px;text-align:left;">Ý nghĩa</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>create: (context) =&gt; T</code></td>
+      <td style="padding:8px 12px;">Hàm tạo object. Mặc định chỉ chạy <strong>lần đầu có người đọc</strong>, không chạy lúc provider được gắn vào cây</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>dispose: (context, value) {...}</code></td>
+      <td style="padding:8px 12px;">Chạy khi provider rời cây (unmount), và chỉ chạy nếu object đã từng được tạo</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>lazy: false</code></td>
+      <td style="padding:8px 12px;">Ép tạo object ngay lần build đầu của provider</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Provider tìm theo <strong>kiểu chính xác</strong> giống như <code>InheritedWidget</code>. <code>Provider(create: (_) =&gt; DestinationRepositoryRemote(...))</code> đăng ký kiểu <code>DestinationRepositoryRemote</code>, nên <code>context.read&lt;DestinationRepository&gt;()</code> không tìm thấy nó. Muốn đọc theo interface thì phải khai báo kiểu interface, bằng <code>Provider&lt;DestinationRepository&gt;(...)</code> hoặc ép <code>as DestinationRepository</code> trong <code>create</code> như compass_app.</p>
+
+<p><code>Provider&lt;T&gt;</code> <strong>không lắng nghe</strong> object, nên dành cho object không phát thông báo thay đổi: service, repository, use case. Đặt <code>Listenable</code>/<code>Stream</code> vào nó bị chặn ở bản debug (lỗi 7 ở "Sai lầm thường gặp").</p>
+
+<p>Bên trong <code>create</code>, <code>context</code> là context của chính provider, nên gọi <code>context.read()</code> để lấy các provider <strong>phía trên</strong> nó. Đây là cách nối phụ thuộc đơn giản nhất.</p>
+
+<h4>Ví dụ: use case của compass_app chỉ được tạo khi màn hình cần</h4>
+
+<p><strong>Bài toán</strong>: compass_app (app lên kế hoạch chuyến đi) có <code>BookingCreateUseCase</code> cần ba repository. Nó chỉ dùng ở màn tạo chuyến đi, nên không cần tạo nó (và ba repository) lúc app khởi động.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li><code>MultiProvider</code> ở gốc gắn các provider vào cây. Chưa object nào được tạo.</li>
+  <li>Người dùng mở màn tạo chuyến đi. Builder của route gọi <code>context.read&lt;BookingCreateUseCase&gt;()</code>.</li>
+  <li>Provider của use case thấy giá trị chưa có, nên gọi <code>create</code>. Trong <code>create</code>, <code>context.read()</code> hỏi lần lượt ba repository phía trên. Repository nào chưa có thì được tạo ngay lúc đó, cũng theo kiểu lazy.</li>
+  <li>Lần đọc sau trả lại đúng instance đã tạo.</li>
+  <li>Khi <code>MultiProvider</code> rời cây (app đóng, hoặc test kết thúc), mỗi provider đã tạo object sẽ gọi <code>dispose</code> của nó.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant Root as MultiProvider
+    participant UC as "Provider BookingCreateUseCase"
+    participant Repo as "Provider các Repository"
+    participant Route as "GoRoute builder"
+    Root-&gt;&gt;UC: (1) mount, chưa tạo gì
+    Route-&gt;&gt;UC: (2) context.read
+    UC-&gt;&gt;Repo: (3) create gọi context.read x3
+    Repo--&gt;&gt;UC: tạo repository lazy rồi trả về
+    UC--&gt;&gt;Route: (3) BookingCreateUseCase mới
+    Route-&gt;&gt;UC: (4) đọc lại, cùng instance
+    Root-&gt;&gt;UC: (5) unmount, gọi dispose nếu có
+</div>
+
+<pre data-lang="dart"><code>// lib/config/dependencies.dart (compass_app)
+import 'package:provider/provider.dart';
+import 'package:provider/single_child_widget.dart';
+
+List&lt;SingleChildWidget&gt; _sharedProviders = [
+  Provider(
+    lazy: true, // mặc định đã là lazy; sample ghi rõ cho dễ đọc
+    // (3) create chạy lần đầu có người đọc; context.read() lấy provider phía trên.
+    create: (context) =&gt; BookingCreateUseCase(
+      destinationRepository: context.read(),
+      activityRepository: context.read(),
+      bookingRepository: context.read(),
+    ),
+  ),
+  Provider(
+    lazy: true,
+    create: (context) =&gt; BookingShareUseCase.withSharePlus(),
+  ),
+];</code></pre>
+
+<p>Lấy nguyên từ <code>compass_app/app/lib/config/dependencies.dart</code>. Comment là phần thêm.</p>
+
+<p><strong>Kết quả</strong>: breakpoint trong <code>create</code> không dừng lúc app khởi động, chỉ dừng một lần khi mở màn tạo chuyến đi. Kiểu của <code>context.read()</code> không cần ghi vì Dart suy ra từ kiểu tham số constructor (<code>required DestinationRepository destinationRepository</code>).</p>
+
+<h3>2. ChangeNotifierProvider: create hay .value</h3>
+
+<p><code>ChangeNotifierProvider&lt;T extends ChangeNotifier&gt;</code> kế thừa <code>ListenableProvider</code>: khi giá trị được tạo, nó <code>addListener</code> lên object; khi rời cây, nó <code>removeListener</code>. Thứ duy nhất <code>ChangeNotifierProvider</code> thêm vào so với <code>ListenableProvider</code> là tự gọi <code>dispose()</code> của object.</p>
+
+<p>Hai constructor khác nhau ở <strong>quyền sở hữu</strong>:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;"></th>
+      <th style="padding:8px 12px;text-align:left;"><code>ChangeNotifierProvider(create: ...)</code></th>
+      <th style="padding:8px 12px;text-align:left;"><code>ChangeNotifierProvider.value(value: ...)</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Ai tạo object</td>
+      <td style="padding:8px 12px;">Provider, lazy, đúng một lần</td>
+      <td style="padding:8px 12px;">Bên ngoài tạo sẵn rồi đưa vào</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Ai dispose</td>
+      <td style="padding:8px 12px;">Provider, khi rời cây</td>
+      <td style="padding:8px 12px;"><strong>Không ai</strong>. Bên tạo phải tự dispose</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Khi widget cha build lại</td>
+      <td style="padding:8px 12px;"><code>create</code> không chạy lại, object được giữ</td>
+      <td style="padding:8px 12px;">Nếu <code>value</code> là instance khác (<code>!=</code>), dependent được báo và provider chuyển sang lắng nghe object mới</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Dùng khi</td>
+      <td style="padding:8px 12px;">Provider là chủ của object</td>
+      <td style="padding:8px 12px;">Object đã có chủ: phần tử của một list, object tạo ở <code>main</code>, object truyền sang route mới</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Quy tắc ngắn: <strong>tạo mới thì dùng <code>create</code>, đưa vào object có sẵn thì dùng <code>.value</code>.</strong> Làm ngược lại là một trong những lỗi phổ biến nhất (xem "Sai lầm thường gặp").</p>
+
+<h4>Ví dụ: danh sách yêu thích dùng chung cho hai màn hình</h4>
+
+<p><strong>Bài toán</strong>: sample <code>testing_app</code> có màn Home (100 mục, mỗi mục có nút tim) và màn Favorites (các mục đã thả tim). Hai màn là hai trang riêng trên cùng một <code>Navigator</code> (GoRouter, <code>/favorites_page</code> là route con của <code>/</code>), nhưng cùng phải thấy một danh sách yêu thích.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li><code>ChangeNotifierProvider&lt;Favorites&gt;</code> đặt <strong>phía trên</strong> <code>MaterialApp.router</code>. Mọi route nằm dưới <code>Navigator</code> của <code>MaterialApp</code> nên đều nhìn thấy nó.</li>
+  <li>Lần đầu một <code>ItemTile</code> gọi <code>context.watch&lt;Favorites&gt;()</code>, provider gọi <code>create</code> để tạo <code>Favorites</code>, rồi gọi <code>addListener</code> lên object đó (<code>startListening</code>).</li>
+  <li>Người dùng bấm tim. <code>add()</code> sửa list rồi gọi <code>notifyListeners()</code>.</li>
+  <li>Listener của provider không rebuild ngay: nó đánh dấu element của provider là dirty và ghi nhớ "cần báo dependent" (chi tiết ở Deep Dive).</li>
+  <li>Ở frame kế tiếp, provider build lại và gọi <code>notifyClients</code>. Mọi widget đã <code>watch</code> nhận <code>didChangeDependencies</code> rồi build lại.</li>
+  <li>App đóng, provider rời cây. Nó gỡ listener rồi gọi <code>Favorites.dispose()</code>.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant Tile as ItemTile
+    participant P as "ChangeNotifierProvider Favorites"
+    participant F as Favorites
+    Tile-&gt;&gt;P: (2) context.watch, ký sổ dependent
+    P-&gt;&gt;F: (2) create rồi addListener
+    Tile-&gt;&gt;F: (3) add(itemNo)
+    F-&gt;&gt;P: (4) notifyListeners gọi markNeedsNotifyDependents
+    Note over P: (5) frame sau, build rồi notifyClients
+    P-&gt;&gt;Tile: (5) didChangeDependencies, rebuild
+    P-&gt;&gt;F: (6) unmount, removeListener rồi dispose
+</div>
+
+<pre data-lang="dart"><code>// lib/models/favorites.dart (testing_app)
+import 'package:material_ui/material_ui.dart'; // ChangeNotifier được export lại qua đây
+
+class Favorites extends ChangeNotifier {
+  final List&lt;int&gt; _favoriteItems = [];
+
+  List&lt;int&gt; get items =&gt; _favoriteItems;
+
+  void add(int itemNo) {
+    _favoriteItems.add(itemNo);
+    notifyListeners(); // (3)
+  }
+
+  void remove(int itemNo) {
+    _favoriteItems.remove(itemNo);
+    notifyListeners();
+  }
+}
+
+// lib/main.dart (testing_app)
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+class TestingApp extends StatelessWidget {
+  const TestingApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // (1) Đặt trên MaterialApp, nên route Home và route Favorites đều thấy.
+    return ChangeNotifierProvider&lt;Favorites&gt;(
+      create: (context) =&gt; Favorites(), // (2) tạo lazy; (6) tự dispose khi rời cây
+      child: MaterialApp.router(
+        title: 'Testing Sample',
+        theme: ThemeData(colorSchemeSeed: Colors.blue),
+        routerConfig: router(), // GoRouter có route '/' và '/favorites_page'
+      ),
+    );
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>testing_app/lib/models/favorites.dart</code> và <code>testing_app/lib/main.dart</code>. Phần thêm: comment, và bỏ <code>visualDensity</code> khỏi <code>ThemeData</code> cho gọn.</p>
+
+<p><strong>Kết quả</strong>: thả tim "Item 3" ở Home thì Favorites có "Item 3"; bỏ tim ở Favorites thì quay lại Home thấy icon viền rỗng. Dời <code>ChangeNotifierProvider</code> xuống <strong>bên trong</strong> builder của route Home thì mở Favorites ném <code>ProviderNotFoundException</code>, vì trang Favorites là anh em của trang Home dưới <code>Navigator</code>, không phải con cháu (lỗi 5).</p>
+
+<h3>3. Đọc giá trị: watch, read, select, Consumer, Selector</h3>
+
+<p>Có năm cách đọc. Tất cả đều quy về <code>Provider.of&lt;T&gt;(context, listen: ...)</code>, cộng với một cơ chế lọc rebuild:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Cách đọc</th>
+      <th style="padding:8px 12px;text-align:left;">Đăng ký rebuild</th>
+      <th style="padding:8px 12px;text-align:left;">Gọi ở đâu</th>
+      <th style="padding:8px 12px;text-align:left;">Ghi chú</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>context.watch&lt;T&gt;()</code></td>
+      <td style="padding:8px 12px;">Có, mỗi khi <code>T</code> báo đổi</td>
+      <td style="padding:8px 12px;"><code>build</code>, <code>didChangeDependencies</code></td>
+      <td style="padding:8px 12px;">Bằng <code>Provider.of&lt;T&gt;(context)</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>context.read&lt;T&gt;()</code></td>
+      <td style="padding:8px 12px;">Không</td>
+      <td style="padding:8px 12px;">Callback sự kiện, <code>initState</code>, <code>create</code> của provider khác</td>
+      <td style="padding:8px 12px;">Bằng <code>Provider.of&lt;T&gt;(context, listen: false)</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>context.select&lt;T, R&gt;((T t) =&gt; r)</code></td>
+      <td style="padding:8px 12px;">Có, nhưng chỉ khi <code>r</code> mới <strong>khác</strong> <code>r</code> cũ (so sánh sâu với list/map/set)</td>
+      <td style="padding:8px 12px;">Chỉ trong <code>build</code></td>
+      <td style="padding:8px 12px;">Lọc ở tầng <code>InheritedElement</code>, không tạo widget mới</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Consumer&lt;T&gt;(builder: (context, value, child) =&gt; ...)</code></td>
+      <td style="padding:8px 12px;">Có</td>
+      <td style="padding:8px 12px;">Trong cây widget</td>
+      <td style="padding:8px 12px;">Tạo một <code>BuildContext</code> mới bên dưới, nên chỉ phần <code>builder</code> rebuild. Tham số <code>child</code> giữ nguyên subtree không phụ thuộc <code>T</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Selector&lt;T, R&gt;(selector: ..., builder: ...)</code></td>
+      <td style="padding:8px 12px;">Có, rồi lọc theo <code>R</code></td>
+      <td style="padding:8px 12px;">Trong cây widget</td>
+      <td style="padding:8px 12px;">Dạng widget của <code>select</code>, có thêm <code>shouldRebuild</code> để tự so sánh</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Hai quy tắc cần nhớ, giống hệt quy tắc dependOn/get ở 3.1.2:</p>
+
+<ul>
+  <li><strong>Giá trị dùng để vẽ UI thì phải đăng ký</strong> (<code>watch</code>, <code>select</code>, <code>Consumer</code>, <code>Selector</code>). Nếu không, UI hiển thị giá trị cũ.</li>
+  <li><strong>Giá trị chỉ dùng khi một hành động xảy ra thì dùng <code>read</code> ngay trong callback.</strong> <code>read</code> trong <code>build</code> rồi giữ kết quả cho <code>onPressed</code> vẫn chạy, nhưng tài liệu provider khuyên tránh: khi refactor, ai đó sẽ dùng chính biến đó để vẽ UI mà quên đổi sang <code>watch</code>.</li>
+</ul>
+
+<p>So với Compose: <code>watch</code> gần giống <code>collectAsStateWithLifecycle()</code>, <code>read</code> gần giống gọi hàm ViewModel trong <code>onClick</code>, <code>select</code> gần giống <code>map().distinctUntilChanged()</code> trên Flow. Khác ở chỗ provider lọc lúc <strong>notify</strong>, trong <code>InheritedElement</code>, không tạo luồng dữ liệu mới.</p>
+
+<h4>Ví dụ: chỉ rebuild đúng mục vừa thả tim</h4>
+
+<p><strong>Bài toán</strong>: trong <code>testing_app</code>, mỗi <code>ItemTile</code> gọi <code>context.watch&lt;Favorites&gt;()</code>, nên thả tim một mục làm <strong>mọi</strong> <code>ItemTile</code> đang hiển thị build lại, dù mỗi mục chỉ cần biết "mình có trong danh sách không".</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li>Trong <code>build</code>, <code>ItemTile</code> gọi <code>context.select((Favorites f) =&gt; f.items.contains(itemNo))</code>. Hàm chọn chạy ngay một lần và trả về <code>false</code>.</li>
+  <li><code>select</code> đăng ký <code>ItemTile</code> làm dependent kèm một <strong>aspect</strong>: closure "chạy lại hàm chọn với giá trị mới, rồi so với <code>false</code>" (chi tiết ở Deep Dive).</li>
+  <li>Người dùng thả tim mục 7. <code>Favorites.notifyListeners()</code> khiến provider báo các dependent.</li>
+  <li>Với từng dependent, provider chạy aspect. <code>ItemTile(7)</code> thấy <code>true != false</code> nên được <code>didChangeDependencies</code> và build lại. Các <code>ItemTile</code> khác vẫn ra <code>false</code>, không bị đánh dấu, không build lại.</li>
+  <li>Nút tim dùng <code>context.read&lt;Favorites&gt;()</code> trong <code>onPressed</code>, nên bản thân lần đọc này không đăng ký gì.</li>
+</ol>
+
+<div class="mermaid">
+flowchart TD
+    A["(1) ItemTile.build gọi select"] --&gt; B["(2) Ký sổ dependent kèm aspect"]
+    C["(3) Favorites.notifyListeners"] --&gt; D{"(4) Aspect: giá trị chọn ra có khác không?"}
+    B --&gt; D
+    D --&gt;|"Khác, ItemTile 7"| E["didChangeDependencies, rebuild"]
+    D --&gt;|"Giống, ItemTile khác"| F["Bỏ qua"]
+    G["(5) onPressed gọi read"] --&gt; C
+</div>
+
+<pre data-lang="dart"><code>// lib/screens/home.dart (testing_app), bản dùng select
+class ItemTile extends StatelessWidget {
+  final int itemNo;
+
+  const ItemTile(this.itemNo, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // (1)(2) Chỉ đăng ký một bool, không đăng ký cả Favorites.
+    final isFavorite = context.select((Favorites f) =&gt; f.items.contains(itemNo));
+
+    return ListTile(
+      leading: CircleAvatar(
+        backgroundColor: Colors.primaries[itemNo % Colors.primaries.length],
+      ),
+      title: Text('Item $itemNo', key: Key('text_$itemNo')),
+      trailing: IconButton(
+        key: Key('icon_$itemNo'),
+        icon: Icon(isFavorite ? Icons.favorite : Icons.favorite_border),
+        onPressed: () {
+          // (5) Hành động: đọc một lần, không đăng ký.
+          final favorites = context.read&lt;Favorites&gt;();
+          isFavorite ? favorites.remove(itemNo) : favorites.add(itemNo); // (3)
+        },
+      ),
+    );
+  }
+}
+
+// lib/screens/favorites.dart (testing_app), dùng Consumer
+class FavoritesPage extends StatelessWidget {
+  const FavoritesPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Favorites')), // không rebuild khi Favorites đổi
+      body: Consumer&lt;Favorites&gt;(
+        builder: (context, value, child) =&gt; value.items.isNotEmpty
+            ? ListView.builder(
+                itemCount: value.items.length,
+                itemBuilder: (context, index) =&gt; FavoriteItemTile(value.items[index]),
+              )
+            : const Center(child: Text('No favorites added.')),
+      ),
+    );
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>testing_app/lib/screens/home.dart</code> và <code>favorites.dart</code>. Sample gốc dùng <code>context.watch&lt;Favorites&gt;()</code> trong <code>ItemTile</code> và hiện <code>SnackBar</code> sau khi bấm. Bản dùng <code>select</code> là phần thêm để minh hoạ. <code>FavoritesPage</code> giữ nguyên cách dùng <code>Consumer</code> của sample, chỉ lược bớt padding.</p>
+
+<p><strong>Kết quả</strong>: bật "Track widget rebuilds" trong DevTools (2.2.2 DevTools and Debugging, chưa có bài). Bản <code>watch</code> build lại mọi <code>ItemTile</code> đang hiển thị mỗi lần thả tim; bản <code>select</code> chỉ build lại mục vừa bấm. Ở <code>FavoritesPage</code>, <code>AppBar</code> không build lại vì chỉ <code>builder</code> của <code>Consumer</code> là dependent. Hàm chọn phải trả về giá trị như <code>bool</code>; trả về chính <code>f.items</code> thì widget <strong>không bao giờ</strong> rebuild (lỗi 6).</p>
+
+<h3>4. MultiProvider và ProxyProvider: nối các object phụ thuộc nhau</h3>
+
+<p><strong><code>MultiProvider</code></strong> chỉ là cú pháp: <code>MultiProvider(providers: [A, B, C], child: app)</code> tương đương lồng <code>A(child: B(child: C(child: app)))</code> (nhờ package <code>nested</code>). Vì vậy <strong>thứ tự trong list là thứ tự trên/dưới</strong>: provider đứng sau đọc được provider đứng trước, ngược lại thì ném <code>ProviderNotFoundException</code>.</p>
+
+<p><code>context.read()</code> trong <code>create</code> chỉ đọc <strong>một lần</strong>. Nếu B cần cập nhật mỗi khi A thay đổi (A notify, hoặc A bị thay instance), dùng <strong>ProxyProvider</strong>:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Loại</th>
+      <th style="padding:8px 12px;text-align:left;">Khi A đổi thì làm gì</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ProxyProvider&lt;A, B&gt;(update: (context, a, previous) =&gt; B(...))</code></td>
+      <td style="padding:8px 12px;">Gọi <code>update</code>. Nếu trả về instance khác <code>previous</code> thì dispose bản cũ (nếu có <code>dispose</code>) và báo dependent của B</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ChangeNotifierProxyProvider&lt;A, B&gt;(create: ..., update: (context, a, b) =&gt; b!..cậpNhật(a))</code></td>
+      <td style="padding:8px 12px;"><code>create</code> tạo B <strong>một lần</strong>. <code>update</code> nhận B cũ, cập nhật nó theo A, rồi trả về <strong>chính nó</strong>. B tự <code>notifyListeners</code> khi state của nó đổi. Provider tự dispose B khi rời cây</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ProxyProvider2</code> … <code>ProxyProvider6</code></td>
+      <td style="padding:8px 12px;">Như trên, với 2 đến 6 phụ thuộc</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Với <code>ChangeNotifierProxyProvider</code>, đừng tạo B mới trong <code>update</code>: state của B sẽ mất mỗi lần A đổi. Tài liệu của provider khuyên "<code>create</code> một lần, <code>update</code> thì sửa".</p>
+
+<h4>Ví dụ: hồ sơ người dùng tự tải lại khi đăng nhập hoặc đăng xuất</h4>
+
+<p><strong>Bài toán</strong>: trong compass_app, <code>AuthRepository</code> là <code>ChangeNotifier</code> và gọi <code>notifyListeners()</code> sau khi đăng nhập hoặc đăng xuất. Ta muốn một <code>UserProfileViewModel</code> dùng chung cho mọi màn hình, tự tải hồ sơ khi đăng nhập và tự xoá khi đăng xuất.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li>Trong <code>MultiProvider</code>, <code>ChangeNotifierProxyProvider&lt;AuthRepository, UserProfileViewModel&gt;</code> đứng <strong>sau</strong> <code>AuthRepository</code> và <code>UserRepository</code>.</li>
+  <li>Lần đầu có người đọc, provider gọi <code>create</code> (lấy <code>UserRepository</code> bằng <code>context.read()</code>), rồi <strong>gọi <code>update</code> ngay sau đó</strong>. Trong <code>update</code>, provider đọc <code>AuthRepository</code> theo cách có đăng ký: proxy là dependent của <code>AuthRepository</code>.</li>
+  <li><code>update</code> gọi <code>onAuthChanged(auth)</code>. Hàm này <code>await auth.isAuthenticated</code>, rồi tải hồ sơ qua <code>UserRepository</code> và <code>notifyListeners()</code>.</li>
+  <li>Người dùng đăng xuất. <code>AuthRepository.notifyListeners()</code> báo các dependent, trong đó có element của proxy.</li>
+  <li>Proxy build lại và gọi <code>update(context, auth, profile)</code>, trả về <strong>cùng instance</strong> nên provider không báo gì thêm. <code>onAuthChanged</code> thấy <code>false</code>, xoá <code>_user</code> và <code>notifyListeners()</code>; widget đang <code>watch</code> hồ sơ build lại.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant Auth as "AuthRepository (ChangeNotifier)"
+    participant Proxy as ChangeNotifierProxyProvider
+    participant VM as UserProfileViewModel
+    participant UI as "Widget watch VM"
+    Proxy-&gt;&gt;VM: (2) create rồi update lần đầu
+    Proxy-&gt;&gt;Auth: (2) đọc có đăng ký, proxy là dependent
+    VM-&gt;&gt;VM: (3) onAuthChanged tải hồ sơ
+    VM-&gt;&gt;UI: (3) notifyListeners
+    Auth-&gt;&gt;Proxy: (4) logout gọi notifyListeners
+    Proxy-&gt;&gt;VM: (5) update cùng instance, gọi onAuthChanged
+    VM-&gt;&gt;UI: (5) xoá hồ sơ, notifyListeners
+</div>
+
+<pre data-lang="dart"><code>// lib/ui/profile/user_profile_viewmodel.dart (phần thêm, dùng class của compass_app)
+import 'package:flutter/foundation.dart';
+
+class UserProfileViewModel extends ChangeNotifier {
+  UserProfileViewModel({required UserRepository userRepository})
+      : _userRepository = userRepository;
+
+  final UserRepository _userRepository;
+  bool? _wasAuthenticated;
+  bool _disposed = false;
+  User? _user;
+
+  User? get user =&gt; _user;
+
+  // (3)(5) Gọi từ update của proxy. Hàm await trước khi notify,
+  // nên không bao giờ notifyListeners đồng bộ trong lúc provider đang build.
+  Future&lt;void&gt; onAuthChanged(AuthRepository auth) async {
+    final authenticated = await auth.isAuthenticated;
+    if (_disposed || authenticated == _wasAuthenticated) return;
+    _wasAuthenticated = authenticated;
+
+    if (!authenticated) {
+      _user = null; // (5)
+      notifyListeners();
+      return;
+    }
+    final result = await _userRepository.getUser();
+    if (_disposed) return; // tránh notify sau dispose (xem 4.1.1)
+    if (result case Ok&lt;User&gt;(:final value)) {
+      _user = value;
+      notifyListeners(); // (3)
+    }
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+}
+
+// lib/config/dependencies.dart: thêm vào cuối providersRemote (phần thêm)
+ChangeNotifierProxyProvider&lt;AuthRepository, UserProfileViewModel&gt;( // (1)
+  create: (context) =&gt; UserProfileViewModel(userRepository: context.read()), // (2)
+  update: (context, auth, profile) =&gt; profile!..onAuthChanged(auth), // (2)(5) cùng instance
+),</code></pre>
+
+<p><code>AuthRepository</code>, <code>UserRepository</code>, <code>User</code>, <code>Result</code>/<code>Ok</code> là class có thật của compass_app (<code>data/repositories/auth/auth_repository.dart</code>, <code>data/repositories/user/user_repository.dart</code>, <code>utils/result.dart</code>). <code>UserProfileViewModel</code> và dòng proxy là phần thêm để minh hoạ. Sample gốc tải hồ sơ trong <code>HomeViewModel</code>, không dùng ProxyProvider.</p>
+
+<p><strong>Kết quả</strong>: đăng nhập thì widget hiện tên người dùng, đăng xuất thì tên biến mất mà không màn hình nào phải tự "xoá hồ sơ". Log trong <code>update</code> cho thấy nó chạy ngay sau <code>create</code>, rồi mỗi lần <code>AuthRepository</code> notify, và <strong>không</strong> chạy khi chính <code>UserProfileViewModel</code> notify.</p>
+
+<h3>5. FutureProvider và StreamProvider</h3>
+
+<p>Hai provider này đưa giá trị <strong>hiện tại</strong> của một <code>Future</code> hoặc <code>Stream</code> vào cây. Kiến thức nền nằm ở <a href="../../session_01/async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and async/await</a> và <a href="../../session_01/async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>.</p>
+
+<ul>
+  <li><code>initialData</code> <strong>bắt buộc</strong> (từ provider 5.0), nên dependent luôn có giá trị để vẽ trước khi <code>Future</code> hoàn tất hoặc <code>Stream</code> phát phần tử đầu.</li>
+  <li>Có lỗi mà không truyền <code>catchError</code> thì provider chỉ <code>FlutterError.reportError</code>, giá trị giữ nguyên; muốn biến lỗi thành state thì truyền <code>catchError: (context, error) =&gt; ...</code>.</li>
+  <li><code>StreamProvider</code> subscribe khi có người đọc lần đầu, <code>cancel</code> khi rời cây. Phần tử mới được so với giá trị cũ bằng <code>==</code> (hoặc <code>updateShouldNotify</code>); khác thì dependent được báo.</li>
+</ul>
+
+<p>Chúng hợp với giá trị đơn giản, chỉ đọc (cấu hình tải một lần, trạng thái kết nối, người dùng hiện tại từ stream xác thực). Cần loading/error/retry hoặc hành động từ UI thì bọc vào ViewModel <code>ChangeNotifier</code>.</p>
+
+<h4>Ví dụ: đồng hồ dùng chung cho các nhãn "cập nhật x phút trước"</h4>
+
+<p><strong>Bài toán</strong>: nhiều widget hiện "cập nhật 3 phút trước" và phải tự đổi theo thời gian. Mỗi widget tự tạo <code>Timer</code> thì tốn và lệch nhau; một stream phát <code>DateTime</code> mỗi phút đặt ở gốc là đủ.</p>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li><code>StreamProvider&lt;DateTime&gt;</code> có <code>initialData</code> là thời điểm hiện tại, nên nhãn vẽ được ngay.</li>
+  <li>Lần đầu một nhãn <code>watch</code>, provider subscribe vào <code>Stream.periodic</code>.</li>
+  <li>Mỗi phút stream phát <code>DateTime</code> mới. Giá trị khác giá trị cũ nên các nhãn build lại.</li>
+  <li>Provider rời cây thì subscription bị cancel.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant Label as UpdatedAgoLabel
+    participant SP as "StreamProvider DateTime"
+    participant S as Stream.periodic
+    SP--&gt;&gt;Label: (1) initialData
+    Label-&gt;&gt;SP: (2) watch lần đầu
+    SP-&gt;&gt;S: (2) listen
+    S--&gt;&gt;SP: (3) DateTime mới mỗi phút
+    SP-&gt;&gt;Label: (3) báo dependent, rebuild
+    SP-&gt;&gt;S: (4) unmount, cancel
+</div>
+
+<pre data-lang="dart"><code>// lib/main.dart
+StreamProvider&lt;DateTime&gt;(
+  initialData: DateTime.now(), // (1)
+  create: (_) =&gt; Stream.periodic(const Duration(minutes: 1), (_) =&gt; DateTime.now()), // (2)(3)
+  child: const MyApp(),
+);
+
+// lib/widgets/updated_ago_label.dart
+class UpdatedAgoLabel extends StatelessWidget {
+  const UpdatedAgoLabel({super.key, required this.updatedAt});
+
+  final DateTime updatedAt;
+
+  @override
+  Widget build(BuildContext context) {
+    final now = context.watch&lt;DateTime&gt;(); // (3) rebuild mỗi phút
+    final minutes = now.difference(updatedAt).inMinutes;
+    return Text(minutes &lt; 1 ? 'vừa cập nhật' : 'cập nhật $minutes phút trước');
+  }
+}</code></pre>
+
+<p>Tình huống trung tính, viết cho bài này.</p>
+
+<p><strong>Kết quả</strong>: mọi nhãn đổi cùng lúc mỗi phút, app chỉ có một timer. Vì tra cứu theo kiểu, nhiều provider cùng kiểu (<code>DateTime</code>, <code>int</code>, <code>String</code>) thì widget chỉ thấy cái gần nhất; khi đó nên bọc giá trị vào kiểu riêng (<code>class Clock</code>).</p>
+
+<h2>Deep Dive: bên trong InheritedProvider</h2>
+
+<p>Phần này đọc source provider 6.1.5+1 (<code>lib/src/inherited_provider.dart</code>, <code>provider.dart</code>, <code>listenable_provider.dart</code>, <code>proxy_provider.dart</code>, <code>selector.dart</code>) để giải thích vì sao các quy tắc ở trên đúng. Các hook của <code>InheritedElement</code> được override ở đây (<code>updateDependencies</code>, <code>setDependencies</code>, <code>notifyDependent</code>, <code>notifyClients</code>) đã giới thiệu ở <a href="../../session_03/widgets/inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>.</p>
+
+<h3>Ba lớp: widget, InheritedWidget, InheritedElement</h3>
+
+<pre data-lang="text"><code>InheritedProvider&lt;T&gt;                 (SingleChildStatelessWidget, cái bạn viết)
+  └─ build ra _InheritedProviderScope&lt;T?&gt;   (một InheritedWidget, updateShouldNotify luôn false)
+        └─ element: _InheritedProviderScopeElement&lt;T?&gt;   (InheritedElement, giữ giá trị)
+              └─ _DelegateState: _CreateInheritedProviderState (create/update/dispose)
+                                 hoặc _ValueInheritedProviderState (.value)</code></pre>
+
+<ul>
+  <li><strong>Giá trị sống trong element, không sống trong widget.</strong> Widget provider bị tạo lại mỗi lần cha build, nhưng element giữ <code>_value</code> cũ, nên <code>create</code> không chạy lại và viết <code>ChangeNotifierProvider(create: ...)</code> ngay trong <code>build</code> vẫn an toàn.</li>
+  <li><strong>Key tra cứu là <code>_InheritedProviderScope&lt;T?&gt;</code>.</strong> <code>Provider.of&lt;T&gt;</code> gọi <code>getElementForInheritedWidgetOfExactType&lt;_InheritedProviderScope&lt;T?&gt;&gt;()</code>, một lần đọc map O(1) như 3.1.2 đã mô tả. Nếu <code>listen: true</code>, nó gọi thêm <code>dependOnInheritedWidgetOfExactType</code> để ký sổ. Không tìm thấy, và <code>T</code> không nullable, thì ném <code>ProviderNotFoundException</code>. Kiểu là kiểu <strong>chính xác</strong>, nên <code>AuthRepositoryRemote</code> khác <code>AuthRepository</code>.</li>
+  <li><strong>Từ provider 6.0</strong>, key dùng <code>T?</code> cho cả hai trường hợp, nên <code>Provider&lt;Model&gt;</code> và <code>Provider&lt;Model?&gt;</code> không còn là hai provider khác nhau. Đọc <code>context.watch&lt;Model?&gt;()</code> khi không có provider thì trả về <code>null</code> thay vì ném lỗi.</li>
+</ul>
+
+<h3>Lazy: giá trị được tạo trong getter</h3>
+
+<p>Ở lần đọc đầu tiên, getter <code>value</code> của <code>_CreateInheritedProviderState</code> gọi <code>create(element)</code>, rồi <code>update</code> nếu có (ProxyProvider), rồi <code>startListening(element, value)</code> nếu provider có hàm này. <code>build()</code> của element chỉ chạm vào <code>value</code> khi <code>lazy == false</code>. Đó là toàn bộ cơ chế lazy.</p>
+
+<p>Khi <code>create</code> đang chạy, element bật một khoá debug: gọi <code>context.watch()</code> trong <code>create</code> bị chặn với lỗi "Tried to listen to an InheritedWidget in a life-cycle that will never be called again", vì <code>create</code> chỉ chạy một lần nên không xử lý được lần thay đổi sau. Trong <code>create</code> chỉ dùng <code>read</code>; cần cập nhật theo phụ thuộc thì dùng ProxyProvider.</p>
+
+<h3>Vì sao updateShouldNotify luôn trả về false</h3>
+
+<p>Với <code>InheritedWidget</code> thường, dependent chỉ được báo khi <strong>cha build lại</strong> và tạo widget mới. <code>ChangeNotifier</code> thay đổi mà không có ai build lại cha cả. Provider giải bài này bằng một đường khác:</p>
+
+<ol>
+  <li><code>ListenableProvider._startListening</code> gọi <code>value.addListener(element.markNeedsNotifyDependents)</code>.</li>
+  <li><code>markNeedsNotifyDependents()</code> gọi <code>markNeedsBuild()</code> lên element của provider và bật cờ <code>_shouldNotifyDependents</code>.</li>
+  <li>Ở frame sau, <code>build()</code> của element thấy cờ đang bật, nên gọi <code>notifyClients(widget)</code>. Cơ chế notify chuẩn của <code>InheritedElement</code> chạy, rồi gọi <code>notifyDependent</code> cho từng dependent.</li>
+</ol>
+
+<p>Vì đường notify đi qua <code>build</code>, nhiều lần <code>notifyListeners()</code> trong cùng một frame chỉ gây <strong>một</strong> lượt rebuild cho dependent. <code>updateShouldNotify</code> trả về <code>false</code> để đường "cha build lại" thông thường không báo thừa. Trường hợp <code>.value</code> nhận instance mới thì <code>update()</code> của element tự so sánh (<code>willUpdateDelegate</code>: <code>!=</code> hoặc <code>updateShouldNotify</code> bạn truyền vào) rồi tự gọi <code>notifyClients</code>.</p>
+
+<h3>select: aspect là một closure</h3>
+
+<p><code>context.select</code> tính <code>selected = selector(value)</code>, rồi gọi <code>dependOnInheritedElement(element, aspect: closure)</code>. Closure đó trả về <code>!DeepCollectionEquality().equals(selector(newValue), selected)</code>. Element của provider override hai hàm:</p>
+
+<ul>
+  <li><code>updateDependencies</code> gom các closure vào một <code>_Dependency</code> cho mỗi dependent. Nó lên lịch một microtask để lần <code>build</code> sau của dependent <strong>xoá và gom lại</strong> từ đầu. Nhờ vậy, mỗi lần build có danh sách selector mới với giá trị <code>selected</code> mới. Nếu dependent từng gọi <code>watch</code> (aspect <code>null</code>), nó được đánh dấu "đăng ký tất cả" và từ đó luôn được báo.</li>
+  <li><code>notifyDependent</code> bỏ qua dependent đã dirty (đằng nào nó cũng build lại). Với các dependent còn lại, nó chạy từng closure, gặp closure trả về <code>true</code> thì gọi <code>didChangeDependencies()</code>.</li>
+</ul>
+
+<div class="mermaid">
+flowchart TD
+    N["(1) ChangeNotifier.notifyListeners"] --&gt; M["(2) markNeedsNotifyDependents, markNeedsBuild"]
+    M --&gt; B["(3) Frame sau: element.build gọi notifyClients"]
+    B --&gt; D{"Dependent đăng ký kiểu gì?"}
+    D --&gt;|"watch, Consumer"| R["didChangeDependencies, rebuild"]
+    D --&gt;|"select"| S{"Chạy closure: giá trị chọn ra khác?"}
+    S --&gt;|"Khác"| R
+    S --&gt;|"Giống"| K["Bỏ qua"]
+</div>
+
+<p>Hệ quả: hàm chọn chạy ở <strong>mỗi lần notify</strong> cho mọi dependent dùng <code>select</code>, nên phải rẻ và không có side effect (gọi <code>read</code>/<code>watch</code>/<code>select</code> bên trong bị assert chặn). So sánh là <strong>sâu</strong> giữa giá trị mới và giá trị đã lưu, nên một list bị sửa tại chỗ luôn "bằng" chính nó (lỗi 6).</p>
+
+<p><code>Selector</code> widget đi theo một đường khác. Nó <code>watch</code> cả provider (dependent "đăng ký tất cả"), nhưng trong <code>build</code> nó so giá trị chọn ra với giá trị cũ, rồi trả lại <strong>widget đã cache</strong> nếu không đổi. <code>Selector</code> vẫn build, nhưng subtree của <code>builder</code> thì không. <code>context.select</code> chặn sớm hơn, ở tầng <code>notifyDependent</code>.</p>
+
+<h3>ProxyProvider: update chạy khi nào</h3>
+
+<p>Trong ProxyProvider, <code>update</code> đọc phụ thuộc bằng <code>Provider.of(context)</code> (có đăng ký), nên element của proxy là dependent của phụ thuộc. Khi phụ thuộc báo đổi, element của proxy nhận <code>didChangeDependencies</code>, bật cờ <code>_isBuildFromExternalSources</code> và build lại. Lúc đó <code>_CreateInheritedProviderState.build</code> gọi <code>update(element, _value)</code>. Nếu giá trị trả về khác giá trị cũ, provider gỡ listener cũ, gọi <code>dispose</code> cho giá trị cũ và báo dependent của proxy. Nếu trả về cùng instance (dạng <code>ChangeNotifierProxyProvider</code>), nó không làm gì thêm. Cờ này tồn tại để lần build do chính <code>markNeedsNotifyDependents</code> gây ra <strong>không</strong> gọi <code>update</code> thừa.</p>
+
+<h2>Ví dụ thực tế</h2>
+
+<h3>Bài toán chính: dependency injection theo tầng trong compass_app</h3>
+
+<p>compass_app là sample đi kèm hướng dẫn <a href="https://docs.flutter.dev/app-architecture" target="_blank" rel="noopener">docs.flutter.dev/app-architecture</a>; trang case study về dependency injection viết rằng các team ở Google khuyên dùng <code>package:provider</code> cho DI. App dùng provider có kỷ luật:</p>
+
+<ul>
+  <li><strong>Service và repository</strong> được đăng ký bằng provider ở gốc, theo kiểu interface.</li>
+  <li><strong>ViewModel không nằm trong provider.</strong> Nó được tạo ở builder của route bằng <code>context.read()</code> rồi truyền cho màn hình qua constructor; màn hình lắng nghe bằng <code>ListenableBuilder</code> (4.1.1).</li>
+  <li><strong>Hai cấu hình</strong>, mỗi cấu hình một entry point: <code>providersLocal</code> (dữ liệu local, luôn đăng nhập) và <code>providersRemote</code> (gọi server).</li>
+</ul>
+
+<p><strong>Luồng chạy</strong>:</p>
+
+<ol>
+  <li><code>main_development.dart</code> gọi <code>runApp(MultiProvider(providers: providersLocal, child: MainApp()))</code>. <code>main_staging.dart</code> dùng <code>providersRemote</code>. Phần còn lại của app không biết đang chạy cấu hình nào.</li>
+  <li><code>MainApp.build</code> gọi <code>context.read()</code> để lấy <code>AuthRepository</code> và đưa vào <code>router(...)</code>. GoRouter dùng nó làm <code>refreshListenable</code>.</li>
+  <li>Người dùng mở <code>/search</code>. Builder của route tạo <code>SearchFormViewModel(continentRepository: context.read(), itineraryConfigRepository: context.read())</code>. <code>ContinentRepositoryLocal</code> được tạo lazy lúc này, và nó lại <code>read</code> <code>LocalDataService</code>.</li>
+  <li>ViewModel được truyền cho <code>SearchFormScreen</code> qua constructor; màn hình không biết gì về provider.</li>
+  <li>Màn Home dùng <code>HomeScreenContainer</code> (<code>StatefulWidget</code>): tạo <code>HomeViewModel</code> trong <code>initState</code> bằng <code>context.read&lt;...&gt;()</code>, gọi <code>dispose()</code> trong <code>dispose</code>.</li>
+  <li>Người dùng đăng xuất. <code>AuthRepositoryRemote</code> gọi <code>notifyListeners()</code>. GoRouter (đang lắng nghe qua <code>refreshListenable</code>) chạy <code>_redirect</code>. Hàm này đọc <code>context.read&lt;AuthRepository&gt;().isAuthenticated</code> và chuyển sang <code>/login</code>.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant Main as "main_development / main_staging"
+    participant MP as "MultiProvider (providersLocal / Remote)"
+    participant App as MainApp
+    participant Route as "GoRoute builder"
+    participant VM as ViewModel
+    participant Screen as "Screen (ListenableBuilder)"
+    Main-&gt;&gt;MP: (1) chọn list provider
+    App-&gt;&gt;MP: (2) read AuthRepository cho router
+    Route-&gt;&gt;MP: (3) read repository, tạo lazy
+    Route-&gt;&gt;VM: (3) new ViewModel
+    Route-&gt;&gt;Screen: (4) truyền VM qua constructor
+    Screen-&gt;&gt;VM: (5) lắng nghe, Container dispose khi rời cây
+    MP--&gt;&gt;App: (6) AuthRepository notify, redirect về login
+</div>
+
+<pre data-lang="dart"><code>// lib/config/dependencies.dart (compass_app, rút gọn)
+List&lt;SingleChildWidget&gt; get providersRemote {
+  return [
+    Provider(create: (context) =&gt; AuthApiClient()),
+    Provider(create: (context) =&gt; ApiClient()),
+    Provider(create: (context) =&gt; SharedPreferencesService()),
+    // AuthRepository là ChangeNotifier, nên dùng ChangeNotifierProvider; ép kiểu về interface.
+    ChangeNotifierProvider(
+      create: (context) =&gt; AuthRepositoryRemote(
+        authApiClient: context.read(),
+        apiClient: context.read(),
+        sharedPreferencesService: context.read(),
+      ) as AuthRepository,
+    ),
+    Provider(
+      create: (context) =&gt;
+          ContinentRepositoryRemote(apiClient: context.read()) as ContinentRepository,
+    ),
+    Provider.value(
+      value: ItineraryConfigRepositoryMemory() as ItineraryConfigRepository,
+    ),
+    // ... Destination, Activity, Booking, User repository cùng mẫu
+    ..._sharedProviders,
+  ];
+}
+
+List&lt;SingleChildWidget&gt; get providersLocal {
+  return [
+    // .value: object tạo sẵn, provider không dispose nó (bản dev không giữ tài nguyên gì).
+    ChangeNotifierProvider.value(value: AuthRepositoryDev() as AuthRepository),
+    Provider.value(value: LocalDataService()),
+    Provider(
+      create: (context) =&gt;
+          ContinentRepositoryLocal(localDataService: context.read()) as ContinentRepository,
+    ),
+    // ... các repository Local khác
+    ..._sharedProviders,
+  ];
+}
+
+// lib/main_development.dart (compass_app)
+void main() {
+  Logger.root.level = Level.ALL;
+  runApp(MultiProvider(providers: providersLocal, child: const MainApp())); // (1)
+}
+
+// lib/main.dart (compass_app)
+class MainApp extends StatelessWidget {
+  const MainApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp.router(
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: ThemeMode.system,
+      routerConfig: router(context.read()), // (2) AuthRepository không bao giờ đổi instance
+    );
+  }
+}
+
+// lib/routing/router.dart (compass_app, rút gọn)
+GoRouter router(AuthRepository authRepository) =&gt; GoRouter(
+  initialLocation: Routes.home,
+  redirect: _redirect,
+  refreshListenable: authRepository, // (6)
+  routes: [
+    GoRoute(
+      path: Routes.home,
+      builder: (context, state) {
+        final logoutViewModel = LogoutViewModel(
+          authRepository: context.read(),
+          itineraryConfigRepository: context.read(),
+        );
+        return HomeScreenContainer(logoutViewModel: logoutViewModel);
+      },
+      routes: [
+        GoRoute(
+          path: Routes.searchRelative,
+          builder: (context, state) {
+            final viewModel = SearchFormViewModel( // (3)
+              continentRepository: context.read(),
+              itineraryConfigRepository: context.read(),
+            );
+            return SearchFormScreen(viewModel: viewModel); // (4)
+          },
+        ),
+      ],
+    ),
+  ],
+);
+
+Future&lt;String?&gt; _redirect(BuildContext context, GoRouterState state) async {
+  final loggedIn = await context.read&lt;AuthRepository&gt;().isAuthenticated; // (6)
+  if (!loggedIn) return Routes.login;
+  if (state.matchedLocation == Routes.login) return Routes.home;
+  return null;
+}
+
+// lib/ui/home/widgets/home_screen_container.dart (compass_app)
+class _HomeScreenContainerState extends State&lt;HomeScreenContainer&gt; {
+  late final HomeViewModel _viewModel;
+
+  @override
+  void initState() {
+    super.initState();
+    // (5) read trong initState hợp lệ: không đăng ký, chỉ lấy dependency một lần.
+    _viewModel = HomeViewModel(
+      bookingRepository: context.read&lt;BookingRepository&gt;(),
+      userRepository: context.read&lt;UserRepository&gt;(),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) =&gt;
+      HomeScreen(viewModel: _viewModel, logoutViewModel: widget.logoutViewModel);
+
+  @override
+  void dispose() {
+    _viewModel.dispose(); // (5) ViewModel không nằm trong provider nên tự dispose
+    super.dispose();
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>compass_app/app/lib/config/dependencies.dart</code>, <code>main_development.dart</code>, <code>main.dart</code>, <code>routing/router.dart</code> và <code>ui/home/widgets/home_screen_container.dart</code>. Code được rút gọn: bỏ bớt repository, localization, các route khác và <code>debugLogDiagnostics</code>. Comment là phần thêm.</p>
+
+<p>Ba chi tiết đáng để ý:</p>
+
+<ul>
+  <li><code>MainApp.build</code> gọi <code>context.read()</code> <strong>trong <code>build</code></strong>, thường là dấu hiệu lỗi. Ở đây nó chạy đúng vì instance <code>AuthRepository</code> không bao giờ bị thay; thứ thay đổi là <em>state bên trong</em> nó, và GoRouter tự lắng nghe qua <code>refreshListenable</code>. Cũng vì <code>read</code> không đăng ký, <code>MainApp</code> không build lại khi <code>AuthRepository</code> notify, nên <code>GoRouter</code> không bị tạo lại. Đây là ngoại lệ, không phải mẫu để chép.</li>
+  <li>ViewModel không nằm trong provider, nên provider <strong>không dispose</strong> nó. Builder của route có thể chạy lại, và <code>LoginScreen</code> của sample xử lý ViewModel mới bằng <code>didUpdateWidget</code>. ViewModel giữ tài nguyên cần dọn thì tạo trong <code>StatefulWidget</code> như <code>HomeScreenContainer</code>.</li>
+  <li>Ép <code>as AuthRepository</code> là bắt buộc. Thiếu nó, provider đăng ký kiểu <code>AuthRepositoryRemote</code>, và mọi <code>context.read&lt;AuthRepository&gt;()</code> đều ném <code>ProviderNotFoundException</code>.</li>
+</ul>
+
+<p><strong>Kết quả</strong>: chạy <code>flutter run --target lib/main_development.dart</code> thì app dùng dữ liệu JSON trong <code>assets/</code> và luôn ở trạng thái đăng nhập. Chạy <code>--target lib/main_staging.dart</code> thì cùng UI đó gọi server thật. Không một ViewModel hay màn hình nào phải sửa.</p>
+
+<h3>Bài toán 2: thay dependency bằng fake trong widget test</h3>
+
+<p>compass_app test màn hình bằng cách <strong>truyền thẳng ViewModel có fake repository qua constructor</strong> (<code>test/ui/home/widgets/home_screen_test.dart</code>), không qua provider: giữ provider ở "composition root" thì phần lớn test không cần biết provider tồn tại. Chỉ widget tự <code>read</code> từ cây (như <code>HomeScreenContainer</code>) mới cần provider trong test, và "override" chỉ là đặt provider chứa fake phía trên nó:</p>
+
+<pre data-lang="dart"><code>// test/ui/home/widgets/home_screen_container_test.dart (phần thêm)
+testWidgets('HomeScreenContainer lấy repository từ provider', (tester) async {
+  await testApp( // helper của compass_app: MaterialApp + localization + InheritedGoRouter
+    tester,
+    MultiProvider(
+      providers: [
+        // Khai báo kiểu interface rõ ràng; .value vì test sở hữu các fake này.
+        Provider&lt;BookingRepository&gt;.value(value: FakeBookingRepository()..createBooking(kBooking)),
+        Provider&lt;UserRepository&gt;.value(value: FakeUserRepository()),
+      ],
+      child: HomeScreenContainer(
+        logoutViewModel: LogoutViewModel(
+          authRepository: FakeAuthRepository(),
+          itineraryConfigRepository: FakeItineraryConfigRepository(),
+        ),
+      ),
+    ),
+    goRouter: MockGoRouter(),
+  );
+  await tester.pumpAndSettle();
+
+  expect(find.text("NAME's Trips"), findsOneWidget); // tên từ FakeUserRepository
+});</code></pre>
+
+<p>Các fake, <code>kBooking</code>, <code>MockGoRouter</code> và <code>testApp</code> có sẵn trong <code>compass_app/app/testing/</code>; bản thân test này là phần thêm, phép kiểm <code>"NAME's Trips"</code> lấy từ <code>home_screen_test.dart</code>. <code>testing_app</code> làm tương tự trong <code>test/home_test.dart</code>: mỗi test bọc <code>MaterialApp.router</code> bằng một <code>ChangeNotifierProvider&lt;Favorites&gt;(create: ...)</code> mới, nên bắt đầu với danh sách rỗng.</p>
+
+<h3>Bài toán 3: state cục bộ cho một màn hình</h3>
+
+<p>Không phải provider nào cũng nằm ở gốc. Màn chỉnh sửa hồ sơ có <code>ProfileFormViewModel</code> mà nhiều widget con cần đọc thì đặt <code>ChangeNotifierProvider(create: (_) =&gt; ProfileFormViewModel(...))</code> ở <strong>đầu màn đó</strong>: ViewModel được tạo khi vào màn, dispose khi rời màn, không mang dữ liệu cũ sang lần mở sau. Vòng đời này gần với <code>by viewModels()</code> theo màn hình trên Android; khác ở chỗ Flutter không cần cơ chế giữ ViewModel qua configuration change, vì xoay màn hình không tạo lại cây widget.</p>
+
+<h2>So sánh với các cách tiếp cận khác</h2>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Tiêu chí</th>
+      <th style="padding:8px 12px;text-align:left;"><code>InheritedNotifier</code> tự viết</th>
+      <th style="padding:8px 12px;text-align:left;"><code>provider</code></th>
+      <th style="padding:8px 12px;text-align:left;">Hilt (Android)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Tra cứu</td>
+      <td style="padding:8px 12px;">Theo kiểu, O(1)</td>
+      <td style="padding:8px 12px;">Theo kiểu, O(1), qua <code>InheritedWidget</code></td>
+      <td style="padding:8px 12px;">Đồ thị sinh lúc build (Dagger), tra cứu lúc chạy rất rẻ</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Phát hiện thiếu dependency</td>
+      <td style="padding:8px 12px;">Lúc chạy</td>
+      <td style="padding:8px 12px;"><strong>Lúc chạy</strong> (<code>ProviderNotFoundException</code>)</td>
+      <td style="padding:8px 12px;"><strong>Lúc build</strong> (lỗi biên dịch "missing binding")</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Phạm vi (scope)</td>
+      <td style="padding:8px 12px;">Vị trí trong cây</td>
+      <td style="padding:8px 12px;">Vị trí trong cây: gốc là toàn app, đầu route là một màn</td>
+      <td style="padding:8px 12px;">Component: <code>SingletonComponent</code>, <code>ActivityRetainedComponent</code>, <code>ViewModelComponent</code>…</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Vòng đời</td>
+      <td style="padding:8px 12px;">Tự quản lý trong <code>State</code></td>
+      <td style="padding:8px 12px;"><code>create</code> lazy, <code>dispose</code> khi rời cây</td>
+      <td style="padding:8px 12px;">Theo component, ViewModel sống qua thay đổi cấu hình</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Rebuild chọn lọc</td>
+      <td style="padding:8px 12px;">Không có sẵn</td>
+      <td style="padding:8px 12px;"><code>select</code>, <code>Selector</code>, <code>Consumer</code></td>
+      <td style="padding:8px 12px;">Không phải việc của Hilt (thuộc Compose/Flow)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Thay bằng fake trong test</td>
+      <td style="padding:8px 12px;">Đặt scope khác phía trên</td>
+      <td style="padding:8px 12px;">Đặt provider chứa fake phía trên</td>
+      <td style="padding:8px 12px;"><code>@TestInstallIn</code>, <code>@UninstallModules</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>So với <a href="../../../../knowledge/android/docs/session_07/design_pattern/di/hilt.md" target="_blank" rel="noopener">Hilt</a>, provider đơn giản hơn nhiều (không codegen, không annotation, scope là vị trí trong cây), đổi lại <strong>lỗi chỉ lộ ra lúc chạy</strong>, ở đúng màn hình đọc dependency đó. <a href="riverpod.md" target="_blank" rel="noopener">4.2.2 Riverpod</a> ra đời phần lớn để giải bài này: provider không phụ thuộc <code>BuildContext</code>. <a href="bloc_cubit.md" target="_blank" rel="noopener">4.2.3 BLoC and Cubit</a> dùng lại provider bên dưới (<code>BlocProvider</code>, <code>RepositoryProvider</code>) nhưng thay <code>ChangeNotifier</code> bằng luồng event → state. Bảng chọn giải pháp nằm ở <a href="../index.md" target="_blank" rel="noopener">tổng quan Session 04</a>.</p>
+
+<h2>Khi nào nên và không nên dùng</h2>
+
+<p><strong>Nên dùng khi:</strong></p>
+
+<ul>
+  <li>App theo kiến trúc MVVM của docs.flutter.dev (ViewModel <code>ChangeNotifier</code>, repository, service), nơi provider được dùng và khuyên dùng.</li>
+  <li>Cần dependency injection đơn giản: đổi cấu hình local/remote, thay bằng fake trong test, không muốn codegen.</li>
+  <li>State dùng chung trong một nhánh cây (toàn app, một nhóm màn, một màn nhiều widget con) và cần rebuild chọn lọc.</li>
+  <li>Team mới với Flutter: API nhỏ, dựa trên <code>InheritedWidget</code> sẵn có.</li>
+</ul>
+
+<p><strong>Không nên, hoặc cần cân nhắc khi:</strong></p>
+
+<ul>
+  <li>State chỉ thuộc một widget (trạng thái mở/đóng, text đang nhập). <code>setState</code> hoặc một <code>ValueNotifier</code> cục bộ là đủ, xem <a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>.</li>
+  <li>Logic không có <code>BuildContext</code> cần đọc state (một service chạy nền, một isolate). Provider gắn chặt với cây widget, Riverpod hợp hơn.</li>
+  <li>Đồ thị phụ thuộc lớn, có tham số, cần cache theo khoá, tự huỷ khi không ai dùng, tính lại khi phụ thuộc đổi. ProxyProvider làm được nhưng rối; đây là thế mạnh của Riverpod.</li>
+  <li>Cần luồng sự kiện truy vết được và kiểm soát concurrency (debounce, huỷ request cũ): BLoC (4.2.3) có <code>EventTransformer</code>.</li>
+  <li>Muốn lỗi thiếu dependency hiện lúc build. Provider chỉ báo lúc chạy.</li>
+</ul>
+
+<p>Về bảo trì: provider 6.1.5+1 (8/2025) hỗ trợ Dart <code>&gt;=2.12.0 &lt;4.0.0</code>, các bản gần đây chỉ sửa lỗi, và tác giả (Remi Rousselet) hiện tập trung vào Riverpod. Package ổn định, vẫn là nền của hướng dẫn kiến trúc chính thức, nhưng không nên chờ tính năng mới.</p>
+
+<h2>Sai lầm thường gặp</h2>
+
+<h3>1. ProviderNotFoundException vì context nằm phía trên provider</h3>
+
+<pre data-lang="dart"><code>// SAI: context của build này là cha của Provider, nên không thấy Provider.
+@override
+Widget build(BuildContext context) {
+  return ChangeNotifierProvider(
+    create: (_) =&gt; ProfileFormViewModel(),
+    child: Text(context.watch&lt;ProfileFormViewModel&gt;().displayName), // ném lỗi
+  );
+}</code></pre>
+
+<p>Lỗi lộ ra là "Could not find the correct Provider&lt;ProfileFormViewModel&gt; above this ProfileScreen Widget". Sửa bằng <code>builder</code> (có từ 4.1) để lấy context mới bên dưới provider, hoặc tách phần con thành widget riêng:</p>
+
+<pre data-lang="dart"><code>return ChangeNotifierProvider(
+  create: (_) =&gt; ProfileFormViewModel(),
+  builder: (context, child) =&gt; Text(context.watch&lt;ProfileFormViewModel&gt;().displayName),
+);</code></pre>
+
+<p>Thông báo lỗi của package còn nêu hai tình huống khác: vừa thêm provider vào <code>main.dart</code> rồi hot reload (<code>main()</code> không chạy lại, cần hot restart), và provider nằm ở route khác (lỗi 5). Nguyên nhân thứ tư thông báo không nhắc: kiểu không khớp, đăng ký <code>AuthRepositoryRemote</code> nhưng đọc <code>AuthRepository</code>; sửa bằng cách khai báo kiểu interface ở provider.</p>
+
+<h3>2. read trong build cho giá trị dùng để vẽ</h3>
+
+<pre data-lang="dart"><code>// SAI: chỉ đọc một lần; Favorites đổi thì icon không đổi.
+final favorites = context.read&lt;Favorites&gt;();
+return Icon(favorites.items.contains(itemNo) ? Icons.favorite : Icons.favorite_border);</code></pre>
+
+<p>Không lỗi nào được báo, UI chỉ đứng yên ở giá trị cũ (từ provider 5.0, assert chặn <code>read</code> trong <code>build</code> đã bị gỡ). Sửa: vẽ thì dùng <code>watch</code>/<code>select</code>, <code>read</code> chỉ trong callback. Ngoại lệ là object không bao giờ đổi instance, như <code>router(context.read())</code> của compass_app.</p>
+
+<h3>3. watch trong callback hoặc initState</h3>
+
+<pre data-lang="dart"><code>onPressed: () =&gt; context.watch&lt;Favorites&gt;().add(itemNo), // SAI</code></pre>
+
+<p>Bản debug báo "Tried to listen to a value exposed with provider, from outside of the widget tree". Trong <code>initState</code>, chính Flutter assert vì <code>dependOnInheritedWidgetOfExactType</code> bị gọi trước khi <code>initState</code> chạy xong. Sửa: dùng <code>read</code> trong callback và <code>initState</code>; cần phản ứng khi phụ thuộc đổi thì dùng <code>didChangeDependencies</code> hoặc ProxyProvider.</p>
+
+<h3>4. Nhầm create và .value</h3>
+
+<pre data-lang="dart"><code>// SAI 1: .value với instance mới trong build.
+// Mỗi lần cha build lại thì có một Favorites mới: mất state, object cũ không bao giờ được dispose.
+ChangeNotifierProvider.value(value: Favorites(), child: const FavoritesPage());
+
+// SAI 2: create với object đã có chủ (vd phần tử lấy từ list hoặc từ route trước).
+// Khi provider rời cây, nó gọi dispose() trên object vẫn đang được nơi khác dùng.
+ChangeNotifierProvider(create: (_) =&gt; existingViewModel, child: const DetailPage());</code></pre>
+
+<p>Lỗi thứ hai lộ ra muộn: ở màn trước, lần dùng tiếp theo (vd <code>notifyListeners()</code>) báo "A ... was used after being disposed" (<a href="changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1</a>). Sửa theo quy tắc ở phần 2; truyền một <code>ChangeNotifier</code> sang route mới bằng <code>Navigator.push</code> thì dùng <code>.value</code>.</p>
+
+<h3>5. Provider đặt sai tầng</h3>
+
+<ul>
+  <li><strong>Quá thấp</strong>: đặt provider trong <code>builder</code> của route A rồi đọc ở route B push sau đó. B là anh em của A dưới <code>Navigator</code>, nên không thấy provider. State dùng cho nhiều route phải đặt <strong>phía trên</strong> <code>MaterialApp</code>/<code>Navigator</code>, hoặc phía trên một <code>ShellRoute</code> nếu chỉ một nhóm route dùng (8.1.1 GoRouter and Navigator 2.0, chưa có bài).</li>
+  <li><strong>Quá cao</strong>: đặt state của một form ở gốc app: mở lại màn vẫn thấy dữ liệu cũ, object không bao giờ được dispose. State của một màn đặt ở đầu màn đó.</li>
+</ul>
+
+<h3>6. select trả về object bị sửa tại chỗ</h3>
+
+<pre data-lang="dart"><code>// SAI: f.items luôn là cùng một List; add() sửa nó tại chỗ.
+final items = context.select((Favorites f) =&gt; f.items);</code></pre>
+
+<p>Widget <strong>không bao giờ rebuild</strong>: <code>select</code> lưu tham chiếu tới list rồi so sánh sâu "cũ" với "mới", mà hai cái là cùng một object đã bị sửa, nên luôn bằng nhau. <code>Selector</code> cũng vậy. Sửa theo một trong hai cách: chọn ra giá trị bất biến (<code>f.items.length</code>, <code>f.items.contains(id)</code>, <code>List.unmodifiable(f.items)</code>), hoặc để model thay list mới mỗi lần đổi (<code>_items = [..._items, id]</code>). Nguyên tắc về giá trị bất biến và <code>==</code> ở <a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>.</p>
+
+<h3>7. Dùng Provider&lt;T&gt; cho ChangeNotifier</h3>
+
+<p><code>Provider&lt;Favorites&gt;(create: (_) =&gt; Favorites())</code> ném lỗi ở bản debug: "Tried to use Provider with a subtype of Listenable/Stream". Lỗi này cố ý: <code>Provider</code> không lắng nghe nên UI không bao giờ cập nhật, và <code>dispose()</code> của notifier không được gọi. Sửa bằng <code>ChangeNotifierProvider</code> (hoặc <code>StreamProvider</code> cho <code>Stream</code>). Chỉ tắt kiểm tra bằng <code>Provider.debugCheckInvalidValueType = null</code> khi thật sự muốn inject object đó mà không lắng nghe.</p>
+
+<h2>Lịch sử phát triển</h2>
+
+<ul>
+  <li><strong>10/2018, provider 1.0.0</strong>: Remi Rousselet phát hành package, dưới dạng một lớp mỏng trên <code>InheritedWidget</code>. Lý do: tự viết <code>InheritedWidget</code> cho mỗi kiểu dữ liệu tốn nhiều boilerplate và không quản lý vòng đời. Các bản 1.x thêm <code>Consumer</code>, <code>MultiProvider</code>, <code>StreamProvider</code> và (1.6) <code>ChangeNotifierProvider</code>.</li>
+  <li><strong>5/2019, provider 2.0</strong> và <strong>Google I/O 2019</strong>: bản 2.0 chuẩn hoá cặp constructor "constructor mặc định tự tạo object (tham số lúc đó tên <code>builder</code>), <code>.value</code> cho object có sẵn", tách rõ quyền sở hữu. Cùng tháng, phiên "Pragmatic State Management in Flutter" ở Google I/O 2019 giới thiệu provider làm điểm khởi đầu được khuyên cho state management. Trang "Simple app state management" trên docs.flutter.dev dạy <code>ChangeNotifierProvider</code> + <code>Consumer</code> từ đó tới nay.</li>
+  <li><strong>6/2019, provider 3.0</strong>: thêm <code>ProxyProvider</code>/<code>ChangeNotifierProxyProvider</code> (dựng object phụ thuộc provider khác mà không mất tính reactive) và <code>FutureProvider</code>; <code>Provider</code> ném lỗi khi dùng với <code>Listenable</code>/<code>Stream</code> để chặn lỗi UI không cập nhật.</li>
+  <li><strong>12/2019, provider 4.0</strong>: tạo object <strong>lazy</strong> theo mặc định, đổi tên <code>builder</code> thành <code>create</code> (và <code>update</code> cho ProxyProvider), đổi <code>ProviderNotFoundError</code> thành <code>ProviderNotFoundException</code>, <code>Selector</code> so sánh sâu collection. Lazy giúp app không tạo object khi chưa ai dùng.</li>
+  <li><strong>5/2020, provider 4.1</strong>: thêm <code>context.watch</code>, <code>context.read</code>, <code>context.select</code> và tham số <code>builder</code>. Lý do: <code>Provider.of&lt;T&gt;(context, listen: false)</code> dài và dễ quên <code>listen</code>, còn <code>Selector</code> thì dài dòng cho một phép chọn đơn giản.</li>
+  <li><strong>3/2021, provider 5.0</strong>: null safety. <code>initialData</code> của <code>FutureProvider</code>/<code>StreamProvider</code> thành bắt buộc, và các assert "cứng" chặn <code>watch</code>/<code>read</code> trong một số ngữ cảnh bị gỡ.</li>
+  <li><strong>8/2021, provider 6.0</strong>: <code>Provider&lt;T&gt;</code> và <code>Provider&lt;T?&gt;</code> không còn là hai provider khác nhau; đọc <code>watch&lt;T?&gt;()</code> khi không có provider trả về <code>null</code>. Lý do theo CHANGELOG: tránh lỗi hay gặp khi khai báo <code>Model?</code> mà đọc <code>Model</code>, và giúp codebase lớn chuyển dần sang null safety.</li>
+  <li><strong>11/2023, provider 6.1</strong>: tích hợp extension cho Flutter DevTools để xem cây provider và giá trị của chúng.</li>
+  <li><strong>Từ 2024</strong>: hướng dẫn <a href="https://docs.flutter.dev/app-architecture" target="_blank" rel="noopener">app-architecture</a> và sample compass_app dùng provider cho dependency injection, kèm nhận định các team ở Google khuyên dùng <code>package:provider</code> cho việc này. Các bản 6.1.2 đến 6.1.5+1 (2024–2025) chỉ sửa lỗi (vd <code>Selector</code> không rebuild khi <code>builder</code> phụ thuộc InheritedWidget khác, đọc nhầm giá trị của provider khác).</li>
+</ul>
+
+<h2>Kết nối hệ thống</h2>
+
+<p><strong>Tiên quyết:</strong></p>
+
+<ul>
+  <li><a href="../../session_03/widgets/inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>: tra cứu theo kiểu O(1), dependOn/get, <code>updateShouldNotify</code>, aspect; provider bọc đúng cơ chế này.</li>
+  <li><a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>: <code>BuildContext</code> là <code>Element</code>, <code>initState</code>/<code>didChangeDependencies</code>/<code>dispose</code>.</li>
+  <li><a href="changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>: <code>ChangeNotifier</code>, dùng sau dispose, ViewModel MVVM và <code>Command</code> của compass_app.</li>
+</ul>
+
+<p><strong>Liên quan:</strong></p>
+
+<ul>
+  <li><a href="../index.md" target="_blank" rel="noopener">Session 04: tổng quan</a>: ephemeral state và app state, bảng chọn giải pháp state management.</li>
+  <li><a href="riverpod.md" target="_blank" rel="noopener">4.2.2 Riverpod</a>: cùng tác giả, provider không phụ thuộc <code>BuildContext</code>, lỗi thiếu provider bị loại bỏ.</li>
+  <li><a href="bloc_cubit.md" target="_blank" rel="noopener">4.2.3 BLoC and Cubit</a>: <code>BlocProvider</code> và <code>RepositoryProvider</code> được xây trên package provider.</li>
+  <li><a href="../../session_01/async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a> và <a href="../../session_01/async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and async/await</a>: nền của <code>StreamProvider</code>, <code>FutureProvider</code>.</li>
+  <li>Android <a href="../../../../knowledge/android/docs/session_07/design_pattern/di/hilt.md" target="_blank" rel="noopener">Hilt</a> và <a href="../../../../knowledge/android/docs/session_06/viewmodel.md" target="_blank" rel="noopener">ViewModel</a>: bản tương đương trên Android cho DI và vòng đời của ViewModel.</li>
+</ul>
+
+<p><strong>Học tiếp:</strong></p>
+
+<ul>
+  <li>8.1.1 GoRouter and Navigator 2.0 (chưa có bài): <code>refreshListenable</code>, <code>redirect</code>, <code>ShellRoute</code> để đặt provider cho một nhóm route.</li>
+  <li>8.2.1 App Architecture and Layers (chưa có bài) và 8.2.2 Dependency Injection (chưa có bài): tầng UI/domain/data và các cách DI khác (get_it, injectable).</li>
+  <li>11.1.1 Unit Testing and Mocking (chưa có bài) và 11.1.2 Widget Testing (chưa có bài): fake, mock và <code>pumpWidget</code> với provider.</li>
+  <li>10.2.2 Build Cost Optimization (chưa có bài): đo rebuild để chọn giữa <code>watch</code>, <code>select</code> và <code>Consumer</code>.</li>
+</ul>
+
+<h2>Developer Curiosity Checklist</h2>
+
+<ul>
+  <li>Vì sao <code>_InheritedProviderScope.updateShouldNotify</code> luôn trả về <code>false</code> mà dependent vẫn được báo khi <code>ChangeNotifier</code> đổi?</li>
+  <li>Gọi <code>notifyListeners()</code> ba lần liên tiếp trong một hàm thì widget đang <code>watch</code> build lại mấy lần? Vì sao?</li>
+  <li><code>context.select</code> và <code>Selector</code> cùng tránh rebuild, nhưng chặn ở hai tầng khác nhau. Đó là hai tầng nào?</li>
+  <li>Trong <code>ChangeNotifierProxyProvider</code>, nếu <code>update</code> trả về một instance <strong>mới</strong> mỗi lần thì chuyện gì xảy ra với state và với instance cũ?</li>
+  <li>Vì sao compass_app phải viết <code>as AuthRepository</code> trong <code>create</code>, và vì sao <code>router(context.read())</code> trong <code>build</code> của <code>MainApp</code> không phải lỗi?</li>
+  <li>Một ViewModel được truyền từ màn A sang màn B bằng <code>Navigator.push</code>. Màn B nên bọc nó bằng <code>create</code> hay <code>.value</code>? Chọn sai thì lỗi lộ ra ở màn nào?</li>
+</ul>
+
+<h2>Tham khảo</h2>
+
+<ul>
+  <li>provider trên pub.dev: &lt;https://pub.dev/packages/provider&gt; (6.1.5+1) và CHANGELOG: &lt;https://pub.dev/packages/provider/changelog&gt;</li>
+  <li>Source provider: &lt;https://github.com/rrousselGit/provider/tree/master/packages/provider/lib/src&gt;, gồm <code>inherited_provider.dart</code>, <code>provider.dart</code>, <code>listenable_provider.dart</code>, <code>change_notifier_provider.dart</code>, <code>proxy_provider.dart</code>, <code>selector.dart</code>, <code>consumer.dart</code>, <code>async_provider.dart</code></li>
+  <li>Flutter docs, Simple app state management: &lt;https://docs.flutter.dev/data-and-backend/state-mgmt/simple&gt;</li>
+  <li>Flutter docs, Architecture case study, Dependency injection: &lt;https://docs.flutter.dev/app-architecture/case-study/dependency-injection&gt;</li>
+  <li>Flutter docs, Guide to app architecture: &lt;https://docs.flutter.dev/app-architecture&gt;</li>
+  <li>flutter/samples, compass_app: &lt;https://github.com/flutter/samples/tree/main/compass_app/app&gt;, gồm <code>lib/config/dependencies.dart</code>, <code>lib/main.dart</code>, <code>lib/main_development.dart</code>, <code>lib/main_staging.dart</code>, <code>lib/routing/router.dart</code>, <code>lib/ui/home/widgets/home_screen_container.dart</code>, <code>testing/</code>, <code>test/ui/home/widgets/home_screen_test.dart</code></li>
+  <li>flutter/samples, testing_app: &lt;https://github.com/flutter/samples/tree/main/testing_app&gt;, gồm <code>lib/main.dart</code>, <code>lib/models/favorites.dart</code>, <code>lib/screens/home.dart</code>, <code>lib/screens/favorites.dart</code>, <code>test/home_test.dart</code></li>
+  <li>Flutter API, InheritedElement: &lt;https://api.flutter.dev/flutter/widgets/InheritedElement-class.html&gt;</li>
+</ul>
+    `
+  },
+  'flutter-riverpod': {
+    title: 'Riverpod',
+    summary: 'Riverpod là thư viện state management trong đó mỗi provider là một khai báo toàn cục mô tả cách tạo ra một giá trị, còn giá trị thật nằm trong ProviderContainer, ngoài widget tree. Giá trị được tạo lazy khi có người đọc, được cache, tự tính lại khi provider nó ref.watch thay đổi, và tự huỷ khi không còn ai nghe (autoDispose). Bài dùng Riverpod 3 với codegen @riverpod.',
+    status: 'published',
+    difficulty: 'advanced',
+    estimatedReadingTime: '30 phút',
+    depth: 'deep-dive',
+    tags: ['flutter', 'session-04', 'state-management', 'riverpod', 'provider', 'notifier', 'async-value', 'codegen', 'dependency-graph'],
+    domain: 'Flutter Development',
+    module: 'Session 04: State Management & Reactive Programming',
+    prerequisites: ['flutter.widgets.inherited_widget', 'flutter.async.futures_async_await', 'flutter.dart.control_flow_patterns'],
+    related: ['flutter.session04.overview', 'flutter.state.provider', 'flutter.state.changenotifier_valuenotifier', 'flutter.state.bloc_cubit', 'flutter.dart.classes_mixins_sealed', 'flutter.async.streams'],
+    learningOutcomes: [
+      'Giải thích được vì sao state của Riverpod nằm trong ProviderContainer thay vì widget tree, và hệ quả của việc đó với lỗi runtime, test và việc đọc state ngoài BuildContext.',
+      'Triển khai được functional provider và class Notifier/AsyncNotifier bằng codegen @riverpod, kèm tham số (family), keepAlive và autoDispose.',
+      'Phân biệt được ref.watch, ref.read, ref.listen, ref.invalidate và chọn đúng loại consumer (ConsumerWidget, Consumer, ConsumerStatefulWidget) cho từng chỗ trong UI.',
+      'Giải thích được luồng invalidation trong đồ thị phụ thuộc, từ lúc một provider đổi state tới lúc provider phụ thuộc tính lại và widget rebuild, dựa trên ProviderElement và scheduler.',
+      'Áp dụng được AsyncValue với pattern matching, override provider trong test, và đọc được code Riverpod không codegen hoặc code 2.x.'
+    ],
+    knowledgeGap: 'Không hiểu Riverpod thì chỉ học thuộc "watch trong build, read trong callback" mà không giải thích được vì sao một màn hình tìm kiếm bắn request cho mọi ký tự gõ vào, vì sao state biến mất khi rời màn hình (autoDispose), vì sao provider không rebuild dù đã sửa list bên trong state, hay vì sao code dùng ref sau await bắt đầu ném lỗi khi lên Riverpod 3. Khi đọc code cũ dùng StateNotifierProvider hoặc AutoDisposeFamilyNotifier, cũng không biết phải chuyển sang cú pháp hiện tại thế nào.',
+    updatedAt: '2026-11-28',
+    readTime: '30 phút',
+    content: `
+<h2>Vấn đề cần giải quyết</h2>
+
+<p><a href="../../session_03/widgets/inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a> và package provider (<a href="provider.md" target="_blank" rel="noopener">4.2.1 Provider</a>) chia sẻ state bằng cách <strong>đặt state vào một vị trí trong widget tree</strong>, widget con cháu tra cứu theo kiểu qua <code>BuildContext</code>. Khi app lớn dần, cách này lộ ra các giới hạn mang tính cấu trúc:</p>
+
+<ul>
+  <li><strong>Lỗi tra cứu chỉ lộ ra lúc chạy</strong>: đọc từ context không có tổ tiên tương ứng (dialog, route ở navigator khác, provider đặt sai tầng) vẫn compile được.</li>
+  <li><strong>Tra cứu theo kiểu</strong>: hai giá trị cùng kiểu <code>String</code> không thể cùng nằm trong cây nếu không bọc thêm class.</li>
+  <li><strong>Cần <code>BuildContext</code> để đọc state</strong>: logic không phải widget (repository cần token hiện tại) phải được truyền context.</li>
+  <li><strong>Kết hợp, bất đồng bộ, cache theo tham số và huỷ cache phải tự viết.</strong></li>
+</ul>
+
+<p>Ví dụ lỗi đầu tiên:</p>
+
+<pre data-lang="dart"><code>// Màn hình cài đặt được mở bằng showDialog: dialog nằm dưới Navigator gốc,
+// không nằm dưới ChangeNotifierProvider&lt;SettingsModel&gt; đặt bên trong HomePage.
+onPressed: () =&gt; showDialog&lt;void&gt;(
+  context: context,
+  builder: (dialogContext) {
+    final settings = dialogContext.watch&lt;SettingsModel&gt;(); // ném ProviderNotFoundException lúc chạy
+    return SettingsDialog(settings: settings);
+  },
+),</code></pre>
+
+<p>Cần một cơ chế mà state <strong>không phụ thuộc vị trí trong cây</strong>, được compiler kiểm tra, tự tính lại khi giá trị nó dựa vào thay đổi, và tự quản lý cache, loading/error, vòng đời. Riverpod (cùng tác giả với provider, tên là đảo chữ của "Provider") được thiết kế cho việc đó.</p>
+
+<h2>Sau khi học xong</h2>
+
+<ul>
+  <li>Giải thích được vì sao state của Riverpod nằm trong ProviderContainer thay vì widget tree, và hệ quả của việc đó với lỗi runtime, test và việc đọc state ngoài BuildContext.</li>
+  <li>Triển khai được functional provider và class Notifier/AsyncNotifier bằng codegen @riverpod, kèm tham số (family), keepAlive và autoDispose.</li>
+  <li>Phân biệt được ref.watch, ref.read, ref.listen, ref.invalidate và chọn đúng loại consumer (ConsumerWidget, Consumer, ConsumerStatefulWidget) cho từng chỗ trong UI.</li>
+  <li>Giải thích được luồng invalidation trong đồ thị phụ thuộc, từ lúc một provider đổi state tới lúc provider phụ thuộc tính lại và widget rebuild, dựa trên ProviderElement và scheduler.</li>
+  <li>Áp dụng được AsyncValue với pattern matching, override provider trong test, và đọc được code Riverpod không codegen hoặc code 2.x.</li>
+</ul>
+
+<h2>Riverpod là gì?</h2>
+
+<p>Riverpod là thư viện state management (quản lý trạng thái) trong đó mỗi <strong>provider</strong> là một khai báo toàn cục, bất biến, mô tả <em>cách tạo ra</em> một giá trị; còn giá trị thật nằm trong một <code>ProviderContainer</code> ngoài widget tree, được tạo lazy khi có người đọc, được cache, tự tính lại khi các provider nó <code>ref.watch</code> thay đổi, và tự huỷ khi không còn ai nghe.</p>
+
+<p><strong>Mental model: bảng tính.</strong> Mỗi provider là một ô có công thức; <code>ref.watch</code> là tham chiếu sang ô khác; <code>ProviderContainer</code> là file bảng tính chứa giá trị đã tính của mọi ô. Sửa một ô thì chỉ những ô tham chiếu tới nó (trực tiếp hay gián tiếp) được tính lại; ô không ai nhìn tới thì không cần tính, và có thể bị xoá khỏi bộ nhớ. Widget là người đang nhìn vào một số ô.</p>
+
+<h2>Cách hoạt động</h2>
+
+<h3>1. Cài đặt, ProviderScope và ProviderContainer</h3>
+
+<p>Riverpod 3 gồm package lõi <code>riverpod</code> (Dart thuần) và <code>flutter_riverpod</code> (thêm widget). Với codegen cần thêm <code>riverpod_annotation</code> và, ở dev dependency, <code>riverpod_generator</code> cùng <code>build_runner</code>. Version tại thời điểm viết (pub.dev, 06/11/2026): <code>riverpod</code>/<code>flutter_riverpod</code> 3.5.0, <code>riverpod_annotation</code> 4.0.8, <code>riverpod_generator</code> 4.0.10, <code>riverpod_lint</code> 3.2.0. Các package yêu cầu Dart SDK <code>^3.12.0</code> (riverpod_lint yêu cầu <code>&gt;=3.13.0-0</code>), nên chạy được với Flutter 3.50 (Dart 3.13).</p>
+
+<pre data-lang="yaml"><code># pubspec.yaml
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  riverpod_annotation: ^4.0.8
+
+dev_dependencies:
+  build_runner: ^2.11.0
+  riverpod_generator: ^4.0.10</code></pre>
+
+<pre data-lang="yaml"><code># analysis_options.yaml: riverpod_lint chạy qua analysis_server_plugin, hiện cảnh báo ngay trong IDE và trong \`dart analyze\`
+plugins:
+  riverpod_lint: ^3.2.0</code></pre>
+
+<p>Sinh code bằng <code>dart run build_runner watch -d</code>; mỗi file có <code>@riverpod</code> khai báo <code>part '&lt;tên file&gt;.g.dart';</code>.</p>
+
+<p>Ba khái niệm nền:</p>
+
+<ul>
+  <li><strong>Provider</strong> là object mô tả, không giữ state: một biến <code>final</code> toàn cục (codegen sinh ra), nên tham chiếu sai tên là lỗi compile. Hai provider cùng kiểu <code>String</code> là hai biến khác nhau.</li>
+  <li><strong><code>ProviderContainer</code></strong> giữ state: ánh xạ từ provider sang <code>ProviderElement</code> (giữ giá trị hiện tại, người nghe và phụ thuộc, xem <a href="#deep-dive-providerelement-scheduler-và-consumerstatefulelement" target="_blank" rel="noopener">Deep Dive</a>). Container là Dart thuần, dùng được trong test, script, server.</li>
+  <li><strong><code>ProviderScope</code></strong> là widget tạo container và đặt nó vào cây qua một <code>InheritedWidget</code> nội bộ (<code>_UncontrolledProviderScope</code>). Widget chỉ dùng <code>BuildContext</code> để tìm <em>container</em>, không tìm từng state, nên một <code>ProviderScope</code> ở gốc app là đủ cho mọi route, dialog, bottom sheet.</li>
+</ul>
+
+<pre data-lang="dart"><code>// main.dart
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() {
+  runApp(const ProviderScope(child: TodoApp())); // một container cho cả app
+}</code></pre>
+
+<p>Code Material dùng <code>package:material_ui</code> theo quy ước Flutter 3.50, xem <a href="../../session_03/styling/material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>; ví dụ chính thức của Riverpod cũng đã chuyển sang import này từ 3.5.0.</p>
+
+<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">Quên <code>ProviderScope</code> thì <code>ref.watch</code> đầu tiên ném <code>StateError('No ProviderScope found')</code>. Lint <code>missing_provider_scope</code> của riverpod_lint bắt lỗi này ngay trong <code>main</code>.</div></div>
+
+<h3>2. Functional provider với @riverpod</h3>
+
+<p>Cách đơn giản nhất để khai báo provider là một <strong>hàm</strong> gắn <code>@riverpod</code>. Tham số đầu luôn là <code>Ref</code>; kiểu trả về quyết định loại provider được sinh ra:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Hàm trả về</th>
+      <th style="padding:8px 12px;text-align:left;">Provider sinh ra</th>
+      <th style="padding:8px 12px;text-align:left;">Người đọc nhận được</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>T</code></td>
+      <td style="padding:8px 12px;"><code>Provider&lt;T&gt;</code></td>
+      <td style="padding:8px 12px;"><code>T</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Future&lt;T&gt;</code></td>
+      <td style="padding:8px 12px;"><code>FutureProvider&lt;T&gt;</code></td>
+      <td style="padding:8px 12px;"><code>AsyncValue&lt;T&gt;</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Stream&lt;T&gt;</code></td>
+      <td style="padding:8px 12px;"><code>StreamProvider&lt;T&gt;</code></td>
+      <td style="padding:8px 12px;"><code>AsyncValue&lt;T&gt;</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Tên provider được sinh từ tên hàm thêm hậu tố <code>Provider</code>: hàm <code>pubRepository</code> thành <code>pubRepositoryProvider</code>.</p>
+
+<h4>Ví dụ: repository và chi tiết một package trên pub.dev</h4>
+
+<p><strong>Bài toán:</strong> app duyệt pub.dev cần một <code>PubRepository</code> dùng chung, và một provider tải chi tiết package. Chi tiết phụ thuộc repository, nên đổi repository (vd khi test) thì chi tiết phải dùng repository mới.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Widget đọc <code>fetchPackageDetailsProvider(...)</code> lần đầu; container tạo element cho nó và chạy hàm.</li>
+  <li>Hàm gọi <code>ref.watch(pubRepositoryProvider)</code>: container tạo luôn <code>PubRepository</code> (lazy) và ghi nhận "chi tiết phụ thuộc repository".</li>
+  <li>Hàm trả về <code>Future</code>; người đọc nhận <code>AsyncLoading</code>, rồi <code>AsyncData</code> khi Future hoàn thành.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant W as PackageDetailPage
+    participant C as ProviderContainer
+    participant D as fetchPackageDetailsProvider
+    participant R as pubRepositoryProvider
+    W-&gt;&gt;C: (1) ref.watch(fetchPackageDetailsProvider)
+    C-&gt;&gt;D: tạo element, chạy hàm
+    D-&gt;&gt;R: (2) ref.watch(pubRepositoryProvider)
+    R--&gt;&gt;D: PubRepository (tạo lazy)
+    D--&gt;&gt;W: (3) AsyncLoading rồi AsyncData(Package)
+</div>
+
+<pre data-lang="dart"><code>// detail.dart
+import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+import 'pub_repository.dart';
+
+part 'detail.g.dart';
+
+// Extension tiện ích: tạo CancelToken của Dio và huỷ nó khi state của provider bị huỷ.
+extension CancelTokenX on Ref {
+  CancelToken cancelToken() {
+    final cancelToken = CancelToken();
+    onDispose(cancelToken.cancel);
+    return cancelToken;
+  }
+}
+
+@riverpod
+PubRepository pubRepository(Ref ref) =&gt; PubRepository(); // (2) chỉ được tạo khi có người đọc
+
+@riverpod
+Future&lt;Package&gt; fetchPackageDetails(Ref ref, {required String packageName}) {
+  final cancelToken = ref.cancelToken();
+  return ref
+      .watch(pubRepositoryProvider) // (2) ghi nhận phụ thuộc
+      .getPackageDetails(packageName: packageName, cancelToken: cancelToken); // (3)
+}</code></pre>
+
+<p>Chuyển thể từ <code>riverpod/examples/pub/lib/detail.dart</code> (giữ nguyên provider; bản gốc import <code>hooks_riverpod</code>, ở đây dùng <code>flutter_riverpod</code>).</p>
+
+<p><strong>Kết quả:</strong> <code>PubRepository</code> chỉ được tạo một lần dù nhiều provider dùng nó; mở lại cùng package khi trang cũ còn sống thì không có request mới, vì giá trị đã nằm trong container.</p>
+
+<p>Tham số <code>packageName</code> biến provider thành một <strong>family</strong>, nội dung của phần 6. <code>Ref</code> ở Riverpod 3 là một kiểu duy nhất cho mọi provider (2.x có <code>FutureProviderRef</code>, <code>ExampleRef</code>…).</p>
+
+<h3>3. Class Notifier và AsyncNotifier: state có phương thức để sửa</h3>
+
+<p>Functional provider chỉ <em>tính</em> giá trị. Khi UI cần <em>sửa</em> state (thêm todo, đổi bộ lọc), dùng <strong>class</strong> gắn <code>@riverpod</code> kế thừa <code>_$TênClass</code> (do codegen sinh):</p>
+
+<ul>
+  <li><code>build()</code> trả về state ban đầu, đóng vai trò của hàm trong functional provider: <code>ref.watch</code> trong <code>build</code> cũng tạo phụ thuộc.</li>
+  <li>Các phương thức public sửa state bằng cách <strong>gán</strong> <code>state = giá trị mới</code>.</li>
+  <li><code>build()</code> trả về <code>T</code> thì class là <code>Notifier&lt;T&gt;</code>; trả về <code>Future&lt;T&gt;</code> thì là <code>AsyncNotifier&lt;T&gt;</code> và <code>state</code> có kiểu <code>AsyncValue&lt;T&gt;</code>; <code>Stream&lt;T&gt;</code> thì là <code>StreamNotifier&lt;T&gt;</code>.</li>
+</ul>
+
+<p>Mỗi lần gán <code>state</code>, element so giá trị mới với giá trị cũ bằng <code>==</code> (Riverpod 3: mọi provider dùng <code>==</code> qua <code>updateShouldNotify</code>) và chỉ báo người nghe khi khác. Vì vậy state nên <strong>bất biến</strong>, mỗi lần sửa tạo object mới (<code>==</code> và immutability: <a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>).</p>
+
+<p>Tên provider của class bỏ hậu tố <code>Notifier</code> nếu có (mặc định <code>provider_name_strip_pattern</code> là <code>Notifier$</code>): <code>TodoListFilterNotifier</code> sinh ra <code>todoListFilterProvider</code>. Đọc state bằng <code>ref.watch(todoListProvider)</code>, lấy object notifier để gọi phương thức bằng <code>ref.read(todoListProvider.notifier)</code>.</p>
+
+<h4>Ví dụ: danh sách việc cần làm</h4>
+
+<p><strong>Bài toán:</strong> danh sách todo là app state, sống suốt phiên làm việc, có các thao tác thêm và đánh dấu xong. Mỗi thao tác phải làm mọi màn hình đang hiển thị danh sách cập nhật.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Người dùng gõ xong và nhấn Enter; <code>onSubmitted</code> lấy notifier bằng <code>ref.read(todoListProvider.notifier)</code> và gọi <code>add</code>.</li>
+  <li><code>add</code> gán <code>state = [...state, todoMới]</code>: một list mới.</li>
+  <li>Element so sánh list mới với list cũ bằng <code>==</code>; hai list khác instance nên khác nhau, element báo cho người nghe.</li>
+  <li>Widget đang <code>ref.watch(todoListProvider)</code> được đánh dấu cần build lại và hiển thị list mới ở frame kế tiếp.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant U as TextField
+    participant N as TodoList notifier
+    participant E as ProviderElement
+    participant W as TodoListView
+    U-&gt;&gt;N: (1) ref.read(todoListProvider.notifier).add(text)
+    N-&gt;&gt;E: (2) state = list mới
+    E-&gt;&gt;E: (3) list cũ == list mới? khác, báo người nghe
+    E--&gt;&gt;W: (4) markNeedsBuild, frame sau build lại
+</div>
+
+<pre data-lang="dart"><code>// todo.dart
+import 'package:flutter/foundation.dart' show immutable;
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:uuid/uuid.dart';
+
+part 'todo.g.dart';
+
+const _uuid = Uuid();
+
+@immutable
+class Todo {
+  const Todo({required this.id, required this.description, this.completed = false});
+  final String id;
+  final String description;
+  final bool completed;
+}
+
+@Riverpod(keepAlive: true) // app state: không huỷ khi màn hình đóng (phần 7)
+class TodoList extends _$TodoList {
+  @override
+  List&lt;Todo&gt; build() =&gt; const [
+        Todo(id: 'todo-0', description: 'Buy cookies'),
+        Todo(id: 'todo-1', description: 'Star Riverpod'),
+      ];
+
+  void add(String description) {
+    state = [...state, Todo(id: _uuid.v4(), description: description)]; // (2) list mới
+  }
+
+  void toggle(String id) {
+    state = [
+      for (final todo in state)
+        if (todo.id == id)
+          Todo(id: todo.id, description: todo.description, completed: !todo.completed)
+        else
+          todo,
+    ]; // (2) cũng là list mới, các Todo không đổi được dùng lại
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>riverpod/examples/todos/lib/todo.dart</code>: bản gốc khai báo <code>NotifierProvider</code> không codegen (tương đương <code>keepAlive</code>), ở đây chuyển sang <code>@Riverpod(keepAlive: true)</code>; bỏ <code>edit</code>/<code>remove</code> cho gọn.</p>
+
+<p><strong>Kết quả:</strong> gọi <code>add</code> thì danh sách cập nhật; viết <code>state.add(todo)</code> thay cho gán list mới thì UI đứng yên (xem <a href="#sai-lầm-thường-gặp" target="_blank" rel="noopener">Sai lầm thường gặp</a>).</p>
+
+<h3>4. Đọc provider: watch, read, listen và các loại consumer</h3>
+
+<p>Widget thường (<code>StatelessWidget</code>) không có <code>ref</code>. Riverpod cung cấp ba cách có <code>WidgetRef</code>:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Consumer</th>
+      <th style="padding:8px 12px;text-align:left;">Dùng khi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ConsumerWidget</code></td>
+      <td style="padding:8px 12px;">Thay <code>StatelessWidget</code>; <code>build(BuildContext context, WidgetRef ref)</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ConsumerStatefulWidget</code> + <code>ConsumerState</code></td>
+      <td style="padding:8px 12px;">Cần <code>State</code> (controller, <code>initState</code>, <code>dispose</code>); <code>ref</code> là thuộc tính của <code>ConsumerState</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Consumer(builder: (context, ref, child) {...})</code></td>
+      <td style="padding:8px 12px;">Chỉ một nhánh nhỏ trong widget cần đọc provider, để chỉ nhánh đó rebuild</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Bốn thao tác trên <code>ref</code> (cả <code>Ref</code> trong provider lẫn <code>WidgetRef</code> trong widget):</p>
+
+<ul>
+  <li><strong><code>ref.watch(p)</code></strong>: đọc <em>và đăng ký phụ thuộc</em>. Trong widget, giá trị đổi thì widget rebuild; trong provider, giá trị đổi thì provider tính lại. Gọi trong <code>build</code> (của widget hoặc của provider), không gọi trong callback.</li>
+  <li><strong><code>ref.read(p)</code></strong>: đọc một lần, không đăng ký. Dùng trong callback và trong phương thức của notifier; không dùng trong <code>build</code> để "tối ưu" (UI sẽ lệch state), muốn giảm rebuild thì dùng <code>select</code>.</li>
+  <li><strong><code>ref.listen(p, (previous, next) {...})</code></strong>: chạy callback khi giá trị đổi, không rebuild; dùng cho side effect (SnackBar, điều hướng, log). <code>WidgetRef.listen</code> chỉ gọi trong <code>build</code> (có assert); ngoài <code>build</code> (vd <code>initState</code>) dùng <code>ref.listenManual</code>.</li>
+  <li><strong><code>ref.watch(p.select((v) =&gt; v.phần))</code></strong>: chỉ rebuild khi phần được chọn đổi (so bằng <code>==</code>).</li>
+</ul>
+
+<p><code>ref.invalidate(p)</code> và <code>ref.refresh(p)</code> thuộc phần 8.</p>
+
+<p>So với <a href="provider.md" target="_blank" rel="noopener">4.2.1 Provider</a>: <code>ref.watch</code>/<code>read</code>/<code>select</code> tương ứng <code>context.watch</code>/<code>read</code>/<code>select</code>, nhưng <code>ref.watch</code> dùng được trong provider khác (thay <code>ProxyProvider</code>) và state nằm trong container.</p>
+
+<h4>Ví dụ: ô nhập todo và thông báo khi thêm thành công</h4>
+
+<p><strong>Bài toán:</strong> ô nhập cần <code>TextEditingController</code> (phải <code>dispose</code>), nên cần <code>State</code>; ngoài ra muốn hiện SnackBar khi danh sách dài thêm, là side effect, không phải rebuild.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>build</code> gọi <code>ref.listen(todoListProvider, ...)</code> để đăng ký callback side effect.</li>
+  <li>Người dùng nhấn Enter; <code>onSubmitted</code> gọi <code>ref.read(todoListProvider.notifier).add(value)</code>.</li>
+  <li>State đổi; callback của <code>listen</code> nhận <code>previous</code> và <code>next</code>, thấy list dài hơn thì hiện SnackBar.</li>
+  <li>Phần hiển thị số việc còn lại nằm trong <code>Consumer</code> với <code>select</code>, nên chỉ nhánh đó rebuild, và chỉ khi con số đổi.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant S as AddTodoField
+    participant N as TodoList notifier
+    participant L as ref.listen callback
+    participant C as Consumer đếm việc
+    S-&gt;&gt;S: (1) build đăng ký ref.listen
+    S-&gt;&gt;N: (2) onSubmitted, ref.read(...notifier).add
+    N--&gt;&gt;L: (3) previous, next, hiện SnackBar
+    N--&gt;&gt;C: (4) select(length) đổi, chỉ Consumer rebuild
+</div>
+
+<pre data-lang="dart"><code>// add_todo_field.dart
+class AddTodoField extends ConsumerStatefulWidget {
+  const AddTodoField({super.key});
+
+  @override
+  ConsumerState&lt;AddTodoField&gt; createState() =&gt; _AddTodoFieldState();
+}
+
+class _AddTodoFieldState extends ConsumerState&lt;AddTodoField&gt; {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    ref.listen(todoListProvider, (previous, next) { // (1) side effect, không rebuild
+      if (previous != null &amp;&amp; next.length &gt; previous.length) { // (3)
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Đã thêm "\${next.last.description}"')),
+        );
+      }
+    });
+
+    return Column(
+      children: [
+        TextField(
+          controller: _controller,
+          decoration: const InputDecoration(labelText: 'What needs to be done?'),
+          onSubmitted: (value) {
+            ref.read(todoListProvider.notifier).add(value); // (2) read trong callback
+            _controller.clear();
+          },
+        ),
+        Consumer(
+          builder: (context, ref, child) {
+            final count = ref.watch(todoListProvider.select((todos) =&gt; todos.length)); // (4)
+            return Text('$count items');
+          },
+        ),
+      ],
+    );
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>riverpod/examples/todos/lib/main.dart</code>: bản gốc dùng <code>HookConsumerWidget</code> với <code>useTextEditingController</code> (package flutter_hooks), ở đây đổi sang <code>ConsumerStatefulWidget</code>; <code>ref.listen</code> hiện SnackBar và <code>Consumer</code> với <code>select</code> là phần thêm để minh hoạ.</p>
+
+<p><strong>Kết quả:</strong> thêm một todo thì SnackBar hiện một lần và "N items" tăng; đánh dấu xong một todo thì list đổi nhưng <code>length</code> không đổi, nên <code>Consumer</code> không rebuild.</p>
+
+<h3>5. AsyncValue và pattern matching</h3>
+
+<p>Provider bất đồng bộ (<code>Future</code>/<code>Stream</code>, <code>AsyncNotifier</code>) không trả về <code>T</code> mà trả về <code>AsyncValue&lt;T&gt;</code>, một <strong>sealed class</strong> có ba lớp con: <code>AsyncLoading</code>, <code>AsyncData</code>, <code>AsyncError</code>. Vì sealed, <code>switch</code> bắt buộc xử lý đủ trường hợp, áp dụng đúng pattern matching ở <a href="../../session_01/dart/control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Patterns</a>.</p>
+
+<p>Ba điểm cần biết để không hiển thị sai:</p>
+
+<ul>
+  <li><strong>Giữ giá trị cũ khi tải lại.</strong> Provider đã có dữ liệu mà tính lại thì state vẫn mang giá trị cũ với <code>isLoading == true</code>: bị <code>invalidate</code>/<code>refresh</code> thì là <code>AsyncData</code>/<code>AsyncError</code> cũ có <code>isRefreshing == true</code>; do phụ thuộc đổi (<code>ref.watch</code>) thì là <code>AsyncLoading</code> mang giá trị cũ, <code>isReloading == true</code> (<code>AsyncLoading.copyWithPrevious</code> trong <code>async_value.dart</code>). Pattern <code>AsyncValue(:final value?)</code> bắt được cả hai, nên UI giữ nội dung cũ trong lúc tải.</li>
+  <li><strong><code>value</code> là nullable</strong>: Riverpod 3 đổi tên <code>valueOrNull</code> thành <code>value</code> (trả <code>null</code> khi chưa có dữ liệu). <code>requireValue</code> ném lỗi khi chưa có dữ liệu.</li>
+  <li><strong>Lỗi khi đọc đồng bộ được bọc.</strong> <code>AsyncValue.error</code> nhận lỗi gốc; nhưng <code>ref.watch</code> một provider đồng bộ bị lỗi, hay <code>await ref.read(p.future)</code>, ném <code>ProviderException</code> chứa lỗi gốc (Riverpod 3).</li>
+</ul>
+
+<p><code>.when(data:, error:, loading:)</code> vẫn còn và tương đương; tài liệu hiện tại ưu tiên <code>switch</code>.</p>
+
+<h4>Ví dụ: trang chi tiết package với ba trạng thái</h4>
+
+<p><strong>Bài toán:</strong> trang chi tiết cần hiện vòng tải lần đầu, hiện lỗi nếu request hỏng, nhưng khi kéo để làm mới thì giữ nội dung cũ.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Lần đầu, <code>ref.watch</code> trả về <code>AsyncLoading</code> không có giá trị: hiện vòng tải.</li>
+  <li>Request xong: <code>AsyncData(package)</code>, khớp <code>AsyncValue(:final value?)</code>: hiện nội dung.</li>
+  <li>Kéo làm mới: state vẫn có <code>value</code> cũ và <code>isRefreshing == true</code>: vẫn khớp nhánh 2, chỉ thêm thanh tiến trình mỏng.</li>
+  <li>Request lỗi và không có giá trị cũ: khớp <code>AsyncValue(:final error?)</code>: hiện lỗi.</li>
+</ol>
+
+<div class="mermaid">
+stateDiagram-v2
+    [*] --&gt; Loading: (1) lần đọc đầu
+    Loading --&gt; Data: (2) Future xong
+    Loading --&gt; Error: (4) Future lỗi
+    Data --&gt; Refreshing: (3) invalidate hoặc refresh
+    Refreshing --&gt; Data: dữ liệu mới
+    Refreshing --&gt; Error: lỗi, value cũ vẫn còn
+</div>
+
+<pre data-lang="dart"><code>// package_detail_page.dart
+class PackageDetailPage extends ConsumerWidget {
+  const PackageDetailPage({super.key, required this.packageName});
+  final String packageName;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final package = ref.watch(fetchPackageDetailsProvider(packageName: packageName));
+
+    return Scaffold(
+      appBar: AppBar(title: Text(packageName)),
+      body: switch (package) {
+        AsyncValue(:final value?) =&gt; Column( // (2) và (3): có dữ liệu, kể cả khi đang làm mới
+            children: [
+              if (package.isRefreshing) const LinearProgressIndicator(), // (3)
+              Text(value.latest.pubspec.description ?? ''),
+            ],
+          ),
+        AsyncValue(:final error?) =&gt; Center(child: Text('Error $error')), // (4)
+        _ =&gt; const Center(child: CircularProgressIndicator()), // (1)
+      },
+    );
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>riverpod/examples/pub/lib/detail.dart</code>: bản gốc dùng <code>package.when(...)</code>, ở đây đổi sang <code>switch</code> và thêm <code>LinearProgressIndicator</code> khi refresh. Đặt nhánh <code>value</code> trước nhánh <code>error</code> thì khi làm mới bị lỗi, UI vẫn giữ dữ liệu cũ.</p>
+
+<p><strong>Kết quả:</strong> mở trang khi mất mạng: hiện lỗi; có mạng và làm mới: hiện nội dung; mất mạng rồi làm mới lần nữa: nội dung cũ vẫn ở đó.</p>
+
+<div class="callout callout-warn"><span class="callout-icon">⚠️</span><div class="callout-body">Với <code>AsyncValue&lt;int?&gt;</code> (dữ liệu có thể <code>null</code>), <code>:final value?</code> bỏ sót trường hợp dữ liệu thật là <code>null</code>. Dùng <code>AsyncValue(:final value, hasValue: true)</code>; lint <code>async_value_nullable_pattern</code> cảnh báo chỗ này.</div></div>
+
+<h3>6. Tham số (family): một provider, nhiều state</h3>
+
+<p>Hàm hoặc <code>build</code> có thêm tham số ngoài <code>Ref</code> thì provider sinh ra là một <strong>family</strong>: <code>fetchPackagesProvider(page: 1, search: 'http')</code> và <code>fetchPackagesProvider(page: 2, search: 'http')</code> là hai provider khác nhau, mỗi cái có state, cache, vòng đời riêng, như một <code>Map</code> mà key là bộ tham số. Hệ quả:</p>
+
+<ul>
+  <li>Tham số phải có <code>==</code>/<code>hashCode</code> ổn định. <code>ref.watch(p([1, 2, 3]))</code> tạo key mới mỗi lần build (hai list literal không bằng nhau), nên provider bị tạo lại liên tục. Dùng kiểu có <code>==</code> theo giá trị (String, int, record, enum, class tự override <code>==</code>). Lint <code>provider_parameters</code> bắt lỗi này.</li>
+  <li>Family nên <code>autoDispose</code> (mặc định với codegen), nếu không mỗi bộ tham số từng dùng sẽ ở lại bộ nhớ mãi.</li>
+  <li>Trong class notifier, tham số của <code>build</code> trở thành field của notifier (vd <code>packageName</code>) để các phương thức dùng.</li>
+</ul>
+
+<h4>Ví dụ: tìm kiếm package có debounce và huỷ request cũ</h4>
+
+<p><strong>Bài toán:</strong> ô tìm kiếm trên pub.dev: mỗi ký tự gõ vào tạo ra một từ khoá mới. Không được bắn request cho từng ký tự, và request của từ khoá cũ phải bị huỷ.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Người dùng gõ "h": list gọi <code>ref.watch(fetchPackagesProvider(page: 1, search: 'h'))</code>; container tạo state cho key <code>(1, 'h')</code>, provider bắt đầu chờ 250 ms.</li>
+  <li>Trong 250 ms người dùng gõ tiếp "t": widget rebuild và watch key <code>(1, 'ht')</code>. Key <code>(1, 'h')</code> mất người nghe cuối.</li>
+  <li>Vì là autoDispose, ở lượt dispose kế tiếp của scheduler mà vẫn không ai nghe, state của <code>(1, 'h')</code> bị huỷ: <code>onDispose</code> chạy và huỷ <code>CancelToken</code>.</li>
+  <li>Khi hết 250 ms, provider của <code>(1, 'h')</code> kiểm <code>cancelToken.isCancelled</code>, thấy đã huỷ thì dừng, không gửi request.</li>
+  <li>Provider của <code>(1, 'ht')</code> chờ đủ 250 ms mà không bị huỷ, gửi request và trả về kết quả.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant W as SearchPage
+    participant H as "fetchPackages(1, 'h')"
+    participant T as "fetchPackages(1, 'ht')"
+    participant API as PubRepository
+    W-&gt;&gt;H: (1) watch, chờ 250 ms
+    W-&gt;&gt;T: (2) gõ thêm, watch key mới
+    Note over H: (3) không ai nghe, autoDispose, onDispose huỷ CancelToken
+    H-&gt;&gt;H: (4) hết 250 ms, isCancelled, dừng
+    T-&gt;&gt;API: (5) searchPackages('ht')
+    API--&gt;&gt;W: AsyncData(List of Package)
+</div>
+
+<pre data-lang="dart"><code>// search.dart
+@riverpod
+Future&lt;List&lt;Package&gt;&gt; fetchPackages(
+  Ref ref, {
+  required int page,
+  String search = '',
+}) async {
+  final cancelToken = ref.cancelToken(); // onDispose(cancelToken.cancel), xem phần 2
+
+  if (search.isEmpty) {
+    return ref.watch(pubRepositoryProvider).getPackages(page: page, cancelToken: cancelToken);
+  }
+
+  await Future&lt;void&gt;.delayed(const Duration(milliseconds: 250)); // (1) debounce
+  if (cancelToken.isCancelled) {
+    throw Exception('cancelled'); // (4) key cũ đã bị huỷ ở bước (3)
+  }
+
+  final searched = await ref
+      .watch(pubRepositoryProvider)
+      .searchPackages(page: page, search: search, cancelToken: cancelToken); // (5)
+
+  return Future.wait([
+    for (final package in searched)
+      ref.watch(fetchPackageDetailsProvider(packageName: package.package).future),
+  ]);
+}
+
+// Trong SearchPage.build, mỗi lần text đổi widget rebuild và watch key mới (2):
+final packageList = ref.watch(
+  fetchPackagesProvider(page: page, search: searchController.text),
+);</code></pre>
+
+<p>Chuyển thể từ <code>riverpod/examples/pub/lib/search.dart</code> (giữ nguyên logic; bản gốc dùng <code>useTextEditingController</code> của flutter_hooks để rebuild khi text đổi).</p>
+
+<p><strong>Kết quả:</strong> gõ nhanh "http" thì chỉ có một request tìm kiếm cho "http"; mỗi <code>page</code> có cache riêng, cuộn ngược lên không tải lại. <code>ref.watch(...future)</code> sau <code>await</code> an toàn từ Riverpod 3 nhờ subscription cũ được giữ tới khi build xong (xem Deep Dive).</p>
+
+<h3>7. Vòng đời: autoDispose, keepAlive và các callback</h3>
+
+<p>Vòng đời của một state trong container:</p>
+
+<ul>
+  <li><strong>Tạo lazy</strong>: lần đầu có ai <code>watch</code>/<code>read</code>/<code>listen</code>.</li>
+  <li><strong>Tính lại</strong>: khi phụ thuộc đổi hoặc bị <code>invalidate</code>. Trước đó mọi callback <code>ref.onDispose</code> của lần build trước chạy (huỷ timer, đóng stream, huỷ request): <code>onDispose</code> chạy <em>mỗi khi state cũ bị bỏ</em>, không chỉ khi provider bị xoá hẳn.</li>
+  <li><strong>Huỷ (autoDispose)</strong>: số người nghe về 0 thì <code>ref.onCancel</code> chạy và element được xếp vào hàng dispose của scheduler (không huỷ ngay). Tới lượt đó mà vẫn không ai nghe thì <code>onDispose</code> chạy và element bị xoá khỏi container; có người nghe lại trước đó thì <code>ref.onResume</code> chạy và state được giữ.</li>
+  <li><strong>Tạm dừng (Riverpod 3)</strong>: widget không hiển thị (theo <code>TickerMode</code>, vd route bị route khác che kín) thì subscription của nó bị pause; provider chỉ còn người nghe đã pause cũng bị pause và không được tính lại. Ví dụ trong tài liệu: websocket của trang chủ ngừng khi người dùng ở trang cài đặt.</li>
+  <li><strong>Tự thử lại (Riverpod 3)</strong>: provider lỗi khi khởi tạo được thử lại theo exponential backoff (200 ms, nhân đôi tới 6,4 s, mặc định tối đa 10 lần; không thử lại <code>Error</code> và <code>ProviderException</code>). Tuỳ biến qua <code>retry</code> của <code>ProviderScope</code>/<code>ProviderContainer</code> hoặc <code>@Riverpod(retry: ...)</code>.</li>
+</ul>
+
+<p>Codegen mặc định <strong>autoDispose</strong>, tắt bằng <code>@Riverpod(keepAlive: true)</code>; cú pháp không codegen thì ngược lại (bật bằng <code>.autoDispose</code>). App state (todo list, phiên đăng nhập) để keepAlive; dữ liệu của một màn hình, nhất là family, để autoDispose. Provider keepAlive không nên <code>watch</code> provider autoDispose (giữ nó sống mãi); lint <code>only_use_keep_alive_inside_keep_alive</code> cảnh báo.</p>
+
+<p><code>ref.keepAlive()</code> giữ state sống <em>có điều kiện</em>, trả về <code>KeepAliveLink</code> để <code>close()</code> sau. <code>ref.mounted</code> (Riverpod 3) cho biết sau một <code>await</code> state còn dùng được không; dùng <code>ref</code> của state đã huỷ ném <code>UnmountedRefException</code>.</p>
+
+<h4>Ví dụ: chỉ cache chi tiết nhân vật khi tải thành công</h4>
+
+<p><strong>Bài toán:</strong> người dùng mở chi tiết một nhân vật Marvel qua deep link. Rời trang trước khi tải xong thì phải huỷ request; tải xong rồi thì giữ kết quả để lần mở sau không tải lại.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Provider tạo <code>CancelToken</code> và đăng ký <code>onDispose(cancelToken.cancel)</code>.</li>
+  <li>Gọi <code>fetchCharacter</code>. Nếu người dùng rời trang lúc này: không còn ai nghe, autoDispose huỷ state, <code>onDispose</code> huỷ request.</li>
+  <li>Request thành công: gọi <code>ref.keepAlive()</code>, từ đây state không bị autoDispose nữa.</li>
+  <li>Lần mở sau, <code>ref.watch</code> nhận ngay <code>AsyncData</code> từ cache.</li>
+</ol>
+
+<div class="mermaid">
+flowchart TD
+    A["(1) build: tạo CancelToken, onDispose(cancel)"] --&gt; B["(2) await fetchCharacter(id)"]
+    B --&gt;|rời trang khi đang tải| D["autoDispose: onDispose huỷ request"]
+    B --&gt;|thành công| C["(3) ref.keepAlive()"]
+    C --&gt; E["(4) mở lại: AsyncData từ cache"]
+</div>
+
+<pre data-lang="dart"><code>// character_detail.dart
+@riverpod
+Future&lt;Character&gt; character(Ref ref, String id) async {
+  final cancelToken = CancelToken();
+  ref.onDispose(cancelToken.cancel); // (1)
+
+  final repository = ref.watch(repositoryProvider);
+  final character = await repository.fetchCharacter(id, cancelToken: cancelToken); // (2)
+
+  ref.keepAlive(); // (3) chỉ cache khi đã thành công
+  return character;
+}</code></pre>
+
+<p>Chuyển thể từ <code>riverpod/examples/marvel/lib/src/screens/character_detail.dart</code>: bản gốc khai báo <code>FutureProvider.autoDispose.family&lt;Character, String&gt;</code>, ở đây viết bằng <code>@riverpod</code> tương đương.</p>
+
+<p><strong>Kết quả:</strong> mở trang rồi quay lại ngay: request bị huỷ; mở lại sau khi đã tải xong: hiện ngay, không có request mới.</p>
+
+<h3>8. Đồ thị phụ thuộc và invalidation</h3>
+
+<p>Mỗi <code>ref.watch</code> trong <code>build</code> của provider A tới provider B là một cạnh trong <strong>đồ thị phụ thuộc</strong>: A nằm trong người nghe (<code>dependents</code>) của B, B nằm trong phụ thuộc (<code>subscriptions</code>) của A. Widget dùng <code>ref.watch</code> là nút lá. Đồ thị được dựng lại mỗi lần provider build, nên <code>if (x) ref.watch(b)</code> là hợp lệ.</p>
+
+<p>Khi B có giá trị mới hoặc bị <strong>invalidate</strong>:</p>
+
+<ul>
+  <li>B so bằng <code>==</code>; bằng thì dừng. Vì vậy provider dẫn xuất trả về <code>int</code> (số việc chưa xong) cắt được rebuild: list đổi mà con số không đổi thì widget hiển thị nó không rebuild.</li>
+  <li>Khác thì B báo người nghe <strong>đồng bộ</strong>. A không tính lại ngay mà chỉ <strong>đánh dấu dirty</strong> (chạy <code>onDispose</code>, pause subscription cũ tới khi build mới xong) và xếp lịch refresh.</li>
+  <li>A được tính lại <strong>lazy</strong>: khi có ai đọc A, hoặc ở lượt refresh của scheduler. Trong Flutter, lượt refresh chạy trong <code>build()</code> của state bên trong <code>ProviderScope</code> (xem Deep Dive), rồi A lại so <code>==</code> và lan tiếp xuống người nghe của A.</li>
+</ul>
+
+<p>Bốn cách chủ động làm một provider tính lại:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">API</th>
+      <th style="padding:8px 12px;text-align:left;">Hành vi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ref.invalidate(p)</code></td>
+      <td style="padding:8px 12px;">Đánh dấu dirty; có người nghe thì tính lại ở lượt refresh sau; không ai nghe thì tính lại ở lần đọc kế tiếp (provider autoDispose thì bị huỷ). Gọi với cả family (<code>ref.invalidate(fetchPackagesProvider)</code>) là invalidate mọi bộ tham số</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ref.invalidateSelf()</code></td>
+      <td style="padding:8px 12px;">Provider tự invalidate chính nó (trong notifier, timer)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ref.refresh(p)</code></td>
+      <td style="padding:8px 12px;">Invalidate rồi đọc ngay giá trị mới; trả về giá trị đó (<code>ref.refresh(p.future)</code> cho <code>RefreshIndicator</code>)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Gán <code>state</code></td>
+      <td style="padding:8px 12px;">Chỉ với notifier; không chạy lại <code>build</code>, chỉ thay giá trị</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Không cần giá trị ngay thì dùng <code>invalidate</code>: theo CHANGELOG 2.0, nó tránh provider bị build hai lần liên tiếp.</p>
+
+<h4>Ví dụ: danh sách todo đã lọc và bộ đếm việc còn lại</h4>
+
+<p><strong>Bài toán:</strong> màn hình hiển thị danh sách todo theo bộ lọc (tất cả, chưa xong, đã xong) và dòng "N items left". Danh sách lọc phụ thuộc hai state: list gốc và bộ lọc. Đổi bộ lọc thì chỉ danh sách lọc tính lại; rời màn hình thì danh sách lọc bị huỷ, còn list gốc và bộ lọc giữ lại.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>TodoListView.build</code> gọi <code>ref.watch(filteredTodosProvider)</code>. Container tạo element A cho <code>filteredTodos</code> (lazy) và thêm subscription của widget vào <code>dependents</code> của A.</li>
+  <li>A build lần đầu: <code>ref.watch(todoListFilterProvider)</code> và <code>ref.watch(todoListProvider)</code> tạo element B (bộ lọc) và L (list); A được thêm vào <code>dependents</code> của B và L.</li>
+  <li>A trả về list đã lọc, widget hiển thị.</li>
+  <li>Người dùng bấm "Active": <code>onPressed</code> gọi <code>ref.read(todoListFilterProvider.notifier).showActive()</code>, gán <code>state = TodoListFilter.active</code>.</li>
+  <li>B so <code>all == active</code>: khác, B báo <code>dependents</code> của nó đồng bộ.</li>
+  <li>Listener của A trên B gọi <code>invalidateSelf</code>: A đặt cờ dirty, chạy <code>onDispose</code>, pause subscription cũ tới B và L, đánh dấu "phụ thuộc có thể đã đổi" cho các nút phía dưới.</li>
+  <li>A còn người nghe nên được xếp vào hàng refresh của scheduler; state bên trong <code>ProviderScope</code> (<code>_UncontrolledProviderScopeState</code>, cài <code>Vsync</code>) gọi <code>setState</code> để có frame mới.</li>
+  <li>Frame mới: <code>build()</code> của state đó chạy lượt refresh, gọi <code>flush()</code> trên A; A chạy lại <code>build</code>, watch lại B (giá trị mới) và L bằng subscription mới. L không dirty nên trả giá trị đã cache, không tính lại; subscription cũ (đang pause) được đóng khi A build xong.</li>
+  <li>A so list mới với list cũ bằng <code>==</code>: khác instance, A báo widget; listener của widget gọi <code>markNeedsBuild</code>.</li>
+  <li><code>TodoListView</code> rebuild trong cùng frame; <code>ref.watch(filteredTodosProvider)</code> trả về giá trị đã cache của A, không tính lại lần nữa.</li>
+  <li>Người dùng rời màn hình: widget unmount, đóng subscription; A hết người nghe, <code>onCancel</code> chạy, A được xếp lịch dispose.</li>
+  <li>Hết lượt mà A vẫn không có người nghe: A bị huỷ (<code>onDispose</code>), element bị xoá khỏi container. B và L là keepAlive nên giữ nguyên state.</li>
+</ol>
+
+<div class="archify-embed" data-src="archify/flutter/s04-flutter-riverpod-invalidation.html" data-title="Riverpod: đồ thị phụ thuộc và invalidation">
+  <a class="archify-full" href="archify/flutter/s04-flutter-riverpod-invalidation.html" target="_blank" rel="noopener">Mở toàn màn hình ↗</a>
+</div>
+
+<pre data-lang="dart"><code>// todo_filters.dart
+enum TodoListFilter { all, active, completed }
+
+@Riverpod(keepAlive: true)
+class TodoListFilterNotifier extends _$TodoListFilterNotifier { // sinh ra todoListFilterProvider
+  @override
+  TodoListFilter build() =&gt; TodoListFilter.all;
+
+  void showActive() =&gt; state = TodoListFilter.active; // (4) gán state, (5) so == rồi báo
+  void showAll() =&gt; state = TodoListFilter.all;
+}
+
+@riverpod // autoDispose mặc định: (11)(12)
+List&lt;Todo&gt; filteredTodos(Ref ref) {
+  final filter = ref.watch(todoListFilterProvider); // (2)(8) cạnh A -&gt; B
+  final todos = ref.watch(todoListProvider); // (2)(8) cạnh A -&gt; L
+
+  return switch (filter) {
+    TodoListFilter.completed =&gt; todos.where((todo) =&gt; todo.completed).toList(),
+    TodoListFilter.active =&gt; todos.where((todo) =&gt; !todo.completed).toList(),
+    TodoListFilter.all =&gt; todos,
+  }; // (3) giá trị mới, (9) so == với giá trị cũ
+}
+
+@riverpod
+int uncompletedTodosCount(Ref ref) {
+  return ref.watch(todoListProvider).where((todo) =&gt; !todo.completed).length; // int: == cắt rebuild
+}
+
+// todo_list_view.dart
+class TodoListView extends ConsumerWidget {
+  const TodoListView({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final todos = ref.watch(filteredTodosProvider); // (1)(10)
+    return Column(
+      children: [
+        TextButton(
+          onPressed: () =&gt; ref.read(todoListFilterProvider.notifier).showActive(), // (4)
+          child: const Text('Active'),
+        ),
+        for (final todo in todos) CheckboxListTile(
+          value: todo.completed,
+          title: Text(todo.description),
+          onChanged: (_) =&gt; ref.read(todoListProvider.notifier).toggle(todo.id),
+        ),
+      ],
+    );
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>riverpod/examples/todos/lib/main.dart</code> (<code>todoListFilter</code>, <code>filteredTodos</code>, <code>uncompletedTodosCount</code>, <code>Toolbar</code>): bản gốc dùng <code>NotifierProvider</code>/<code>Provider</code> không codegen (đều keepAlive); ở đây chuyển sang <code>@riverpod</code>, giữ keepAlive cho hai state gốc và <strong>đổi <code>filteredTodos</code> sang autoDispose</strong> để minh hoạ bước (11)–(12); <code>switch</code> expression thay cho <code>switch</code> statement. Bước (5)–(12) dựa trên source (xem Deep Dive).</p>
+
+<p><strong>Kết quả:</strong> đặt <code>ref.onDispose(() =&gt; debugPrint('filteredTodos disposed'))</code> trong <code>filteredTodos</code>: bấm "Active" in một dòng (bước 6), rời màn hình in thêm một dòng (bước 12); sửa nội dung một todo thì <code>uncompletedTodosCount</code> không đổi và widget hiển thị nó không rebuild.</p>
+
+<h3>9. Override và test</h3>
+
+<p>Vì mọi state nằm trong container, test chỉ cần tạo container riêng và <strong>override</strong> provider cần thay (<code>overrides</code> của <code>ProviderContainer</code> hoặc <code>ProviderScope</code>):</p>
+
+<ul>
+  <li><code>p.overrideWithValue(giáTrị)</code>: thay bằng giá trị cố định (provider đồng bộ, và từ Riverpod 3 cả <code>FutureProvider</code>/<code>StreamProvider</code> với <code>AsyncValue</code>).</li>
+  <li><code>p.overrideWith((ref) =&gt; ...)</code>: thay hàm tạo.</li>
+  <li><code>notifierProvider.overrideWithBuild((ref, self) =&gt; ...)</code> (Riverpod 3): chỉ thay <code>build</code>, giữ nguyên phương thức của notifier.</li>
+  <li>Với family notifier, từ 3.2 dùng <code>overrideWith2</code> (tham số được truyền vào callback); <code>overrideWith</code> cũ bị deprecate.</li>
+</ul>
+
+<p><code>ProviderContainer.test()</code> (Riverpod 3) tự <code>dispose</code> khi test kết thúc; trong widget test, <code>tester.container()</code> lấy container của <code>ProviderScope</code> đã pump. Tài liệu Riverpod khuyên mock thứ notifier dùng (repository) thay vì mock notifier.</p>
+
+<h4>Ví dụ: test bộ lọc todo và trang chi tiết với repository giả</h4>
+
+<p><strong>Bài toán:</strong> kiểm bộ lọc "Active" chỉ còn việc chưa xong (unit test, không cần Flutter), và kiểm trang chi tiết hiển thị đúng mô tả khi repository trả dữ liệu giả (widget test, không gọi mạng).</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Unit test tạo <code>ProviderContainer.test()</code>; dùng <code>container.listen</code> thay <code>container.read</code> để provider autoDispose <code>filteredTodos</code> không bị huỷ giữa test.</li>
+  <li>Gọi <code>toggle</code> rồi <code>showActive</code> qua <code>container.read(...notifier)</code>.</li>
+  <li>Đọc lại giá trị qua subscription và so kết quả.</li>
+  <li>Widget test pump <code>ProviderScope</code> với <code>pubRepositoryProvider.overrideWithValue(FakePubRepository())</code>; mọi provider watch repository (kể cả <code>fetchPackageDetails</code>) tự dùng bản giả.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant T as test
+    participant C as ProviderContainer.test
+    participant A as filteredTodos
+    participant P as ProviderScope có override
+    T-&gt;&gt;C: (1) container.listen(filteredTodosProvider)
+    T-&gt;&gt;C: (2) toggle, showActive qua read(...notifier)
+    C-&gt;&gt;A: tính lại theo đồ thị phụ thuộc
+    T-&gt;&gt;C: (3) sub.read(), expect
+    T-&gt;&gt;P: (4) pumpWidget với pubRepositoryProvider.overrideWithValue
+</div>
+
+<pre data-lang="dart"><code>// test/todo_filter_test.dart
+void main() {
+  test('Active chỉ còn việc chưa xong', () {
+    final container = ProviderContainer.test();
+    final sub = container.listen(filteredTodosProvider, (_, _) {}); // (1)
+
+    container.read(todoListProvider.notifier).toggle('todo-0'); // (2)
+    container.read(todoListFilterProvider.notifier).showActive();
+
+    expect(sub.read().map((todo) =&gt; todo.id), ['todo-1']); // (3)
+  });
+}
+
+// test/package_detail_test.dart
+class FakePubRepository extends PubRepository {
+  @override
+  Future&lt;Package&gt; getPackageDetails({required String packageName, CancelToken? cancelToken}) async =&gt;
+      fakePackage(name: packageName, description: 'A composable HTTP client');
+}
+
+void main() {
+  testWidgets('hiển thị mô tả package', (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [pubRepositoryProvider.overrideWithValue(FakePubRepository())], // (4)
+        child: const MaterialApp(home: PackageDetailPage(packageName: 'http')),
+      ),
+    );
+    await tester.pump(); // Future của repository giả hoàn thành
+
+    expect(find.text('A composable HTTP client'), findsOneWidget);
+  });
+}</code></pre>
+
+<p>Phần unit test chuyển thể từ trang "Testing your providers" của riverpod.dev (<code>ProviderContainer.test</code>, <code>container.listen</code> với provider autoDispose); widget test dựa trên provider của <code>examples/pub</code>, <code>FakePubRepository</code> và <code>fakePackage</code> là phần thêm (hàm dựng <code>Package</code> giả, không có trong sample).</p>
+
+<p><strong>Kết quả:</strong> cả hai test chạy bằng <code>flutter test</code> không cần mạng; xoá override thì widget test gọi pub.dev thật.</p>
+
+<h3>10. Ánh xạ codegen sang cú pháp không codegen</h3>
+
+<p>Codegen chỉ sinh ra các provider "thường"; bảng dưới giúp đọc code không codegen (nhiều dự án, và các ví dụ chính thức <code>todos</code>, <code>marvel</code>, <code>random_number</code>) và code 2.x.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Codegen (Riverpod 3)</th>
+      <th style="padding:8px 12px;text-align:left;">Không codegen tương đương</th>
+      <th style="padding:8px 12px;text-align:left;">Ghi chú</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>@riverpod T x(Ref ref)</code></td>
+      <td style="padding:8px 12px;"><code>final xProvider = Provider.autoDispose&lt;T&gt;((ref) =&gt; ...)</code></td>
+      <td style="padding:8px 12px;">Không codegen mặc định keepAlive; codegen mặc định autoDispose</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>@Riverpod(keepAlive: true) T x(Ref ref)</code></td>
+      <td style="padding:8px 12px;"><code>final xProvider = Provider&lt;T&gt;((ref) =&gt; ...)</code></td>
+      <td style="padding:8px 12px;"></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>@riverpod Future&lt;T&gt; x(Ref ref)</code></td>
+      <td style="padding:8px 12px;"><code>FutureProvider.autoDispose&lt;T&gt;((ref) async =&gt; ...)</code></td>
+      <td style="padding:8px 12px;"></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>@riverpod Stream&lt;T&gt; x(Ref ref)</code></td>
+      <td style="padding:8px 12px;"><code>StreamProvider.autoDispose&lt;T&gt;((ref) =&gt; ...)</code></td>
+      <td style="padding:8px 12px;"></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>@riverpod class X extends _$X { T build() }</code></td>
+      <td style="padding:8px 12px;"><code>NotifierProvider.autoDispose&lt;X, T&gt;(X.new)</code> với <code>class X extends Notifier&lt;T&gt;</code></td>
+      <td style="padding:8px 12px;"></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>@riverpod class X extends _$X { Future&lt;T&gt; build() }</code></td>
+      <td style="padding:8px 12px;"><code>AsyncNotifierProvider.autoDispose&lt;X, T&gt;(X.new)</code> với <code>class X extends AsyncNotifier&lt;T&gt;</code></td>
+      <td style="padding:8px 12px;">Tương tự <code>StreamNotifierProvider</code> cho <code>Stream&lt;T&gt; build()</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>@riverpod Future&lt;T&gt; x(Ref ref, String id)</code></td>
+      <td style="padding:8px 12px;"><code>FutureProvider.autoDispose.family&lt;T, String&gt;((ref, id) async =&gt; ...)</code></td>
+      <td style="padding:8px 12px;">Nhiều tham số: codegen tự gói thành record; viết tay phải tự tạo kiểu có <code>==</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>@riverpod class X extends _$X { T build(String id) }</code></td>
+      <td style="padding:8px 12px;"><code>NotifierProvider.autoDispose.family&lt;X, T, String&gt;(X.new)</code> với <code>class X extends Notifier&lt;T&gt; { X(this.id); final String id; T build() }</code></td>
+      <td style="padding:8px 12px;">3.0 gộp <code>FamilyNotifier</code> vào <code>Notifier</code>: tham số truyền qua constructor</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>@Riverpod(retry: f)</code>, <code>@Riverpod(dependencies: [...])</code></td>
+      <td style="padding:8px 12px;">Tham số <code>retry:</code>, <code>dependencies:</code> của constructor provider</td>
+      <td style="padding:8px 12px;"></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Hàm generic <code>T multiply&lt;T extends num&gt;(Ref ref, T a, T b)</code></td>
+      <td style="padding:8px 12px;">Không có tương đương trực tiếp</td>
+      <td style="padding:8px 12px;">Generic chỉ có với codegen (3.0)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Các dạng cần nhận ra khi đọc code cũ:</p>
+
+<ul>
+  <li><code>StateProvider</code>, <code>StateNotifierProvider</code>, <code>ChangeNotifierProvider</code> không bị xoá nhưng Riverpod 3 chuyển sang <code>import 'package:flutter_riverpod/legacy.dart';</code> (hoặc <code>riverpod/legacy.dart</code>) để báo là không còn khuyến nghị. Thay bằng <code>Notifier</code>/<code>NotifierProvider</code>; riverpod.dev có trang hướng dẫn chuyển từ <code>StateNotifier</code> và từ <code>ChangeNotifier</code>.</li>
+  <li><code>AutoDisposeNotifier</code>, <code>FamilyNotifier</code>, <code>AutoDisposeFamilyAsyncNotifier</code>… (2.x) đều thành <code>Notifier</code>/<code>AsyncNotifier</code> ở 3.0; <code>ExampleRef</code>, <code>FutureProviderRef</code> thành <code>Ref</code>.</li>
+  <li><code>ScopedReader watch</code> trong <code>build(BuildContext context, ScopedReader watch)</code> là cú pháp trước 1.0; tương đương <code>WidgetRef ref</code> và <code>ref.watch</code>.</li>
+  <li><code>HookConsumerWidget</code> (package hooks_riverpod) là <code>ConsumerWidget</code> cho phép dùng flutter_hooks (<code>useTextEditingController</code>…); cơ chế Riverpod không đổi.</li>
+</ul>
+
+<h2>Deep Dive: ProviderElement, scheduler và ConsumerStatefulElement</h2>
+
+<p>Phần này dựa trên source tại commit <code>a16873f</code> (nhánh master của rrousselGit/riverpod, sau bản 3.5.0): <code>packages/riverpod/lib/src/core/element.dart</code>, <code>core/ref.dart</code>, <code>core/scheduler.dart</code>, <code>flutter_riverpod/lib/src/core/consumer.dart</code> và <code>core/provider_scope.dart</code>. Chưa đi vào: tra cứu khi có scope lồng nhau và override, <code>select</code>/<code>selectAsync</code>, offline persistence. Tên private có thể đổi giữa các bản; hành vi công khai khớp tài liệu.</p>
+
+<p><strong><code>Ref.watch</code> là <code>listen</code> có listener đặc biệt.</strong> <code>ref.watch(b)</code> gọi <code>_element.listen(b, ...)</code> với listener <code>(prev, value) =&gt; _invalidateSelf(asReload: true, ...)</code> (cả cho <code>onError</code>). Mỗi lần build tạo subscription mới, thêm vào <code>dependents</code> của B và <code>subscriptions</code> của A. Đồ thị chính là các danh sách subscription này.</p>
+
+<p><strong>Đánh dấu dirty, không tính ngay.</strong> <code>invalidateSelf</code> đặt <code>_mustRecomputeState = true</code> (đã dirty thì thoát sớm), gọi <code>runOnDispose()</code> (huỷ timer retry, chuyển <code>subscriptions</code> sang <code>_inactiveSubscriptions</code> và <code>pause()</code> chúng, chạy <code>onDispose</code>), gọi <code>mayNeedDispose()</code>, rồi nếu còn active và không đang flush thì <code>scheduleProviderRefresh(this)</code>. Các nút con chỉ được đặt cờ <code>_dependencyMayHaveChanged</code>, không tính lại.</p>
+
+<p><strong><code>flush()</code> là điểm tính lại duy nhất.</strong> Mọi lần đọc đi qua <code>flush()</code>: mount nếu chưa, <code>flush()</code> các nút cha nếu cờ "phụ thuộc có thể đã đổi" bật, rồi <code>_performRebuild()</code> nếu <code>_mustRecomputeState</code>. Nhờ vậy cha luôn được tính trước con, và một nút chỉ tính lại khi có cha thật sự đổi. <code>_performRebuild</code> tạo <code>Ref</code> mới, gọi <code>buildState</code> (lỗi chuyển sang <code>triggerRetry</code>), rồi nếu giá trị khác instance cũ thì <code>_notifyListeners</code>, bỏ qua người nghe nếu <code>updateShouldNotify</code> (mặc định <code>previous != next</code>) trả <code>false</code>. Subscription cũ trong <code>_inactiveSubscriptions</code> chỉ bị đóng khi lần build mới hoàn tất (<code>_didCompleteInitialization</code>), đây là cơ chế của thay đổi "giữ subscription tới khi rebuild xong" ở 3.0.</p>
+
+<p><strong><code>isActive</code> và autoDispose.</strong> <code>isActive</code> là <code>listenerCount - pausedActiveSubscriptionCount &gt; 0</code> (listener <code>weak</code> nằm ở danh sách riêng, không tính). <code>mayNeedDispose()</code> chỉ làm việc với provider autoDispose: không active và không có <code>KeepAliveLink</code> thì <code>scheduleProviderDispose</code>. Khi chạy dispose, scheduler kiểm lại (có link hoặc có listener không yếu thì bỏ qua), nên element mất người nghe rồi có người nghe lại trước lượt dispose sẽ không bị huỷ.</p>
+
+<p><strong>Scheduler và frame của Flutter.</strong> <code>ProviderScheduler</code> gom element cần refresh/dispose rồi chạy trong một <code>Task</code> (refresh trước, dispose sau). Dart thuần: task chạy bằng <code>Timer(Duration.zero)</code>. Với Flutter, <code>_UncontrolledProviderScopeState</code> (state của widget mà <code>ProviderScope</code> dựng ra) đăng ký làm <code>Vsync</code>: refresh gọi <code>setState</code> và task chạy ở đầu <code>build()</code> của state đó (hai timer <code>Duration.zero</code> dự phòng nếu không có frame); dispose chạy trong một microtask. <code>BuildOwner</code> build các element dirty theo thứ tự độ sâu, nên provider được flush trước, consumer bên dưới bị <code>markNeedsBuild</code> lúc đó được build sau trong cùng lượt. <code>_performRefresh</code> chỉ flush element còn active: provider bị pause không được tính lại cho tới khi resume.</p>
+
+<p><strong>Phía widget.</strong> <code>ConsumerWidget</code> kế thừa <code>ConsumerStatefulWidget</code>; <code>ConsumerStatefulElement</code> cài đặt luôn <code>WidgetRef</code>. <code>watch</code> lưu subscription trong map <code>_dependencies</code> với listener <code>markNeedsBuild()</code> (lỗi cũng vậy, để <code>ref.watch</code> ném lại trong <code>build</code>). Mỗi lần <code>build</code>, map cũ thành <code>_oldDependencies</code>: provider được watch lại thì <strong>dùng lại</strong> subscription cũ, provider không còn được watch thì subscription bị đóng sau <code>build</code>, nên provider autoDispose mất người nghe ngay. Element nghe <code>TickerMode.getNotifier(context)</code> để <code>pause()</code>/<code>resume()</code> mọi subscription trong <code>_dependencies</code>. Dùng <code>ref</code> khi <code>context.mounted == false</code> ném <code>StateError</code>.</p>
+
+<h2>Ví dụ thực tế</h2>
+
+<h3>Ví dụ: chỉ số của package tự làm mới, nút thích và kéo để làm mới</h3>
+
+<p><strong>Bài toán:</strong> trang chi tiết package hiển thị điểm và số lượt thích, tự làm mới mỗi 5 giây khi trang đang mở; nút thích gửi request rồi phải cập nhật cả chỉ số lẫn danh sách package đã thích ở nơi khác; kéo xuống để làm mới cả chi tiết và chỉ số.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>PackageMetrics.build</code> tải chỉ số, đặt <code>Timer</code> 5 giây gọi <code>ref.invalidateSelf()</code> và <code>onDispose(timer.cancel)</code>, nên timer cũ bị huỷ mỗi khi state bị bỏ.</li>
+  <li>Bấm thích: <code>like()</code> lấy repository bằng <code>ref.read</code> và gửi request.</li>
+  <li>Xong request: <code>ref.invalidateSelf()</code> tải lại chỉ số, <code>ref.invalidate(likedPackagesProvider)</code> tải lại danh sách đã thích ở mọi nơi hiển thị nó.</li>
+  <li>Widget dùng <code>ref.read(packageMetricsProvider(...).notifier).like()</code> trong <code>onPressed</code>, và <code>ref.watch(likedPackagesProvider)</code> để chọn biểu tượng trái tim.</li>
+  <li>Kéo để làm mới: <code>ref.refresh(p.future)</code> cho cả hai provider; <code>RefreshIndicator</code> chờ tới khi cả hai Future xong.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant W as PackageDetailPage
+    participant M as packageMetrics
+    participant LP as likedPackages
+    participant R as PubRepository
+    M-&gt;&gt;M: (1) build, Timer 5 s gọi invalidateSelf
+    W-&gt;&gt;M: (4) ref.read(...notifier).like()
+    M-&gt;&gt;R: (2) ref.read(pubRepositoryProvider).like
+    M-&gt;&gt;M: (3) invalidateSelf, onDispose huỷ Timer cũ
+    M-&gt;&gt;LP: (3) ref.invalidate(likedPackagesProvider)
+    LP--&gt;&gt;W: tải lại, trái tim đổi
+    W-&gt;&gt;M: (5) ref.refresh(...future) khi kéo làm mới
+</div>
+
+<pre data-lang="dart"><code>// detail.dart (tiếp phần 2)
+@riverpod
+Future&lt;List&lt;String&gt;&gt; likedPackages(Ref ref) {
+  final cancelToken = ref.cancelToken();
+  return ref.watch(pubRepositoryProvider).getLikedPackages(cancelToken: cancelToken);
+}
+
+@riverpod
+class PackageMetrics extends _$PackageMetrics {
+  @override
+  Future&lt;PackageMetricsScore&gt; build({required String packageName}) async {
+    final metrics = await ref
+        .watch(pubRepositoryProvider)
+        .getPackageMetrics(packageName: packageName);
+
+    final timer = Timer(const Duration(seconds: 5), () =&gt; ref.invalidateSelf()); // (1)
+    ref.onDispose(timer.cancel); // (1) huỷ khi state bị bỏ
+
+    return metrics;
+  }
+
+  Future&lt;void&gt; like() async {
+    await ref.read(pubRepositoryProvider).like(packageName: packageName); // (2) packageName là field
+    ref.invalidateSelf(); // (3)
+    ref.invalidate(likedPackagesProvider); // (3)
+  }
+
+  Future&lt;void&gt; unlike() async {
+    await ref.read(pubRepositoryProvider).unlike(packageName: packageName);
+    ref.invalidateSelf();
+    ref.invalidate(likedPackagesProvider);
+  }
+}
+
+// package_detail_page.dart (phần dùng provider)
+class PackageDetailPage extends ConsumerWidget {
+  const PackageDetailPage({super.key, required this.packageName});
+  final String packageName;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final metrics = ref.watch(packageMetricsProvider(packageName: packageName));
+    final isLiked =
+        ref.watch(likedPackagesProvider).value?.contains(packageName) ?? false; // (4)
+
+    return Scaffold(
+      body: RefreshIndicator(
+        onRefresh: () =&gt; Future.wait([ // (5)
+          ref.refresh(packageMetricsProvider(packageName: packageName).future),
+          ref.refresh(fetchPackageDetailsProvider(packageName: packageName).future),
+        ]),
+        child: switch (metrics) {
+          AsyncValue(:final value?) =&gt; MetricsView(score: value),
+          AsyncValue(:final error?) =&gt; Text('Error $error'),
+          _ =&gt; const Center(child: CircularProgressIndicator()),
+        },
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          final notifier = ref.read(packageMetricsProvider(packageName: packageName).notifier);
+          isLiked ? notifier.unlike() : notifier.like(); // (4)
+        },
+        child: Icon(isLiked ? Icons.favorite : Icons.favorite_border),
+      ),
+    );
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>riverpod/examples/pub/lib/detail.dart</code>: giữ nguyên <code>PackageMetrics</code>, <code>likedPackages</code>; widget rút gọn (bỏ <code>useState</code>/<code>useFuture</code> của flutter_hooks dùng để khoá nút khi đang gửi, đổi <code>when</code> sang <code>switch</code>, <code>MetricsView</code> thay cho <code>PackageDetailBodyScrollView</code> của sample). Khoá nút trong lúc gửi là bài toán của <strong>Mutations</strong> (thử nghiệm từ 3.0, <code>package:flutter_riverpod/experimental/mutation.dart</code>, trạng thái <code>MutationIdle</code>/<code>MutationPending</code>/<code>MutationError</code>/<code>MutationSuccess</code>); API thử nghiệm có thể đổi mà không tăng major nên bài không dùng.</p>
+
+<p><strong>Kết quả:</strong> để trang mở, chỉ số được tải lại mỗi 5 giây; mở một route khác che kín trang thì subscription bị pause, timer vẫn gọi <code>invalidateSelf</code> nhưng provider không active nên không được tính lại, việc làm mới dừng tới khi quay lại; bấm thích thì trái tim đổi sau khi <code>likedPackages</code> tải lại.</p>
+
+<h3>Ví dụ: số ngẫu nhiên với Notifier không codegen</h3>
+
+<p><code>riverpod/examples/random_number/lib/main.dart</code> là ví dụ nhỏ nhất cho cú pháp không codegen: <code>class RandomNumberGenerator extends Notifier&lt;int&gt;</code>, <code>generate()</code> gán <code>state</code> mới, khai báo bằng <code>NotifierProvider&lt;RandomNumberGenerator, int&gt;(RandomNumberGenerator.new)</code>. Đọc cùng bảng ở phần 10.</p>
+
+<h3>Ví dụ: state theo từng phần tử bằng scoping</h3>
+
+<p>Trong <code>examples/todos</code>, mỗi dòng được bọc <code>ProviderScope(overrides: [_currentTodo.overrideWithValue(todos[i])])</code> để <code>TodoItem</code> đọc todo của chính nó qua <code>ref.watch(_currentTodo)</code> và có thể là <code>const</code>. Đây là <strong>scoping</strong>: override trong một nhánh cây (bản gốc khai báo <code>dependencies: const []</code>; với codegen là <code>@Riverpod(dependencies: [])</code>, lint <code>scoped_providers_should_specify_dependencies</code> kiểm tra). Đa số trường hợp, family (truyền <code>id</code>) đơn giản hơn.</p>
+
+<h2>So sánh với các cách tiếp cận khác</h2>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Tiêu chí</th>
+      <th style="padding:8px 12px;text-align:left;">Riverpod 3</th>
+      <th style="padding:8px 12px;text-align:left;">provider (<a href="provider.md" target="_blank" rel="noopener">4.2.1</a>)</th>
+      <th style="padding:8px 12px;text-align:left;">Android: ViewModel + StateFlow + Hilt</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">State nằm ở đâu</td>
+      <td style="padding:8px 12px;"><code>ProviderContainer</code>, ngoài widget tree</td>
+      <td style="padding:8px 12px;"><code>InheritedElement</code> trong widget tree</td>
+      <td style="padding:8px 12px;"><code>ViewModelStore</code> theo owner (Activity, Fragment, NavBackStackEntry)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Tìm state</td>
+      <td style="padding:8px 12px;">Biến provider toàn cục, kiểm khi compile</td>
+      <td style="padding:8px 12px;">Theo kiểu qua <code>BuildContext</code>, lỗi lúc chạy</td>
+      <td style="padding:8px 12px;">Hilt inject theo kiểu, kiểm khi build</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Kết hợp state</td>
+      <td style="padding:8px 12px;"><code>ref.watch</code> trong provider</td>
+      <td style="padding:8px 12px;"><code>ProxyProvider</code></td>
+      <td style="padding:8px 12px;"><code>combine</code>/<code>flatMapLatest</code> trên Flow</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Bất đồng bộ</td>
+      <td style="padding:8px 12px;"><code>AsyncValue</code> có sẵn</td>
+      <td style="padding:8px 12px;">Tự quản lý hoặc <code>FutureProvider</code> đơn giản</td>
+      <td style="padding:8px 12px;">Tự định nghĩa sealed <code>UiState</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Vòng đời</td>
+      <td style="padding:8px 12px;">autoDispose theo số người nghe, keepAlive</td>
+      <td style="padding:8px 12px;">Theo vị trí widget</td>
+      <td style="padding:8px 12px;">Theo owner, <code>viewModelScope</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Test</td>
+      <td style="padding:8px 12px;"><code>ProviderContainer.test</code> + override</td>
+      <td style="padding:8px 12px;">Bọc widget với provider giả</td>
+      <td style="padding:8px 12px;">Hilt test module, fake repository</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>So với Android, <code>Notifier</code> gần với ViewModel giữ <code>MutableStateFlow</code> private và phơi phương thức; <code>ref.watch</code> trong widget gần với <code>collectAsStateWithLifecycle</code> (pause khi không hiển thị cùng tinh thần lifecycle-aware). Khác biệt: vòng đời ViewModel gắn với owner (màn hình), vòng đời provider gắn với <strong>số người nghe</strong>; và provider vừa là state vừa là DI (vai trò của Hilt cho repository). Xem <a href="../../../../knowledge/android/docs/session_06/viewmodel.md" target="_blank" rel="noopener">6.4 ViewModel</a>, <a href="../../../../knowledge/android/docs/session_07/design_pattern/observer/flow.md" target="_blank" rel="noopener">7.1.4.2 Flow</a> và <a href="../../../../knowledge/android/docs/session_07/design_pattern/di/hilt.md" target="_blank" rel="noopener">7.1.5.3 Hilt</a>.</p>
+
+<p>So với BLoC (<a href="bloc_cubit.md" target="_blank" rel="noopener">4.2.3 BLoC and Cubit</a>): BLoC chuẩn hoá luồng event → state và tách rõ tầng; Riverpod tập trung vào đồ thị state dẫn xuất, cache và DI. Bảng chọn giải pháp cho cả Session nằm ở <a href="../index.md" target="_blank" rel="noopener">Tổng quan Session 04</a>.</p>
+
+<h2>Khi nào nên và không nên dùng</h2>
+
+<p><strong>Nên dùng khi:</strong></p>
+
+<ul>
+  <li>App có nhiều state dẫn xuất (lọc, sắp xếp, kết hợp nhiều nguồn) và dữ liệu bất đồng bộ cần cache theo tham số: đồ thị phụ thuộc và <code>AsyncValue</code> thay cho nhiều code tự viết.</li>
+  <li>Cần đọc state ngoài widget (repository cần token, logic Dart thuần) hoặc test logic không cần Flutter.</li>
+  <li>Muốn một cơ chế vừa là state management vừa là DI có override cho test và môi trường.</li>
+</ul>
+
+<p><strong>Không nên, hoặc cân nhắc:</strong></p>
+
+<ul>
+  <li>Màn hình nhỏ với state cục bộ của một widget (ô mở rộng, tab đang chọn): <code>setState</code> hoặc <code>ValueNotifier</code> (<a href="changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>) đủ và rẻ hơn.</li>
+  <li>Team đã chuẩn hoá theo kiến trúc khuyến nghị của Flutter (ViewModel <code>ChangeNotifier</code> + provider) hoặc BLoC: đổi giữa chừng tốn kém hơn lợi ích.</li>
+  <li>Không chấp nhận bước sinh code: vẫn dùng được Riverpod không codegen, nhưng mất generic, <code>@Riverpod(dependencies:)</code> kiểm tĩnh và một số lint.</li>
+</ul>
+
+<p><strong>Trade-offs:</strong> codegen thêm <code>build_runner</code> và file <code>.g.dart</code>; provider toàn cục cần quy ước đặt file; vòng đời theo số người nghe khó đoán hơn vòng đời theo màn hình nếu không hiểu autoDispose; offline persistence và mutations còn thử nghiệm.</p>
+
+<h2>Sai lầm thường gặp</h2>
+
+<p><strong>1. Sửa state tại chỗ thay vì gán object mới.</strong></p>
+
+<pre data-lang="dart"><code>void add(String description) {
+  state.add(Todo(id: _uuid.v4(), description: description)); // sai: list cũ bị sửa, không có lần gán state
+}
+// Hoặc: state = state..add(todo); // sai: cùng instance, == trả về true, không báo</code></pre>
+
+<p>UI không cập nhật cho tới khi có thứ khác làm rebuild. Sửa: <code>state = [...state, todo]</code>; với object, dùng <code>copyWith</code>.</p>
+
+<p><strong>2. <code>ref.read</code> trong <code>build</code> để "tối ưu".</strong></p>
+
+<pre data-lang="dart"><code>Widget build(BuildContext context, WidgetRef ref) {
+  final filter = ref.read(todoListFilterProvider); // sai: đổi bộ lọc, widget không biết
+  ...
+}</code></pre>
+
+<p>UI kẹt ở giá trị lúc build đầu. Sửa: <code>ref.watch</code>, hoặc <code>ref.watch(p.select(...))</code>.</p>
+
+<p><strong>3. <code>ref.watch</code> trong callback hoặc trong phương thức của notifier.</strong> Đăng ký phụ thuộc ngoài lúc build. Dùng <code>ref.read</code>.</p>
+
+<p><strong>4. Tham số family không có <code>==</code> ổn định.</strong> <code>ref.watch(searchProvider(SearchQuery(text)))</code> với <code>SearchQuery</code> không override <code>==</code> tạo provider mới mỗi lần build: request bắn liên tục, vòng tải không dừng. Sửa: truyền <code>String</code>, record, hoặc override <code>==</code>/<code>hashCode</code>.</p>
+
+<p><strong>5. Dùng <code>ref</code> sau <code>await</code> khi state có thể đã bị huỷ.</strong></p>
+
+<pre data-lang="dart"><code>Future&lt;void&gt; addTodo(String title) async {
+  final todo = await api.addTodo(title);
+  state = [...state, todo]; // Riverpod 3: ném UnmountedRefException nếu provider đã bị dispose trong lúc chờ
+}</code></pre>
+
+<p>Sửa: <code>if (!ref.mounted) return;</code> sau <code>await</code>.</p>
+
+<p><strong>6. Sửa provider trong lifecycle của widget.</strong> Gọi phương thức đổi state trong <code>initState</code>/<code>build</code> ném "Tried to modify a provider while the widget tree was building" (debug). Sửa: để provider tự tải trong <code>build</code> của nó, hoặc gọi trong callback.</p>
+
+<p><strong>7. Bắt lỗi theo kiểu gốc khi đọc đồng bộ.</strong> <code>on FormatException</code> quanh <code>ref.watch(configProvider)</code> không còn bắt được ở Riverpod 3 vì lỗi bị bọc trong <code>ProviderException</code>. Sửa: <code>on ProviderException catch (e)</code> rồi xét <code>e.exception</code>.</p>
+
+<p><strong>8. Provider keepAlive watch provider autoDispose, hoặc family keepAlive.</strong> State lẽ ra được huỷ thì sống mãi, bộ nhớ tăng theo số tham số đã dùng.</p>
+
+<h2>Lịch sử phát triển</h2>
+
+<ul>
+  <li><strong>0.1.0 (23/06/2020)</strong>: Rémi Rousselet, tác giả provider, phát hành Riverpod để bỏ phụ thuộc vào widget tree: provider toàn cục, lỗi tra cứu thành lỗi compile, đọc được state ngoài Flutter.</li>
+  <li><strong>1.0.0 (05/11/2021)</strong>: bản ổn định. <code>ScopedReader watch</code> thành <code>WidgetRef ref</code>, <code>ProviderReference</code> thành <code>Ref</code>, thêm <code>select</code>: một cú pháp <code>ref.watch</code>/<code>ref.listen</code> cho cả widget lẫn provider.</li>
+  <li><strong>2.0.0 (30/09/2022)</strong>: thêm <code>Notifier</code>/<code>AsyncNotifier</code> (thay <code>StateNotifier</code>, gom state ban đầu và phương thức sửa vào một class có <code>ref</code>), <code>ref.invalidate</code>/<code>invalidateSelf</code> (tránh build hai lần liên tiếp như <code>refresh</code>), <code>onCancel</code>/<code>onResume</code>, <code>ref.keepAlive()</code>; <code>riverpod_generator</code> 1.0 ra cùng ngày với cú pháp <code>@riverpod</code>. 2.1 cho <code>AsyncLoading</code> giữ giá trị cũ khi tải lại.</li>
+  <li><strong>3.0.0 (10/09/2025)</strong>: hợp nhất API (một <code>Ref</code>, bỏ <code>AutoDispose*</code>/<code>Family*</code>, <code>StateProvider</code>/<code>StateNotifierProvider</code>/<code>ChangeNotifierProvider</code> chuyển sang <code>legacy.dart</code>), lọc thông báo bằng <code>==</code>, auto retry, <code>Ref.mounted</code>, pause khi không hiển thị, giữ subscription tới khi rebuild xong (sửa lỗi provider autoDispose bị huỷ khi được watch sau <code>await</code>), <code>ProviderException</code>, <code>ProviderContainer.test</code>, <code>overrideWithBuild</code>, generic cho codegen; offline persistence và mutations ở dạng thử nghiệm. Theo "What's new in Riverpod 3.0", mục tiêu là một Riverpod đơn giản và thống nhất hơn.</li>
+  <li><strong>riverpod_generator 4.0.0 (26/12/2025)</strong>: provider sinh ra không còn là <code>const</code>.</li>
+  <li><strong>3.1 → 3.5 (26/12/2025 → 06/11/2026)</strong>: 3.1 cho phép kết hợp provider bất đồng bộ bằng <code>requireValue</code> trong <code>build</code>; 3.2 thêm <code>Ref.isPaused</code>, deprecate <code>family.overrideWith</code> để dùng <code>overrideWith2</code>; 3.3.2 thêm <code>Ref.onManualInvalidation</code>; 3.4 thêm <code>ref.watch(p.listenable)</code> trả về <code>ValueListenable</code> dựa trên package <code>listen</code> (package mà <code>ChangeNotifier</code> của Flutter 3.50 dùng, xem <a href="changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1</a>); 3.5 thêm <code>ProviderDisposedException</code>, deprecate <code>Ref.exists</code> (thay bằng <code>provider.exists</code>) và chuyển import Material sang <code>material_ui</code>.</li>
+</ul>
+
+<h2>Kết nối hệ thống</h2>
+
+<p><strong>Tiên quyết:</strong></p>
+
+<ul>
+  <li><a href="../../session_03/widgets/inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>: <code>ProviderScope</code> đặt container vào cây bằng <code>InheritedWidget</code>.</li>
+  <li><a href="../../session_01/async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a>: provider <code>Future</code>, <code>await</code> trong <code>build</code>, <code>Future.wait</code>.</li>
+  <li><a href="../../session_01/dart/control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Patterns</a>: <code>switch</code> và object pattern trên <code>AsyncValue</code>.</li>
+</ul>
+
+<p><strong>Liên quan:</strong></p>
+
+<ul>
+  <li><a href="../index.md" target="_blank" rel="noopener">Tổng quan Session 04</a>: ephemeral state và app state, bảng chọn giải pháp.</li>
+  <li><a href="changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>: <code>Listenable</code>, package <code>listen</code>, ViewModel kiểu MVVM.</li>
+  <li><a href="provider.md" target="_blank" rel="noopener">4.2.1 Provider</a>: thư viện tiền thân, cùng tác giả; trang "From provider" của riverpod.dev hướng dẫn chuyển dần.</li>
+  <li><a href="bloc_cubit.md" target="_blank" rel="noopener">4.2.3 BLoC and Cubit</a>: mô hình event → state.</li>
+  <li><a href="../../session_01/async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>: provider và notifier dạng <code>Stream</code>.</li>
+  <li><a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>: state bất biến, <code>==</code>/<code>hashCode</code> cho state và tham số family.</li>
+  <li>Android <a href="../../../../knowledge/android/docs/session_06/viewmodel.md" target="_blank" rel="noopener">6.4 ViewModel</a>, <a href="../../../../knowledge/android/docs/session_07/design_pattern/di/hilt.md" target="_blank" rel="noopener">7.1.5.3 Hilt</a>.</li>
+</ul>
+
+<p><strong>Học tiếp:</strong></p>
+
+<ul>
+  <li>5.1.1 REST APIs with http and Dio (chưa có bài): repository và <code>CancelToken</code> dùng trong ví dụ.</li>
+  <li>8.2.1 App Architecture and Layers (chưa có bài), 8.2.2 Dependency Injection (chưa có bài): đặt provider theo tầng, provider làm DI.</li>
+  <li>11.1.1 Unit Testing and Mocking (chưa có bài), 11.1.2 Widget Testing (chưa có bài).</li>
+  <li>2.2.2 DevTools and Debugging (chưa có bài): Riverpod có DevTools extension để xem state từng provider.</li>
+</ul>
+
+<h2>Developer Curiosity Checklist</h2>
+
+<ul>
+  <li>Vì sao gõ nhanh vào ô tìm kiếm mà chỉ có một request, dù <code>fetchPackages</code> được watch với mọi từ khoá trung gian?</li>
+  <li>Trong luồng đổi bộ lọc, ở bước nào <code>filteredTodos</code> được tính lại, và vì sao <code>todoList</code> không bị tính lại?</li>
+  <li><code>onDispose</code> của một provider keepAlive có bao giờ chạy không? Khi nào?</li>
+  <li>Vì sao <code>uncompletedTodosCount</code> trả về <code>int</code> lại giảm rebuild so với để widget tự đếm từ <code>todoListProvider</code>?</li>
+  <li>Viết <code>@riverpod</code> cho một hàm có tham số <code>List&lt;String&gt;</code> thì điều gì xảy ra mỗi lần widget build?</li>
+</ul>
+
+<h2>Tham khảo</h2>
+
+<ul>
+  <li>pub.dev: <a href="https://pub.dev/packages/riverpod" target="_blank" rel="noopener">riverpod</a>, <a href="https://pub.dev/packages/flutter_riverpod" target="_blank" rel="noopener">flutter_riverpod</a>, <a href="https://pub.dev/packages/riverpod_annotation" target="_blank" rel="noopener">riverpod_annotation</a>, <a href="https://pub.dev/packages/riverpod_generator" target="_blank" rel="noopener">riverpod_generator</a>, <a href="https://pub.dev/packages/riverpod_lint" target="_blank" rel="noopener">riverpod_lint</a> (version và ngày phát hành lấy qua API pub.dev, 28/11/2026).</li>
+  <li>riverpod.dev: <a href="https://riverpod.dev/docs/whats_new" target="_blank" rel="noopener">What's new in Riverpod 3.0</a>, <a href="https://riverpod.dev/docs/3.0_migration" target="_blank" rel="noopener">Migrating from 2.0 to 3.0</a>, <a href="https://riverpod.dev/docs/introduction/getting_started" target="_blank" rel="noopener">Getting started</a>, <a href="https://riverpod.dev/docs/concepts2/auto_dispose" target="_blank" rel="noopener">Automatic disposal</a>, <a href="https://riverpod.dev/docs/concepts2/family" target="_blank" rel="noopener">Family</a>, <a href="https://riverpod.dev/docs/concepts2/refs" target="_blank" rel="noopener">Refs</a>, <a href="https://riverpod.dev/docs/concepts2/retry" target="_blank" rel="noopener">Retry</a>, <a href="https://riverpod.dev/docs/how_to/testing" target="_blank" rel="noopener">Testing your providers</a>, <a href="https://riverpod.dev/docs/from_provider/provider_vs_riverpod" target="_blank" rel="noopener">Provider vs Riverpod</a> (nguồn: thư mục <code>website/docs</code> của repo).</li>
+  <li>CHANGELOG: <a href="https://github.com/rrousselGit/riverpod/blob/master/packages/riverpod/CHANGELOG.md" target="_blank" rel="noopener">riverpod</a>, <a href="https://github.com/rrousselGit/riverpod/blob/master/packages/flutter_riverpod/CHANGELOG.md" target="_blank" rel="noopener">flutter_riverpod</a>, <a href="https://github.com/rrousselGit/riverpod/blob/master/packages/riverpod_generator/CHANGELOG.md" target="_blank" rel="noopener">riverpod_generator</a>; <a href="https://github.com/rrousselGit/riverpod/blob/master/packages/riverpod_lint/README.md" target="_blank" rel="noopener">README riverpod_lint</a> (các lint được nhắc trong bài).</li>
+  <li>Source (commit <code>a16873f</code>): <a href="https://github.com/rrousselGit/riverpod/blob/master/packages/riverpod/lib/src/core/element.dart" target="_blank" rel="noopener">core/element.dart</a>, <a href="https://github.com/rrousselGit/riverpod/blob/master/packages/riverpod/lib/src/core/ref.dart" target="_blank" rel="noopener">core/ref.dart</a>, <a href="https://github.com/rrousselGit/riverpod/blob/master/packages/riverpod/lib/src/core/scheduler.dart" target="_blank" rel="noopener">core/scheduler.dart</a>, <a href="https://github.com/rrousselGit/riverpod/blob/master/packages/riverpod/lib/src/core/async_value.dart" target="_blank" rel="noopener">core/async_value.dart</a>, <a href="https://github.com/rrousselGit/riverpod/blob/master/packages/flutter_riverpod/lib/src/core/consumer.dart" target="_blank" rel="noopener">flutter_riverpod core/consumer.dart</a>, <a href="https://github.com/rrousselGit/riverpod/blob/master/packages/flutter_riverpod/lib/src/core/provider_scope.dart" target="_blank" rel="noopener">flutter_riverpod core/provider_scope.dart</a>, <a href="https://github.com/rrousselGit/riverpod/blob/master/packages/riverpod_analyzer_utils/lib/src/build_yaml.dart" target="_blank" rel="noopener">riverpod_analyzer_utils build_yaml.dart</a> (<code>provider_name_strip_pattern</code>).</li>
+  <li>Ví dụ chính thức trong <a href="https://github.com/rrousselGit/riverpod/tree/master/examples" target="_blank" rel="noopener">rrousselGit/riverpod/examples</a>, nguồn của các ví dụ trong bài:
+<ul>
+  <li><code>todos</code>: <a href="https://github.com/rrousselGit/riverpod/blob/master/examples/todos/lib/todo.dart" target="_blank" rel="noopener">lib/todo.dart</a>, <a href="https://github.com/rrousselGit/riverpod/blob/master/examples/todos/lib/main.dart" target="_blank" rel="noopener">lib/main.dart</a>, <a href="https://github.com/rrousselGit/riverpod/blob/master/examples/todos/test/main_test.dart" target="_blank" rel="noopener">test/main_test.dart</a>.</li>
+  <li><code>pub</code>: <a href="https://github.com/rrousselGit/riverpod/blob/master/examples/pub/lib/detail.dart" target="_blank" rel="noopener">lib/detail.dart</a>, <a href="https://github.com/rrousselGit/riverpod/blob/master/examples/pub/lib/search.dart" target="_blank" rel="noopener">lib/search.dart</a>, <a href="https://github.com/rrousselGit/riverpod/blob/master/examples/pub/lib/pub_repository.dart" target="_blank" rel="noopener">lib/pub_repository.dart</a>.</li>
+  <li><code>marvel</code>: <a href="https://github.com/rrousselGit/riverpod/blob/master/examples/marvel/lib/src/screens/character_detail.dart" target="_blank" rel="noopener">lib/src/screens/character_detail.dart</a>.</li>
+  <li><code>counter</code>: <a href="https://github.com/rrousselGit/riverpod/blob/master/examples/counter/lib/main.dart" target="_blank" rel="noopener">lib/main.dart</a> và <a href="https://github.com/rrousselGit/riverpod/blob/master/examples/counter/lib/main.g.dart" target="_blank" rel="noopener">lib/main.g.dart</a> (code sinh ra từ <code>@riverpod</code>, <code>isAutoDispose: true</code>).</li>
+  <li><code>random_number</code>: <a href="https://github.com/rrousselGit/riverpod/blob/master/examples/random_number/lib/main.dart" target="_blank" rel="noopener">lib/main.dart</a>.</li>
+</ul></li>
+  <li><a href="https://docs.flutter.dev/data-and-backend/state-mgmt/simple" target="_blank" rel="noopener">Simple app state management</a> và <a href="https://docs.flutter.dev/data-and-backend/state-mgmt/options" target="_blank" rel="noopener">State management options</a>: vị trí của Riverpod trong danh sách giải pháp của Flutter.</li>
+</ul>
+    `
+  },
+  'flutter-bloc-cubit': {
+    title: 'BLoC and Cubit',
+    summary: 'Cubit và Bloc là hai loại đối tượng của thư viện bloc, cùng kế thừa BlocBase. Mỗi đối tượng giữ đúng một state hiện tại và phát mỗi state mới qua một Stream broadcast. Cubit đổi state khi một method của nó gọi emit; Bloc đổi state khi nhận event qua add và handler on<Event> của loại event đó gọi emit, đi qua một EventTransformer quyết định các event dồn dập được xử lý song song, tuần tự, bỏ bớt hay huỷ lượt cũ.',
+    status: 'published',
+    difficulty: 'advanced',
+    estimatedReadingTime: '30 phút',
+    depth: 'deep-dive',
+    tags: ['flutter', 'session-04', 'state-management', 'bloc', 'cubit', 'flutter-bloc', 'bloc-concurrency', 'bloc-test', 'event-transformer', 'stream'],
+    domain: 'Flutter Development',
+    module: 'Session 04: State Management & Reactive Programming',
+    prerequisites: ['flutter.async.streams', 'flutter.dart.classes_mixins_sealed', 'flutter.widgets.inherited_widget'],
+    related: ['flutter.state.changenotifier_valuenotifier', 'flutter.state.provider', 'flutter.state.riverpod', 'flutter.state.rxdart_reactive_streams', 'flutter.dart.control_flow_patterns', 'flutter.session04.overview'],
+    learningOutcomes: [
+      'Giải thích được Cubit và Bloc cùng là BlocBase giữ một state hiện tại và phát state mới qua Stream, và khác nhau ở chỗ Cubit đổi state qua method còn Bloc qua event và handler on<Event>.',
+      'Thiết kế được state bất biến bằng sealed class hoặc class kèm enum status, so sánh theo giá trị, để emit không bị bỏ qua và UI xử lý đủ mọi trường hợp bằng switch.',
+      'Áp dụng được EventTransformer, gồm bốn transformer của bloc_concurrency (concurrent, sequential, droppable, restartable) và transformer tự ghép như debounce, để kiểm soát event đến dồn dập như tìm kiếm khi gõ hay cuộn để tải thêm.',
+      'Phân biệt được BlocBuilder, BlocSelector, BlocListener, BlocConsumer cùng buildWhen và listenWhen, và đặt BlocProvider, RepositoryProvider đúng tầng của cây widget.',
+      'Triển khai được test cho Cubit và Bloc bằng bloc_test, và quan sát mọi thay đổi state của app bằng BlocObserver.'
+    ],
+    knowledgeGap: 'Không hiểu Bloc bên trong là các Stream thì developer không giải thích được vì sao kết quả tìm kiếm cũ đè lên kết quả mới (handler mặc định chạy song song), vì sao emit một List vừa sửa tại chỗ không làm UI đổi (state bằng nhau bị bỏ qua), vì sao BlocBuilder mới gắn vào không nhận được state "lần đầu" qua stream, hay vì sao điều hướng đặt trong builder bị gọi nhiều lần. Kết quả là màn hình nhấp nháy, request thừa, bloc không được close, và code test phải dựng cả cây widget chỉ để kiểm một chuỗi state.',
+    updatedAt: '2026-11-28',
+    readTime: '30 phút',
+    content: `
+<h2>Vấn đề cần giải quyết</h2>
+
+<p>Khi logic của một màn hình lớn dần, việc gom nó vào <code>State</code> của widget hoặc vào một <code>ChangeNotifier</code> (<a href="changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>) bắt đầu lộ ba vấn đề, không phụ thuộc loại app:</p>
+
+<ol>
+  <li><strong>Nhiều thao tác bất đồng bộ giao nhau.</strong> Ô tìm kiếm gọi API mỗi lần gõ. Người dùng gõ "flu" rồi "flutter"; nếu response của "flu" về sau thì nó đè lên kết quả của "flutter". Muốn debounce, huỷ request cũ, hay bỏ qua thao tác lặp khi đang tải, mỗi màn hình lại tự viết <code>Timer</code> và cờ <code>_isLoading</code> theo một kiểu.</li>
+  <li><strong>Không biết vì sao state đổi.</strong> State chuyển từ "đã đăng nhập" sang "chưa đăng nhập" có thể do người dùng bấm đăng xuất hoặc do token hết hạn. Nếu chỉ có hàm <code>notifyListeners()</code> thì log chỉ cho biết state đã đổi, không cho biết nguyên nhân.</li>
+  <li><strong>Side effect lẫn vào phần vẽ.</strong> Điều hướng, hiện SnackBar, rung máy được viết ngay trong <code>build</code>. Mà <code>build</code> có thể chạy nhiều lần, nên side effect cũng chạy nhiều lần.</li>
+</ol>
+
+<pre data-lang="dart"><code>// Kiểu viết hay gặp: logic, async và side effect nằm chung một chỗ.
+Future&lt;void&gt; _onQueryChanged(String query) async {
+  setState(() =&gt; _loading = true);
+  final items = await _repository.search(query); // response cũ có thể về sau response mới
+  setState(() {
+    _loading = false;
+    _items = items;                                 // ghi đè kết quả mới bằng kết quả cũ
+  });
+  if (items.isEmpty) Navigator.of(context).push(_emptyRoute); // side effect trong luồng cập nhật state
+}</code></pre>
+
+<p>Bài này học thư viện <strong>bloc</strong> (package <code>bloc</code> thuần Dart và <code>flutter_bloc</code> cho widget). Thư viện này tách logic nghiệp vụ ra khỏi widget và biểu diễn mọi thay đổi state thành dòng dữ liệu có thể quan sát, kiểm soát và test được.</p>
+
+<h2>Sau khi học xong</h2>
+
+<ul>
+  <li>Giải thích được Cubit và Bloc cùng là BlocBase giữ một state hiện tại và phát state mới qua Stream, và khác nhau ở chỗ Cubit đổi state qua method còn Bloc qua event và handler on&lt;Event&gt;.</li>
+  <li>Thiết kế được state bất biến bằng sealed class hoặc class kèm enum status, so sánh theo giá trị, để emit không bị bỏ qua và UI xử lý đủ mọi trường hợp bằng switch.</li>
+  <li>Áp dụng được EventTransformer, gồm bốn transformer của bloc_concurrency (concurrent, sequential, droppable, restartable) và transformer tự ghép như debounce, để kiểm soát event đến dồn dập như tìm kiếm khi gõ hay cuộn để tải thêm.</li>
+  <li>Phân biệt được BlocBuilder, BlocSelector, BlocListener, BlocConsumer cùng buildWhen và listenWhen, và đặt BlocProvider, RepositoryProvider đúng tầng của cây widget.</li>
+  <li>Triển khai được test cho Cubit và Bloc bằng bloc_test, và quan sát mọi thay đổi state của app bằng BlocObserver.</li>
+</ul>
+
+<h2>BLoC and Cubit là gì?</h2>
+
+<p><strong>Cubit</strong> và <strong>Bloc</strong> là hai loại đối tượng của thư viện bloc, cùng kế thừa <code>BlocBase</code>. Mỗi đối tượng giữ đúng một state hiện tại và phát mỗi state mới qua một <code>Stream</code> broadcast. <strong>Cubit</strong> đổi state khi một method của nó gọi <code>emit</code>. <strong>Bloc</strong> đổi state khi nhận một event qua <code>add</code>: handler <code>on&lt;Event&gt;</code> đăng ký cho loại event đó gọi <code>emit</code>, và mỗi handler có một <code>EventTransformer</code> quyết định các event dồn dập được xử lý song song, tuần tự, bỏ bớt hay huỷ lượt cũ.</p>
+
+<p>Mental model dùng cho cả bài: <strong>một chiếc máy biến đổi một chiều</strong>. Đầu vào là lời gọi method (Cubit) hoặc event (Bloc). Đầu ra là chuỗi state. UI chỉ làm hai việc: gửi đầu vào và vẽ đầu ra; nó không bao giờ tự sửa state.</p>
+
+<div class="mermaid">
+flowchart LR
+    UI["UI"] --&gt;|"method hoặc add(event)"| M["Cubit / Bloc"]
+    M --&gt;|"emit(state)"| S["Stream của state"]
+    S --&gt;|"state mới"| UI
+</div>
+
+<p>BLoC (Business Logic Component) ban đầu là tên một <em>pattern</em> do Google giới thiệu năm 2018. Thư viện <code>bloc</code> hiện tại hiện thực ý tưởng đó theo cách riêng (xem <a href="#lịch-sử-phát-triển" target="_blank" rel="noopener">Lịch sử phát triển</a>); trong bài, "Bloc" viết hoa chữ đầu là class <code>Bloc</code> của thư viện.</p>
+
+<p>Với người từ Android: Cubit gần với một ViewModel chỉ lộ ra một <code>StateFlow</code> và vài hàm; Bloc gần với MVI (<a href="../../../../knowledge/android/docs/session_07/architecture/mvi.md" target="_blank" rel="noopener">MVI</a>), trong đó event đóng vai Intent. Hai điểm khác cần nhớ ngay: handler của Bloc là hàm async có thể <code>emit</code> nhiều state, không phải reducer thuần; và stream của bloc <strong>không phát lại</strong> state hiện tại cho subscriber mới như <code>StateFlow</code>.</p>
+
+<h2>Cách hoạt động</h2>
+
+<p>Các phiên bản dùng trong bài (đã đối chiếu pub.dev ngày 2026-11-28): <code>bloc</code> 9.2.2, <code>flutter_bloc</code> 9.1.2, <code>bloc_concurrency</code> 0.3.1, <code>bloc_test</code> 10.0.1, <code>hydrated_bloc</code> 11.0.0. Code nhắm Flutter 3.50.0 (Dart 3.13).</p>
+
+<pre data-lang="yaml"><code># pubspec.yaml
+dependencies:
+  bloc: ^9.2.2
+  flutter_bloc: ^9.1.2
+  bloc_concurrency: ^0.3.1
+  equatable: ^3.0.0
+
+dev_dependencies:
+  bloc_test: ^10.0.1
+  mocktail: ^1.0.5</code></pre>
+
+<h3>1. BlocBase: một state hiện tại và một Stream state</h3>
+
+<p>Cubit và Bloc chia sẻ toàn bộ phần lõi trong <code>BlocBase&lt;State&gt;</code> (<code>packages/bloc/lib/src/bloc_base.dart</code>):</p>
+
+<ul>
+  <li><code>state</code>: state hiện tại, đọc đồng bộ bất cứ lúc nào.</li>
+  <li><code>stream</code>: <code>Stream&lt;State&gt;</code> broadcast, tạo từ một <code>StreamController.broadcast()</code> (khái niệm broadcast học ở <a href="../../session_01/async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>). Từ bloc 7.0, <code>Bloc</code> và <code>Cubit</code> <strong>không còn là</strong> <code>Stream</code>; muốn dùng toán tử Stream thì gọi trên <code>bloc.stream</code>.</li>
+  <li><code>emit(state)</code>: nếu đã <code>close</code> thì ném <code>StateError</code>. Nếu state mới <code>==</code> state hiện tại và đã từng emit thì <strong>bỏ qua</strong>. Ngược lại thì gọi <code>onChange</code>, gán <code>_state</code> và đẩy state vào stream.</li>
+  <li><code>close()</code>: gọi <code>onClose</code> rồi đóng stream. Sau đó mọi <code>emit</code> đều lỗi.</li>
+</ul>
+
+<p>Hai hệ quả: <strong>stream không phát state hiện tại cho subscriber mới</strong> (có chủ đích từ bloc 6.0), nên ai cần giá trị ban đầu phải đọc <code>bloc.state</code> trước rồi mới nghe <code>bloc.stream</code>, như <code>BlocBuilder</code> làm (phần 7); và <strong>state bằng nhau bị nuốt</strong> (phần 3).</p>
+
+<h4>Ví dụ: bộ đếm bằng Cubit</h4>
+
+<p><strong>Bài toán:</strong> một màn hình có hai nút tăng và giảm một số nguyên. Logic chỉ là <code>state ± 1</code>, nên đây là ví dụ nhỏ nhất cho thấy vòng "gọi method → emit → stream → vẽ lại".</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>CounterPage</code> tạo <code>CounterCubit</code> qua <code>BlocProvider</code>, state ban đầu là <code>0</code>.</li>
+  <li><code>BlocBuilder</code> đọc <code>cubit.state</code> (bằng <code>0</code>) để vẽ lần đầu, rồi bắt đầu nghe <code>cubit.stream</code>.</li>
+  <li>Người dùng bấm nút cộng; <code>onPressed</code> gọi <code>context.read&lt;CounterCubit&gt;().increment()</code>.</li>
+  <li><code>increment</code> gọi <code>emit(state + 1)</code>; <code>BlocBase.emit</code> gọi <code>onChange</code> rồi đẩy <code>1</code> vào stream.</li>
+  <li><code>BlocBuilder</code> nhận <code>1</code>, gọi <code>setState</code>, và <code>Text</code> hiện <code>1</code>.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant Page as CounterPage
+    participant Cubit as CounterCubit
+    participant Builder as BlocBuilder
+    participant Btn as FloatingActionButton
+    Page-&gt;&gt;Cubit: "(1) create, state = 0"
+    Builder-&gt;&gt;Cubit: "(2) đọc state, nghe stream"
+    Btn-&gt;&gt;Cubit: "(3) increment()"
+    Cubit-&gt;&gt;Cubit: "(4) emit(state + 1), onChange"
+    Cubit--&gt;&gt;Builder: "(5) stream phát 1, setState"
+</div>
+
+<pre data-lang="dart"><code>// counter/cubit/counter_cubit.dart
+import 'package:bloc/bloc.dart';
+
+class CounterCubit extends Cubit&lt;int&gt; {
+  CounterCubit() : super(0);                     // (1) state ban đầu
+
+  void increment() =&gt; emit(state + 1);           // (4)
+  void decrement() =&gt; emit(state - 1);
+}</code></pre>
+
+<pre data-lang="dart"><code>// counter/view/counter_page.dart và counter_view.dart
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+
+class CounterPage extends StatelessWidget {
+  const CounterPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) =&gt; CounterCubit(),             // (1)
+      child: const CounterView(),
+    );
+  }
+}
+
+class CounterView extends StatelessWidget {
+  const CounterView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: BlocBuilder&lt;CounterCubit, int&gt;(   // (2) đọc state rồi nghe stream
+          builder: (context, state) =&gt; Text('$state'), // (5)
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        child: const Icon(Icons.add),
+        onPressed: () =&gt; context.read&lt;CounterCubit&gt;().increment(), // (3)
+      ),
+    );
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>felangel/bloc/examples/flutter_counter/lib/counter/</code> (<code>cubit/counter_cubit.dart</code>, <code>view/counter_page.dart</code>, <code>view/counter_view.dart</code>). Bản gốc import <code>package:flutter/material.dart</code> và có thêm nút trừ; ở đây import <code>material_ui</code> theo quy ước Flutter 3.50 (xem <a href="../../session_03/styling/material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>) và rút gọn còn một nút.</p>
+
+<p><strong>Kết quả:</strong> bấm nút cộng ba lần, <code>Text</code> lần lượt hiện 1, 2, 3. Cách tách hai widget <code>CounterPage</code> (tạo cubit) và <code>CounterView</code> (dùng cubit) là quy ước của các sample bloc: <code>CounterView</code> test được riêng bằng cách bọc nó trong <code>BlocProvider.value</code> với một cubit giả.</p>
+
+<h3>2. Cubit: method công khai gọi emit</h3>
+
+<p>Cubit là <code>BlocBase</code> gần như trống (<code>packages/bloc/lib/src/cubit.dart</code> chỉ có constructor). Mọi thứ của Cubit là các method mà bạn tự viết:</p>
+
+<ul>
+  <li><code>emit</code> là <code>@protected</code>, nên chỉ chính Cubit (hoặc subclass) được gọi. Bên ngoài chỉ có thể <em>yêu cầu</em> đổi state qua method công khai.</li>
+  <li>Tài liệu bloc khuyên method công khai của Cubit chỉ trả về <code>void</code> hoặc <code>Future&lt;void&gt;</code>. Kết quả nằm trong state, không trả qua giá trị return.</li>
+  <li>Method async có thể <code>emit</code> nhiều lần: trạng thái đang tải, rồi thành công hoặc lỗi.</li>
+  <li>Cubit <strong>không kiểm soát được việc gọi chồng</strong>. Hai lời gọi <code>fetchWeather</code> liên tiếp chạy song song; lời gọi nào về sau thì state của nó thắng. Khi cần kiểm soát việc này, chuyển sang Bloc (phần 5).</li>
+</ul>
+
+<h4>Ví dụ: tra thời tiết theo tên thành phố</h4>
+
+<p><strong>Bài toán:</strong> người dùng nhập tên thành phố; màn hình hiện vòng xoay trong lúc gọi API, rồi hiện nhiệt độ hoặc thông báo lỗi. Đây là dạng "một thao tác, ba trạng thái" phù hợp nhất với Cubit.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Nút tìm kiếm mở <code>SearchPage</code>, nhận lại tên thành phố, rồi gọi <code>fetchWeather(city)</code>.</li>
+  <li>Cubit <code>emit</code> state với <code>status: loading</code>; <code>BlocBuilder</code> vẽ <code>WeatherLoading</code>.</li>
+  <li>Cubit <code>await _weatherRepository.getWeather(city)</code>.</li>
+  <li>Thành công thì <code>emit</code> state với <code>status: success</code> và dữ liệu thời tiết. Có <code>Exception</code> thì <code>emit</code> với <code>status: failure</code>.</li>
+  <li><code>BlocBuilder</code> <code>switch</code> theo <code>status</code> và vẽ widget tương ứng.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant UI as WeatherPage
+    participant Cubit as WeatherCubit
+    participant Repo as WeatherRepository
+    UI-&gt;&gt;Cubit: "(1) fetchWeather(city)"
+    Cubit--&gt;&gt;UI: "(2) emit status loading"
+    Cubit-&gt;&gt;Repo: "(3) await getWeather(city)"
+    alt thành công
+        Repo--&gt;&gt;Cubit: Weather
+        Cubit--&gt;&gt;UI: "(4) emit status success"
+    else Exception
+        Cubit--&gt;&gt;UI: "(4) emit status failure"
+    end
+    UI-&gt;&gt;UI: "(5) switch theo status"
+</div>
+
+<pre data-lang="dart"><code>// weather/cubit/weather_cubit.dart
+class WeatherCubit extends Cubit&lt;WeatherState&gt; {
+  WeatherCubit(this._weatherRepository) : super(WeatherState());
+
+  final WeatherRepository _weatherRepository;
+
+  Future&lt;void&gt; fetchWeather(String? city) async {            // (1)
+    if (city == null || city.isEmpty) return;
+
+    emit(state.copyWith(status: WeatherStatus.loading));     // (2)
+
+    try {
+      final weather = Weather.fromRepository(
+        await _weatherRepository.getWeather(city),           // (3)
+      );
+      emit(state.copyWith(status: WeatherStatus.success, weather: weather)); // (4)
+    } on Exception {
+      emit(state.copyWith(status: WeatherStatus.failure));   // (4)
+    }
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// weather/view/weather_page.dart (phần body)
+BlocBuilder&lt;WeatherCubit, WeatherState&gt;(
+  builder: (context, state) {
+    return switch (state.status) {                            // (5)
+      WeatherStatus.initial =&gt; const WeatherEmpty(),
+      WeatherStatus.loading =&gt; const WeatherLoading(),
+      WeatherStatus.failure =&gt; const WeatherError(),
+      WeatherStatus.success =&gt; WeatherPopulated(weather: state.weather),
+    };
+  },
+)</code></pre>
+
+<p>Chuyển thể từ <code>felangel/bloc/examples/flutter_weather/lib/weather/cubit/weather_cubit.dart</code> và <code>lib/weather/view/weather_page.dart</code>. Bản gốc kế thừa <code>HydratedCubit</code> (lưu state xuống đĩa, xem phần 9) và đổi đơn vị °C/°F; ở đây dùng <code>Cubit</code> thường và bỏ phần đổi đơn vị.</p>
+
+<p><strong>Kết quả:</strong> nhập "London", màn hình hiện vòng xoay rồi hiện nhiệt độ; nhập tên không tồn tại, repository ném exception và màn hình hiện <code>WeatherError</code>.</p>
+
+<h3>3. State bất biến: sealed class hoặc class kèm enum status</h3>
+
+<p>Vì <code>emit</code> bỏ qua state <code>==</code> state hiện tại, <strong>cách so sánh bằng của state quyết định UI có cập nhật hay không</strong>. Class mặc định so theo <em>identity</em>: emit instance mới cùng dữ liệu vẫn phát (build thừa), còn sửa tại chỗ rồi emit lại <em>cùng instance</em> thì bị bỏ qua (UI đứng yên). Vì vậy state phải <strong>bất biến</strong> (field <code>final</code>, <code>copyWith</code>) và <strong>so sánh theo giá trị</strong>; <code>==</code>, immutability và <code>copyWith</code> học ở <a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a> (mục 10). Các sample bloc dùng package <code>equatable</code>: class khai báo <code>props</code>, <code>Equatable</code> sinh <code>==</code>/<code>hashCode</code> từ đó. Field <code>List</code>/<code>Map</code> thì luôn tạo bản mới (<code>[...state.posts, ...posts]</code>).</p>
+
+<p>Tài liệu "Modeling State" của bloclibrary.dev nêu hai cách mô hình hoá state, dùng được cho cả Cubit lẫn Bloc:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Cách</th>
+      <th style="padding:8px 12px;text-align:left;">Hợp khi</th>
+      <th style="padding:8px 12px;text-align:left;">Sample</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Một class + <code>enum</code> status + <code>copyWith</code></td>
+      <td style="padding:8px 12px;">Dữ liệu cũ cần giữ khi chuyển trạng thái (đang tải thêm vẫn hiện danh sách cũ)</td>
+      <td style="padding:8px 12px;"><code>flutter_weather</code>, <code>flutter_infinite_list</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>sealed class</code> + mỗi trạng thái một subclass</td>
+      <td style="padding:8px 12px;">Các trạng thái loại trừ nhau, mỗi trạng thái có field riêng</td>
+      <td style="padding:8px 12px;"><code>flutter_timer</code>, <code>github_search</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Với sealed class (cũng ở 1.2.5), <code>switch</code> trong UI được kiểm tra đầy đủ lúc biên dịch (<a href="../../session_01/dart/control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Patterns</a>): thêm một trạng thái mới mà quên vẽ nó thì code không biên dịch được.</p>
+
+<h4>Ví dụ: các trạng thái của đồng hồ đếm ngược</h4>
+
+<p><strong>Bài toán:</strong> đồng hồ đếm ngược 60 giây có bốn trạng thái loại trừ nhau: chưa chạy, đang chạy, tạm dừng, đã xong. Mỗi trạng thái có bộ nút khác nhau, nên sealed class là lựa chọn tự nhiên.</p>
+
+<pre data-lang="dart"><code>// timer/bloc/timer_state.dart
+sealed class TimerState extends Equatable {
+  const TimerState(this.duration);
+  final int duration;
+
+  @override
+  List&lt;Object&gt; get props =&gt; [duration];   // hai state cùng kiểu, cùng duration thì bằng nhau
+}
+
+final class TimerInitial extends TimerState {
+  const TimerInitial(super.duration);
+}
+
+final class TimerRunInProgress extends TimerState {
+  const TimerRunInProgress(super.duration);
+}
+
+final class TimerRunPause extends TimerState {
+  const TimerRunPause(super.duration);
+}
+
+final class TimerRunComplete extends TimerState {
+  const TimerRunComplete() : super(0);
+}</code></pre>
+
+<p>Chuyển thể từ <code>felangel/bloc/examples/flutter_timer/lib/timer/bloc/timer_state.dart</code> (bỏ các <code>toString</code>).</p>
+
+<p><strong>Kết quả:</strong> <code>switch (state)</code> ở UI phải có đủ bốn nhánh <code>TimerInitial()</code>, <code>TimerRunInProgress()</code>, <code>TimerRunPause()</code>, <code>TimerRunComplete()</code>; xoá một nhánh thì analyzer báo lỗi "non-exhaustive". <code>Equatable.==</code> so <code>runtimeType</code> trước rồi mới so <code>props</code>, nên <code>TimerRunPause(30)</code> khác <code>TimerRunInProgress(30)</code> dù cùng <code>duration</code>.</p>
+
+<h3>4. Bloc: event → on&lt;Event&gt; → emit</h3>
+
+<p>Bloc thêm một tầng giữa UI và state: <strong>event</strong>. UI không gọi method nghiệp vụ mà <code>add</code> một object event (<code>TimerStarted</code>, <code>TextChanged</code>). Bloc đăng ký handler cho từng loại event trong constructor:</p>
+
+<pre data-lang="dart"><code>on&lt;TimerStarted&gt;(_onStarted);</code></pre>
+
+<p>Những gì xảy ra khi <code>add(event)</code> (theo <code>packages/bloc/lib/src/bloc.dart</code>):</p>
+
+<ol>
+  <li>Ở debug mode, <code>add</code> kiểm tra có handler cho kiểu event đó chưa; nếu chưa thì ném <code>StateError</code> kèm gợi ý <code>on&lt;EventType&gt;</code>.</li>
+  <li>Gọi <code>onEvent(event)</code>, rồi đưa event vào <code>_eventController</code>, một <code>StreamController.broadcast()</code> dùng chung cho mọi event.</li>
+  <li>Mỗi <code>on&lt;E&gt;</code> tạo một <strong>đường ống riêng</strong>: lọc stream event theo kiểu <code>E</code>, cho qua <code>EventTransformer</code> của handler đó (mặc định là <code>Bloc.transformer</code>, xử lý song song), rồi gọi handler.</li>
+  <li>Handler nhận <code>(event, emit)</code>, trong đó <code>emit</code> là một <code>Emitter&lt;State&gt;</code> riêng cho <em>lượt xử lý này</em>. Mỗi lần gọi <code>emit(state)</code>, bloc tạo một <code>Transition(currentState, event, nextState)</code>, gọi <code>onTransition</code>, rồi mới đi tiếp vào <code>BlocBase.emit</code> (gọi <code>onChange</code>, đẩy vào stream).</li>
+  <li>Handler xong (kể cả khi ném lỗi) thì gọi <code>onDone</code>, và emitter của lượt đó bị đóng.</li>
+</ol>
+
+<p>Các quy tắc đi kèm:</p>
+
+<ul>
+  <li><strong>Mỗi kiểu event chỉ một handler.</strong> Gọi <code>on&lt;E&gt;</code> hai lần cho cùng <code>E</code> sẽ ném <code>StateError</code> (kiểm tra trong <code>assert</code>, tức debug mode).</li>
+  <li><strong>Không <code>emit</code> sau khi handler đã xong.</strong> Một <code>Future</code> không được <code>await</code> trong handler mà sau đó gọi <code>emit</code> sẽ gây <code>AssertionError</code> ("emit was called after an event handler completed normally"). Mọi việc async trong handler phải được <code>await</code>.</li>
+  <li><strong><code>emit.forEach</code> / <code>emit.onEach</code></strong> nghe một Stream bên ngoài (repository) suốt thời gian handler chạy, và tự huỷ subscription khi bloc đóng hoặc khi lượt bị huỷ. Phải <code>await</code> (hoặc <code>return</code>) chúng.</li>
+  <li><strong><code>emit.isDone</code></strong> cho biết lượt đã bị huỷ hoặc đã xong (dùng ở phần 5).</li>
+  <li>Trong <code>Bloc</code>, <code>emit</code> công khai bị đánh dấu <code>@visibleForTesting</code>: code nghiệp vụ chỉ đổi state qua <code>Emitter</code> của handler.</li>
+  <li>Bloc được phép tự <code>add</code> event cho chính nó; khi đó đặt tên event private (<code>_TimerTicked</code>) để bên ngoài không gửi được.</li>
+</ul>
+
+<h4>Ví dụ: đồng hồ đếm ngược bằng Bloc</h4>
+
+<p><strong>Bài toán:</strong> đồng hồ có bốn thao tác (bắt đầu, tạm dừng, tiếp tục, đặt lại) và một nguồn tick mỗi giây. Dùng event giúp mỗi thay đổi state đều ghi được <em>vì sao</em> nó xảy ra, kể cả tick nội bộ.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Người dùng bấm Play; UI <code>add(TimerStarted(duration: 60))</code>.</li>
+  <li>Handler <code>_onStarted</code> <code>emit(TimerRunInProgress(60))</code>.</li>
+  <li>Handler huỷ subscription cũ (nếu có), nghe <code>Ticker.tick(ticks: 60)</code>, một <code>Stream.periodic</code> phát 59, 58… mỗi giây.</li>
+  <li>Mỗi giá trị tick được bloc tự <code>add(_TimerTicked(duration))</code>, một event private.</li>
+  <li>Handler <code>_onTicked</code> <code>emit(TimerRunInProgress(d))</code> khi <code>d &gt; 0</code>, và <code>emit(TimerRunComplete())</code> khi <code>d == 0</code>.</li>
+  <li><code>TimerPaused</code> gọi <code>pause()</code> trên subscription và <code>emit(TimerRunPause(state.duration))</code>.</li>
+  <li>Khi bloc bị <code>close</code> (màn hình bị huỷ), <code>close()</code> được override để huỷ subscription tick.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant UI as Actions
+    participant Bloc as TimerBloc
+    participant Ticker as Ticker
+    UI-&gt;&gt;Bloc: "(1) add(TimerStarted(60))"
+    Bloc--&gt;&gt;UI: "(2) emit TimerRunInProgress(60)"
+    Bloc-&gt;&gt;Ticker: "(3) listen tick(ticks: 60)"
+    loop mỗi giây
+        Ticker--&gt;&gt;Bloc: "(4) giá trị d, add(_TimerTicked(d))"
+        Bloc--&gt;&gt;UI: "(5) emit TimerRunInProgress(d) hoặc TimerRunComplete"
+    end
+    UI-&gt;&gt;Bloc: "(6) add(TimerPaused())"
+    Bloc--&gt;&gt;UI: "(6) emit TimerRunPause"
+    Note over Bloc,Ticker: "(7) close() huỷ subscription tick"
+</div>
+
+<pre data-lang="dart"><code>// timer/bloc/timer_event.dart
+sealed class TimerEvent {
+  const TimerEvent();
+}
+
+final class TimerStarted extends TimerEvent {
+  const TimerStarted({required this.duration});
+  final int duration;
+}
+
+final class TimerPaused extends TimerEvent {
+  const TimerPaused();
+}
+
+final class TimerResumed extends TimerEvent {
+  const TimerResumed();
+}
+
+final class TimerReset extends TimerEvent {
+  const TimerReset();
+}
+
+final class _TimerTicked extends TimerEvent {   // event private: chỉ bloc tự add
+  const _TimerTicked({required this.duration});
+  final int duration;
+}</code></pre>
+
+<pre data-lang="dart"><code>// timer/bloc/timer_bloc.dart
+class TimerBloc extends Bloc&lt;TimerEvent, TimerState&gt; {
+  TimerBloc({required Ticker ticker})
+      : _ticker = ticker,
+        super(const TimerInitial(_duration)) {
+    on&lt;TimerStarted&gt;(_onStarted);
+    on&lt;TimerPaused&gt;(_onPaused);
+    on&lt;TimerResumed&gt;(_onResumed);
+    on&lt;TimerReset&gt;(_onReset);
+    on&lt;_TimerTicked&gt;(_onTicked);
+  }
+
+  final Ticker _ticker;
+  static const int _duration = 60;
+  StreamSubscription&lt;int&gt;? _tickerSubscription;
+
+  @override
+  Future&lt;void&gt; close() {
+    _tickerSubscription?.cancel();                                 // (7)
+    return super.close();
+  }
+
+  void _onStarted(TimerStarted event, Emitter&lt;TimerState&gt; emit) {
+    emit(TimerRunInProgress(event.duration));                     // (2)
+    _tickerSubscription?.cancel();
+    _tickerSubscription = _ticker
+        .tick(ticks: event.duration)                               // (3)
+        .listen((d) =&gt; add(_TimerTicked(duration: d)));            // (4)
+  }
+
+  void _onPaused(TimerPaused event, Emitter&lt;TimerState&gt; emit) {
+    if (state is TimerRunInProgress) {
+      _tickerSubscription?.pause();                                // (6)
+      emit(TimerRunPause(state.duration));
+    }
+  }
+
+  void _onResumed(TimerResumed event, Emitter&lt;TimerState&gt; emit) {
+    if (state is TimerRunPause) {
+      _tickerSubscription?.resume();
+      emit(TimerRunInProgress(state.duration));
+    }
+  }
+
+  void _onReset(TimerReset event, Emitter&lt;TimerState&gt; emit) {
+    _tickerSubscription?.cancel();
+    emit(const TimerInitial(_duration));
+  }
+
+  void _onTicked(_TimerTicked event, Emitter&lt;TimerState&gt; emit) {
+    emit(event.duration &gt; 0
+        ? TimerRunInProgress(event.duration)                       // (5)
+        : const TimerRunComplete());
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>felangel/bloc/examples/flutter_timer/lib/timer/bloc/timer_bloc.dart</code>, <code>timer_event.dart</code> và <code>lib/ticker.dart</code>. Bản gốc viết <code>TimerBloc({required this._ticker})</code>: private named parameter, có từ Dart 3.12 (sample khai báo SDK <code>^3.12.0</code>; xem <a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5</a> mục 1), người gọi vẫn viết <code>TimerBloc(ticker: ...)</code>. Ở đây, cũng như trong <code>PostBloc</code> và <code>GithubSearchBloc</code> bên dưới, dùng initializer list tương đương để đọc được cả với Dart cũ hơn. Bản gốc để <code>TimerReset</code> và <code>_TimerTicked</code> là <code>class</code> thường; ở đây thêm <code>final</code> cho đồng nhất.</p>
+
+<p><strong>Kết quả:</strong> bấm Play, số giảm dần mỗi giây; Pause thì dừng; Resume chạy tiếp từ số đang dừng; về 0 thì chỉ còn nút Replay. Bật <code>BlocObserver</code> (phần 8) sẽ thấy mỗi giây một <code>Transition</code> có <code>event: _TimerTicked</code>. Đây chính là khả năng truy vết (traceability) mà Cubit không có.</p>
+
+<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">Handler ở đây đăng ký subscription thủ công thay vì dùng <code>emit.forEach</code>, vì cần <code>pause()</code>/<code>resume()</code> subscription. Tài liệu FAQ của bloc nêu đúng đánh đổi này: <code>emit.forEach</code> tự quản lý subscription nhưng không pause được và không đặt transformer riêng cho từng giá trị.</div></div>
+
+<h3>5. EventTransformer và bloc_concurrency</h3>
+
+<p><code>EventTransformer&lt;E&gt;</code> là một hàm <code>Stream&lt;E&gt; Function(Stream&lt;E&gt; events, EventMapper&lt;E&gt; mapper)</code>. Nó nhận stream event của một handler và một <code>mapper</code> (biến mỗi event thành một Stream con chạy handler), rồi quyết định <strong>ghép các Stream con đó thế nào</strong>. Chọn transformer là chọn chiến lược xử lý khi event thứ hai tới trong lúc event thứ nhất chưa xong.</p>
+
+<ul>
+  <li><strong>Mặc định</strong> (<code>Bloc.transformer</code>): <code>events.map(mapper)</code> rồi flat-map, nghĩa là mọi event chạy <strong>song song</strong>. Đây là nguồn gốc của lỗi "response cũ đè response mới".</li>
+  <li><strong>Theo từng handler</strong>: mỗi <code>on&lt;E&gt;</code> có đường ống riêng. Handler A dùng <code>sequential</code> không ảnh hưởng hàng đợi của handler B dùng <code>restartable</code> (tài liệu bloc nhấn mạnh điều này từ bloc_concurrency 0.3.1).</li>
+  <li>Đổi mặc định cho cả app: gán <code>Bloc.transformer = sequential();</code> trước khi tạo bloc. Cách này ít dùng; nên đặt transformer ở từng handler để đọc code là biết.</li>
+</ul>
+
+<p>Package <code>bloc_concurrency</code> cung cấp bốn transformer, mỗi cái ứng với một toán tử Stream quen thuộc (đối chiếu source <code>packages/bloc_concurrency/lib/src/</code>):</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Transformer</th>
+      <th style="padding:8px 12px;text-align:left;">Cài đặt</th>
+      <th style="padding:8px 12px;text-align:left;">Khi event mới tới lúc đang xử lý</th>
+      <th style="padding:8px 12px;text-align:left;">Bài toán hợp</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>concurrent()</code></td>
+      <td style="padding:8px 12px;"><code>concurrentAsyncExpand</code></td>
+      <td style="padding:8px 12px;">Chạy song song</td>
+      <td style="padding:8px 12px;">Các thao tác độc lập (đánh dấu nhiều todo)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>sequential()</code></td>
+      <td style="padding:8px 12px;"><code>asyncExpand</code></td>
+      <td style="padding:8px 12px;">Xếp hàng, chạy lần lượt theo thứ tự</td>
+      <td style="padding:8px 12px;">Ghi dữ liệu phải đúng thứ tự; hàng đợi có thể phình ra nếu event dồn</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>droppable()</code></td>
+      <td style="padding:8px 12px;">exhaustMap tự viết</td>
+      <td style="padding:8px 12px;">Bỏ event mới cho tới khi lượt hiện tại xong; event bị bỏ không bao giờ gọi handler</td>
+      <td style="padding:8px 12px;">Nút gửi form, tải thêm khi cuộn</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>restartable()</code></td>
+      <td style="padding:8px 12px;"><code>switchMap</code></td>
+      <td style="padding:8px 12px;">Huỷ lượt đang chạy, chạy event mới</td>
+      <td style="padding:8px 12px;">Tìm kiếm khi gõ, lọc theo tham số mới nhất</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>"Huỷ" trong <code>restartable</code> có nghĩa cụ thể: emitter của lượt cũ bị cancel, nên mọi <code>emit</code> sau đó bị <strong>bỏ qua</strong> và các <code>emit.forEach</code>/<code>onEach</code> bị huỷ. Nhưng <code>Future</code> đang chờ (request HTTP, truy vấn DB) <strong>vẫn chạy tới cùng</strong>: Dart không huỷ được một <code>Future</code>. Doc comment của <code>restartable</code> khuyên kiểm tra <code>emit.isDone</code> sau mỗi khoảng <code>await</code> để tránh làm tiếp việc tốn kém.</p>
+
+<p>Transformer tự viết là ghép các toán tử Stream (từ <code>package:stream_transform</code> hoặc <code>rxdart</code>, xem <a href="rxdart_reactive_streams.md" target="_blank" rel="noopener">4.2.4 RxDart and Reactive Streams</a>): ví dụ dưới ghép <code>throttle</code> với <code>droppable</code>, còn <code>debounce</code> + <code>switchMap</code> cho tìm kiếm khi gõ nằm ở <a href="#ví-dụ-thực-tế" target="_blank" rel="noopener">Ví dụ thực tế</a>.</p>
+
+<h4>Ví dụ: danh sách bài viết tải thêm khi cuộn</h4>
+
+<p><strong>Bài toán:</strong> danh sách tải 20 bài mỗi lần; khi cuộn gần cuối, <code>ScrollController</code> bắn sự kiện liên tục, hàng chục lần mỗi giây. Chỉ được có một request tải thêm tại một thời điểm, nếu không trang 2 sẽ bị tải nhiều lần.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Listener của <code>ScrollController</code> <code>add(PostFetched())</code> mỗi khi gần chạm đáy.</li>
+  <li><code>throttle(100ms)</code> chỉ cho đi tối đa một event mỗi 100 ms.</li>
+  <li><code>droppable</code> kiểm tra: đang có lượt tải chạy thì bỏ event.</li>
+  <li>Không có lượt nào chạy thì gọi handler <code>_onFetched</code>: đã hết dữ liệu (<code>hasReachedMax</code>) thì dừng.</li>
+  <li>Ngược lại gọi API với <code>startIndex = state.posts.length</code>.</li>
+  <li>Kết quả rỗng thì <code>emit</code> <code>hasReachedMax: true</code>; có dữ liệu thì <code>emit</code> danh sách mới <code>[...state.posts, ...posts]</code>.</li>
+</ol>
+
+<div class="mermaid">
+flowchart TD
+    A["(1) add(PostFetched)"] --&gt; B{"(2) qua throttle 100ms?"}
+    B -- không --&gt; X["bỏ event"]
+    B -- có --&gt; C{"(3) đang có lượt chạy?"}
+    C -- có --&gt; X
+    C -- không --&gt; D{"(4) hasReachedMax?"}
+    D -- có --&gt; Z["kết thúc lượt"]
+    D -- không --&gt; E["(5) gọi API startIndex"]
+    E --&gt; F["(6) emit state mới"]
+</div>
+
+<pre data-lang="dart"><code>// posts/bloc/post_bloc.dart
+const throttleDuration = Duration(milliseconds: 100);
+
+EventTransformer&lt;E&gt; throttleDroppable&lt;E&gt;(Duration duration) {
+  return (events, mapper) =&gt;
+      droppable&lt;E&gt;().call(events.throttle(duration), mapper); // (2) rồi (3)
+}
+
+class PostBloc extends Bloc&lt;PostEvent, PostState&gt; {
+  PostBloc({required http.Client httpClient})
+      : _httpClient = httpClient,
+        super(const PostState()) {
+    on&lt;PostFetched&gt;(_onFetched, transformer: throttleDroppable(throttleDuration));
+  }
+
+  final http.Client _httpClient;
+
+  Future&lt;void&gt; _onFetched(PostFetched event, Emitter&lt;PostState&gt; emit) async {
+    if (state.hasReachedMax) return;                                       // (4)
+    try {
+      final posts = await _fetchPosts(startIndex: state.posts.length);     // (5)
+      if (posts.isEmpty) return emit(state.copyWith(hasReachedMax: true)); // (6)
+      emit(state.copyWith(
+        status: PostStatus.success,
+        posts: [...state.posts, ...posts],                                 // (6) list mới
+      ));
+    } catch (_) {
+      emit(state.copyWith(status: PostStatus.failure));
+    }
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>felangel/bloc/examples/flutter_infinite_list/lib/posts/bloc/post_bloc.dart</code> (lược bỏ hàm <code>_fetchPosts</code> gọi <code>jsonplaceholder.typicode.com/posts?_start=&amp;_limit=20</code> và parse JSON; constructor viết lại bằng initializer list); <code>(1)</code> nằm ở <code>lib/posts/view/posts_list.dart</code>, hàm <code>_onScroll</code>.</p>
+
+<p><strong>Kết quả:</strong> cuộn nhanh xuống đáy, tab Network của DevTools chỉ thấy một request cho mỗi trang, không có request trùng <code>_start</code>. Bỏ <code>transformer:</code> (dùng mặc định, xử lý song song) sẽ thấy nhiều request cùng <code>_start=20</code>, và danh sách bị lặp bài.</p>
+
+<h3>6. Đưa bloc vào cây widget: BlocProvider, MultiBlocProvider, RepositoryProvider</h3>
+
+<p><code>flutter_bloc</code> không tự làm DI; nó dựa trên package <code>provider</code> (<a href="provider.md" target="_blank" rel="noopener">4.2.1 Provider</a>), và provider lại dựa trên <code>InheritedWidget</code> (<a href="../../session_03/widgets/inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>). Mỗi widget dưới đây là một provider được đặt tên lại cho đúng vai trò:</p>
+
+<ul>
+  <li><strong><code>BlocProvider(create: ...)</code></strong>: tạo bloc khi lần đầu có widget con đọc nó (<code>lazy: true</code> mặc định), và <strong>tự <code>close()</code></strong> khi <code>BlocProvider</code> bị gỡ khỏi cây. <code>lazy: false</code> để tạo ngay. <code>flutter_login</code> dùng cách này cho <code>AuthenticationBloc</code> vì nó phải bắt đầu nghe trạng thái đăng nhập từ lúc app mở.</li>
+  <li><strong><code>BlocProvider.value(value: bloc)</code></strong>: chỉ chia sẻ một bloc <em>đã có</em>, <strong>không close</strong> nó. Dùng khi đưa bloc sẵn có sang một route mới (<code>Navigator.push</code>) hoặc vào test.</li>
+  <li><strong><code>MultiBlocProvider</code></strong> / <strong><code>MultiRepositoryProvider</code></strong>: gộp nhiều provider để tránh lồng nhau sâu, kết quả tương đương.</li>
+  <li><strong><code>RepositoryProvider</code></strong>: một <code>Provider&lt;T&gt;</code> bình thường cho object không phải bloc (repository, client). Từ flutter_bloc 9.1.0, nó có tham số <code>dispose</code> để giải phóng tài nguyên.</li>
+  <li>Đọc bloc: <code>context.read&lt;B&gt;()</code> (không đăng ký rebuild, dùng trong callback), <code>context.watch&lt;B&gt;()</code> (rebuild mỗi khi bloc phát state), <code>context.select((B b) =&gt; b.state.x)</code> (chỉ rebuild khi <code>x</code> đổi). Ba extension này được <code>flutter_bloc</code> export lại từ <code>provider</code>; <code>BlocProvider.of&lt;B&gt;(context)</code> tương đương <code>read</code>.</li>
+</ul>
+
+<p>Quy tắc đặt tầng: provider phải nằm <strong>phía trên</strong> mọi widget đọc nó, và <strong>thấp nhất có thể</strong>. Bloc của một màn hình đặt ở widget gốc của màn hình đó (<code>CounterPage</code>); bloc dùng toàn app (đăng nhập, theme) đặt trên <code>MaterialApp</code>.</p>
+
+<h4>Ví dụ: repository và bloc ở gốc app</h4>
+
+<p><strong>Bài toán:</strong> app thời tiết có một <code>WeatherRepository</code> giữ HTTP client (phải đóng khi app thoát) và một <code>WeatherCubit</code> dùng repository đó; màu theme của cả app đổi theo thời tiết, nên cubit phải nằm trên <code>MaterialApp</code>.</p>
+
+<pre data-lang="dart"><code>// app.dart
+class WeatherApp extends StatelessWidget {
+  const WeatherApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return RepositoryProvider(
+      create: (_) =&gt; WeatherRepository(),
+      dispose: (repository) =&gt; repository.dispose(),     // flutter_bloc ≥ 9.1.0
+      child: BlocProvider(
+        create: (context) =&gt; WeatherCubit(context.read&lt;WeatherRepository&gt;()),
+        child: const WeatherAppView(),
+      ),
+    );
+  }
+}
+
+class WeatherAppView extends StatelessWidget {
+  const WeatherAppView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // Chỉ rebuild MaterialApp khi màu suy ra từ thời tiết đổi, không phải mỗi lần state đổi.
+    final seedColor = context.select((WeatherCubit cubit) =&gt; cubit.state.weather.toColor);
+    return MaterialApp(
+      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: seedColor)),
+      home: const WeatherPage(),
+    );
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>felangel/bloc/examples/flutter_weather/lib/app.dart</code> (bỏ <code>appBarTheme</code> và Google Fonts). Đây là code khai báo, không có luồng nên không vẽ sơ đồ.</p>
+
+<p><strong>Kết quả:</strong> tra một thành phố đang mưa, toàn app đổi sang tông chàm; đổi °C/°F (chỉ đổi <code>temperatureUnits</code>) thì <code>MaterialApp</code> không build lại vì <code>toColor</code> không đổi.</p>
+
+<h3>7. Widget phản ứng với state: BlocBuilder, BlocSelector, BlocListener, BlocConsumer</h3>
+
+<p>Bốn widget này trả lời hai câu hỏi khác nhau: <strong>vẽ gì</strong> (builder) và <strong>làm gì một lần</strong> (listener).</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Widget</th>
+      <th style="padding:8px 12px;text-align:left;">Việc</th>
+      <th style="padding:8px 12px;text-align:left;">Điều kiện lọc</th>
+      <th style="padding:8px 12px;text-align:left;">Chạy với state ban đầu?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>BlocBuilder&lt;B, S&gt;</code></td>
+      <td style="padding:8px 12px;">Vẽ lại phần UI theo state</td>
+      <td style="padding:8px 12px;"><code>buildWhen(previous, current)</code></td>
+      <td style="padding:8px 12px;">Có (vẽ lần đầu bằng <code>bloc.state</code>)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>BlocSelector&lt;B, S, T&gt;</code></td>
+      <td style="padding:8px 12px;">Vẽ lại theo <strong>một phần</strong> state</td>
+      <td style="padding:8px 12px;"><code>selector(state)</code>, chỉ rebuild khi giá trị chọn ra <code>!=</code> giá trị cũ</td>
+      <td style="padding:8px 12px;">Có</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>BlocListener&lt;B, S&gt;</code></td>
+      <td style="padding:8px 12px;">Side effect: điều hướng, SnackBar, dialog, analytics</td>
+      <td style="padding:8px 12px;"><code>listenWhen(previous, current)</code></td>
+      <td style="padding:8px 12px;"><strong>Không</strong>, chỉ gọi khi có state mới qua stream</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>BlocConsumer&lt;B, S&gt;</code></td>
+      <td style="padding:8px 12px;">Gộp builder và listener cho cùng một bloc</td>
+      <td style="padding:8px 12px;"><code>buildWhen</code> và <code>listenWhen</code></td>
+      <td style="padding:8px 12px;">Builder có, listener không</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Những điểm hay bị hiểu sai:</p>
+
+<ul>
+  <li><code>builder</code> có thể bị framework gọi nhiều lần (ví dụ parent rebuild), nên nó phải là <strong>hàm thuần</strong>: chỉ trả về widget. Side effect đặt trong <code>BlocListener</code>.</li>
+  <li><code>previous</code> trong <code>buildWhen</code> là <strong>state phát ra gần nhất</strong>, không phải state đã được build gần nhất. Lý do: bên trong, <code>_previousState</code> được cập nhật sau <em>mọi</em> state, dù điều kiện trả <code>false</code> (xem Deep Dive).</li>
+  <li>Không truyền <code>bloc:</code> thì widget tự tìm bloc bằng <code>context.read&lt;B&gt;()</code> và tự đổi sang bloc mới nếu provider phía trên thay instance.</li>
+  <li><code>MultiBlocListener</code> gộp nhiều listener. Từ flutter_bloc 9.1.2, <code>BlocListener</code> không bắt buộc có <code>child</code> (dùng được trong <code>MultiBlocListener</code>).</li>
+</ul>
+
+<h4>Ví dụ: nút điều khiển đồng hồ và báo lỗi đăng nhập</h4>
+
+<p><strong>Bài toán:</strong> (a) hàng nút của đồng hồ đếm ngược chỉ đổi khi <em>loại</em> trạng thái đổi, còn số giây đổi mỗi giây; (b) form đăng nhập phải hiện SnackBar đúng một lần khi đăng nhập thất bại.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Bloc phát state mới qua stream.</li>
+  <li><code>BlocBuilder</code> của hàng nút gọi <code>buildWhen(prev, state)</code>: chỉ <code>true</code> khi <code>runtimeType</code> khác nhau, ví dụ <code>TimerRunInProgress</code> → <code>TimerRunPause</code>.</li>
+  <li><code>true</code> thì <code>setState</code> và vẽ bộ nút mới; <code>false</code> thì giữ nguyên widget cũ.</li>
+  <li><code>TimerText</code> dùng <code>context.select</code> trên <code>duration</code>, nên nó rebuild mỗi giây mà không kéo theo hàng nút.</li>
+  <li>Ở form đăng nhập, <code>BlocListener</code> nhận state mới; nếu <code>status.isFailure</code> thì hiện SnackBar, và không vẽ gì thêm.</li>
+</ol>
+
+<div class="mermaid">
+flowchart TD
+    A["(1) state mới trên stream"] --&gt; B{"(2) buildWhen: runtimeType khác?"}
+    B -- có --&gt; C["(3) setState, vẽ bộ nút mới"]
+    B -- không --&gt; D["(3) giữ nút cũ"]
+    A --&gt; E["(4) select duration đổi, TimerText rebuild"]
+    A --&gt; F{"(5) BlocListener: status.isFailure?"}
+    F -- có --&gt; G["hiện SnackBar một lần"]
+    F -- không --&gt; H["không làm gì"]
+</div>
+
+<pre data-lang="dart"><code>// timer/view/timer_page.dart
+class TimerText extends StatelessWidget {
+  const TimerText({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final duration = context.select((TimerBloc bloc) =&gt; bloc.state.duration); // (4)
+    final minutes = (duration ~/ 60).toString().padLeft(2, '0');
+    final seconds = (duration % 60).toString().padLeft(2, '0');
+    return Text('$minutes:$seconds');
+  }
+}
+
+class Actions extends StatelessWidget {
+  const Actions({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder&lt;TimerBloc, TimerState&gt;(
+      buildWhen: (prev, state) =&gt; prev.runtimeType != state.runtimeType,      // (2)
+      builder: (context, state) {                                             // (3)
+        final bloc = context.read&lt;TimerBloc&gt;();
+        return Row(
+          children: switch (state) {
+            TimerInitial() =&gt; [
+              FloatingActionButton(
+                onPressed: () =&gt; bloc.add(TimerStarted(duration: state.duration)),
+                child: const Icon(Icons.play_arrow),
+              ),
+            ],
+            TimerRunInProgress() =&gt; [
+              FloatingActionButton(
+                onPressed: () =&gt; bloc.add(const TimerPaused()),
+                child: const Icon(Icons.pause),
+              ),
+              FloatingActionButton(
+                onPressed: () =&gt; bloc.add(const TimerReset()),
+                child: const Icon(Icons.replay),
+              ),
+            ],
+            TimerRunPause() =&gt; [
+              FloatingActionButton(
+                onPressed: () =&gt; bloc.add(const TimerResumed()),
+                child: const Icon(Icons.play_arrow),
+              ),
+              FloatingActionButton(
+                onPressed: () =&gt; bloc.add(const TimerReset()),
+                child: const Icon(Icons.replay),
+              ),
+            ],
+            TimerRunComplete() =&gt; [
+              FloatingActionButton(
+                onPressed: () =&gt; bloc.add(const TimerReset()),
+                child: const Icon(Icons.replay),
+              ),
+            ],
+          },
+        );
+      },
+    );
+  }
+}</code></pre>
+
+<pre data-lang="dart"><code>// login/view/login_form.dart
+BlocListener&lt;LoginBloc, LoginState&gt;(
+  listener: (context, state) {
+    if (state.status.isFailure) {                                             // (5)
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(const SnackBar(content: Text('Authentication Failure')));
+    }
+  },
+  child: const _LoginFields(),
+)</code></pre>
+
+<p>Chuyển thể từ <code>felangel/bloc/examples/flutter_timer/lib/timer/view/timer_page.dart</code> (bỏ nền gradient, tính phút bằng <code>~/</code>) và <code>felangel/bloc/examples/flutter_login/lib/login/view/login_form.dart</code> (<code>_LoginFields</code> là tên thêm vào để thay cột ba ô nhập của bản gốc).</p>
+
+<p><strong>Kết quả:</strong> trong DevTools, bật theo dõi số lần rebuild của widget (2.2.2 DevTools and Debugging (chưa có bài)): <code>TimerText</code> rebuild mỗi giây, <code>Actions</code> chỉ rebuild khi bấm Play/Pause/Reset hoặc khi về 0. Nhập sai mật khẩu, SnackBar hiện một lần; xoay màn hình hay parent rebuild cũng không làm nó hiện lại.</p>
+
+<h3>8. BlocObserver: quan sát mọi bloc trong app</h3>
+
+<p><code>BlocObserver</code> là điểm móc toàn cục cho mọi Cubit và Bloc. Các hook (theo <code>packages/bloc/lib/src/bloc_observer.dart</code>):</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Hook</th>
+      <th style="padding:8px 12px;text-align:left;">Cubit</th>
+      <th style="padding:8px 12px;text-align:left;">Bloc</th>
+      <th style="padding:8px 12px;text-align:left;">Gọi khi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>onCreate</code></td>
+      <td style="padding:8px 12px;">có</td>
+      <td style="padding:8px 12px;">có</td>
+      <td style="padding:8px 12px;">Constructor của <code>BlocBase</code> chạy</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>onEvent</code></td>
+      <td style="padding:8px 12px;">không</td>
+      <td style="padding:8px 12px;">có</td>
+      <td style="padding:8px 12px;"><code>add(event)</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>onTransition</code></td>
+      <td style="padding:8px 12px;">không</td>
+      <td style="padding:8px 12px;">có</td>
+      <td style="padding:8px 12px;">Handler gọi <code>emit</code>, kèm event gây ra thay đổi</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>onChange</code></td>
+      <td style="padding:8px 12px;">có</td>
+      <td style="padding:8px 12px;">có</td>
+      <td style="padding:8px 12px;">State thật sự đổi (sau <code>onTransition</code> với Bloc)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>onError</code></td>
+      <td style="padding:8px 12px;">có</td>
+      <td style="padding:8px 12px;">có</td>
+      <td style="padding:8px 12px;">Lỗi khi <code>emit</code>/<code>add</code>, handler ném lỗi, hoặc gọi <code>addError</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>onDone</code></td>
+      <td style="padding:8px 12px;">không</td>
+      <td style="padding:8px 12px;">có</td>
+      <td style="padding:8px 12px;">Handler của một event kết thúc (thêm ở bloc 9.1.0)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>onClose</code></td>
+      <td style="padding:8px 12px;">có</td>
+      <td style="padding:8px 12px;">có</td>
+      <td style="padding:8px 12px;"><code>close()</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Thứ tự với một event của Bloc: <code>onEvent</code> → (handler chạy) → <code>onTransition</code> → <code>onChange</code> → … → <code>onDone</code>.</p>
+
+<p>Hai chi tiết đến từ source:</p>
+
+<ul>
+  <li><code>BlocBase</code> đọc <code>Bloc.observer</code> <strong>một lần lúc khởi tạo</strong> (<code>final _blocObserver = Bloc.observer;</code>). Gán observer sau khi bloc đã được tạo thì bloc đó không bao giờ báo về observer mới. Vì vậy gán observer ở đầu <code>main()</code>, trước <code>runApp</code>.</li>
+  <li>Muốn nhiều observer (log và Crashlytics chẳng hạn) thì dùng <code>MultiBlocObserver(observers: [...])</code> (từ bloc 9.2.0).</li>
+  <li>Một bloc cũng override được <code>onChange</code>/<code>onTransition</code>/<code>onError</code> của chính nó, nhớ gọi <code>super</code> (các hook có <code>@mustCallSuper</code>).</li>
+</ul>
+
+<pre data-lang="dart"><code>// counter_observer.dart và main.dart
+class CounterObserver extends BlocObserver {
+  const CounterObserver();
+
+  @override
+  void onChange(BlocBase&lt;dynamic&gt; bloc, Change&lt;dynamic&gt; change) {
+    super.onChange(bloc, change);
+    final blocType = bloc.runtimeType;
+    debugPrint('$blocType $change');
+  }
+}
+
+void main() {
+  Bloc.observer = const CounterObserver();   // trước khi bất kỳ bloc nào được tạo
+  runApp(const CounterApp());
+}</code></pre>
+
+<p>Chuyển thể từ <code>felangel/bloc/examples/flutter_counter/lib/counter_observer.dart</code> và <code>lib/main.dart</code> (bản gốc dùng <code>print</code>).</p>
+
+<p>Bấm cộng một lần, log ghi <code>CounterCubit Change { currentState: 0, nextState: 1 }</code>. Với Bloc, override <code>onTransition</code> thì log có thêm <code>event: ...</code>: đó là câu trả lời cho "vì sao state đổi" ở phần Vấn đề.</p>
+
+<h3>9. Test bằng bloc_test và lưu state bằng hydrated_bloc</h3>
+
+<p>Vì Cubit/Bloc là Dart thuần, không phụ thuộc <code>BuildContext</code>, nên test logic là unit test bình thường. <code>bloc_test</code> thêm hàm <code>blocTest</code> để mô tả một kịch bản theo các bước:</p>
+
+<ol>
+  <li><code>setUp</code> (tuỳ chọn): chuẩn bị mock.</li>
+  <li><code>build</code>: tạo bloc cần test.</li>
+  <li><code>seed</code> (tuỳ chọn): đặt state xuất phát.</li>
+  <li><code>act</code>: gọi method hoặc <code>add</code> event.</li>
+  <li><code>wait</code> (tuỳ chọn): chờ thêm, dùng cho debounce và throttle.</li>
+  <li><code>expect</code>: danh sách state <strong>phát ra sau</strong> <code>act</code>, không gồm state ban đầu, so khớp đúng thứ tự và không được thừa state.</li>
+  <li><code>verify</code> / <code>errors</code> (tuỳ chọn): kiểm tra mock đã được gọi, kiểm tra lỗi.</li>
+</ol>
+
+<p><code>blocTest</code> tự <code>close</code> bloc sau mỗi test. Với widget test, <code>MockBloc</code>/<code>MockCubit</code> và <code>whenListen</code> (cũng trong <code>bloc_test</code>) cho phép giả lập một chuỗi state mà không cần bloc thật (11.1.2 Widget Testing (chưa có bài)).</p>
+
+<pre data-lang="dart"><code>// test/counter/cubit/counter_cubit_test.dart
+blocTest&lt;CounterCubit, int&gt;(
+  'emits [42] when state is 41',
+  build: CounterCubit.new,                 // (2)
+  seed: () =&gt; 41,                          // (3)
+  act: (cubit) =&gt; cubit.increment(),       // (4)
+  expect: () =&gt; const &lt;int&gt;[42],           // (6)
+);</code></pre>
+
+<pre data-lang="dart"><code>// test/todos_overview/bloc/todos_overview_bloc_test.dart
+class MockTodosRepository extends Mock implements TodosRepository {}
+
+blocTest&lt;TodosOverviewBloc, TodosOverviewState&gt;(
+  'emits failure status when repository getTodos stream emits error',
+  setUp: () {                                                                  // (1)
+    when(() =&gt; todosRepository.getTodos())
+        .thenAnswer((_) =&gt; Stream.error(Exception('oops')));
+  },
+  build: () =&gt; TodosOverviewBloc(todosRepository: todosRepository),            // (2)
+  act: (bloc) =&gt; bloc.add(const TodosOverviewSubscriptionRequested()),         // (4)
+  expect: () =&gt; const [                                                        // (6)
+    TodosOverviewState(status: TodosOverviewStatus.loading),
+    TodosOverviewState(status: TodosOverviewStatus.failure),
+  ],
+);</code></pre>
+
+<p>Trích từ <code>felangel/bloc/examples/flutter_counter/test/counter/cubit/counter_cubit_test.dart</code> và <code>felangel/bloc/examples/flutter_todos/test/todos_overview/bloc/todos_overview_bloc_test.dart</code> (bản gốc khởi tạo <code>todosRepository</code> trong <code>setUp</code> của <code>group</code>). Mock dùng package <code>mocktail</code>; kỹ thuật mock học ở 11.1.1 Unit Testing and Mocking (chưa có bài).</p>
+
+<p><code>expect</code> so sánh bằng <code>==</code>, nên test chỉ chạy đúng khi state so sánh theo giá trị (phần 3). Đây cũng là cách phát hiện sớm việc thiếu field trong <code>props</code>.</p>
+
+<p><code>hydrated_bloc</code> (11.0.0) cung cấp <code>HydratedCubit</code>/<code>HydratedBloc</code>: bạn viết <code>toJson</code>/<code>fromJson</code>, thư viện tự lưu state mỗi lần đổi và khôi phục khi mở lại app (<code>flutter_weather</code> dùng nó để nhớ thành phố gần nhất). Lưu trữ cục bộ học ở 6.1.x (chưa có bài).</p>
+
+<h2>Deep Dive: bên trong Bloc.on, Emitter và BlocBuilder</h2>
+
+<p>Phần này đọc source để giải thích ba hành vi ở trên: "huỷ" của <code>restartable</code>, <code>close</code> chờ handler, và ngữ nghĩa của <code>buildWhen</code>.</p>
+
+<p><strong><code>on&lt;E&gt;</code> dựng một đường ống Stream.</strong> Rút gọn từ <code>packages/bloc/lib/src/bloc.dart</code>:</p>
+
+<pre data-lang="dart"><code>final subscription = (transformer ?? _eventTransformer)(
+  _eventController.stream.where((event) =&gt; event is E).cast&lt;E&gt;(), // lọc theo kiểu
+  (dynamic event) {                                                // mapper
+    final emitter = _Emitter(onEmit);
+    final controller = StreamController&lt;E&gt;.broadcast(
+      sync: true,
+      onCancel: emitter.cancel,          // transformer huỷ Stream con = huỷ emitter
+    );
+    handleEvent();                       // chạy handler(event, emitter), xong thì đóng controller
+    return controller.stream;
+  },
+).listen(null);</code></pre>
+
+<p>Mỗi event sinh ra một Stream con. Stream con này không chở dữ liệu nào; nó chỉ là "tay cầm" để transformer biết lượt xử lý còn sống hay đã xong, và để transformer huỷ được lượt đó. <code>switchMap</code> (restartable) huỷ subscription Stream con cũ, dẫn tới <code>onCancel</code>, dẫn tới <code>emitter.cancel()</code>, và từ đó <code>_isCanceled = true</code> khiến mọi <code>emit</code> sau đều bị bỏ qua. Hàm handler vẫn đang <code>await</code> thì vẫn chạy tiếp; chỉ là mọi <code>emit</code> của nó không còn tác dụng. <code>droppable</code> thì không bao giờ gọi <code>mapper</code> cho event tới khi Stream con hiện tại chưa <code>onDone</code>, nên handler không hề chạy.</p>
+
+<p><code>onEmit</code> (trong mapper, lược ở trên) chính là bước 4 của phần 4: bỏ qua nếu bloc đã đóng hoặc state bằng nhau, nếu không thì <code>onTransition</code> rồi <code>BlocBase.emit</code>.</p>
+
+<p><strong><code>close()</code> chờ handler dọn dẹp.</strong> Thứ tự là: đóng <code>_eventController</code> (từ đó <code>add</code> ném lỗi), cancel mọi emitter đang sống, chờ <code>future</code> của chúng hoàn tất, cancel mọi subscription của các đường ống, rồi <code>BlocBase.close()</code> đóng stream state. Từ bloc 9.2.1, <code>isClosed</code> trả <code>true</code> ngay khi event controller đã đóng.</p>
+
+<p><strong><code>BlocBuilder</code> là <code>BlocListener</code> gọi <code>setState</code>.</strong> Trong <code>packages/flutter_bloc/lib/src/bloc_builder.dart</code>, <code>_BlocBuilderBaseState.build</code> trả về:</p>
+
+<pre data-lang="dart"><code>BlocListener&lt;B, S&gt;(
+  bloc: _bloc,
+  listenWhen: widget.buildWhen,                        // buildWhen chính là listenWhen
+  listener: (context, state) =&gt; setState(() =&gt; _state = state),
+  child: widget.build(context, _state),
+)</code></pre>
+
+<p><code>_state</code> được khởi tạo bằng <code>_bloc.state</code> trong <code>initState</code>, vì stream không phát lại state hiện tại. Trong <code>bloc_listener.dart</code>, subscription làm như sau:</p>
+
+<pre data-lang="dart"><code>_subscription = _bloc.stream.listen((state) {
+  if (!mounted) return;
+  if (widget.listenWhen?.call(_previousState, state) ?? true) {
+    widget.listener(context, state);
+  }
+  _previousState = state;                              // cập nhật kể cả khi điều kiện false
+});</code></pre>
+
+<p>Dòng cuối giải thích vì sao <code>previous</code> là state <em>phát ra</em> gần nhất. Còn <code>BlocSelector</code> cũng là <code>BlocListener</code> không có <code>listenWhen</code>, chỉ <code>setState</code> khi <code>selector(state) != _state</code>.</p>
+
+<p><strong><code>BlocProvider</code> báo cho <code>context.watch</code>.</strong> <code>BlocProvider</code> dựng <code>InheritedProvider</code> với <code>startListening</code> nghe <code>bloc.stream</code> và gọi <code>markNeedsNotifyDependents()</code> cho mỗi state. Vì thế <code>context.watch&lt;B&gt;()</code> rebuild với <strong>mọi</strong> state, còn <code>context.select</code> chỉ rebuild khi giá trị chọn ra đổi (cơ chế <code>select</code> học ở <a href="provider.md" target="_blank" rel="noopener">4.2.1 Provider</a>).</p>
+
+<h2>Ví dụ thực tế</h2>
+
+<h3>Ví dụ: tìm repository GitHub khi gõ, có debounce</h3>
+
+<p><strong>Bài toán:</strong> ô tìm kiếm gọi GitHub Search API theo từ khoá. Phải chờ người dùng ngừng gõ 300 ms mới gọi, chỉ hiện kết quả của từ khoá mới nhất, và báo lỗi bằng SnackBar (ví dụ khi bị giới hạn tốc độ). Bài toán này gom đủ các phần của bài: event, transformer, handler async, sealed state, builder và listener.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Người dùng gõ; <code>TextField.onChanged</code> gọi <code>bloc.add(TextChanged(text: ...))</code>.</li>
+  <li><code>add</code> gọi <code>onEvent</code> (observer ghi log) và đưa event vào stream event.</li>
+  <li>Transformer <code>debounce(300ms)</code> giữ event lại; một event mới tới trong 300 ms sẽ thay thế event đang chờ.</li>
+  <li>Hết 300 ms yên lặng, <code>switchMap</code> gọi mapper để chạy handler <code>_onTextChanged</code>. Nếu lượt cũ còn chạy thì emitter của nó bị cancel.</li>
+  <li>Từ khoá rỗng thì <code>emit(SearchStateEmpty())</code> và kết thúc. Ngược lại <code>emit(SearchStateLoading())</code>, kéo theo <code>onTransition</code>, <code>onChange</code>, rồi stream state.</li>
+  <li>Phần builder của <code>BlocConsumer</code> nhận <code>SearchStateLoading</code> và vẽ vòng xoay.</li>
+  <li>Handler <code>await _githubRepository.search(term)</code>; repository trả từ cache nếu có, nếu không thì gọi HTTP.</li>
+  <li>Có kết quả thì <code>emit(SearchStateSuccess(items))</code>; lỗi thì <code>emit(SearchStateError(message))</code>. Nếu lượt này đã bị huỷ ở bước 4 thì <code>emit</code> bị bỏ qua.</li>
+  <li>Builder <code>switch</code> trên state và vẽ danh sách, "No Results" hoặc dòng lỗi.</li>
+  <li>Phần listener của <code>BlocConsumer</code>, với <code>listenWhen</code> chỉ đúng khi state mới là <code>SearchStateError</code>, hiện SnackBar một lần.</li>
+  <li>Handler kết thúc; bloc gọi <code>onDone</code>.</li>
+</ol>
+
+<div class="archify-embed" data-src="archify/flutter/s04-flutter-bloc-event-state.html" data-title="BLoC: từ event tới state và rebuild">
+  <a class="archify-full" href="archify/flutter/s04-flutter-bloc-event-state.html" target="_blank" rel="noopener">Mở toàn màn hình ↗</a>
+</div>
+
+<pre data-lang="dart"><code>// common_github_search/lib/src/github_search_bloc/github_search_event.dart và _state.dart
+sealed class GithubSearchEvent extends Equatable {
+  const GithubSearchEvent();
+}
+
+final class TextChanged extends GithubSearchEvent {
+  const TextChanged({required this.text});
+  final String text;
+
+  @override
+  List&lt;Object&gt; get props =&gt; [text];
+}
+
+sealed class GithubSearchState extends Equatable {
+  const GithubSearchState();
+
+  @override
+  List&lt;Object&gt; get props =&gt; [];
+}
+
+final class SearchStateEmpty extends GithubSearchState {}
+
+final class SearchStateLoading extends GithubSearchState {}
+
+final class SearchStateSuccess extends GithubSearchState {
+  const SearchStateSuccess(this.items);
+  final List&lt;SearchResultItem&gt; items;
+
+  @override
+  List&lt;Object&gt; get props =&gt; [items];
+}
+
+final class SearchStateError extends GithubSearchState {
+  const SearchStateError(this.error);
+  final String error;
+
+  @override
+  List&lt;Object&gt; get props =&gt; [error];
+}</code></pre>
+
+<pre data-lang="dart"><code>// common_github_search/lib/src/github_search_bloc/github_search_bloc.dart
+import 'package:bloc/bloc.dart';
+import 'package:stream_transform/stream_transform.dart';
+
+const _duration = Duration(milliseconds: 300);
+
+EventTransformer&lt;Event&gt; debounce&lt;Event&gt;(Duration duration) {
+  return (events, mapper) =&gt; events.debounce(duration).switchMap(mapper); // (3) (4)
+}
+
+class GithubSearchBloc extends Bloc&lt;GithubSearchEvent, GithubSearchState&gt; {
+  GithubSearchBloc({required GithubRepository githubRepository})
+      : _githubRepository = githubRepository,
+        super(SearchStateEmpty()) {
+    on&lt;TextChanged&gt;(_onTextChanged, transformer: debounce(_duration));
+  }
+
+  final GithubRepository _githubRepository;
+
+  Future&lt;void&gt; _onTextChanged(
+    TextChanged event,
+    Emitter&lt;GithubSearchState&gt; emit,
+  ) async {
+    final searchTerm = event.text;
+    if (searchTerm.isEmpty) return emit(SearchStateEmpty());   // (5)
+
+    emit(SearchStateLoading());                                // (5)
+
+    try {
+      final results = await _githubRepository.search(searchTerm); // (7)
+      emit(SearchStateSuccess(results.items));                 // (8) bị bỏ qua nếu lượt đã huỷ
+    } catch (error) {
+      emit(error is SearchResultError
+          ? SearchStateError(error.message)
+          : const SearchStateError('something went wrong'));   // (8)
+    }
+  }                                                            // (11) onDone sau khi return
+}</code></pre>
+
+<pre data-lang="dart"><code>// flutter_github_search/lib/search_form.dart
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+
+class _SearchBarState extends State&lt;_SearchBar&gt; {
+  final _textController = TextEditingController();
+  late final GithubSearchBloc _githubSearchBloc;
+
+  @override
+  void initState() {
+    super.initState();
+    _githubSearchBloc = context.read&lt;GithubSearchBloc&gt;(); // read: không đăng ký rebuild
+  }
+
+  @override
+  void dispose() {
+    _textController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      controller: _textController,
+      onChanged: (text) =&gt; _githubSearchBloc.add(TextChanged(text: text)), // (1), add gọi onEvent (2)
+      decoration: const InputDecoration(hintText: 'Enter a search term'),
+    );
+  }
+}
+
+class _SearchBody extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return BlocConsumer&lt;GithubSearchBloc, GithubSearchState&gt;(
+      listenWhen: (previous, current) =&gt; current is SearchStateError,      // (10)
+      listener: (context, state) {
+        if (state is SearchStateError) {
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(state.error)));
+        }
+      },
+      builder: (context, state) {                                         // (6) (9)
+        return switch (state) {
+          SearchStateEmpty() =&gt; const Text('Please enter a term to begin'),
+          SearchStateLoading() =&gt; const CircularProgressIndicator.adaptive(),
+          SearchStateError() =&gt; Text(state.error),
+          SearchStateSuccess() =&gt; state.items.isEmpty
+              ? const Text('No Results')
+              : Expanded(child: _SearchResults(items: state.items)),
+        };
+      },
+    );
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>felangel/bloc/examples/github_search/common_github_search/lib/src/github_search_bloc/</code> (<code>github_search_bloc.dart</code>, <code>github_search_event.dart</code>, <code>github_search_state.dart</code>) và <code>felangel/bloc/examples/github_search/flutter_github_search/lib/search_form.dart</code>; bản gốc viết constructor bằng <code>required this._githubRepository</code> và import <code>package:flutter/material.dart</code>. Phần thêm vào: bản gốc dùng <code>BlocBuilder</code> thuần; ở đây đổi thành <code>BlocConsumer</code> với <code>listenWhen</code> và SnackBar để minh hoạ bước (10). Bản gốc còn có nút xoá ô nhập và mở trang repo bằng <code>url_launcher</code>; ở đây lược bỏ. Bloc nằm trong package <code>common_github_search</code> thuần Dart, được dùng chung cho bản Flutter và bản AngularDart của sample: đúng tinh thần "logic không phụ thuộc UI" của pattern BLoC.</p>
+
+<p><strong>Kết quả:</strong> gõ nhanh "flutter" (mỗi phím cách nhau chưa tới 300 ms), log observer có 7 <code>onEvent</code> nhưng chỉ 1 request HTTP và 2 <code>onTransition</code> (Loading, Success). Gõ "flu", dừng nửa giây, rồi gõ tiếp "tter": nếu request "flu" chưa về khi lượt "flutter" bắt đầu, nó vẫn chạy xong nhưng <code>emit(SearchStateSuccess)</code> của nó bị bỏ qua vì emitter đã bị huỷ, nên kết quả cũ không bao giờ đè kết quả mới. (Nếu "flu" về trước, màn hình hiện nó thoáng qua rồi chuyển sang Loading của "flutter".) Test bằng <code>blocTest</code> với <code>wait: const Duration(milliseconds: 300)</code> để vượt qua debounce.</p>
+
+<h3>Ví dụ: điều hướng theo trạng thái đăng nhập ở gốc app</h3>
+
+<p><code>flutter_login</code> đặt <code>AuthenticationBloc</code> (<code>lazy: false</code>) trên <code>MaterialApp</code>. Handler của event <code>AuthenticationSubscriptionRequested</code> <code>return emit.onEach(_authenticationRepository.status, ...)</code> để nghe stream trạng thái đăng nhập suốt vòng đời bloc. Một <code>BlocListener</code> đặt trong <code>MaterialApp.builder</code> gọi <code>pushAndRemoveUntil</code> sang <code>HomePage</code> hoặc <code>LoginPage</code> khi <code>status</code> đổi. Điều hướng là side effect, nên nó nằm trong listener, không nằm trong builder. Nguồn: <code>felangel/bloc/examples/flutter_login/lib/app.dart</code> và <code>lib/authentication/bloc/authentication_bloc.dart</code>.</p>
+
+<h3>Ví dụ: nhiều bloc cùng nghe một repository</h3>
+
+<p>Trong <code>flutter_todos</code>, <code>TodosOverviewBloc</code> và <code>StatsBloc</code> không biết đến nhau. Cả hai cùng <code>await emit.forEach(_todosRepository.getTodos(), ...)</code> trên cùng một stream của repository, nên đánh dấu xong một todo ở màn hình danh sách thì màn hình thống kê tự cập nhật. Đây là cách "nối bloc qua tầng domain" mà tài liệu Architecture của bloc khuyên dùng thay cho việc bloc này nghe trực tiếp bloc kia. Nguồn: <code>felangel/bloc/examples/flutter_todos/lib/todos_overview/bloc/todos_overview_bloc.dart</code> và <code>lib/stats/bloc/stats_bloc.dart</code>.</p>
+
+<h2>So sánh với các cách tiếp cận khác</h2>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Tiêu chí</th>
+      <th style="padding:8px 12px;text-align:left;">Cubit</th>
+      <th style="padding:8px 12px;text-align:left;">Bloc</th>
+      <th style="padding:8px 12px;text-align:left;">ViewModel <code>ChangeNotifier</code> (<a href="changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1</a>)</th>
+      <th style="padding:8px 12px;text-align:left;">Riverpod <code>Notifier</code> (<a href="riverpod.md" target="_blank" rel="noopener">4.2.2</a>)</th>
+      <th style="padding:8px 12px;text-align:left;">Android ViewModel + StateFlow / MVI</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Đầu vào</td>
+      <td style="padding:8px 12px;">Method</td>
+      <td style="padding:8px 12px;">Event (<code>add</code>)</td>
+      <td style="padding:8px 12px;">Method / <code>Command</code></td>
+      <td style="padding:8px 12px;">Method</td>
+      <td style="padding:8px 12px;">Hàm (MVVM) / Intent (MVI)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Đầu ra</td>
+      <td style="padding:8px 12px;"><code>Stream&lt;State&gt;</code> + <code>state</code></td>
+      <td style="padding:8px 12px;">như Cubit</td>
+      <td style="padding:8px 12px;"><code>notifyListeners()</code>, UI tự đọc field</td>
+      <td style="padding:8px 12px;"><code>state</code>, đồ thị provider</td>
+      <td style="padding:8px 12px;"><code>StateFlow</code> (phát lại giá trị hiện tại)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Bỏ qua state bằng nhau</td>
+      <td style="padding:8px 12px;">Có (<code>==</code>)</td>
+      <td style="padding:8px 12px;">Có (<code>==</code>)</td>
+      <td style="padding:8px 12px;">Không, tự quyết khi gọi notify</td>
+      <td style="padding:8px 12px;">Có, theo <code>updateShouldNotify</code> (xem 4.2.2)</td>
+      <td style="padding:8px 12px;">Có (<code>StateFlow</code> so <code>equals</code>)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Kiểm soát event dồn dập</td>
+      <td style="padding:8px 12px;">Không</td>
+      <td style="padding:8px 12px;"><code>EventTransformer</code> theo handler</td>
+      <td style="padding:8px 12px;">Tự viết</td>
+      <td style="padding:8px 12px;">Tự viết</td>
+      <td style="padding:8px 12px;"><code>debounce</code>/<code>flatMapLatest</code> của Flow</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Truy vết nguyên nhân</td>
+      <td style="padding:8px 12px;"><code>onChange</code></td>
+      <td style="padding:8px 12px;"><code>onTransition</code> có event</td>
+      <td style="padding:8px 12px;">Không</td>
+      <td style="padding:8px 12px;"><code>ProviderObserver</code></td>
+      <td style="padding:8px 12px;">Tự log Intent</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">DI</td>
+      <td style="padding:8px 12px;"><code>BlocProvider</code>/<code>RepositoryProvider</code> (provider)</td>
+      <td style="padding:8px 12px;">như Cubit</td>
+      <td style="padding:8px 12px;"><code>provider</code></td>
+      <td style="padding:8px 12px;">Có sẵn</td>
+      <td style="padding:8px 12px;">Hilt</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Boilerplate</td>
+      <td style="padding:8px 12px;">Thấp</td>
+      <td style="padding:8px 12px;">Cao (event + state + handler)</td>
+      <td style="padding:8px 12px;">Thấp</td>
+      <td style="padding:8px 12px;">Thấp với codegen</td>
+      <td style="padding:8px 12px;">Trung bình</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Bảng chọn giải pháp cho cả Session nằm ở <a href="../index.md" target="_blank" rel="noopener">Session 04 overview</a>. Bloc cũng khác "BLoC pattern 2018" dùng <code>Sink</code>/<code>Stream</code> và rxdart: chi tiết ở <a href="rxdart_reactive_streams.md" target="_blank" rel="noopener">4.2.4 RxDart and Reactive Streams</a>.</p>
+
+<h2>Khi nào nên và không nên dùng</h2>
+
+<p><strong>Nên dùng Cubit khi:</strong></p>
+
+<ul>
+  <li>Màn hình có vài thao tác rõ ràng, mỗi thao tác là một method, và không cần kiểm soát việc gọi chồng (bộ đếm, cài đặt, tra cứu một lần).</li>
+  <li>Muốn state bất biến, test bằng chuỗi state, mà không muốn viết class event.</li>
+</ul>
+
+<p><strong>Nên dùng Bloc khi:</strong></p>
+
+<ul>
+  <li>Cần biết <strong>event nào</strong> gây ra mỗi thay đổi (đăng nhập, quyền truy cập, luồng nhiều bước), để log và debug.</li>
+  <li>Có event đến dồn dập cần debounce, throttle, bỏ bớt hoặc huỷ lượt cũ (tìm kiếm, cuộn tải thêm, nút gửi).</li>
+  <li>State đổi theo nguồn thời gian thực (stream từ repository, socket, tick) và muốn gom mọi nguồn về một kênh event.</li>
+  <li>Team lớn cần một khuôn bắt buộc giống nhau giữa các feature: event, state, handler, test.</li>
+</ul>
+
+<p>Một bloc có thể bắt đầu là Cubit và nâng lên Bloc khi cần transformer; UI gần như không đổi, chỉ thay lời gọi method bằng <code>add(event)</code>.</p>
+
+<p><strong>Không nên dùng khi:</strong></p>
+
+<ul>
+  <li>State chỉ thuộc một widget (ô đang mở rộng, tab đang chọn): dùng <code>setState</code> hoặc <code>ValueNotifier</code> (xem phân biệt ephemeral state và app state ở <a href="../index.md" target="_blank" rel="noopener">Session 04 overview</a>).</li>
+  <li>Team đã thống nhất <code>ChangeNotifier</code> + provider theo hướng dẫn kiến trúc của Flutter, hoặc dùng Riverpod. Trộn nhiều thư viện state trong cùng một codebase làm tăng chi phí đọc code.</li>
+  <li>Chỉ để bọc một <code>Future</code> đơn lẻ không có trạng thái trung gian nào đáng quản lý.</li>
+</ul>
+
+<h2>Sai lầm thường gặp</h2>
+
+<p><strong>1. Sửa state tại chỗ rồi emit lại, UI không đổi.</strong></p>
+
+<pre data-lang="dart"><code>// Sai: cùng instance List, state == state nên emit bị bỏ qua.
+state.posts.add(newPost);
+emit(state.copyWith(posts: state.posts));
+
+// Đúng: tạo List mới.
+emit(state.copyWith(posts: [...state.posts, newPost]));</code></pre>
+
+<p>Biến thể của lỗi này: quên một field trong <code>props</code> của <code>Equatable</code>. Field đó đổi nhưng hai state vẫn "bằng nhau", nên emit cũng bị bỏ qua. FAQ "State Not Updating" của bloclibrary.dev nêu đúng hai nguyên nhân này.</p>
+
+<p><strong>2. Không <code>await</code> việc async trong handler.</strong></p>
+
+<pre data-lang="dart"><code>// Sai: handler return ngay, emit sau đó gây AssertionError.
+on&lt;TodosSaved&gt;((event, emit) {
+  _repository.save(event.todos).then((_) =&gt; emit(const TodosState.saved()));
+});
+
+// Đúng
+on&lt;TodosSaved&gt;((event, emit) async {
+  await _repository.save(event.todos);
+  emit(const TodosState.saved());
+});</code></pre>
+
+<p>Tương tự, <code>emit.forEach(...)</code> không <code>await</code>/<code>return</code> sẽ gây assertion "An event handler completed but left pending subscriptions behind".</p>
+
+<p><strong>3. Dùng nhầm <code>create</code> và <code>.value</code>.</strong> <code>BlocProvider.value(value: MyBloc())</code> tạo bloc mới mà không ai close nó (leak subscription). <code>BlocProvider(create: (_) =&gt; existingBloc)</code> trên route mới thì khi route pop, bloc dùng chung bị close, và màn hình cũ ném <code>StateError: Cannot add new events after calling close</code>. Quy tắc: <strong>tự tạo thì <code>create</code>, dùng lại thì <code>.value</code></strong>.</p>
+
+<p><strong>4. Side effect trong <code>builder</code>.</strong> <code>Navigator.push</code>/<code>showSnackBar</code> trong <code>builder</code> chạy lại mỗi lần rebuild; đặt trong <code>BlocListener</code> hoặc <code>BlocConsumer.listener</code> (phần 7).</p>
+
+<p><strong>5. <code>context.watch</code> trong callback, <code>context.read</code> trong <code>build</code>.</strong> <code>read</code> trong <code>build</code> không đăng ký rebuild, nên UI đứng yên dù state đổi. <code>watch</code> trong <code>onPressed</code> thì provider báo lỗi vì gọi ngoài <code>build</code>. Lỗi <code>ProviderNotFoundException</code> / "BlocProvider.of() called with a context that does not contain a ..." nghĩa là <code>context</code> nằm <em>phía trên</em> <code>BlocProvider</code>; tách widget con hoặc dùng <code>Builder</code>.</p>
+
+<p><strong>6. Bloc nghe trực tiếp bloc khác.</strong> Truyền <code>FirstBloc</code> vào <code>SecondBloc</code> rồi <code>firstBloc.stream.listen(...)</code> tạo phụ thuộc chặt giữa hai thành phần cùng tầng. Tài liệu Architecture khuyên dùng <code>BlocListener</code> ở tầng presentation để chuyển state bloc này thành event bloc kia, hoặc cho cả hai cùng nghe một stream của repository (như <code>flutter_todos</code> ở Ví dụ thực tế).</p>
+
+<p><strong>7. Tin rằng <code>restartable</code> huỷ được request.</strong> Lượt cũ chỉ bị bỏ <code>emit</code> (phần 5). Thêm <code>if (emit.isDone) return;</code> sau mỗi <code>await</code> trước việc tốn kém tiếp theo; cần huỷ thật thì dùng client hỗ trợ huỷ (5.1.1 REST APIs with http and Dio (chưa có bài)).</p>
+
+<p><strong>8. Gán <code>Bloc.observer</code> muộn.</strong> Bloc tạo trước đó không bao giờ báo về observer mới (phần 8). Gán ở dòng đầu <code>main()</code>; <code>Bloc.transformer</code> cũng được đọc lúc khởi tạo bloc nên có cùng quy tắc.</p>
+
+<p><strong>9. Hiểu sai <code>previous</code> của <code>buildWhen</code>.</strong> <code>prev</code> là state phát ra ngay trước, không phải lần build trước (Deep Dive). Cần so với giá trị đã vẽ thì dùng <code>BlocSelector</code> hoặc <code>context.select</code>.</p>
+
+<h2>Lịch sử phát triển</h2>
+
+<ul>
+  <li><strong>01/2018, DartConf: pattern BLoC.</strong> Cong Hui, Paolo Soares và Wenfan Huang (Google) giới thiệu BLoC trong bài "Flutter / AngularDart – Code sharing, better together". Mục tiêu là đưa logic nghiệp vụ ra Dart thuần, nhận đầu vào qua <code>Sink</code> và trả đầu ra qua <code>Stream</code>, để dùng chung giữa Flutter và AngularDart. Cách hiện thực ban đầu dựa vào rxdart, được học ở <a href="rxdart_reactive_streams.md" target="_blank" rel="noopener">4.2.4 RxDart and Reactive Streams</a>.</li>
+  <li><strong>10/2018, bloc 0.1.0</strong> (Felix Angelov): đóng khung pattern thành thư viện với event, state và <code>mapEventToState</code> (một <code>async*</code> generator). Lý do: pattern tự viết bằng <code>StreamController</code> lặp code và dễ quên <code>close</code>.</li>
+  <li><strong>07/2020, bloc 6.0.0:</strong> gộp <code>Cubit</code> (trước là package <code>cubit</code> riêng) vào thư viện, thêm <code>onChange</code>. Stream ngừng phát state hiện tại cho subscriber mới, và cho phép emit lại initial state. Lý do: nhiều state đơn giản không cần event; tách hành vi stream khỏi giá trị hiện tại cho rõ ràng hơn.</li>
+  <li><strong>03/2021, bloc 7.0.0:</strong> <code>Bloc</code>/<code>Cubit</code> không còn extend <code>Stream</code>, mà kế thừa <code>BlocBase</code> và lộ ra <code>.stream</code>. Lý do: tránh API Stream tràn vào bề mặt của bloc và các lỗi khi dùng bloc như một Stream.</li>
+  <li><strong>09/2021, bloc 7.2.0:</strong> API <code>on&lt;Event&gt;</code>, <code>Emitter</code> (<code>call</code>, <code>forEach</code>, <code>onEach</code>, <code>isDone</code>), <code>Bloc.transformer</code>, mặc định xử lý song song; cùng lúc ra <code>bloc_concurrency</code>. Lý do: <code>mapEventToState</code> dồn mọi event qua một generator tuần tự, khó kiểm soát concurrency theo từng loại event.</li>
+  <li><strong>11/2021, bloc 8.0.0:</strong> bỏ <code>mapEventToState</code>, <code>transformEvents</code>; giới hạn <code>emit</code> (protected ở Cubit, nội bộ ở Bloc); <code>add</code>/<code>emit</code> sau <code>close</code> ném <code>StateError</code>; thay <code>Bloc.observer</code> bằng <code>BlocOverrides.runZoned</code>.</li>
+  <li><strong>08/2022, bloc 8.1.0:</strong> khôi phục <code>Bloc.observer</code>/<code>Bloc.transformer</code>, deprecate <code>BlocOverrides</code>, vì cấu hình theo Zone khó dùng và dễ sai.</li>
+  <li><strong>01/2025, bloc 9.0.0 / flutter_bloc 9.0.0 / bloc_test 10.0.0:</strong> xoá hẳn <code>BlocOverrides</code>; thêm interface <code>EmittableStateStreamableSource</code> để <code>blocTest</code> phụ thuộc vào interface lõi thay vì <code>BlocBase</code>.</li>
+  <li><strong>2025–2026:</strong> <code>onDone</code> (bloc 9.1.0, 10/2025), <code>RepositoryProvider.dispose</code> (flutter_bloc 9.1.0, 03/2025), <code>MultiBlocObserver</code> (bloc 9.2.0, 01/2026), <code>BlocListener</code> không cần <code>child</code> (flutter_bloc 9.1.2, 11/2026), sửa lan truyền lỗi của <code>droppable</code> (bloc_concurrency 0.3.1, 11/2026).</li>
+</ul>
+
+<h2>Kết nối hệ thống</h2>
+
+<p><strong>Tiên quyết:</strong></p>
+
+<ul>
+  <li><a href="../../session_01/async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>: broadcast stream, <code>StreamSubscription</code>, toán tử biến đổi; bloc là các Stream được đóng khung.</li>
+  <li><a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a> và <a href="../../session_01/dart/control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Patterns</a>: sealed class cho event/state, <code>switch</code> đầy đủ trong UI.</li>
+  <li><a href="../../session_03/widgets/inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>: nền của <code>BlocProvider</code> qua provider.</li>
+</ul>
+
+<p><strong>Liên quan trong Session 04:</strong></p>
+
+<ul>
+  <li><a href="../index.md" target="_blank" rel="noopener">Session 04 overview</a>: ephemeral state và app state, bảng chọn giải pháp.</li>
+  <li><a href="changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>: ViewModel kiểu MVVM mà hướng dẫn kiến trúc của Flutter dùng.</li>
+  <li><a href="provider.md" target="_blank" rel="noopener">4.2.1 Provider</a>: <code>InheritedProvider</code>, <code>read</code>/<code>watch</code>/<code>select</code> mà flutter_bloc export lại.</li>
+  <li><a href="riverpod.md" target="_blank" rel="noopener">4.2.2 Riverpod</a>: cách tiếp cận không phụ thuộc <code>BuildContext</code>, so sánh với Bloc.</li>
+  <li><a href="rxdart_reactive_streams.md" target="_blank" rel="noopener">4.2.4 RxDart and Reactive Streams</a>: pattern BLoC gốc 2018, toán tử dùng trong transformer tự viết.</li>
+  <li><a href="alternatives_getx_redux.md" target="_blank" rel="noopener">4.2.5 Alternatives: GetX, Redux, MobX</a>: Redux cũng có action → reducer, đọc để phân biệt với Bloc.</li>
+</ul>
+
+<p><strong>Đối chiếu Android:</strong> <a href="../../../../knowledge/android/docs/session_07/architecture/mvi.md" target="_blank" rel="noopener">MVI</a>, <a href="../../../../knowledge/android/docs/session_06/viewmodel.md" target="_blank" rel="noopener">ViewModel</a>, <a href="../../../../knowledge/android/docs/session_07/design_pattern/observer/flow.md" target="_blank" rel="noopener">Flow</a>.</p>
+
+<p><strong>Học tiếp:</strong> 8.2.1 App Architecture and Layers (chưa có bài) cho cách tách repository/data layer mà bloc phụ thuộc; 8.2.2 Dependency Injection (chưa có bài); 11.1.1 Unit Testing and Mocking và 11.1.2 Widget Testing (chưa có bài) cho <code>bloc_test</code>, <code>MockBloc</code>, <code>whenListen</code>; 6.1.x (chưa có bài) cho lưu trữ mà <code>hydrated_bloc</code> dùng.</p>
+
+<h2>Developer Curiosity Checklist</h2>
+
+<ul>
+  <li>Vì sao <code>BlocBuilder</code> phải đọc <code>bloc.state</code> trong <code>initState</code> thay vì chờ stream?</li>
+  <li>Hai handler của cùng một Bloc, một <code>sequential</code> và một <code>restartable</code>: event của handler này có phải chờ handler kia không?</li>
+  <li><code>restartable</code> "huỷ" handler đang chạy bằng cơ chế nào, và vì sao request HTTP vẫn chạy tiếp?</li>
+  <li>Vì sao <code>previous</code> trong <code>buildWhen</code> không phải state đã được build lần trước?</li>
+  <li>Khi nào <code>emit(state.copyWith(...))</code> không phát gì cả?</li>
+  <li>Tự tạo bloc thì dùng <code>BlocProvider(create:)</code> hay <code>.value</code>, và chọn sai thì lỗi lộ ra thế nào?</li>
+</ul>
+
+<h2>Tham khảo</h2>
+
+<ul>
+  <li>bloclibrary.dev: <a href="https://bloclibrary.dev/bloc-concepts/" target="_blank" rel="noopener">Bloc Concepts</a>, <a href="https://bloclibrary.dev/flutter-bloc-concepts/" target="_blank" rel="noopener">Flutter Bloc Concepts</a>, <a href="https://bloclibrary.dev/architecture/" target="_blank" rel="noopener">Architecture</a>, <a href="https://bloclibrary.dev/modeling-state/" target="_blank" rel="noopener">Modeling State</a>, <a href="https://bloclibrary.dev/testing/" target="_blank" rel="noopener">Testing</a>, <a href="https://bloclibrary.dev/faqs/" target="_blank" rel="noopener">FAQs</a> (nguồn: thư mục <code>docs/src/content/docs/</code> của repo felangel/bloc).</li>
+  <li>Source, repo <a href="https://github.com/felangel/bloc" target="_blank" rel="noopener">felangel/bloc</a> (commit <code>3a123e2</code>, 2026-11-25): <code>packages/bloc/lib/src/bloc.dart</code>, <code>bloc_base.dart</code>, <code>cubit.dart</code>, <code>emitter.dart</code>, <code>bloc_observer.dart</code>; <code>packages/flutter_bloc/lib/src/bloc_builder.dart</code>, <code>bloc_listener.dart</code>, <code>bloc_selector.dart</code>, <code>bloc_provider.dart</code>, <code>repository_provider.dart</code>; <code>packages/bloc_concurrency/lib/src/</code>; <code>packages/bloc_test/lib/src/bloc_test.dart</code>; CHANGELOG của từng package.</li>
+  <li>Sample trong <code>felangel/bloc/examples/</code>: <code>flutter_counter</code>, <code>flutter_weather</code>, <code>flutter_timer</code>, <code>flutter_infinite_list</code>, <code>flutter_login</code>, <code>flutter_todos</code>, <code>github_search</code>.</li>
+  <li>pub.dev: <a href="https://pub.dev/packages/bloc" target="_blank" rel="noopener">bloc</a>, <a href="https://pub.dev/packages/flutter_bloc" target="_blank" rel="noopener">flutter_bloc</a>, <a href="https://pub.dev/packages/bloc_concurrency" target="_blank" rel="noopener">bloc_concurrency</a>, <a href="https://pub.dev/packages/bloc_test" target="_blank" rel="noopener">bloc_test</a>, <a href="https://pub.dev/packages/hydrated_bloc" target="_blank" rel="noopener">hydrated_bloc</a>, <a href="https://pub.dev/packages/equatable" target="_blank" rel="noopener">equatable</a>, <a href="https://pub.dev/packages/stream_transform" target="_blank" rel="noopener">stream_transform</a>.</li>
+  <li>Flutter blog: <a href="https://medium.com/flutter-io/13950959e381" target="_blank" rel="noopener">Build reactive mobile apps in Flutter — companion article</a> (ghi công pattern BLoC cho Cong Hui, Paolo Soares, Wenfan Huang và nhắc bài nói DartConf 2018).</li>
+  <li>Video DartConf 2018: <a href="https://www.youtube.com/watch?v=PLHln7wHgPE" target="_blank" rel="noopener">Flutter / AngularDart – Code sharing, better together</a>.</li>
+</ul>
+    `
+  },
+  'flutter-rxdart-reactive-streams': {
+    title: 'RxDart and Reactive Streams',
+    summary: 'RxDart là thư viện hiện thực API ReactiveX ngay trên Stream của Dart. Nó không tạo kiểu dữ liệu mới mà bổ sung ba thứ, kết quả vẫn là Stream: toán tử (extension method trên Stream như debounceTime, switchMap, combineLatest), hàm tạo stream (Rx.*) và Subject (StreamController broadcast có thể nhớ giá trị). Bài giải thích các nhóm toán tử, Subject và ValueStream, hot/cold, mẫu BLoC dựa trên Stream từ năm 2018, cách hiện lên UI và khi nào nên dùng rxdart thay cho async*, stream_transform hay thư viện bloc.',
+    status: 'published',
+    difficulty: 'intermediate',
+    estimatedReadingTime: '28 phút',
+    depth: 'deep-dive',
+    tags: ['flutter', 'session-04', 'state-management', 'rxdart', 'reactive-programming', 'stream', 'bloc-pattern'],
+    domain: 'Flutter Development',
+    module: 'Session 04: State Management & Reactive Programming',
+    prerequisites: ['flutter.async.streams', 'flutter.widgets.stateless_stateful'],
+    related: ['flutter.state.bloc_cubit', 'flutter.state.changenotifier_valuenotifier', 'flutter.async.futures_async_await', 'flutter.dart.classes_mixins_sealed'],
+    learningOutcomes: [
+      'Giải thích được rxdart mở rộng Stream của Dart thế nào (extension method, Rx.*, Subject) và vì sao mọi kết quả vẫn là Stream dùng được với StreamBuilder và await for.',
+      'Phân biệt được switchMap, exhaustMap, asyncExpand và flatMap, và chọn đúng toán tử làm phẳng cùng debounceTime, throttleTime cho từng kiểu tương tác.',
+      'Phân biệt được PublishSubject, BehaviorSubject, ReplaySubject với StreamController.broadcast, và dùng ValueStream để giữ state hiện tại cho UI.',
+      'Triển khai được mẫu BLoC dựa trên Stream (Sink vào, ValueStream ra) với switchMap, startWith, onErrorReturn và publishValueSeeded như example github_search của rxdart.',
+      'Nhận diện được các bẫy Subject không close, pipeline cold chạy lại cho mỗi listener, error event lọt tới UI, và chọn được giữa rxdart, async*, stream_transform và thư viện bloc.'
+    ],
+    knowledgeGap: 'Thiếu kiến thức này, lập trình viên tự viết debounce bằng Timer ở mọi màn hình, dùng asyncExpand hoặc flatMap cho ô tìm kiếm nên kết quả cũ đè kết quả mới khi mạng chậm, để hai widget cùng listen một pipeline khiến API bị gọi hai lần, quên close Subject làm rò rỉ listener, và đọc code BLoC cũ dùng BehaviorSubject mà không hiểu vì sao nó khác thư viện bloc hiện tại.',
+    updatedAt: '2026-11-28',
+    readTime: '28 phút',
+    content: `
+<h2>Vấn đề cần giải quyết</h2>
+
+<p><a href="../../session_01/async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a> đã dạy Stream của Dart: sự kiện, single-subscription và broadcast, <code>StreamController</code>, <code>map</code>/<code>where</code>/<code>distinct</code>/<code>asyncExpand</code>, <code>StreamTransformer</code>. Core API đủ để <strong>tạo</strong> và <strong>tiêu thụ</strong> một luồng sự kiện. Khi giao diện phản ứng theo thời gian và theo nhiều nguồn cùng lúc, nó bắt đầu thiếu:</p>
+
+<ul>
+  <li><strong>Toán tử thời gian</strong>: chờ người dùng ngừng gõ (debounce), chặn bấm nút liên tục (throttle). Ví dụ ô tìm ảnh ở 1.3.2 phải tự viết <code>debounce</code> bằng <code>Timer</code> và <code>StreamTransformer.fromBind</code>, gần 30 dòng cho một ý.</li>
+  <li><strong>Huỷ việc cũ khi có việc mới</strong>: <code>asyncExpand</code> xử lý từ khoá tuần tự; người dùng gõ "lake" rồi "lakes", kết quả "lake" vẫn hiện trước. Kotlin có <code>flatMapLatest</code>, Dart core không có.</li>
+  <li><strong>Kết hợp nhiều nguồn</strong>: từ khoá tìm kiếm <em>và</em> bộ lọc, email <em>và</em> mật khẩu. Mỗi khi một nguồn đổi phải tính lại từ giá trị mới nhất của tất cả.</li>
+  <li><strong>Giá trị hiện tại</strong>: broadcast stream không nhớ gì, màn hình mở sau khi đăng nhập không biết trạng thái đăng nhập (ví dụ <code>AuthState</code> ở 1.3.2). Dart core không có <code>StateFlow</code>.</li>
+</ul>
+
+<p>Mỗi đội tự viết lại những thứ này thì mỗi đội viết một kiểu, và lỗi về huỷ subscription, timer, thứ tự sự kiện lặp lại ở khắp nơi. Đây là phần mà reactive programming (lập trình phản ứng) đã có bộ từ vựng chuẩn từ lâu: ReactiveX, thứ mà lập trình viên Android biết qua RxJava.</p>
+
+<h2>Sau khi học xong</h2>
+
+<ul>
+  <li>Giải thích được rxdart mở rộng Stream của Dart thế nào (extension method, Rx.*, Subject) và vì sao mọi kết quả vẫn là Stream dùng được với StreamBuilder và await for.</li>
+  <li>Phân biệt được switchMap, exhaustMap, asyncExpand và flatMap, và chọn đúng toán tử làm phẳng cùng debounceTime, throttleTime cho từng kiểu tương tác.</li>
+  <li>Phân biệt được PublishSubject, BehaviorSubject, ReplaySubject với StreamController.broadcast, và dùng ValueStream để giữ state hiện tại cho UI.</li>
+  <li>Triển khai được mẫu BLoC dựa trên Stream (Sink vào, ValueStream ra) với switchMap, startWith, onErrorReturn và publishValueSeeded như example github_search của rxdart.</li>
+  <li>Nhận diện được các bẫy Subject không close, pipeline cold chạy lại cho mỗi listener, error event lọt tới UI, và chọn được giữa rxdart, async*, stream_transform và thư viện bloc.</li>
+</ul>
+
+<h2>RxDart là gì?</h2>
+
+<p><strong>RxDart</strong> là thư viện hiện thực API ReactiveX <strong>ngay trên <code>Stream</code> của Dart</strong>. Nó không tạo kiểu dữ liệu mới. Nó chỉ bổ sung ba thứ: <strong>toán tử</strong> (extension method trên <code>Stream</code>: <code>debounceTime</code>, <code>switchMap</code>, <code>scan</code>…), <strong>hàm tạo stream</strong> (<code>Rx.combineLatest2</code>, <code>Rx.merge</code>, <code>Rx.fromCallable</code>…) và <strong>Subject</strong> (một <code>StreamController</code> broadcast có thể nhớ giá trị). Mọi thứ rxdart trả về vẫn là một <code>Stream</code>.</p>
+
+<p><strong>Mental model: bộ trạm lắp sẵn cho băng chuyền.</strong> Ở 1.3.2, Stream là băng chuyền và listener đứng cuối băng. Core Dart cho bạn băng chuyền và vài trạm đơn giản (<code>map</code>, <code>where</code>). RxDart bán thêm các trạm lắp sẵn: trạm "chờ băng im lặng 300 ms" (<code>debounceTime</code>), trạm "món mới tới thì vứt món đang làm dở" (<code>switchMap</code>), trạm "ghép hai băng" (<code>combineLatest</code>). Subject là băng chuyền có thêm một chiếc kệ nhớ món gần nhất cho người đến muộn. Lắp bao nhiêu trạm thì đầu ra vẫn là một băng chuyền bình thường: <code>StreamBuilder</code>, <code>await for</code>, <code>listen</code> dùng được như cũ.</p>
+
+<p>Package hiện tại là <code>rxdart</code> 0.28.0 (phát hành 14/6/2024), publisher <code>fluttercommunity.dev</code>, gắn nhãn Flutter Favorite trên pub.dev. Tình trạng bảo trì nằm ở mục <a href="#lịch-sử-phát-triển" target="_blank" rel="noopener">Lịch sử phát triển</a>.</p>
+
+<pre data-lang="yaml"><code># pubspec.yaml
+dependencies:
+  rxdart: ^0.28.0
+  rxdart_flutter: ^0.0.2 # chỉ khi dùng ValueStreamBuilder (mục 8)</code></pre>
+
+<h2>Cách hoạt động</h2>
+
+<h3>1. Mọi thứ vẫn là Stream: extension method và Rx.*</h3>
+
+<p>Từ rxdart 0.23.0 (12/2019), toán tử là <strong>extension method</strong> trên <code>Stream&lt;T&gt;</code>. Sau <code>import 'package:rxdart/rxdart.dart';</code>, mọi Stream, kể cả Stream do Firestore, <code>EventChannel</code> hay <code>async*</code> tạo ra, đều có thêm <code>.debounceTime(...)</code>, <code>.switchMap(...)</code>. Trước đó, bạn phải bọc stream trong class <code>Observable</code> riêng.</p>
+
+<p>Mỗi toán tử là một <code>StreamTransformer</code> (khái niệm ở 1.3.2 mục 6) được gói lại. Bên trong, rxdart dùng chung một khung <code>forwardStream</code> + <code>ForwardingSink</code>. Khi có listener, khung này listen stream nguồn và chuyển từng sự kiện qua <code>onData</code>/<code>onError</code>/<code>onDone</code> của sink. Nó cũng chuyển <code>pause</code>, <code>resume</code>, <code>cancel</code> ngược về nguồn. Nhờ vậy một chuỗi toán tử rxdart giữ đúng hợp đồng Stream của Dart:</p>
+
+<ul>
+  <li><strong>Lười</strong>: chưa ai listen thì không toán tử nào chạy, giống <code>async*</code>.</li>
+  <li><strong>Theo từng subscription</strong>: mỗi lần listen chuỗi toán tử tạo một bộ trạng thái riêng (timer của debounce, subscription con của switchMap). Hệ quả quan trọng này được bàn ở mục 7.</li>
+  <li><strong>Lỗi là một sự kiện, không tự kết thúc chuỗi</strong>: README của rxdart ghi Observable của Rx kết thúc khi có lỗi, còn Stream của Dart phát error event rồi có thể chạy tiếp. Toán tử rxdart chuyển error event đi và vẫn nghe nguồn; nguồn có dừng sau lỗi hay không là do nguồn quyết định (1.3.2 mục 9). <code>PublishSubject</code> đầu vào thì không dừng.</li>
+</ul>
+
+<p>Hàm tạo stream nằm trong class tĩnh <code>Rx</code>: <code>Rx.combineLatest2</code>/<code>combineLatestList</code>, <code>Rx.merge</code>, <code>Rx.zip2</code>, <code>Rx.concat</code>, <code>Rx.fromCallable</code>, <code>Rx.defer</code>, <code>Rx.timer</code>, <code>Rx.retry</code>, <code>Rx.forkJoin2</code>… Các stream con như <code>CombineLatestStream</code>, <code>MergeStream</code> đều <code>extends Stream</code>.</p>
+
+<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">Toán tử nào core đã có thì rxdart không làm lại: <code>map</code>, <code>where</code>, <code>distinct</code>, <code>asyncMap</code>, <code>asyncExpand</code>, <code>take</code>, <code>handleError</code> vẫn là của <code>dart:async</code>. Ví dụ, <code>concatMap</code> bị deprecate từ 0.23.0 và đã bị gỡ, vì <code>asyncExpand</code> của core làm đúng việc đó.</div></div>
+
+<h3>2. Toán tử thời gian: debounceTime và throttleTime</h3>
+
+<p>Hai toán tử này đều bỏ bớt sự kiện đến dồn dập. Khác nhau ở chỗ <strong>giữ cái nào</strong>:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;"></th>
+      <th style="padding:8px 12px;text-align:left;"><code>debounceTime(d)</code></th>
+      <th style="padding:8px 12px;text-align:left;"><code>throttleTime(d)</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Giữ</td>
+      <td style="padding:8px 12px;">Sự kiện <strong>cuối cùng</strong> sau khi nguồn im lặng đủ <code>d</code></td>
+      <td style="padding:8px 12px;">Sự kiện <strong>đầu tiên</strong>, rồi bỏ qua mọi sự kiện trong <code>d</code> sau đó (mặc định <code>leading: true, trailing: false</code>)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Phản hồi</td>
+      <td style="padding:8px 12px;">Trễ ít nhất <code>d</code> sau lần cuối</td>
+      <td style="padding:8px 12px;">Ngay lập tức với lần đầu</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Hợp với</td>
+      <td style="padding:8px 12px;">Ô tìm kiếm, kiểm tra tên người dùng đã tồn tại, lưu nháp tự động</td>
+      <td style="padding:8px 12px;">Nút "Tải lại", nút thích, sự kiện cuộn gọi tải trang</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Khi nguồn đóng</td>
+      <td style="padding:8px 12px;">Sự kiện đang chờ vẫn được phát ra trước done event</td>
+      <td style="padding:8px 12px;">Không phát thêm (mặc định <code>trailing: false</code>)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Kotlin Flow có <code>debounce</code> tương đương <code>debounceTime</code>. Flow không có <code>throttleFirst</code> dựng sẵn; RxJava có <code>throttleFirst</code>, tương đương <code>throttleTime</code> mặc định.</p>
+
+<h4>Ví dụ: nút "Tải lại" và ô tìm kiếm cùng nhận sự kiện dồn dập</h4>
+
+<p><strong>Bài toán:</strong> người dùng bấm "Tải lại" bốn lần liền trong 300 ms và đồng thời gõ "l", "la", "lak", "lake". Feed chỉ nên tải lại một lần, ngay lần bấm đầu. Ô tìm kiếm chỉ tìm "lake", sau khi người dùng ngừng gõ.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Mỗi lần bấm và mỗi phím gõ được đẩy vào một <code>PublishSubject</code> (Subject học ở mục 6; ở đây coi như <code>StreamController.broadcast</code>).</li>
+  <li><code>throttleTime(500ms)</code> cho lần bấm #1 đi qua ngay, rồi bỏ mọi lần bấm trong 500 ms sau.</li>
+  <li><code>debounceTime(500ms)</code> khởi động lại hẹn giờ ở mỗi phím gõ; 500 ms sau phím cuối ("lake", lúc 300 ms) mới cho "lake" đi qua.</li>
+  <li>Màn hình đóng thì close các Subject.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant U as Người dùng
+    participant T as throttleTime 500ms
+    participant D as debounceTime 500ms
+    participant F as Feed và Search
+    U-&gt;&gt;T: (1) bấm 1, 2, 3, 4 trong 300ms
+    T-&gt;&gt;F: (2) chỉ lần bấm 1, ngay lúc 0ms
+    U-&gt;&gt;D: (1) gõ l, la, lak, lake
+    Note over D: (3) mỗi phím khởi động lại hẹn giờ
+    D-&gt;&gt;F: (3) lake, lúc 800ms
+    U-&gt;&gt;T: bấm 5 lúc 900ms, đã hết cửa sổ
+    T-&gt;&gt;F: lần bấm 5
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// reload_and_search.dart
+import 'dart:async';
+
+import 'package:rxdart/rxdart.dart';
+
+final _clock = Stopwatch()..start();
+String get _t =&gt; '\${(_clock.elapsedMilliseconds / 100).round() * 100}ms';
+
+Future&lt;void&gt; main() async {
+  final reloadTaps = PublishSubject&lt;int&gt;(); // (1) mỗi lần bấm "Tải lại"
+  final queries = PublishSubject&lt;String&gt;(); // (1) mỗi phím gõ trong ô tìm kiếm
+
+  reloadTaps
+      .throttleTime(const Duration(milliseconds: 500)) // (2) lấy lần đầu, bỏ qua 500ms sau đó
+      .listen((tap) =&gt; print('[$_t] Tải lại feed (lần bấm #$tap)'));
+
+  queries
+      .debounceTime(const Duration(milliseconds: 500)) // (3) chờ im lặng 500ms
+      .listen((q) =&gt; print('[$_t] Tìm "$q"'));
+
+  for (var i = 1; i &lt;= 4; i++) {
+    reloadTaps.add(i);
+    queries.add('lake'.substring(0, i)); // l, la, lak, lake
+    await Future&lt;void&gt;.delayed(const Duration(milliseconds: 100));
+  }
+  await Future&lt;void&gt;.delayed(const Duration(milliseconds: 500));
+  reloadTaps.add(5);
+  await Future&lt;void&gt;.delayed(const Duration(milliseconds: 600));
+
+  await reloadTaps.close(); // (4) Subject do mình tạo thì mình close
+  await queries.close();
+}</code></pre>
+
+<p><strong>Kết quả</strong> (đã chạy với rxdart 0.28.0):</p>
+
+<pre data-lang="text"><code>[0ms] Tải lại feed (lần bấm #1)
+[800ms] Tìm "lake"
+[900ms] Tải lại feed (lần bấm #5)</code></pre>
+
+<p>So với 1.3.2: một dòng <code>debounceTime</code> thay cho cả hàm <code>debounce</code> tự viết, gồm cả việc huỷ timer khi listener cancel.</p>
+
+<h3>3. Toán tử làm phẳng: switchMap, exhaustMap, asyncExpand, flatMap</h3>
+
+<p>Rất nhiều sự kiện UI kích hoạt một <strong>việc bất đồng bộ</strong>: từ khoá thành request tìm kiếm, lần bấm thành request gửi form. Mỗi việc được mô tả bằng một stream con, và câu hỏi thiết kế là: <strong>sự kiện mới tới khi việc cũ chưa xong thì làm gì?</strong> Bốn toán tử là bốn câu trả lời:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Toán tử</th>
+      <th style="padding:8px 12px;text-align:left;">Việc cũ chưa xong, sự kiện mới tới</th>
+      <th style="padding:8px 12px;text-align:left;">Hợp với</th>
+      <th style="padding:8px 12px;text-align:left;">Kotlin Flow</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>switchMap</code></td>
+      <td style="padding:8px 12px;"><strong>Huỷ</strong> subscription của việc cũ, chạy việc mới</td>
+      <td style="padding:8px 12px;">Tìm kiếm, tải chi tiết theo mục đang chọn: chỉ cái mới nhất có nghĩa</td>
+      <td style="padding:8px 12px;"><code>flatMapLatest</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>exhaustMap</code></td>
+      <td style="padding:8px 12px;"><strong>Bỏ qua</strong> sự kiện mới cho tới khi việc cũ xong</td>
+      <td style="padding:8px 12px;">Nút gửi, đăng nhập, kéo để làm mới: chống gửi trùng</td>
+      <td style="padding:8px 12px;">Không có dựng sẵn</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>asyncExpand</code> (core)</td>
+      <td style="padding:8px 12px;"><strong>Xếp hàng</strong>, chạy việc mới sau khi việc cũ xong</td>
+      <td style="padding:8px 12px;">Ghi tuần tự, đồng bộ từng trang</td>
+      <td style="padding:8px 12px;"><code>flatMapConcat</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>flatMap</code></td>
+      <td style="padding:8px 12px;"><strong>Chạy song song</strong>, kết quả đến theo thứ tự hoàn thành (tham số <code>maxConcurrent</code> để giới hạn)</td>
+      <td style="padding:8px 12px;">Tải nhiều ảnh độc lập</td>
+      <td style="padding:8px 12px;"><code>flatMapMerge</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Cách <code>switchMap</code> huỷ và chuyển sang stream con mới được đọc từ source ở <a href="#deep-dive-switchmap-và-behaviorsubject-bên-trong-rxdart-0280" target="_blank" rel="noopener">Deep Dive</a>.</p>
+
+<div class="callout callout-important"><span class="callout-icon">🔴</span><div class="callout-body">"Huỷ" ở đây là huỷ <strong>subscription</strong>, không phải huỷ công việc. Một <code>Future</code> đang chạy (request <code>http.get</code>) không dừng được: nó vẫn chạy tới cuối, chỉ là kết quả không ai nhận. Muốn dừng thật thì nguồn con phải hỗ trợ huỷ trong <code>onCancel</code> (như <code>abort()</code> ở ví dụ <code>StreamController</code> của 1.3.2 mục 4).</div></div>
+
+<h4>Ví dụ: kết quả tìm ảnh cũ đè kết quả mới</h4>
+
+<p><strong>Bài toán:</strong> ô tìm ảnh gửi "lake" (server trả lời chậm, 300 ms) rồi 150 ms sau gửi "lakes" (trả lời nhanh, 100 ms). Kết quả hiển thị cuối cùng phải là "lakes".</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>"lake" tới, toán tử tạo stream con gọi API "lake".</li>
+  <li>Stream con dùng <code>Rx.fromCallable</code>: chỉ gọi API khi có listener, kết quả thành một data event.</li>
+  <li>"lakes" tới lúc 150 ms, khi request "lake" chưa xong.</li>
+  <li>Mỗi toán tử xử lý (3) theo cách riêng:
+<ul>
+  <li>(4a) <code>asyncExpand</code> chờ "lake" xong rồi mới chạy "lakes".</li>
+  <li>(4b) <code>switchMap</code> huỷ subscription "lake" và chạy "lakes" ngay.</li>
+  <li>(4c) <code>exhaustMap</code> bỏ qua "lakes".</li>
+  <li>(4d) <code>flatMap</code> chạy cả hai, "lakes" xong trước, "lake" đến sau và <strong>đè</strong> lên.</li>
+</ul></li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant Q as queries
+    participant S as switchMap
+    participant A as searchPhotos
+    participant UI as Lưới ảnh
+    Q-&gt;&gt;S: (1) lake
+    S-&gt;&gt;A: (2) listen stream con, gọi API lake
+    Q-&gt;&gt;S: (3) lakes lúc 150ms
+    S-&gt;&gt;S: (4b) cancel subscription lake
+    S-&gt;&gt;A: (4b) gọi API lakes
+    A--&gt;&gt;S: kết quả lakes lúc 250ms
+    S--&gt;&gt;UI: hiện lakes
+    A--&gt;&gt;S: kết quả lake lúc 300ms, không ai nhận
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// stale_results.dart
+import 'dart:async';
+
+import 'package:rxdart/rxdart.dart';
+
+// Giả lập Unsplash.searchPhotos: "lake" chậm (300ms), "lakes" nhanh (100ms).
+Future&lt;List&lt;String&gt;&gt; searchPhotos(String query) async {
+  await Future&lt;void&gt;.delayed(Duration(milliseconds: query == 'lake' ? 300 : 100));
+  print('  API trả về: $query');
+  return ['$query #1', '$query #2'];
+}
+
+// (2) mỗi từ khoá thành một stream con phát kết quả của request đó
+Stream&lt;String&gt; search(String query) =&gt;
+    Rx.fromCallable(() =&gt; searchPhotos(query)).map((photos) =&gt; '$query -&gt; $photos');
+
+Future&lt;void&gt; run(
+  String name,
+  Stream&lt;String&gt; Function(Stream&lt;String&gt; queries) flatten,
+) async {
+  print(name);
+  final queries = PublishSubject&lt;String&gt;();
+  final done = flatten(queries).listen((r) =&gt; print('  UI hiện: $r')).asFuture&lt;void&gt;();
+  queries.add('lake'); // (1) từ khoá đầu, request chậm
+  await Future&lt;void&gt;.delayed(const Duration(milliseconds: 150));
+  queries.add('lakes'); // (3) từ khoá mới tới khi "lake" chưa xong
+  await Future&lt;void&gt;.delayed(const Duration(milliseconds: 400));
+  await queries.close();
+  await done;
+}
+
+Future&lt;void&gt; main() async {
+  await run('asyncExpand (concatMap):', (q) =&gt; q.asyncExpand(search)); // (4a)
+  await run('switchMap:', (q) =&gt; q.switchMap(search)); // (4b)
+  await run('exhaustMap:', (q) =&gt; q.exhaustMap(search)); // (4c)
+  await run('flatMap:', (q) =&gt; q.flatMap(search)); // (4d)
+}</code></pre>
+
+<p><strong>Kết quả:</strong></p>
+
+<pre data-lang="text"><code>asyncExpand (concatMap):
+  API trả về: lake
+  UI hiện: lake -&gt; [lake #1, lake #2]
+  API trả về: lakes
+  UI hiện: lakes -&gt; [lakes #1, lakes #2]
+switchMap:
+  API trả về: lakes
+  UI hiện: lakes -&gt; [lakes #1, lakes #2]
+  API trả về: lake
+exhaustMap:
+  API trả về: lake
+  UI hiện: lake -&gt; [lake #1, lake #2]
+flatMap:
+  API trả về: lakes
+  UI hiện: lakes -&gt; [lakes #1, lakes #2]
+  API trả về: lake
+  UI hiện: lake -&gt; [lake #1, lake #2]</code></pre>
+
+<p>Với <code>flatMap</code>, màn hình kết thúc ở kết quả <strong>sai</strong> ("lake") dù người dùng gõ "lakes": lỗi kinh điển của ô tìm kiếm trên mạng chậm. Dòng "API trả về: lake" trong khối switchMap xác nhận callout trên: request vẫn chạy xong, chỉ là không ai nhận.</p>
+
+<p>Kịch bản mô phỏng <code>Unsplash.searchPhotos</code> của flutter/samples <code>desktop_photo_search</code> (API giả lập, độ trễ là phần thêm).</p>
+
+<h3>4. Kết hợp nhiều stream: combineLatest, merge, zip, withLatestFrom</h3>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Toán tử</th>
+      <th style="padding:8px 12px;text-align:left;">Phát khi</th>
+      <th style="padding:8px 12px;text-align:left;">Giá trị phát ra</th>
+      <th style="padding:8px 12px;text-align:left;">Hợp với</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Rx.combineLatest2(a, b, f)</code></td>
+      <td style="padding:8px 12px;"><strong>Bất kỳ</strong> nguồn nào phát, sau khi <strong>mọi</strong> nguồn đã phát ít nhất một lần</td>
+      <td style="padding:8px 12px;"><code>f(giá trị mới nhất của a, của b)</code></td>
+      <td style="padding:8px 12px;">Từ khoá + bộ lọc; form nhiều trường</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Rx.merge([a, b])</code></td>
+      <td style="padding:8px 12px;">Bất kỳ nguồn nào phát</td>
+      <td style="padding:8px 12px;">Chính giá trị đó (cùng kiểu)</td>
+      <td style="padding:8px 12px;">Gộp nhiều nguồn sự kiện cùng loại: pull-to-refresh và nút "Thử lại"</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>Rx.zip2(a, b, f)</code></td>
+      <td style="padding:8px 12px;">Khi đủ một cặp mới, ghép theo thứ tự</td>
+      <td style="padding:8px 12px;"><code>f(a thứ n, b thứ n)</code></td>
+      <td style="padding:8px 12px;">Ghép từng cặp request/response; ít dùng cho UI</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>a.withLatestFrom(b, f)</code></td>
+      <td style="padding:8px 12px;">Chỉ khi <strong>a</strong> phát</td>
+      <td style="padding:8px 12px;"><code>f(a, giá trị mới nhất của b)</code></td>
+      <td style="padding:8px 12px;">Lần bấm "Gửi" lấy nội dung form hiện tại; b đổi thì không gửi</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code>combineLatest</code> <strong>chờ mọi nguồn có giá trị đầu tiên</strong>. Bộ lọc chưa từng được chọn thì không có kết quả nào, nên nguồn có giá trị mặc định thường đi kèm <code>startWith(mặcĐịnh)</code>. Tương đương Kotlin: <code>combine</code>, <code>merge</code>, <code>zip</code>; Flow không có <code>withLatestFrom</code> dựng sẵn.</p>
+
+<h4>Ví dụ: tìm ảnh theo từ khoá và hướng ảnh</h4>
+
+<p><strong>Bài toán:</strong> API tìm ảnh nhận <code>query</code> và <code>orientation</code> (landscape, portrait, squarish). Mặc định là portrait. Người dùng đổi một trong hai thì tìm lại, chọn lại đúng giá trị đang có thì không gọi API.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Từ khoá đi qua <code>debounceTime</code> như mục 2.</li>
+  <li>Hướng ảnh bắt đầu bằng <code>startWith(portrait)</code> để <code>combineLatest2</code> không phải chờ người dùng chọn.</li>
+  <li><code>combineLatest2</code> gộp giá trị mới nhất của hai nguồn thành một record <code>(query:, orientation:)</code>.</li>
+  <li><code>distinct</code> bỏ yêu cầu trùng yêu cầu ngay trước. Record của Dart so sánh theo giá trị, nên không cần tự viết <code>==</code> (record ở <a href="../../session_01/dart/variables_and_types.md" target="_blank" rel="noopener">1.2.2 Variables and Types</a>).</li>
+  <li><code>switchMap</code> gọi API; yêu cầu mới huỷ kết quả cũ.</li>
+  <li>Đổi hướng ảnh: <code>combineLatest2</code> phát lại với từ khoá cũ và hướng mới.</li>
+</ol>
+
+<div class="mermaid">
+flowchart LR
+    Q["queries"] --&gt; D["(1) debounceTime 300ms"]
+    O["orientations"] --&gt; S["(2) startWith portrait"]
+    D --&gt; C["(3) combineLatest2 thành record"]
+    S --&gt; C
+    C --&gt; X["(4) distinct"]
+    X --&gt; M["(5) switchMap gọi searchPhotos"]
+    M --&gt; UI["Lưới ảnh"]
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// photo_search_filters.dart
+import 'dart:async';
+
+import 'package:rxdart/rxdart.dart';
+
+enum SearchPhotosOrientation { landscape, portrait, squarish }
+
+// Giả lập Unsplash.searchPhotos(query:, orientation:).
+Future&lt;List&lt;String&gt;&gt; searchPhotos({
+  required String query,
+  SearchPhotosOrientation? orientation,
+}) async {
+  await Future&lt;void&gt;.delayed(const Duration(milliseconds: 50));
+  print('  GET /search/photos?query=$query&amp;orientation=\${orientation?.name}');
+  return ['$query (\${orientation?.name}) #1'];
+}
+
+Future&lt;void&gt; main() async {
+  final queries = PublishSubject&lt;String&gt;();
+  final orientations = PublishSubject&lt;SearchPhotosOrientation&gt;();
+
+  final results = Rx.combineLatest2(
+    queries.debounceTime(const Duration(milliseconds: 300)), // (1)
+    orientations.startWith(SearchPhotosOrientation.portrait), // (2) có giá trị mặc định
+    (query, orientation) =&gt; (query: query, orientation: orientation), // (3) gộp thành record
+  )
+      .distinct() // (4) cùng query + orientation thì bỏ
+      .switchMap((request) =&gt; Stream.fromFuture(searchPhotos(
+            query: request.query,
+            orientation: request.orientation,
+          ))); // (5)
+
+  final sub = results.listen((photos) =&gt; print('UI: $photos'));
+
+  print('Người dùng gõ "lake"');
+  queries.add('lake');
+  await Future&lt;void&gt;.delayed(const Duration(milliseconds: 500));
+  print('Người dùng chọn Landscape');
+  orientations.add(SearchPhotosOrientation.landscape); // (6) tìm lại với query cũ
+  await Future&lt;void&gt;.delayed(const Duration(milliseconds: 200));
+  print('Người dùng chọn lại Landscape');
+  orientations.add(SearchPhotosOrientation.landscape); // (4) distinct chặn
+  await Future&lt;void&gt;.delayed(const Duration(milliseconds: 200));
+
+  await sub.cancel();
+  await queries.close();
+  await orientations.close();
+}</code></pre>
+
+<p><strong>Kết quả:</strong></p>
+
+<pre data-lang="text"><code>Người dùng gõ "lake"
+  GET /search/photos?query=lake&amp;orientation=portrait
+UI: [lake (portrait) #1]
+Người dùng chọn Landscape
+  GET /search/photos?query=lake&amp;orientation=landscape
+UI: [lake (landscape) #1]
+Người dùng chọn lại Landscape</code></pre>
+
+<p>Chuyển thể từ flutter/samples <code>desktop_photo_search/material/lib/src/unsplash/unsplash.dart</code>: <code>searchPhotos</code> nhận <code>query</code> và <code>orientation</code> kiểu <code>SearchPhotosOrientation</code>, còn <code>PhotoSearchModel.addSearch</code> gọi nó với <code>SearchPhotosOrientation.portrait</code> cố định. Phần thêm: cho người dùng đổi hướng ảnh và ghép hai nguồn bằng rxdart. Sample gốc dùng <code>ChangeNotifier</code>, không dùng rxdart.</p>
+
+<h3>5. Trạng thái trong một pipeline: startWith, scan, onErrorReturn</h3>
+
+<p>Khi dùng Stream làm <strong>state</strong> cho UI, mỗi sự kiện đầu vào phải thành một chuỗi state: đang tải, có kết quả, rỗng, lỗi. Ba nhóm toán tử làm việc đó:</p>
+
+<ul>
+  <li><strong>Giá trị khởi đầu</strong>: <code>startWith(x)</code>, <code>startWithMany([...])</code> phát <code>x</code> trước mọi sự kiện của nguồn. Đặt trong stream con thì mỗi request đều bắt đầu bằng <code>SearchLoading</code>.</li>
+  <li><strong>Tích luỹ</strong>: <code>scan((tíchLuỹ, giáTrị, index) =&gt; ..., seed)</code> giống <code>fold</code> nhưng phát kết quả trung gian sau mỗi sự kiện. Ví dụ gộp từng trang kết quả thành danh sách dài dần khi cuộn. Kotlin: <code>scan</code>/<code>runningFold</code>.</li>
+  <li><strong>Biến lỗi thành state</strong>: <code>onErrorReturn(value)</code>, <code>onErrorReturnWith((e, st) =&gt; value)</code>, <code>onErrorResume((e, st) =&gt; stream)</code>, <code>onErrorResumeNext(stream)</code> thay error event bằng giá trị hoặc stream khác. Kotlin: <code>catch { emit(...) }</code>.</li>
+</ul>
+
+<p><strong>Đặt xử lý lỗi ở đâu?</strong> Error event không tự kết thúc chuỗi toán tử (mục 1), nên một request lỗi không làm "chết" ô tìm kiếm có đầu vào là Subject như trong RxJava. Vẫn nên đặt <code>onErrorReturn</code> <strong>trong stream con</strong> của <code>switchMap</code>, vì lỗi thuộc về một request và phải thành state của request đó. UI khi đó chỉ nhận data event, không phải xử lý <code>snapshot.hasError</code>, và <code>BehaviorSubject</code>/<code>ValueStreamBuilder</code> (mục 6, 8) không phải giữ lỗi lẫn với giá trị.</p>
+
+<h4>Ví dụ: hàm _search của example github_search</h4>
+
+<p><strong>Bài toán:</strong> mỗi từ khoá tìm repository GitHub phải cho ra chuỗi state: ô trống thì về màn hình giới thiệu; có từ khoá thì Loading rồi Populated, Empty hoặc Error.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Từ khoá rỗng: trả về ngay <code>Stream.value(SearchNoTerm())</code>.</li>
+  <li><code>Rx.fromCallable</code> gọi API khi stream con được listen, tức là khi <code>switchMap</code> chọn từ khoá này.</li>
+  <li><code>map</code> đổi kết quả thành <code>SearchEmpty</code> hoặc <code>SearchPopulated</code>.</li>
+  <li><code>startWith</code> phát <code>SearchLoading</code> trước khi có kết quả.</li>
+  <li><code>onErrorReturn</code> đổi lỗi mạng của riêng request này thành <code>SearchError</code>.</li>
+</ol>
+
+<div class="mermaid">
+flowchart TD
+    T["term"] --&gt; E{"(1) term rỗng?"}
+    E --&gt;|Có| N["SearchNoTerm"]
+    E --&gt;|Không| F["(2) Rx.fromCallable gọi api.search"]
+    F --&gt; M["(3) map thành Empty hoặc Populated"]
+    M --&gt; S["(4) startWith SearchLoading"]
+    S --&gt; R["(5) onErrorReturn SearchError"]
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// search_states.dart
+import 'dart:async';
+
+import 'package:rxdart/rxdart.dart';
+
+sealed class SearchState {
+  const SearchState();
+}
+
+class SearchNoTerm extends SearchState {
+  const SearchNoTerm();
+}
+
+class SearchLoading extends SearchState {
+  const SearchLoading();
+}
+
+class SearchEmpty extends SearchState {
+  const SearchEmpty();
+}
+
+class SearchError extends SearchState {
+  const SearchError();
+}
+
+class SearchPopulated extends SearchState {
+  const SearchPopulated(this.repos);
+  final List&lt;String&gt; repos;
+}
+
+// Giả lập GithubApi.search: "x" trả rỗng, "err" lỗi mạng.
+Future&lt;List&lt;String&gt;&gt; searchRepos(String term) async {
+  await Future&lt;void&gt;.delayed(const Duration(milliseconds: 50));
+  if (term == 'err') throw Exception('SocketException: Failed host lookup');
+  if (term == 'x') return [];
+  return ['$term/$term', '$term/awesome-$term'];
+}
+
+Stream&lt;SearchState&gt; search(String term) =&gt; term.isEmpty
+    ? Stream.value(const SearchNoTerm()) // (1)
+    : Rx.fromCallable(() =&gt; searchRepos(term)) // (2)
+        .map&lt;SearchState&gt;(
+            (repos) =&gt; repos.isEmpty ? const SearchEmpty() : SearchPopulated(repos)) // (3)
+        .startWith(const SearchLoading()) // (4)
+        .onErrorReturn(const SearchError()); // (5)
+
+String describe(SearchState s) =&gt; switch (s) {
+      SearchNoTerm() =&gt; 'NoTerm',
+      SearchLoading() =&gt; 'Loading',
+      SearchEmpty() =&gt; 'Empty',
+      SearchError() =&gt; 'Error',
+      SearchPopulated(:final repos) =&gt; 'Populated $repos',
+    };
+
+Future&lt;void&gt; main() async {
+  final terms = PublishSubject&lt;String&gt;();
+  final sub = terms.switchMap(search).listen((s) =&gt; print('UI: \${describe(s)}'));
+  for (final term in ['rxdart', 'err', 'x', '']) {
+    terms.add(term);
+    await Future&lt;void&gt;.delayed(const Duration(milliseconds: 100));
+  }
+  await sub.cancel();
+  await terms.close();
+}</code></pre>
+
+<p><strong>Kết quả:</strong></p>
+
+<pre data-lang="text"><code>UI: Loading
+UI: Populated [rxdart/rxdart, rxdart/awesome-rxdart]
+UI: Loading
+UI: Error
+UI: Loading
+UI: Empty
+UI: NoTerm</code></pre>
+
+<p>Sau lỗi của "err", từ khoá "x" vẫn được tìm bình thường. Chuyển thể từ <code>examples/flutter/github_search/lib/bloc/search_bloc.dart</code> (hàm <code>_search</code>) và <code>search_state.dart</code> của repo ReactiveX/rxdart. Bản gốc gọi <code>GithubApi</code> thật, và <code>SearchState</code> kế thừa <code>Equatable</code>. Phần thêm: API giả lập và <code>main</code> để chạy bằng <code>dart run</code>. <code>sealed class</code> và <code>switch</code> theo pattern thuộc <a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a> và <a href="../../session_01/dart/control_flow_patterns.md" target="_blank" rel="noopener">1.2.3 Control Flow and Patterns</a>.</p>
+
+<h3>6. Subjects: PublishSubject, BehaviorSubject, ReplaySubject</h3>
+
+<p>Subject là chỗ <strong>đưa sự kiện từ code mệnh lệnh</strong> (callback <code>onChanged</code>, lần bấm nút) <strong>vào thế giới Stream</strong>, giống <code>StreamController</code>. Đọc source <code>subject.dart</code> thấy rõ bản chất: <code>abstract class Subject&lt;T&gt; extends StreamView&lt;T&gt; implements StreamController&lt;T&gt;</code>. Constructor bọc một <code>StreamController.broadcast</code> và <code>assert</code> rằng stream là broadcast. Vì vậy mọi Subject đều:</p>
+
+<ul>
+  <li><strong>Là broadcast</strong>: nhiều listener, listener đến muộn không nhận sự kiện cũ (trừ phần Behavior/Replay nhớ thêm).</li>
+  <li><strong>Không hỗ trợ pause về nguồn</strong>: getter/setter <code>onPause</code>, <code>onResume</code> ném <code>UnsupportedError</code>.</li>
+  <li><strong>Có <code>add</code>, <code>addError</code>, <code>close</code>, <code>sink</code>, <code>stream</code></strong> như <code>StreamController</code>. Lớp con can thiệp qua hook <code>onAdd</code>/<code>onAddError</code> để ghi nhớ giá trị, không override <code>add</code>.</li>
+</ul>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;"></th>
+      <th style="padding:8px 12px;text-align:left;"><code>StreamController.broadcast()</code></th>
+      <th style="padding:8px 12px;text-align:left;"><code>PublishSubject</code></th>
+      <th style="padding:8px 12px;text-align:left;"><code>BehaviorSubject</code></th>
+      <th style="padding:8px 12px;text-align:left;"><code>ReplaySubject</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Listener đến muộn nhận</td>
+      <td style="padding:8px 12px;">Không gì</td>
+      <td style="padding:8px 12px;">Không gì</td>
+      <td style="padding:8px 12px;"><strong>Giá trị (hoặc lỗi) gần nhất</strong></td>
+      <td style="padding:8px 12px;"><strong>Mọi giá trị đã phát</strong> (giới hạn bởi <code>maxSize</code>)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Đọc đồng bộ</td>
+      <td style="padding:8px 12px;">Không</td>
+      <td style="padding:8px 12px;">Không</td>
+      <td style="padding:8px 12px;"><code>value</code>, <code>valueOrNull</code>, <code>hasValue</code>, <code>error</code>, <code>lastEventOrNull</code></td>
+      <td style="padding:8px 12px;"><code>values</code>, <code>errors</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Kotlin gần nhất</td>
+      <td style="padding:8px 12px;"><code>MutableSharedFlow()</code></td>
+      <td style="padding:8px 12px;"><code>MutableSharedFlow()</code></td>
+      <td style="padding:8px 12px;"><code>MutableStateFlow</code> (khác ở dưới)</td>
+      <td style="padding:8px 12px;"><code>MutableSharedFlow(replay = n)</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code>PublishSubject</code> gần như chính là <code>StreamController.broadcast</code> (source chỉ truyền <code>controller.stream</code> qua); nó tồn tại cho đủ bộ Rx và có kiểu <code>Subject</code> chung. <code>BehaviorSubject</code> trả lời câu "giá trị hiện tại là gì": nó nhớ sự kiện gần nhất, phát lại sự kiện đó cho <strong>mỗi</strong> listener mới, và implement <code>ValueStream&lt;T&gt;</code> (có <code>value</code> đọc đồng bộ). Cách nó làm được đọc từ source ở Deep Dive.</p>
+
+<p><code>BehaviorSubject</code> <strong>không phải</strong> <code>MutableStateFlow</code>:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;"></th>
+      <th style="padding:8px 12px;text-align:left;"><code>BehaviorSubject</code></th>
+      <th style="padding:8px 12px;text-align:left;"><code>MutableStateFlow</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Giá trị ban đầu</td>
+      <td style="padding:8px 12px;">Không bắt buộc (<code>BehaviorSubject()</code> rỗng, <code>value</code> ném <code>ValueStreamError</code>); dùng <code>.seeded(x)</code> để có</td>
+      <td style="padding:8px 12px;">Bắt buộc</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Giá trị trùng</td>
+      <td style="padding:8px 12px;">Phát lại mọi lần <code>add</code>, kể cả bằng giá trị cũ</td>
+      <td style="padding:8px 12px;">Bỏ qua (so sánh <code>equals</code>)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Lỗi</td>
+      <td style="padding:8px 12px;">Có thể giữ lỗi (<code>addError</code>)</td>
+      <td style="padding:8px 12px;">Không có trạng thái lỗi</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Kết thúc</td>
+      <td style="padding:8px 12px;">Phải <code>close()</code></td>
+      <td style="padding:8px 12px;">Không kết thúc</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4>Ví dụ: màn hình mở sau khi trạng thái đăng nhập đã đổi</h4>
+
+<p><strong>Bài toán:</strong> tiếp tục ví dụ <code>AuthState</code> của 1.3.2. Người dùng đăng nhập, đăng xuất, đăng nhập lại <em>trước khi</em> màn hình Settings mở. Settings cần biết ngay trạng thái hiện tại, và sau đó nhận mọi thay đổi.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>BehaviorSubject.seeded(signedOut)</code> có giá trị ngay từ đầu.</li>
+  <li>Ba sự kiện được phát khi chưa ai nghe.</li>
+  <li>Settings listen: broadcast và <code>PublishSubject</code> không đưa gì; <code>BehaviorSubject</code> đưa <code>signedIn</code> (gần nhất); <code>ReplaySubject(maxSize: 2)</code> đưa hai sự kiện cuối.</li>
+  <li>Code mệnh lệnh đọc <code>behavior.value</code> đồng bộ, không cần listen.</li>
+  <li>Sự kiện mới tới mọi listener.</li>
+  <li>Close mọi Subject khi không dùng nữa.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant A as AuthService
+    participant B as BehaviorSubject
+    participant S as Settings
+    A-&gt;&gt;B: (1) seeded signedOut
+    A-&gt;&gt;B: (2) signedIn, signedOut, signedIn
+    S-&gt;&gt;B: (3) listen
+    B--&gt;&gt;S: (3) signedIn, giá trị gần nhất
+    S-&gt;&gt;B: (4) đọc value đồng bộ
+    A-&gt;&gt;B: (5) signedOut
+    B--&gt;&gt;S: (5) signedOut
+    A-&gt;&gt;B: (6) close
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// auth_subjects.dart
+import 'dart:async';
+
+import 'package:rxdart/rxdart.dart';
+
+enum AuthState { signedOut, signedIn }
+
+Future&lt;void&gt; main() async {
+  final broadcast = StreamController&lt;AuthState&gt;.broadcast();
+  final publish = PublishSubject&lt;AuthState&gt;();
+  final behavior = BehaviorSubject&lt;AuthState&gt;.seeded(AuthState.signedOut); // (1)
+  final replay = ReplaySubject&lt;AuthState&gt;(maxSize: 2); // nhớ 2 sự kiện gần nhất
+
+  // (2) đăng nhập, đăng xuất, đăng nhập lại; chưa màn hình nào nghe
+  for (final s in [AuthState.signedIn, AuthState.signedOut, AuthState.signedIn]) {
+    broadcast.add(s);
+    publish.add(s);
+    behavior.add(s);
+    replay.add(s);
+  }
+
+  // (3) màn hình Settings mở sau đó mới listen
+  broadcast.stream.listen((s) =&gt; print('broadcast -&gt; Settings: $s'));
+  publish.listen((s) =&gt; print('PublishSubject -&gt; Settings: $s'));
+  behavior.listen((s) =&gt; print('BehaviorSubject -&gt; Settings: $s'));
+  replay.listen((s) =&gt; print('ReplaySubject -&gt; Settings: $s'));
+
+  print('behavior.value = \${behavior.value}'); // (4) đọc đồng bộ
+  await Future&lt;void&gt;.delayed(Duration.zero);
+
+  print('Người dùng đăng xuất');
+  for (final c in &lt;StreamSink&lt;AuthState&gt;&gt;[broadcast, publish, behavior, replay]) {
+    c.add(AuthState.signedOut); // (5)
+  }
+  await Future&lt;void&gt;.delayed(Duration.zero);
+
+  await Future.wait([broadcast.close(), publish.close(), behavior.close(), replay.close()]); // (6)
+}</code></pre>
+
+<p><strong>Kết quả:</strong></p>
+
+<pre data-lang="text"><code>behavior.value = AuthState.signedIn
+BehaviorSubject -&gt; Settings: AuthState.signedIn
+ReplaySubject -&gt; Settings: AuthState.signedOut
+ReplaySubject -&gt; Settings: AuthState.signedIn
+Người dùng đăng xuất
+broadcast -&gt; Settings: AuthState.signedOut
+PublishSubject -&gt; Settings: AuthState.signedOut
+BehaviorSubject -&gt; Settings: AuthState.signedOut
+ReplaySubject -&gt; Settings: AuthState.signedOut</code></pre>
+
+<p><code>behavior.value</code> in ra trước mọi dòng listener: đọc <code>value</code> là đồng bộ, còn sự kiện tới listener vẫn đi qua microtask như mọi Stream (1.3.2 mục 1).</p>
+
+<div class="callout callout-warn"><span class="callout-icon">⚠️</span><div class="callout-body">Sau một lần <code>addError</code>, <code>BehaviorSubject</code> giữ lỗi đó trong <code>error</code>/<code>hasError</code> <strong>kể cả khi đã <code>add</code> giá trị mới</strong> (source 0.28.0: <code>setValue</code> không xoá lỗi; chạy thử <code>seeded(1)</code> → <code>addError</code> → <code>add(2)</code> cho <code>hasError == true</code>, <code>value == 2</code>). Giữa lúc lỗi và lần <code>add</code> kế tiếp, <code>value</code> vẫn trả giá trị trước lỗi. Muốn biết sự kiện <strong>cuối cùng</strong> là giá trị hay lỗi, dùng <code>isLastEventValue</code>/<code>isLastEventError</code> hoặc <code>lastEventOrNull</code> (thêm ở 0.28.0). Cách an toàn hơn là đừng đưa lỗi vào Subject dùng làm state (mục 5).</div></div>
+
+<h3>7. Hot, cold và chia sẻ một pipeline</h3>
+
+<p>Theo bảng "Rx Observables vs Dart Streams" trong README của rxdart: Observable "cold" của Rx cho mỗi subscriber một luồng dữ liệu riêng, còn Stream single-subscription của Dart chỉ cho một subscriber. "Hot" tương ứng với broadcast stream, và mọi Subject đều hot.</p>
+
+<p>Bẫy nằm ở chỗ: <strong>nguồn hot không làm pipeline hot.</strong> <code>queries</code> là <code>PublishSubject</code> (hot), nhưng <code>queries.debounceTime(...).switchMap(search)</code> là một chuỗi toán tử, và theo mục 1, mỗi lần listen chuỗi này tạo bộ timer và subscription con riêng. Hai widget cùng listen thì có hai debounce, hai <code>switchMap</code>, <strong>hai request</strong>.</p>
+
+<p>Để nhiều listener dùng chung một lần chạy, rxdart có <code>ConnectableStream</code>. Nó listen nguồn <strong>một lần</strong> và phát lại qua một Subject bên trong:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Toán tử</th>
+      <th style="padding:8px 12px;text-align:left;">Subject bên trong</th>
+      <th style="padding:8px 12px;text-align:left;">Bắt đầu chạy</th>
+      <th style="padding:8px 12px;text-align:left;">Dừng</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>publish()</code> / <code>publishValue()</code> / <code>publishValueSeeded(x)</code> / <code>publishReplay()</code></td>
+      <td style="padding:8px 12px;">Publish / Behavior / Behavior có seed / Replay</td>
+      <td style="padding:8px 12px;">Khi gọi <code>connect()</code></td>
+      <td style="padding:8px 12px;">Cancel subscription mà <code>connect()</code> trả về</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>share()</code> / <code>shareValue()</code> / <code>shareValueSeeded(x)</code> / <code>shareReplay()</code></td>
+      <td style="padding:8px 12px;">Như trên</td>
+      <td style="padding:8px 12px;">Listener đầu tiên (<code>refCount</code>)</td>
+      <td style="padding:8px 12px;">Listener cuối cùng rời đi</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Kotlin: <code>shareIn</code>/<code>stateIn</code> (<code>SharingStarted.WhileSubscribed</code> gần với <code>share*</code>, <code>Eagerly</code> gần với <code>publish*</code> + <code>connect()</code> ngay). RxJava: <code>shareValue</code> ≈ <code>replay(1).refCount()</code>, <code>publishValue</code> + <code>connect()</code> ≈ <code>replay(1)</code> + <code>connect()</code>.</p>
+
+<h4>Ví dụ: hai widget cùng hiện kết quả tìm kiếm</h4>
+
+<p><strong>Bài toán:</strong> danh sách kết quả và dòng "N kết quả" trên AppBar cùng nghe một stream kết quả. Mỗi từ khoá chỉ được gọi API một lần.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Hai listener cùng listen <code>results</code>.</li>
+  <li>Một từ khoá được đẩy vào.</li>
+  <li>Không chia sẻ: mỗi listener có pipeline riêng, API bị gọi hai lần.</li>
+  <li><code>shareValueSeeded([])</code>: một subscription tới pipeline, kết quả phát cho cả hai, listener mới nhận ngay giá trị gần nhất.</li>
+</ol>
+
+<div class="mermaid">
+flowchart LR
+    T["terms"] --&gt; P1["debounce + switchMap bản 1"] --&gt; L["ResultList"]
+    T --&gt; P2["debounce + switchMap bản 2"] --&gt; C["AppBarCount"]
+    T2["terms"] --&gt; P["debounce + switchMap"] --&gt; SH["(4) shareValueSeeded"]
+    SH --&gt; L2["ResultList"]
+    SH --&gt; C2["AppBarCount"]
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// shared_search.dart
+import 'dart:async';
+
+import 'package:rxdart/rxdart.dart';
+
+var apiCalls = 0;
+Future&lt;List&lt;String&gt;&gt; searchRepos(String term) async {
+  apiCalls++;
+  await Future&lt;void&gt;.delayed(const Duration(milliseconds: 50));
+  return ['$term/$term'];
+}
+
+Future&lt;void&gt; demo(String name, Stream&lt;List&lt;String&gt;&gt; Function(Stream&lt;String&gt;) build) async {
+  apiCalls = 0;
+  final terms = PublishSubject&lt;String&gt;();
+  final results = build(terms);
+  // (1) hai widget cùng nghe
+  final list = results.listen((r) =&gt; print('  ResultList: $r'));
+  final counter = results.listen((r) =&gt; print('  AppBarCount: \${r.length} kết quả'));
+  terms.add('rxdart'); // (2)
+  await Future&lt;void&gt;.delayed(const Duration(milliseconds: 400));
+  print('$name: API được gọi $apiCalls lần');
+  await list.cancel();
+  await counter.cancel();
+  await terms.close();
+}
+
+Future&lt;void&gt; main() async {
+  // (3) không chia sẻ
+  await demo('Không share', (terms) =&gt; terms
+      .debounceTime(const Duration(milliseconds: 250))
+      .switchMap((t) =&gt; Rx.fromCallable(() =&gt; searchRepos(t))));
+
+  // (4) một subscription tới pipeline, mọi listener dùng chung
+  await demo('shareValueSeeded', (terms) =&gt; terms
+      .debounceTime(const Duration(milliseconds: 250))
+      .switchMap((t) =&gt; Rx.fromCallable(() =&gt; searchRepos(t)))
+      .shareValueSeeded(const []));
+}</code></pre>
+
+<p><strong>Kết quả:</strong></p>
+
+<pre data-lang="text"><code>  ResultList: [rxdart/rxdart]
+  AppBarCount: 1 kết quả
+Không share: API được gọi 2 lần
+  ResultList: []
+  AppBarCount: 0 kết quả
+  ResultList: [rxdart/rxdart]
+  AppBarCount: 1 kết quả
+shareValueSeeded: API được gọi 1 lần</code></pre>
+
+<p>UI giống nhau ở hai trường hợp; chỉ bộ đếm (trong app: log network, rate limit) lộ ra request trùng.</p>
+
+<h3>8. Hiện lên UI: StreamBuilder và ValueStreamBuilder</h3>
+
+<p><code>StreamBuilder</code> (widget của framework, đã gặp ở 1.3.2) listen stream trong <code>State</code> và cancel khi widget bị gỡ. Với stream state, có hai điểm cần làm đúng:</p>
+
+<ul>
+  <li><strong>Tạo stream một lần</strong>, trong <code>initState</code> hoặc trong đối tượng sống lâu hơn widget, không tạo trong <code>build</code>. Mỗi lần <code>build</code> tạo pipeline mới thì <code>StreamBuilder</code> cancel cái cũ, listen cái mới, và theo mục 7 thì chạy lại request (<a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a> về <code>initState</code>/<code>dispose</code>).</li>
+  <li><strong>Frame đầu tiên</strong>: <code>StreamBuilder</code> build lần đầu <em>trước khi</em> có sự kiện, nên <code>snapshot.data</code> là <code>null</code>. Lần build đầu này không đợi được microtask chứa giá trị của <code>BehaviorSubject</code>. Truyền <code>initialData: bloc.state.value</code> (đọc đồng bộ từ <code>ValueStream</code>) để tránh một frame trống. Bài companion của Google I/O 2018 cũng nêu <code>ValueObservable</code> (tên cũ của <code>ValueStream</code>) để bỏ "one-frame flash" này.</li>
+</ul>
+
+<p>Package <code>rxdart_flutter</code> (0.0.2, 3/2025, cùng repo ReactiveX/rxdart) có widget dành riêng cho <code>ValueStream</code>:</p>
+
+<ul>
+  <li><code>ValueStreamBuilder&lt;T&gt;(stream:, builder: (context, value, child), buildWhen:)</code>: đọc <code>stream.value</code> trong <code>initState</code>, nên <code>builder</code> luôn nhận <strong>giá trị không null</strong>. Nó yêu cầu <code>hasValue == true</code>, không thì hiện <code>ErrorWidget</code> với <code>ValueStreamHasNoValueError</code>. Stream phát error event thì nó báo <code>UnhandledStreamError</code>. Đây là lý do thêm để biến lỗi thành state ở mục 5.</li>
+  <li><code>ValueStreamListener</code>: chạy side effect (SnackBar, điều hướng) khi giá trị đổi, không rebuild.</li>
+  <li><code>ValueStreamConsumer</code>: gộp cả hai.</li>
+</ul>
+
+<p><code>buildWhen</code> và <code>Listener</code>/<code>Consumer</code> có cùng ý tưởng với <code>BlocBuilder</code>/<code>BlocListener</code> ở <a href="bloc_cubit.md" target="_blank" rel="noopener">4.2.3 BLoC and Cubit</a>.</p>
+
+<h3>9. Mẫu BLoC gốc 2018: Sink vào, Stream ra</h3>
+
+<p>BLoC (Business Logic Component) <strong>ra đời như một mẫu thiết kế, trước khi có thư viện</strong>. Paolo Soares (Google) trình bày nó ở DartConf 1/2018 trong talk "Flutter / AngularDart – Code sharing, better together", với mục tiêu dùng chung logic giữa app Flutter và web AngularDart; bài companion của Google I/O 2018 ghi mẫu do Cong Hui, Paolo Soares và Wenfan Huang ở Google nghĩ ra. Ý chính: logic nằm trong một class Dart thuần, không phụ thuộc nền tảng, giao diện công khai <strong>chỉ gồm Sink (đầu vào) và Stream (đầu ra)</strong>. Flutter và AngularDart đều listen được Stream nên cùng một class chạy ở cả hai. Bài companion (1/6/2018) khuyên: một BLoC cho mỗi màn hình hoặc widget đủ phức tạp, tránh truyền BLoC này làm tham số của BLoC kia mà chỉ nối output cần thiết vào input tương ứng, và cẩn thận vì hàng trăm stream có thể ảnh hưởng hiệu năng.</p>
+
+<p>Cộng đồng hiện thực mẫu chủ yếu bằng rxdart: <code>PublishSubject</code>/<code>StreamController</code> làm Sink, chuỗi toán tử ở giữa, <code>BehaviorSubject</code>/<code>ValueStream</code> làm Stream ra. Example <code>github_search</code> của rxdart chính là dạng này ("Ví dụ thực tế").</p>
+
+<p><strong>Vì sao thư viện <code>bloc</code> hiện tại khác.</strong> Package <code>bloc</code> (Felix Angelov, từ 10/2018) đóng gói mẫu thành class có quy ước: event vào qua <code>add</code>, state ra luôn có giá trị ban đầu, logic viết <strong>mệnh lệnh</strong> trong handler <code>on&lt;Event&gt;</code> gọi <code>emit</code>, còn toán tử thời gian/làm phẳng chỉ nằm ở biên là <code>EventTransformer</code> (<code>bloc_concurrency</code>: <code>restartable</code> ≈ <code>switchMap</code>, <code>droppable</code> ≈ <code>exhaustMap</code>, <code>sequential</code> ≈ <code>asyncExpand</code>, dựng trên <code>stream_transform</code>). Thư viện không còn phụ thuộc rxdart. Đổi lại sự linh hoạt nối stream tuỳ ý là code dễ đọc, dễ test và có tooling; chi tiết API ở <a href="bloc_cubit.md" target="_blank" rel="noopener">4.2.3 BLoC and Cubit</a>. Khi đọc một codebase cũ, thấy class tên <code>...Bloc</code> có field <code>Sink</code>/<code>StreamController</code>/<code>BehaviorSubject</code> và không <code>extends Bloc</code> thì đó là mẫu 2018, không phải thư viện <code>bloc</code>.</p>
+
+<h2>Deep Dive: switchMap và BehaviorSubject bên trong rxdart 0.28.0</h2>
+
+<p><strong><code>switchMap</code></strong> (<code>lib/src/transformers/switch_map.dart</code>) là một <code>ForwardingSink</code> giữ <code>_mapperSubscription</code> (subscription con hiện tại):</p>
+
+<ol>
+  <li><code>onData(giáTrị)</code>: gọi <code>mapper(giáTrị)</code> lấy stream con. <code>mapper</code> ném lỗi thì lỗi được đẩy ra stream kết quả và dừng ở đó.</li>
+  <li>Chưa có subscription con: listen ngay.</li>
+  <li>Đang có subscription con: gán <code>_mapperSubscription = null</code>, <strong>pause</strong> subscription ngoài, gọi <code>cancel()</code> trên subscription con cũ. Lỗi từ <code>cancel()</code> được chuyển ra stream kết quả. <strong>Sau khi</strong> <code>cancel()</code> hoàn thành (<code>whenComplete</code>) mới resume subscription ngoài và listen stream con mới.</li>
+  <li><code>onDone</code> của stream ngoài chỉ đánh dấu <code>_inputClosed</code>. Stream kết quả chỉ đóng khi stream con cuối cùng cũng xong.</li>
+</ol>
+
+<p>Bước 3 là thay đổi của 0.28.0 (CHANGELOG: "pause the outer subscription and wait for the inner subscription to be completely canceled"). Nhờ vậy dọn dẹp của stream con cũ (ví dụ <code>finally</code> trong <code>async*</code>, <code>onCancel</code> gọi <code>abort()</code>) chạy xong trước khi việc mới bắt đầu. Bước 4 giải thích vì sao close Subject đầu vào không cắt ngang request đang chạy.</p>
+
+<p><strong><code>BehaviorSubject</code></strong> (<code>lib/src/subjects/behavior_subject.dart</code>):</p>
+
+<ul>
+  <li>Factory tạo <code>StreamController&lt;T&gt;.broadcast(...)</code> (có <code>// ignore: close_sinks</code>, vì Subject tự đóng nó trong <code>close()</code>), một <code>_Wrapper</code> (cờ <code>isValue</code>, <code>value</code>, <code>errorAndStackTrace</code>), và stream <code>Rx.defer(_deferStream(...), reusable: true)</code>.</li>
+  <li><code>_deferStream</code> chạy <strong>ở mỗi lần listen</strong>. Sự kiện cuối là lỗi thì gắn <code>StartWithErrorStreamTransformer</code>, có giá trị thì gắn <code>StartWithStreamTransformer(value)</code>, chưa có gì thì trả <code>controller.stream</code> trơn.</li>
+  <li><code>onAdd</code> gọi <code>_wrapper.setValue</code>, <code>onAddError</code> gọi <code>_wrapper.setError</code>. <code>setValue</code> chỉ bật <code>isValue = true</code> mà không xoá <code>errorAndStackTrace</code>, nên <code>hasError</code> còn <code>true</code> sau khi đã có giá trị mới (callout ở mục 6).</li>
+  <li><code>stream</code> trả về <code>_BehaviorSubjectStream</code> mới mỗi lần gọi, nhưng override <code>==</code>/<code>hashCode</code> theo Subject. Hai lần <code>subject.stream</code> vì vậy "bằng nhau", và <code>StreamBuilder</code> không coi đó là stream mới để cancel rồi listen lại.</li>
+</ul>
+
+<h2>Ví dụ thực tế</h2>
+
+<p>Ngoài ô tìm kiếm dưới đây (ghép mọi mục ở trên vào một BLoC), hai chỗ rxdart hay xuất hiện trong app thật: <strong>form đăng nhập</strong> (<code>Rx.combineLatest2(emailValid, passwordValid, (a, b) =&gt; a &amp;&amp; b)</code> bật nút, <code>exhaustMap</code> chặn gửi hai lần) và <strong>gộp nguồn realtime</strong> trong repository (<code>Rx.merge</code> các stream WebSocket/Firestore, <code>scan</code> thành danh sách, <code>shareValueSeeded</code> cho nhiều widget; WebSocket ở 5.1.4 WebSockets and GraphQL (chưa có bài)).</p>
+
+<h3>Ví dụ: SearchBloc của example github_search</h3>
+
+<p><strong>Bài toán:</strong> màn hình tìm repository GitHub. Gõ tới đâu tìm tới đó nhưng không gọi API cho mỗi phím. Từ khoá mới huỷ kết quả cũ. Màn hình mở ra có ngay state ban đầu. Đóng màn hình thì dọn sạch.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>TextField.onChanged</code> đẩy text vào Sink <code>onTextChanged</code> (một <code>PublishSubject</code>).</li>
+  <li><code>debounceTime(250ms)</code> chờ người dùng ngừng gõ.</li>
+  <li><code>distinct</code> bỏ từ khoá trùng từ khoá vừa tìm.</li>
+  <li><code>switchMap</code> gọi <code>_search</code>; từ khoá mới huỷ subscription của request cũ.</li>
+  <li><code>_search</code> (mục 5) phát Loading, rồi Populated/Empty, hoặc Error cho riêng request đó.</li>
+  <li><code>publishValueSeeded(SearchNoTerm())</code> biến pipeline thành một <code>ValueStream</code> dùng chung, có giá trị ngay.</li>
+  <li><code>connect()</code> bắt đầu chạy pipeline một lần, độc lập với số widget đang nghe.</li>
+  <li><code>ValueStreamBuilder</code> đọc <code>state.value</code> cho frame đầu, rebuild khi có state mới.</li>
+  <li><code>dispose</code> cancel subscription của <code>connect()</code> và close Sink.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant UI as SearchScreen
+    participant In as onTextChanged
+    participant P as debounce, distinct, switchMap
+    participant API as GithubApi
+    participant Out as state ValueStream
+    UI-&gt;&gt;In: (1) f, fl, flu, flutter
+    In-&gt;&gt;P: (2) debounce 250ms - chỉ flutter
+    Note over P: (3) distinct
+    P-&gt;&gt;API: (4) switchMap gọi search flutter
+    P--&gt;&gt;Out: (5) SearchLoading
+    API--&gt;&gt;P: danh sách repo
+    P--&gt;&gt;Out: (5) SearchPopulated
+    Note over Out: (6)(7) publishValueSeeded và connect
+    Out--&gt;&gt;UI: (8) ValueStreamBuilder rebuild
+    UI-&gt;&gt;In: (9) dispose - cancel và close
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="dart"><code>// lib/bloc/search_bloc.dart
+import 'dart:async';
+
+import 'package:rxdart/rxdart.dart';
+
+import '../api/github_api.dart';
+import 'search_state.dart';
+
+class SearchBloc {
+  factory SearchBloc(GithubApi api) {
+    final onTextChanged = PublishSubject&lt;String&gt;(); // (1) Sink đầu vào
+
+    final state = onTextChanged
+        .debounceTime(const Duration(milliseconds: 250)) // (2) chờ ngừng gõ
+        .distinct() // (3) cùng từ khoá với lần trước thì không tìm lại
+        .switchMap&lt;SearchState&gt;((term) =&gt; _search(term, api)) // (4) bỏ kết quả cũ
+        .publishValueSeeded(const SearchNoTerm()); // (6) ValueStream dùng chung, có giá trị đầu
+
+    final subscription = state.connect(); // (7) chạy pipeline một lần
+
+    return SearchBloc._(onTextChanged, state, subscription);
+  }
+
+  SearchBloc._(this.onTextChanged, this.state, this._subscription);
+
+  final Sink&lt;String&gt; onTextChanged; // UI chỉ thấy Sink: không listen ngược được
+  final ValueStream&lt;SearchState&gt; state; // UI chỉ thấy Stream ra
+  final StreamSubscription&lt;void&gt; _subscription;
+
+  void dispose() {
+    _subscription.cancel(); // (9)
+    onTextChanged.close();
+  }
+
+  // (5) mỗi từ khoá thành một chuỗi state; lỗi của request thành SearchError
+  static Stream&lt;SearchState&gt; _search(String term, GithubApi api) =&gt; term.isEmpty
+      ? Stream.value(const SearchNoTerm())
+      : Rx.fromCallable(() =&gt; api.search(term))
+          .map((result) =&gt; result.isEmpty ? const SearchEmpty() : SearchPopulated(result))
+          .startWith(const SearchLoading())
+          .onErrorReturn(const SearchError());
+}</code></pre>
+
+<p>Code dưới đây dùng widget Material; quy ước import <code>material_ui</code> ở <a href="../../session_03/styling/material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>.</p>
+
+<pre data-lang="dart"><code>// lib/search_screen.dart
+import 'package:material_ui/material_ui.dart';
+import 'package:rxdart_flutter/rxdart_flutter.dart';
+
+import 'api/github_api.dart';
+import 'bloc/search_bloc.dart';
+import 'bloc/search_state.dart';
+
+class SearchScreen extends StatefulWidget {
+  const SearchScreen({super.key, required this.api});
+  final GithubApi api;
+
+  @override
+  State&lt;SearchScreen&gt; createState() =&gt; _SearchScreenState();
+}
+
+class _SearchScreenState extends State&lt;SearchScreen&gt; {
+  late final SearchBloc bloc;
+
+  @override
+  void initState() {
+    super.initState();
+    bloc = SearchBloc(widget.api); // tạo một lần, không tạo trong build
+  }
+
+  @override
+  void dispose() {
+    bloc.dispose(); // (9)
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('RxDart Github Search')),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: TextField(
+              decoration: const InputDecoration(hintText: 'Search Github...'),
+              onChanged: bloc.onTextChanged.add, // (1)
+            ),
+          ),
+          Expanded(
+            child: ValueStreamBuilder&lt;SearchState&gt;(
+              stream: bloc.state, // (8) đọc state.value cho frame đầu
+              buildWhen: (previous, current) =&gt; previous != current,
+              builder: (context, state, child) =&gt; switch (state) {
+                SearchNoTerm() =&gt; const Center(child: Text('Nhập từ khoá để tìm repository')),
+                SearchLoading() =&gt; const Center(child: CircularProgressIndicator()),
+                SearchEmpty() =&gt; const Center(child: Text('Không có kết quả')),
+                SearchError() =&gt; const Center(child: Text('Lỗi mạng, thử lại')),
+                SearchPopulated(:final result) =&gt; ListView(
+                    children: [
+                      for (final item in result.items)
+                        ListTile(title: Text(item.fullName), subtitle: Text(item.url)),
+                    ],
+                  ),
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> gõ "f", "fl", "flu", "flutter" nhanh chỉ tạo một request <code>GET /search/repositories?q=flutter</code>. Chạy phần <code>SearchBloc</code> bằng Dart thuần với API giả lập, log là:</p>
+
+<pre data-lang="text"><code>state.value lúc mở màn hình: SearchNoTerm
+UI: SearchNoTerm
+  GET /search/repositories?q=flutter
+UI: SearchLoading
+UI: SearchPopulated [flutter/flutter]
+UI: SearchNoTerm</code></pre>
+
+<p>Dòng <code>SearchNoTerm</code> cuối cùng là lúc xoá hết ô tìm kiếm. Gõ thêm "x" rồi xoá nhanh về "flutter" không gọi API: debounce chỉ thấy "flutter", và <code>distinct</code> chặn vì trùng từ khoá vừa tìm.</p>
+
+<p>Chuyển thể từ ReactiveX/rxdart <code>examples/flutter/github_search/lib/bloc/search_bloc.dart</code> và <code>lib/search_screen.dart</code>. Những chỗ khác bản gốc:</p>
+
+<ul>
+  <li>Bản gốc đặt <code>.distinct()</code> <strong>trước</strong> <code>.debounceTime(...)</code>, nên <code>distinct</code> chỉ so từng phím gõ liền nhau: gõ "flutterx" rồi xoá nhanh về "flutter" thì bản gốc vẫn tìm lại "flutter" (đã chạy thử cả hai thứ tự). Bài đổi thứ tự để <code>distinct</code> so với từ khoá <em>đã đi qua debounce</em>. Bản gốc vẫn ổn trong thực tế vì <code>GithubApi</code> của nó cache theo từ khoá (chỉ thoáng hiện Loading). Cái giá của thứ tự mới: sau <code>SearchError</code>, gõ lại đúng từ khoá cũ không tìm lại; muốn có "Thử lại" thì cần một input riêng (ví dụ <code>Rx.merge</code> với stream retry).</li>
+  <li>Bản gốc import <code>package:flutter/material.dart</code> (bài dùng <code>material_ui</code> theo quy ước Flutter 3.50), bọc cả <code>Scaffold</code> trong <code>ValueStreamBuilder</code>, và tách từng state thành widget riêng (<code>SearchIntro</code>, <code>LoadingWidget</code>, <code>SearchResultWidget</code>…). Bài gom lại thành <code>switch</code> cho ngắn.</li>
+  <li><code>GithubApi</code>, <code>SearchResult</code>, <code>SearchResultItem</code> (field <code>items</code>, <code>fullName</code>, <code>url</code>) ở <code>lib/api/github_api.dart</code> và các state ở <code>lib/bloc/search_state.dart</code> giữ nguyên bản gốc. State của bản gốc kế thừa <code>Equatable</code>, nhờ vậy <code>buildWhen: previous != current</code> so theo giá trị (bản rút gọn ở mục 5 không có <code>==</code> nên không dùng thay được).</li>
+</ul>
+
+<h2>So sánh với các cách tiếp cận khác</h2>
+
+<p><strong>Với Kotlin Flow và RxJava.</strong> Tên toán tử gần như trùng (đã ghi ở từng mục); khác biệt thật nằm ở nền Stream của Dart. Đối chiếu chi tiết: <a href="../../../../knowledge/android/docs/session_08/async_threads/rxjava.md" target="_blank" rel="noopener">Android 8.4.4 RxJava, RxAndroid, RxKotlin</a> và <a href="../../../../knowledge/android/docs/session_07/design_pattern/observer/flow.md" target="_blank" rel="noopener">Android 7.1.4.2 Flow</a>.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Khía cạnh</th>
+      <th style="padding:8px 12px;text-align:left;">rxdart trên Stream</th>
+      <th style="padding:8px 12px;text-align:left;">Kotlin Flow / RxJava</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Lỗi</td>
+      <td style="padding:8px 12px;">Error event đi qua toán tử, chuỗi không tự kết thúc (nguồn quyết định)</td>
+      <td style="padding:8px 12px;">Lỗi kết thúc chuỗi</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Huỷ</td>
+      <td style="padding:8px 12px;"><code>cancel()</code> subscription, không huỷ <code>Future</code> đang chạy; không tự huỷ theo scope, <code>StreamBuilder</code>/<code>dispose</code> làm thay</td>
+      <td style="padding:8px 12px;">Flow: structured concurrency theo <code>CoroutineScope</code>; RxJava: <code>Disposable</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Luồng chạy</td>
+      <td style="padding:8px 12px;">Không có scheduler: chạy trên event loop của isolate, việc nặng CPU sang isolate khác (<a href="../../session_01/async/isolates.md" target="_blank" rel="noopener">1.3.3 Isolates</a>)</td>
+      <td style="padding:8px 12px;"><code>flowOn</code>/<code>Dispatchers</code>; <code>subscribeOn</code>/<code>observeOn</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">State hiện tại</td>
+      <td style="padding:8px 12px;"><code>BehaviorSubject</code> (khác <code>MutableStateFlow</code>, bảng ở mục 6)</td>
+      <td style="padding:8px 12px;">RxJava có <code>BehaviorSubject</code> cùng tên</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>exhaustMap</code></td>
+      <td style="padding:8px 12px;">Có sẵn</td>
+      <td style="padding:8px 12px;">Flow và RxJava core không có toán tử tên này</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Với các cách trong Dart và Flutter:</strong></p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Cách</th>
+      <th style="padding:8px 12px;text-align:left;">Dùng khi</th>
+      <th style="padding:8px 12px;text-align:left;">Không đủ khi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>async*</code> + toán tử core (<a href="../../session_01/async/streams.md" target="_blank" rel="noopener">1.3.2</a>)</td>
+      <td style="padding:8px 12px;">Một nguồn, biến đổi tuần tự</td>
+      <td style="padding:8px 12px;">Cần debounce, huỷ việc cũ, ghép nhiều nguồn</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>stream_transform</code> (đội Dart, <code>tools.dart.dev</code>, 2.1.2 phát hành 8/2026)</td>
+      <td style="padding:8px 12px;">Chỉ cần vài toán tử (<code>debounce</code>, <code>throttle</code>, <code>switchMap</code>, <code>combineLatest</code>, <code>scan</code>, <code>startWith</code>, <code>merge</code>), package nhỏ</td>
+      <td style="padding:8px 12px;">Cần Subject, <code>ValueStream</code>, <code>ConnectableStream</code>, bộ toán tử đầy đủ</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>ValueNotifier</code>/<code>ChangeNotifier</code> (<a href="changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1</a>)</td>
+      <td style="padding:8px 12px;">Giữ state hiện tại, notify đồng bộ</td>
+      <td style="padding:8px 12px;">Cần toán tử thời gian, làm phẳng</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Thư viện <code>bloc</code> (<a href="bloc_cubit.md" target="_blank" rel="noopener">4.2.3</a>)</td>
+      <td style="padding:8px 12px;">Mẫu event → state có quy ước, tooling, test</td>
+      <td style="padding:8px 12px;">Logic thực sự là đồ thị stream phức tạp</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Riverpod (<a href="riverpod.md" target="_blank" rel="noopener">4.2.2</a>)</td>
+      <td style="padding:8px 12px;">State phụ thuộc nhau, cache, auto dispose; <code>StreamProvider</code> nhận cả stream rxdart</td>
+      <td style="padding:8px 12px;"></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Khi nào nên và không nên dùng</h2>
+
+<p><strong>Nên dùng rxdart khi:</strong></p>
+
+<ul>
+  <li>Tương tác có <strong>thời gian và đồng thời</strong>: tìm kiếm khi gõ, chống bấm trùng, tự lưu nháp, kết quả cũ phải bị bỏ. Đây là chỗ <code>switchMap</code> + <code>debounceTime</code> tiết kiệm nhiều code nhất.</li>
+  <li><strong>Kết hợp nhiều nguồn</strong> realtime: bộ lọc + từ khoá + trạng thái mạng, nhiều stream Firestore.</li>
+  <li>Repository/data layer đã trả về Stream và bạn cần <code>ValueStream</code> để UI có giá trị hiện tại.</li>
+  <li><strong>Bảo trì codebase BLoC kiểu 2018</strong> dựa trên <code>BehaviorSubject</code>.</li>
+  <li>Trong thư viện <code>bloc</code>, khi <code>bloc_concurrency</code> không đủ: viết <code>EventTransformer</code> bằng toán tử rxdart như <code>(events, mapper) =&gt; events.debounceTime(d).switchMap(mapper)</code>.</li>
+</ul>
+
+<p><strong>Không nên dùng khi:</strong></p>
+
+<ul>
+  <li>State chỉ là giá trị hiện tại thay đổi theo hành động người dùng (bộ đếm, tab đang chọn, form đơn giản): <code>setState</code>, <code>ValueNotifier</code>, <code>ChangeNotifier</code> rõ ràng hơn.</li>
+  <li>Bạn dùng rxdart <strong>làm kiến trúc state management chính cho app mới</strong>: hướng dẫn kiến trúc của Flutter dùng ChangeNotifier + provider, còn BLoC và Riverpod có quy ước và tooling (bảng chọn ở <a href="../index.md" target="_blank" rel="noopener">Session 04 overview</a>). Một app toàn <code>BehaviorSubject</code> không quy ước dễ thành mạng stream khó lần theo.</li>
+  <li>Chỉ cần một hai toán tử: dùng <code>stream_transform</code>.</li>
+  <li>Đội chưa quen stream: chi phí học (cold/hot, close, error event) cao hơn lợi ích.</li>
+</ul>
+
+<h2>Sai lầm thường gặp</h2>
+
+<p><strong>1. Không close Subject.</strong> Subject là <code>StreamController</code>. Không close thì listener (kể cả <code>StreamBuilder</code> của màn hình khác) không nhận done event, và closure trong pipeline giữ tham chiếu tới object lớn.</p>
+
+<pre data-lang="dart"><code>class ProfileEditor {
+  final _nameChanges = BehaviorSubject&lt;String&gt;.seeded('');
+  // Sai: không có dispose, Subject sống mãi sau khi màn hình đóng.
+}</code></pre>
+
+<p>Sửa: class nào tạo Subject thì có <code>dispose()</code> gọi <code>close()</code>, và <code>State.dispose</code> gọi nó. Lint <code>close_sinks</code> bắt được field hoặc biến Subject chưa close (Subject implement <code>StreamController</code>, tức là <code>Sink</code>), nhưng lint này không có trong <code>lints</code>/<code>flutter_lints</code>; phải tự bật trong <code>analysis_options.yaml</code>.</p>
+
+<p><strong>2. Dùng <code>flatMap</code> cho tìm kiếm</strong> (kết quả cũ đè kết quả mới) <strong>hoặc <code>asyncExpand</code></strong> (chờ từng request cũ). Sửa: <code>switchMap</code> (mục 3).</p>
+
+<p><strong>3. Nhiều widget cùng listen một pipeline chưa share.</strong> Mỗi listener có debounce và request riêng, UI vẫn đúng nên khó thấy. Sửa: <code>shareValueSeeded</code> hoặc <code>publishValueSeeded</code> + <code>connect()</code> (mục 7).</p>
+
+<p><strong>4. Tạo pipeline trong <code>build</code>.</strong></p>
+
+<pre data-lang="dart"><code>// Sai: mỗi lần build tạo pipeline mới, StreamBuilder cancel cái cũ rồi listen lại
+StreamBuilder(stream: repository.watchPhotos().debounceTime(d), builder: ...)</code></pre>
+
+<p>Sửa: tạo một lần trong <code>initState</code>/BLoC và giữ trong field.</p>
+
+<p><strong>5. Mang tư duy RxJava vào error event.</strong> Có hai biểu hiện ngược nhau. Thứ nhất: tưởng một lỗi làm chết cả chuỗi nên bọc <code>retry</code> khắp nơi, trong khi chuỗi toán tử trên Subject vẫn chạy tiếp sau lỗi. Thứ hai: để lỗi lọt ra stream state. <code>StreamBuilder</code> khi đó nhận snapshot lỗi, <code>ValueStreamBuilder</code> báo <code>UnhandledStreamError</code>, và <code>BehaviorSubject</code> giữ <code>hasError</code> cả sau khi có giá trị mới. Sửa: <code>onErrorReturn</code> trong stream con, state lỗi là một class trong <code>sealed class</code>.</p>
+
+<p><strong>6. Đọc <code>BehaviorSubject().value</code> khi chưa có giá trị.</strong> <code>BehaviorSubject()</code> không seed thì <code>value</code> ném <code>ValueStreamError</code>. Sửa: <code>.seeded(...)</code>, hoặc dùng <code>valueOrNull</code>/<code>hasValue</code>.</p>
+
+<p><strong>7. Tưởng <code>switchMap</code> huỷ request HTTP.</strong> Nó chỉ huỷ subscription (mục 3). Request nặng (upload, tải file) cần nguồn có <code>onCancel</code> gọi abort thật.</p>
+
+<p><strong>8. <code>combineLatest</code> không phát gì</strong> vì một nguồn chưa từng phát. Sửa: <code>startWith(mặcĐịnh)</code> hoặc <code>BehaviorSubject.seeded</code> cho nguồn đó (mục 4).</p>
+
+<h2>Lịch sử phát triển</h2>
+
+<ul>
+  <li><strong>10/2015, rxdart 0.1.0</strong>: Frank Pepermans phát hành rxdart trên pub. Thời này toán tử nằm trên class <code>Observable</code> bọc quanh Stream, vì Dart chưa có extension method.</li>
+  <li><strong>1/2017, 0.6.0</strong>: thêm <code>BehaviorSubject</code> (khi đó viết <code>BehaviourSubject</code>) và <code>ReplaySubject</code>, cả hai implement <code>StreamController</code>.</li>
+  <li><strong>2018, mẫu BLoC</strong> (mục 9): DartConf 1/2018, rồi talk "Build reactive mobile apps with Flutter" (Filip Hracek, Matt Sullivan) ở Google I/O 5/2018 so sánh BLoC với <code>ValueNotifier</code>, <code>InheritedWidget</code>, Redux; rxdart thành công cụ phổ biến để hiện thực mẫu. rxdart 0.19.0 (10/2018) thêm <code>ValueObservable</code> và <code>ConnectableObservable</code>; bài companion của I/O được cập nhật để khuyên dùng <code>ValueObservable</code> cho output, bỏ "one-frame flash".</li>
+  <li><strong>10/2018, bloc 0.1.0</strong>: thư viện <code>bloc</code> đóng gói mẫu với quy ước event/state; ban đầu phụ thuộc rxdart, bỏ ở 4.0.0 (4/2020). Handler <code>on&lt;Event&gt;</code> có từ 7.2.0 (9/2021), 8.0.0 (11/2021) gỡ <code>mapEventToState</code>, chuyển logic sang kiểu mệnh lệnh.</li>
+  <li><strong>12/2019, rxdart 0.23.0</strong>: Dart 2.7 có extension method, nên rxdart gỡ class <code>Observable</code>. Toán tử thành extension trên mọi Stream, factory dời sang class <code>Rx</code>, <code>ValueObservable</code> đổi thành <code>ValueStream</code>, <code>concatMap</code> bị deprecate để dùng <code>asyncExpand</code>. Lý do: không cần bọc và mở bọc Stream nữa, rxdart dùng chung được với mọi API trả về Stream.</li>
+  <li><strong>2/2021, rxdart 0.26.0</strong>: null safety.</li>
+  <li><strong>6/2024, rxdart 0.28.0</strong>: đổi <code>Notification</code> thành <code>StreamNotification</code> để tránh trùng tên với <code>Notification</code> của Flutter. Thêm <code>lastEventOrNull</code>, <code>isLastEventValue</code>/<code>isLastEventError</code> cho <code>ValueStream</code>. <code>switchMap</code> chờ subscription con huỷ xong mới chạy stream con mới. <code>ForkJoinStream.combineN</code> đổi thành <code>joinN</code>.</li>
+  <li><strong>2–3/2025, rxdart_flutter 0.0.1–0.0.2</strong>: <code>ValueStreamBuilder</code>, <code>ValueStreamListener</code>, <code>ValueStreamConsumer</code> trong cùng repo, có <code>buildWhen</code> giống <code>flutter_bloc</code>.</li>
+  <li><strong>Tình trạng hiện tại (kiểm tra 11/2026)</strong>: 0.28.0 vẫn là bản mới nhất trên pub.dev, tức hơn hai năm không có release. Repo ReactiveX/rxdart vẫn có commit trong 2026, như sửa lỗi <code>Stream.first</code> treo khi kết hợp <code>combineLatest2</code>/<code>switchMap</code> với <code>async*</code> (3/2026) và thêm <code>ValueStream.isReplayValueStream</code> (4/2026), nhưng chưa phát hành. Package vẫn là Flutter Favorite, khoảng 6,7 triệu lượt tải mỗi 30 ngày và tương thích Dart 3. Hiểu đúng là: <strong>ổn định, bảo trì chậm, không chết</strong>. Dùng được cho code mới ở vai trò thư viện toán tử, nhưng đừng chờ tính năng mới.</li>
+</ul>
+
+<h2>Kết nối hệ thống</h2>
+
+<p><strong>Tiên quyết:</strong></p>
+
+<ul>
+  <li><a href="../../session_01/async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>: sự kiện, single-subscription và broadcast, <code>StreamController</code>, <code>StreamTransformer</code>, lỗi trong Stream; mọi thứ ở bài này dựng trên đó.</li>
+  <li><a href="../../session_03/widgets/stateless_stateful.md" target="_blank" rel="noopener">3.1.1 Stateless and Stateful Widgets</a>: <code>initState</code>/<code>dispose</code>, nơi tạo và dọn BLoC.</li>
+</ul>
+
+<p><strong>Liên quan:</strong></p>
+
+<ul>
+  <li><a href="../../session_01/async/futures_async_await.md" target="_blank" rel="noopener">1.3.1 Futures and Async/Await</a>: <code>Future</code> bên trong <code>Rx.fromCallable</code>, microtask.</li>
+  <li><a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>: <code>sealed class</code> cho state, <code>==</code> cho <code>distinct</code>.</li>
+  <li><a href="changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>: giữ state hiện tại mà không cần Stream.</li>
+  <li><a href="bloc_cubit.md" target="_blank" rel="noopener">4.2.3 BLoC and Cubit</a>: thư viện bloc, <code>EventTransformer</code>, <code>bloc_concurrency</code>.</li>
+  <li><a href="../index.md" target="_blank" rel="noopener">Session 04 overview</a>: bảng so sánh và hướng dẫn chọn giải pháp state management.</li>
+  <li><a href="../../../../knowledge/android/docs/session_08/async_threads/rxjava.md" target="_blank" rel="noopener">Android 8.4.4 RxJava, RxAndroid, RxKotlin</a>, <a href="../../../../knowledge/android/docs/session_07/design_pattern/observer/flow.md" target="_blank" rel="noopener">Android 7.1.4.2 Flow</a>.</li>
+</ul>
+
+<p><strong>Học tiếp:</strong></p>
+
+<ul>
+  <li><a href="alternatives_getx_redux.md" target="_blank" rel="noopener">4.2.5 Alternatives: GetX, Redux, MobX</a>: các mô hình khác để đọc code cũ.</li>
+  <li>5.1.4 WebSockets and GraphQL (chưa có bài): nguồn Stream realtime để <code>merge</code>/<code>scan</code>.</li>
+  <li>8.2.1 App Architecture and Layers (chưa có bài): đặt pipeline ở repository hay ở tầng state.</li>
+  <li>11.1.1 Unit Testing and Mocking (chưa có bài): test pipeline thời gian bằng <code>fake_async</code> và matcher <code>emitsInOrder</code>.</li>
+</ul>
+
+<h2>Developer Curiosity Checklist</h2>
+
+<ul>
+  <li>Vì sao <code>queries.debounceTime(d).switchMap(f)</code> gọi API hai lần khi hai widget listen, dù <code>queries</code> là <code>PublishSubject</code> (hot)?</li>
+  <li><code>switchMap</code> "huỷ" request cũ thì <code>http.get</code> cũ có dừng không? Cần gì để dừng thật?</li>
+  <li>Màn hình mở sau khi đăng nhập: <code>PublishSubject</code>, <code>BehaviorSubject</code>, <code>ReplaySubject(maxSize: 2)</code> lần lượt đưa gì cho listener mới?</li>
+  <li>Tại sao bài đặt <code>distinct</code> sau <code>debounceTime</code>, khác example gốc?</li>
+  <li>Một class <code>SearchBloc</code> có <code>Sink</code> và <code>ValueStream</code> nhưng không <code>extends Bloc</code> thuộc mẫu nào, ra đời năm nào, và khác thư viện <code>bloc</code> hiện tại ở ba điểm nào?</li>
+</ul>
+
+<h2>Tham khảo</h2>
+
+<ul>
+  <li><a href="https://pub.dev/packages/rxdart" target="_blank" rel="noopener">rxdart trên pub.dev</a>: version 0.28.0, publisher, Flutter Favorite.</li>
+  <li><a href="https://github.com/ReactiveX/rxdart" target="_blank" rel="noopener">ReactiveX/rxdart</a>: <code>packages/rxdart/README.md</code> (phần "Rx Observables vs Dart Streams"), <code>CHANGELOG.md</code>; source <code>lib/src/subjects/subject.dart</code>, <code>behavior_subject.dart</code>, <code>publish_subject.dart</code>, <code>replay_subject.dart</code>, <code>lib/src/transformers/switch_map.dart</code>, <code>exhaust_map.dart</code>, <code>on_error_resume.dart</code>, <code>backpressure/debounce.dart</code>, <code>backpressure/throttle.dart</code>, <code>lib/src/streams/connectable_stream.dart</code>.</li>
+  <li><a href="https://github.com/ReactiveX/rxdart/tree/master/examples/flutter/github_search" target="_blank" rel="noopener">Example github_search của rxdart</a>: <code>lib/bloc/search_bloc.dart</code>, <code>lib/bloc/search_state.dart</code>, <code>lib/search_screen.dart</code>, <code>lib/api/github_api.dart</code>, nguồn của ví dụ mục 5 và "Ví dụ thực tế".</li>
+  <li><a href="https://pub.dev/packages/rxdart_flutter" target="_blank" rel="noopener">rxdart_flutter trên pub.dev</a>: <code>ValueStreamBuilder</code>, <code>ValueStreamListener</code>, <code>ValueStreamConsumer</code> (0.0.2).</li>
+  <li><a href="https://pub.dev/documentation/rxdart/latest/rx/BehaviorSubject-class.html" target="_blank" rel="noopener">BehaviorSubject API</a>, <a href="https://pub.dev/documentation/rxdart/latest/rx/Rx-class.html" target="_blank" rel="noopener">Rx class</a>.</li>
+  <li>flutter/samples, <code>desktop_photo_search</code>: <a href="https://github.com/flutter/samples/blob/main/desktop_photo_search/material/lib/src/unsplash/unsplash.dart" target="_blank" rel="noopener">unsplash.dart</a> (<code>searchPhotos</code>, <code>SearchPhotosOrientation</code>), <a href="https://github.com/flutter/samples/blob/main/desktop_photo_search/material/lib/src/model/photo_search_model.dart" target="_blank" rel="noopener">photo_search_model.dart</a>, nguồn của ví dụ mục 3 và 4.</li>
+  <li><a href="https://pub.dev/packages/stream_transform" target="_blank" rel="noopener">stream_transform trên pub.dev</a>: README, phần "Comparison to Rx Operators".</li>
+  <li><a href="https://www.youtube.com/watch?v=PLHln7wHgPE" target="_blank" rel="noopener">Flutter / AngularDart – Code sharing, better together (DartConf 2018)</a>: talk giới thiệu mẫu BLoC.</li>
+  <li><a href="https://www.youtube.com/watch?v=RS36gBEp8OI" target="_blank" rel="noopener">Build reactive mobile apps with Flutter (Google I/O '18)</a> và <a href="https://flutter.dev/blog/build-reactive-mobile-apps-in-flutter-companion-article" target="_blank" rel="noopener">bài companion</a> (Filip Hracek, 1/6/2018): người nghĩ ra BLoC, hướng dẫn tổ chức BLoC, <code>ValueObservable</code>.</li>
+  <li>felangel/bloc: <a href="https://github.com/felangel/bloc/blob/master/packages/bloc/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG của bloc</a> (4.0.0 bỏ rxdart, 7.2.0 <code>on&lt;Event&gt;</code>, 8.0.0 bỏ <code>mapEventToState</code>), <a href="https://github.com/felangel/bloc/tree/master/examples/github_search" target="_blank" rel="noopener">example github_search</a> (<code>EventTransformer</code> dùng <code>stream_transform</code>), <a href="https://pub.dev/packages/bloc_concurrency" target="_blank" rel="noopener">bloc_concurrency</a>.</li>
+  <li><a href="https://dart.dev/libraries/async/using-streams" target="_blank" rel="noopener">Asynchronous programming: Streams</a>, <a href="https://api.flutter.dev/flutter/widgets/StreamBuilder-class.html" target="_blank" rel="noopener">StreamBuilder class</a>.</li>
+</ul>
+    `
+  },
+  'flutter-state-alternatives': {
+    title: 'Alternatives: GetX, Redux, MobX',
+    summary: 'GetX, Redux và MobX là ba thư viện state management cộng đồng vẫn gặp nhiều trong code Flutter đang chạy, mỗi thư viện trả lời câu hỏi state nằm đâu, ai được sửa và UI biết thay đổi bằng cách nào theo một mô hình riêng; GetX dùng biến observable tự theo dõi cùng service locator toàn cục, Redux dùng một store đổi qua action và reducer thuần, MobX dùng observable, action, computed sinh bằng codegen. Bài giúp đọc được code cũ, đánh giá tình trạng bảo trì và migrate từng phần sang provider, Riverpod hoặc BLoC.',
+    status: 'published',
+    difficulty: 'intermediate',
+    estimatedReadingTime: '25 phút',
+    depth: 'standard',
+    tags: ['flutter', 'session-04', 'state-management', 'getx', 'redux', 'mobx', 'migration', 'legacy-code'],
+    domain: 'Flutter Development',
+    module: 'Session 04: State Management & Reactive Programming',
+    prerequisites: ['flutter.session04.overview', 'flutter.state.changenotifier_valuenotifier', 'flutter.widgets.inherited_widget', 'flutter.async.streams'],
+    related: ['flutter.state.provider', 'flutter.state.riverpod', 'flutter.state.bloc_cubit', 'flutter.state.rxdart_reactive_streams', 'flutter.dart.classes_mixins_sealed'],
+    learningOutcomes: [
+      'Nhận diện được GetX, Redux và MobX trong một codebase qua đoạn code đặc trưng của từng thư viện.',
+      'Giải thích được mỗi thư viện giữ state ở đâu, thay đổi state bằng gì và báo widget rebuild bằng cơ chế nào.',
+      'Phân biệt được ưu nhược và tình trạng bảo trì hiện tại của GetX, Redux, MobX để quyết định giữ nguyên hay migrate.',
+      'Áp dụng được cách migrate từng màn hình sang ChangeNotifier kèm provider, Riverpod hoặc BLoC mà không phải viết lại cả app.'
+    ],
+    knowledgeGap: 'Không đọc được GetX, Redux hay MobX thì khi nhận một dự án cũ, lập trình viên sửa bug bằng cách đoán: thêm setState vào chỗ Obx không cập nhật, sửa thẳng state trong reducer rồi không hiểu vì sao màn hình đứng yên, hoặc quên chạy build_runner nên file .g.dart lệch với store. Họ cũng không có cơ sở để trả lời câu hỏi của team "có nên viết lại không", dễ dẫn tới viết lại cả app tốn hàng tháng thay vì migrate dần từng màn hình.',
+    updatedAt: '2026-11-28',
+    readTime: '25 phút',
+    content: `
+<h2>Vấn đề cần giải quyết</h2>
+
+<p>Các bài trước trong Session 04 dạy những lựa chọn hợp lý cho dự án mới: ChangeNotifier kèm provider theo hướng dẫn chính thức, Riverpod, BLoC. Nhưng phần lớn công việc thực tế là đọc và sửa code đã có. Một codebase Flutter viết từ 2019–2022 rất có thể dùng một trong ba thư viện khác: GetX (rất phổ biến trong các khoá học và dự án outsource), Redux (mang sang từ thế giới React), hoặc MobX (mang sang từ MobX bên JavaScript).</p>
+
+<p>Ba thư viện này giải cùng một bài toán nhưng theo mô hình khác hẳn nhau, nên nếu chỉ biết provider hay BLoC thì đọc code của chúng giống đọc một framework lạ:</p>
+
+<pre data-lang="dart"><code>// Ba dòng, ba thư viện. Bạn có biết widget nào rebuild, và vì sao?
+Obx(() =&gt; Text('Clicks: \${c.count}'));
+StoreConnector&lt;SearchState, SearchState&gt;(converter: (store) =&gt; store.state, builder: ...);
+Observer(builder: (_) =&gt; Text(list.itemsDescription));</code></pre>
+
+<p>Bài này không dạy sâu từng thư viện. Mục tiêu là: nhận ra thư viện đang dùng, hiểu đủ cơ chế để sửa bug mà không phá luồng dữ liệu, biết tình trạng bảo trì hiện tại, và có lộ trình migrate từng phần khi team quyết định chuyển.</p>
+
+<h2>Sau khi học xong</h2>
+
+<ul>
+  <li>Nhận diện được GetX, Redux và MobX trong một codebase qua đoạn code đặc trưng của từng thư viện.</li>
+  <li>Giải thích được mỗi thư viện giữ state ở đâu, thay đổi state bằng gì và báo widget rebuild bằng cơ chế nào.</li>
+  <li>Phân biệt được ưu nhược và tình trạng bảo trì hiện tại của GetX, Redux, MobX để quyết định giữ nguyên hay migrate.</li>
+  <li>Áp dụng được cách migrate từng màn hình sang ChangeNotifier kèm provider, Riverpod hoặc BLoC mà không phải viết lại cả app.</li>
+</ul>
+
+<h2>GetX, Redux và MobX là gì?</h2>
+
+<p>GetX, Redux và MobX là ba thư viện state management cộng đồng, mỗi thư viện trả lời ba câu hỏi "state nằm đâu, ai được sửa, UI biết thay đổi bằng cách nào" theo một mô hình riêng: <strong>GetX</strong> dùng biến observable (<code>.obs</code>) mà widget <code>Obx</code> tự theo dõi, cộng một service locator toàn cục (<code>Get.put</code>/<code>Get.find</code>); <strong>Redux</strong> dùng một store duy nhất chỉ đổi được bằng cách dispatch action qua reducer thuần; <strong>MobX</strong> dùng observable, action và computed sinh bằng codegen, widget <code>Observer</code> tự theo dõi những gì nó đọc.</p>
+
+<p>Mental model: hãy đọc mọi thư viện state management bằng <strong>bốn câu hỏi</strong> ở phần dưới. Khi trả lời được bốn câu đó cho một màn hình, bạn đã hiểu màn hình ấy, bất kể nó viết bằng thư viện nào.</p>
+
+<h2>Cách hoạt động</h2>
+
+<h3>Bốn câu hỏi để đọc một thư viện state management</h3>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Câu hỏi</th>
+      <th style="padding:8px 12px;text-align:left;">provider + ChangeNotifier</th>
+      <th style="padding:8px 12px;text-align:left;">GetX</th>
+      <th style="padding:8px 12px;text-align:left;">Redux</th>
+      <th style="padding:8px 12px;text-align:left;">MobX</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">1. State nằm đâu?</td>
+      <td style="padding:8px 12px;">Field trong class <code>ChangeNotifier</code></td>
+      <td style="padding:8px 12px;">Field <code>.obs</code> trong <code>GetxController</code></td>
+      <td style="padding:8px 12px;">Một object state bất biến trong <code>Store</code></td>
+      <td style="padding:8px 12px;">Field <code>@observable</code> trong class <code>Store</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">2. Ai sửa, sửa bằng gì?</td>
+      <td style="padding:8px 12px;">Method của ViewModel</td>
+      <td style="padding:8px 12px;">Method của controller, gán thẳng vào <code>.value</code></td>
+      <td style="padding:8px 12px;">Chỉ reducer, khi nhận action qua <code>dispatch</code></td>
+      <td style="padding:8px 12px;">Method <code>@action</code> (hoặc setter sinh sẵn)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">3. UI biết thay đổi thế nào?</td>
+      <td style="padding:8px 12px;"><code>notifyListeners()</code> → widget đã <code>watch</code></td>
+      <td style="padding:8px 12px;"><code>Obx</code> tự ghi nhận biến <code>.obs</code> đọc trong builder</td>
+      <td style="padding:8px 12px;">Store phát <code>onChange</code>; <code>StoreConnector</code> so <code>ViewModel</code> rồi rebuild</td>
+      <td style="padding:8px 12px;"><code>Observer</code> tự ghi nhận observable đọc trong builder</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">4. Dependency lấy từ đâu, khi nào huỷ?</td>
+      <td style="padding:8px 12px;">provider theo cây widget, huỷ khi provider rời cây</td>
+      <td style="padding:8px 12px;">Registry toàn cục, huỷ theo route của GetX</td>
+      <td style="padding:8px 12px;"><code>StoreProvider</code> (một <code>InheritedWidget</code>), store sống cả app</td>
+      <td style="padding:8px 12px;">Tự quản (example dùng provider)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Cột provider là mốc so sánh; chi tiết của nó ở <a href="changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a> và <a href="provider.md" target="_blank" rel="noopener">4.2.1 Provider</a>. Hai thư viện tự theo dõi (GetX, MobX) cho trải nghiệm gần với Compose: bạn đọc state trong builder là đủ, không cần khai báo phụ thuộc. Redux thì ngược lại, mọi thứ tường minh và đi qua một cửa.</p>
+
+<h3>GetX: observable tự theo dõi và service locator toàn cục</h3>
+
+<p>GetX (package <code>get</code>) gộp nhiều thứ vào một package: state management (hai kiểu, <code>GetBuilder</code> đơn giản và <code>Obx</code> reactive), dependency injection, điều hướng không cần <code>BuildContext</code>, snackbar/dialog, đa ngôn ngữ, cả HTTP client (<code>GetConnect</code>). Bài này chỉ quan tâm phần reactive, vì đó là phần hay gặp nhất.</p>
+
+<p>Dấu hiệu nhận ra GetX trong code:</p>
+
+<ul>
+  <li><code>import 'package:get/get.dart';</code> và <code>GetMaterialApp</code> thay cho <code>MaterialApp</code>.</li>
+  <li>Biến kết thúc bằng <code>.obs</code> (<code>0.obs</code>, <code>''.obs</code>, <code>&lt;Item&gt;[].obs</code>), kiểu <code>RxInt</code>, <code>RxList</code>, <code>Rx&lt;T&gt;</code>.</li>
+  <li>Widget <code>Obx(() =&gt; ...)</code>, <code>GetX&lt;Controller&gt;(...)</code>, <code>GetBuilder&lt;Controller&gt;(...)</code>, hoặc <code>controller.obx(...)</code>.</li>
+  <li>Class <code>extends GetxController</code> / <code>SuperController</code> / <code>GetView&lt;T&gt;</code>; <code>Get.put</code>, <code>Get.lazyPut</code>, <code>Get.find</code>, class <code>Bindings</code>.</li>
+  <li>Điều hướng <code>Get.to(...)</code>, <code>Get.toNamed(...)</code>, <code>Get.back()</code>; chuỗi <code>'key'.tr</code>.</li>
+</ul>
+
+<h4>Ví dụ: đếm số lần bấm và chia sẻ bộ đếm giữa hai màn hình</h4>
+
+<p>Bài toán: màn hình <code>Home</code> có nút tăng bộ đếm và nút mở màn hình <code>Other</code>; <code>Other</code> hiển thị cùng giá trị đó. Đây chính là "Counter App with GetX" trong README của package, ví dụ mà gần như mọi dự án GetX học theo.</p>
+
+<p>Luồng chạy:</p>
+
+<ol>
+  <li><code>Home.build</code> gọi <code>Get.put(Controller())</code>: GetX đăng ký instance vào registry toàn cục theo kiểu <code>Controller</code>.</li>
+  <li><code>Obx</code> build: trước khi gọi builder, nó đặt observer của chính nó vào một biến tĩnh (<code>RxInterface.proxy</code>).</li>
+  <li>Builder đọc <code>c.count</code> (qua <code>toString()</code> trong chuỗi nội suy, tức getter <code>value</code>): getter thấy có <code>proxy</code> nên đăng ký <code>Obx</code> này làm người nghe của <code>count</code>. Builder chạy xong, <code>proxy</code> được trả lại giá trị cũ.</li>
+  <li>Người dùng bấm nút: <code>c.increment()</code> chạy <code>count++</code>, tức gán <code>value</code> mới.</li>
+  <li>Setter so sánh giá trị cũ và mới; khác nhau thì đẩy giá trị vào stream nội bộ của <code>count</code>.</li>
+  <li><code>Obx</code> nhận sự kiện và gọi <code>setState</code> của chính nó: chỉ <code>Obx</code> (cái <code>Text</code> trong <code>AppBar</code>) build lại, <code>Home</code> thì không.</li>
+  <li>Mở <code>Other</code>: <code>Get.find()</code> tra registry theo kiểu và trả về đúng instance đã <code>put</code> ở bước 1.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant H as "Home.build"
+    participant R as "Registry toàn cục"
+    participant O as "Obx"
+    participant C as "count (RxInt)"
+    participant X as "Other"
+    H-&gt;&gt;R: "(1) Get.put(Controller())"
+    O-&gt;&gt;O: "(2) đặt RxInterface.proxy = observer của Obx"
+    O-&gt;&gt;C: "(3) đọc value, getter đăng ký Obx làm listener"
+    H-&gt;&gt;C: "(4) increment(): count++"
+    C-&gt;&gt;C: "(5) giá trị khác, add vào stream"
+    C--&gt;&gt;O: "(6) Obx gọi setState, chỉ Obx rebuild"
+    X-&gt;&gt;R: "(7) Get.find(), trả về cùng instance"
+</div>
+
+<pre data-lang="dart"><code>import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
+
+void main() =&gt; runApp(GetMaterialApp(home: Home()));
+
+class Controller extends GetxController {
+  var count = 0.obs;
+  increment() =&gt; count++; // (4) (5) setter của RxInt so sánh rồi phát sự kiện
+}
+
+class Home extends StatelessWidget {
+  @override
+  Widget build(context) {
+    final Controller c = Get.put(Controller()); // (1) đăng ký vào registry toàn cục
+
+    return Scaffold(
+      // (2) (3) Obx ghi nhận count vì builder đọc nó; (6) chỉ Text này rebuild
+      appBar: AppBar(title: Obx(() =&gt; Text('Clicks: \${c.count}'))),
+      body: Center(
+        child: ElevatedButton(
+          child: Text('Go to Other'),
+          onPressed: () =&gt; Get.to(Other()), // điều hướng không cần context
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        child: Icon(Icons.add),
+        onPressed: c.increment,
+      ),
+    );
+  }
+}
+
+class Other extends StatelessWidget {
+  final Controller c = Get.find(); // (7) lấy lại instance theo kiểu
+
+  @override
+  Widget build(context) =&gt; Scaffold(body: Center(child: Text('\${c.count}')));
+}</code></pre>
+
+<p>Chuyển thể từ README của <code>get</code> 4.7.3, mục "Counter App with GetX"; đổi import sang <code>package:material_ui/material_ui.dart</code> theo quy ước Flutter 3.50 (<a href="../../session_03/styling/material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>), phần còn lại giữ nguyên cách viết của README (thiếu <code>const</code>, <code>super.key</code>, kiểu trả về) vì đó chính là dạng code bạn sẽ gặp.</p>
+
+<p>Kết quả: bấm nút thì tiêu đề tăng; mở <code>Other</code> thấy cùng giá trị. Đặt breakpoint trong <code>Home.build</code> sẽ thấy nó <strong>không</strong> chạy lại khi bấm nút, chỉ builder của <code>Obx</code> chạy.</p>
+
+<p>Hai chi tiết cơ chế cần nhớ khi sửa bug GetX:</p>
+
+<ul>
+  <li><strong>Chỉ những gì đọc trực tiếp trong builder của <code>Obx</code> mới được theo dõi.</strong> Biến đọc trong một widget con có <code>build</code> riêng, trong callback <code>onPressed</code>, hoặc trong <code>FutureBuilder</code> lồng bên trong thì không. Nếu builder không đọc biến <code>.obs</code> nào, GetX 4.x ném lỗi "the improper use of a GetX has been detected" ngay lúc build.</li>
+  <li><strong>Setter chỉ phát khi giá trị khác (<code>==</code>).</strong> Với <code>Rx&lt;T&gt;</code> bọc một object mutable, sửa field bên trong không đổi tham chiếu nên không phát gì; phải gọi <code>refresh()</code> (README minh hoạ bằng <code>user.refresh()</code>) hoặc dùng <code>RxList</code>/<code>RxMap</code> vốn tự phát khi thêm, xoá. Đây cùng loại bẫy với <code>ValueNotifier</code> ở <a href="changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1</a>.</li>
+</ul>
+
+<p>Về vòng đời: GetX giữ instance trong registry toàn cục và tự xoá controller khi route đã tạo nó bị đóng, ở chế độ mặc định <code>SmartManagement.full</code>. Việc này dựa vào <code>GetObserver</code> mà <code>GetMaterialApp</code> gắn vào <code>Navigator</code>, nên nó chỉ đúng khi điều hướng bằng GetX. Dùng <code>Get.put</code> trong một app điều hướng bằng <code>Navigator</code> thường hay go_router thì controller có thể sống mãi.</p>
+
+<h3>Redux: một store, action, reducer thuần và middleware</h3>
+
+<p>Redux (package <code>redux</code>, cùng <code>flutter_redux</code> cho phần widget) là bản Dart của Redux bên JavaScript. Mô hình có bốn mảnh:</p>
+
+<ul>
+  <li><strong>State</strong>: một object bất biến mô tả toàn bộ dữ liệu UI cần (hoặc của một tính năng).</li>
+  <li><strong>Action</strong>: object mô tả "chuyện gì vừa xảy ra" (<code>SearchAction('flutter')</code>).</li>
+  <li><strong>Reducer</strong>: hàm thuần <code>(state, action) =&gt; newState</code>, không gọi mạng, không đọc đồng hồ, không sửa state cũ.</li>
+  <li><strong>Middleware</strong>: hàm chặn giữa <code>dispatch</code> và reducer, chỗ duy nhất được làm side effect (gọi API, debounce, log), rồi gọi <code>next(action)</code> để chuyển tiếp hoặc dispatch action mới.</li>
+</ul>
+
+<p>Dấu hiệu nhận ra Redux:</p>
+
+<ul>
+  <li><code>import 'package:redux/redux.dart';</code>, <code>import 'package:flutter_redux/flutter_redux.dart';</code>.</li>
+  <li><code>Store&lt;AppState&gt;(reducer, initialState: ..., middleware: [...])</code> tạo trong <code>main</code>.</li>
+  <li><code>StoreProvider&lt;AppState&gt;(store: store, child: ...)</code> bọc gốc app.</li>
+  <li><code>StoreConnector&lt;AppState, ViewModel&gt;(converter: ..., builder: ...)</code>, <code>StoreBuilder</code>.</li>
+  <li><code>combineReducers</code>, <code>TypedReducer</code>, class <code>...Action</code>, <code>store.dispatch(...)</code>; thư viện kèm <code>redux_thunk</code>, <code>redux_epics</code>.</li>
+</ul>
+
+<p><code>StoreProvider</code> là một <code>InheritedWidget</code> (<a href="../../session_03/widgets/inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>) chỉ để đưa store xuống cây. Việc báo thay đổi đi qua <code>Stream</code>: store có <code>onChange</code> là một <code>StreamController.broadcast</code> (<a href="../../session_01/async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>), <code>StoreConnector</code> lắng nghe stream đó.</p>
+
+<h4>Ví dụ: tìm repository GitHub với debounce và huỷ request cũ</h4>
+
+<p>Bài toán: ô tìm kiếm gọi API GitHub khi người dùng gõ, nhưng chỉ gọi sau khi ngừng gõ 250 ms, và kết quả của từ khoá cũ không được ghi đè kết quả của từ khoá mới.</p>
+
+<p>Luồng chạy:</p>
+
+<ol>
+  <li>Mỗi lần gõ, <code>TextField.onChanged</code> gọi <code>vm.onTextChanged</code>, tức <code>store.dispatch(SearchAction(term))</code>.</li>
+  <li><code>dispatch</code> đưa action vào chuỗi middleware. <code>SearchMiddleware</code> huỷ timer và request đang chạy (nếu có), đặt timer 250 ms, rồi gọi <code>next(action)</code>.</li>
+  <li><code>next</code> đưa <code>SearchAction</code> tới reducer; không có <code>TypedReducer</code> nào cho kiểu này nên state giữ nguyên.</li>
+  <li>Hết 250 ms không gõ thêm: middleware dispatch <code>SearchLoadingAction</code>, reducer trả về <code>SearchLoading()</code>.</li>
+  <li>Store gán state mới và phát nó qua <code>onChange</code>.</li>
+  <li><code>StoreConnector</code> nhận sự kiện, gọi <code>converter(store)</code> để tạo <code>_SearchScreenViewModel</code> mới, rồi rebuild builder (hiện vòng xoay).</li>
+  <li>Request xong: middleware dispatch <code>SearchResultAction(result)</code>, reducer trả <code>SearchPopulated</code> hoặc <code>SearchEmpty</code>, các bước 5–6 lặp lại.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant UI as "TextField"
+    participant S as "Store.dispatch"
+    participant M as "SearchMiddleware"
+    participant Rd as "searchReducer"
+    participant C as "StoreConnector"
+    UI-&gt;&gt;S: "(1) dispatch(SearchAction(term))"
+    S-&gt;&gt;M: "(2) huỷ timer cũ, đặt timer 250 ms, next(action)"
+    M-&gt;&gt;Rd: "(3) SearchAction, state giữ nguyên"
+    M-&gt;&gt;S: "(4) hết 250 ms, dispatch(SearchLoadingAction)"
+    S-&gt;&gt;Rd: "(4) reducer trả SearchLoading()"
+    S--&gt;&gt;C: "(5) onChange phát state mới"
+    C-&gt;&gt;C: "(6) converter tạo ViewModel, rebuild"
+    M-&gt;&gt;S: "(7) dispatch(SearchResultAction), lặp lại 5 và 6"
+</div>
+
+<pre data-lang="dart"><code>// search_state.dart: state bất biến, mỗi trạng thái màn hình là một class
+abstract class SearchState {}
+class SearchInitial implements SearchState {}
+class SearchLoading implements SearchState {}
+class SearchEmpty implements SearchState {}
+class SearchError implements SearchState {}
+class SearchPopulated implements SearchState {
+  final SearchResult result;
+  SearchPopulated(this.result);
+}
+
+// search_actions.dart: action mô tả chuyện vừa xảy ra
+class SearchAction {
+  final String term;
+  SearchAction(this.term);
+}
+class SearchEmptyAction {}
+class SearchLoadingAction {}
+class SearchErrorAction {}
+class SearchResultAction {
+  final SearchResult result;
+  SearchResultAction(this.result);
+}
+
+// search_reducer.dart: hàm thuần, chọn reducer theo kiểu action
+final searchReducer = combineReducers&lt;SearchState&gt;([
+  TypedReducer&lt;SearchState, SearchEmptyAction&gt;((s, a) =&gt; SearchInitial()),
+  TypedReducer&lt;SearchState, SearchLoadingAction&gt;((s, a) =&gt; SearchLoading()), // (4)
+  TypedReducer&lt;SearchState, SearchErrorAction&gt;((s, a) =&gt; SearchError()),
+  TypedReducer&lt;SearchState, SearchResultAction&gt;(                             // (7)
+    (s, a) =&gt; a.result.items.isEmpty ? SearchEmpty() : SearchPopulated(a.result),
+  ),
+]);
+
+// search_middleware.dart: chỗ duy nhất làm side effect
+class SearchMiddleware implements MiddlewareClass&lt;SearchState&gt; {
+  SearchMiddleware(this.api);
+  final GithubClient api;
+  Timer? _timer;
+  CancelableOperation&lt;Store&lt;SearchState&gt;&gt;? _operation;
+
+  @override
+  void call(Store&lt;SearchState&gt; store, dynamic action, NextDispatcher next) {
+    if (action is SearchAction) {
+      _timer?.cancel();      // (2) huỷ debounce cũ
+      _operation?.cancel();  // (2) bỏ kết quả của từ khoá cũ
+      _timer = Timer(const Duration(milliseconds: 250), () {
+        if (action.term.isEmpty) {
+          store.dispatch(SearchEmptyAction());
+        } else {
+          store.dispatch(SearchLoadingAction()); // (4)
+          _operation = CancelableOperation.fromFuture(api
+              .search(action.term)
+              .then((result) =&gt; store..dispatch(SearchResultAction(result))) // (7)
+              .catchError((Object e, StackTrace s) =&gt; store..dispatch(SearchErrorAction())));
+        }
+      });
+    }
+    next(action); // (3) luôn chuyển tiếp cho middleware sau và reducer
+  }
+}
+
+// search_screen.dart
+class SearchScreen extends StatelessWidget {
+  const SearchScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return StoreConnector&lt;SearchState, _SearchScreenViewModel&gt;(
+      converter: (store) =&gt; _SearchScreenViewModel(        // (6)
+        state: store.state,
+        onTextChanged: (term) =&gt; store.dispatch(SearchAction(term)), // (1)
+      ),
+      builder: (context, vm) =&gt; Column(
+        children: [
+          TextField(onChanged: vm.onTextChanged),
+          Expanded(child: _buildVisible(vm.state)), // chọn view theo kiểu state
+        ],
+      ),
+    );
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>brianegan/flutter_redux</code>, <code>example/github_search/lib/</code> (<code>search_state.dart</code>, <code>search_actions.dart</code>, <code>search_reducer.dart</code>, <code>search_middleware.dart</code>, <code>search_screen.dart</code>); rút gọn phần giao diện, viết reducer dạng lambda thay cho hàm đặt tên, <code>main.dart</code> tạo <code>Store(searchReducer, initialState: SearchInitial(), middleware: [SearchMiddleware(GithubClient())])</code> và bọc app trong <code>StoreProvider</code>. <code>CancelableOperation</code> đến từ package <code>async</code>.</p>
+
+<p>Kết quả: gõ nhanh "flutter" chỉ gửi một request; xoá hết chữ thì về màn hình ban đầu. Nhờ reducer thuần, toàn bộ logic chuyển trạng thái test được bằng một dòng <code>expect(searchReducer(SearchInitial(), SearchLoadingAction()), isA&lt;SearchLoading&gt;())</code>, không cần widget.</p>
+
+<p>Hai chi tiết cơ chế đáng nhớ:</p>
+
+<ul>
+  <li><code>onChange</code> của <code>Store</code> mặc định là broadcast stream <strong>bất đồng bộ</strong> (<code>syncStream: false</code>), nên widget rebuild ở microtask sau <code>dispatch</code>, không phải ngay trong lời gọi.</li>
+  <li><code>StoreConnector</code> mặc định rebuild mỗi khi store phát, kể cả khi phần nó cần không đổi. Muốn chỉ rebuild khi <code>ViewModel</code> đổi thì đặt <code>distinct: true</code> <strong>và</strong> cài <code>==</code>/<code>hashCode</code> cho <code>ViewModel</code>; thiếu một trong hai thì hoặc không có tác dụng, hoặc so sánh theo tham chiếu luôn khác.</li>
+</ul>
+
+<p>Code Redux viết trước Dart 3 dùng <code>abstract class</code> + chuỗi <code>if (state is ...)</code> như trên. Nếu bạn còn bảo trì nó, đổi <code>SearchState</code> thành <code>sealed class</code> (<a href="../../session_01/dart/classes_mixins_sealed.md" target="_blank" rel="noopener">1.2.5 Classes, Mixins and Sealed Types</a>) để <code>switch</code> được kiểm tra đủ trường hợp lúc compile là một cải tiến nhỏ, an toàn.</p>
+
+<h3>MobX: observable, action, computed và reaction với codegen</h3>
+
+<p>MobX (package <code>mobx</code>, <code>flutter_mobx</code> cho widget, <code>mobx_codegen</code> + <code>build_runner</code> để sinh code) là bản Dart của MobX bên JavaScript. Bốn khái niệm:</p>
+
+<ul>
+  <li><strong>Observable</strong>: field mà MobX theo dõi (<code>@observable</code>).</li>
+  <li><strong>Action</strong>: method thay đổi observable (<code>@action</code>); nhiều lần gán trong một action chỉ gây một lượt cập nhật.</li>
+  <li><strong>Computed</strong>: getter suy ra từ observable (<code>@computed</code>), được cache và chỉ tính lại khi observable nó đọc thay đổi.</li>
+  <li><strong>Reaction</strong>: đoạn code chạy lại khi observable đổi: widget <code>Observer</code> cho UI, <code>reaction</code>/<code>autorun</code>/<code>when</code> cho side effect.</li>
+</ul>
+
+<p>Dấu hiệu nhận ra MobX:</p>
+
+<ul>
+  <li>Cặp khai báo lạ mắt <code>class TodoList = _TodoList with _$TodoList;</code> (hoặc <code>class TodoList extends _TodoList with _$TodoList</code>) và <code>abstract class _TodoList with Store</code>.</li>
+  <li><code>part 'todo_list.g.dart';</code> cùng annotation <code>@observable</code>, <code>@action</code>, <code>@computed</code>.</li>
+  <li><code>ObservableList</code>, <code>ObservableMap</code>, <code>ObservableFuture</code>, <code>ObservableStream</code>.</li>
+  <li>Widget <code>Observer(builder: ...)</code>, <code>ReactionBuilder</code>; <code>build_runner</code> trong <code>dev_dependencies</code>.</li>
+</ul>
+
+<p>File <code>.g.dart</code> sinh ra một mixin ghi đè getter và setter. Ví dụ với một field <code>int value</code>, getter gọi <code>_$valueAtom.reportRead()</code> trước khi trả giá trị, setter gọi <code>reportWrite</code>, bỏ qua nếu giá trị mới bằng giá trị cũ và tự bọc lần gán trong một action. <code>Observer</code> chạy builder bên trong một <code>Reaction</code>: mọi <code>reportRead</code> xảy ra trong lúc đó được ghi lại làm phụ thuộc. Đây là cùng ý tưởng "tự theo dõi" với GetX, nhưng do codegen sinh ra và có thêm tầng computed.</p>
+
+<h4>Ví dụ: danh sách todo có bộ lọc và dòng mô tả tự cập nhật</h4>
+
+<p>Bài toán: danh sách todo có bộ lọc All/Pending/Completed và một dòng mô tả "2 pending todos, 1 completed". Đánh dấu một todo hoàn thành thì dòng mô tả và danh sách đang lọc phải tự cập nhật, không ai gọi "refresh" bằng tay.</p>
+
+<p>Luồng chạy:</p>
+
+<ol>
+  <li><code>Observer</code> của <code>Description</code> chạy builder trong một reaction; builder đọc <code>list.itemsDescription</code>.</li>
+  <li><code>itemsDescription</code> là computed: nó đọc <code>todos</code>, <code>pendingTodos</code>, <code>completedTodos</code>; MobX ghi nhận chuỗi phụ thuộc <code>Observer → itemsDescription → pendingTodos/completedTodos → todos, todo.done</code>.</li>
+  <li>Người dùng tích checkbox: <code>todo.done = true</code> đi qua setter sinh sẵn, <code>reportWrite</code> thấy giá trị khác nên báo thay đổi trong một action.</li>
+  <li>MobX đánh dấu các computed phụ thuộc <code>done</code> là cũ.</li>
+  <li>Khi action kết thúc, reaction của các <code>Observer</code> liên quan chạy lại; computed được tính lại (một lần, dù nhiều nơi đọc).</li>
+  <li>Chỉ các <code>Observer</code> có giá trị đọc được thay đổi gọi rebuild; <code>Observer</code> của nhóm nút lọc trong <code>ActionBar</code> (chỉ đọc <code>filter</code>) không rebuild.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant U as "Checkbox"
+    participant T as "todo.done (atom)"
+    participant P as "computed pendingTodos"
+    participant D as "computed itemsDescription"
+    participant O as "Observer Description"
+    O-&gt;&gt;D: "(1) builder đọc itemsDescription"
+    D-&gt;&gt;P: "(2) đọc pendingTodos, ghi nhận phụ thuộc"
+    P-&gt;&gt;T: "(2) đọc done của từng todo"
+    U-&gt;&gt;T: "(3) todo.done = true, reportWrite trong action"
+    T--&gt;&gt;P: "(4) đánh dấu cũ"
+    P--&gt;&gt;D: "(4) đánh dấu cũ"
+    D--&gt;&gt;O: "(5) action kết thúc, reaction chạy lại"
+    O-&gt;&gt;O: "(6) giá trị đổi, rebuild"
+</div>
+
+<pre data-lang="dart"><code>// todo.dart
+part 'todo.g.dart';
+
+class Todo = _Todo with _$Todo;
+
+abstract class _Todo with Store {
+  _Todo(this.description);
+
+  @observable
+  String description = '';
+
+  @observable
+  bool done = false; // (3) setter sinh sẵn gọi reportWrite
+}
+
+// todo_list.dart
+part 'todo_list.g.dart';
+
+enum VisibilityFilter { all, pending, completed }
+
+class TodoList = _TodoList with _$TodoList;
+
+abstract class _TodoList with Store {
+  @observable
+  ObservableList&lt;Todo&gt; todos = ObservableList&lt;Todo&gt;();
+
+  @observable
+  VisibilityFilter filter = VisibilityFilter.all;
+
+  @computed // (2) (4) cache, chỉ tính lại khi todos hoặc todo.done đổi
+  ObservableList&lt;Todo&gt; get pendingTodos =&gt;
+      ObservableList.of(todos.where((todo) =&gt; todo.done != true));
+
+  @computed
+  ObservableList&lt;Todo&gt; get completedTodos =&gt;
+      ObservableList.of(todos.where((todo) =&gt; todo.done == true));
+
+  @computed // (2)
+  String get itemsDescription {
+    if (todos.isEmpty) return "There are no Todos here. Why don't you add one?.";
+    final suffix = pendingTodos.length == 1 ? 'todo' : 'todos';
+    return '\${pendingTodos.length} pending $suffix, \${completedTodos.length} completed';
+  }
+
+  @action
+  void addTodo(String description) =&gt; todos.add(Todo(description));
+
+  @action // nhiều lần gán, một lượt cập nhật
+  void markAllAsCompleted() {
+    for (final todo in todos) {
+      todo.done = true;
+    }
+  }
+}
+
+// todo_widgets.dart
+class Description extends StatelessWidget {
+  const Description({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final list = Provider.of&lt;TodoList&gt;(context); // example dùng provider để đưa store xuống cây
+    return Observer( // (1) (5) (6)
+      builder: (_) =&gt; Text(list.itemsDescription),
+    );
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>mobxjs/mobx.dart</code>, <code>mobx_examples/lib/todos/</code> (<code>todo.dart</code>, <code>todo_list.dart</code>, <code>todo_widgets.dart</code>); bỏ phần <code>json_serializable</code>, các computed <code>visibleTodos</code>, <code>canRemoveAllCompleted</code> và một số action, dùng dạng <code>class X = _X with _$X</code> như example <code>counter</code> và <code>settings</code> cùng repo. Example hiện tại đã import <code>package:material_ui/material_ui.dart</code>. File <code>.g.dart</code> sinh bằng <code>dart run build_runner build</code>.</p>
+
+<p>Kết quả: tích một todo thì dòng mô tả đổi ngay; bấm "mark all" với ba todo chỉ làm dòng mô tả build lại một lần.</p>
+
+<p>Với side effect (hiện snackbar, điều hướng), MobX dùng reaction thay vì <code>Observer</code>. Example <code>connectivity</code> của repo bọc màn hình trong <code>ReactionBuilder</code> và trả về <code>reaction((_) =&gt; store.connectivityStream.value, (result) { ... showSnackBar ... }, delay: 4000)</code>: hàm đầu chọn dữ liệu cần theo dõi, hàm sau chạy khi dữ liệu đó đổi, và reaction bị huỷ cùng widget. Vai trò này tương đương <code>BlocListener</code> ở <a href="bloc_cubit.md" target="_blank" rel="noopener">4.2.3 BLoC and Cubit</a>.</p>
+
+<h2>Deep Dive: hai cách tự theo dõi phụ thuộc</h2>
+
+<p>GetX và MobX đều cho phép "đọc là được theo dõi", nhưng cài đặt khác nhau, và khác biệt đó giải thích hành vi của chúng.</p>
+
+<p><strong>GetX dùng một biến tĩnh.</strong> <code>ObxState.build</code> gọi <code>RxInterface.notifyChildren(_observer, widget.build)</code>: lưu <code>RxInterface.proxy</code> cũ, gán observer của <code>Obx</code> vào, gọi builder, rồi trả lại giá trị cũ. Getter <code>value</code> của mọi <code>Rx</code> kiểm tra <code>RxInterface.proxy?.addListener(subject)</code>. Vì <code>proxy</code> chỉ được đặt trong lúc builder chạy đồng bộ, đọc biến trong callback hay sau <code>await</code> không bị ghi nhận. Mỗi <code>Rx</code> có một <code>GetStream</code> riêng; <code>Obx</code> nghe tất cả stream đã ghi nhận và gọi <code>setState</code> khi bất kỳ stream nào phát. Không có tầng computed: một getter tính từ hai biến <code>.obs</code> sẽ được tính lại mỗi lần <code>Obx</code> build.</p>
+
+<p><strong>MobX dùng đồ thị derivation.</strong> Mỗi observable là một <code>Atom</code>; mỗi computed và reaction là một derivation giữ danh sách atom nó đọc ở lần chạy gần nhất. Khi atom đổi, MobX lan truyền trạng thái "cũ" qua đồ thị, rồi chạy lại reaction sau khi action ngoài cùng kết thúc. Computed được cache, nên ba <code>Observer</code> cùng đọc <code>itemsDescription</code> chỉ khiến nó tính một lần. Phụ thuộc được ghi lại <strong>mỗi lần chạy</strong>, nên nhánh <code>if</code> không đi vào lần này sẽ không được theo dõi, đúng như mong muốn. Cách làm này gần với Riverpod (<a href="riverpod.md" target="_blank" rel="noopener">4.2.2 Riverpod</a>) ở ý tưởng đồ thị phụ thuộc, khác ở chỗ Riverpod khai báo phụ thuộc tường minh bằng <code>ref.watch</code>.</p>
+
+<p>Hệ quả thực tế: với cả hai thư viện, khi một widget "không cập nhật", câu hỏi đầu tiên là <strong>builder có thực sự đọc observable đó trong lần chạy đồng bộ của nó không</strong>, chứ không phải "đã gọi notify chưa".</p>
+
+<h2>Ví dụ thực tế</h2>
+
+<h3>Migrate một màn hình GetX sang ChangeNotifier kèm provider</h3>
+
+<p>Đây là bài toán thường gặp nhất: app GetX đang chạy, team quyết định viết tính năng mới theo hướng dẫn chính thức và chuyển dần màn hình cũ. Example của <code>get</code> 4.7.3 có màn hình tổng hợp số ca COVID-19 toàn cầu: <code>HomeBinding</code> đăng ký repository và controller, <code>HomeController extends SuperController&lt;CasesModel&gt;</code> gọi <code>append(() =&gt; homeRepository.getCases)</code> trong <code>onInit</code> (một dòng xử lý loading, thành công, lỗi), và <code>HomeView extends GetView&lt;HomeController&gt;</code> hiển thị bằng <code>controller.obx(...)</code>.</p>
+
+<p>Code GetX gốc, rút gọn:</p>
+
+<pre data-lang="dart"><code>class HomeBinding extends Bindings {
+  @override
+  void dependencies() {
+    Get.lazyPut&lt;IHomeProvider&gt;(() =&gt; HomeProvider());
+    Get.lazyPut&lt;IHomeRepository&gt;(() =&gt; HomeRepository(provider: Get.find()));
+    Get.lazyPut(() =&gt; HomeController(homeRepository: Get.find()));
+  }
+}
+
+class HomeController extends SuperController&lt;CasesModel&gt; {
+  HomeController({required this.homeRepository});
+  final IHomeRepository homeRepository;
+
+  @override
+  void onInit() {
+    super.onInit();
+    append(() =&gt; homeRepository.getCases); // loading → success hoặc error
+  }
+  // ... các override vòng đời app (onPaused, onResumed...) bỏ qua
+}
+
+class HomeView extends GetView&lt;HomeController&gt; {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: controller.obx(
+          (state) =&gt; Text('\${state!.global.totalConfirmed}'),
+          onLoading: const CircularProgressIndicator(),
+          onError: (error) =&gt; Text(error ?? ''),
+        ),
+      ),
+    );
+  }
+}</code></pre>
+
+<p>Chuyển thể từ <code>jonataslaw/getx</code> bản 4.7.3 trên pub.dev, <code>example/lib/pages/home/</code> (<code>bindings/home_binding.dart</code>, <code>presentation/controllers/home_controller.dart</code>, <code>presentation/views/home_view.dart</code>); giao diện rút còn một con số.</p>
+
+<p>Luồng migrate:</p>
+
+<ol>
+  <li>Giữ nguyên <code>IHomeRepository</code>: nó đã là abstract class, không phụ thuộc GetX. Đây là lý do nên migrate từ dưới lên. Lưu ý tầng dưới nữa: <code>HomeProvider</code> của example <code>extends GetConnect</code> (HTTP client của get) và đặt <code>baseUrl</code>, decoder trong <code>onInit()</code>, hàm mà <code>Get.lazyPut</code> tự gọi khi tạo instance; còn <code>HomeRepository</code> trả lỗi bằng <code>Future.error(cases.statusText!)</code>, tức ném một <code>String</code> chứ không phải <code>Exception</code>.</li>
+  <li>Thay <code>HomeBinding</code> bằng provider ở tầng trên màn hình: <code>Provider&lt;IHomeRepository&gt;</code> thay <code>Get.lazyPut</code>, <code>context.read</code> thay <code>Get.find</code>. Vì provider không biết vòng đời của GetX, <code>HomeProvider</code> phải được gọi <code>onInit()</code> bằng tay cho tới khi thay nó bằng http hoặc Dio (5.1.1 REST APIs with http and Dio, chưa có bài).</li>
+  <li>Thay <code>HomeController</code> bằng <code>HomeViewModel extends ChangeNotifier</code>; <code>append</code> thay bằng một <code>Command0</code> (lớp <code>Command</code> của <code>compass_app</code>, giải thích ở <a href="changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1</a>) bọc thao tác tải và tự <code>notifyListeners</code> khi bắt đầu, khi kết thúc.</li>
+  <li>Thay <code>controller.obx(onLoading:, onError:)</code> bằng <code>ListenableBuilder</code> nghe <code>Command</code>, rẽ nhánh theo <code>running</code>/<code>error</code>.</li>
+  <li>Màn hình mới mở bằng <code>Navigator</code> thường; các màn hình khác vẫn chạy GetX như cũ trong cùng <code>GetMaterialApp</code>.</li>
+</ol>
+
+<div class="mermaid">
+flowchart LR
+    A["(1) IHomeRepository&lt;br/&gt;giữ nguyên"] --&gt; B["(2) Provider thay Binding&lt;br/&gt;context.read thay Get.find"]
+    B --&gt; C["(3) HomeViewModel&lt;br/&gt;ChangeNotifier + Command0"]
+    C --&gt; D["(4) ListenableBuilder&lt;br/&gt;thay controller.obx"]
+    D --&gt; E["(5) Các màn hình GetX khác&lt;br/&gt;chạy song song"]
+</div>
+
+<pre data-lang="dart"><code>import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+// (3) ViewModel thay GetxController; không còn phụ thuộc package get
+class HomeViewModel extends ChangeNotifier {
+  HomeViewModel({required IHomeRepository homeRepository})
+      : _homeRepository = homeRepository {
+    load = Command0(_load)..execute(); // thay append(...) trong onInit
+  }
+
+  final IHomeRepository _homeRepository;
+  late final Command0&lt;void&gt; load;
+
+  CasesModel? _cases;
+  CasesModel? get cases =&gt; _cases;
+
+  Future&lt;Result&lt;void&gt;&gt; _load() async {
+    try {
+      _cases = await _homeRepository.getCases();
+      return const Result.ok(null);
+    } catch (e) {
+      // HomeRepository gốc ném String (Future.error(statusText)), không phải Exception;
+      // \`on Exception\` sẽ để lọt lỗi đó và Command không bao giờ ở trạng thái error
+      return Result.error(e is Exception ? e : Exception('$e'));
+    } finally {
+      notifyListeners();
+    }
+  }
+}
+
+// (2) provider thay HomeBinding; đặt phía trên màn hình (hoặc ở gốc app)
+Widget buildHomeRoute() {
+  return MultiProvider(
+    providers: [
+      // HomeProvider vẫn extends GetConnect: onInit() (đặt baseUrl, decoder) vốn do
+      // Get.lazyPut gọi, nay phải gọi tay
+      Provider&lt;IHomeProvider&gt;(create: (_) =&gt; HomeProvider()..onInit()),
+      Provider&lt;IHomeRepository&gt;(
+        create: (context) =&gt; HomeRepository(provider: context.read()),
+      ),
+      ChangeNotifierProvider(
+        create: (context) =&gt; HomeViewModel(homeRepository: context.read()),
+      ),
+    ],
+    child: const HomeScreen(),
+  );
+}
+
+// (4) View: rẽ nhánh theo trạng thái Command thay cho controller.obx
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final viewModel = context.watch&lt;HomeViewModel&gt;();
+    return Scaffold(
+      body: Center(
+        child: ListenableBuilder(
+          listenable: viewModel.load,
+          builder: (context, _) {
+            if (viewModel.load.running) return const CircularProgressIndicator();
+            if (viewModel.load.error) {
+              return TextButton(onPressed: viewModel.load.execute, child: const Text('Retry'));
+            }
+            return Text('\${viewModel.cases?.global.totalConfirmed}');
+          },
+        ),
+      ),
+    );
+  }
+}</code></pre>
+
+<p>Cấu trúc ViewModel và <code>Command0</code>/<code>Result</code> chuyển thể từ <code>flutter/samples</code>, <code>compass_app/app/lib/ui/home/view_models/home_viewmodel.dart</code> và <code>compass_app/app/lib/utils/command.dart</code>, <code>utils/result.dart</code>; nút "Retry" là phần thêm. Cách dùng <code>context.read</code> trong <code>create</code> và <code>MultiProvider</code> được giải thích ở <a href="provider.md" target="_blank" rel="noopener">4.2.1 Provider</a>.</p>
+
+<p>Kết quả: màn hình chạy như cũ (vòng xoay rồi con số), nhưng <code>HomeViewModel</code> test được bằng một repository giả mà không cần <code>Get.testMode</code> hay <code>Get.resetInstance()</code>, và màn hình không còn phụ thuộc vòng đời route của GetX. Khi không còn màn hình nào dùng <code>Get.to</code>/<code>Get.find</code> và các class <code>GetConnect</code> đã được thay bằng HTTP client khác, đổi <code>GetMaterialApp</code> về <code>MaterialApp</code> và gỡ package.</p>
+
+<h3>Migrate Redux sang BLoC: cùng bài toán tìm kiếm GitHub</h3>
+
+<p>Redux và BLoC rất gần nhau: action tương ứng event, reducer cộng middleware gộp lại thành handler <code>on&lt;Event&gt;</code>, state bất biến giữ nguyên. Repo <code>felangel/bloc</code> có đúng bài toán trên trong <code>examples/github_search/common_github_search</code>: <code>GithubSearchBloc</code> đăng ký <code>on&lt;TextChanged&gt;(_onTextChanged, transformer: debounce(_duration))</code>, trong đó <code>debounce</code> là một <code>EventTransformer</code> viết bằng <code>stream_transform</code>: <code>(events, mapper) =&gt; events.debounce(duration).switchMap(mapper)</code>. Hai dòng đó thay cả <code>SearchMiddleware</code>: <code>debounce</code> thay <code>Timer</code>, <code>switchMap</code> huỷ handler của từ khoá cũ thay <code>CancelableOperation</code>. Handler gọi <code>emit(SearchStateLoading())</code>, <code>await</code> repository, rồi <code>emit(SearchStateSuccess(...))</code> hoặc <code>emit(SearchStateError(...))</code>, đúng các nhánh reducer cũ. Cơ chế <code>EventTransformer</code> ở <a href="bloc_cubit.md" target="_blank" rel="noopener">4.2.3 BLoC and Cubit</a>; operator <code>switchMap</code> ở <a href="rxdart_reactive_streams.md" target="_blank" rel="noopener">4.2.4 RxDart and Reactive Streams</a>.</p>
+
+<p>Cách migrate: mỗi "slice" của store Redux (một reducer con trong <code>combineReducers</code>) thành một Bloc riêng; component nào chỉ đọc slice đó chuyển từ <code>StoreConnector</code> sang <code>BlocBuilder</code>. Trong thời gian chuyển, middleware có thể dispatch action Redux khi Bloc phát state, để phần còn lại của app vẫn thấy dữ liệu.</p>
+
+<h3>Migrate MobX sang ChangeNotifier hoặc Riverpod</h3>
+
+<p>Store MobX đã là class Dart với method rõ ràng, nên migrate chủ yếu là bỏ codegen: <code>@observable</code> thành field private + getter, <code>@action</code> thành method kết thúc bằng <code>notifyListeners()</code>, <code>@computed</code> thành getter thường (mất cache; nếu tính toán nặng thì tự cache, hoặc chuyển sang Riverpod nơi provider suy ra được cache và tự tính lại theo phụ thuộc). <code>Observer</code> thành <code>ListenableBuilder</code> hoặc <code>context.watch</code>. Khác biệt cần kiểm tra kỹ: MobX chỉ rebuild <code>Observer</code> nào đọc đúng observable đổi, còn <code>notifyListeners</code> báo mọi listener; màn hình có danh sách dài nên tách ViewModel theo item hoặc dùng <code>context.select</code> (<a href="provider.md" target="_blank" rel="noopener">4.2.1 Provider</a>).</p>
+
+<h2>So sánh với các cách tiếp cận khác</h2>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Tiêu chí</th>
+      <th style="padding:8px 12px;text-align:left;">GetX</th>
+      <th style="padding:8px 12px;text-align:left;">Redux</th>
+      <th style="padding:8px 12px;text-align:left;">MobX</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Gần nhất với</td>
+      <td style="padding:8px 12px;">Provider + ChangeNotifier, nhưng DI toàn cục</td>
+      <td style="padding:8px 12px;"><code>Bloc</code> (event → state)</td>
+      <td style="padding:8px 12px;">Riverpod (đồ thị phụ thuộc), ChangeNotifier</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Boilerplate</td>
+      <td style="padding:8px 12px;">Rất ít</td>
+      <td style="padding:8px 12px;">Nhiều: action, reducer, state, connector</td>
+      <td style="padding:8px 12px;">Vừa: annotation, <code>part</code>, build_runner</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Luồng dữ liệu</td>
+      <td style="padding:8px 12px;">Hai chiều, ai giữ controller cũng sửa được</td>
+      <td style="padding:8px 12px;">Một chiều nghiêm ngặt</td>
+      <td style="padding:8px 12px;">Một chiều nếu tự giữ kỷ luật dùng action</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Theo dõi phụ thuộc</td>
+      <td style="padding:8px 12px;">Tự động, biến tĩnh trong lúc build</td>
+      <td style="padding:8px 12px;">Tường minh qua <code>converter</code></td>
+      <td style="padding:8px 12px;">Tự động, đồ thị derivation có computed</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Test</td>
+      <td style="padding:8px 12px;">Cần <code>Get.testMode</code>, <code>Get.resetInstance()</code>; registry toàn cục dễ rò giữa các test</td>
+      <td style="padding:8px 12px;">Reducer thuần, dễ nhất</td>
+      <td style="padding:8px 12px;">Store là class thuần, dễ</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Phạm vi</td>
+      <td style="padding:8px 12px;">State, DI, routing, i18n, HTTP trong một package</td>
+      <td style="padding:8px 12px;">Chỉ state</td>
+      <td style="padding:8px 12px;">Chỉ state</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Bản mới nhất trên pub.dev</td>
+      <td style="padding:8px 12px;"><code>get</code> 4.7.3 (2025-11-24); nhánh 5.0 còn release candidate</td>
+      <td style="padding:8px 12px;"><code>redux</code> 5.0.0 (2021-02-23), <code>flutter_redux</code> 0.10.0 (2022-05-14)</td>
+      <td style="padding:8px 12px;"><code>mobx</code> 2.7.0, <code>flutter_mobx</code> 2.4.0, <code>mobx_codegen</code> 2.8.0 (cùng 2026-09-11)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Publisher</td>
+      <td style="padding:8px 12px;">getx.site</td>
+      <td style="padding:8px 12px;">fluttercommunity.dev (redux), brianegan.com (flutter_redux)</td>
+      <td style="padding:8px 12px;">vyuh.tech</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Flutter Favorite</td>
+      <td style="padding:8px 12px;">Không</td>
+      <td style="padding:8px 12px;">Có (<code>redux</code>, <code>flutter_redux</code>)</td>
+      <td style="padding:8px 12px;">Có (<code>mobx</code>, <code>flutter_mobx</code>)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Số liệu tra trên pub.dev ngày 2026-11-28; cả ba đều có tag <code>is:dart3-compatible</code>. <code>redux</code> và <code>flutter_redux</code> khai báo SDK <code>&lt;3.0.0</code> nhưng có cận dưới từ 2.12 (null safety), nên Dart 3 vẫn chấp nhận theo quy tắc nới cận trên của Dart 3; repo <code>redux.dart</code> không có commit nào sau 3/2023, repo <code>flutter_redux</code> không có commit nào sau 7/2022. Đó là dấu hiệu "ổn định, đóng băng" hơn là "hỏng", nhưng nghĩa là không có ai sửa nếu Flutter thay đổi API nó dùng.</p>
+
+<h2>Khi nào nên và không nên dùng</h2>
+
+<p><strong>Giữ nguyên</strong> thư viện cũ khi app đang chạy ổn, team quen nó, và không có kế hoạch mở rộng lớn. Viết lại tầng state management của một app đang có người dùng là việc tốn kém mà người dùng không thấy được.</p>
+
+<p><strong>Migrate dần</strong> khi gặp một trong các dấu hiệu: bug do vòng đời controller GetX (controller chết sớm hoặc sống mãi) lặp lại; test khó viết vì phụ thuộc toàn cục; team mới không ai đọc được Redux boilerplate; hoặc package chặn việc nâng Flutter. Cách làm an toàn là migrate <strong>từng màn hình, từ dưới lên</strong>: repository và model trước (thường đã độc lập), rồi ViewModel, cuối cùng là widget và điều hướng.</p>
+
+<p><strong>Không chọn cho dự án mới</strong>:</p>
+
+<ul>
+  <li><strong>GetX</strong>: phần lớn rủi ro không nằm ở <code>Obx</code> mà ở việc gộp DI toàn cục, routing và vòng đời vào một package. Khi muốn thay một phần (ví dụ chuyển sang go_router theo khuyến nghị chính thức), bạn phải gỡ cả phần DI và vòng đời đi kèm. Nhánh 5.0 ở trạng thái pre-release từ 2022 (beta từ 1/2022, release candidate từ 2/2023, bản RC mới nhất 2026-06) và đổi API so với 4.x (ví dụ <code>Bindings.dependencies()</code> thành <code>Binding</code> trả về <code>List&lt;Bind&gt;</code>, <code>SuperController</code>/<code>append</code> thành <code>StateController</code>/<code>futurize</code> trong example ở nhánh <code>master</code>), nên tài liệu và code mẫu trên mạng trộn lẫn hai API.</li>
+  <li><strong>Redux</strong>: mô hình vẫn tốt, nhưng <code>Bloc</code> cho cùng lợi ích (event có tên, state bất biến, test theo chuỗi) với hệ sinh thái đang phát triển (bloc_test, bloc_concurrency, DevTools) và ít boilerplate hơn.</li>
+  <li><strong>MobX</strong>: vẫn được bảo trì tích cực năm 2026 và là lựa chọn hợp lý nếu cả team đến từ MobX; với team Android, Riverpod hoặc ChangeNotifier ít khái niệm mới hơn và không cần chạy codegen để thêm một field.</li>
+</ul>
+
+<h2>Sai lầm thường gặp</h2>
+
+<h3>GetX: gọi <code>Get.put(Controller())</code> trong <code>build</code></h3>
+
+<p>README đặt <code>Get.put</code> trong <code>build</code>, nên rất nhiều code làm theo. <code>build</code> có thể chạy nhiều lần; mỗi lần biểu thức <code>Controller()</code> vẫn được đánh giá (constructor chạy, object mới bị bỏ đi) vì đó là tham số, còn registry giữ instance đầu tiên đã đăng ký. Nếu constructor có side effect (mở stream, gọi API) thì side effect chạy lặp lại. Sửa: đăng ký trong <code>Bindings</code> gắn với route (<code>GetPage(binding: ...)</code>), hoặc <code>Get.lazyPut(() =&gt; Controller())</code> để chỉ tạo khi <code>find</code> lần đầu; nếu đang migrate thì chuyển sang provider như ví dụ trên.</p>
+
+<h3>GetX: <code>Obx</code> không cập nhật vì không đọc biến trong builder</h3>
+
+<pre data-lang="dart"><code>// Sai: count được đọc ngoài builder, Obx không ghi nhận gì, và GetX 4.x ném lỗi
+// "the improper use of a GetX has been detected" ngay khi build.
+final label = 'Clicks: \${c.count}';
+return Obx(() =&gt; Text(label));
+
+// Đúng: đọc trong builder
+return Obx(() =&gt; Text('Clicks: \${c.count}'));</code></pre>
+
+<p>Biến thể khó thấy hơn: builder của <code>Obx</code> trả về một widget con có <code>build</code> riêng, và biến <code>.obs</code> được đọc trong <code>build</code> của widget con đó. Lỗi không nổ (nếu builder đọc ít nhất một biến khác), nhưng phần đó không cập nhật. Bọc chỗ đọc thật sự bằng <code>Obx</code> riêng.</p>
+
+<h3>GetX: sửa field bên trong object <code>.obs</code></h3>
+
+<p><code>final profile = UserProfile().obs; profile.value.name = 'An';</code> không phát gì vì tham chiếu không đổi. Gọi <code>profile.refresh()</code> sau khi sửa, hoặc dùng <code>profile.update((p) =&gt; p!.name = 'An')</code>, hoặc tốt hơn là model bất biến với <code>copyWith</code> và gán <code>profile.value = profile.value.copyWith(name: 'An')</code>.</p>
+
+<h3>Redux: sửa state trong reducer</h3>
+
+<pre data-lang="dart"><code>// Sai: sửa list cũ và trả lại chính object cũ
+AppState addNote(AppState state, AddNoteAction action) {
+  state.notes.add(action.note);
+  return state;
+}</code></pre>
+
+<p>Store tạo với <code>distinct: true</code> so <code>state == _state</code> và bỏ qua vì cùng tham chiếu, nên UI đứng yên; với <code>distinct: false</code>, UI rebuild nhưng <code>StoreConnector(distinct: true)</code> so <code>ViewModel</code> cũ và mới cùng trỏ một list đã bị sửa nên cũng không thấy khác. Ngoài ra lịch sử state (cho debug) bị hỏng. Sửa: luôn tạo state mới, <code>state.copyWith(notes: [...state.notes, action.note])</code>.</p>
+
+<h3>Redux: middleware quên gọi <code>next(action)</code></h3>
+
+<p>Action bị "nuốt": reducer không bao giờ nhận được, và middleware phía sau (logger chẳng hạn) cũng không. Triệu chứng là bấm nút không có gì xảy ra, không lỗi. Mọi nhánh của middleware phải kết thúc bằng <code>next(action)</code>, trừ khi bạn cố ý chặn action.</p>
+
+<h3>MobX: quên chạy build_runner hoặc file <code>.g.dart</code> lệch</h3>
+
+<p>Thêm field <code>@observable</code> mới mà không chạy lại <code>dart run build_runner build</code> thì mixin sinh ra không có getter, setter cho field đó: field vẫn đọc ghi được nhưng không ai theo dõi, <code>Observer</code> không cập nhật. Nếu sửa tên class thì lỗi compile ở dòng <code>with _$...</code>. Trong lúc phát triển, chạy <code>dart run build_runner watch</code>; trong CI, kiểm tra file sinh ra khớp với nguồn.</p>
+
+<h3>MobX: <code>@observable List</code> thay vì <code>ObservableList</code></h3>
+
+<p><code>@observable List&lt;Todo&gt; todos = [];</code> chỉ theo dõi phép <strong>gán</strong> <code>todos = ...</code>; <code>todos.add(x)</code> không báo gì. Dùng <code>ObservableList</code> (như example), hoặc gán list mới trong action. <code>Observer</code> không đọc được observable nào sẽ in cảnh báo "No observables detected in the build method of Observer" trong debug, đó là gợi ý đầu tiên để tìm lỗi loại này.</p>
+
+<h2>Lịch sử phát triển</h2>
+
+<ul>
+  <li><strong>2016–2017, Redux đến Dart trước Flutter 1.0</strong>: <code>redux</code> 1.0.0 lên pub.dev tháng 5/2016 như bản port của Redux JavaScript; <code>flutter_redux</code> 0.1.0 (Brian Egan) ra tháng 8/2017. Lúc đó Flutter chưa có giải pháp state chính thức nào, và Redux là mô hình quen thuộc nhất với lập trình viên web chuyển sang.</li>
+  <li><strong>2018–2019, MobX và GetX xuất hiện</strong>: <code>mobx</code> 0.0.1 ra tháng 12/2018, <code>flutter_mobx</code> tháng 1/2019, mang mô hình observable tự theo dõi của MobX JavaScript; <code>mobx</code> 1.0.0 ra tháng 1/2020. <code>get</code> 1.0.0 ra tháng 11/2019, ban đầu nổi tiếng với điều hướng không cần context, sau đó thêm state management và DI. Cũng năm 2019, talk "Pragmatic State Management in Flutter" ở Google I/O giới thiệu provider; trang Options của docs.flutter.dev vẫn liệt kê video này.</li>
+  <li><strong>2021, null safety</strong>: cả ba thư viện ra bản lớn cho null safety: <code>redux</code> 5.0.0 (2/2021), <code>get</code> 4.0.0 (3/2021), <code>mobx</code>/<code>flutter_mobx</code> 2.0.0 (4/2021). Với Redux, đây gần như là đợt cập nhật lớn cuối cùng; <code>flutter_redux</code> 0.10.0 (5/2022) là bản mới nhất.</li>
+  <li><strong>2022–2026, GetX 5 kéo dài</strong>: <code>get</code> 5.0.0-beta.1 ra tháng 1/2022 và đến 2026 vẫn ở dạng release candidate (bản 5.0.0-release-candidate-9.3.3, 6/2026), với nhiều thay đổi API. Nhánh 4.x tiếp tục nhận bản vá tương thích: CHANGELOG của 4.7.0 (2/2025) ghi rõ thêm hỗ trợ wasm để người dùng bản 4 dùng được lâu hơn trong khi bản 5 đang được đưa lên stable; 4.7.3 (11/2025) sửa snackbar cho Flutter 3.38.</li>
+  <li><strong>2024–2026, hướng dẫn chính thức</strong>: docs.flutter.dev ra bộ hướng dẫn kiến trúc dùng MVVM, <code>ChangeNotifier</code> và provider cho DI, với <code>compass_app</code> làm app mẫu. Trang Options về state management chuyển sang chỉ nêu các cách có sẵn và trỏ tới topic <code>#state-management</code> trên pub.dev, không xếp hạng thư viện. MobX chuyển publisher sang vyuh.tech và tiếp tục phát hành (2.6.0 tháng 1/2026, 2.7.0 tháng 9/2026 tập trung vào hiệu năng và độ đúng của hệ reactive).</li>
+</ul>
+
+<h2>Kết nối hệ thống</h2>
+
+<p><strong>Tiên quyết:</strong></p>
+
+<ul>
+  <li><a href="../index.md" target="_blank" rel="noopener">Session 04 Overview</a>: ephemeral state và app state, bảng so sánh tất cả giải pháp.</li>
+  <li><a href="changenotifier_valuenotifier.md" target="_blank" rel="noopener">4.1.1 ChangeNotifier and ValueNotifier</a>: mốc so sánh cho cả ba thư viện, và là đích migrate chính.</li>
+  <li><a href="../../session_03/widgets/inherited_widget.md" target="_blank" rel="noopener">3.1.2 InheritedWidget</a>: <code>StoreProvider</code> của Redux là một <code>InheritedWidget</code>; GetX cố tình bỏ qua cơ chế này.</li>
+  <li><a href="../../session_01/async/streams.md" target="_blank" rel="noopener">1.3.2 Streams</a>: store Redux và <code>Rx</code> của GetX đều báo thay đổi qua stream.</li>
+</ul>
+
+<p><strong>Liên quan:</strong></p>
+
+<ul>
+  <li><a href="provider.md" target="_blank" rel="noopener">4.2.1 Provider</a>: đích migrate cho GetX và MobX, cũng là cách example MobX đưa store xuống cây.</li>
+  <li><a href="riverpod.md" target="_blank" rel="noopener">4.2.2 Riverpod</a>: gần MobX ở ý tưởng đồ thị phụ thuộc và computed có cache.</li>
+  <li><a href="bloc_cubit.md" target="_blank" rel="noopener">4.2.3 BLoC and Cubit</a>: đích migrate tự nhiên cho Redux.</li>
+  <li><a href="rxdart_reactive_streams.md" target="_blank" rel="noopener">4.2.4 RxDart and Reactive Streams</a>: operator <code>switchMap</code>, <code>debounce</code> thay cho middleware Redux.</li>
+  <li><a href="../../../../knowledge/android/docs/session_07/architecture/mvi.md" target="_blank" rel="noopener">Android 7.2.4 MVI</a>: Redux và MVI cùng mô hình intent/action → reducer → state.</li>
+</ul>
+
+<p><strong>Học tiếp:</strong></p>
+
+<ul>
+  <li>8.1.1 GoRouter and Navigator 2.0 (chưa có bài): thay điều hướng <code>Get.to</code> khi gỡ GetX.</li>
+  <li>8.2.2 Dependency Injection (chưa có bài): thay <code>Get.put</code>/<code>Get.find</code> bằng DI có phạm vi rõ ràng.</li>
+  <li>11.1.1 Unit Testing and Mocking (chưa có bài): test ViewModel sau khi migrate.</li>
+</ul>
+
+<h2>Tham khảo</h2>
+
+<ul>
+  <li>pub.dev (truy cập 2026-11-28, kể cả dữ liệu từ <code>https://pub.dev/api/packages/&lt;package&gt;</code>): <a href="https://pub.dev/packages/get" target="_blank" rel="noopener">get</a>, <a href="https://pub.dev/packages/redux" target="_blank" rel="noopener">redux</a>, <a href="https://pub.dev/packages/flutter_redux" target="_blank" rel="noopener">flutter_redux</a>, <a href="https://pub.dev/packages/mobx" target="_blank" rel="noopener">mobx</a>, <a href="https://pub.dev/packages/flutter_mobx" target="_blank" rel="noopener">flutter_mobx</a>, <a href="https://pub.dev/packages/mobx_codegen" target="_blank" rel="noopener">mobx_codegen</a>.</li>
+  <li>GetX: <a href="https://pub.dev/packages/get" target="_blank" rel="noopener">README và CHANGELOG của get 4.7.3</a> (mục "Counter App with GetX", "The Three pillars"); <code>documentation/en_US/dependency_management.md</code> (SmartManagement); source 4.7.3 <code>lib/get_state_manager/src/rx_flutter/rx_obx_widget.dart</code> (<code>ObxState</code>), <code>lib/get_rx/src/rx_types/rx_core/rx_interface.dart</code> (<code>notifyChildren</code>), <code>lib/get_rx/src/rx_types/rx_core/rx_impl.dart</code> (getter/setter <code>value</code>, <code>refresh</code>), <code>lib/get_instance/src/get_instance.dart</code> (<code>put</code>, <code>_insert</code>), <code>lib/get_navigation/src/router_report.dart</code>; thư mục <code>example/</code> trong gói get 4.7.3 tải từ pub.dev (API 4.x), và <a href="https://github.com/jonataslaw/getx/tree/master/example" target="_blank" rel="noopener">example ở nhánh master</a> (API 5.0).</li>
+  <li>Redux: <a href="https://github.com/fluttercommunity/redux.dart" target="_blank" rel="noopener">fluttercommunity/redux.dart</a> (<code>lib/src/store.dart</code>: <code>onChange</code>, <code>distinct</code>, <code>syncStream</code>); <a href="https://github.com/brianegan/flutter_redux" target="_blank" rel="noopener">brianegan/flutter_redux</a> (<code>lib/flutter_redux.dart</code>: <code>StoreProvider</code>, <code>StoreConnector</code>), <a href="https://github.com/brianegan/flutter_redux/tree/master/example/github_search" target="_blank" rel="noopener">example/github_search</a>.</li>
+  <li>MobX: <a href="https://github.com/mobxjs/mobx.dart" target="_blank" rel="noopener">mobxjs/mobx.dart</a>, <a href="https://github.com/mobxjs/mobx.dart/tree/main/mobx_examples/lib/todos" target="_blank" rel="noopener">mobx_examples/lib/todos</a>, <a href="https://github.com/mobxjs/mobx.dart/tree/main/mobx_examples/lib/counter" target="_blank" rel="noopener">counter</a> (<code>counter.g.dart</code>), <a href="https://github.com/mobxjs/mobx.dart/tree/main/mobx_examples/lib/connectivity" target="_blank" rel="noopener">connectivity</a> (<code>ReactionBuilder</code>); <code>mobx/lib/src/core/atom_extensions.dart</code> (<code>reportWrite</code>), <code>mobx/lib/src/core/context.dart</code> (<code>ReactiveWritePolicy</code>), <code>flutter_mobx/lib/src/observer_widget_mixin.dart</code>; <a href="https://mobx.netlify.app" target="_blank" rel="noopener">mobx.netlify.app</a>.</li>
+  <li>BLoC: <a href="https://github.com/felangel/bloc/tree/master/examples/github_search/common_github_search" target="_blank" rel="noopener">felangel/bloc, examples/github_search/common_github_search</a> (<code>GithubSearchBloc</code>, <code>debounce</code> transformer).</li>
+  <li>flutter/samples: <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/ui/home/view_models/home_viewmodel.dart" target="_blank" rel="noopener">compass_app/app/lib/ui/home/view_models/home_viewmodel.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/utils/command.dart" target="_blank" rel="noopener">compass_app/app/lib/utils/command.dart</a>, <a href="https://github.com/flutter/samples/blob/main/compass_app/app/lib/utils/result.dart" target="_blank" rel="noopener">compass_app/app/lib/utils/result.dart</a>.</li>
+  <li>docs.flutter.dev: <a href="https://docs.flutter.dev/data-and-backend/state-mgmt/options" target="_blank" rel="noopener">Approaches to state management</a>, <a href="https://docs.flutter.dev/app-architecture/recommendations" target="_blank" rel="noopener">Architecture recommendations</a>.</li>
 </ul>
     `
   },
@@ -19383,3 +26594,10 @@ FLUTTER_CONTENT['flutter.widgets.responsive_adaptive_layout'] = FLUTTER_CONTENT[
 FLUTTER_CONTENT['flutter.styling.material_cupertino'] = FLUTTER_CONTENT['flutter-material-cupertino-styling'];
 FLUTTER_CONTENT['flutter.styling.assets_fonts_images'] = FLUTTER_CONTENT['flutter-assets-fonts-images'];
 FLUTTER_CONTENT['flutter.styling.localization_i18n'] = FLUTTER_CONTENT['flutter-localization-i18n'];
+FLUTTER_CONTENT['flutter.session04.overview'] = FLUTTER_CONTENT['flutter-session-04-overview'];
+FLUTTER_CONTENT['flutter.state.changenotifier_valuenotifier'] = FLUTTER_CONTENT['flutter-changenotifier-valuenotifier'];
+FLUTTER_CONTENT['flutter.state.provider'] = FLUTTER_CONTENT['flutter-provider'];
+FLUTTER_CONTENT['flutter.state.riverpod'] = FLUTTER_CONTENT['flutter-riverpod'];
+FLUTTER_CONTENT['flutter.state.bloc_cubit'] = FLUTTER_CONTENT['flutter-bloc-cubit'];
+FLUTTER_CONTENT['flutter.state.rxdart_reactive_streams'] = FLUTTER_CONTENT['flutter-rxdart-reactive-streams'];
+FLUTTER_CONTENT['flutter.state.alternatives'] = FLUTTER_CONTENT['flutter-state-alternatives'];
