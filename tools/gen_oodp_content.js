@@ -24,7 +24,24 @@ function parseFrontmatter(src) {
   if (!m) return { meta: {}, body: src };
   const meta = {};
   let currentKey = null;
+  let foldedKey = null;
+  let foldedLines = [];
+  const flushFolded = () => {
+    if (foldedKey) {
+      meta[foldedKey] = foldedLines.join(' ').trim();
+      foldedKey = null;
+      foldedLines = [];
+    }
+  };
   for (const line of m[1].split(/\r?\n/)) {
+    if (foldedKey) {
+      if (/^\s+\S/.test(line)) {
+        foldedLines.push(line.trim());
+        continue;
+      }
+      if (!line.trim()) continue;
+      flushFolded();
+    }
     if (!line.trim()) continue;
     const blockItem = line.match(/^\s*-\s+(.*)$/);
     if (blockItem && currentKey) {
@@ -36,13 +53,17 @@ function parseFrontmatter(src) {
     if (kv) {
       currentKey = kv[1];
       let v = kv[2].trim();
-      if (v.startsWith('[')) {
+      if (v === '>' || v === '|') {
+        foldedKey = currentKey;
+        foldedLines = [];
+      } else if (v.startsWith('[')) {
         meta[currentKey] = v.slice(1, -1).split(',').map(s => s.trim().replace(/^['"]|['"]$/g, '')).filter(Boolean);
       } else {
         meta[currentKey] = v.replace(/^["']|["']$/g, '');
       }
     }
   }
+  flushFolded();
   return { meta, body: src.slice(m[0].length) };
 }
 
@@ -58,12 +79,8 @@ function inline(raw, slugMap) {
   // external link
   s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,
     '<a href="$2" target="_blank" rel="noopener">$1</a>');
-  // internal lesson links: ../xx/file.md hoặc file.md → ?topic=<slug>
-  s = s.replace(/\[([^\]]+)\]\(([^)]+\.md)\)/g, (all, text, href) => {
-    const base = path.basename(href, '.md');
-    const slug = slugMap[base];
-    return slug ? `<a href="index.html?topic=${slug}">${text}</a>` : text;
-  });
+  // internal lesson links: giữ nguyên đường dẫn .md để resolveDocLinks(topicId) trong app.js chuyển sang #<slug>
+  s = s.replace(/\[([^\]]+)\]\(([^)]+\.md(?:#[^)]*)?)\)/g, '<a href="$2">$1</a>');
   return s;
 }
 
@@ -95,7 +112,7 @@ function parseBlocks(body, slugMap) {
     }
 
     // headings
-    const h = line.match(/^(#{1,3})\s+(.*)$/);
+    const h = line.match(/^(#{1,4})\s+(.*)$/);
     if (h) {
       if (h[1].length === 1) { i++; continue; }   // H1 trùng title frontmatter — bỏ qua
       out.push(`<h${h[1].length}>${inline(h[2], slugMap)}</h${h[1].length}>`); i++; continue;
@@ -184,7 +201,7 @@ function parseBlocks(body, slugMap) {
     // paragraph (merge soft-wrapped lines)
     const buf = [];
     while (i < lines.length && lines[i].trim() &&
-      !/^(#{1,3}\s|```|>|\||- |\d+\.\s)/.test(lines[i])) { buf.push(lines[i].trim()); i++; }
+      !/^(#{1,4}\s|```|>|\||- |\d+\.\s)/.test(lines[i])) { buf.push(lines[i].trim()); i++; }
     if (!buf.length) { i++; continue; }   // safety net: luôn tiến để không treo parser
     out.push(`<p>${inline(buf.join(' '), slugMap)}</p>`);
   }
@@ -229,8 +246,9 @@ for (const [p, dir] of files) {
     prerequisites: Array.isArray(meta.prerequisites) ? meta.prerequisites : [],
     related: Array.isArray(meta.related) ? meta.related : [],
     learningOutcomes: Array.isArray(meta.learning_outcomes) ? meta.learning_outcomes : [],
+    knowledgeGap: meta.knowledge_gap || '',
     updatedAt: new Date().toISOString().slice(0, 10),
-    readTime: meta.read_time || '10 phút đọc',
+    readTime: meta.read_time || meta.estimated_reading_time || '10 phút đọc',
     content
   };
 }
