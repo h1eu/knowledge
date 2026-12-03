@@ -1024,8 +1024,8 @@ Sửa: tạo một lần trong `initState`/BLoC và giữ trong field.
 
 - [4.2.5 Alternatives: GetX, Redux, MobX](alternatives_getx_redux.md): các mô hình khác để đọc code cũ.
 - [5.1.4 WebSockets and GraphQL](../../session_05/networking/websockets_graphql.md): nguồn Stream realtime để `merge`/`scan`.
-- 8.2.1 App Architecture and Layers (chưa có bài): đặt pipeline ở repository hay ở tầng state.
-- 11.1.1 Unit Testing and Mocking (chưa có bài): test pipeline thời gian bằng `fake_async` và matcher `emitsInOrder`.
+- [8.2.1 App Architecture and Layers](../../session_08/architecture/app_architecture_layers.md): đặt pipeline ở repository hay ở tầng state.
+- [11.1.1 Unit Testing and Mocking](../../session_11/testing/unit_testing_mocking.md): test pipeline thời gian bằng `fake_async` và matcher `emitsInOrder`.
 
 ## Developer Curiosity Checklist
 

@@ -68,7 +68,7 @@ Dart không có kiểu primitive: `42`, `3.14`, `true`, `null` đều là object
 | `const x = ...` | Không | **Compile-time** | Có, bất biến **sâu** (cả object và mọi thứ bên trong) |
 
 - `final` tương đương `val` của Kotlin; viết kiểu tường minh (`String name = ...`) thay cho `var` vẫn là biến gán lại được.
-- `const` mạnh hơn `const val` của Kotlin: cả `List`, `Map`, `Set` literal và object của class có **const constructor** ([1.2.5 Classes, Mixins and Sealed Types](classes_mixins_sealed.md)) cũng là hằng. Hai biểu thức `const` cùng giá trị được **canonicalize** thành một object duy nhất trong bộ nhớ, lý do Flutter khuyên dùng `const` cho widget không đổi (3.1.1 Stateless and Stateful Widgets, chưa có bài).
+- `const` mạnh hơn `const val` của Kotlin: cả `List`, `Map`, `Set` literal và object của class có **const constructor** ([1.2.5 Classes, Mixins and Sealed Types](classes_mixins_sealed.md)) cũng là hằng. Hai biểu thức `const` cùng giá trị được **canonicalize** thành một object duy nhất trong bộ nhớ, lý do Flutter khuyên dùng `const` cho widget không đổi ([3.1.1 Stateless and Stateful Widgets](../../session_03/widgets/stateless_stateful.md)).
 - Instance field có thể là `final` nhưng không thể là `const`; hằng ở mức class phải viết `static const`.
 
 #### Ví dụ: cấu hình hàng đợi upload ảnh
@@ -518,7 +518,7 @@ LateInitializationError: Field 'selectedCode' has not been initialized.
 Dòng "đang dựng bảng" in đúng một lần và in **sau** "Form đã tạo". `try`/`on` chỉ để in lỗi; exception học ở [1.2.3](control_flow_patterns.md).
 
 > [!WARNING]
-> `late` chuyển lỗi "chưa khởi tạo" từ compile-time sang runtime. Nếu giá trị thật sự có thể vắng mặt, dùng kiểu nullable; chỉ dùng `late` khi vòng đời đảm bảo nó được gán trước khi đọc (ví dụ gán trong `initState` của `State`, học ở 3.1.1 Stateless and Stateful Widgets, chưa có bài).
+> `late` chuyển lỗi "chưa khởi tạo" từ compile-time sang runtime. Nếu giá trị thật sự có thể vắng mặt, dùng kiểu nullable; chỉ dùng `late` khi vòng đời đảm bảo nó được gán trước khi đọc (ví dụ gán trong `initState` của `State`, học ở [3.1.1 Stateless and Stateful Widgets](../../session_03/widgets/stateless_stateful.md)).
 
 ### Generics: type parameter, bound, reified
 

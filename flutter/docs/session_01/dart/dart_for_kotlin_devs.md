@@ -310,7 +310,7 @@ Thêm một khác biệt ít được nhắc: Dart không có structured concurr
 
 ### Hệ sinh thái: pubspec, pub và dart CLI
 
-Phần này ở mức nhận biết, đủ để đọc một project Dart/Flutter; chi tiết ở 2.1.1 Flutter CLI and FVM (chưa có bài) và 2.2.1 pub.dev and Package Management (chưa có bài).
+Phần này ở mức nhận biết, đủ để đọc một project Dart/Flutter; chi tiết ở [2.1.1 Flutter CLI and FVM](../../session_02/setup/flutter_cli_fvm.md) và [2.2.1 pub.dev and Package Management](../../session_02/tooling/pub_package_management.md).
 
 | Vai trò | Kotlin/Android | Dart/Flutter |
 |---|---|---|
@@ -639,7 +639,7 @@ class ResultsViewModel extends ChangeNotifier {
 }
 ```
 
-Dòng cuối của bảng là chỗ dễ dính bug nhất: `dispose()` ViewModel khi `_search` còn chờ repository thì `notifyListeners()` sau đó vẫn chạy và báo lỗi ở debug, nên phải kiểm tra object còn được dùng trước khi cập nhật state. Cơ chế `ChangeNotifier` học ở [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md); Command pattern và cách truyền dependency học ở 8.2.3 Design Patterns in Flutter và 8.2.2 Dependency Injection (chưa có bài).
+Dòng cuối của bảng là chỗ dễ dính bug nhất: `dispose()` ViewModel khi `_search` còn chờ repository thì `notifyListeners()` sau đó vẫn chạy và báo lỗi ở debug, nên phải kiểm tra object còn được dùng trước khi cập nhật state. Cơ chế `ChangeNotifier` học ở [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md); Command pattern và cách truyền dependency học ở [8.2.3 Design Patterns in Flutter](../../session_08/architecture/design_patterns_flutter.md) và [8.2.2 Dependency Injection](../../session_08/architecture/dependency_injection.md).
 
 Chuyển thể từ `compass_app/app/lib/ui/results/view_models/results_viewmodel.dart` và `compass_app/app/lib/utils/command.dart` trong flutter/samples.
 
@@ -732,7 +732,7 @@ Dart tiến dần về phía Kotlin qua từng bản lớn, nên các bài "Dart
 - **Vị trí trong Session**: bài mở đầu của [Session 01: Dart Foundations](../index.md). Bảng ánh xạ là mục lục ngược cho các Topic:
   - [1.2.1 Variables and Types](variables_and_types.md), [1.2.2 Functions and Operators](functions_operators.md), [1.2.3 Control Flow and Patterns](control_flow_patterns.md), [1.2.4 Collections and Functional APIs](collections_functional.md), [1.2.5 Classes, Mixins and Sealed Types](classes_mixins_sealed.md).
   - [1.3.1 Futures and Async/Await](../async/futures_async_await.md), [1.3.2 Streams](../async/streams.md), [1.3.3 Isolates](../async/isolates.md).
-- **Học tiếp**: 1.2.1 theo thứ tự mục lục. Hệ sinh thái mở rộng ở 2.1.1 Flutter CLI and FVM (chưa có bài) và 2.2.1 pub.dev and Package Management (chưa có bài); đo hiệu năng đúng ở 2.2.2 DevTools and Debugging (chưa có bài) và 10.2.1 Memory Management and Profiling (chưa có bài).
+- **Học tiếp**: 1.2.1 theo thứ tự mục lục. Hệ sinh thái mở rộng ở [2.1.1 Flutter CLI and FVM](../../session_02/setup/flutter_cli_fvm.md) và [2.2.1 pub.dev and Package Management](../../session_02/tooling/pub_package_management.md); đo hiệu năng đúng ở [2.2.2 DevTools and Debugging](../../session_02/tooling/devtools_debugging.md) và [10.2.1 Memory Management and Profiling](../../session_10/performance/memory_profiling.md).
 
 ## Developer Curiosity Checklist
 

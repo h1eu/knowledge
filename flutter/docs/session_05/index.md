@@ -67,7 +67,7 @@ Ba lựa chọn không loại trừ nhau; một app thường dùng REST làm ch
 | Tình huống điển hình | Hồ sơ, danh sách, form, upload | Chat, trạng thái "đang gõ", vị trí theo thời gian thực | Màn hình gom dữ liệu từ nhiều nguồn, nhiều client khác nhau dùng chung backend |
 
 > [!TIP]
-> Câu hỏi thực dụng: "Nếu dữ liệu tới chậm 30 giây có sao không?" Không sao thì REST kèm kéo làm mới là đủ. Có sao, và chỉ server biết khi nào có thay đổi, thì cần một kênh server đẩy (WebSocket, subscription, hoặc push notification ở 7.1.4 Push Notifications (FCM) (chưa có bài) khi app không mở). GraphQL là câu hỏi về hình dạng dữ liệu, không phải về thời gian thực.
+> Câu hỏi thực dụng: "Nếu dữ liệu tới chậm 30 giây có sao không?" Không sao thì REST kèm kéo làm mới là đủ. Có sao, và chỉ server biết khi nào có thay đổi, thì cần một kênh server đẩy (WebSocket, subscription, hoặc push notification ở [7.1.4 Push Notifications (FCM)](../session_07/firebase/push_notifications_fcm.md) khi app không mở). GraphQL là câu hỏi về hình dạng dữ liệu, không phải về thời gian thực.
 
 ## Lỗi mạng và trải nghiệm offline
 
@@ -82,7 +82,7 @@ Mạng trên điện thoại là thứ không đáng tin nhất trong app. Sessi
 | Token hết hạn (401) | Status 401 | Interceptor refresh, refresh thất bại thì logout | 5.1.3 |
 | Kết nối realtime rớt | Stream đóng, `WebSocketChannelException` | Reconnect có backoff, đồng bộ lại | 5.1.4 |
 
-Trải nghiệm offline thật (đọc dữ liệu cũ khi mất mạng, ghi tạm rồi đồng bộ sau) cần lưu trữ cục bộ, là nội dung Session 06: 6.1.1 SharedPreferences and Secure Storage (chưa có bài) và 6.1.2 SQLite, Drift and Hive (chưa có bài). Ở Session 05, repository là chỗ đặt quyết định đó, nên khi thêm cache cục bộ, ViewModel không đổi.
+Trải nghiệm offline thật (đọc dữ liệu cũ khi mất mạng, ghi tạm rồi đồng bộ sau) cần lưu trữ cục bộ, là nội dung Session 06: [6.1.1 SharedPreferences and Secure Storage](../session_06/storage/preferences_secure_storage.md) và [6.1.2 SQLite, Drift and Hive](../session_06/storage/sqlite_drift_hive.md). Ở Session 05, repository là chỗ đặt quyết định đó, nên khi thêm cache cục bộ, ViewModel không đổi.
 
 > [!WARNING]
 > Biết thiết bị đang có Wi-Fi hay dữ liệu di động không có nghĩa là gọi được server: mạng có thể bị chặn bởi captive portal hoặc server có thể đang lỗi. Dùng trạng thái kết nối để gợi ý UI ("Đang offline") và để thử lại khi có mạng, không dùng nó thay cho việc xử lý lỗi của từng request.
@@ -129,7 +129,7 @@ Bạn sẵn sàng sang Session 06 khi làm được các việc sau mà không c
 
 ## Học tiếp
 
-Session 06 đưa dữ liệu đã tải vào lưu trữ cục bộ: 6.1.1 SharedPreferences and Secure Storage (chưa có bài) cho tuỳ chọn và token, 6.1.2 SQLite, Drift and Hive (chưa có bài) cho cache offline, 6.1.3 File System and Path Provider (chưa có bài) cho file tải về. Firebase như một backend thay cho REST tự viết ở 7.1.1 Firebase Setup and Authentication (chưa có bài). Điều hướng theo trạng thái đăng nhập ở 8.1.1 GoRouter and Navigator 2.0 (chưa có bài); tầng service, repository và DI được hệ thống hoá ở 8.2.1 App Architecture and Layers (chưa có bài) và 8.2.2 Dependency Injection (chưa có bài); test service bằng mock ở 11.1.1 Unit Testing and Mocking (chưa có bài).
+Session 06 đưa dữ liệu đã tải vào lưu trữ cục bộ: [6.1.1 SharedPreferences and Secure Storage](../session_06/storage/preferences_secure_storage.md) cho tuỳ chọn và token, [6.1.2 SQLite, Drift and Hive](../session_06/storage/sqlite_drift_hive.md) cho cache offline, [6.1.3 File System and Path Provider](../session_06/storage/files_path_provider.md) cho file tải về. Firebase như một backend thay cho REST tự viết ở [7.1.1 Firebase Setup and Authentication](../session_07/firebase/firebase_auth_setup.md). Điều hướng theo trạng thái đăng nhập ở [8.1.1 GoRouter and Navigator 2.0](../session_08/navigation/go_router_navigator2.md); tầng service, repository và DI được hệ thống hoá ở [8.2.1 App Architecture and Layers](../session_08/architecture/app_architecture_layers.md) và [8.2.2 Dependency Injection](../session_08/architecture/dependency_injection.md); test service bằng mock ở [11.1.1 Unit Testing and Mocking](../session_11/testing/unit_testing_mocking.md).
 
 ## Tham khảo
 

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Đường đi của thay đổi dở dang qua ngăn xếp refs/stash khi push, switch và pop",
+    "output": "website/archify/git/git-stash-stack.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "default": { "label": "lệnh chuyển nhánh hoặc vá bug trên main" },
+        "emphasis": { "label": "cất code dở vào stash@{0} hoặc trả lại về Working Dir" },
+        "dashed": { "label": "làm sạch Working Dir / tham chiếu stash apply giữ lại" }
+      }
+    }
+  },
+  "participants": [
+    { "id": "dev", "type": "frontend", "label": "Bạn (Terminal)", "sublabel": "đang sửa dở filter.js" },
+    { "id": "wd", "type": "external", "label": "Working Dir & Index", "sublabel": "thay đổi chưa commit" },
+    { "id": "stash", "type": "database", "label": "Ngăn xếp refs/stash", "sublabel": "lưu cục bộ LIFO" },
+    { "id": "branch", "type": "backend", "label": "Nhánh main / feature", "sublabel": "switch qua lại" }
+  ],
+  "segments": [
+    { "from": 160, "to": 370, "label": "(1)–(3) git stash push -m: cất việc dở, trả Working Dir sạch" },
+    { "from": 385, "to": 520, "label": "(4)–(5) switch main vá bug Safari, commit & push" },
+    { "from": 535, "to": 715, "label": "(6)–(8) về feature/filter -> stash pop lấy lại việc dở" }
+  ],
+  "messages": [
+    { "id": "m1", "from": "dev", "to": "wd", "y": 190, "label": "(1) git stash push -m \"filter - thiếu validate\"", "note": "Đang sửa dở filter.js nên Git chặn switch sang nhánh khác" },
+    { "id": "m2", "from": "wd", "to": "stash", "y": 260, "label": "(2) đóng gói thay đổi (Index + Working) vào stash@{0}", "variant": "emphasis", "note": "Nằm ngoài lịch sử branch và chỉ lưu trên máy bạn (không push được)" },
+    { "id": "m3", "from": "wd", "to": "dev", "y": 330, "label": "(3) Working tree clean — cây thư mục sạch ngay lập tức", "variant": "dashed" },
+    { "id": "m4", "from": "dev", "to": "branch", "y": 415, "label": "(4) git switch main && git pull", "note": "Chuyển nhánh trơn tru để xử lý nóng bug Safari trong 15 phút" },
+    { "id": "m5", "from": "branch", "to": "dev", "y": 480, "label": "(5) fix bug -> git commit -am ... && git push" },
+    { "id": "m6", "from": "dev", "to": "branch", "y": 565, "label": "(6) git switch feature/filter" },
+    { "id": "m7", "from": "dev", "to": "stash", "y": 610, "label": "(7) git stash pop", "variant": "emphasis", "note": "Lấy stash@{0} trả lại và xóa khỏi ngăn xếp (apply thì giữ lại)" },
+    { "id": "m8", "from": "stash", "to": "wd", "y": 675, "label": "(8) khôi phục filter.js về đúng trạng thái sửa dở", "variant": "emphasis" }
+  ],
+  "activations": [
+    { "participant": "wd", "from": 185, "to": 345, "type": "external" },
+    { "participant": "stash", "from": 255, "to": 690, "type": "database" },
+    { "participant": "branch", "from": 410, "to": 580, "type": "backend" },
+    { "participant": "wd", "from": 670, "to": 695, "type": "external" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Stash khác Commit ở đâu?",
+      "items": [
+        "Commit nằm vĩnh viễn trong lịch sử nhánh và chia sẻ qua push được",
+        "Stash là ngăn xếp tạm ngoài lịch sử, chỉ nằm local trên máy bạn"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Đừng quên file Untracked",
+      "items": [
+        "Mặc định git stash bỏ qua file mới tạo chưa từng git add",
+        "Thêm cờ -u (git stash push -u -m \"...\") để cất cả file mới"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "pop vs apply",
+      "items": [
+        "git stash pop = lấy bản mới nhất ra áp vào thư mục rồi xóa khỏi ngăn xếp",
+        "git stash apply = lấy ra dùng nhưng giữ lại bản sao phòng khi pop gặp conflict"
+      ]
+    }
+  ]
+}

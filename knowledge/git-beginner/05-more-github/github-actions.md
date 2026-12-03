@@ -32,6 +32,7 @@ graph LR
     W --> J["Job<br/>chạy trên runner VM"]
     J --> S1["Step"] --> S2["Step"] --> S3["Step"]
 ```
+<!-- dd: git-ci-pipeline -->
 
 - **Event**: sự kiện khởi phát — push, mở/cập nhật PR, lịch cron...
 - **Workflow**: file YAML tại `.github/workflows/` — đường dẫn này cứng, đặt sai là không bao giờ chạy.

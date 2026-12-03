@@ -30,6 +30,17 @@ Cùng mục tiêu "hủy commit X", hai con đường đối lập:
 | Lịch sử | Giữ nguyên + thêm mới | Mất dấu commit cũ |
 | An toàn trên branch chung | Có | Không |
 
+```mermaid
+graph LR
+    subgraph "git revert (chuẩn trên main)"
+        R1["7d6e5f4"] --> R2["9a8b7c6 (lỗi)"] --> R3["1f2e3d4 (Revert - thêm mới)"]
+    end
+    subgraph "git reset --hard (chỉ nhánh cá nhân)"
+        H1["7d6e5f4 (lùi về đây)"] -.->|"bỏ rơi"| H2["9a8b7c6"]
+    end
+```
+<!-- archify: git-revert-vs-reset | So sánh git revert trên nhánh chung và git reset --hard trên nhánh cá nhân -->
+
 ## Cách chuẩn trên main: git revert
 
 ```bash

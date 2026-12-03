@@ -80,7 +80,7 @@ Cần một cơ chế để widget ở sâu **tự tìm** giá trị từ tổ t
 
 ## Cách hoạt động
 
-Phần này dùng hai khái niệm của [3.1.1 Stateless and Stateful Widgets](stateless_stateful.md): `BuildContext` chính là `Element`, tức vị trí của widget trong cây; và `setState` đánh dấu element là dirty để frame sau build lại. Cây Element và cách nó đối chiếu widget cũ/mới được học kỹ ở 10.1.1 Three Trees (chưa có bài).
+Phần này dùng hai khái niệm của [3.1.1 Stateless and Stateful Widgets](stateless_stateful.md): `BuildContext` chính là `Element`, tức vị trí của widget trong cây; và `setState` đánh dấu element là dirty để frame sau build lại. Cây Element và cách nó đối chiếu widget cũ/mới được học kỹ ở [10.1.1 Three Trees: Widget, Element, RenderObject](../../session_10/internals/three_trees_rendering.md).
 
 ### 1. Tra cứu theo kiểu và quy tắc "gần nhất thắng"
 
@@ -234,7 +234,7 @@ class EventCopyButton extends StatelessWidget {
 
 `Event` (có `title`, `date`) là model của `date_planner/lib/event.dart`.
 
-**Kết quả**: bật theo dõi rebuild trong DevTools (2.2.2 DevTools and Debugging, chưa có bài): khi đổi định dạng, `EventDateLabel` build lại còn `EventCopyButton` thì không, nhưng chuỗi chép vào clipboard vẫn theo định dạng đúng (sau khi chuyển sang 12 giờ, chuỗi chép ra có dạng "Game Night, 8:00 PM" thay cho "Game Night, 20:00").
+**Kết quả**: bật theo dõi rebuild trong DevTools ([2.2.2 DevTools and Debugging](../../session_02/tooling/devtools_debugging.md)): khi đổi định dạng, `EventDateLabel` build lại còn `EventCopyButton` thì không, nhưng chuỗi chép vào clipboard vẫn theo định dạng đúng (sau khi chuyển sang 12 giờ, chuỗi chép ra có dạng "Game Night, 8:00 PM" thay cho "Game Night, 20:00").
 
 ### 3. updateShouldNotify: quyết định có báo hay không
 
@@ -432,7 +432,7 @@ Chuyển thể từ `date_planner/lib/main.dart`, `event_list.dart`, `event_row.
 **Kết quả**: tắt "24-Hour Time" trên `HourFormatSwitch`, mọi giờ trong danh sách sự kiện đổi sang dạng `8:00 PM` trong frame kế tiếp. Với theo dõi rebuild trong DevTools, ngoài `HourFormatHost` và `HourFormatScope` (bước 5, 9), chỉ `EventDateLabel` và `HourFormatSwitch` (cùng widget con của chúng) tăng bộ đếm rebuild; `EventRow`, icon sự kiện và chính `EventList` thì không.
 
 > [!IMPORTANT]
-> Bước (9) là lý do pattern "StatefulWidget giữ state, nhận `child` từ bên ngoài, bọc `child` trong `InheritedWidget`" hiệu quả. Nếu `_HourFormatHostState.build` tự tạo `EventList()` (không `const`) thay vì dùng `widget.child`, mỗi lần đổi định dạng cả danh sách build lại. Cơ chế "cùng instance thì dừng" của `updateChild` được học ở [3.1.1 Stateless and Stateful Widgets](stateless_stateful.md) và 10.2.2 Build Cost Optimization and Const (chưa có bài).
+> Bước (9) là lý do pattern "StatefulWidget giữ state, nhận `child` từ bên ngoài, bọc `child` trong `InheritedWidget`" hiệu quả. Nếu `_HourFormatHostState.build` tự tạo `EventList()` (không `const`) thay vì dùng `widget.child`, mỗi lần đổi định dạng cả danh sách build lại. Cơ chế "cùng instance thì dừng" của `updateChild` được học ở [3.1.1 Stateless and Stateful Widgets](stateless_stateful.md) và [10.2.2 Build Cost Optimization and Const](../../session_10/performance/build_optimization_const.md).
 
 ### 5. Quy ước of và maybeOf, và đóng gói InheritedWidget
 
@@ -441,11 +441,22 @@ Quy ước của framework (ghi trong API docs của `InheritedWidget`) là cung
 - `maybeOf(context)`: trả về kiểu nullable, `null` khi không có scope phía trên; dùng khi có giá trị dự phòng.
 - `of(context)`: trả về kiểu non-null, thường gọi `maybeOf` rồi `assert` với thông báo lỗi rõ ràng.
 
+```dart
+static bool? maybeOf(BuildContext context) =>
+    context.dependOnInheritedWidgetOfExactType<HourFormatScope>()?.use24HourFormat;
+
+static bool of(BuildContext context) {
+  final value = maybeOf(context);
+  assert(value != null, 'Không tìm thấy HourFormatScope phía trên context này.');
+  return value!;
+}
+```
+
 Hai method này thường trả về **dữ liệu** chứ không phải widget (`Theme.of` trả về `ThemeData`), và `InheritedWidget` thường là **class private** nằm sau một widget công khai. `Theme` build ra `_InheritedTheme`; `Form` có `FormState` build ra `_FormScope`, và `Form.of(context)` trả về chính `FormState` để gọi `validate()`. Pattern này tách hai vai: `State` sở hữu dữ liệu và vòng đời (tạo, `dispose`), `InheritedWidget` private chỉ lo phân phối và báo thay đổi. Phần Ví dụ thực tế xem scope đăng nhập của sample `navigation_and_routing` theo đúng hai vai này: `State` của app sở hữu `BookstoreAuth`, `BookstoreAuthScope` chỉ phân phối.
 
 ### 6. InheritedNotifier: báo theo Listenable
 
-Ở phần 4, giá trị đổi phải đi qua `setState` của tổ tiên. Nhiều khi dữ liệu đã nằm trong một `Listenable`, object tự phát tín hiệu khi đổi (học ở 4.1.1 ChangeNotifier and ValueNotifier, chưa có bài; ở đây chỉ cần biết `ValueNotifier<T>` gọi các listener mỗi khi `value` được gán giá trị khác). `InheritedNotifier<T extends Listenable>` nối thẳng tín hiệu đó vào cơ chế notify:
+Ở phần 4, giá trị đổi phải đi qua `setState` của tổ tiên. Nhiều khi dữ liệu đã nằm trong một `Listenable`, object tự phát tín hiệu khi đổi (học ở [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md); ở đây chỉ cần biết `ValueNotifier<T>` gọi các listener mỗi khi `value` được gán giá trị khác). `InheritedNotifier<T extends Listenable>` nối thẳng tín hiệu đó vào cơ chế notify:
 
 - Widget giữ field `notifier`. `updateShouldNotify` mặc định chỉ trả về `true` khi `notifier` là **object khác** (`oldWidget.notifier != notifier`).
 - Element của nó (`_InheritedNotifierElement`) `addListener` vào `notifier`. Khi `notifier` phát tín hiệu, element tự `markNeedsBuild()` và ghi nhớ "có thay đổi"; ở lần build kế tiếp, nó gọi `notifyClients` để báo mọi dependent.
@@ -490,9 +501,6 @@ class UnreadCountScope extends InheritedNotifier<ValueNotifier<int>> {
     final scope = context.dependOnInheritedWidgetOfExactType<UnreadCountScope>(); // (2)
     return scope?.notifier?.value ?? 0;
   }
-
-  static ValueNotifier<int> counterOf(BuildContext context) =>
-      context.getInheritedWidgetOfExactType<UnreadCountScope>()!.notifier!;
 }
 
 // lib/inbox/inbox_host.dart
@@ -567,15 +575,15 @@ Ví dụ thật nằm ngay trong framework: từ Flutter 3.10, `MediaQuery` là 
 
 ```mermaid
 flowchart TD
-    A["(2) MediaQuery mới, viewInsets đổi"] --> B{"updateShouldNotify: data khác?"}
-    B -- "không" --> Z[Không ai được báo]
-    B -- "có" --> C["Duyệt từng dependent"]
-    C --> D{"Set aspect của dependent"}
-    D -- "rỗng, gọi MediaQuery.of" --> R1[Build lại]
-    D -- "size, gọi sizeOf" --> E{"(3) size đổi?"}
-    E -- "không" --> S1[Bỏ qua]
-    D -- "viewInsets, gọi viewInsetsOf" --> F{"(4) viewInsets đổi?"}
-    F -- "có" --> R2[Build lại]
+    A["(2) MediaQuery mới<br/>(viewInsets đổi)"] --> B{"updateShouldNotify<br/>(data khác?)"}
+    B -->|"Không"| Z["Không báo ai"]
+    B -->|"Có"| C["Duyệt từng dependent"]
+    C --> D{"Set aspect đã đăng ký"}
+    D -->|"Rỗng<br/>(MediaQuery.of)"| R1["Build lại"]
+    D -->|"{size}<br/>(sizeOf)"| E{"(3) size đổi?"}
+    E -->|"Không"| S1["Bỏ qua"]
+    D -->|"{viewInsets}<br/>(viewInsetsOf)"| F{"(4) viewInsets đổi?"}
+    F -->|"Có"| R2["Build lại"]
 ```
 
 ```dart
@@ -719,7 +727,7 @@ Phần này đọc trực tiếp `packages/flutter/lib/src/widgets/framework.dar
 
 **Bài toán**: app thư viện sách cần biết người dùng đã đăng nhập chưa ở mọi route, và nhiều nơi cần **gọi hành động** đăng nhập/đăng xuất (màn Sign in, nút "Sign out" trong Settings). Chỉ widget hiển thị theo trạng thái đăng nhập mới được build lại khi trạng thái đổi.
 
-Thiết kế của sample: `BookstoreAuth extends ChangeNotifier` giữ trạng thái và logic; `BookstoreAuthScope extends InheritedNotifier<BookstoreAuth>` chỉ phân phối. `ChangeNotifier` là một `Listenable` gọi các listener mỗi khi `notifyListeners()` chạy (học ở 4.1.1 ChangeNotifier and ValueNotifier, chưa có bài), nên nó cắm thẳng vào `InheritedNotifier` của phần 6. Sample chỉ có một hàm `BookstoreAuth.of` **đăng ký phụ thuộc**; bản chuyển thể thêm `BookstoreAuth.read` **không đăng ký** để dùng trong callback (phần 2).
+Thiết kế của sample: `BookstoreAuth extends ChangeNotifier` giữ trạng thái và logic; `BookstoreAuthScope extends InheritedNotifier<BookstoreAuth>` chỉ phân phối. `ChangeNotifier` là một `Listenable` gọi các listener mỗi khi `notifyListeners()` chạy (học ở [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md)), nên nó cắm thẳng vào `InheritedNotifier` của phần 6. Sample chỉ có một hàm `BookstoreAuth.of` **đăng ký phụ thuộc**; bản chuyển thể thêm `BookstoreAuth.read` **không đăng ký** để dùng trong callback (phần 2).
 
 **Luồng chạy**:
 
@@ -731,14 +739,18 @@ Thiết kế của sample: `BookstoreAuth extends ChangeNotifier` giữ trạng 
 6. `AuthGate` build lại, thấy `signedIn == false` và trả về `SignInScreen`. `SettingsContent` không build lại vì không phải dependent.
 
 ```mermaid
-flowchart LR
-    A["(1) _BookstoreState tạo BookstoreAuth"] --> B["MaterialApp.builder bọc Navigator bằng BookstoreAuthScope"]
-    B --> C["(2) AuthGate gọi of, là dependent"]
-    B --> D["(3) SettingsContent gọi read, không phụ thuộc"]
-    D --> E["(4) signOut xong, notifyListeners"]
-    E --> F["(5) BookstoreAuthScope notifyClients"]
-    F --> C
-    C --> G["(6) AuthGate build lại, hiện SignInScreen"]
+sequenceDiagram
+    participant App as _BookstoreState
+    participant Scope as BookstoreAuthScope
+    participant Gate as AuthGate (dependent)
+    participant Set as SettingsContent (read)
+    App->>Scope: (1) Bọc Navigator bằng BookstoreAuthScope(auth)
+    Gate->>Scope: (2) BookstoreAuth.of(context) → đăng ký dependent
+    Set->>Scope: (3) Bấm Sign out → BookstoreAuth.read(context) (không phụ thuộc)
+    Set->>App: (4) auth.signOut() → _signedIn = false → notifyListeners()
+    App->>Scope: (5) Element đánh dấu dirty → frame sau notifyClients()
+    Scope->>Gate: (6) AuthGate build lại → hiện SignInScreen
+    Note over Set: SettingsContent không build lại
 ```
 
 ```dart
@@ -846,7 +858,7 @@ class SettingsContent extends StatelessWidget {
 
 Chuyển thể từ `navigation_and_routing/lib/src/auth.dart`, `app.dart` và `screens/settings.dart`; sample dùng `MaterialApp.router` và không override `dispose` (`Bookstore` sống suốt vòng đời app), bản chuyển thể dùng `MaterialApp` với `home` và thêm `dispose` cho đúng vòng đời của notifier. `SignInScreen` (nhận callback `onSignIn` với `Credentials`) giữ nguyên từ `screens/sign_in.dart`; `BookstoreHome` đại diện cho phần màn hình sách, tác giả, Settings của sample.
 
-**Kết quả**: bấm "Sign out" ở Settings thì `AuthGate` chuyển sang `SignInScreen` ngay frame kế tiếp; `SettingsContent` không build lại vì không phải dependent. Đăng nhập ở `SignInScreen` đưa app về `BookstoreHome` theo cùng đường đi. Sample thật không dùng `AuthGate`: việc chuyển màn hình theo trạng thái đăng nhập giao cho `redirect` của GoRouter, với `refreshListenable: auth` để router chạy lại `redirect` mỗi khi `BookstoreAuth` phát tín hiệu (8.1.1 GoRouter and Navigator 2.0, chưa có bài); `redirect` cũng đọc trạng thái bằng `BookstoreAuth.of(context)`, nên scope vẫn giữ vai trò như trên.
+**Kết quả**: bấm "Sign out" ở Settings thì `AuthGate` chuyển sang `SignInScreen` ngay frame kế tiếp; `SettingsContent` không build lại vì không phải dependent. Đăng nhập ở `SignInScreen` đưa app về `BookstoreHome` theo cùng đường đi. Sample thật không dùng `AuthGate`: việc chuyển màn hình theo trạng thái đăng nhập giao cho `redirect` của GoRouter, với `refreshListenable: auth` để router chạy lại `redirect` mỗi khi `BookstoreAuth` phát tín hiệu ([8.1.1 GoRouter and Navigator 2.0](../../session_08/navigation/go_router_navigator2.md)); `redirect` cũng đọc trạng thái bằng `BookstoreAuth.of(context)`, nên scope vẫn giữ vai trò như trên.
 
 > [!NOTE]
 > Hai chỗ bản chuyển thể khác sample, đều để khớp kiến thức của bài. Thứ nhất, sample gọi `BookstoreAuth.of` (có đăng ký phụ thuộc) ngay trong `onPressed` của nút "Sign out" và trong `onSignIn`; code vẫn chạy, nhưng theo phần 2, từ lần bấm đầu widget đó bị ghi vào sổ dependent và build lại theo mọi lần đổi trạng thái đăng nhập. Thứ hai, sample override `==`/`hashCode` của `BookstoreAuth` theo `_signedIn`; bản rút gọn bỏ đi vì `InheritedNotifier` dùng `!=` giữa notifier cũ và mới để quyết định cả việc chuyển listener lẫn `updateShouldNotify`, nên `==` theo giá trị trên một object mutable có thể khiến hai instance khác nhau bị coi là một. Sample không vướng vì chỉ tạo đúng một instance.
@@ -855,7 +867,7 @@ Cặp `of`/`read` chính là ý tưởng của `context.watch<T>()`/`context.rea
 
 ### Ví dụ: inject repository không bao giờ đổi
 
-Sample `compass_app` (app lên lịch trình du lịch) đưa các repository (`DestinationRepository`, `ActivityRepository`, `UserRepository`…) xuống cây ở `config/dependencies.dart`, với hai bộ cài đặt chọn theo entrypoint: `main_development.dart` gọi `runApp(MultiProvider(providers: providersLocal, child: const MainApp()))` với repository đọc dữ liệu local, còn `main_staging.dart` dùng `providersRemote` với repository gọi server. Sample dùng Provider (Session 04), vốn xây trên `InheritedWidget`; riêng `AuthRepository` phát tín hiệu khi trạng thái đăng nhập đổi nên được đưa xuống bằng `ChangeNotifierProvider`, tức trường hợp `InheritedNotifier` của phần 6, không thuộc nhóm "không bao giờ đổi". Viết tay thì là một `InheritedWidget` giữ các object này với `updateShouldNotify` trả về `false`, đọc bằng `getInheritedWidgetOfExactType` vì không cần build lại. Trong widget test (11.1.2 Widget Testing, chưa có bài), chỉ cần bọc widget cần test trong scope chứa bản giả, đúng như cách sample đổi local/remote mà không sửa màn hình nào.
+Sample `compass_app` (app lên lịch trình du lịch) đưa các repository (`DestinationRepository`, `ActivityRepository`, `UserRepository`…) xuống cây ở `config/dependencies.dart`, với hai bộ cài đặt chọn theo entrypoint: `main_development.dart` gọi `runApp(MultiProvider(providers: providersLocal, child: const MainApp()))` với repository đọc dữ liệu local, còn `main_staging.dart` dùng `providersRemote` với repository gọi server. Sample dùng Provider (Session 04), vốn xây trên `InheritedWidget`; riêng `AuthRepository` phát tín hiệu khi trạng thái đăng nhập đổi nên được đưa xuống bằng `ChangeNotifierProvider`, tức trường hợp `InheritedNotifier` của phần 6, không thuộc nhóm "không bao giờ đổi". Viết tay thì là một `InheritedWidget` giữ các object này với `updateShouldNotify` trả về `false`, đọc bằng `getInheritedWidgetOfExactType` vì không cần build lại. Trong widget test ([11.1.2 Widget Testing and Golden Tests](../../session_11/testing/widget_golden_testing.md)), chỉ cần bọc widget cần test trong scope chứa bản giả, đúng như cách sample đổi local/remote mà không sửa màn hình nào.
 
 ### Ví dụ: scope theo luồng nhiều màn hình
 
@@ -871,8 +883,8 @@ Sample chính thức `inherited_theme.0.dart` cho thấy cùng hiện tượng v
 | `InheritedWidget` + `setState` tổ tiên | Chỉ dependent (nếu `child` được giữ nguyên instance) | Dữ liệu môi trường đổi không thường xuyên |
 | `InheritedNotifier` | Chỉ dependent; tổ tiên không build lại | Dữ liệu nằm trong một `Listenable` |
 | `InheritedModel` | Chỉ dependent có aspect bị đổi | Object lớn, nhiều phần đổi độc lập |
-| Provider (4.2.1, chưa có bài) | Như `InheritedWidget`, thêm `select` theo phần | Phần lớn app; bọc `InheritedWidget` sẵn, quản lý `dispose` |
-| Riverpod (4.2.2, chưa có bài) | Widget đang `watch` provider đó | State không phụ thuộc vị trí trong cây |
+| [Provider (4.2.1)](../../session_04/state/provider.md) | Như `InheritedWidget`, thêm `select` theo phần | Phần lớn app; bọc `InheritedWidget` sẵn, quản lý `dispose` |
+| [Riverpod (4.2.2)](../../session_04/state/riverpod.md) | Widget đang `watch` provider đó | State không phụ thuộc vị trí trong cây |
 
 Provider (package `provider` 6.x) xây trực tiếp trên cơ chế này: `InheritedProvider` build ra một `InheritedWidget` private (`_InheritedProviderScope`) với `InheritedElement` tự viết; element đó giữ object, gọi `dispose` khi bị gỡ, và override `updateDependencies`/`notifyDependent` để `select` chỉ báo dependent có phần được chọn đổi, cùng ý tưởng với aspect của `InheritedModel`. Riverpod (`flutter_riverpod` 3.x) chỉ dùng `InheritedWidget` để đưa `ProviderContainer` xuống cây (`ProviderScope` → `UncontrolledProviderScope` → một `InheritedWidget` private); widget `Consumer`/`ConsumerWidget` tự `listen` provider trên container và gọi `markNeedsBuild` khi giá trị đổi, nên việc báo thay đổi không đi qua `notifyClients` và state của Riverpod không gắn vào vị trí trong cây.
 
@@ -894,7 +906,7 @@ Provider (package `provider` 6.x) xây trực tiếp trên cơ chế này: `Inhe
 **Không nên dùng** khi:
 
 - Dữ liệu chỉ đi qua 1–2 tầng: tham số constructor rõ ràng hơn và dễ đọc khi review.
-- Dữ liệu đổi **liên tục** (vị trí cuộn, tiến trình animation từng frame) và có nhiều dependent: dùng `ValueListenableBuilder`/`AnimatedBuilder` đặt sát chỗ cần vẽ, hoặc cơ chế animation ở 9.1.x (chưa có bài).
+- Dữ liệu đổi **liên tục** (vị trí cuộn, tiến trình animation từng frame) và có nhiều dependent: dùng `ValueListenableBuilder`/`AnimatedBuilder` đặt sát chỗ cần vẽ, hoặc cơ chế animation ở [Session 09: Animations](../../session_09/index.md).
 - State nghiệp vụ phức tạp (nhiều nguồn, phụ thuộc lẫn nhau, cần cache): dùng giải pháp ở Session 04, vốn đóng gói sẵn những việc tự viết `InheritedWidget` phải làm tay.
 - Cần đọc giá trị **bên ngoài cây widget** (repository, isolate): `InheritedWidget` chỉ tra được qua `BuildContext`.
 
@@ -962,8 +974,8 @@ Số việc còn lại (`remainingTaskCount`) trên dòng sự kiện không c�
 
 - [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md): `Listenable` dùng với `InheritedNotifier`.
 - [4.2.1 Provider](../../session_04/state/provider.md) và [4.2.2 Riverpod](../../session_04/state/riverpod.md): giải pháp state management xây trên (hoặc đi qua) cơ chế này.
-- 10.1.1 Three Trees (chưa có bài): cây Element, `mount`/`activate`/`deactivate`, nơi `_inheritedElements` được dựng.
-- 10.2.2 Build Cost Optimization and Const (chưa có bài): đo và giảm rebuild.
+- [10.1.1 Three Trees: Widget, Element, RenderObject](../../session_10/internals/three_trees_rendering.md): cây Element, `mount`/`activate`/`deactivate`, nơi `_inheritedElements` được dựng.
+- [10.2.2 Build Cost Optimization and Const](../../session_10/performance/build_optimization_const.md): đo và giảm rebuild.
 
 ## Developer Curiosity Checklist
 
@@ -971,6 +983,8 @@ Số việc còn lại (`remainingTaskCount`) trên dòng sự kiện không c�
 - `updateShouldNotify` được gọi trên widget cũ hay mới, và nếu nó trả về `false` thì chuyện gì không xảy ra?
 - Trong luồng notify, vì sao `EventRow` không build lại dù `HourFormatScope` (tổ tiên của nó) vừa build lại?
 - Viết `InheritedNotifier` mà tạo `ValueNotifier` mới trong `build` thì hậu quả là gì?
+- Tại sao `MediaQuery.of(context).size` làm widget build lại liên tục khi bàn phím trượt lên, còn `MediaQuery.sizeOf(context)` thì không?
+- Vì sao đặt một `InheritedWidget` bên trong màn hình A rồi `Navigator.push` sang màn hình B thì màn hình B không nhìn thấy scope đó?
 
 ## Tham khảo
 

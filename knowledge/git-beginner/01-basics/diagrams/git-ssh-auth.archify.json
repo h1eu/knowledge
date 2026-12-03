@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Cơ chế cặp khóa SSH và bắt tay xác thực với GitHub",
+    "output": "website/archify/git/git-ssh-auth.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "default": { "label": "lệnh tạo khóa hoặc kiểm tra kết nối" },
+        "emphasis": { "label": "chỉ chia sẻ public key hoặc trả chữ ký xác thực" },
+        "dashed": { "label": "thử thách hoặc phản hồi từ GitHub" },
+        "security": { "label": "private key giữ kín tuyệt đối trên máy" }
+      }
+    }
+  },
+  "participants": [
+    { "id": "dev", "type": "frontend", "label": "Bạn (Terminal)", "sublabel": "gõ lệnh ssh / git" },
+    { "id": "sshdir", "type": "database", "label": "~/.ssh/ (Máy bạn)", "sublabel": "chứa cặp khóa" },
+    { "id": "client", "type": "backend", "label": "SSH Client", "sublabel": "ký xác thực" },
+    { "id": "gh", "type": "cloud", "label": "GitHub (git@github.com)", "sublabel": "SSH & GPG keys" }
+  ],
+  "segments": [
+    { "from": 160, "to": 395, "label": "(1)–(3) Tạo cặp khóa ed25519 và chỉ đăng .pub lên GitHub" },
+    { "from": 410, "to": 690, "label": "(4)–(7) ssh -T / git push: GitHub thử thách, máy ký bằng private key" }
+  ],
+  "messages": [
+    { "id": "m1", "from": "dev", "to": "sshdir", "y": 190, "label": "(1) ssh-keygen -t ed25519", "note": "Sinh 2 file: id_ed25519 (private) và id_ed25519.pub (public)" },
+    { "id": "m2", "from": "sshdir", "to": "client", "y": 260, "label": "(2) id_ed25519 giữ kín cục bộ", "variant": "security", "note": "Private key không bao giờ được copy hay push lên mạng" },
+    { "id": "m3", "from": "dev", "to": "gh", "y": 330, "label": "(3) dán nội dung id_ed25519.pub lên GitHub", "variant": "emphasis", "note": "Chỉ đăng bản public vào Settings -> SSH and GPG keys" },
+    { "id": "m4", "from": "dev", "to": "client", "y": 440, "label": "(4) ssh -T git@github.com (hoặc git push)", "note": "URL dạng git@github.com:... kích hoạt SSH thay vì hỏi mật khẩu" },
+    { "id": "m5", "from": "gh", "to": "client", "y": 510, "label": "(5) gửi thử thách ngẫu nhiên (challenge)", "variant": "dashed", "note": "Mã hóa theo public key bạn đã đăng ký trên tài khoản" },
+    { "id": "m6", "from": "client", "to": "sshdir", "y": 580, "label": "(6) đọc id_ed25519 để ký thử thách", "variant": "security", "note": "Chữ ký chứng minh bạn sở hữu private key mà không gửi khóa đi" },
+    { "id": "m7", "from": "client", "to": "gh", "y": 645, "label": "(7) gửi chữ ký -> Hi <username>!", "variant": "emphasis" }
+  ],
+  "activations": [
+    { "participant": "sshdir", "from": 185, "to": 595, "type": "database" },
+    { "participant": "client", "from": 435, "to": 660, "type": "backend" },
+    { "participant": "gh", "from": 325, "to": 660, "type": "cloud" }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Vì sao private key không rời máy?",
+      "items": [
+        "SSH dùng mật mã bất đối xứng: public key để khóa, private key để ký mở",
+        "Nếu lộ id_ed25519 hoặc dán nhầm lên GitHub, ai cũng giả mạo được bạn"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "SSH vs HTTPS",
+      "items": [
+        "git@github.com:... dùng cặp khóa ~/.ssh/, không hỏi mật khẩu khi push/pull",
+        "https://github.com/... cần Personal Access Token nếu chưa lưu credential"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Kiểm tra nhanh khi bị hỏi mật khẩu",
+      "items": [
+        "Chạy git remote -v xem URL có đang là https:// thay vì git@ không",
+        "Chạy ssh -T git@github.com để chắc chắn nhận lời chào Hi <username>!"
+      ]
+    }
+  ]
+}

@@ -45,6 +45,7 @@ graph TD
     H["hotfix/*<br/>tách từ main khi production lỗi"] -->|"merge"| MAIN
     H -->|"merge ngược"| DEV
 ```
+<!-- dd: git-flow -->
 
 | Branch | Sinh ra từ | Đổ về | Nhiệm vụ |
 |---|---|---|---|

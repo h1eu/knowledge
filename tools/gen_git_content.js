@@ -10,6 +10,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const SRC = path.join(ROOT, 'knowledge', 'git-beginner');
 const OUT = path.join(ROOT, 'website', 'git-content.js');
+const DIAGRAMS = path.join(ROOT, 'website', 'diagrams');
 
 const MODULE_LABELS = {
   '01-basics': 'Module 01: Version Control Foundations',
@@ -68,6 +69,16 @@ function inline(raw, slugMap) {
   return s;
 }
 
+function svgOf(file) {
+  const m = fs.readFileSync(path.join(DIAGRAMS, file), 'utf8').match(/<svg[\s\S]*<\/svg>/);
+  if (!m) throw new Error(`Không thấy <svg> trong website/diagrams/${file}`);
+  return m[0];
+}
+function replacePrecedingMermaid(out, html) {
+  if (/^(<div class="mermaid">|<pre><code>)/.test(out[out.length - 1] || '')) out.pop();
+  out.push(html);
+}
+
 // ── Block parser ────────────────────────────────────────────────
 function parseBlocks(body, slugMap) {
   const lines = body.split(/\r?\n/);
@@ -94,6 +105,33 @@ function parseBlocks(body, slugMap) {
       }
       continue;
     }
+
+    // sơ đồ thay thế (dd / archify)
+    const dd = line.match(/^<!--\s*dd:\s*([a-z0-9-]+)\s*-->\s*$/);
+    if (dd) {
+      const slug = dd[1];
+      replacePrecedingMermaid(out, `<div class="dd-diagram" data-dd="${slug}">
+<div class="dd-svg dd-svg-dark">
+${svgOf(`${slug}-dark.html`)}
+</div>
+<div class="dd-svg dd-svg-light">
+${svgOf(`${slug}.html`)}
+</div>
+</div>`);
+      i++;
+      continue;
+    }
+    const archify = line.match(/^<!--\s*archify:\s*([a-z0-9-]+)\s*\|\s*(.+?)\s*-->\s*$/);
+    if (archify) {
+      const [, slug, title] = archify;
+      const src = `archify/git/${slug}.html`;
+      replacePrecedingMermaid(out, `<div class="archify-embed" data-src="${src}" data-title="${escHtml(title)}">
+  <a class="archify-full" href="${src}" target="_blank" rel="noopener">Mở toàn màn hình ↗</a>
+</div>`);
+      i++;
+      continue;
+    }
+    if (/^<!--.*-->\s*$/.test(line.trim())) { i++; continue; }
 
     // headings
     const h = line.match(/^(#{1,3})\s+(.*)$/);
@@ -183,7 +221,7 @@ function parseBlocks(body, slugMap) {
     // paragraph (merge soft-wrapped lines)
     const buf = [];
     while (i < lines.length && lines[i].trim() &&
-      !/^(#{1,3}\s|```|>|\||- |\d+\.\s)/.test(lines[i])) { buf.push(lines[i].trim()); i++; }
+      !/^(#{1,3}\s|```|>|\||- |\d+\.\s|<!--)/.test(lines[i])) { buf.push(lines[i].trim()); i++; }
     if (!buf.length) { i++; continue; }   // safety net: luôn tiến để không treo parser
     out.push(`<p>${inline(buf.join(' '), slugMap)}</p>`);
   }

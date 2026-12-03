@@ -543,7 +543,7 @@ Iterable<String> flatten(Map<String, Object> tree, [String prefix = '']) sync* {
 - **Không đảm bảo ổn định (stable)**: hai phần tử so bằng nhau có thể đổi chỗ. Cần thứ tự xác định thì so thêm tiêu chí phụ trong `compare`, hoặc dùng `mergeSort` (ổn định) của `package:collection`.
 - **`String` so theo mã UTF-16**, không theo ngôn ngữ: chữ hoa đứng trước chữ thường, chữ có dấu tiếng Việt đứng sau `z`. `['Bình', 'Ánh', 'an', 'Châu']..sort()` ra `[Bình, Châu, an, Ánh]`. Số lưu dạng chuỗi sắp theo từng ký tự: `['10', '9', '1']` ra `[1, 10, 9]`.
 
-`dart:core` không có `sortedBy`, `groupBy`, `firstWhereOrNull` như Kotlin. Package **`collection`** (của Dart team, trên pub.dev) bổ sung các extension đó và gần như có mặt trong mọi dự án Flutter: `sortedBy`, `sorted`, `groupListsBy`, `firstWhereOrNull`, `mergeSort`, cùng các lớp equality ở mục Equality. Cách khai báo dependency nằm ở 2.2.1 pub.dev and Package Management (chưa có bài).
+`dart:core` không có `sortedBy`, `groupBy`, `firstWhereOrNull` như Kotlin. Package **`collection`** (của Dart team, trên pub.dev) bổ sung các extension đó và gần như có mặt trong mọi dự án Flutter: `sortedBy`, `sorted`, `groupListsBy`, `firstWhereOrNull`, `mergeSort`, cùng các lớp equality ở mục Equality. Cách khai báo dependency nằm ở [2.2.1 pub.dev and Package Management](../../session_02/tooling/pub_package_management.md).
 
 #### Ví dụ: bảng xếp hạng cùng điểm thì xếp theo tên
 
@@ -891,7 +891,7 @@ Compile qua, crash lúc chạy với `Unsupported operation: Cannot add to an un
   - [1.2.5 Classes, Mixins and Sealed Types](classes_mixins_sealed.md): override `==`/`hashCode` (quyết định phần tử có trùng trong `Set`, key có trùng trong `Map`), immutability và `copyWith`.
   - [1.3.2 Streams](../async/streams.md): `Stream` là phiên bản bất đồng bộ của `Iterable`, `async*` là phiên bản bất đồng bộ của `sync*`, cùng bộ method `map`/`where`/`expand`.
   - [1.1.1 Dart for Kotlin Developers](dart_for_kotlin_devs.md): khác biệt collection Kotlin và Dart ở mức tổng quan.
-- **Học tiếp**: [1.2.5 Classes, Mixins and Sealed Types](classes_mixins_sealed.md) theo thứ tự mục lục. Collection if/for được dùng hằng ngày khi dựng widget tree ([3.1.1 Stateless and Stateful Widgets](../../session_03/widgets/stateless_stateful.md)); `package:collection` được khai báo qua 2.2.1 pub.dev and Package Management (chưa có bài).
+- **Học tiếp**: [1.2.5 Classes, Mixins and Sealed Types](classes_mixins_sealed.md) theo thứ tự mục lục. Collection if/for được dùng hằng ngày khi dựng widget tree ([3.1.1 Stateless and Stateful Widgets](../../session_03/widgets/stateless_stateful.md)); `package:collection` được khai báo qua [2.2.1 pub.dev and Package Management](../../session_02/tooling/pub_package_management.md).
 
 ## Tham khảo
 

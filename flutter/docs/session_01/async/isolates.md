@@ -705,7 +705,7 @@ Ba điều rút ra:
 - `List<int>` 2 triệu phần tử và `Uint8List` 16 MB chiếm bộ nhớ ngang nhau, nhưng list thường tốn khoảng gấp đôi khi gửi: VM phải duyệt từng slot phần tử, còn `Uint8List` được copy nguyên một khối byte liền nhau. Dữ liệu nhị phân nên để ở dạng typed data.
 - Với JSON 1 MB, đi qua `Isolate.run` lâu hơn parse trực tiếp, vì cộng thêm việc tạo isolate và kiểm tra graph `Map`/`List` kết quả trước khi chuyển.
 
-Điện thoại, nhất là máy yếu, chậm hơn máy đo nhiều lần: dùng các con số này để so sánh tương đối, còn ngưỡng thật phải đo trên thiết bị bạn hỗ trợ bằng DevTools (2.2.2 DevTools and Debugging (chưa có bài)).
+Điện thoại, nhất là máy yếu, chậm hơn máy đo nhiều lần: dùng các con số này để so sánh tương đối, còn ngưỡng thật phải đo trên thiết bị bạn hỗ trợ bằng DevTools ([2.2.2 DevTools and Debugging](../../session_02/tooling/devtools_debugging.md)).
 
 #### TransferableTypedData
 
@@ -793,7 +793,7 @@ Giới hạn cần biết ở mức nhận biết:
 
 #### Ví dụ: database nền đọc cờ isDebug từ SharedPreferences
 
-**Bài toán:** đây là phần còn lại của sample `background_isolate_channels`, phần đặt tên cho sample. Trước khi mở `SimpleDatabase`, màn hình chính ghi cờ `isDebug` bằng `SharedPreferencesAsync` (plugin `shared_preferences`, học ở 6.1.1 SharedPreferences and Secure Storage (chưa có bài)), với chú thích rằng giá trị này sẽ được đọc trong isolate của database. Code worker của sample dừng ở bước đăng ký `ensureInitialized`; bài này thêm bước đọc cờ (dùng để quyết định có ghi log chi tiết hay không), tức là worker phải gọi được plugin.
+**Bài toán:** đây là phần còn lại của sample `background_isolate_channels`, phần đặt tên cho sample. Trước khi mở `SimpleDatabase`, màn hình chính ghi cờ `isDebug` bằng `SharedPreferencesAsync` (plugin `shared_preferences`, học ở [6.1.1 SharedPreferences and Secure Storage](../../session_06/storage/preferences_secure_storage.md)), với chú thích rằng giá trị này sẽ được đọc trong isolate của database. Code worker của sample dừng ở bước đăng ký `ensureInitialized`; bài này thêm bước đọc cờ (dùng để quyết định có ghi log chi tiết hay không), tức là worker phải gọi được plugin.
 
 **Luồng chạy:**
 
@@ -1041,7 +1041,7 @@ Chuyển thể từ cookbook "Parse JSON in the background": `Photo` rút gọn 
 
 - **Xử lý ảnh trước khi upload**: decode, resize, nén bằng package Dart thuần như `image` là việc CPU nặng; gói thành hàm top-level nhận và trả `Uint8List`, gọi bằng `Isolate.run`/`compute`.
 - **Mã hoá hoặc nén file bằng plugin native**: background isolate với `RootIsolateToken` như mục 7.
-- **Database cục bộ**: một số thư viện tự chạy database trên isolate riêng (drift có `NativeDatabase.createInBackground`); xem 6.1.2 SQLite, Drift and Hive (chưa có bài).
+- **Database cục bộ**: một số thư viện tự chạy database trên isolate riêng (drift có `NativeDatabase.createInBackground`); xem [6.1.2 SQLite, Drift and Hive](../../session_06/storage/sqlite_drift_hive.md).
 
 ## Khi nào nên và không nên dùng
 
@@ -1184,9 +1184,9 @@ Gọi `SharedPreferences.getInstance()` hay bất kỳ plugin nào trong worker 
 
 **Học tiếp:**
 
-- 2.2.2 DevTools and Debugging (chưa có bài): đo jank và xem các isolate trong DevTools trước khi quyết định tối ưu.
+- [2.2.2 DevTools and Debugging](../../session_02/tooling/devtools_debugging.md): đo jank và xem các isolate trong DevTools trước khi quyết định tối ưu.
 - [5.1.2 JSON Serialization and Codegen](../../session_05/networking/json_serialization_codegen.md): parse model sinh bằng codegen, thường kết hợp với `compute`.
-- 10.2.1 Memory Management and Profiling (chưa có bài): đọc timeline và bộ nhớ khi có nhiều isolate.
+- [10.2.1 Memory Management and Profiling](../../session_10/performance/memory_profiling.md): đọc timeline và bộ nhớ khi có nhiều isolate.
 
 ## Tham khảo
 

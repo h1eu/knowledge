@@ -668,7 +668,7 @@ Hai quyết định thiết kế làm tầng parse bền trong app thật.
 - `data/services/api/model/**` là **API model**: hình dạng đúng như server trả (`UserApiModel` có `id`, `name`, `email`, `picture`; `BookingApiModel` chỉ giữ `destinationRef` và `activitiesRef` dạng chuỗi).
 - `domain/models/**` là **domain model**: thứ app cần (`User` chỉ có `name`, `picture`; `Booking` chứa cả object `Destination` và danh sách `Activity`).
 
-Repository là nơi đổi cái này thành cái kia. Khi server đổi tên một field, chỉ API model và hàm map trong repository đổi; ViewModel và UI không biết. Cái giá là thêm một class và một hàm map cho mỗi tài nguyên; với model mà hai bên trùng hình dạng (compass dùng thẳng `Destination`, `Activity` từ API) thì không cần tách. Kiến trúc tầng đầy đủ là nội dung của 8.2.1 App Architecture and Layers (chưa có bài).
+Repository là nơi đổi cái này thành cái kia. Khi server đổi tên một field, chỉ API model và hàm map trong repository đổi; ViewModel và UI không biết. Cái giá là thêm một class và một hàm map cho mỗi tài nguyên; với model mà hai bên trùng hình dạng (compass dùng thẳng `Destination`, `Activity` từ API) thì không cần tách. Kiến trúc tầng đầy đủ là nội dung của [8.2.1 App Architecture and Layers](../../session_08/architecture/app_architecture_layers.md).
 
 ## Deep Dive: vì sao Flutter đi đường codegen, và macros đã đi đâu
 
@@ -809,7 +809,7 @@ Chuyển thể từ `compass_app/app/lib/data/services/api/model/user/user_api_m
 
 - **Ghép nhiều endpoint thành một domain model**: `BookingRepositoryRemote.getBooking` của compass đọc `BookingApiModel` (chỉ có `destinationRef`, `activitiesRef`), tải danh sách `Destination` và `Activity`, rồi dựng `Booking` chứa object đầy đủ. Đây là trường hợp API model và domain model khác nhau thật sự, không chỉ khác tên field.
 - **Request PATCH chỉ gửi field thay đổi**: hồ sơ người dùng cho phép xoá `bio` (gửi `"bio": null`) khác với không đụng tới `bio` (không gửi key). `@JsonKey(includeIfNull: false)` bỏ key khi giá trị `null`; khi cần phân biệt ba trạng thái, json_serializable 6.14 có `explicitJsonNullWhenNonNullField`.
-- **Cache response để mở app offline**: lưu chuỗi JSON gốc hoặc `jsonEncode(model.toJson())` vào storage (6.1.1 SharedPreferences and Secure Storage (chưa có bài) cho dữ liệu nhỏ, 6.1.2 SQLite, Drift and Hive (chưa có bài) cho dữ liệu lớn); đọc lại đi qua đúng `fromJson`, nên khi model đổi field, dữ liệu cache cũ cũng phải qua được trạm kiểm tra hoặc bị bỏ.
+- **Cache response để mở app offline**: lưu chuỗi JSON gốc hoặc `jsonEncode(model.toJson())` vào storage ([6.1.1 SharedPreferences and Secure Storage](../../session_06/storage/preferences_secure_storage.md) cho dữ liệu nhỏ, [6.1.2 SQLite, Drift and Hive](../../session_06/storage/sqlite_drift_hive.md) cho dữ liệu lớn); đọc lại đi qua đúng `fromJson`, nên khi model đổi field, dữ liệu cache cũ cũng phải qua được trạm kiểm tra hoặc bị bỏ.
 
 ## So sánh với các cách tiếp cận khác
 
@@ -929,7 +929,7 @@ Code từ blog trước 2025: `@freezed class X with _$X` không có `abstract`/
   - [5.1.4 WebSockets and GraphQL](websockets_graphql.md): message WebSocket thường là JSON nhiều loại, dùng union có `unionKey`; GraphQL client sinh model từ schema thay cho json_serializable.
   - [Tổng quan Session 05](../index.md).
 - **Liên quan**: [1.1.1 Dart for Kotlin Developers](../../session_01/dart/dart_for_kotlin_devs.md) (vì sao không có reflection), [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md) (ViewModel nhận `Result`), [4.2.2 Riverpod](../../session_04/state/riverpod.md) (cũng dùng `build_runner`).
-- **Học tiếp**: 2.2.1 pub.dev and Package Management (chưa có bài) cho dev_dependencies và cách chọn package; 6.1.1 SharedPreferences and Secure Storage (chưa có bài) và 6.1.2 SQLite, Drift and Hive (chưa có bài) cho lưu model; 8.2.1 App Architecture and Layers (chưa có bài) cho API model và domain model; 11.1.1 Unit Testing and Mocking (chưa có bài) cho test `fromJson`.
+- **Học tiếp**: [2.2.1 pub.dev and Package Management](../../session_02/tooling/pub_package_management.md) cho dev_dependencies và cách chọn package; [6.1.1 SharedPreferences and Secure Storage](../../session_06/storage/preferences_secure_storage.md) và [6.1.2 SQLite, Drift and Hive](../../session_06/storage/sqlite_drift_hive.md) cho lưu model; [8.2.1 App Architecture and Layers](../../session_08/architecture/app_architecture_layers.md) cho API model và domain model; [11.1.1 Unit Testing and Mocking](../../session_11/testing/unit_testing_mocking.md) cho test `fromJson`.
 
 ## Tham khảo
 

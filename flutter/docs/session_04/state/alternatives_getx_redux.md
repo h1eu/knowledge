@@ -488,7 +488,7 @@ Chuyển thể từ `jonataslaw/getx` bản 4.7.3 trên pub.dev, `example/lib/pa
 Luồng migrate:
 
 1. Giữ nguyên `IHomeRepository`: nó đã là abstract class, không phụ thuộc GetX. Đây là lý do nên migrate từ dưới lên. Lưu ý tầng dưới nữa: `HomeProvider` của example `extends GetConnect` (HTTP client của get) và đặt `baseUrl`, decoder trong `onInit()`, hàm mà `Get.lazyPut` tự gọi khi tạo instance; còn `HomeRepository` trả lỗi bằng `Future.error(cases.statusText!)`, tức ném một `String` chứ không phải `Exception`.
-2. Thay `HomeBinding` bằng provider ở tầng trên màn hình: `Provider<IHomeRepository>` thay `Get.lazyPut`, `context.read` thay `Get.find`. Vì provider không biết vòng đời của GetX, `HomeProvider` phải được gọi `onInit()` bằng tay cho tới khi thay nó bằng http hoặc Dio (5.1.1 REST APIs with http and Dio, chưa có bài).
+2. Thay `HomeBinding` bằng provider ở tầng trên màn hình: `Provider<IHomeRepository>` thay `Get.lazyPut`, `context.read` thay `Get.find`. Vì provider không biết vòng đời của GetX, `HomeProvider` phải được gọi `onInit()` bằng tay cho tới khi thay nó bằng http hoặc Dio ([5.1.1 REST APIs with http and Dio](../../session_05/networking/http_rest_dio.md)).
 3. Thay `HomeController` bằng `HomeViewModel extends ChangeNotifier`; `append` thay bằng một `Command0` (lớp `Command` của `compass_app`, giải thích ở [4.1.1](changenotifier_valuenotifier.md)) bọc thao tác tải và tự `notifyListeners` khi bắt đầu, khi kết thúc.
 4. Thay `controller.obx(onLoading:, onError:)` bằng `ListenableBuilder` nghe `Command`, rẽ nhánh theo `running`/`error`.
 5. Màn hình mới mở bằng `Navigator` thường; các màn hình khác vẫn chạy GetX như cũ trong cùng `GetMaterialApp`.
@@ -693,9 +693,9 @@ Thêm field `@observable` mới mà không chạy lại `dart run build_runner b
 
 **Học tiếp:**
 
-- 8.1.1 GoRouter and Navigator 2.0 (chưa có bài): thay điều hướng `Get.to` khi gỡ GetX.
-- 8.2.2 Dependency Injection (chưa có bài): thay `Get.put`/`Get.find` bằng DI có phạm vi rõ ràng.
-- 11.1.1 Unit Testing and Mocking (chưa có bài): test ViewModel sau khi migrate.
+- [8.1.1 GoRouter and Navigator 2.0](../../session_08/navigation/go_router_navigator2.md): thay điều hướng `Get.to` khi gỡ GetX.
+- [8.2.2 Dependency Injection](../../session_08/architecture/dependency_injection.md): thay `Get.put`/`Get.find` bằng DI có phạm vi rõ ràng.
+- [11.1.1 Unit Testing and Mocking](../../session_11/testing/unit_testing_mocking.md): test ViewModel sau khi migrate.
 
 ## Tham khảo
 

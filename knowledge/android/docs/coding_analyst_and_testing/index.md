@@ -8,10 +8,10 @@ depth: overview
 estimated_reading_time: 7 phút
 tags: [android, session-10, overview, testing, debugging, lint, performance, code-quality]
 prerequisites: [android.thread.working_with_thread, android.architecture.mvvm, android.design_pattern.di.overview, android.async.coroutines, android.jetpack_compose.overview]
-related: [android.testing.debugging, android.testing.unit_testing, android.testing.lint, android.testing.fit_bug_optimization, android.jetpack_compose.remember_recomposition, android.manifest.build_types]
+related: [android.testing.debugging, android.testing.unit_testing, android.testing.ui_automated_testing, android.testing.lint, android.testing.fit_bug_optimization, android.jetpack_compose.remember_recomposition, android.manifest.build_types]
 learning_outcomes:
   - Giải thích được vòng chất lượng code (viết, lint, test, debug, giám sát và tối ưu ở production) và vai trò của từng Topic trong Session 10.
-  - Phân biệt được câu hỏi mà Debugging, Unit Testing, Lint và Fit / Bug Optimization trả lời, cùng công cụ chính của từng Topic.
+  - Phân biệt được câu hỏi mà Debugging, Unit Testing, UI & Automated Testing, Lint và Fit / Bug Optimization trả lời, cùng công cụ chính của từng Topic.
   - Áp dụng được thứ tự học đề xuất và nơi dạy chính của các kiến thức dễ chồng lấn trong session.
 knowledge_gap: >
   Biết rời rạc từng công cụ mà không thấy chúng là các lớp của cùng một vòng thì sẽ chỉ dựa vào một lớp (test tay, hoặc chờ crash report), sửa bug không kèm test chống lặp, và tối ưu hiệu năng theo cảm giác thay vì số đo.
@@ -33,7 +33,7 @@ Không công cụ nào trả lời cả bốn câu; Session 10 dạy bốn nhóm
 ## Sau khi học xong
 
 - Giải thích được vòng chất lượng code (viết, lint, test, debug, giám sát và tối ưu ở production) và vai trò của từng Topic trong Session 10.
-- Phân biệt được câu hỏi mà Debugging, Unit Testing, Lint và Fit / Bug Optimization trả lời, cùng công cụ chính của từng Topic.
+- Phân biệt được câu hỏi mà Debugging, Unit Testing, UI & Automated Testing, Lint và Fit / Bug Optimization trả lời, cùng công cụ chính của từng Topic.
 - Áp dụng được thứ tự học đề xuất và nơi dạy chính của các kiến thức dễ chồng lấn trong session.
 
 ## Vòng chất lượng code là gì?
@@ -72,11 +72,12 @@ flowchart LR
 | Topic | Câu hỏi trả lời | Công cụ chính | Khi nào dùng |
 |---|---|---|---|
 | [10.1 Debugging](debugging.md) | App đang chạy sai ở đâu, vì sao? | Logcat, debugger, stack trace và retrace R8, App Inspection, adb | Đã thấy hành vi sai, cần nguyên nhân gốc |
-| [10.2 Unit Testing](unit_testing.md) | Code có làm đúng hành vi mong đợi, và vẫn đúng sau mỗi lần sửa? | JUnit 4, fake, `runTest`, Turbine, MockWebServer, Robolectric, Espresso, Compose UI test | Viết logic mới, sửa bug, trước khi refactor |
+| [10.2.1 Unit Testing](unit_testing.md) | Logic, coroutine và tầng mạng có chạy đúng và giữ nguyên sau mỗi lần sửa? | JUnit 4, Truth, fake/mock, `runTest`, Turbine, MockWebServer, Room in-memory | Viết logic mới, sửa bug, trước khi refactor |
+| [10.2.2 UI & Automated Testing](ui_automated_testing.md) | Giao diện, bố cục điểm ảnh và luồng đầu-cuối có hoạt động ổn định tự động? | Compose Test (v2), Espresso, Robolectric, Robot Pattern, Roborazzi, UI Automator, Maestro, GMD/Orchestrator | Kiểm tra màn hình, dark mode/font lớn, cấp quyền và smoke E2E |
 | [10.3 Lint](lint.md) | Không cần chạy, code có khớp mẫu lỗi đã biết hoặc vi phạm quy ước không? | Android Lint, baseline, custom lint rule, ktlint, detekt | Mỗi PR, tự động |
 | [10.4 Fit / Bug Optimization](fit_bug_optimization.md) | Trên máy người dùng, app có crash, ANR, leak, giật, chậm không; bản sửa có làm số đo tốt lên? | Crashlytics, Android vitals, LeakCanary, Profiler, JankStats, Macrobenchmark, Baseline Profiles | Sau khi phát hành; khi tối ưu hiệu năng |
 
-Bốn Topic chia theo **thời điểm**: Lint và Unit Testing chạy **trước** khi code tới người dùng, Debugging dùng **bất kỳ lúc nào** có hành vi sai, Fit / Bug Optimization dùng dữ liệu **sau** khi phát hành.
+Năm Topic chia theo **thời điểm**: Lint, Unit Testing và UI & Automated Testing chạy **trước** khi code tới người dùng, Debugging dùng **bất kỳ lúc nào** có hành vi sai, Fit / Bug Optimization dùng dữ liệu **sau** khi phát hành.
 
 > [!NOTE]
 > Bài 10.4 "Fit / Bug Optimization" hiểu "Fit" là "Fix": sửa bug ở production và tối ưu hiệu năng.
@@ -88,7 +89,8 @@ Bốn Topic chia theo **thời điểm**: Lint và Unit Testing chạy **trướ
 | ANR, Main Thread, StrictMode `ThreadPolicy` | [5.2 Working with Thread](../session_05/working_with_thread.md) | 10.4: trace ANR, StrictMode `VmPolicy` |
 | Layout Inspector, đếm recomposition | [9.1 Remember and Recomposition](../jetpack_compose_ui/remember_and_recomposition.md) | 10.1 tóm tắt; 10.4 trỏ về khi xử lý jank |
 | Logcat, debugger, stack trace, retrace bằng `mapping.txt` | 10.1 | 10.4: Crashlytics tự upload mapping |
-| Viết test, test double, test coroutine, UI test | 10.2 | 10.1, 10.4: test chống lặp khi sửa bug |
+| Viết unit test, test double, test coroutine, MockWebServer, DAO | 10.2.1 | 10.1, 10.4: test chống lặp khi sửa bug |
+| Compose UI Test, Espresso, Robolectric, Robot Pattern, Roborazzi, UI Automator, Maestro, GMD | 10.2.2 | 10.2.1 nhắc bản đồ tổng quan; 10.4 đo hiệu năng bằng Macrobenchmark |
 | Profiler, LeakCanary, Crashlytics, Macrobenchmark | 10.4 | 10.1 chỉ trỏ sang |
 | Lint, baseline, custom lint rule | 10.3 | 10.1, 10.4: lint là lớp bắt lỗi sớm hơn |
 | Thay dependency bằng fake qua DI | [7.x Dependency Injection](../session_07/design_pattern/di/overview.md) | 10.2 thay repository bằng fake |
@@ -99,14 +101,15 @@ Bốn Topic chia theo **thời điểm**: Lint và Unit Testing chạy **trướ
 ```mermaid
 flowchart LR
     O["10.0 Overview"] --> D["10.1 Debugging"]
-    D --> T["10.2 Unit Testing"]
-    T --> L["10.3 Lint"]
-    T --> F["10.4 Fit / Bug Optimization"]
+    D --> T1["10.2.1 Unit Testing"]
+    T1 --> T2["10.2.2 UI & Automated Testing"]
+    T2 --> L["10.3 Lint"]
+    T2 --> F["10.4 Fit / Bug Optimization"]
     L --> F
 ```
 
 1. **10.1 trước:** quy trình debug là nền; bước cuối "chứng minh lỗi không quay lại" dẫn sang 10.2.
-2. **10.2 tiếp theo:** test chống lặp dùng ở cả 10.1 và 10.4; custom lint rule ở 10.3 cũng test bằng JUnit.
+2. **10.2.1 rồi 10.2.2:** nắm vững test double và `StandardTestDispatcher` ở 10.2.1 trước khi kiểm thử UI, screenshot và E2E tự động ở 10.2.2.
 3. **10.3 rồi 10.4:** 10.4 nặng nhất nên để cuối, trùng thứ tự mục lục.
 
 ## Ví dụ thực tế
@@ -155,7 +158,7 @@ Kết quả là **lưới dày hơn** ở hai lớp: thêm một test, và một
   - [7.2.3 MVVM](../session_07/architecture/mvvm.md), [Dependency Injection Overview](../session_07/design_pattern/di/overview.md): tách tầng, inject dependency để thay bằng fake khi test.
   - [8.4.3 Coroutines](../session_08/async_threads/coroutines.md): nền của debug và test coroutine.
   - [Session 09 Overview](../jetpack_compose_ui/index.md): UI Compose, được test ở 10.2 và tối ưu ở 10.4.
-- **Trong session:** [10.1 Debugging](debugging.md), [10.2 Unit Testing](unit_testing.md), [10.3 Lint](lint.md), [10.4 Fit / Bug Optimization](fit_bug_optimization.md).
+- **Trong session:** [10.1 Debugging](debugging.md), [10.2.1 Unit Testing](unit_testing.md), [10.2.2 UI & Automated Testing](ui_automated_testing.md), [10.3 Lint](lint.md), [10.4 Fit / Bug Optimization](fit_bug_optimization.md).
 - **Học tiếp:** [Session 11](../cicd_and_publish_store/index.md), đặc biệt [11.4 Github CI](../cicd_and_publish_store/github_ci.md): tự động hoá bước 4 của vòng.
 
 ## Tham khảo

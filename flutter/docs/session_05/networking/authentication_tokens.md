@@ -273,7 +273,7 @@ Server của compass tự ghi rõ token của nó **không hết hạn và khôn
 
 Ai cần biết người dùng đã đăng nhập hay chưa? Router (chặn màn hình cần đăng nhập), màn đăng nhập (chuyển đi khi xong), nút đăng xuất, và tầng mạng (refresh thất bại thì phải đăng xuất). Nếu mỗi nơi tự giữ một cờ `isLoggedIn`, chúng sẽ lệch nhau. Compass đặt **một** nguồn: `AuthRepository` là một `ChangeNotifier` ([4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md)); `GoRouter` nghe nó qua `refreshListenable` và chạy lại `redirect` mỗi khi nó `notifyListeners()`.
 
-GoRouter được học kỹ ở 8.1.1 GoRouter and Navigator 2.0 (chưa có bài). Ở đây chỉ cần hai tham số: `redirect` là hàm được gọi trước mỗi lần điều hướng, trả về đường dẫn mới hoặc `null` để giữ nguyên; `refreshListenable` là một `Listenable` mà khi nó báo, router chạy lại `redirect` cho vị trí hiện tại.
+GoRouter được học kỹ ở [8.1.1 GoRouter and Navigator 2.0](../../session_08/navigation/go_router_navigator2.md). Ở đây chỉ cần hai tham số: `redirect` là hàm được gọi trước mỗi lần điều hướng, trả về đường dẫn mới hoặc `null` để giữ nguyên; `refreshListenable` là một `Listenable` mà khi nó báo, router chạy lại `redirect` cho vị trí hiện tại.
 
 #### Ví dụ: compass_app tự về màn đăng nhập khi đăng xuất
 
@@ -716,7 +716,7 @@ Chuyển thể từ `MaikuB/flutter_appauth` `flutter_appauth/example/lib/main.d
 > [!NOTE]
 > Trên Android, hệ điều hành có thể huỷ Activity của app trong lúc người dùng đang ở trình duyệt. Bản 13.1.0 thêm `resumePendingAuthorization()` để nhận lại kết quả sau khi Activity được tạo lại; example chính thức gọi nó mỗi khi app resume.
 
-Nếu danh tính nằm ở Firebase Authentication, luồng này do SDK Firebase lo; xem 7.1.1 Firebase Setup and Authentication (chưa có bài).
+Nếu danh tính nằm ở Firebase Authentication, luồng này do SDK Firebase lo; xem [7.1.1 Firebase Setup and Authentication](../../session_07/firebase/firebase_auth_setup.md).
 
 ### 8. Lưu token: SharedPreferences hay secure storage
 
@@ -743,7 +743,7 @@ Chuyển thể từ `compass_app/app/lib/data/services/shared_preferences_servic
 
 Với token giả của sample thì đủ; với app thật, SharedPreferences không dành cho bí mật: trên Android nó là file XML (hoặc DataStore) **không mã hoá** trong thư mục dữ liệu của app, trên iOS là `NSUserDefaults` (file plist). Ai có quyền đọc thư mục đó (máy đã root/jailbreak, công cụ debug, bản sao lưu: Auto Backup của Android mặc định gồm shared preferences nếu không loại trừ) là đọc được refresh token, tức "giấy hẹn đổi thẻ" dài hạn.
 
-Production nên lưu token bằng **secure storage**: Keychain trên iOS, và trên Android là dữ liệu mã hoá bằng khoá nằm trong Android Keystore. Package phổ biến là [`flutter_secure_storage`](https://pub.dev/packages/flutter_secure_storage) (11.2.0); từ 10.0.0 trên Android nó dùng cipher riêng (RSA OAEP + AES-GCM) thay cho `EncryptedSharedPreferences` đã bị deprecate. So sánh các lựa chọn lưu trữ, cấu hình chi tiết và bẫy theo nền tảng là phạm vi của 6.1.1 SharedPreferences and Secure Storage (chưa có bài); bài này chỉ dùng ba thao tác `read`, `write`, `delete`:
+Production nên lưu token bằng **secure storage**: Keychain trên iOS, và trên Android là dữ liệu mã hoá bằng khoá nằm trong Android Keystore. Package phổ biến là [`flutter_secure_storage`](https://pub.dev/packages/flutter_secure_storage) (11.2.0); từ 10.0.0 trên Android nó dùng cipher riêng (RSA OAEP + AES-GCM) thay cho `EncryptedSharedPreferences` đã bị deprecate. So sánh các lựa chọn lưu trữ, cấu hình chi tiết và bẫy theo nền tảng là phạm vi của [6.1.1 SharedPreferences and Secure Storage](../../session_06/storage/preferences_secure_storage.md); bài này chỉ dùng ba thao tác `read`, `write`, `delete`:
 
 ```dart
 // data/services/secure_token_store.dart
@@ -984,7 +984,7 @@ List<SingleChildWidget> get providersRemote {
 }
 ```
 
-Chuyển thể từ `compass_app/app/lib/data/repositories/auth/auth_repository_remote.dart`, `data/services/api/auth_api_client.dart` và `config/dependencies.dart`. Phần thêm vào so với sample: `TokenPair`, `refresh`, `RefreshGate`, `TokenSource`, `SecureTokenStore`, Dio. Endpoint `/token` là giả định: server của compass không có refresh. `ChangeNotifierProvider`, `Provider` từ [4.2.1 Provider](../../session_04/state/provider.md); cách tổ chức DI đầy đủ ở 8.2.2 Dependency Injection (chưa có bài).
+Chuyển thể từ `compass_app/app/lib/data/repositories/auth/auth_repository_remote.dart`, `data/services/api/auth_api_client.dart` và `config/dependencies.dart`. Phần thêm vào so với sample: `TokenPair`, `refresh`, `RefreshGate`, `TokenSource`, `SecureTokenStore`, Dio. Endpoint `/token` là giả định: server của compass không có refresh. `ChangeNotifierProvider`, `Provider` từ [4.2.1 Provider](../../session_04/state/provider.md); cách tổ chức DI đầy đủ ở [8.2.2 Dependency Injection](../../session_08/architecture/dependency_injection.md).
 
 **Kết quả**:
 
@@ -1110,11 +1110,11 @@ Lộ ra thế nào: người dùng đi vào thang máy, mất sóng đúng lúc 
 
 **Học tiếp:**
 
-- 6.1.1 SharedPreferences and Secure Storage (chưa có bài): lưu token, cấu hình Keychain/Keystore, sao lưu.
-- 7.1.1 Firebase Setup and Authentication (chưa có bài): khi danh tính do Firebase quản lý.
-- 8.1.1 GoRouter and Navigator 2.0 (chưa có bài): `redirect`, `refreshListenable`, deep link và App Links/Universal Links.
-- 8.2.2 Dependency Injection (chưa có bài): nối `AuthRepository`, `TokenSource`, các Dio.
-- 11.1.1 Unit Testing and Mocking (chưa có bài): test refresh đồng thời bằng client giả.
+- [6.1.1 SharedPreferences and Secure Storage](../../session_06/storage/preferences_secure_storage.md): lưu token, cấu hình Keychain/Keystore, sao lưu.
+- [7.1.1 Firebase Setup and Authentication](../../session_07/firebase/firebase_auth_setup.md): khi danh tính do Firebase quản lý.
+- [8.1.1 GoRouter and Navigator 2.0](../../session_08/navigation/go_router_navigator2.md): `redirect`, `refreshListenable`, deep link và App Links/Universal Links.
+- [8.2.2 Dependency Injection](../../session_08/architecture/dependency_injection.md): nối `AuthRepository`, `TokenSource`, các Dio.
+- [11.1.1 Unit Testing and Mocking](../../session_11/testing/unit_testing_mocking.md): test refresh đồng thời bằng client giả.
 
 ## Developer Curiosity Checklist
 

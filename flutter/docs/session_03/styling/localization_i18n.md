@@ -125,7 +125,7 @@ MaterialApp(
 
 Chuyển thể từ `compass_app/app/lib/ui/search_form/widgets/search_form_date.dart` (ô chọn ngày) và `compass_app/app/lib/main.dart` (danh sách delegate).
 
-**Kết quả:** khi thiết bị đặt tiếng Việt, picker hiện "Chọn phạm vi", nút "Lưu" và tên tháng tiếng Việt (chuỗi của `MaterialLocalizationVi` trong `material_ui` 1.2.0). Lệnh thêm dependency (`flutter pub add`) học ở 2.2.1 pub.dev and Package Management (chưa có bài).
+**Kết quả:** khi thiết bị đặt tiếng Việt, picker hiện "Chọn phạm vi", nút "Lưu" và tên tháng tiếng Việt (chuỗi của `MaterialLocalizationVi` trong `material_ui` 1.2.0). Lệnh thêm dependency (`flutter pub add`) học ở [2.2.1 pub.dev and Package Management](../../session_02/tooling/pub_package_management.md).
 
 > [!WARNING]
 > Từ Flutter 3.50, `GlobalMaterialLocalizations`/`GlobalCupertinoLocalizations` của `flutter_localizations` bị `@Deprecated`, thay bằng bản trong `material_ui`/`cupertino_ui`. Hai bản phục vụ hai kiểu `MaterialLocalizations` **khác nhau** (của `package:flutter/material.dart` cũ và của `material_ui`), nên delegate bản cũ không cấp chuỗi cho widget `material_ui`: date picker lại hiện tiếng Anh; import đầy đủ cả hai thư viện thì trùng tên (`ambiguous_import`). `AppLocalizations.localizationsDelegates` do gen-l10n 3.50 sinh ra vẫn trỏ tới bản cũ, nên app `material_ui` tự ghép `[AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates]`. `compass_app` (đã chuyển sang `material_ui`) đi đường khác cho cùng mục đích: `import 'package:flutter_localizations/flutter_localizations.dart' hide GlobalMaterialLocalizations;` để lấy `GlobalWidgetsLocalizations` từ `flutter_localizations` còn `GlobalMaterialLocalizations` từ `material_ui`, tránh trùng tên.
@@ -450,7 +450,7 @@ Icon như `Icons.arrow_back` có `matchTextDirection: true` nên tự lật; ả
 
 ### 9. Đổi ngôn ngữ trong app lúc đang chạy
 
-Mặc định app theo ngôn ngữ thiết bị. Cho người dùng chọn ngôn ngữ riêng: giữ lựa chọn ở **state phía trên `MaterialApp`** và truyền vào `MaterialApp.locale` (`null` là theo thiết bị). Ví dụ dùng `ValueNotifier` (object giữ một giá trị và báo listener khi giá trị đổi, học ở [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md)); app thật đặt state này trong giải pháp state management của Session 04 và lưu bằng 6.1.1 SharedPreferences and Secure Storage (chưa có bài).
+Mặc định app theo ngôn ngữ thiết bị. Cho người dùng chọn ngôn ngữ riêng: giữ lựa chọn ở **state phía trên `MaterialApp`** và truyền vào `MaterialApp.locale` (`null` là theo thiết bị). Ví dụ dùng `ValueNotifier` (object giữ một giá trị và báo listener khi giá trị đổi, học ở [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md)); app thật đặt state này trong giải pháp state management của Session 04 và lưu bằng [6.1.1 SharedPreferences and Secure Storage](../../session_06/storage/preferences_secure_storage.md).
 
 1. Người dùng chọn "English" trong sheet; `onChanged` gọi `controller.select(Locale('en'))`.
 2. `LocaleController` (một `ValueNotifier<Locale?>`) gán `value` và báo listener.
@@ -869,7 +869,7 @@ class LocaleController extends ValueNotifier<Locale?> {
 
   void select(Locale? locale) {
     value = locale; // (2) đổi state, ValueNotifier báo cho listener
-    // Lưu lựa chọn để lần mở app sau dùng lại: xem 6.1.1 (chưa có bài).
+    // Lưu lựa chọn để lần mở app sau dùng lại: xem 6.1.1.
   }
 }
 ```
@@ -1142,8 +1142,8 @@ Khác biệt bản chất: Android giao việc chọn tài nguyên cho **hệ đ
 
 - [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md): cơ chế của `LocaleController`.
 - [4.2.1 Provider](../../session_04/state/provider.md), [4.2.2 Riverpod](../../session_04/state/riverpod.md): đặt state ngôn ngữ trong giải pháp state management.
-- 6.1.1 SharedPreferences and Secure Storage (chưa có bài): lưu lựa chọn ngôn ngữ giữa các lần mở app.
-- 11.1.2 Widget Testing (chưa có bài): test màn hình với nhiều locale, giả lập `PlatformDispatcher.locales`.
+- [6.1.1 SharedPreferences and Secure Storage](../../session_06/storage/preferences_secure_storage.md): lưu lựa chọn ngôn ngữ giữa các lần mở app.
+- [11.1.2 Widget Testing and Golden Tests](../../session_11/testing/widget_golden_testing.md): test màn hình với nhiều locale, giả lập `PlatformDispatcher.locales`.
 
 ## Tham khảo
 

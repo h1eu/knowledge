@@ -124,10 +124,10 @@ Vài nguyên tắc đi kèm:
 
 | Khuyến nghị | Mức | Học ở |
 |---|---|---|
-| Tách UI layer và data layer; dùng ViewModel và View (MVVM) | Strongly recommend | 4.1.1, 8.2.1 App Architecture and Layers (chưa có bài) |
+| Tách UI layer và data layer; dùng ViewModel và View (MVVM) | Strongly recommend | 4.1.1, [8.2.1 App Architecture and Layers](../session_08/architecture/app_architecture_layers.md) |
 | Không đặt logic trong widget | Strongly recommend | 4.1.1 |
 | Luồng dữ liệu một chiều; model bất biến | Strongly recommend | 4.1.1, 4.2.3 |
-| Dùng dependency injection, cụ thể là package provider | Strongly recommend | 4.2.1, 8.2.2 Dependency Injection (chưa có bài) |
+| Dùng dependency injection, cụ thể là package provider | Strongly recommend | 4.2.1, [8.2.2 Dependency Injection](../session_08/architecture/dependency_injection.md) |
 | Dùng Command để xử lý event từ người dùng | Recommend | 4.1.1 |
 | Dùng `ChangeNotifier` và `Listenable` để báo widget cập nhật | **Conditional** | 4.1.1 |
 
@@ -166,7 +166,7 @@ Bạn sẵn sàng sang Session 05 khi làm được các việc sau mà không c
 
 ## Học tiếp
 
-Session 05 đưa dữ liệu thật vào các ViewModel và Bloc ở đây qua mạng: [5.1.1 REST APIs with http and Dio](../session_05/networking/http_rest_dio.md) và [5.1.2 JSON Serialization and Codegen](../session_05/networking/json_serialization_codegen.md). Kiến trúc tầng UI/data và DI được học đầy đủ ở 8.2.1 App Architecture and Layers (chưa có bài) và 8.2.2 Dependency Injection (chưa có bài); test ViewModel và widget ở 11.1.1 Unit Testing and Mocking (chưa có bài) và 11.1.2 Widget Testing (chưa có bài).
+Session 05 đưa dữ liệu thật vào các ViewModel và Bloc ở đây qua mạng: [5.1.1 REST APIs with http and Dio](../session_05/networking/http_rest_dio.md) và [5.1.2 JSON Serialization and Codegen](../session_05/networking/json_serialization_codegen.md). Kiến trúc tầng UI/data và DI được học đầy đủ ở [8.2.1 App Architecture and Layers](../session_08/architecture/app_architecture_layers.md) và [8.2.2 Dependency Injection](../session_08/architecture/dependency_injection.md); test ViewModel và widget ở [11.1.1 Unit Testing and Mocking](../session_11/testing/unit_testing_mocking.md) và [11.1.2 Widget Testing and Golden Tests](../session_11/testing/widget_golden_testing.md).
 
 ## Tham khảo
 

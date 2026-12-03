@@ -103,6 +103,15 @@ git status
 
 Output sẽ hiện `index.html` ở **cả hai** mục: bản cũ staged (xanh) + bản sửa mới unstaged (đỏ). Commit lúc này chỉ lấy bản cũ. Phải `git add index.html` lần nữa để cập nhật.
 
+```mermaid
+graph LR
+    W1["index.html (v1)"] -->|"1. git add"| S1["Staging (.git/index): Snapshot v1"]
+    S1 -->|"3. git commit"| R["Commit chỉ lấy v1"]
+    W1 -->|"2. sửa tiếp"| W2["index.html (v2 - unstaged)"]
+    W2 -.->|"add lại để cập nhật"| S1
+```
+<!-- archify: git-add-snapshot | Cơ chế chụp ảnh của git add và cách git status đối chiếu 3 vùng -->
+
 > [!TIP]
 > Thói quen an toàn: chạy `git status` ngay trước mỗi lần commit. Nó là màn hình tổng hợp duy nhất nói cho bạn biết điều gì sẽ vào commit.
 

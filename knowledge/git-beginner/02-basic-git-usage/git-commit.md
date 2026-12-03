@@ -68,6 +68,7 @@ graph LR
     C1["a1b2c3d<br/>Add task list"] --> C2["e4f5g6h<br/>Add drag-drop script"]
     C2 --> C3["i7j8k9l<br/>Fix empty state"]
 ```
+<!-- dd: git-commit-chain -->
 
 Snapshot gần như bất biến — nền tảng cho mọi thao tác cứu hộ và hoàn tác về sau.
 
@@ -111,6 +112,16 @@ git commit --amend
 ```
 
 `--amend` thay thế commit cũ bằng bản mới (hash đổi). **Chỉ an toàn khi chưa push** — sau khi push, sửa lịch sử sẽ gây rối cho người khác (lý do chi tiết ở Module 04).
+
+```mermaid
+graph LR
+    S["Staging (.git/index)"] -->|"git commit"| C2["C2 (bị thay thế)"]
+    C2 -->|"parent"| C1["C1 (a1b2c3d)"]
+    C2 -.->|"--amend"| C2N["C2' (hash mới)"]
+    C2N -->|"parent về C1"| C1
+    HEAD["HEAD -> main"] --> C2N
+```
+<!-- archify: git-commit-anatomy | Cơ chế git commit đóng gói snapshot và git commit --amend tạo hash mới -->
 
 ## Sai lầm thường gặp
 

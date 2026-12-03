@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Đường đi thực thi bên dưới của git fetch và git pull",
+    "output": "website/archify/git/git-fetch-vs-pull.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "default": { "label": "yêu cầu đồng bộ gửi tới remote" },
+        "emphasis": { "label": "tải commit mới hoặc hợp nhất vào nhánh local" },
+        "dashed": { "label": "soi lịch sử và diff an toàn trước khi hợp nhất" },
+        "security": { "label": "ghi file ra đĩa (bị chặn nếu đang sửa dở)" }
+      }
+    }
+  },
+  "participants": [
+    { "id": "dev", "type": "frontend", "label": "Bạn (Terminal)", "sublabel": "đồng bộ đầu buổi" },
+    { "id": "remote", "type": "cloud", "label": "GitHub (origin)", "sublabel": "3 commit mới của Chi" },
+    { "id": "tracking", "type": "messagebus", "label": "origin/main (.git)", "sublabel": "nhánh phản chiếu cục bộ" },
+    { "id": "local", "type": "backend", "label": "main (.git)", "sublabel": "nhánh bạn đang đứng" },
+    { "id": "wd", "type": "database", "label": "Working Directory", "sublabel": "board.js, filters.js" }
+  ],
+  "segments": [
+    { "from": 160, "to": 445, "label": "(1)–(4) git fetch origin: kéo về .git, soi trước, không đụng code" },
+    { "from": 460, "to": 720, "label": "(5)–(8) git pull origin main: chạy fetch rồi tự hợp nhất vào code" }
+  ],
+  "messages": [
+    { "id": "m1", "from": "dev", "to": "remote", "y": 190, "label": "(1) git fetch origin", "note": "Hỏi GitHub các commit mới sau mốc b7c8d9e" },
+    { "id": "m2", "from": "remote", "to": "tracking", "y": 255, "label": "(2) tải 3 commit vào .git & nhích origin/main", "variant": "emphasis", "note": "origin/main lên f8g9h0i; main và Working Dir đứng yên 100%" },
+    { "id": "m3", "from": "dev", "to": "tracking", "y": 325, "label": "(3) git log main..origin/main --oneline", "variant": "dashed", "note": "Xem trước 3 commit của Chi mà không sợ conflict" },
+    { "id": "m4", "from": "tracking", "to": "local", "y": 395, "label": "(4) git diff main origin/main --stat", "variant": "dashed", "note": "Thẩm định file nào đổi bao nhiêu dòng trước khi nhận" },
+    { "id": "m5", "from": "dev", "to": "remote", "y": 495, "label": "(5) git pull origin main", "note": "Bước 1 của pull: tự chạy ngầm git fetch" },
+    { "id": "m6", "from": "remote", "to": "tracking", "y": 555, "label": "(6) tải commit mới & cập nhật origin/main", "variant": "emphasis" },
+    { "id": "m7", "from": "tracking", "to": "local", "y": 605, "label": "(7) tự động merge (hoặc rebase) vào main", "variant": "emphasis", "note": "Fast-forward kéo con trỏ main lên f8g9h0i" },
+    { "id": "m8", "from": "local", "to": "wd", "y": 670, "label": "(8) ghi thay đổi ra board.js & filters.js", "variant": "security", "note": "Bị Git chặn nếu Working Dir đang có sửa dở chưa commit/stash" }
+  ],
+  "activations": [
+    { "participant": "remote", "from": 185, "to": 565, "type": "cloud" },
+    { "participant": "tracking", "from": 250, "to": 615, "type": "messagebus" },
+    { "participant": "local", "from": 390, "to": 680, "type": "backend" },
+    { "participant": "wd", "from": 665, "to": 695, "type": "database" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Bản chất: pull = fetch + merge/rebase",
+      "items": [
+        "fetch chỉ cập nhật kho .git và con trỏ phản chiếu origin/main",
+        "pull đi tiếp bước hợp nhất vào nhánh đang đứng rồi ghi ra đĩa"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Khi nào dùng fetch thay vì pull?",
+      "items": [
+        "Đang sửa dở file, chỉ muốn xem đồng đội đã đẩy gì lên remote",
+        "Muốn kéo branch mới của đồng nghiệp về trước khi switch sang"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Mẹo pull --rebase giữ lịch sử thẳng",
+      "items": [
+        "Cấu hình git config --global pull.rebase true để tránh merge commit nhiễu",
+        "Luôn commit hoặc stash thay đổi dở trước khi pull"
+      ]
+    }
+  ]
+}

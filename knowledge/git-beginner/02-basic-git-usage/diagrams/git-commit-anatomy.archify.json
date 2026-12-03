@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Cơ chế git commit đóng gói snapshot và git commit --amend tạo hash mới",
+    "output": "website/archify/git/git-commit-anatomy.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "default": { "label": "lệnh commit hoặc đọc dữ liệu từ Staging" },
+        "emphasis": { "label": "ghi commit object mới và nhích con trỏ nhánh" },
+        "dashed": { "label": "bỏ lại commit cũ hoặc đọc cha C1" },
+        "security": { "label": "thay đổi hash commit (chỉ an toàn khi chưa push)" }
+      }
+    }
+  },
+  "participants": [
+    { "id": "dev", "type": "frontend", "label": "Bạn (Terminal)", "sublabel": "gõ git commit" },
+    { "id": "idx", "type": "messagebus", "label": "Staging (.git/index)", "sublabel": "danh sách blob đã add" },
+    { "id": "obj", "type": "database", "label": ".git/objects/", "sublabel": "snapshot & commit bất biến" },
+    { "id": "head", "type": "backend", "label": "HEAD -> main", "sublabel": "con trỏ dịch theo commit" }
+  ],
+  "segments": [
+    { "from": 160, "to": 395, "label": "(1)–(3) git commit: đóng gói Index thành C2, nối parent -> C1, nhích main" },
+    { "from": 410, "to": 690, "label": "(4)–(7) git commit --amend: tạo C2' hash mới cùng cha C1, bỏ lại C2 cũ" }
+  ],
+  "messages": [
+    { "id": "m1", "from": "dev", "to": "idx", "y": 190, "label": "(1) git commit -m \"Add ...\"", "note": "Lấy toàn bộ snapshot file đang giữ trong .git/index" },
+    { "id": "m2", "from": "idx", "to": "obj", "y": 260, "label": "(2) đúc tree + commit C2 (parent -> C1)", "variant": "emphasis", "note": "Gắn tác giả (user.name/email), thời gian và message vào object mới" },
+    { "id": "m3", "from": "obj", "to": "head", "y": 330, "label": "(3) dời main sang hash C2", "variant": "emphasis", "note": "HEAD đứng yên trên main; chính file refs/heads/main đổi sang C2" },
+    { "id": "m4", "from": "dev", "to": "idx", "y": 440, "label": "(4) add file sót -> git commit --amend", "note": "Lấy lại Index mới + lấy cha của C2 (tức C1) làm parent" },
+    { "id": "m5", "from": "idx", "to": "obj", "y": 510, "label": "(5) đúc commit mới C2' (hash đổi hoàn toàn)", "variant": "security", "note": "Không sửa đè C2 vì object trong Git bất biến; chỉ sinh C2' mới" },
+    { "id": "m6", "from": "obj", "to": "head", "y": 580, "label": "(6) dời main sang C2'", "variant": "emphasis", "note": "C2 cũ bị ngắt khỏi main (vẫn còn tạm trong reflog)" },
+    { "id": "m7", "from": "head", "to": "obj", "y": 645, "label": "(7) git log chỉ còn thấy C1 -> C2'", "variant": "dashed" }
+  ],
+  "activations": [
+    { "participant": "idx", "from": 185, "to": 525, "type": "messagebus" },
+    { "participant": "obj", "from": 255, "to": 660, "type": "database" },
+    { "participant": "head", "from": 325, "to": 660, "type": "backend" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Bên trong 1 commit object có gì?",
+      "items": [
+        "Con trỏ tới tree (ảnh chụp toàn bộ cây thư mục tại thời điểm đó)",
+        "Con trỏ parent trỏ ngược về commit cha + author, date, commit message"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Vì sao --amend cấm dùng sau khi push?",
+      "items": [
+        "Hash của C2' khác hẳn C2 nên nhánh local và remote bị tách thành 2 nhánh khác nhau",
+        "Đẩy lên buộc phải force push, làm vỡ lịch sử máy đồng đội"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Quy ước message sạch",
+      "items": [
+        "Dòng đầu <= 50 ký tự, thì mệnh lệnh: Add, Fix, Remove",
+        "Nếu cần giải thích vì sao, cách 1 dòng trống rồi viết phần thân"
+      ]
+    }
+  ]
+}

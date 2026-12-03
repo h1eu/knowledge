@@ -29,6 +29,7 @@ graph LR
     C1["commit 1<br/>logo.psd 20MB"] --> C2["commit 2<br/>logo.psd 22MB (lưu thêm 22MB)"]
     C2 --> C3["commit 3<br/>logo.psd 21MB (+21MB nữa)"]
 ```
+<!-- dd: git-binary-bloat -->
 
 Mười lần chỉnh logo = ~210MB lịch sử chết, dù thư mục hiện tại chỉ cần 1 file. Text source thì ngược lại — diff nhỏ, lưu rẻ. Đó là lý do Git sinh ra cho code.
 

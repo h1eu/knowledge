@@ -120,7 +120,7 @@ void main() {
 }
 ```
 
-**Kết quả:** có `Center`, ô đỏ 100×100 nằm giữa màn hình; bỏ `Center`, ô đỏ phủ toàn màn hình. Layout Explorer trong DevTools (2.2.2 DevTools and Debugging (chưa có bài)) hiện constraints mà `Container` nhận ở cả hai trường hợp.
+**Kết quả:** có `Center`, ô đỏ 100×100 nằm giữa màn hình; bỏ `Center`, ô đỏ phủ toàn màn hình. Layout Explorer trong DevTools ([2.2.2 DevTools and Debugging](../../session_02/tooling/devtools_debugging.md)) hiện constraints mà `Container` nhận ở cả hai trường hợp.
 
 ### 2. BoxConstraints: tight, loose, unbounded
 
@@ -375,7 +375,7 @@ Lỗi layout của Flutter dài nhưng có cấu trúc: dòng tóm tắt, gợi 
 | `An InputDecorator, which is typically created by a TextField, cannot have an unbounded width.` | `TextField` đặt trần trong `Row`, nhận rộng vô hạn ở lượt 1 | Bọc `TextField` bằng `Expanded` |
 | `BoxConstraints forces an infinite width.` (hoặc `height`) | Con bị ép khung chặt vô hạn: `width: double.infinity` trong `UnconstrainedBox`, hay `crossAxisAlignment: stretch` khi trục phụ không giới hạn | Cho khung hữu hạn, hoặc bỏ yêu cầu "lấp đầy" |
 
-Thông báo overflow và dải sọc vàng đen chỉ có ở **debug mode**. Trong release, `RenderFlex` vẫn tính ra overflow nhưng im lặng; `clipBehavior` mặc định là `Clip.none` nên phần tràn vẽ ra ngoài biên của `Row`, ra khỏi màn hình hoặc đè lên widget bên cạnh. Vì vậy overflow phải bắt bằng kiểm thử với chữ dài, cỡ chữ lớn, màn hình hẹp. Để thấy khung: Layout Explorer của DevTools (2.2.2 DevTools and Debugging (chưa có bài)), hoặc tạm đặt `debugPaintSizeEnabled = true` (`package:flutter/rendering.dart`).
+Thông báo overflow và dải sọc vàng đen chỉ có ở **debug mode**. Trong release, `RenderFlex` vẫn tính ra overflow nhưng im lặng; `clipBehavior` mặc định là `Clip.none` nên phần tràn vẽ ra ngoài biên của `Row`, ra khỏi màn hình hoặc đè lên widget bên cạnh. Vì vậy overflow phải bắt bằng kiểm thử với chữ dài, cỡ chữ lớn, màn hình hẹp. Để thấy khung: Layout Explorer của DevTools ([2.2.2 DevTools and Debugging](../../session_02/tooling/devtools_debugging.md)), hoặc tạm đặt `debugPaintSizeEnabled = true` (`package:flutter/rendering.dart`).
 
 ### 6. Cuộn ở mức layout
 
@@ -842,7 +842,7 @@ class _AuthorBooks extends StatelessWidget {
 Chuyển thể từ `navigation_and_routing`: model và dữ liệu từ `lib/src/data/`, danh sách từ `lib/src/widgets/book_list.dart`, nội dung chi tiết gộp từ `lib/src/screens/book_details.dart` và `author_details.dart`. Sample gốc mở chi tiết bằng route go_router `book/:bookId` (push lên trên danh sách) và để package `adaptive_navigation` lo thanh điều hướng; ở đây chi tiết suy ra từ selection để cùng một màn chuyển được giữa một và hai pane.
 
 > [!IMPORTANT]
-> Chữ hiển thị trong app thật phải lấy từ file dịch ([3.2.3 Localization and Internationalization](../styling/localization_i18n.md)). Khi sách đang chọn cần dùng ở nhiều màn hoặc giữ qua khi process bị huỷ, nó chuyển lên tầng state management (4.2.x, chưa có bài) và restoration; URL cho từng cuốn trên web (như route `book/:bookId` của sample) thuộc 8.1.1 GoRouter and Navigator 2.0 (chưa có bài).
+> Chữ hiển thị trong app thật phải lấy từ file dịch ([3.2.3 Localization and Internationalization](../styling/localization_i18n.md)). Khi sách đang chọn cần dùng ở nhiều màn hoặc giữ qua khi process bị huỷ, nó chuyển lên tầng state management ([Session 04: State Management](../../session_04/index.md)) và restoration; URL cho từng cuốn trên web (như route `book/:bookId` của sample) thuộc [8.1.1 GoRouter and Navigator 2.0](../../session_08/navigation/go_router_navigator2.md).
 
 ## So sánh với các cách tiếp cận khác
 
@@ -941,10 +941,10 @@ Sửa: bỏ chiều cao cố định, dùng `ConstrainedBox(constraints: BoxCons
 
 **Học tiếp:**
 
-- 2.2.2 DevTools and Debugging (chưa có bài): Layout Explorer để xem constraints.
-- 8.1.1 GoRouter and Navigator 2.0 (chưa có bài): URL và deep link cho màn master-detail.
-- 10.1.2 Build, Layout and Paint Pipeline (chưa có bài): RenderObject, relayout boundary, intrinsic.
-- 11.1.2 Widget Testing (chưa có bài): kiểm thử bố cục ở nhiều kích thước và cỡ chữ.
+- [2.2.2 DevTools and Debugging](../../session_02/tooling/devtools_debugging.md): Layout Explorer để xem constraints.
+- [8.1.1 GoRouter and Navigator 2.0](../../session_08/navigation/go_router_navigator2.md): URL và deep link cho màn master-detail.
+- [10.1.2 Build, Layout and Paint Pipeline](../../session_10/internals/render_pipeline.md): RenderObject, relayout boundary, intrinsic.
+- [11.1.2 Widget Testing and Golden Tests](../../session_11/testing/widget_golden_testing.md): kiểm thử bố cục ở nhiều kích thước và cỡ chữ.
 
 ## Developer Curiosity Checklist
 

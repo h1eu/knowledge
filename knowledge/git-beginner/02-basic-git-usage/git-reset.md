@@ -78,6 +78,14 @@ Giả sử đang ở commit C3, muốn quay về C2:
 | `--mixed` (mặc định) | về C2 | xóa theo C2 | giữ C3 |
 | `--hard` | về C2 | xóa theo C2 | **xóa theo C2** |
 
+```mermaid
+graph LR
+    SOFT["--soft"] --> H["1. HEAD -> C2"]
+    MIXED["--mixed (mặc định)"] --> S["2. Staging về C2"]
+    HARD["--hard"] --> W["3. Working Dir về C2 (xóa sửa đổi)"]
+```
+<!-- archify: git-reset-modes | Phạm vi thực thi của reset --soft / --mixed / --hard và git restore -->
+
 ```bash
 git reset --soft HEAD~1    # gỡ commit cuối; code vẫn staged, sửa message rồi commit lại
 git reset --mixed HEAD~1   # gỡ commit + unstage; code còn nguyên trong thư mục

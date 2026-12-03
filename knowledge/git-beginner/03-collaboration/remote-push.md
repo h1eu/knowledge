@@ -29,6 +29,7 @@ graph LR
     L["Local<br/>(máy bạn)"] -->|"git push"| R["Remote origin<br/>(GitHub)"]
     R -->|"git pull / fetch"| L
 ```
+<!-- dd: git-push-pull -->
 
 Hệ quả phải khắc cốt ghi tâm: **commit chỉ nằm trên máy cho đến khi push**. Quên push cả ngày = đồng đội không thấy gì, và máy hỏng thì mất trắng.
 
@@ -87,6 +88,15 @@ Nguyên nhân: có commit trên remote mà máy bạn chưa có. Git **từ ch�
 git pull --rebase   # kéo commit mới về, đặt commit của bạn lên trên
 git push            # giờ sẽ thành công
 ```
+
+```mermaid
+graph LR
+    C1["C1 (gốc chung)"] --> C2["C2 (origin/main)"]
+    C1 --> C3["C3 (local)"]
+    C3 -.->|"git push bị từ chối"| REJ["rejected (fetch first)"]
+    C2 -->|"git pull --rebase"| C3N["C3' (xếp trên C2) -> push OK"]
+```
+<!-- archify: git-push-rejected | Vì sao git push bị rejected và cách pull --rebase xếp lại lịch sử -->
 
 > [!WARNING]
 > Đừng bao giờ "giải quyết" bằng `git push --force` ở giai đoạn này — nó xóa sạch commit của người khác trên remote. Vì sao rebase an toàn hơn được giải thích kỹ trong bài Rebase vs Merge vs Squash.

@@ -467,9 +467,13 @@ const KNOWLEDGE_DATA = {
           topics: [
             { id: 'session-10-overview', title: 'Session 10 Overview', status: 'published', tags: ['android', 'testing'] },
             { id: 'android-debugging', title: '10.1 Debugging', status: 'published', tags: ['android', 'debug'] },
-            { id: 'unit-testing', title: '10.2 Unit Testing', status: 'published', tags: ['android', 'testing'] },
+            { id: 'unit-testing', title: '10.2.1 Unit Testing', status: 'published', tags: ['android', 'testing'] },
+            { id: 'ui-automated-testing', title: '10.2.2 UI & Automated Testing', status: 'reviewing', tags: ['android', 'testing', 'ui-test'] },
             { id: 'android-lint', title: '10.3 Lint', status: 'published', tags: ['android', 'quality'] },
             { id: 'fit-bug-optimization', title: '10.4 Fit / Bug Optimization', status: 'published', tags: ['android', 'quality'] }
+          ],
+          sections: [
+            { id: 's10-testing', name: '10.2 Testing', topics: ['unit-testing', 'ui-automated-testing'] }
           ]
         },
         {
@@ -670,6 +674,10 @@ const KNOWLEDGE_DATA = {
             { id: 'flutter-ides-setup', title: '2.1.2 IDEs and Editor Setup', status: 'draft', tags: ['flutter', 'tooling'] },
             { id: 'flutter-pub-package-management', title: '2.2.1 pub.dev and Package Management', status: 'draft', tags: ['flutter', 'pub'] },
             { id: 'flutter-devtools-debugging', title: '2.2.2 DevTools and Debugging', status: 'draft', tags: ['flutter', 'devtools'] }
+          ],
+          sections: [
+            { id: 'fs02-setup', name: '2.1 Setup', topics: ['flutter-cli-fvm', 'flutter-ides-setup'] },
+            { id: 'fs02-tooling', name: '2.2 Tooling', topics: ['flutter-pub-package-management', 'flutter-devtools-debugging'] }
           ]
         },
         {
@@ -717,6 +725,9 @@ const KNOWLEDGE_DATA = {
             { id: 'flutter-preferences-secure-storage', title: '6.1.1 SharedPreferences and Secure Storage', status: 'draft', tags: ['flutter', 'storage'] },
             { id: 'flutter-sqlite-drift-hive', title: '6.1.2 SQLite, Drift and Hive', status: 'draft', tags: ['flutter', 'storage', 'database'] },
             { id: 'flutter-files-path-provider', title: '6.1.3 File System and Path Provider', status: 'draft', tags: ['flutter', 'storage'] }
+          ],
+          sections: [
+            { id: 'fs06-storage', name: '6.1 Local Storage', topics: ['flutter-preferences-secure-storage', 'flutter-sqlite-drift-hive', 'flutter-files-path-provider'] }
           ]
         },
         {
@@ -729,6 +740,9 @@ const KNOWLEDGE_DATA = {
             { id: 'flutter-functions-remote-config', title: '7.1.3 Cloud Functions and Remote Config', status: 'draft', tags: ['flutter', 'firebase'] },
             { id: 'flutter-push-notifications-fcm', title: '7.1.4 Push Notifications (FCM)', status: 'draft', tags: ['flutter', 'firebase', 'fcm'] },
             { id: 'flutter-crashlytics-analytics', title: '7.1.5 Crashlytics and Analytics', status: 'draft', tags: ['flutter', 'firebase'] }
+          ],
+          sections: [
+            { id: 'fs07-firebase', name: '7.1 Firebase Core', topics: ['flutter-firebase-auth-setup', 'flutter-firestore', 'flutter-functions-remote-config', 'flutter-push-notifications-fcm', 'flutter-crashlytics-analytics'] }
           ]
         },
         {
@@ -740,6 +754,10 @@ const KNOWLEDGE_DATA = {
             { id: 'flutter-app-architecture-layers', title: '8.2.1 App Architecture and Layers', status: 'draft', tags: ['flutter', 'architecture'] },
             { id: 'flutter-dependency-injection', title: '8.2.2 Dependency Injection', status: 'draft', tags: ['flutter', 'architecture'] },
             { id: 'flutter-design-patterns-flutter', title: '8.2.3 Design Patterns in Flutter', status: 'draft', tags: ['flutter', 'patterns'] }
+          ],
+          sections: [
+            { id: 'fs08-navigation', name: '8.1 Navigation', topics: ['flutter-go-router-navigator2'] },
+            { id: 'fs08-architecture', name: '8.2 Architecture', topics: ['flutter-app-architecture-layers', 'flutter-dependency-injection', 'flutter-design-patterns-flutter'] }
           ]
         },
         {
@@ -750,6 +768,9 @@ const KNOWLEDGE_DATA = {
             { id: 'flutter-controller-curves-ticker', title: '9.1.1 Animation Controller, Curves and Ticker', status: 'draft', tags: ['flutter', 'animation'] },
             { id: 'flutter-animated-widgets', title: '9.1.2 Implicit and Explicit Animated Widgets', status: 'draft', tags: ['flutter', 'animation'] },
             { id: 'flutter-hero-custom-transitions', title: '9.1.3 Hero and Custom Transitions', status: 'draft', tags: ['flutter', 'animation'] }
+          ],
+          sections: [
+            { id: 'fs09-animations', name: '9.1 Animation System', topics: ['flutter-controller-curves-ticker', 'flutter-animated-widgets', 'flutter-hero-custom-transitions'] }
           ]
         },
         {
@@ -761,6 +782,10 @@ const KNOWLEDGE_DATA = {
             { id: 'flutter-render-pipeline', title: '10.1.2 Build, Layout and Paint Pipeline', status: 'draft', tags: ['flutter', 'internals'] },
             { id: 'flutter-memory-profiling', title: '10.2.1 Memory Management and Profiling', status: 'draft', tags: ['flutter', 'performance'] },
             { id: 'flutter-build-optimization-const', title: '10.2.2 Build Cost Optimization and Const', status: 'draft', tags: ['flutter', 'performance'] }
+          ],
+          sections: [
+            { id: 'fs10-internals', name: '10.1 Rendering Internals', topics: ['flutter-three-trees-rendering', 'flutter-render-pipeline'] },
+            { id: 'fs10-performance', name: '10.2 Performance', topics: ['flutter-memory-profiling', 'flutter-build-optimization-const'] }
           ]
         },
         {
@@ -772,6 +797,10 @@ const KNOWLEDGE_DATA = {
             { id: 'flutter-widget-golden-testing', title: '11.1.2 Widget Testing and Golden Tests', status: 'draft', tags: ['flutter', 'testing'] },
             { id: 'flutter-integration-tdd', title: '11.1.3 Integration Testing and TDD Workflow', status: 'draft', tags: ['flutter', 'testing'] },
             { id: 'flutter-lints-analysis-style', title: '11.2.1 Lints, Analysis and Code Style', status: 'draft', tags: ['flutter', 'quality'] }
+          ],
+          sections: [
+            { id: 'fs11-testing', name: '11.1 Testing Pyramid', topics: ['flutter-unit-testing-mocking', 'flutter-widget-golden-testing', 'flutter-integration-tdd'] },
+            { id: 'fs11-quality', name: '11.2 Quality', topics: ['flutter-lints-analysis-style'] }
           ]
         },
         {
@@ -784,6 +813,10 @@ const KNOWLEDGE_DATA = {
             { id: 'flutter-cicd-codemagic-fastlane', title: '12.1.3 CI/CD: Codemagic, GitHub Actions, Fastlane', status: 'draft', tags: ['flutter', 'cicd'] },
             { id: 'flutter-playstore-deployment', title: '12.2.1 Play Store Deployment', status: 'draft', tags: ['flutter', 'deployment'] },
             { id: 'flutter-appstore-deployment', title: '12.2.2 App Store Deployment', status: 'draft', tags: ['flutter', 'deployment'] }
+          ],
+          sections: [
+            { id: 'fs12-release', name: '12.1 Release Engineering', topics: ['flutter-flavors-environments', 'flutter-signing-versioning', 'flutter-cicd-codemagic-fastlane'] },
+            { id: 'fs12-store', name: '12.2 Store and Operations', topics: ['flutter-playstore-deployment', 'flutter-appstore-deployment'] }
           ]
         }
       ]

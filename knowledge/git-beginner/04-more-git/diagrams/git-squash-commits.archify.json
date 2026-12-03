@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Cơ chế git rebase -i / Squash gộp chuỗi commit WIP thành một commit sạch",
+    "output": "website/archify/git/git-squash-commits.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "default": { "label": "mở danh sách commit hoặc soạn message mới" },
+        "emphasis": { "label": "gom thay đổi thành 1 commit duy nhất và dời nhánh" },
+        "dashed": { "label": "đọc chuỗi 6 commit WIP từ gốc B để gộp diff" },
+        "security": { "label": "hash đổi — chỉ rebase/squash trước khi chia sẻ nhánh" }
+      }
+    }
+  },
+  "participants": [
+    { "id": "dev", "type": "frontend", "label": "Bạn (Terminal)", "sublabel": "có 6 commit WIP" },
+    { "id": "editor", "type": "external", "label": "Editor (Todo / Msg)", "sublabel": "pick / squash & message" },
+    { "id": "rebase", "type": "backend", "label": "Git Rebase Engine", "sublabel": "gom diff từ gốc B" },
+    { "id": "repo", "type": "database", "label": ".git/objects & Branch", "sublabel": "đúc commit S1 mới" }
+  ],
+  "segments": [
+    { "from": 160, "to": 395, "label": "(1)–(3) git rebase -i HEAD~6: chọn pick + 5 squash và gom diff" },
+    { "from": 410, "to": 685, "label": "(4)–(7) Viết 1 message mới -> đúc commit S1 duy nhất & dời nhánh" }
+  ],
+  "messages": [
+    { "id": "m1", "from": "dev", "to": "editor", "y": 190, "label": "(1) git rebase -i HEAD~6", "note": "Mở danh sách 6 commit từ d4c3b2a tới c9d0e1f để chọn hành động" },
+    { "id": "m2", "from": "editor", "to": "rebase", "y": 260, "label": "(2) giữ pick d4c3b2a; đổi 5 dòng sau thành squash", "note": "Ra lệnh cho Git gộp 5 commit WIP vào commit đầu tiên" },
+    { "id": "m3", "from": "rebase", "to": "repo", "y": 330, "label": "(3) lùi về gốc B & cộng dồn diff cả 6 commit", "variant": "dashed", "note": "Ghép toàn bộ thay đổi cuối cùng thành một snapshot tổng hợp" },
+    { "id": "m4", "from": "rebase", "to": "editor", "y": 440, "label": "(4) mở editor ghép 6 commit message cũ", "note": "Xóa các dòng wip/fix typo, viết 1 tiêu đề chuẩn duy nhất" },
+    { "id": "m5", "from": "editor", "to": "repo", "y": 510, "label": "(5) lưu message \"Add task filtering by assignee\"", "variant": "emphasis" },
+    { "id": "m6", "from": "rebase", "to": "repo", "y": 565, "label": "(6) đúc 1 commit S1 duy nhất & dời feature/filter sang S1", "variant": "emphasis", "note": "6 commit cũ bị thay thế (hash mới); log nhánh giờ gọn 1 dòng" },
+    { "id": "m7", "from": "dev", "to": "repo", "y": 635, "label": "(7) chuẩn đội: rebase local, Squash & merge khi xong PR", "variant": "security", "note": "Chỉ viết lại lịch sử trên nhánh cá nhân trước khi người khác dựa vào" }
+  ],
+  "activations": [
+    { "participant": "editor", "from": 185, "to": 525, "type": "external" },
+    { "participant": "rebase", "from": 255, "to": 580, "type": "backend" },
+    { "participant": "repo", "from": 325, "to": 650, "type": "database" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Merge vs Rebase vs Squash",
+      "items": [
+        "Merge: giữ nguyên mọi commit và tạo nút giao 2 cha trung thực",
+        "Rebase: nhấc từng commit đặt lên đỉnh mới (lịch sử thẳng hàng)",
+        "Squash: nén cả chuỗi commit WIP thành 1 commit hoàn chỉnh duy nhất"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Squash thủ công vs trên GitHub",
+      "items": [
+        "git rebase -i HEAD~n dọn sạch commit ngay trên nhánh cá nhân trước khi nhờ review",
+        "Nút Squash and merge trên GitHub tự động gộp tất cả commit của PR khi merge vào main"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Sai lầm hay gặp khi Squash",
+      "items": [
+        "Quên sửa message sau khi squash, để nguyên chữ \"wip\" làm mất tài liệu lịch sử",
+        "Rebase/squash nhánh đã chia sẻ cho người khác rồi force push gây conflict ma"
+      ]
+    }
+  ]
+}

@@ -1008,9 +1008,9 @@ Sửa: `if (!ref.mounted) return;` sau `await`.
 **Học tiếp:**
 
 - [5.1.1 REST APIs with http and Dio](../../session_05/networking/http_rest_dio.md): repository và `CancelToken` dùng trong ví dụ.
-- 8.2.1 App Architecture and Layers (chưa có bài), 8.2.2 Dependency Injection (chưa có bài): đặt provider theo tầng, provider làm DI.
-- 11.1.1 Unit Testing and Mocking (chưa có bài), 11.1.2 Widget Testing (chưa có bài).
-- 2.2.2 DevTools and Debugging (chưa có bài): Riverpod có DevTools extension để xem state từng provider.
+- [8.2.1 App Architecture and Layers](../../session_08/architecture/app_architecture_layers.md), [8.2.2 Dependency Injection](../../session_08/architecture/dependency_injection.md): đặt provider theo tầng, provider làm DI.
+- [11.1.1 Unit Testing and Mocking](../../session_11/testing/unit_testing_mocking.md), [11.1.2 Widget Testing and Golden Tests](../../session_11/testing/widget_golden_testing.md).
+- [2.2.2 DevTools and Debugging](../../session_02/tooling/devtools_debugging.md): Riverpod có DevTools extension để xem state từng provider.
 
 ## Developer Curiosity Checklist
 

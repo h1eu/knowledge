@@ -73,6 +73,15 @@ Fast-forward
 
 Pull = `fetch` + merge `origin/main` vào nhánh hiện tại. Nhanh, tiện — đánh đổi mất bước "xem trước". Ở đây Git báo `Fast-forward`: bạn chưa có commit riêng trên main nên hợp nhất sạch sẽ.
 
+```mermaid
+graph LR
+    R["Remote origin/main"] -->|"git fetch"| OM["origin/main cục bộ (.git)"]
+    OM -->|"merge / rebase"| M["main (nhánh đang đứng)"]
+    R -->|"git pull"| M
+    M -->|"cập nhật file"| W["Working Directory"]
+```
+<!-- archify: git-fetch-vs-pull | Đường đi thực thi bên dưới của git fetch và git pull -->
+
 ## Quyết định dùng gì khi nào
 
 | Tình huống | Chọn |

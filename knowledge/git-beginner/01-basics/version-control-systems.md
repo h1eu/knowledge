@@ -44,6 +44,7 @@ graph LR
     C --> D["commit 4<br/>Hiện tại"]
     D -.->|"restore về bất kỳ lúc nào"| B
 ```
+<!-- dd: git-vcs-history -->
 
 ## Ba mô hình VCS — vì sao Git chọn distributed
 

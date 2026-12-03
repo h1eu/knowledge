@@ -82,6 +82,17 @@ Hi hazu! You've successfully authenticated, but GitHub does not provide shell ac
 
 Thấy lời chào `Hi <username>!` là xong nhiệm vụ ngày onboard. Nhắn username cho An để được mời vào repo.
 
+```mermaid
+graph LR
+    K["ssh-keygen -t ed25519"] --> PUB["id_ed25519.pub (Public)"]
+    K --> PRIV["id_ed25519 (Private - giữ kín)"]
+    PUB -->|"1. Đăng ký lên GitHub"| GH_KEYS["SSH and GPG keys"]
+    GH_KEYS --> GH_AUTH["ssh -T git@github.com"]
+    GH_AUTH -.->|"2. Thử thách"| PRIV
+    PRIV -->|"3. Ký xác thực"| GH_AUTH
+```
+<!-- archify: git-ssh-auth | Cơ chế cặp khóa SSH và bắt tay xác thực với GitHub -->
+
 ## Quy ước URL: SSH vs HTTPS
 
 | URL | Khi nào dùng |

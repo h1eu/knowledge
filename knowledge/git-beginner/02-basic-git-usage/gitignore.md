@@ -81,6 +81,16 @@ git add .gitignore
 git commit -m "Stop tracking cache.log and ignore logs"
 ```
 
+```mermaid
+graph LR
+    F["File trên đĩa"] --> Q{"Có trong .git/index?"}
+    Q -->|"Có"| T["Vẫn track (báo modified)"]
+    Q -->|"Chưa có"| I[".gitignore có hiệu lực"]
+    T -->|"git rm --cached"| RM["Gỡ khỏi index · giữ file"]
+    RM -.-> I
+```
+<!-- archify: git-gitignore-tracked | Vì sao .gitignore không chặn file đã track và cách gỡ bằng git rm --cached -->
+
 ## Secret đã push lên GitHub thì sao?
 
 Quy trình xử lý khẩn cấp đủ sâu để có bài riêng — [Lộ secret: xử lý khẩn cấp](../03-collaboration/security-secrets.md). Ghi nhớ nguyên tắc trước: **xóa file ở commit mới KHÔNG xóa nó khỏi lịch sử cũ**; key từng lộ phải rotate (đổi) ngay lập tức.

@@ -109,6 +109,15 @@ git merge --abort
 
 Mọi thứ trở về y nguyên trước đó — không mất gì. Xử lý xong tâm lý, thử lại sau.
 
+```mermaid
+graph LR
+    P["git pull / git merge"] -->|"xung đột"| M["MERGING (chèn markers)"]
+    M -->|"sửa tay"| F["Xóa markers trong file"]
+    F -->|"chốt"| A["git add -> git commit"]
+    M -.->|"đường lùi"| AB["git merge --abort"]
+```
+<!-- archify: git-conflict-lifecycle | Vòng đời xử lý Merge Conflict từ trạng thái MERGING đến commit hoặc --abort -->
+
 ## Phòng bệnh thay chữa bệnh
 
 - **Pull mỗi sáng** — conflict nhỏ hàng ngày dễ gấp chục lần conflict dồn tuần.

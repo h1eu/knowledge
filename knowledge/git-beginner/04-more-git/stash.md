@@ -66,6 +66,14 @@ Dropped refs/stash@{0} (a1b2c3d...)
 
 `filter.js` trở về đúng trạng thái dở dang như trước khi đi. `pop` = lấy ra **và** xóa khỏi ngăn xếp.
 
+```mermaid
+graph LR
+    W1["filter.js (đang sửa dở)"] -->|"1. git stash push -m"| ST["refs/stash (stash@{0})"]
+    W1 -->|"cây thư mục sạch"| W2["Working tree clean -> switch main"]
+    ST -.->|"2. git stash pop"| W2
+```
+<!-- archify: git-stash-stack | Đường đi của thay đổi dở dang qua ngăn xếp refs/stash khi push, switch và pop -->
+
 ## Bộ lệnh đầy đủ
 
 ```bash

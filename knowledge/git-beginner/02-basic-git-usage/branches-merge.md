@@ -33,6 +33,7 @@ graph LR
     C1["a1b2c3d<br/>main & feature<br/>cùng trỏ về đây"] --> C2["e4f5g6h<br/>commit trên feature"]
     C2 --> C3["i7j8k9l<br/>commit tiếp"]
 ```
+<!-- dd: git-branch-pointer -->
 
 Khi bạn commit trên `feature/drag-drop`, con trỏ đó tiến tới commit mới; `main` đứng yên tại chỗ. Tạo nhánh = tạo 1 con trỏ = tức thì, không tốn dung lượng đáng kể.
 
@@ -114,6 +115,20 @@ Deleted branch feature/drag-drop (was i7j8k9l).
 |---|---|---|
 | **Fast-forward** | main chưa có commit nào kể từ điểm tách (trường hợp trên) | Chỉ kéo con trỏ main tiến lên — lịch sử thẳng hàng |
 | **Three-way merge** | Cả hai nhánh đều có commit riêng | Tạo merge commit 2 cha nối hai dòng lịch sử |
+
+```mermaid
+graph LR
+    subgraph "Fast-forward"
+        FF1["a1b2c3d (main cũ)"] --> FF2["e4f5g6h"] --> FF3["i7j8k9l (main mới)"]
+    end
+    subgraph "Three-way merge"
+        TW1["C1 (gốc chung)"] --> M2["M2 (main)"]
+        TW1 --> F2["F2 (feature)"]
+        M2 --> M3["M3 (Merge commit 2 cha)"]
+        F2 --> M3
+    end
+```
+<!-- archify: git-merge-types | So sánh cơ chế thực thi Fast-forward merge và Three-way merge -->
 
 Ba-way sẽ xuất hiện khi Chi cũng commit lên `main` trong lúc bạn làm drag-drop. Và nếu hai người sửa cùng một dòng — Git dừng lại chờ bạn xử lý: đó là **merge conflict**, bài riêng ở Module 03.
 

@@ -64,6 +64,7 @@ graph LR
     end
     M2 -.->|"cherry-pick sao chép"| R2
 ```
+<!-- dd: git-cherry-pick -->
 
 Hai điều quan trọng:
 

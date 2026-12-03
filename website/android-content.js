@@ -44744,14 +44744,14 @@ if (response.exception == null) showProduct(response.data!!.product!!)</code></p
     domain: 'Android',
     module: 'Session 10',
     prerequisites: ['android.thread.working_with_thread', 'android.architecture.mvvm', 'android.design_pattern.di.overview', 'android.async.coroutines', 'android.jetpack_compose.overview'],
-    related: ['android.testing.debugging', 'android.testing.unit_testing', 'android.testing.lint', 'android.testing.fit_bug_optimization', 'android.jetpack_compose.remember_recomposition', 'android.manifest.build_types'],
+    related: ['android.testing.debugging', 'android.testing.unit_testing', 'android.testing.ui_automated_testing', 'android.testing.lint', 'android.testing.fit_bug_optimization', 'android.jetpack_compose.remember_recomposition', 'android.manifest.build_types'],
     learningOutcomes: [
       'Giải thích được vòng chất lượng code (viết, lint, test, debug, giám sát và tối ưu ở production) và vai trò của từng Topic trong Session 10.',
-      'Phân biệt được câu hỏi mà Debugging, Unit Testing, Lint và Fit / Bug Optimization trả lời, cùng công cụ chính của từng Topic.',
+      'Phân biệt được câu hỏi mà Debugging, Unit Testing, UI & Automated Testing, Lint và Fit / Bug Optimization trả lời, cùng công cụ chính của từng Topic.',
       'Áp dụng được thứ tự học đề xuất và nơi dạy chính của các kiến thức dễ chồng lấn trong session.'
     ],
     knowledgeGap: 'Biết rời rạc từng công cụ mà không thấy chúng là các lớp của cùng một vòng thì sẽ chỉ dựa vào một lớp (test tay, hoặc chờ crash report), sửa bug không kèm test chống lặp, và tối ưu hiệu năng theo cảm giác thay vì số đo.',
-    updatedAt: '2026-11-10',
+    updatedAt: '2026-12-04',
     readTime: '7 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -44771,7 +44771,7 @@ if (response.exception == null) showProduct(response.data!!.product!!)</code></p
 
 <ul>
   <li>Giải thích được vòng chất lượng code (viết, lint, test, debug, giám sát và tối ưu ở production) và vai trò của từng Topic trong Session 10.</li>
-  <li>Phân biệt được câu hỏi mà Debugging, Unit Testing, Lint và Fit / Bug Optimization trả lời, cùng công cụ chính của từng Topic.</li>
+  <li>Phân biệt được câu hỏi mà Debugging, Unit Testing, UI &amp; Automated Testing, Lint và Fit / Bug Optimization trả lời, cùng công cụ chính của từng Topic.</li>
   <li>Áp dụng được thứ tự học đề xuất và nơi dạy chính của các kiến thức dễ chồng lấn trong session.</li>
 </ul>
 
@@ -44827,10 +44827,16 @@ flowchart LR
       <td style="padding:8px 12px;">Đã thấy hành vi sai, cần nguyên nhân gốc</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
-      <td style="padding:8px 12px;font-weight:600;"><a href="unit_testing.md" target="_blank" rel="noopener">10.2 Unit Testing</a></td>
-      <td style="padding:8px 12px;">Code có làm đúng hành vi mong đợi, và vẫn đúng sau mỗi lần sửa?</td>
-      <td style="padding:8px 12px;">JUnit 4, fake, <code>runTest</code>, Turbine, MockWebServer, Robolectric, Espresso, Compose UI test</td>
+      <td style="padding:8px 12px;font-weight:600;"><a href="unit_testing.md" target="_blank" rel="noopener">10.2.1 Unit Testing</a></td>
+      <td style="padding:8px 12px;">Logic, coroutine và tầng mạng có chạy đúng và giữ nguyên sau mỗi lần sửa?</td>
+      <td style="padding:8px 12px;">JUnit 4, Truth, fake/mock, <code>runTest</code>, Turbine, MockWebServer, Room in-memory</td>
       <td style="padding:8px 12px;">Viết logic mới, sửa bug, trước khi refactor</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><a href="ui_automated_testing.md" target="_blank" rel="noopener">10.2.2 UI &amp; Automated Testing</a></td>
+      <td style="padding:8px 12px;">Giao diện, bố cục điểm ảnh và luồng đầu-cuối có hoạt động ổn định tự động?</td>
+      <td style="padding:8px 12px;">Compose Test (v2), Espresso, Robolectric, Robot Pattern, Roborazzi, UI Automator, Maestro, GMD/Orchestrator</td>
+      <td style="padding:8px 12px;">Kiểm tra màn hình, dark mode/font lớn, cấp quyền và smoke E2E</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;"><a href="lint.md" target="_blank" rel="noopener">10.3 Lint</a></td>
@@ -44847,7 +44853,7 @@ flowchart LR
   </tbody>
 </table>
 
-<p>Bốn Topic chia theo <strong>thời điểm</strong>: Lint và Unit Testing chạy <strong>trước</strong> khi code tới người dùng, Debugging dùng <strong>bất kỳ lúc nào</strong> có hành vi sai, Fit / Bug Optimization dùng dữ liệu <strong>sau</strong> khi phát hành.</p>
+<p>Năm Topic chia theo <strong>thời điểm</strong>: Lint, Unit Testing và UI &amp; Automated Testing chạy <strong>trước</strong> khi code tới người dùng, Debugging dùng <strong>bất kỳ lúc nào</strong> có hành vi sai, Fit / Bug Optimization dùng dữ liệu <strong>sau</strong> khi phát hành.</p>
 
 <div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">Bài 10.4 "Fit / Bug Optimization" hiểu "Fit" là "Fix": sửa bug ở production và tối ưu hiệu năng.</div></div>
 
@@ -44878,9 +44884,14 @@ flowchart LR
       <td style="padding:8px 12px;">10.4: Crashlytics tự upload mapping</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
-      <td style="padding:8px 12px;font-weight:600;">Viết test, test double, test coroutine, UI test</td>
-      <td style="padding:8px 12px;">10.2</td>
+      <td style="padding:8px 12px;font-weight:600;">Viết unit test, test double, test coroutine, MockWebServer, DAO</td>
+      <td style="padding:8px 12px;">10.2.1</td>
       <td style="padding:8px 12px;">10.1, 10.4: test chống lặp khi sửa bug</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Compose UI Test, Espresso, Robolectric, Robot Pattern, Roborazzi, UI Automator, Maestro, GMD</td>
+      <td style="padding:8px 12px;">10.2.2</td>
+      <td style="padding:8px 12px;">10.2.1 nhắc bản đồ tổng quan; 10.4 đo hiệu năng bằng Macrobenchmark</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;">Profiler, LeakCanary, Crashlytics, Macrobenchmark</td>
@@ -44910,15 +44921,16 @@ flowchart LR
 <div class="mermaid">
 flowchart LR
     O["10.0 Overview"] --&gt; D["10.1 Debugging"]
-    D --&gt; T["10.2 Unit Testing"]
-    T --&gt; L["10.3 Lint"]
-    T --&gt; F["10.4 Fit / Bug Optimization"]
+    D --&gt; T1["10.2.1 Unit Testing"]
+    T1 --&gt; T2["10.2.2 UI &amp; Automated Testing"]
+    T2 --&gt; L["10.3 Lint"]
+    T2 --&gt; F["10.4 Fit / Bug Optimization"]
     L --&gt; F
 </div>
 
 <ol>
   <li><strong>10.1 trước:</strong> quy trình debug là nền; bước cuối "chứng minh lỗi không quay lại" dẫn sang 10.2.</li>
-  <li><strong>10.2 tiếp theo:</strong> test chống lặp dùng ở cả 10.1 và 10.4; custom lint rule ở 10.3 cũng test bằng JUnit.</li>
+  <li><strong>10.2.1 rồi 10.2.2:</strong> nắm vững test double và <code>StandardTestDispatcher</code> ở 10.2.1 trước khi kiểm thử UI, screenshot và E2E tự động ở 10.2.2.</li>
   <li><strong>10.3 rồi 10.4:</strong> 10.4 nặng nhất nên để cuối, trùng thứ tự mục lục.</li>
 </ol>
 
@@ -44975,7 +44987,7 @@ flowchart LR
   <li><a href="../session_08/async_threads/coroutines.md" target="_blank" rel="noopener">8.4.3 Coroutines</a>: nền của debug và test coroutine.</li>
   <li><a href="../jetpack_compose_ui/index.md" target="_blank" rel="noopener">Session 09 Overview</a>: UI Compose, được test ở 10.2 và tối ưu ở 10.4.</li>
 </ul></li>
-  <li><strong>Trong session:</strong> <a href="debugging.md" target="_blank" rel="noopener">10.1 Debugging</a>, <a href="unit_testing.md" target="_blank" rel="noopener">10.2 Unit Testing</a>, <a href="lint.md" target="_blank" rel="noopener">10.3 Lint</a>, <a href="fit_bug_optimization.md" target="_blank" rel="noopener">10.4 Fit / Bug Optimization</a>.</li>
+  <li><strong>Trong session:</strong> <a href="debugging.md" target="_blank" rel="noopener">10.1 Debugging</a>, <a href="unit_testing.md" target="_blank" rel="noopener">10.2.1 Unit Testing</a>, <a href="ui_automated_testing.md" target="_blank" rel="noopener">10.2.2 UI &amp; Automated Testing</a>, <a href="lint.md" target="_blank" rel="noopener">10.3 Lint</a>, <a href="fit_bug_optimization.md" target="_blank" rel="noopener">10.4 Fit / Bug Optimization</a>.</li>
   <li><strong>Học tiếp:</strong> <a href="../cicd_and_publish_store/index.md" target="_blank" rel="noopener">Session 11</a>, đặc biệt <a href="../cicd_and_publish_store/github_ci.md" target="_blank" rel="noopener">11.4 Github CI</a>: tự động hoá bước 4 của vòng.</li>
 </ul>
 
@@ -49863,26 +49875,25 @@ jobs:
 
   'unit-testing': {
     title: 'Unit Testing',
-    summary: 'Unit test là test tự động kiểm tra một đơn vị code (hàm, class) trong cô lập, thay dependency chậm hoặc không kiểm soát được bằng test double, nên chạy nhanh trên JVM và cho cùng kết quả mỗi lần chạy. Bài đi từ đáy lên đỉnh kim tự tháp test: JUnit 4, fake/mock, coroutine và StateFlow, MockWebServer, DAO Room, Robolectric, Espresso, Compose UI test.',
+    summary: 'Unit test là test tự động kiểm tra một đơn vị code (hàm, class) trong cô lập, thay dependency chậm hoặc không kiểm soát được bằng test double, nên chạy nhanh trên JVM và cho cùng kết quả mỗi lần chạy. Bài đi từ nền tảng kim tự tháp test trên JVM: JUnit 4, fake/mock, coroutine và StateFlow, MockWebServer, DAO Room in-memory và đo coverage.',
     status: 'published',
     difficulty: 'intermediate',
-    estimatedReadingTime: '26 phút',
+    estimatedReadingTime: '20 phút',
     depth: 'standard',
-    tags: ['android', 'session-10', 'testing', 'unit-test', 'coroutines-test', 'mockwebserver', 'robolectric', 'compose-ui-test'],
+    tags: ['android', 'session-10', 'testing', 'unit-test', 'coroutines-test', 'mockwebserver'],
     domain: 'Android',
     module: 'Session 10',
     prerequisites: ['android.jetpack.viewmodel', 'android.async.coroutines', 'android.design_pattern.observer.flow', 'android.design_pattern.di.overview'],
-    related: ['android.networking.basics', 'android.networks.retrofit', 'android.networks.okhttp', 'android.data_store.room_architecture', 'android.data_store.room_transactions', 'android.architecture.mvvm', 'android.design_pattern.di.hilt', 'android.jetpack_compose.side_effects.launched_effect', 'android.jetpack_compose.state.remember_saveable', 'android.testing.debugging', 'android.testing.lint', 'android.testing.fit_bug_optimization', 'android.coding_analyst.overview'],
+    related: ['android.networking.basics', 'android.networks.retrofit', 'android.networks.okhttp', 'android.data_store.room_architecture', 'android.data_store.room_transactions', 'android.architecture.mvvm', 'android.design_pattern.di.hilt', 'android.testing.debugging', 'android.testing.ui_automated_testing', 'android.testing.lint', 'android.testing.fit_bug_optimization', 'android.coding_analyst.overview'],
     learningOutcomes: [
       'Phân biệt được local test với instrumented test và chọn được tầng test thấp nhất đủ thông tin.',
       'Triển khai được unit test JUnit 4 theo Arrange-Act-Assert, ưu tiên fake và chỉ dùng mock để kiểm tra tương tác.',
       'Áp dụng được runTest, TestDispatcher, MainDispatcherRule, backgroundScope và Turbine để test coroutine và StateFlow của ViewModel một cách tất định.',
-      'Triển khai được test tầng mạng bằng MockWebServer cho response thành công, lỗi HTTP và timeout.',
-      'Triển khai được Compose UI test bằng finder, action, assertion, mainClock và Espresso test cơ bản cho View.'
+      'Triển khai được test tầng mạng bằng MockWebServer cho response thành công, lỗi HTTP và timeout, cùng test DAO Room in-memory.'
     ],
     knowledgeGap: 'Nhiều developer có test nhưng test không bắt được bug: mock thẳng interface Retrofit nên không chạm tới parse JSON hay mã lỗi HTTP, chờ bằng Thread.sleep với Dispatchers thật nên test lúc xanh lúc đỏ, quên collector khiến StateFlow của stateIn không đổi giá trị, hoặc dồn mọi thứ lên UI test trên emulator nên không ai chạy trước khi merge.',
-    updatedAt: '2026-11-10',
-    readTime: '26 phút',
+    updatedAt: '2026-12-04',
+    readTime: '20 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
 
@@ -49910,15 +49921,14 @@ assertEquals(5, viewModel.uiState.value.orders.size)</code></pre>
   <li>Phân biệt được local test với instrumented test và chọn được tầng test thấp nhất đủ thông tin.</li>
   <li>Triển khai được unit test JUnit 4 theo Arrange-Act-Assert, ưu tiên fake và chỉ dùng mock để kiểm tra tương tác.</li>
   <li>Áp dụng được runTest, TestDispatcher, MainDispatcherRule, backgroundScope và Turbine để test coroutine và StateFlow của ViewModel một cách tất định.</li>
-  <li>Triển khai được test tầng mạng bằng MockWebServer cho response thành công, lỗi HTTP và timeout.</li>
-  <li>Triển khai được Compose UI test bằng finder, action, assertion, mainClock và Espresso test cơ bản cho View.</li>
+  <li>Triển khai được test tầng mạng bằng MockWebServer cho response thành công, lỗi HTTP và timeout, cùng test DAO Room in-memory.</li>
 </ul>
 
 <h2>Unit Testing là gì?</h2>
 
 <p><strong>Unit test</strong> là test tự động kiểm tra một đơn vị code (hàm, class) trong cô lập: dependency chậm hoặc không kiểm soát được (mạng, database, thời gian, thread) được thay bằng <strong>test double</strong>, nên test chạy nhanh trên JVM của máy dev và cho cùng kết quả mỗi lần chạy.</p>
 
-<p>Mental model: mỗi test là <strong>một thí nghiệm có kiểm soát</strong>: cố định mọi biến số (dependency bằng fake, thời gian bằng đồng hồ ảo, server bằng MockWebServer, khung hình UI bằng <code>mainClock</code>), chỉ để lại đúng thứ đang xét. Càng ít biến số, test càng nhanh và chỉ rõ chỗ sai; càng giống môi trường thật, test càng bắt được lỗi tích hợp nhưng càng chậm. Test trên thiết bị và UI test dùng cùng ý tưởng, nên bài dạy cả chúng.</p>
+<p>Mental model: mỗi test là <strong>một thí nghiệm có kiểm soát</strong>: cố định mọi biến số (dependency bằng fake, thời gian bằng đồng hồ ảo, server bằng MockWebServer), chỉ để lại đúng thứ đang xét. Càng ít biến số, test càng nhanh và chỉ rõ chỗ sai; càng giống môi trường thật, test càng bắt được lỗi tích hợp nhưng càng chậm. Các lớp kiểm thử giao diện, ảnh chụp màn hình và luồng E2E tự động phía trên được trình bày riêng ở <a href="ui_automated_testing.md" target="_blank" rel="noopener">10.2.2 UI &amp; Automated Testing</a>.</p>
 
 <h2>Cách hoạt động</h2>
 
@@ -49975,12 +49985,11 @@ flowchart TD
     A --&gt;|"Cần thiết bị thật"| I["Instrumented test (src/androidTest): ít, chậm"]
 </div>
 
-<p>Dependency khai báo theo source set (<code>testImplementation</code>, <code>androidTestImplementation</code>). Thư viện dùng trong bài (stable mới nhất lúc viết, 11/2026; dự án thật gom vào version catalog):</p>
+<p>Dependency khai báo theo source set (<code>testImplementation</code> cho local test, <code>androidTestImplementation</code> cho test DAO trên thiết bị). Thư viện cho Unit Testing (stable mới nhất lúc viết, 11/2026; dự án thật gom vào version catalog):</p>
 
 <pre data-lang="kotlin"><code>// app/build.gradle.kts
 android {
     defaultConfig { testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
-    testOptions { unitTests.isIncludeAndroidResources = true }   // Robolectric cần resource của app
 }
 dependencies {
     testImplementation("junit:junit:4.13.2")
@@ -49989,15 +49998,11 @@ dependencies {
     testImplementation("app.cash.turbine:turbine:1.2.1")
     testImplementation("io.mockk:mockk:1.14.12")
     testImplementation("com.squareup.okhttp3:mockwebserver3:5.5.1")
-    testImplementation("org.robolectric:robolectric:4.17")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
-    androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
-    androidTestImplementation(platform("androidx.compose:compose-bom:2026.09.00"))
-    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
-    debugImplementation("androidx.compose.ui:ui-test-manifest")   // Activity rỗng cho createComposeRule()
+    androidTestImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
 }</code></pre>
 
-<p>Chạy Compose UI test bằng Robolectric (<code>src/test</code>) thì khai báo BOM và <code>ui-test-junit4</code> cho cả <code>testImplementation</code>; dùng <code>runTest</code> trong <code>src/androidTest</code> thì thêm <code>kotlinx-coroutines-test</code> cho <code>androidTestImplementation</code>.</p>
+<p>Các thư viện cho tầng UI và tự động hóa (Robolectric, Espresso, Compose UI Test, Roborazzi, UI Automator, Test Orchestrator) xem cấu hình đầy đủ ở <a href="ui_automated_testing.md" target="_blank" rel="noopener">10.2.2 UI &amp; Automated Testing</a>.</p>
 
 <h3>JUnit 4: cấu trúc một test</h3>
 
@@ -50464,146 +50469,7 @@ class CartDaoTest {
     }
 }</code></pre>
 
-<h3>Robolectric: khi nào cần</h3>
-
-<p>Local test chạy với bản <code>android.jar</code> chỉ có chữ ký hàm: gọi <code>Intent.putExtra</code> trong <code>src/test</code> ném <code>RuntimeException: Method ... not mocked</code>. <strong>Robolectric</strong> (do Google duy trì) giả lập framework Android trong JVM, với fake cho class hệ thống gọi là <strong>shadow</strong>. Test viết bằng API AndroidX Test (<code>@RunWith(AndroidJUnit4::class)</code>, <code>ApplicationProvider</code>, <code>ActivityScenario</code>) chạy được cả trên Robolectric lẫn thiết bị.</p>
-
-<ul>
-  <li><strong>Với unit test, Robolectric là phương án cuối</strong>: code legacy, hoặc class buộc phải dùng API Android (như hàm dựng <code>Intent</code> chia sẻ sản phẩm). Kiến trúc tốt đưa logic ra khỏi framework nên không cần nó.</li>
-  <li><strong>Với UI behavior test, Robolectric rất hợp</strong>: Espresso và Compose test đặt trong <code>src/test</code> chạy bằng Robolectric, nhanh và ổn định hơn emulator; phần lớn app của Google dựa nhiều vào nó.</li>
-  <li><strong>Không thay được thiết bị</strong> với system UI (edge-to-edge, picture-in-picture), <code>WebView</code>, hay khi cần pixel chính xác.</li>
-</ul>
-
-<h3>Instrumented test và Espresso cho View</h3>
-
-<p>Instrumented test chạy trên thiết bị qua <code>AndroidJUnitRunner</code> (<code>testInstrumentationRunner</code>); class test gắn <code>@RunWith(AndroidJUnit4::class)</code>, Activity mở bằng <code>ActivityScenarioRule</code> (khởi động trước mỗi test, đóng sau test). <strong>Espresso</strong> là API test UI cho View theo mẫu <code>onView(matcher).perform(action).check(assertion)</code>:</p>
-
-<ul>
-  <li>Matcher: <code>withId(R.id.x)</code>, <code>withText("...")</code>, <code>isDisplayed()</code>, kết hợp bằng <code>allOf(...)</code>.</li>
-  <li>Action: <code>click()</code>, <code>typeText("...")</code>, <code>replaceText("...")</code>, <code>closeSoftKeyboard()</code>, <code>scrollTo()</code>.</li>
-  <li>Assertion: <code>matches(...)</code> với một matcher (<code>isDisplayed()</code>, <code>withText("...")</code>, <code>hasErrorText("...")</code>), <code>doesNotExist()</code>.</li>
-</ul>
-
-<p>Espresso tự <strong>đồng bộ</strong> với main thread: trước mỗi action và assertion, nó chờ hàng đợi message của main looper rỗng. Việc ở thread khác (coroutine trên <code>Dispatchers.IO</code>, thread của OkHttp) thì Espresso không biết: đăng ký bằng <code>IdlingResource</code>, hoặc tốt hơn, thay bằng fake trả kết quả ngay. Tắt animation trên máy test (<code>testOptions { animationsDisabled = true }</code>) để tránh đỏ ngẫu nhiên.</p>
-
-<h4>Ví dụ: form đổi mật khẩu báo lỗi khi hai ô không khớp</h4>
-
-<p><strong>Bài toán:</strong> màn đổi mật khẩu (View/XML) phải hiện lỗi "Mật khẩu không khớp" ở ô xác nhận khi bấm "Lưu" với hai ô khác nhau. Lỗi hiện qua <code>EditText.error</code>, phụ thuộc View thật, nên đây là việc của UI test.</p>
-
-<p><strong>Luồng chạy:</strong> (1) <code>ActivityScenarioRule</code> mở <code>ChangePasswordActivity</code>; (2) Espresso gõ hai mật khẩu khác nhau, đóng bàn phím; (3) bấm "Lưu", Activity gán <code>error</code> cho ô xác nhận; (4) Espresso chờ main thread rảnh rồi kiểm tra lỗi.</p>
-
-<p><strong>Code:</strong></p>
-
-<pre data-lang="kotlin"><code>// ChangePasswordActivityTest.kt (src/androidTest)
-// import androidx.test.espresso.Espresso.onView, androidx.test.espresso.action.ViewActions.*,
-//        androidx.test.espresso.assertion.ViewAssertions.matches, androidx.test.espresso.matcher.ViewMatchers.*,
-//        androidx.test.ext.junit.rules.ActivityScenarioRule, androidx.test.ext.junit.runners.AndroidJUnit4
-@RunWith(AndroidJUnit4::class)
-class ChangePasswordActivityTest {
-
-    @get:Rule val activityRule = ActivityScenarioRule(ChangePasswordActivity::class.java)   // (1)
-
-    @Test
-    fun mismatchedPasswords_showErrorOnConfirmField() {
-        onView(withId(R.id.new_password)).perform(typeText("Matkhau@2026"))                  // (2)
-        onView(withId(R.id.confirm_password)).perform(typeText("Matkhau@2025"), closeSoftKeyboard())
-
-        onView(withId(R.id.save_button)).perform(click())                                     // (3)
-
-        onView(withId(R.id.confirm_password)).check(matches(hasErrorText("Mật khẩu không khớp"))) // (4)
-    }
-}</code></pre>
-
-<p><strong>Kết quả:</strong> <code>./gradlew connectedDebugAndroidTest</code> cài app và APK test lên emulator, test xanh; chuyển sang <code>src/test</code> thì chạy bằng Robolectric. Màn hình có dependency do Hilt tạo thì thay binding theo <a href="../session_07/design_pattern/di/hilt.md" target="_blank" rel="noopener">Hilt</a>, mục "Test UI đăng nhập với <code>AuthRepository</code> giả".</p>
-
-<h3>Compose UI test</h3>
-
-<p>Compose không có cây View cho <code>onView</code> tìm. Test làm việc với <strong>semantics tree</strong>: cây song song với UI, mô tả ý nghĩa từng phần (text, vai trò button, trạng thái enabled, action như click). TalkBack cũng đọc cây này.</p>
-
-<p><strong>Rule.</strong> <code>createComposeRule()</code> cho <code>setContent { ... }</code> với một composable bất kỳ và state giả; <code>createAndroidComposeRule&lt;MainActivity&gt;()</code> mở Activity thật khi cần cả màn hình. Từ Compose UI 1.11 có bản <strong>v2</strong> trong package <code>androidx.compose.ui.test.junit4.v2</code>, bản v1 cùng tên trong <code>androidx.compose.ui.test.junit4</code> bị deprecated: v2 chạy composition trên <code>StandardTestDispatcher</code> (coroutine trong effect xếp hàng, giống <code>runTest</code>), v1 dùng <code>UnconfinedTestDispatcher</code>. Assertion và <code>waitForIdle()</code> đã chạy việc đang chờ, nên đa số test không phải sửa; test đọc state ngay sau hành động thì thêm <code>waitForIdle()</code> hoặc <code>runOnIdle { ... }</code>.</p>
-
-<ul>
-  <li><strong>Finder</strong>: <code>onNodeWithText</code>, <code>onNodeWithContentDescription</code>, <code>onNodeWithTag</code>, <code>onNode(matcher)</code>, <code>onAllNodes...</code>. Tag gắn bằng <code>Modifier.testTag("...")</code> (hằng số dùng chung giữa UI và test) cho node không có text ổn định như ô nhập, item danh sách; dùng text cho thứ người dùng thật sự thấy.</li>
-  <li><strong>Action</strong>: <code>performClick()</code>, <code>performTextInput("...")</code>, <code>performScrollTo()</code> (trong <code>Column</code> có <code>verticalScroll</code>), <code>performScrollToNode(matcher)</code> (gọi trên <code>LazyColumn</code>), <code>performTouchInput { swipeLeft() }</code>.</li>
-  <li><strong>Assertion</strong>: <code>assertIsDisplayed()</code>, <code>assertExists()</code>, <code>assertDoesNotExist()</code>, <code>assertTextEquals(...)</code>, <code>assertTextContains(...)</code>, <code>assertIsEnabled()</code>, <code>assertIsNotEnabled()</code>, <code>assertCountEquals(n)</code>.</li>
-</ul>
-
-<p><strong>Merged và unmerged tree.</strong> <code>Button</code>, hoặc <code>Row</code> có <code>Modifier.clickable</code>, gộp semantics của các <code>Text</code> con thành một node; finder mặc định tìm trên cây đã gộp, nên không thấy <code>Text</code> con có <code>testTag</code> riêng. Truyền <code>useUnmergedTree = true</code>; xem cây bằng <code>composeTestRule.onRoot().printToLog("CartTest")</code>:</p>
-
-<pre data-lang="kotlin"><code>// Row(Modifier.clickable { onOpen(item) }) { Text(item.name); Text(price, Modifier.testTag("cart_item_price")) }
-composeTestRule.onNodeWithTag("cart_item_price", useUnmergedTree = true).assertTextEquals("250.000 đ")</code></pre>
-
-<p><strong>Đồng bộ và thời gian.</strong> Mỗi action và assertion chờ UI <strong>idle</strong> trước (hết recomposition, layout, animation). Compose test chạy theo <strong><code>mainClock</code></strong> ảo, cùng ý tưởng với scheduler của <code>runTest</code>:</p>
-
-<ul>
-  <li>Mặc định <code>mainClock.autoAdvance = true</code>: khi chờ idle, đồng hồ tự tiến từng frame tới khi hết animation và recomposition, nhưng <strong>không</strong> tự nhảy qua <code>delay</code> đang chờ trong effect.</li>
-  <li><code>mainClock.advanceTimeBy(ms)</code> tiến đồng hồ, chạy các <code>delay</code> và frame trong khoảng đó; <code>advanceTimeByFrame()</code> tiến một frame. Đặt <code>autoAdvance = false</code> để assert trạng thái giữa chừng của animation.</li>
-  <li>Việc ngoài Compose (dữ liệu tải ở thread khác) thì chờ bằng <code>waitUntil(timeoutMillis) { điều kiện }</code> (mặc định 1.000 ms) hoặc họ hàm <code>waitUntilExactlyOneExists(matcher)</code>; <code>Thread.sleep</code> không tiến <code>mainClock</code>.</li>
-</ul>
-
-<h4>Ví dụ: đếm ngược "Gửi lại mã" bằng <code>mainClock</code></h4>
-
-<p><strong>Bài toán:</strong> <code>ResendCodeButton</code> ở <a href="../jetpack_compose_ui/side_effects/launched_effect.md" target="_blank" rel="noopener">LaunchedEffect</a>, mục "Ví dụ: đếm ngược Gửi lại mã OTP", dùng <code>LaunchedEffect(attempt)</code> với vòng lặp <code>delay(1_000)</code> để khoá nút 60 giây; bấm gửi lại thì đếm lại. Test không chờ 60 giây thật mà tiến <code>mainClock</code> ảo.</p>
-
-<p><strong>Luồng chạy:</strong></p>
-
-<ol>
-  <li><code>setContent</code> dựng nút; <code>LaunchedEffect</code> bắt đầu đếm từ 60.</li>
-  <li>Nút hiện "Gửi lại mã sau 60 giây" và tắt.</li>
-  <li><code>advanceTimeBy(30_000)</code>: 30 vòng <code>delay</code> xong, nút vẫn tắt.</li>
-  <li><code>advanceTimeBy(30_100)</code>: đủ 60 giây (dư 100 ms vì effect bắt đầu sau frame đầu, và cần một frame để recompose), nút hiện "Gửi lại mã" và bật; bấm thì <code>onResend</code> được gọi.</li>
-  <li>Key <code>attempt</code> đổi nên effect chạy lại: nút lại hiện "sau 60 giây" và tắt.</li>
-</ol>
-
-<div class="mermaid">
-sequenceDiagram
-    participant T as ResendCodeButtonTest
-    participant C as mainClock
-    participant UI as ResendCodeButton
-    T-&gt;&gt;UI: (1) setContent, đếm từ 60
-    T-&gt;&gt;UI: (2) assertIsNotEnabled
-    T-&gt;&gt;C: (3) advanceTimeBy(30_000)
-    C-&gt;&gt;UI: 30 lần delay xong, vẫn tắt
-    T-&gt;&gt;C: (4) advanceTimeBy(30_100)
-    T-&gt;&gt;UI: assertIsEnabled, performClick
-    UI-&gt;&gt;UI: (5) attempt tăng, effect chạy lại
-    T-&gt;&gt;UI: assertIsNotEnabled
-</div>
-
-<p><strong>Code:</strong></p>
-
-<pre data-lang="kotlin"><code>// ResendCodeButtonTest.kt (src/androidTest, hoặc src/test để chạy bằng Robolectric)
-import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.junit4.v2.createComposeRule   // v2, không phải androidx.compose.ui.test.junit4
-import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
-import com.google.common.truth.Truth.assertThat
-import org.junit.Rule
-import org.junit.Test
-
-class ResendCodeButtonTest {
-    @get:Rule val composeTestRule = createComposeRule()
-
-    @Test
-    fun button_unlocksAfterSixtySeconds_andRestartsAfterResend() {
-        var resendCount = 0
-        composeTestRule.setContent { ResendCodeButton(onResend = { resendCount++ }) }        // (1)
-
-        composeTestRule.onNodeWithText("Gửi lại mã sau 60 giây").assertIsNotEnabled()       // (2)
-
-        composeTestRule.mainClock.advanceTimeBy(30_000)                                      // (3)
-        composeTestRule.onNodeWithText("Gửi lại mã sau", substring = true).assertIsNotEnabled()
-
-        composeTestRule.mainClock.advanceTimeBy(30_100)                                      // (4)
-        composeTestRule.onNodeWithText("Gửi lại mã").assertIsEnabled().performClick()
-        assertThat(resendCount).isEqualTo(1)
-
-        composeTestRule.onNodeWithText("Gửi lại mã sau 60 giây").assertIsNotEnabled()       // (5)
-    }
-}</code></pre>
-
-<p><strong>Kết quả:</strong> test mô phỏng hơn một phút nhưng chạy khoảng một giây. <code>onNodeWithText</code> mặc định so khớp <strong>cả chuỗi</strong>, nên <code>"Gửi lại mã"</code> không khớp nhầm <code>"Gửi lại mã sau 1 giây"</code>. Đổi key của <code>LaunchedEffect</code> thành <code>Unit</code> thì bước (5) đỏ vì đếm ngược không chạy lại.</p>
+<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">Phần kiểm thử giao diện người dùng (Compose UI Test với semantics tree và <code>mainClock</code>, Espresso cho View, chạy nhanh trên JVM bằng Robolectric, Robot Pattern, Screenshot Testing và E2E Automation) đã được tách riêng thành bài <a href="ui_automated_testing.md" target="_blank" rel="noopener">10.2.2 UI &amp; Automated Testing</a>.</div></div>
 
 <h3>Chạy test bằng Gradle và đo coverage</h3>
 
@@ -50617,7 +50483,7 @@ class ResendCodeButtonTest {
   <tbody>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;"><code>./gradlew testDebugUnitTest</code></td>
-      <td style="padding:8px 12px;">Mọi local test của variant debug, gồm test Robolectric</td>
+      <td style="padding:8px 12px;">Mọi local test của variant debug trên JVM</td>
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;"><code>./gradlew :app:testDebugUnitTest --tests "*.InboxViewModelTest"</code></td>
@@ -50625,16 +50491,16 @@ class ResendCodeButtonTest {
     </tr>
     <tr style="border-bottom:1px solid #21262d;">
       <td style="padding:8px 12px;font-weight:600;"><code>./gradlew connectedDebugAndroidTest</code></td>
-      <td style="padding:8px 12px;">Instrumented test trên mọi thiết bị/emulator đang kết nối</td>
+      <td style="padding:8px 12px;">Instrumented test (như test DAO Room) trên thiết bị/emulator đang kết nối</td>
     </tr>
   </tbody>
 </table>
 
-<p>Report HTML ở <code>app/build/reports/tests/testDebugUnitTest/</code> (local) và <code>app/build/reports/androidTests/connected/</code> (instrumented). Coverage bật bằng <code>enableUnitTestCoverage = true</code> / <code>enableAndroidTestCoverage = true</code> trong <code>buildTypes { debug { ... } }</code>; report JaCoCo sinh bằng <code>createDebugUnitTestCoverageReport</code> / <code>createDebugAndroidTestCoverageReport</code>. Coverage chỉ cho biết <strong>đoạn nào chưa được test chạm tới</strong>: test không có assertion vẫn tăng coverage.</p>
+<p>Report HTML ở <code>app/build/reports/tests/testDebugUnitTest/</code> (local) và <code>app/build/reports/androidTests/connected/</code> (instrumented). Coverage bật bằng <code>enableUnitTestCoverage = true</code> trong <code>buildTypes { debug { ... } }</code>; report JaCoCo sinh bằng <code>./gradlew createDebugUnitTestCoverageReport</code>. Coverage chỉ cho biết <strong>đoạn nào chưa được test chạm tới</strong>: test không có assertion vẫn tăng coverage.</p>
 
 <h2>Ví dụ thực tế</h2>
 
-<p>Áp vào một tính năng mới như đăng nhập, bộ test xếp theo kim tự tháp: validator là unit test thuần; <code>LoginViewModel</code> dùng fake và <code>MainDispatcherRule</code> (<a href="../session_07/architecture/mvvm.md" target="_blank" rel="noopener">MVVM</a>, mục "Ví dụ thực tế"); <code>AuthApi</code> là test MockWebServer cho 200, 401, timeout; hành vi form là Compose UI test chạy bằng Robolectric; chỉ luồng trọn vẹn với server staging chạy end-to-end trên thiết bị. Mỗi bug sửa xong (tìm ra bằng <a href="debugging.md" target="_blank" rel="noopener">10.1 Debugging</a> hoặc từ crash report ở <a href="fit_bug_optimization.md" target="_blank" rel="noopener">10.4</a>) thêm một test chống lặp. Phần dưới là bài toán MockWebServer đầy đủ.</p>
+<p>Áp vào một tính năng mới như đăng nhập, bộ test xếp theo kim tự tháp: validator là unit test thuần; <code>LoginViewModel</code> dùng fake và <code>MainDispatcherRule</code> (<a href="../session_07/architecture/mvvm.md" target="_blank" rel="noopener">MVVM</a>, mục "Ví dụ thực tế"); <code>AuthApi</code> là test MockWebServer cho 200, 401, timeout; còn hành vi form và luồng E2E thuộc về <a href="ui_automated_testing.md" target="_blank" rel="noopener">10.2.2 UI &amp; Automated Testing</a>. Mỗi bug sửa xong (tìm ra bằng <a href="debugging.md" target="_blank" rel="noopener">10.1 Debugging</a> hoặc từ crash report ở <a href="fit_bug_optimization.md" target="_blank" rel="noopener">10.4</a>) thêm một test chống lặp. Phần dưới là bài toán MockWebServer đầy đủ.</p>
 
 <h3>Test <code>safeApiCall</code> với MockWebServer</h3>
 
@@ -50727,10 +50593,9 @@ class ProductApiTest {
   <li><strong>Unit test local</strong> cho mọi logic có nhánh (tính tiền, kiểm tra input, reducer, ViewModel, Repository với fake): phần lớn bộ test.</li>
   <li><strong>MockWebServer</strong> cho tầng mạng (Retrofit service, interceptor, <code>Authenticator</code>, phân loại lỗi); test ViewModel thì fake Repository là đủ.</li>
   <li><strong>Database in-memory</strong> cho DAO; không dùng Room thật trong test ViewModel.</li>
-  <li><strong>Robolectric</strong> cho UI behavior test và code legacy buộc chạm class Android; không dùng để né việc tách logic khỏi framework.</li>
-  <li><strong>Instrumented test</strong> cho thứ cần thiết bị thật: SQLite của máy, quyền, system UI, <code>WebView</code>, luồng end-to-end quan trọng.</li>
   <li><strong>Mock</strong> chỉ cho tương tác không để lại state quan sát được; không mock <code>data class</code> hay <code>List</code>.</li>
   <li><strong>Không cần test</strong> code chỉ chuyển tiếp lời gọi, getter/setter, code sinh tự động.</li>
+  <li>Với <strong>UI behavior test, Screenshot và E2E Automation</strong>, chuyển sang <a href="ui_automated_testing.md" target="_blank" rel="noopener">10.2.2 UI &amp; Automated Testing</a>.</li>
 </ul>
 
 <h2>Sai lầm thường gặp</h2>
@@ -50765,31 +50630,22 @@ class ProductApiTest {
 
 <p><strong>Cách sửa:</strong> dùng fake và assert trên kết quả quan sát được (<code>uiState</code>, giá trị trả về, dữ liệu trong fake); chỉ <code>verify</code> tương tác không có kết quả quan sát được.</p>
 
-<h3>6. Tìm node trên cây đã gộp, hoặc dồn mọi thứ lên UI test</h3>
-
-<p><strong>Lỗi lộ ra thế nào:</strong> <code>onNodeWithTag("cart_item_price")</code> báo <code>Expected exactly '1' node but could not find any</code> dù tag có trong code; hoặc quy tắc giảm giá được kiểm tra bằng cách bấm UI trên emulator, bộ test chậm hàng chục phút và đỏ ngẫu nhiên.</p>
-
-<p><strong>Cách sửa:</strong> <code>useUnmergedTree = true</code> (xem cây bằng <code>printToLog</code>); logic thì test ở tầng thấp nhất đủ thông tin, UI behavior test chuyển sang Robolectric.</p>
-
 <h2>Lịch sử phát triển</h2>
 
 <ul>
   <li><strong>2006, JUnit 4:</strong> chuyển từ kế thừa <code>TestCase</code> sang annotation (<code>@Test</code>, <code>@Before</code>, <code>@After</code>).</li>
-  <li><strong>2013, Espresso:</strong> test UI tự đồng bộ với main thread, thay cho chờ bằng <code>sleep</code>.</li>
-  <li><strong>2018, AndroidX Test:</strong> Testing Support Library thành <code>androidx.test</code>; Robolectric 4.0 hỗ trợ cùng API, một test chạy được cả trên JVM lẫn thiết bị.</li>
-  <li><strong>07/2021, Compose 1.0:</strong> ra mắt cùng <code>ui-test-junit4</code> (<code>createComposeRule</code>, semantics tree, <code>mainClock</code>).</li>
+  <li><strong>2018, AndroidX Test:</strong> Testing Support Library thành <code>androidx.test</code>, thống nhất runner và rule cho local lẫn instrumented test.</li>
   <li><strong>12/2021, kotlinx-coroutines-test 1.6.0:</strong> <code>runTest</code>, <code>StandardTestDispatcher</code>, <code>UnconfinedTestDispatcher</code> thay <code>runBlockingTest</code> và <code>TestCoroutineDispatcher</code>.</li>
   <li><strong>02/07/2025, OkHttp 5.0.0 stable:</strong> <code>mockwebserver3</code> (package mới, không phụ thuộc JUnit 4, có từ các bản alpha 5.x) thành lựa chọn chính; <code>okhttp3.mockwebserver</code> vẫn phát hành.</li>
-  <li><strong>14/01/2026, Compose UI 1.11.0-alpha03:</strong> thêm API test v2 dùng <code>StandardTestDispatcher</code>; v1 bị deprecated nhưng giữ <code>UnconfinedTestDispatcher</code> để không vỡ test cũ. Stable 1.11.0 ra 22/04/2026.</li>
 </ul>
 
 <h2>Kết nối hệ thống</h2>
 
 <ul>
   <li><strong>Tiên quyết:</strong> <a href="../session_06/viewmodel.md" target="_blank" rel="noopener">ViewModel</a>, <a href="../session_08/async_threads/coroutines.md" target="_blank" rel="noopener">Coroutines</a>, <a href="../session_07/design_pattern/observer/flow.md" target="_blank" rel="noopener">Flow</a>, <a href="../session_07/design_pattern/di/overview.md" target="_blank" rel="noopener">Dependency Injection Overview</a>.</li>
-  <li><strong>Liên quan:</strong> <a href="../session_05/networking.md" target="_blank" rel="noopener">5.3 Networking</a>, <a href="../session_08/networks/retrofit.md" target="_blank" rel="noopener">8.1.1 Retrofit</a>, <a href="../session_08/networks/okhttp.md" target="_blank" rel="noopener">8.1.3 OkHttp</a>; <a href="../session_05/data_store/room_architecture.md" target="_blank" rel="noopener">Room Architecture</a>, <a href="../session_05/data_store/room_transactions.md" target="_blank" rel="noopener">Async Transactions &amp; Flow</a> (test DAO, Flow của Room); <a href="../session_07/architecture/mvvm.md" target="_blank" rel="noopener">MVVM</a>, <a href="../session_07/design_pattern/di/hilt.md" target="_blank" rel="noopener">Hilt</a> (thay binding trong instrumented test); <a href="../jetpack_compose_ui/side_effects/launched_effect.md" target="_blank" rel="noopener">LaunchedEffect</a>, <a href="../jetpack_compose_ui/state/remember_saveable.md" target="_blank" rel="noopener">Remember and rememberSaveable</a>.</li>
+  <li><strong>Liên quan:</strong> <a href="../session_05/networking.md" target="_blank" rel="noopener">5.3 Networking</a>, <a href="../session_08/networks/retrofit.md" target="_blank" rel="noopener">8.1.1 Retrofit</a>, <a href="../session_08/networks/okhttp.md" target="_blank" rel="noopener">8.1.3 OkHttp</a>; <a href="../session_05/data_store/room_architecture.md" target="_blank" rel="noopener">Room Architecture</a>, <a href="../session_05/data_store/room_transactions.md" target="_blank" rel="noopener">Async Transactions &amp; Flow</a> (test DAO, Flow của Room); <a href="../session_07/architecture/mvvm.md" target="_blank" rel="noopener">MVVM</a>, <a href="../session_07/design_pattern/di/hilt.md" target="_blank" rel="noopener">Hilt</a>.</li>
   <li><strong>Trong Session 10:</strong> <a href="index.md" target="_blank" rel="noopener">Tổng quan</a>; <a href="debugging.md" target="_blank" rel="noopener">10.1 Debugging</a> tìm ra bug, bài này khoá nó bằng test chống lặp; <a href="lint.md" target="_blank" rel="noopener">10.3 Lint</a> bắt lỗi không cần chạy code; <a href="fit_bug_optimization.md" target="_blank" rel="noopener">10.4 Fit / Bug Optimization</a> đưa bug từ production về và đo hiệu năng.</li>
-  <li><strong>Học tiếp:</strong> <a href="../cicd_and_publish_store/github_ci.md" target="_blank" rel="noopener">11.4 Github CI</a>: chạy <code>testDebugUnitTest</code> và instrumented test tự động trước mỗi lần merge.</li>
+  <li><strong>Học tiếp:</strong> <a href="ui_automated_testing.md" target="_blank" rel="noopener">10.2.2 UI &amp; Automated Testing</a> cho Compose UI Test, Espresso, Robolectric, Screenshot Testing và E2E Automation; <a href="../cicd_and_publish_store/github_ci.md" target="_blank" rel="noopener">11.4 Github CI</a> chạy <code>testDebugUnitTest</code> tự động trước mỗi lần merge.</li>
 </ul>
 
 <h2>Tham khảo</h2>
@@ -50804,15 +50660,1046 @@ class ProductApiTest {
   <li><a href="https://github.com/square/okhttp/blob/master/mockwebserver/README.md" target="_blank" rel="noopener">MockWebServer README</a></li>
   <li><a href="https://github.com/square/okhttp/blob/master/CHANGELOG.md" target="_blank" rel="noopener">OkHttp CHANGELOG (5.0.0, mockwebserver3)</a></li>
   <li><a href="https://developer.android.com/training/data-storage/room/testing-db" target="_blank" rel="noopener">Test and debug your Room database</a></li>
-  <li><a href="https://developer.android.com/training/testing/local-tests/robolectric" target="_blank" rel="noopener">Robolectric strategies</a></li>
-  <li><a href="https://developer.android.com/training/testing/espresso" target="_blank" rel="noopener">Espresso</a></li>
-  <li><a href="https://developer.android.com/develop/ui/compose/testing" target="_blank" rel="noopener">Test your Compose layout</a></li>
-  <li><a href="https://developer.android.com/develop/ui/compose/testing/apis" target="_blank" rel="noopener">Compose testing APIs</a></li>
-  <li><a href="https://developer.android.com/develop/ui/compose/testing/synchronization" target="_blank" rel="noopener">Compose testing synchronization</a></li>
-  <li><a href="https://developer.android.com/develop/ui/compose/testing/migrate-v2" target="_blank" rel="noopener">Migrate to v2 testing APIs (Compose)</a></li>
-  <li><a href="https://developer.android.com/jetpack/androidx/releases/compose-ui" target="_blank" rel="noopener">Compose UI release notes</a></li>
   <li><a href="https://developer.android.com/studio/test/coverage-report" target="_blank" rel="noopener">View code coverage reports</a></li>
   <li><a href="https://kotlinlang.org/docs/coding-conventions.html#names-for-test-methods" target="_blank" rel="noopener">Kotlin coding conventions: tên hàm test</a></li>
+</ul>
+    `
+  },
+
+  'ui-automated-testing': {
+    title: 'UI & Automated Testing',
+    summary: 'UI & Automated Testing là tập hợp các lớp kiểm thử tự động xác minh hành vi hiển thị, tương tác người dùng, bố cục pixel và luồng đầu-cuối (end-to-end) của ứng dụng Android trên JVM hoặc thiết bị thật. Bài trình bày từ kiểm thử thành phần UI bằng Compose Test và Espresso, chạy nhanh trên JVM với Robolectric, tổ chức code bằng Robot Pattern và Hilt, kiểm tra sai lệch giao diện bằng Roborazzi, đến tự động hóa xuyên ứng dụng với UI Automator, Maestro và vận hành ổn định trên CI.',
+    status: 'reviewing',
+    difficulty: 'intermediate',
+    estimatedReadingTime: '28 phút',
+    depth: 'deep-dive',
+    tags: ['android', 'session-10', 'testing', 'ui-test', 'compose-ui-test', 'espresso', 'robolectric', 'screenshot-testing', 'uiautomator', 'maestro'],
+    domain: 'Android',
+    module: 'Session 10',
+    prerequisites: ['android.testing.unit_testing', 'android.jetpack_compose.compose_overview', 'android.design_pattern.di.hilt'],
+    related: ['android.coding_analyst.overview', 'android.testing.debugging', 'android.testing.lint', 'android.testing.fit_bug_optimization', 'android.jetpack_compose.side_effects.launched_effect', 'android.jetpack_compose.state.remember_saveable', 'android.jetpack_compose.modifier.order', 'android.cicd.github_ci'],
+    learningOutcomes: [
+      'Phân biệt được bốn lớp kiểm thử giao diện và tự động hóa (UI Component, Screenshot, E2E Black-box, Performance) để chọn đúng tầng test.',
+      'Triển khai được Compose UI test (API v2, semantics tree, mainClock) và Espresso test cho View, chạy linh hoạt trên thiết bị hoặc JVM với Robolectric.',
+      'Thiết kế được bộ UI test dễ bảo trì bằng Robot Pattern kết hợp thay thế dependency qua Hilt trong môi trường test.',
+      'Triển khai được Screenshot Testing với Roborazzi và E2E Automation với UI Automator và Maestro cho các luồng hệ thống và nghiệp vụ trọng yếu.',
+      'Áp dụng được Android Test Orchestrator, Gradle Managed Devices và nguyên tắc chống flaky test để chạy kiểm thử tự động ổn định trên CI.'
+    ],
+    knowledgeGap: 'Khi thiếu chiến lược UI & Automated Testing bài bản, nhóm phát triển thường gặp ba hệ quả: lỗi nối dây UI (nút bị che, callback không gắn, vỡ layout ở Dark Mode hoặc chữ cỡ lớn) lọt ra production dù unit test xanh 100%; bộ UI test dùng Thread.sleep chạy chậm và đỏ ngẫu nhiên trên CI khiến mọi người tắt hoặc bỏ qua; hoặc code test sao chép selector khắp nơi nên chỉ cần đổi một chữ trên màn hình là hàng chục file test gãy theo.',
+    updatedAt: '2026-12-04',
+    readTime: '28 phút',
+    content: `
+<h2>Vấn đề cần giải quyết</h2>
+
+<p>Trong <a href="unit_testing.md" target="_blank" rel="noopener">10.2.1 Unit Testing</a>, chúng ta đã khóa chặt logic của ViewModel, Repository và tầng mạng trên JVM. Tuy nhiên, một ứng dụng có mọi unit test đều xanh vẫn có thể hỏng ngay trước mắt người dùng ở <strong>lớp giao diện và tích hợp hệ thống</strong>:</p>
+
+<ul>
+  <li>Nút xác nhận bị thanh điều hướng che khuất trên màn hình nhỏ, hoặc đổi thứ tự <code>Modifier</code> làm vùng bấm mất tác dụng.</li>
+  <li>Người dùng bật <strong>Dark Mode</strong> hoặc tăng cỡ chữ hệ thống lên 150%, làm chữ bị cắt xén hoặc tràn khỏi thẻ.</li>
+  <li><code>ViewModel</code> phát đúng state <code>RequiresLocationPermission</code>, nhưng <code>Activity</code> quên gọi launcher xin quyền, hoặc không xử lý được hộp thoại hệ thống của Android.</li>
+  <li>Chạy hết unit test xong, QA vẫn phải bấm tay lại 20 bước đăng nhập → cấp quyền → tạo dữ liệu trước mỗi đợt phát hành vì không có luồng tự động đầu-cuối (end-to-end).</li>
+</ul>
+
+<p>Nếu giải quyết tất cả bằng cách đẩy hết lên emulator với các lệnh <code>Thread.sleep(2000)</code> rải rác và gõ <code>onNodeWithTag(...)</code> trực tiếp trong từng hàm <code>@Test</code>, đội ngũ sẽ rơi vào bẫy <strong>bộ test chậm, mong manh (flaky) và khó sửa</strong>. Bài toán cần giải quyết là: <strong>kiểm chứng tự động toàn bộ bề mặt giao diện và tương tác đầu-cuối với tốc độ nhanh nhất có thể, độ ổn định cao trên CI và cấu trúc code dễ bảo trì khi UI thay đổi</strong>.</p>
+
+<h2>Sau khi học xong</h2>
+
+<ul>
+  <li>Phân biệt được bốn lớp kiểm thử giao diện và tự động hóa (UI Component, Screenshot, E2E Black-box, Performance) để chọn đúng tầng test.</li>
+  <li>Triển khai được Compose UI test (API v2, semantics tree, mainClock) và Espresso test cho View, chạy linh hoạt trên thiết bị hoặc JVM với Robolectric.</li>
+  <li>Thiết kế được bộ UI test dễ bảo trì bằng Robot Pattern kết hợp thay thế dependency qua Hilt trong môi trường test.</li>
+  <li>Triển khai được Screenshot Testing với Roborazzi và E2E Automation với UI Automator và Maestro cho các luồng hệ thống và nghiệp vụ trọng yếu.</li>
+  <li>Áp dụng được Android Test Orchestrator, Gradle Managed Devices và nguyên tắc chống flaky test để chạy kiểm thử tự động ổn định trên CI.</li>
+</ul>
+
+<h2>UI &amp; Automated Testing là gì?</h2>
+
+<p><strong>UI &amp; Automated Testing</strong> là tập hợp các kỹ thuật và công cụ kiểm thử tự động ở tầng giao diện người dùng và tích hợp hệ thống, dùng mã nguồn hoặc kịch bản mô phỏng thao tác thật (chạm, vuốt, nhập liệu, cấp quyền) để xác minh cây giao diện, trạng thái hiển thị, bố cục điểm ảnh (pixel) và luồng nghiệp vụ đầu-cuối của ứng dụng.</p>
+
+<p>Mental model: hãy hình dung bộ kiểm thử tự động như <strong>chuỗi chốt kiểm tra ở mặt ngoài ngôi nhà</strong>, đi từ kiểm tra từng cánh cửa rời (UI Component Test trên JVM), chụp ảnh đối chiếu nước sơn và khe hở (Screenshot Test), đến đi thử từ cổng vào tới phòng khách có bật công tắc hệ thống (E2E Automation trên thiết bị). Chốt càng gần ngoài cửa thật thì càng bắt được lỗi tích hợp thật, nhưng càng tốn thời gian; vì vậy luôn đặt phần lớn kiểm chứng ở chốt nhẹ trên JVM và chỉ đẩy các luồng sống còn lên thiết bị thật.</p>
+
+<h2>Cách hoạt động</h2>
+
+<h3>Bản đồ 4 lớp Automated Testing trên Android</h3>
+
+<p>Không có một công cụ duy nhất làm tốt mọi việc. Kiểm thử tự động phía trên tầng Unit Test chia thành 4 lớp rõ rệt:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Lớp kiểm thử</th>
+      <th style="padding:8px 12px;text-align:left;">Phạm vi kiểm tra</th>
+      <th style="padding:8px 12px;text-align:left;">Nơi chạy</th>
+      <th style="padding:8px 12px;text-align:left;">Tốc độ</th>
+      <th style="padding:8px 12px;text-align:left;">Công cụ tiêu biểu</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><strong>1. UI Component / Screen Test</strong> (White-box)</td>
+      <td style="padding:8px 12px;">Hành vi nút bấm, nhập liệu, state UI, điều hướng một màn hình</td>
+      <td style="padding:8px 12px;">JVM (Robolectric) hoặc Thiết bị (<code>src/androidTest</code>)</td>
+      <td style="padding:8px 12px;">Nhanh (ms–vài giây)</td>
+      <td style="padding:8px 12px;">Compose UI Test, Espresso</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><strong>2. Screenshot / Visual Test</strong></td>
+      <td style="padding:8px 12px;">Sai lệch bố cục, màu Dark Mode, cắt chữ khi phóng to font, RTL</td>
+      <td style="padding:8px 12px;">JVM (nên ưu tiên)</td>
+      <td style="padding:8px 12px;">Rất nhanh (~100 ms/ảnh)</td>
+      <td style="padding:8px 12px;">Roborazzi, Paparazzi, Compose Preview Screenshot</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><strong>3. E2E / Black-box Automation</strong></td>
+      <td style="padding:8px 12px;">Luồng nhiều màn hình, hộp thoại xin quyền OS, notification, app ngoài</td>
+      <td style="padding:8px 12px;">Thiết bị / Emulator</td>
+      <td style="padding:8px 12px;">Chậm (chục giây–phút)</td>
+      <td style="padding:8px 12px;">UI Automator, Maestro (hoặc Appium)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><strong>4. Performance &amp; Startup Test</strong></td>
+      <td style="padding:8px 12px;">Thời gian khởi động lạnh, tỷ lệ giật khung hình (jank)</td>
+      <td style="padding:8px 12px;">Thiết bị thật (Release/Benchmark)</td>
+      <td style="padding:8px 12px;">Chậm</td>
+      <td style="padding:8px 12px;">Macrobenchmark (học ở <a href="fit_bug_optimization.md" target="_blank" rel="noopener">10.4 Fit / Bug Optimization</a>)</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Quy tắc chọn tầng test tuân theo nguyên tắc <strong>chọn lớp nhẹ nhất trả lời được câu hỏi của bạn</strong>:</p>
+
+<div class="mermaid">
+flowchart TD
+    Q["Cần kiểm chứng tự động ở tầng UI"] --&gt; A{"Lỗi nằm ở bố cục hay điểm ảnh?&lt;br/&gt;Dark mode, font lớn, tràn chữ"}
+    A --&gt;|"Có"| S["Lớp 2: Screenshot Test (Roborazzi trên JVM)"]
+    A --&gt;|"Không"| B{"Cần tương tác ngoài app?&lt;br/&gt;Hộp thoại quyền, thông báo, app khác"}
+    B --&gt;|"Có"| E["Lớp 3: E2E (UI Automator hoặc Maestro)"]
+    B --&gt;|"Không"| C{"Cần đo tốc độ mở app hay giật frame?"}
+    C --&gt;|"Có"| P["Lớp 4: Macrobenchmark (10.4)"]
+    C --&gt;|"Không"| D{"Cần tính năng thiết bị thật?&lt;br/&gt;WebView, Camera, Biometric"}
+    D --&gt;|"Không"| R["Lớp 1 trên JVM: Compose Test / Espresso + Robolectric"]
+    D --&gt;|"Có"| I["Lớp 1 trên thiết bị: Instrumented Test + Orchestrator / GMD"]
+</div>
+
+<h3>Cấu hình Gradle và bộ thư viện</h3>
+
+<p>Để triển khai đầy đủ từ Compose/Espresso trên JVM đến Screenshot, UI Automator và Gradle Managed Devices, ta khai báo dependency đúng source set (<code>testImplementation</code> chạy trên JVM, <code>androidTestImplementation</code> chạy trên thiết bị) và cấu hình <code>testOptions</code>:</p>
+
+<pre data-lang="kotlin"><code>// app/build.gradle.kts
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    // Plugin sinh task recordRoborazziDebug / verifyRoborazziDebug cho Screenshot Testing
+    id("io.github.takahirom.roborazzi") version "1.59.0"
+}
+
+android {
+    defaultConfig {
+        // Runner mặc định; nếu dùng Hilt cho androidTest thì thay bằng custom HiltTestRunner
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // Bật Android Test Orchestrator để cô lập dữ liệu giữa từng @Test trên thiết bị
+        testInstrumentationRunnerArguments["clearPackageData"] = "true"
+    }
+
+    testOptions {
+        // Cho phép Robolectric đọc XML, string, drawable và manifest thật của app trong src/test
+        unitTests.isIncludeAndroidResources = true
+        // Tắt animation hệ thống trên emulator/thiết bị khi chạy androidTest để chống flaky
+        animationsDisabled = true
+        // Dùng Orchestrator tách mỗi hàm @Test thành một lần chạy Instrumentation riêng
+        execution = "ANDROIDX_TEST_ORCHESTRATOR"
+
+        // Khai báo thiết bị ảo chuẩn hóa cho Gradle Managed Devices (chạy thống nhất trên dev &amp; CI)
+        managedDevices {
+            localDevices {
+                create("pixel6Api34") {
+                    device = "Pixel 6"
+                    apiLevel = 34
+                    // aosp-atd (Automated Test Device): image nhẹ, không app thừa, khởi động nhanh trên CI
+                    systemImageSource = "aosp-atd"
+                }
+            }
+        }
+    }
+}
+
+dependencies {
+    val composeBom = platform("androidx.compose:compose-bom:2026.09.00")
+
+    // --- 1. Chạy UI Component Test &amp; Screenshot Test trên JVM (src/test) ---
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("com.google.truth:truth:1.4.5")
+    testImplementation("androidx.test.ext:junit:1.3.0")
+    testImplementation("org.robolectric:robolectric:4.17")
+    testImplementation(composeBom)
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    testImplementation("androidx.test.espresso:espresso-core:3.7.0")
+    // Roborazzi: chụp ảnh Compose/View qua Robolectric Native Graphics (RNG) trên JVM
+    testImplementation("io.github.takahirom.roborazzi:roborazzi:1.59.0")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.59.0")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi-junit-rule:1.59.0")
+
+    // --- 2. Chạy Instrumented Test &amp; UI Automator trên thiết bị/GMD (src/androidTest) ---
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
+    androidTestImplementation("androidx.test:runner:1.7.0")
+    androidTestImplementation("androidx.test:rules:1.7.0")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
+    androidTestImplementation("androidx.test.espresso:espresso-intents:3.7.0")
+    androidTestImplementation(composeBom)
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    androidTestImplementation("androidx.test.uiautomator:uiautomator:2.3.0")
+    androidTestUtil("androidx.test:orchestrator:1.6.1")
+
+    // Activity rỗng để createComposeRule() gắn Composable khi test cô lập
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
+}</code></pre>
+
+<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">Nếu dự án dùng <strong>Hilt</strong>, thêm <code>hilt-android-testing</code> cho cả <code>testImplementation</code> và <code>androidTestImplementation</code>, đồng thời khai báo custom <code>AndroidJUnitRunner</code> tạo <code>HiltTestApplication</code> (chi tiết ở mục Robot Pattern và Hilt DI bên dưới). Khi <code>execution = "ANDROIDX_TEST_ORCHESTRATOR"</code> được bật, câu lệnh chạy local vẫn là <code>./gradlew testDebugUnitTest</code>, còn chạy trên thiết bị là <code>./gradlew connectedDebugAndroidTest</code> hoặc GMD <code>./gradlew pixel6Api34DebugAndroidTest</code>.</div></div>
+
+<h3>Compose UI Test: Semantics Tree, API v2 và <code>mainClock</code></h3>
+
+<p>Jetpack Compose không vẽ cây <code>View</code> truyền thống nên Espresso (<code>onView</code>) không nhìn thấy nút hay chữ bên trong một <code>@Composable</code>. Thay vào đó, Compose duy trì song song với cây bố cục một cấu trúc gọi là <strong>Semantics Tree (Cây ngữ nghĩa)</strong>. Mỗi phần tử UI có tương tác hoặc ý nghĩa ngữ nghĩa (<code>Text</code>, <code>Button</code>, <code>Modifier.clickable</code>, <code>Modifier.testTag</code>) sẽ gắn một <code>SemanticsNode</code> chứa vai trò (<code>Role.Button</code>), chuỗi hiển thị, trạng thái <code>enabled</code>, <code>focused</code>, và các hành động (<code>onClick</code>). Cả trình đọc màn hình TalkBack lẫn bộ Compose UI Test đều làm việc trực tiếp trên cây này.</p>
+
+<p><strong>Merged Tree và Unmerged Tree.</strong> Theo mặc định, một thành phần tương tác như <code>Button</code> hoặc <code>Row(Modifier.clickable { ... })</code> sẽ <strong>gộp (merge)</strong> các node ngữ nghĩa con vào node cha để TalkBack đọc cả nút thành một câu thay vì đọc rời từng mảnh. Khi finder của test tìm trên cây đã gộp, <code>testTag</code> gắn lên <code>Text</code> con có thể bị ẩn bên trong node cha:</p>
+
+<pre data-lang="kotlin"><code>// Trong UI: Row clickable gộp semantics của các Text con
+Row(modifier = Modifier.clickable { onSelectFlight(flight) }) {
+    Text(flight.route)
+    Text(flight.priceText, modifier = Modifier.testTag("flight_price"))
+}
+
+// Trong Test: tìm trên cây đã gộp sẽ báo lỗi không thấy node "flight_price"
+composeTestRule.onNodeWithTag("flight_price", useUnmergedTree = true)
+    .assertTextEquals("1.450.000 đ")</code></pre>
+
+<p>Khi viết test không tìm thấy node dù chắc chắn đã gắn tag, hãy in toàn bộ cây ra Logcat bằng <code>composeTestRule.onRoot(useUnmergedTree = true).printToLog("UI_TREE")</code> để soi cấu trúc thực tế.</p>
+
+<p><strong>Rule API v2 và bộ ba Finder – Action – Assertion.</strong></p>
+
+<ul>
+  <li><strong>Rule:</strong> Dùng <code>createComposeRule()</code> (tạo Activity rỗng và gọi <code>setContent { ... }</code> cho test cô lập một màn hình) hoặc <code>createAndroidComposeRule&lt;MainActivity&gt;()</code> (khi cần khởi chạy Activity thật, đọc string resource <code>composeTestRule.activity.getString(...)</code>). Từ Compose UI 1.11, dùng package <strong><code>androidx.compose.ui.test.junit4.v2</code></strong>: bản v2 chạy coroutine của composition trên <code>StandardTestDispatcher</code> (tất định giống <code>runTest</code>) thay cho <code>UnconfinedTestDispatcher</code> của bản v1 đã deprecated.</li>
+  <li><strong>Finder:</strong> <code>onNodeWithText("...")</code>, <code>onNodeWithContentDescription("...")</code>, <code>onNodeWithTag("...")</code>, <code>onNode(hasTestTag("...") and hasClickAction())</code>, <code>onAllNodesWithTag("...")</code>. Ưu tiên tìm theo text hoặc content description (giống cách người dùng nhìn và nghe app), chỉ dùng <code>Modifier.testTag</code> khi phần tử không có text ổn định (ô nhập liệu, item danh sách, icon trang trí có trạng thái).</li>
+  <li><strong>Action:</strong> <code>performClick()</code>, <code>performTextInput("...")</code>, <code>performTextReplacement("...")</code>, <code>performImeAction()</code>, <code>performScrollTo()</code>, <code>performScrollToNode(matcher)</code> (cho <code>LazyColumn</code>/<code>LazyRow</code>), <code>performTouchInput { swipeLeft() }</code>.</li>
+  <li><strong>Assertion:</strong> <code>assertIsDisplayed()</code>, <code>assertExists()</code>, <code>assertDoesNotExist()</code>, <code>assertTextEquals(...)</code>, <code>assertTextContains(...)</code>, <code>assertIsEnabled()</code>, <code>assertIsNotEnabled()</code>, <code>assertCountEquals(n)</code>.</li>
+</ul>
+
+<p><strong>Đồng bộ tự động và <code>mainClock</code>.</strong> Trước mọi action và assertion, Compose Test tự động gọi <code>waitForIdle()</code> để đợi hết recomposition, layout và animation đang chạy. Tuy nhiên, nếu trong <code>LaunchedEffect</code> có <code>delay(...)</code>, <code>mainClock.autoAdvance = true</code> (mặc định) <strong>không tự nhảy qua <code>delay</code></strong> như <code>runTest</code>. Bạn phải điều khiển đồng hồ ảo bằng <code>mainClock</code>:</p>
+
+<ul>
+  <li><code>mainClock.advanceTimeBy(milliseconds)</code>: tiến đồng hồ ảo, kích hoạt lần lượt các <code>delay</code> và các frame recomposition trong khoảng thời gian đó.</li>
+  <li><code>mainClock.advanceTimeByFrame()</code>: tiến đúng 1 frame (hữu ích khi đặt <code>mainClock.autoAdvance = false</code> để kiểm tra trạng thái ở giữa một animation).</li>
+  <li><code>waitUntil(timeoutMillis = 3_000) { ... }</code> hoặc <code>waitUntilExactlyOneExists(matcher)</code>: dùng khi phải đợi công việc nằm ngoài sự kiểm soát của <code>mainClock</code> (như thread nền ở instrumented test). Tuyệt đối không dùng <code>Thread.sleep</code>.</li>
+</ul>
+
+<h4>Ví dụ: đếm ngược "Gửi lại mã" bằng <code>mainClock</code></h4>
+
+<p><strong>Bài toán:</strong> <code>ResendCodeButton</code> ở <a href="../jetpack_compose_ui/side_effects/launched_effect.md" target="_blank" rel="noopener">LaunchedEffect</a> dùng <code>LaunchedEffect(attempt)</code> với vòng lặp <code>delay(1_000)</code> để khóa nút 60 giây; khi người dùng bấm "Gửi lại mã", <code>attempt</code> tăng và bộ đếm chạy lại từ 60. Test cần chứng minh luồng này hoàn toàn tất định mà không phải chờ 60 giây thật.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>composeTestRule.setContent</code> render <code>ResendCodeButton</code>; <code>LaunchedEffect</code> khởi động vòng đếm ngược từ 60.</li>
+  <li>Kiểm tra trạng thái ban đầu: nút hiển thị <code>"Gửi lại mã sau 60 giây"</code> và ở trạng thái vô hiệu (<code>assertIsNotEnabled()</code>).</li>
+  <li>Gọi <code>mainClock.advanceTimeBy(30_000)</code>: 30 lần <code>delay(1_000)</code> trôi qua trong vài mili giây, nút vẫn bị khóa.</li>
+  <li>Gọi <code>mainClock.advanceTimeBy(30_100)</code> (dư 100 ms để vượt qua frame khởi đầu và kích hoạt frame recompose cuối): nút đổi thành <code>"Gửi lại mã"</code>, được bật (<code>assertIsEnabled()</code>) và nhận sự kiện <code>performClick()</code>.</li>
+  <li>Callback <code>onResend</code> tăng <code>resendCount = 1</code>, <code>attempt</code> đổi giá trị làm <code>LaunchedEffect</code> chạy lại từ đầu và khóa nút về <code>"Gửi lại mã sau 60 giây"</code>.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant T as ResendCodeButtonTest
+    participant C as mainClock
+    participant UI as ResendCodeButton
+    T-&gt;&gt;UI: (1) setContent, đếm từ 60
+    T-&gt;&gt;UI: (2) assertIsNotEnabled
+    T-&gt;&gt;C: (3) advanceTimeBy(30_000)
+    C-&gt;&gt;UI: 30 lần delay xong, vẫn tắt
+    T-&gt;&gt;C: (4) advanceTimeBy(30_100)
+    T-&gt;&gt;UI: assertIsEnabled, performClick
+    UI-&gt;&gt;UI: (5) attempt tăng, effect chạy lại
+    T-&gt;&gt;UI: assertIsNotEnabled
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="kotlin"><code>// ResendCodeButtonTest.kt (src/androidTest hoặc src/test khi chạy với Robolectric)
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.junit4.v2.createComposeRule   // API v2: dùng StandardTestDispatcher
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import com.google.common.truth.Truth.assertThat
+import org.junit.Rule
+import org.junit.Test
+
+class ResendCodeButtonTest {
+
+    @get:Rule
+    val composeTestRule = createComposeRule()
+
+    @Test
+    fun button_unlocksAfterSixtySeconds_andRestartsAfterResend() {
+        var resendCount = 0
+        composeTestRule.setContent {
+            ResendCodeButton(onResend = { resendCount++ })                                 // (1)
+        }
+
+        composeTestRule.onNodeWithText("Gửi lại mã sau 60 giây").assertIsNotEnabled()       // (2)
+
+        composeTestRule.mainClock.advanceTimeBy(30_000)                                     // (3)
+        composeTestRule.onNodeWithText("Gửi lại mã sau", substring = true).assertIsNotEnabled()
+
+        composeTestRule.mainClock.advanceTimeBy(30_100)                                     // (4)
+        composeTestRule.onNodeWithText("Gửi lại mã").assertIsEnabled().performClick()
+        assertThat(resendCount).isEqualTo(1)
+
+        composeTestRule.onNodeWithText("Gửi lại mã sau 60 giây").assertIsNotEnabled()       // (5)
+    }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> toàn bộ chu kỳ 60 giây chạy xong trong khoảng 1 giây. Lưu ý <code>onNodeWithText</code> mặc định khớp chính xác toàn chuỗi (<code>substring = false</code>), nên bước (4) tìm <code>"Gửi lại mã"</code> sẽ không bị nhầm với <code>"Gửi lại mã sau 1 giây"</code>. Nếu trong production code ai đó sửa key của <code>LaunchedEffect</code> thành <code>Unit</code>, bước (5) sẽ đỏ ngay vì đồng hồ không đếm lại.</p>
+
+<h3>Espresso cho View / XML và cơ chế đồng bộ</h3>
+
+<p>Với màn hình xây dựng bằng View/XML (hoặc màn hình kết hợp <code>AndroidView</code>), <strong>Espresso</strong> thao tác trực tiếp trên cây <code>View</code> theo công thức cố định: <strong><code>onView(ViewMatcher).perform(ViewAction).check(ViewAssertion)</code></strong>.</p>
+
+<ul>
+  <li><strong>Khởi chạy màn hình:</strong> <code>ActivityScenarioRule(MyActivity::class.java)</code> tự mở Activity trước mỗi <code>@Test</code> và đóng sạch sau khi test xong, hoặc dùng <code>ActivityScenario.launch(...)</code> khi cần truyền <code>Intent</code> đặc biệt.</li>
+  <li><strong>ViewMatcher:</strong> <code>withId(R.id.x)</code>, <code>withText("...")</code>, <code>isDisplayed()</code>, <code>allOf(withId(R.id.title), isDisplayed())</code>.</li>
+  <li><strong>ViewAction:</strong> <code>click()</code>, <code>typeText("...")</code> (gõ từng phím qua bàn phím ảo), <code>replaceText("...")</code> (gán thẳng text — nhanh hơn và hỗ trợ tiếng Việt có dấu tốt hơn <code>typeText</code>), <code>closeSoftKeyboard()</code>, <code>scrollTo()</code>.</li>
+  <li><strong>ViewAssertion:</strong> <code>matches(withText("..."))</code>, <code>matches(hasErrorText("..."))</code>, <code>matches(isDisplayed())</code>, <code>doesNotExist()</code>.</li>
+</ul>
+
+<p><strong>Cơ chế đồng bộ của Espresso và <code>IdlingResource</code>.</strong> Trước mỗi <code>perform</code> và <code>check</code>, Espresso kiểm tra hàng đợi <code>MessageQueue</code> của <strong>Main Looper</strong> và các <code>AsyncTask</code> cũ; nó chỉ chạy bước tiếp theo khi main thread đã rảnh và không có UI event đang chờ. Tuy nhiên, Espresso <strong>không biết</strong> đến coroutine chạy trên <code>Dispatchers.IO</code> hay thread pool của OkHttp. Để tránh việc test chạy trước khi dữ liệu về:</p>
+
+<ol>
+  <li><strong>Cách tốt nhất:</strong> trong môi trường UI test, thay Repository/DataSource bằng <strong>Fake</strong> trả dữ liệu ngay qua DI (xem mục Hilt DI bên dưới), khi đó mọi thứ nằm trong luồng đồng bộ và bạn không cần chờ.</li>
+  <li><strong>Khi buộc phải chạy network/background thật (E2E trắng hộp):</strong> đăng ký một <code>IdlingResource</code> (ví dụ <code>CountingIdlingResource</code> tăng biến đếm trước khi gọi mạng và giảm khi xong) để Espresso biết đang bận và tự chờ đến khi bộ đếm về 0. Nhược điểm của <code>IdlingResource</code> là làm code production phải gánh thêm code phục vụ test, nên hạn chế tối đa.</li>
+</ol>
+
+<h4>Ví dụ: form đổi mật khẩu báo lỗi khi hai ô không khớp</h4>
+
+<p><strong>Bài toán:</strong> màn hình đổi mật khẩu dùng XML/View phải gán thông báo lỗi <code>"Mật khẩu không khớp"</code> lên <code>EditText</code> xác nhận khi người dùng nhập hai mật khẩu khác nhau và bấm nút <code>"Lưu"</code>.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li><code>ActivityScenarioRule</code> khởi chạy <code>ChangePasswordActivity</code> ở trạng thái <code>RESUMED</code>.</li>
+  <li>Espresso gõ mật khẩu mới vào <code>new_password</code>, gõ mật khẩu khác vào <code>confirm_password</code> rồi đóng bàn phím ảo để nút <code>"Lưu"</code> không bị che.</li>
+  <li>Espresso bấm <code>save_button</code>; listener trong Activity so sánh hai chuỗi và gọi <code>confirmField.error = "Mật khẩu không khớp"</code>.</li>
+  <li>Espresso đợi Main Looper xử lý xong thao tác vẽ lỗi rồi kiểm tra <code>hasErrorText("Mật khẩu không khớp")</code>.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant T as ChangePasswordActivityTest
+    participant E as Espresso (Main Looper Sync)
+    participant A as ChangePasswordActivity
+    T-&gt;&gt;A: (1) ActivityScenarioRule mở Activity
+    T-&gt;&gt;E: (2) replaceText hai ô + closeSoftKeyboard
+    E-&gt;&gt;A: Chờ main thread rảnh, điền text
+    T-&gt;&gt;E: (3) onView(save_button).perform(click)
+    E-&gt;&gt;A: Thực hiện click, Activity gán EditText.error
+    T-&gt;&gt;E: (4) check(matches(hasErrorText))
+    E-&gt;&gt;T: Khẳng định lỗi hiển thị đúng
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="kotlin"><code>// ChangePasswordActivityTest.kt (src/androidTest, hoặc src/test khi chạy với Robolectric)
+import androidx.test.espresso.Espresso.onView
+import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.action.ViewActions.closeSoftKeyboard
+import androidx.test.espresso.action.ViewActions.replaceText
+import androidx.test.espresso.assertion.ViewAssertions.matches
+import androidx.test.espresso.matcher.ViewMatchers.hasErrorText
+import androidx.test.espresso.matcher.ViewMatchers.withId
+import androidx.test.ext.junit.rules.ActivityScenarioRule
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class ChangePasswordActivityTest {
+
+    @get:Rule
+    val activityRule = ActivityScenarioRule(ChangePasswordActivity::class.java)                 // (1)
+
+    @Test
+    fun mismatchedPasswords_showErrorOnConfirmField() {
+        onView(withId(R.id.new_password)).perform(replaceText("Matkhau@2026"))                   // (2)
+        onView(withId(R.id.confirm_password))
+            .perform(replaceText("Matkhau@2025"), closeSoftKeyboard())
+
+        onView(withId(R.id.save_button)).perform(click())                                        // (3)
+
+        onView(withId(R.id.confirm_password))
+            .check(matches(hasErrorText("Mật khẩu không khớp")))                                 // (4)
+    }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> đặt file trong <code>src/androidTest</code> và chạy <code>./gradlew connectedDebugAndroidTest</code> để kiểm chứng trên thiết bị/emulator, hoặc đặt trong <code>src/test</code> (có <code>isIncludeAndroidResources = true</code>) để Robolectric chạy thẳng trên JVM trong vài giây.</p>
+
+<h3>Chạy UI Test trên JVM với Robolectric</h3>
+
+<p>Nếu bạn đặt mọi test Compose và Espresso vào <code>src/androidTest</code>, mỗi lần chạy phải đóng gói APK, đẩy sang emulator và khởi động process Android — mất hàng phút cho vài chục test. <strong>Robolectric</strong> giải quyết nút thắt này bằng cách cung cấp một bản mô phỏng Android framework viết bằng Java/Kotlin (gọi là <strong>Shadow</strong>) chạy ngay trong JVM, kèm bộ <strong>Robolectric Native Graphics (RNG)</strong> render thật bằng Skia (cùng engine đồ họa với Android).</p>
+
+<p>Điểm mạnh nhất là <strong>tính di động của API AndroidX Test</strong>: cùng một test viết bằng <code>@RunWith(AndroidJUnit4::class)</code>, <code>createComposeRule()</code>, <code>onView(...)</code>, <code>ActivityScenario</code> có thể đặt trong <code>src/test</code> để chạy trên JVM qua Robolectric, hoặc đặt trong <code>src/androidTest</code> để chạy trên máy thật mà gần như không phải đổi code. Bạn có thể cấu hình giả lập cấu hình thiết bị ngay trên đầu class hoặc hàm test:</p>
+
+<pre data-lang="kotlin"><code>@RunWith(AndroidJUnit4::class)
+@Config(sdk = [34], qualifiers = "w360dp-h640dp-xxhdpi-night")
+class SmallScreenDarkModeTest { /* ... */ }</code></pre>
+
+<p>Tuy vậy, Robolectric chỉ là bản mô phỏng. Bảng dưới đây phân định rạch ròi khi nào Robolectric là đủ và khi nào bắt buộc phải lên thiết bị thật:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Tình huống kiểm thử</th>
+      <th style="padding:8px 12px;text-align:left;">Robolectric (JVM)</th>
+      <th style="padding:8px 12px;text-align:left;">Thiết bị thật / Emulator</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Logic tương tác màn hình (bấm nút, nhập form, hiện dialog, lỗi validation)</td>
+      <td style="padding:8px 12px;"><strong>Ưu tiên dùng</strong> (nhanh gấp 10–20 lần)</td>
+      <td style="padding:8px 12px;">Chỉ chạy ở luồng E2E đại diện</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Navigation trong cùng app, back stack, <code>rememberSaveable</code> qua recreation</td>
+      <td style="padding:8px 12px;"><strong>Đủ dùng</strong> (<code>activityRule.scenario.recreate()</code>)</td>
+      <td style="padding:8px 12px;">Dùng khi có native transition phức tạp</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><code>WebView</code>, phát video ExoPlayer/Media3, CameraX, cảm biến vân tay/Bluetooth</td>
+      <td style="padding:8px 12px;">Không (shadow không chạy engine thật)</td>
+      <td style="padding:8px 12px;"><strong>Bắt buộc</strong></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Edge-to-edge, bàn phím IME thật, Picture-in-Picture, hộp thoại hệ thống OS</td>
+      <td style="padding:8px 12px;">Không (thiếu WindowManager / SystemUI thật)</td>
+      <td style="padding:8px 12px;"><strong>Bắt buộc</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Tổ chức code UI Test với Robot Pattern và Hilt DI</h3>
+
+<p>Khi số lượng UI test tăng lên vài chục bài, hai vấn đề lập tức xuất hiện:</p>
+
+<ol>
+  <li><strong>Code test bị dính chặt vào chi tiết giao diện:</strong> mọi bài test đều lặp đi lặp lại <code>onNodeWithTag("doctor_card_1").performScrollTo().performClick()</code>. Ngày mai thiết kế đổi <code>LazyColumn</code> thành <code>HorizontalPager</code> hoặc đổi nhãn nút <code>"Xác nhận"</code> thành <code>"Đặt lịch ngay"</code>, bạn phải sửa hàng loạt file test.</li>
+  <li><strong>Màn hình gắn Activity/ViewModel thật gọi xuống mạng thật:</strong> nếu không thay Repository bằng Fake trong lúc test UI, chỉ cần server staging chập chờn là toàn bộ UI test đỏ hàng loạt.</li>
+</ol>
+
+<h4>Robot Pattern: tách "Cái gì" (What) khỏi "Như thế nào" (How)</h4>
+
+<p><strong>Robot Pattern</strong> (do Jake Wharton phổ biến trên Android) tách file test thành hai tầng trách nhiệm rõ ràng:</p>
+
+<ul>
+  <li><strong>Test class (<code>What</code>):</strong> mô tả kịch bản nghiệp vụ bằng ngôn ngữ tự nhiên (chọn bác sĩ → chọn giờ → xác nhận → thấy mã lịch hẹn). Không chứa bất kỳ <code>onNodeWith...</code> hay <code>performClick()</code> nào.</li>
+  <li><strong>Robot class (<code>How</code>):</strong> đóng gói toàn bộ finder, action và assertion của một màn hình. Mỗi phương thức thực hiện một bước thao tác hoặc kiểm tra, rồi trả về <code>this</code> (hoặc Robot của màn hình tiếp theo) để nối chuỗi mượt mà. Khi UI đổi cấu trúc, bạn chỉ sửa đúng 1 file Robot.</li>
+</ul>
+
+<h4>Thay dependency bằng Fake qua Hilt DI trong UI Test</h4>
+
+<p>Khi dùng <code>createAndroidComposeRule&lt;MainActivity&gt;()</code> hoặc <code>ActivityScenarioRule</code> để test toàn bộ màn hình kết nối <code>ViewModel</code> thật, đồ thị phụ thuộc do <a href="../session_07/design_pattern/di/hilt.md" target="_blank" rel="noopener">Hilt</a> quản lý cần tráo <code>Repository</code> thật (gọi Retrofit/Room) bằng <code>FakeRepository</code> trong bộ nhớ. Cách triển khai chuẩn trên Android gồm 3 bước:</p>
+
+<ol>
+  <li>Tạo một <code>Application</code> test cho Hilt (<code>HiltTestApplication</code>) thông qua custom <code>AndroidJUnitRunner</code>, rồi khai báo runner này vào <code>app/build.gradle.kts</code> (<code>testInstrumentationRunner = "com.example.app.CustomTestRunner"</code>):
+<pre data-lang="kotlin"><code>// CustomTestRunner.kt (src/androidTest)
+class CustomTestRunner : AndroidJUnitRunner() {
+    override fun newApplication(cl: ClassLoader?, name: String?, context: Context?): Application {
+        return super.newApplication(cl, HiltTestApplication::class.java.name, context)
+    }
+}</code></pre>
+<p><em>(Với Robolectric ở <code>src/test</code>, khai báo <code>@Config(application = HiltTestApplication::class)</code> hoặc đặt file <code>robolectric.properties</code> có dòng <code>application=dagger.hilt.android.testing.HiltTestApplication</code>.)</em></p></li>
+  <li>Đánh dấu class test bằng <code>@HiltAndroidTest</code>, thêm <code>@get:Rule(order = 0) val hiltRule = HiltAndroidRule(this)</code> (đặt <code>order = 0</code> để Hilt tiêm dependency xong trước khi <code>order = 1</code> là <code>composeTestRule</code> mở Activity) và gọi <code>hiltRule.inject()</code> trong <code>@Before</code>.</li>
+  <li>Tạo module test dùng <code>@TestInstallIn(components = [SingletonComponent::class], replaces = [ProductionNetworkModule::class])</code> để thay thế module thật bằng bản <code>Fake</code> trên toàn bộ test suite (hoặc dùng <code>@BindValue</code> khi chỉ muốn tráo trong một class test duy nhất).</li>
+</ol>
+
+<h4>Ví dụ: kiểm thử màn hình đặt lịch khám bằng Robot Pattern</h4>
+
+<p><strong>Bài toán:</strong> kiểm thử màn hình đặt lịch khám bệnh cho luồng người dùng chọn bác sĩ chuyên khoa, chọn khung giờ còn trống, bấm xác nhận và thấy mã đặt lịch trả về từ <code>FakeBookingRepository</code>.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Hilt (<code>order = 0</code>) khởi tạo đồ thị test đã thay <code>BookingRepository</code> thật bằng <code>FakeBookingRepository</code> (chứa sẵn lịch trống của BS. Minh lúc <code>09:30</code>), sau đó <code>createAndroidComposeRule</code> (<code>order = 1</code>) mở <code>BookingActivity</code>.</li>
+  <li>Hàm test khởi tạo <code>BookingRobot(composeTestRule)</code> và gọi chuỗi hành động <code>selectDoctor("BS. Nguyễn Minh")</code> → <code>selectTimeSlot("09:30")</code>.</li>
+  <li><code>BookingRobot</code> tìm node theo text/tag bên trong Compose Semantics Tree và thực hiện <code>performScrollTo().performClick()</code>, đồng thời gọi <code>confirmBooking()</code> bấm nút xác nhận.</li>
+  <li><code>BookingViewModel</code> ghi lịch vào <code>FakeBookingRepository</code>, phát state thành công; <code>BookingRobot.verifyBookingConfirmed("LK-2026-01")</code> khẳng định thẻ mã lịch hẹn hiển thị trên màn hình.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant T as BookingScreenTest (What)
+    participant R as BookingRobot (How)
+    participant UI as BookingScreen + ViewModel
+    participant F as FakeBookingRepository (Hilt)
+    T-&gt;&gt;F: (1) hiltRule.inject() nạp FakeRepository
+    T-&gt;&gt;R: (2) selectDoctor + selectTimeSlot
+    R-&gt;&gt;UI: (3) performScrollTo, performClick
+    T-&gt;&gt;R: confirmBooking()
+    R-&gt;&gt;UI: Bấm nút Xác nhận đặt lịch
+    UI-&gt;&gt;F: Lưu lịch hẹn tức thì trên RAM
+    F--&gt;&gt;UI: Trả về BookingCode("LK-2026-01")
+    T-&gt;&gt;R: (4) verifyBookingConfirmed("LK-2026-01")
+    R-&gt;&gt;UI: assertIsDisplayed()
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="kotlin"><code>// BookingRobot.kt (src/androidTest hoặc thư mục test dùng chung)
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.ComposeTestRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+
+class BookingRobot(private val rule: ComposeTestRule) {
+
+    fun selectDoctor(doctorName: String): BookingRobot = apply {
+        rule.onNodeWithText(doctorName)
+            .performScrollTo()                                                                   // (3)
+            .performClick()
+    }
+
+    fun selectTimeSlot(time: String): BookingRobot = apply {
+        rule.onNodeWithText(time).performClick()                                                 // (3)
+    }
+
+    fun confirmBooking(): BookingRobot = apply {
+        rule.onNodeWithTag("btn_confirm_booking").performClick()                                 // (3)
+    }
+
+    fun verifyBookingConfirmed(expectedCode: String): BookingRobot = apply {
+        rule.onNodeWithText("Đặt lịch thành công").assertIsDisplayed()                           // (4)
+        rule.onNodeWithText(expectedCode, substring = true).assertIsDisplayed()
+    }
+}</code></pre>
+
+<pre data-lang="kotlin"><code>// BookingScreenTest.kt (src/androidTest)
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import dagger.hilt.android.testing.HiltAndroidRule
+import dagger.hilt.android.testing.HiltAndroidTest
+import javax.inject.Inject
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+
+@HiltAndroidTest
+class BookingScreenTest {
+
+    @get:Rule(order = 0)
+    val hiltRule = HiltAndroidRule(this)                                                         // (1)
+
+    @get:Rule(order = 1)
+    val composeRule = createAndroidComposeRule&lt;BookingActivity&gt;()
+
+    @Inject lateinit var fakeBookingRepo: FakeBookingRepository
+
+    @Before
+    fun setUp() {
+        hiltRule.inject()                                                                        // (1)
+        fakeBookingRepo.seedAvailableSlot(doctor = "BS. Nguyễn Minh", time = "09:30", code = "LK-2026-01")
+    }
+
+    @Test
+    fun validSelection_displaysConfirmedBookingCode() {
+        BookingRobot(composeRule)
+            .selectDoctor("BS. Nguyễn Minh")                                                     // (2)
+            .selectTimeSlot("09:30")
+            .confirmBooking()
+            .verifyBookingConfirmed("LK-2026-01")                                                // (4)
+    }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> đọc hàm <code>validSelection_displaysConfirmedBookingCode()</code> người mới vào dự án cũng hiểu ngay luồng nghiệp vụ mà không cần biết tag hay layout bên dưới viết thế nào. Khi nâng cấp giao diện chọn giờ từ chip sang dropdown, ta chỉ sửa duy nhất hàm <code>selectTimeSlot</code> trong <code>BookingRobot</code>, mọi file test giữ nguyên.</p>
+
+<h3>Screenshot / Visual Regression Testing với Roborazzi</h3>
+
+<p>Compose UI Test chỉ khẳng định được <em>node có tồn tại và có text đúng</em>, không biết được chữ có bị đè lên icon, đường viền có bị cắt ở góc bo tròn, hay tương phản màu trong Dark Mode có đọc được không. <strong>Screenshot Testing (Visual Regression Testing)</strong> giải quyết lỗ hổng này bằng cách biến hình ảnh render của UI thành một assertion tự động.</p>
+
+<p><strong>Cơ chế 2 pha (Record → Verify):</strong></p>
+
+<ol>
+  <li><strong>Pha Record (Ghi ảnh chuẩn — Golden Image):</strong> lập trình viên chạy lệnh <code>./gradlew recordRoborazziDebug</code>. Roborazzi dùng Robolectric Native Graphics vẽ từng Composable/View thành ảnh <code>.png</code> ngay trên JVM (không cần emulator) và lưu vào thư mục test (thường commit vào Git hoặc Git LFS).</li>
+  <li><strong>Pha Verify (Kiểm tra sai lệch):</strong> trên mỗi Pull Request, CI chạy <code>./gradlew verifyRoborazziDebug</code>. Công cụ render lại màn hình hiện tại rồi so sánh từng điểm ảnh với ảnh chuẩn. Nếu sai lệch vượt ngưỡng cho phép, test báo đỏ và sinh ra một ảnh diff (gồm ảnh cũ — vùng sai khác tô đỏ — ảnh mới) để lập trình viên soi trực tiếp lỗi nằm ở đâu.</li>
+</ol>
+
+<div class="mermaid">
+flowchart LR
+    C["Code UI (@Composable / XML)"] --&gt; M{"Chế độ chạy?"}
+    M --&gt;|"recordRoborazziDebug"| G["Chụp &amp; lưu Golden Image (.png)"]
+    M --&gt;|"verifyRoborazziDebug (CI)"| R["Render ảnh mới từ code PR"]
+    R --&gt; CMP{"So sánh pixel với Golden?"}
+    CMP --&gt;|"Khớp"| PASS["Test xanh"]
+    CMP --&gt;|"Lệch"| FAIL["Test đỏ + Xuất ảnh Diff"]
+</div>
+
+<p><strong>Roborazzi</strong> tận dụng chính API <code>createComposeRule()</code> và <code>Robolectric</code> bạn đã viết: chỉ cần thêm <code>@GraphicsMode(GraphicsMode.Mode.NATIVE)</code> và gọi <code>.captureRoboImage()</code>. Nhờ vậy, bạn có thể nhân bản một bài test qua nhiều cấu hình cực dễ: Light/Dark mode (<code>uiMode</code>), kích thước màn hình (<code>@Config(qualifiers = ...)</code>), cỡ chữ người già (<code>fontScale = 1.5f</code>), hay ngôn ngữ RTL.</p>
+
+<h4>Ví dụ: chụp và kiểm tra regression thẻ vé máy bay ở Dark Mode và chữ cỡ lớn</h4>
+
+<p><strong>Bài toán:</strong> thẻ hiển thị thông tin chuyến bay (<code>FlightTicketCard</code>) gồm mã chuyến, giờ cất/hạ cánh và giá vé cần đảm bảo không bị mất chữ hay vỡ khung khi người dùng bật <strong>Dark Mode</strong> và phóng to cỡ chữ hệ thống lên <code>1.5f</code>.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Test gắn <code>@RunWith(AndroidJUnit4::class)</code> và <code>@GraphicsMode(GraphicsMode.Mode.NATIVE)</code> để Robolectric dùng bộ render đồ họa Skia gốc của Android trên JVM.</li>
+  <li><code>@Config(sdk = [34], qualifiers = "w360dp-h640dp-xxhdpi-night")</code> giả lập màn hình nhỏ ở chế độ tối; trong <code>setContent</code>, ta bọc <code>FlightTicketCard</code> bằng <code>CompositionLocalProvider(LocalDensity provides Density(currentDensity.density, fontScale = 1.5f))</code> để ép hệ số phóng chữ 1.5x mà vẫn giữ nguyên <code>density</code> của thiết bị.</li>
+  <li>Gọi <code>onRoot().captureRoboImage(...)</code>: Roborazzi kết xuất cây Compose thành bitmap và chuyển vào bước record hoặc verify tùy task Gradle đang chạy.</li>
+  <li>Khi chạy <code>verifyRoborazziDebug</code>, nếu chữ giá vé xuống dòng làm mất phần mã chuyến bay so với ảnh chuẩn, test lập tức báo lỗi và xuất ảnh diff.</li>
+</ol>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="kotlin"><code>// FlightTicketScreenshotTest.kt (src/test)
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.unit.Density
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.captureRoboImage
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)                                                          // (1)
+class FlightTicketScreenshotTest {
+
+    @get:Rule
+    val composeRule = createComposeRule()
+
+    @Test
+    @Config(sdk = [34], qualifiers = "w360dp-h640dp-xxhdpi-night")                               // (2) Dark mode, máy nhỏ
+    fun flightTicketCard_darkModeAndLargeFont_matchesGolden() {
+        composeRule.setContent {
+            val currentDensity = LocalDensity.current
+            CompositionLocalProvider(
+                LocalDensity provides Density(currentDensity.density, fontScale = 1.5f)          // (2) Phóng chữ 150%
+            ) {
+                AppTheme(darkTheme = true) {
+                    FlightTicketCard(
+                        code = "VN 214",
+                        route = "HAN → SGN",
+                        departureTime = "08:15",
+                        price = "1.890.000 đ"
+                    )
+                }
+            }
+        }
+
+        composeRule.onRoot().captureRoboImage(                                                   // (3)
+            filePath = "src/test/snapshots/flight_ticket_dark_font150.png"                       // (4)
+        )
+    }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> chạy <code>./gradlew recordRoborazziDebug</code> lần đầu để tạo file <code>flight_ticket_dark_font150.png</code> và kiểm tra bằng mắt. Từ đó về sau, mỗi lần sửa layout hoặc theme, chạy <code>./gradlew verifyRoborazziDebug</code> trên JVM mất chưa tới 1 giây để phát hiện mọi thay đổi thị giác ngoài ý muốn.</p>
+
+<h4>So sánh nhanh các công cụ Screenshot Testing trên Android</h4>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Tiêu chí</th>
+      <th style="padding:8px 12px;text-align:left;"><strong>Roborazzi</strong></th>
+      <th style="padding:8px 12px;text-align:left;"><strong>Paparazzi</strong> (Cash App)</th>
+      <th style="padding:8px 12px;text-align:left;"><strong>Compose Preview Screenshot Testing</strong> (Google)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><strong>Nền tảng render</strong></td>
+      <td style="padding:8px 12px;">Robolectric + Native Graphics (RNG)</td>
+      <td style="padding:8px 12px;">LayoutLib của Android Studio (không cần Robolectric)</td>
+      <td style="padding:8px 12px;">LayoutLib trên Compose <code>@Preview</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><strong>Tương tác trước khi chụp</strong></td>
+      <td style="padding:8px 12px;"><strong>Có</strong> (bấm nút, cuộn, gõ chữ bằng Compose/Espresso rồi mới chụp)</td>
+      <td style="padding:8px 12px;">Hạn chế (chủ yếu render tĩnh)</td>
+      <td style="padding:8px 12px;">Không (chỉ chụp các <code>@Preview</code> có sẵn)</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><strong>Khả năng test View + Compose</strong></td>
+      <td style="padding:8px 12px;">Cả hai (kể cả Activity/Dialog/Fragment)</td>
+      <td style="padding:8px 12px;">Cả hai</td>
+      <td style="padding:8px 12px;">Chỉ Compose <code>@Preview</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><strong>Khi nào nên chọn</strong></td>
+      <td style="padding:8px 12px;">Muốn vừa test hành vi tương tác vừa chụp ảnh ở từng bước</td>
+      <td style="padding:8px 12px;">Muốn chụp nhanh danh sách component tĩnh không kéo theo Robolectric</td>
+      <td style="padding:8px 12px;">Đã viết sẵn nhiều <code>@Preview</code> và muốn biến chúng thành test ngay</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>End-to-End (E2E) &amp; Black-box Automation: UI Automator và Maestro</h3>
+
+<p>Compose UI Test và Espresso chỉ nhìn được <strong>bên trong process của chính ứng dụng bạn</strong>. Ngay khi app mở hộp thoại xin quyền hệ thống (<code>"Allow app to access this device's location?"</code>), bật khay thông báo (Notification Shade), mở trình duyệt/Cài đặt hệ thống hoặc bấm nút quay về Home, Compose/Espresso mất quyền điều khiển. Đó là lúc cần đến tầng <strong>E2E / System Automation</strong>.</p>
+
+<h4>UI Automator (<code>androidx.test.uiautomator</code>): vượt ranh giới ứng dụng</h4>
+
+<p><strong>UI Automator</strong> tương tác thông qua dịch vụ <strong>Accessibility (Trợ năng)</strong> của hệ điều hành Android, vì vậy nó đọc được cây giao diện của <strong>mọi cửa sổ đang hiện trên màn hình</strong> (SystemUI, hộp thoại cấp quyền, app khác, màn hình chính). Nó nằm trong <code>src/androidTest</code> và hoàn toàn có thể kết hợp trong cùng một bài test với Espresso hoặc Compose Test!</p>
+
+<p>Ba khái niệm cốt lõi của UI Automator:</p>
+
+<ul>
+  <li><code>UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())</code>: đại diện cho cả thiết bị (bấm Home/Back, xoay màn hình, mở Notification, tìm phần tử trên toàn màn hình).</li>
+  <li><code>By</code> selector: <code>By.res(packageName, "id")</code>, <code>By.text("...")</code>, <code>By.textContains("...")</code>, <code>By.pkg("com.android.permissioncontroller")</code>.</li>
+  <li>Chờ phần tử xuất hiện an toàn: <code>device.wait(Until.hasObject(selector), timeoutMs)</code> và <code>device.findObject(selector)</code> (tránh gọi <code>findObject</code> ngay lập tức vì hộp thoại hệ thống có độ trễ vài trăm mili giây khi hiện lên).</li>
+</ul>
+
+<h5>Ví dụ: tự động cấp quyền vị trí bằng UI Automator</h5>
+
+<p><strong>Bài toán:</strong> người dùng mở màn hình tìm trạm sạc xe điện, bấm <code>"Tìm trạm gần tôi"</code>, app gọi <code>rememberLauncherForActivityResult</code> bật hộp thoại xin quyền vị trí của Android (<code>PermissionController</code>), sau khi người dùng chọn <code>"While using the app"</code>, màn hình app phải ẩn banner yêu cầu quyền và bắt đầu tìm kiếm.</p>
+
+<p><strong>Luồng chạy:</strong></p>
+
+<ol>
+  <li>Khởi tạo <code>UiDevice</code> gắn với <code>Instrumentation</code> hiện tại và mở <code>ChargingStationActivity</code> bằng <code>createAndroidComposeRule</code>.</li>
+  <li>Dùng Compose UI Test bấm nút <code>"Tìm trạm gần tôi"</code>, kích hoạt Activity bật hộp thoại hệ thống của gói <code>com.android.permissioncontroller</code>.</li>
+  <li><code>UiDevice.wait(Until.hasObject(...), 5_000)</code> đợi nút cấp quyền của hệ điều hành xuất hiện (hỗ trợ cả tiếng Anh/Việt hoặc ID chuẩn của <code>PermissionController</code>: <code>permission_allow_foreground_only_button</code>), rồi thực hiện <code>.click()</code>.</li>
+  <li>Quyền được cấp, quyền điều khiển quay lại app; Compose Test khẳng định banner xin quyền biến mất (<code>assertDoesNotExist()</code>) và danh sách trạm sạc xuất hiện.</li>
+</ol>
+
+<div class="mermaid">
+sequenceDiagram
+    participant T as LocationPermissionE2ETest
+    participant C as ComposeRule (App Process)
+    participant U as UiDevice (System Accessibility)
+    participant OS as Android PermissionController
+    T-&gt;&gt;C: (1) Mở ChargingStationActivity
+    T-&gt;&gt;C: (2) Bấm nút "Tìm trạm gần tôi"
+    C-&gt;&gt;OS: Yêu cầu ACCESS_FINE_LOCATION
+    OS--&gt;&gt;U: Hiện hộp thoại quyền hệ thống
+    T-&gt;&gt;U: (3) wait(Until.hasObject(allow_foreground)) + click()
+    U-&gt;&gt;OS: Nhấn nút "While using the app"
+    OS--&gt;&gt;C: Trả kết quả Grant về ActivityResultLauncher
+    T-&gt;&gt;C: (4) assertDoesNotExist("Cần cấp quyền vị trí")
+</div>
+
+<p><strong>Code:</strong></p>
+
+<pre data-lang="kotlin"><code>// LocationPermissionE2ETest.kt (src/androidTest)
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.Until
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class LocationPermissionE2ETest {
+
+    @get:Rule
+    val composeRule = createAndroidComposeRule&lt;ChargingStationActivity&gt;()
+
+    private lateinit var device: UiDevice
+
+    @Before
+    fun setUp() {
+        device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())                // (1)
+    }
+
+    @Test
+    fun grantingLocationPermission_hidesPermissionPrompt_andLoadsStations() {
+        composeRule.onNodeWithText("Tìm trạm gần tôi").performClick()                            // (2)
+
+        // ID nút "While using the app" chuẩn của Android PermissionController (API 30+)
+        val allowButtonSelector = By.res(
+            "com.android.permissioncontroller:id/permission_allow_foreground_only_button"
+        )
+        val appeared = device.wait(Until.hasObject(allowButtonSelector), 5_000)                  // (3)
+        check(appeared) { "Hộp thoại xin quyền vị trí không xuất hiện trong 5 giây" }
+        device.findObject(allowButtonSelector).click()                                           // (3)
+
+        composeRule.onNodeWithText("Cần cấp quyền vị trí").assertDoesNotExist()                  // (4)
+        composeRule.onNodeWithText("Trạm sạc gần nhất").assertExists()
+    }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> test chạy qua ranh giới giữa process ứng dụng và hệ điều hành mà không phải cấp quyền sẵn bằng cờ ADB; nhờ đó phát hiện được lỗi app không phản hồi khi người dùng bấm đồng ý ở dialog hệ thống.</p>
+
+<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body">Trên thiết bị có Google Mobile Services (như Pixel), tên package của hộp thoại quyền thường là <code>com.google.android.permissioncontroller</code> thay vì <code>com.android.permissioncontroller</code>. Để test chạy ổn định trên nhiều dòng máy/emulator, hãy dùng regex khớp hậu tố ID: <code>By.res(Pattern.compile(".*:id/permission_allow_foreground_only_button"))</code>.</div></div>
+
+<h4>Maestro: viết kịch bản Smoke Test E2E bằng YAML (Black-box)</h4>
+
+<p>Nếu bạn cần một công cụ E2E <strong>độc lập hoàn toàn với source code</strong> (QA có thể viết trực tiếp dựa trên APK/IPA, chạy được cả Android lẫn iOS, không phải biên dịch lại app test sau mỗi thay đổi kịch bản), <strong>Maestro</strong> là lựa chọn nhẹ và ít flaky nhất hiện nay.</p>
+
+<p>Khác với kiến trúc nặng nề của Appium (phải dựng WebDriver server, cài nhiều driver trung gian, dễ timeout khi UI chuyển cảnh), Maestro chạy một daemon nhẹ trực tiếp qua ADB, <strong>tự động chờ màn hình ổn định giữa các bước</strong> mà bạn không cần viết lệnh sleep. Dưới đây là một kịch bản smoke test hoàn chỉnh kiểm tra luồng mở app, đăng nhập và cấp quyền:</p>
+
+<pre data-lang="yaml"><code># .maestro/login_smoke_flow.yaml
+appId: com.example.evcharging
+---
+# (1) Xoá state cũ để mỗi lần chạy smoke test bắt đầu sạch như mới cài
+- launchApp:
+    clearState: true
+# (2) Tự động chấp nhận hộp thoại quyền nếu xuất hiện lúc mở app
+- tapOn:
+    text: "While using the app"
+    optional: true
+# (3) Nhập tài khoản kiểm thử và bấm Đăng nhập
+- tapOn: "Số điện thoại"
+- inputText: "0901234567"
+- tapOn: "Mật khẩu"
+- inputText: "Matkhau@2026"
+- hideKeyboard
+- tapOn: "Đăng nhập"
+# (4) Chờ tối đa 10 giây cho màn hình chính sau đăng nhập xuất hiện
+- extendedWaitUntil:
+    visible: "Bản đồ trạm sạc"
+    timeout: 10000
+- assertVisible: "Tìm trạm gần tôi"</code></pre>
+
+<p>Chạy kịch bản từ terminal hoặc bước cuối trong pipeline CI:</p>
+
+<pre data-lang="bash"><code>maestro test .maestro/login_smoke_flow.yaml</code></pre>
+
+<div class="callout callout-tip"><span class="callout-icon">💡</span><div class="callout-body">Maestro còn hỗ trợ tái sử dụng luồng con bằng <code>- runFlow: subflows/login.yaml</code> và lấy ảnh/video quay màn hình tự động khi bước test thất bại trên CI.</div></div>
+
+<h4>So sánh các công cụ UI &amp; E2E Automation</h4>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Công cụ</th>
+      <th style="padding:8px 12px;text-align:left;">Cách tiếp cận</th>
+      <th style="padding:8px 12px;text-align:left;">Tốc độ &amp; Độ ổn định</th>
+      <th style="padding:8px 12px;text-align:left;">Phạm vi ngoài app</th>
+      <th style="padding:8px 12px;text-align:left;">Phù hợp nhất khi</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><strong>Compose Test / Espresso</strong></td>
+      <td style="padding:8px 12px;">White-box (trong APK, dùng Semantics/View)</td>
+      <td style="padding:8px 12px;">Rất nhanh &amp; ổn định nhất (đồng bộ Looper/clock)</td>
+      <td style="padding:8px 12px;">Không</td>
+      <td style="padding:8px 12px;">Test màn hình, thành phần UI, chạy qua Robolectric trên JVM</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><strong>UI Automator</strong></td>
+      <td style="padding:8px 12px;">Black-box/Grey-box (Accessibility toàn máy)</td>
+      <td style="padding:8px 12px;">Trung bình</td>
+      <td style="padding:8px 12px;"><strong>Có</strong> (Permissions, Settings, SystemUI)</td>
+      <td style="padding:8px 12px;">Kết hợp cùng Compose/Espresso để xử lý dialog hệ thống</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><strong>Maestro</strong></td>
+      <td style="padding:8px 12px;">Black-box (YAML ngoài APK)</td>
+      <td style="padding:8px 12px;">Tốt (tự chờ UI đứng yên)</td>
+      <td style="padding:8px 12px;"><strong>Có</strong></td>
+      <td style="padding:8px 12px;">Smoke test E2E đa nền tảng Android/iOS cho cả Dev &amp; QA</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><strong>Appium</strong></td>
+      <td style="padding:8px 12px;">Black-box (WebDriver client-server)</td>
+      <td style="padding:8px 12px;">Chậm, dễ flaky nhất</td>
+      <td style="padding:8px 12px;"><strong>Có</strong></td>
+      <td style="padding:8px 12px;">Chỉ cân nhắc khi tổ chức đã có bộ Selenium/WebDriver QA lớn</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Chạy tự động trên CI và chống Flaky Test</h3>
+
+<p>Một bộ test chỉ có giá trị khi nó chạy <strong>tự động, đồng nhất và không báo động giả</strong> trên môi trường CI (<a href="../cicd_and_publish_store/github_ci.md" target="_blank" rel="noopener">11.4 Github CI</a>). Để đưa UI &amp; Automated Testing lên CI ổn định, cần giải quyết ba bài toán hạ tầng: cô lập trạng thái giữa các test, chuẩn hóa thiết bị chạy, và kỷ luật chống flaky.</p>
+
+<h4>1. Android Test Orchestrator: cô lập dữ liệu từng hàm <code>@Test</code></h4>
+
+<p>Mặc định, <code>AndroidJUnitRunner</code> chạy <strong>tất cả</strong> các hàm <code>@Test</code> trong cùng <strong>một process</strong> của ứng dụng. Hậu quả là nếu Test A làm sập app (crash), toàn bộ các test sau không chạy nữa; hoặc Test A lưu cờ <code>isLoggedIn = true</code> vào SharedPreferences/DataStore khiến Test B chạy sau bị sai trạng thái đầu vào.</p>
+
+<p>Khi bật <strong>Android Test Orchestrator</strong> (<code>execution = "ANDROIDX_TEST_ORCHESTRATOR"</code> và <code>clearPackageData = "true"</code>), mỗi hàm <code>@Test</code> được tách thành <strong>một lần chạy Instrumentation riêng biệt</strong>:</p>
+
+<div class="mermaid">
+flowchart TD
+    O["Android Test Orchestrator"] --&gt; T1["Khởi chạy Test 1 trong process riêng"]
+    T1 --&gt; C1["Xoá sạch SharedPreferences / DB / Cache"]
+    C1 --&gt; T2["Khởi chạy Test 2 trong process mới"]
+    T2 --&gt; C2["Xoá sạch dữ liệu"]
+    C2 --&gt; TN["Nếu Test 2 crash, Test 3 vẫn chạy bình thường"]
+</div>
+
+<p>Đánh đổi: tổng thời gian chạy sẽ chậm hơn một chút vì phải khởi động lại process cho mỗi test, nên chỉ bật cho tầng <code>src/androidTest</code> (nơi số lượng bài test ít nhưng cần độ tin cậy cao).</p>
+
+<h4>2. Gradle Managed Devices (GMD) và Firebase Test Lab</h4>
+
+<p>Trước đây, chạy instrumented test trên CI thường gặp cảnh phải tự viết script <code>avdmanager</code> tạo emulator, chờ emulator boot, rồi xử lý lỗi emulator treo ngẫu nhiên. <strong>Gradle Managed Devices</strong> đưa toàn bộ vòng đời emulator vào <code>build.gradle.kts</code> (như đã cấu hình <code>pixel6Api34</code> ở phần Gradle phía trên):</p>
+
+<ul>
+  <li>Khi bạn chạy <code>./gradlew pixel6Api34DebugAndroidTest</code>, Gradle tự tải system image (<code>aosp-atd</code> — ảnh Android tối giản không có Google Play Services nặng nề), tạo AVD, lưu snapshot, chạy test song song (sharding) và tắt máy ảo sau khi xong.</li>
+  <li>Chạy kết hợp với Orchestrator và cache thư mục <code>.android/avd</code> giúp thời gian chạy ổn định giữa máy dev và runner Linux/macOS trên CI.</li>
+  <li><strong>Firebase Test Lab (FTL):</strong> khi dự án cần kiểm thử độ tương thích trên <strong>máy thật của các hãng OEM</strong> (Samsung OneUI, Xiaomi MIUI, Oppo ColorOS — nơi hay xảy ra lỗi permission nền, kill service, hoặc biến dạng font/layout riêng của hãng), đẩy file <code>app-debug.apk</code> và <code>app-debug-androidTest.apk</code> lên FTL qua CLI <code>gcloud firebase test android run</code> hoặc Fastlane/GitHub Action.</li>
+</ul>
+
+<h4>3. Checklist chống Flaky Test trên CI</h4>
+
+<ol>
+  <li><strong>Tắt animation hệ thống:</strong> luôn bật <code>animationsDisabled = true</code> trong <code>testOptions</code> (đã làm ở mục Gradle) để vòng xoay loading hay hiệu ứng chuyển trang không làm Espresso/UI Automator chờ mãi hoặc bấm trượt.</li>
+  <li><strong>Cấm <code>Thread.sleep</code> tuyệt đối:</strong> dùng <code>mainClock.advanceTimeBy(...)</code> cho Compose, <code>FakeRepository</code> + Hilt cho dữ liệu bất đồng bộ, <code>waitUntil</code> hoặc <code>Until.hasObject(..., timeout)</code> cho sự kiện hệ thống.</li>
+  <li><strong>Không gọi server thật trong PR test:</strong> chặn mọi URL thật trong bộ test bằng MockWebServer hoặc Fake; lỗi mạng thật của môi trường staging không được làm gãy PR code.</li>
+  <li><strong>Chia tầng chạy theo tần suất:</strong>
+<ul>
+  <li><strong>Trên mỗi Pull Request (bắt buộc nhanh &lt; 5–10 phút):</strong> Unit Test + Compose/Espresso qua Robolectric + Roborazzi <code>verifyRoborazziDebug</code>.</li>
+  <li><strong>Nightly / Trước khi Release (chạy sâu hơn):</strong> Gradle Managed Devices (<code>androidTest</code> với UI Automator + Orchestrator) và Maestro smoke flow với môi trường staging chuyên biệt.</li>
+</ul></li>
+</ol>
+
+<h2>Ví dụ thực tế</h2>
+
+<p>Áp dụng đủ 4 lớp vào một tính năng thực tế: <strong>tính năng nhắc lịch uống thuốc</strong> (người dùng tạo lịch nhắc, xem thẻ lịch ở Dark Mode, app xin quyền thông báo trên Android 13+, và luồng smoke E2E tạo nhắc nhở đầu-cuối).</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Phần của tính năng</th>
+      <th style="padding:8px 12px;text-align:left;">Công cụ &amp; Lớp test chọn</th>
+      <th style="padding:8px 12px;text-align:left;">Vì sao đặt ở lớp này</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Tính giờ uống thuốc tiếp theo, lặp theo ngày</td>
+      <td style="padding:8px 12px;"><strong>Unit Test</strong> (<code>10.2.1</code>)</td>
+      <td style="padding:8px 12px;">Logic thuần Kotlin, chạy trên JVM trong vài mili giây</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Màn hình tạo lịch nhắc (chọn thuốc → chọn giờ → lưu)</td>
+      <td style="padding:8px 12px;"><strong>Compose UI Test + Robot Pattern + Robolectric</strong></td>
+      <td style="padding:8px 12px;">Kiểm tra wiring state UI và thao tác người dùng nhanh trên JVM</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Thẻ lịch nhắc trên màn hình chính ở Dark Mode và font 1.5x</td>
+      <td style="padding:8px 12px;"><strong>Roborazzi Screenshot Test</strong></td>
+      <td style="padding:8px 12px;">Phát hiện tự động lỗi tràn chữ hoặc mất tương phản màu</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Hộp thoại hệ thống xin quyền <code>POST_NOTIFICATIONS</code> (Android 13+)</td>
+      <td style="padding:8px 12px;"><strong>UI Automator</strong> (<code>src/androidTest</code> trên GMD)</td>
+      <td style="padding:8px 12px;">Tương tác vượt ra ngoài process app tới <code>PermissionController</code></td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;">Luồng mở app → tạo 1 lịch nhắc → thấy hiện trên danh sách</td>
+      <td style="padding:8px 12px;"><strong>Maestro YAML</strong></td>
+      <td style="padding:8px 12px;">Smoke test đầu-cuối độc lập sau khi đóng gói APK</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="mermaid">
+flowchart LR
+    PR["Mỗi Pull Request (Nhanh &amp; Rẻ)"] --&gt; JVM["Unit Test (10.2.1)&lt;br/&gt;+ Compose Robolectric&lt;br/&gt;+ Roborazzi verify"]
+    JVM --&gt;|"Pass"| MERGE["Merge vào nhánh chính"]
+    MERGE --&gt; NIGHTLY["Nightly / Trước Release"]
+    NIGHTLY --&gt; GMD["GMD + Orchestrator&lt;br/&gt;(UI Automator xin quyền)"]
+    NIGHTLY --&gt; MAESTRO["Maestro YAML&lt;br/&gt;(Smoke flow trên Staging)"]
+</div>
+
+<p>Phần minh họa chi tiết cho tầng Component (<code>BookingRobot</code>), Screenshot (<code>FlightTicketScreenshotTest</code>) và System E2E (<code>LocationPermissionE2ETest</code> + Maestro <code>.yaml</code>) đã được trình bày kèm luồng chạy ở mục "Cách hoạt động" phía trên.</p>
+
+<h2>Khi nào nên và không nên dùng</h2>
+
+<ul>
+  <li><strong>Nên dùng Compose UI Test / Espresso trên Robolectric (<code>src/test</code>)</strong> cho phần lớn kiểm thử hành vi giao diện (validation form, ẩn/hiện phần tử theo state, điều hướng trong app): nhanh, chạy được trên mọi máy CI không cần KVM.</li>
+  <li><strong>Nên dùng Roborazzi Screenshot Test</strong> cho Design System, thẻ hiển thị phức tạp, các trạng thái Dark Mode / cỡ chữ lớn / đa ngôn ngữ (tiếng Đức, tiếng Ả Rập RTL).</li>
+  <li><strong>Nên dùng UI Automator / Maestro</strong> cho số ít luồng E2E trọng yếu (đăng nhập, thanh toán, xin quyền hệ thống, mở từ thông báo) — giữ ở mức 5–15 kịch bản tinh gọn.</li>
+  <li><strong>Không nên dùng UI Test / Maestro để kiểm thử hàng chục nhánh logic nghiệp vụ</strong> (ví dụ 15 trường hợp tính thuế hoặc mã giảm giá): những nhánh đó thuộc về <code>10.2.1 Unit Testing</code>.</li>
+  <li><strong>Không nên viết test cho giao diện thuần tĩnh chưa có hành vi</strong> nếu chỉ kiểm tra xem chữ có đúng chuỗi cứng không: rất dễ gãy khi đổi copywriting mà không bắt được bug thật.</li>
+</ul>
+
+<h2>Sai lầm thường gặp</h2>
+
+<h3>1. Dùng <code>Thread.sleep</code> chờ mạng hoặc animation trong UI test</h3>
+
+<p><strong>Lỗi lộ ra thế nào:</strong> test đặt <code>Thread.sleep(2000)</code> sau khi bấm nút; trên máy dev xanh nhưng lên CI tải cao API trả về sau 2.3 giây khiến test đỏ ngẫu nhiên (flaky), hoặc làm cả suite test 50 bài kéo dài hàng phút vô ích.</p>
+
+<p><strong>Cách sửa:</strong> dùng <code>Fake</code> qua Hilt để dữ liệu trả về ngay; với thời gian đếm ngược trong Compose dùng <code>composeRule.mainClock.advanceTimeBy(...)</code>; với hộp thoại hệ thống dùng <code>device.wait(Until.hasObject(...), timeout)</code>.</p>
+
+<h3>2. Tìm node trên cây đã gộp (Merged Tree) mà quên <code>useUnmergedTree</code></h3>
+
+<p><strong>Lỗi lộ ra thế nào:</strong> <code>onNodeWithTag("price_text")</code> báo <code>Expected exactly '1' node but could not find any</code> dù trong <code>@Composable</code> có gắn <code>Modifier.testTag("price_text")</code> rõ ràng.</p>
+
+<p><strong>Cách sửa:</strong> kiểm tra xem cha có <code>Modifier.clickable</code> hoặc là <code>Button</code> không; nếu có, truyền <code>useUnmergedTree = true</code> hoặc in cây bằng <code>onRoot(useUnmergedTree = true).printToLog("TAG")</code>.</p>
+
+<h3>3. Viết selector lặp đi lặp lại trong hàng chục file <code>@Test</code></h3>
+
+<p><strong>Lỗi lộ ra thế nào:</strong> đổi icon nút đóng thành chữ <code>"Đóng"</code> hoặc thay <code>LazyColumn</code> bằng <code>Pager</code>, 30 file test đỏ đồng loạt vì cùng gọi trực tiếp <code>onNodeWithContentDescription("Close")</code>.</p>
+
+<p><strong>Cách sửa:</strong> bọc toàn bộ thao tác và finder của từng màn hình vào một class <strong>Robot Pattern</strong>, file test chỉ gọi các hành động nghiệp vụ như <code>bookingRobot.confirmBooking()</code>.</p>
+
+<h3>4. Không cô lập dữ liệu giữa các bài <code>androidTest</code></h3>
+
+<p><strong>Lỗi lộ ra thế nào:</strong> chạy lẻ <code>ProfileScreenTest</code> thì xanh, chạy cả suite thì đỏ vì <code>LoginFlowTest</code> chạy trước đã lưu token vào <code>SharedPreferences</code> khiến app tự nhảy qua màn hình đăng nhập.</p>
+
+<p><strong>Cách sửa:</strong> bật <strong>Android Test Orchestrator</strong> kèm <code>clearPackageData = "true"</code> để xóa sạch dữ liệu ứng dụng giữa mỗi <code>@Test</code>.</p>
+
+<h3>5. Sinh Golden Image của Roborazzi trên máy Mac/Windows rồi verify trên CI Linux</h3>
+
+<p><strong>Lỗi lộ ra thế nào:</strong> thuật toán khử răng cưa font chữ giữa các hệ điều hành hoặc phiên bản thư viện đồ họa hơi khác nhau, làm <code>verifyRoborazziDebug</code> trên CI báo sai lệch vài phần trăm pixel dù code UI không đổi.</p>
+
+<p><strong>Cách sửa:</strong> dùng Roborazzi bản RNG chuẩn hóa (hoặc chạy <code>recordRoborazziDebug</code> thông qua Docker/CI workflow tự mở PR cập nhật golden image) để ảnh chuẩn và ảnh kiểm tra sinh trên cùng một môi trường OS.</p>
+
+<h2>Lịch sử phát triển</h2>
+
+<ul>
+  <li><strong>2011–2013, UI Automator &amp; Espresso:</strong> Google phát hành UI Automator (API 16+, ban đầu chạy độc lập) và Espresso (2013) giải quyết bài toán đồng bộ Main Looper cho View.</li>
+  <li><strong>2018, AndroidX Test:</strong> chuẩn hóa <code>ActivityScenario</code>, <code>AndroidJUnit4</code> và Android Test Orchestrator; từ Robolectric 4.0, cùng một test chạy được cả trên JVM lẫn thiết bị.</li>
+  <li><strong>07/2021, Compose 1.0 UI Test:</strong> ra mắt <code>ui-test-junit4</code> làm việc qua Semantics Tree và <code>mainClock</code>, tách biệt hoàn toàn khỏi cây <code>View</code>.</li>
+  <li><strong>2022–2024, Screenshot &amp; GMD bùng nổ:</strong> Robolectric Native Graphics (RNG), Paparazzi, Roborazzi và Gradle Managed Devices (<code>aosp-atd</code>) giúp chạy visual test và emulator test nhanh, không cần dựng farm emulator thủ công.</li>
+  <li><strong>2023–2026, Maestro &amp; Compose Test API v2:</strong> Maestro trở thành lựa chọn phổ biến cho black-box smoke test bằng YAML; đầu 2026, Compose UI 1.11 giới thiệu package test <code>junit4.v2</code> chạy trên <code>StandardTestDispatcher</code> thống nhất mô hình đồng hồ ảo với <code>kotlinx-coroutines-test</code>.</li>
+</ul>
+
+<h2>Kết nối hệ thống</h2>
+
+<ul>
+  <li><strong>Tiên quyết:</strong>
+<ul>
+  <li><a href="unit_testing.md" target="_blank" rel="noopener">10.2.1 Unit Testing</a>: nền tảng kim tự tháp test, JUnit 4, test double (Fake/Mock), <code>StandardTestDispatcher</code>.</li>
+  <li><a href="../jetpack_compose_ui/overview.md" target="_blank" rel="noopener">9.0 Jetpack Compose Overview</a>: cơ chế Recomposition và cấu trúc UI Compose.</li>
+  <li><a href="../session_07/design_pattern/di/hilt.md" target="_blank" rel="noopener">7.1.5.3 Hilt</a>: cơ chế <code>@TestInstallIn</code> và <code>HiltTestApplication</code> để tráo Fake Repository trong UI test.</li>
+</ul></li>
+  <li><strong>Trong Session 10:</strong>
+<ul>
+  <li><a href="index.md" target="_blank" rel="noopener">Session 10 Overview</a>: vị trí của lớp UI &amp; Automated Testing trong vòng chất lượng code.</li>
+  <li><a href="debugging.md" target="_blank" rel="noopener">10.1 Debugging</a>: dùng Layout Inspector và Logcat khi cần soi lỗi khiến UI test đỏ.</li>
+  <li><a href="lint.md" target="_blank" rel="noopener">10.3 Lint</a>: kiểm tra tĩnh trước khi chạy test.</li>
+  <li><a href="fit_bug_optimization.md" target="_blank" rel="noopener">10.4 Fit / Bug Optimization</a>: lớp 4 (Macrobenchmark, JankStats) đo hiệu năng trên máy thật.</li>
+</ul></li>
+  <li><strong>Liên quan:</strong> <a href="../jetpack_compose_ui/side_effects/launched_effect.md" target="_blank" rel="noopener">9.3.1 LaunchedEffect</a>, <a href="../jetpack_compose_ui/state/remember_saveable.md" target="_blank" rel="noopener">9.2.2 Remember and rememberSaveable</a>, <a href="../jetpack_compose_ui/modifier/modifier_order.md" target="_blank" rel="noopener">9.5.1 Modifier Order</a>.</li>
+  <li><strong>Học tiếp:</strong> <a href="../cicd_and_publish_store/github_ci.md" target="_blank" rel="noopener">11.4 Github CI</a>: tích hợp Robolectric, Roborazzi và Gradle Managed Devices vào pipeline kiểm tra tự động cho mỗi Pull Request.</li>
+</ul>
+
+<h2>Tham khảo</h2>
+
+<ul>
+  <li><a href="https://developer.android.com/develop/ui/compose/testing" target="_blank" rel="noopener">Test your Compose layout - Android Developers</a></li>
+  <li><a href="https://developer.android.com/develop/ui/compose/testing/migrate-v2" target="_blank" rel="noopener">Compose testing synchronization &amp; Migrate to v2 APIs - Android Developers</a></li>
+  <li><a href="https://developer.android.com/training/testing/espresso" target="_blank" rel="noopener">Espresso - Android Developers</a></li>
+  <li><a href="https://developer.android.com/training/testing/local-tests/robolectric" target="_blank" rel="noopener">Robolectric strategies &amp; Native Graphics - Android Developers</a></li>
+  <li><a href="https://developer.android.com/training/testing/other-components/ui-automator" target="_blank" rel="noopener">Automate user interface tests with UI Automator - Android Developers</a></li>
+  <li><a href="https://developer.android.com/training/testing/instrumented-tests/androidx-test-tools/runner#use-android-test-orchestrator" target="_blank" rel="noopener">Android Test Orchestrator - Android Developers</a></li>
+  <li><a href="https://developer.android.com/studio/test/gradle-managed-devices" target="_blank" rel="noopener">Scale your tests with Gradle Managed Devices - Android Developers</a></li>
+  <li><a href="https://github.com/takahirom/roborazzi" target="_blank" rel="noopener">Roborazzi - GitHub</a></li>
+  <li><a href="https://docs.maestro.dev/" target="_blank" rel="noopener">Maestro Mobile UI Testing - Official Docs</a></li>
+  <li><a href="https://developer.android.com/studio/preview/compose-screenshot-testing" target="_blank" rel="noopener">Compose Preview Screenshot Testing - Android Developers</a></li>
 </ul>
     `
   },
@@ -53024,7 +53911,7 @@ var range by rememberSaveable { mutableStateOf(DateRange(today, today.plusDays(2
       'Nhận diện được lỗi chọn key sai, khi key thiếu làm effect dùng dữ liệu cũ và key thừa làm effect khởi động lại liên tục.'
     ],
     knowledgeGap: 'Developer mới sang Compose thường gọi việc có tác dụng phụ ngay trong thân composable, hoặc dùng LaunchedEffect(Unit) cho mọi thứ mà không nghĩ tới key: Snackbar hiện lặp, request chạy lại sau mỗi lần xoay màn hình, effect đọc giá trị cũ vì thiếu key hay rememberUpdatedState, và coroutine lưu dữ liệu bị huỷ giữa chừng vì chạy trong scope gắn với composition.',
-    updatedAt: '2026-11-09',
+    updatedAt: '2026-12-04',
     readTime: '20 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -53637,7 +54524,7 @@ LaunchedEffect(Unit) { viewModel.loadOrders() }</code></pre>
   <li><strong>Học tiếp:</strong>
 <ul>
   <li><a href="disposable_effect.md" target="_blank" rel="noopener">DisposableEffect</a>: effect có bước dọn dẹp.</li>
-  <li><a href="../../coding_analyst_and_testing/unit_testing.md" target="_blank" rel="noopener">10.2 Unit Testing</a>: test tự động, gồm Compose UI test với <code>mainClock</code> (ví dụ đếm ngược "Gửi lại mã" test lại chính <code>ResendCodeButton</code> của bài này).</li>
+  <li><a href="../../coding_analyst_and_testing/ui_automated_testing.md" target="_blank" rel="noopener">10.2.2 UI &amp; Automated Testing</a>: test tự động giao diện, gồm Compose UI test với <code>mainClock</code> (ví dụ đếm ngược "Gửi lại mã" test lại chính <code>ResendCodeButton</code> của bài này).</li>
 </ul></li>
 </ul>
 
@@ -56804,7 +57691,7 @@ appColors.success = Color.Red                // UI vẫn hiện màu cũ</code><
       'Debug được lỗi do thứ tự modifier bằng Layout Inspector và UI test kiểm tra kích thước.'
     ],
     knowledgeGap: 'Developer quen View system coi modifier như thuộc tính XML không có thứ tự, nên viết padding trước clickable rồi thắc mắc vì sao mép thẻ không bấm được, đặt background sau padding làm nền không phủ hết, hoặc gọi size hai lần mong giá trị sau thắng; vì không biết constraints đi qua chuỗi thế nào, họ sửa bằng cách thử đổi chỗ từng modifier cho tới khi "trông đúng".',
-    updatedAt: '2026-11-09',
+    updatedAt: '2026-12-04',
     readTime: '19 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -57042,7 +57929,7 @@ fun UserHeader(user: User, modifier: Modifier = Modifier) {
 
 <p><code>Image</code>, <code>painterResource</code>, <code>ContentScale</code> học ở 9.6 <a href="../layout_and_view.md" target="_blank" rel="noopener">Layout and View</a>.</p>
 
-<p><strong>Kết quả:</strong> mở Layout Inspector (Android Studio → Tools → Layout Inspector), chọn node <code>Image</code>: kích thước hiển thị là 56 x 56dp và vị trí lệch 4dp so với <code>Row</code>. Có thể khoá hành vi này bằng UI test Compose (<code>createComposeRule</code>, xem mục Compose UI test của <a href="../../coding_analyst_and_testing/unit_testing.md" target="_blank" rel="noopener">10.2 Unit Testing</a>): <code>composeTestRule.onNodeWithTag("avatar").assertWidthIsEqualTo(56.dp)</code>. Đổi thứ tự hai modifier, test báo 48dp.</p>
+<p><strong>Kết quả:</strong> mở Layout Inspector (Android Studio → Tools → Layout Inspector), chọn node <code>Image</code>: kích thước hiển thị là 56 x 56dp và vị trí lệch 4dp so với <code>Row</code>. Có thể khoá hành vi này bằng UI test Compose (<code>createComposeRule</code>, xem mục Compose UI Test của <a href="../../coding_analyst_and_testing/ui_automated_testing.md" target="_blank" rel="noopener">10.2.2 UI &amp; Automated Testing</a>): <code>composeTestRule.onNodeWithTag("avatar").assertWidthIsEqualTo(56.dp)</code>. Đổi thứ tự hai modifier, test báo 48dp.</p>
 
 <h3>Vẽ: lớp ngoài vẽ trước, mỗi lớp vẽ bằng kích thước phần bên trong nó</h3>
 
@@ -63402,7 +64289,7 @@ val transition = rememberTransition(appearState, label = "appear")</code></pre>
       'Nhận diện được các lỗi như đọc state bên ngoài trong lambda nội dung, SizeTransform clip làm cắt hiệu ứng slide và mất state cục bộ của nội dung sau khi chuyển.'
     ],
     knowledgeGap: 'Nhiều developer viết `AnimatedContent(targetState = uiState) { when (uiState) { … } }`, tức đọc state bên ngoài thay vì tham số của lambda, nên nội dung đang rời đi lại vẽ dữ liệu mới và hiệu ứng trông như nháy. Họ cũng để mặc định contentKey với một sealed UiState, nên mỗi lần làm mới dữ liệu màn hình lại fade một lần, hoặc giữ state của form trong nội dung rồi mất sạch khi người dùng quay lại bước trước.',
-    updatedAt: '2026-11-09',
+    updatedAt: '2026-12-04',
     readTime: '15 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -63744,7 +64631,7 @@ fun CheckoutFlow(
 
 <p><code>BackHandler</code> thuộc thư viện <code>activity-compose</code>. <code>CheckoutForm</code> là data class chứa địa chỉ và phương thức thanh toán, thường nằm trong UI state của ViewModel.</p>
 
-<p><strong>Kết quả:</strong> bấm "Tiếp", bước Thanh toán trượt vào từ bên phải trong khi bước Địa chỉ trượt ra bên trái, vùng chứa co chiều cao mượt. Bấm Back hệ thống, bước Địa chỉ trượt về và địa chỉ đã nhập vẫn còn. Viết UI test bằng <code>composeTestRule</code>: bấm "Tiếp", chờ idle, kiểm tra node "Phương thức thanh toán" hiển thị và node của bước Địa chỉ không còn trong cây. Compose UI test chạy trên thiết bị hoặc Robolectric, xem mục Compose UI test của <a href="../../coding_analyst_and_testing/unit_testing.md" target="_blank" rel="noopener">10.2 Unit Testing</a>.</p>
+<p><strong>Kết quả:</strong> bấm "Tiếp", bước Thanh toán trượt vào từ bên phải trong khi bước Địa chỉ trượt ra bên trái, vùng chứa co chiều cao mượt. Bấm Back hệ thống, bước Địa chỉ trượt về và địa chỉ đã nhập vẫn còn. Viết UI test bằng <code>composeTestRule</code>: bấm "Tiếp", chờ idle, kiểm tra node "Phương thức thanh toán" hiển thị và node của bước Địa chỉ không còn trong cây. Compose UI test chạy trên thiết bị hoặc Robolectric, xem mục Compose UI Test của <a href="../../coding_analyst_and_testing/ui_automated_testing.md" target="_blank" rel="noopener">10.2.2 UI &amp; Automated Testing</a>.</p>
 
 <h2>So sánh với các cách tiếp cận khác</h2>
 
@@ -64250,7 +65137,7 @@ fun ProfileTabs(
       'Nhận diện được các lỗi cuộn thường gặp như lồng hai container cuộn cùng hướng, trả sai lượng delta đã consume và đọc ScrollState trong composition khiến màn hình recompose mỗi frame.'
     ],
     knowledgeGap: 'Developer chuyển từ View system thường tìm "ScrollView của Compose" rồi bọc mọi thứ trong Column.verticalScroll, kể cả LazyColumn, và gặp crash vì constraint vô hạn; tự viết toolbar thu gọn bằng cách đọc scrollState.value trong composition nên cả màn hình recompose mỗi frame; hoặc viết gesture bằng pointerInput mà không consume, khiến nút bên trong và danh sách bên ngoài cùng phản ứng với một cú chạm. Gốc của các lỗi này là không hiểu delta được chia giữa các tầng như thế nào.',
-    updatedAt: '2026-11-09',
+    updatedAt: '2026-12-04',
     readTime: '20 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -64870,7 +65757,7 @@ rememberScrollableState { delta -&gt;
   <li><strong>Prerequisites</strong>: <a href="../overview.md" target="_blank" rel="noopener">9.0 Jetpack Compose Overview</a> (ba phase, nền của "đọc state ở layout phase"), <a href="../state/mutable_state.md" target="_blank" rel="noopener">9.2.1 Mutable State</a>.</li>
   <li><strong>Related</strong>: <a href="../modifier/lazy_column.md" target="_blank" rel="noopener">9.5.4 LazyColumn</a> (container cuộn cho danh sách), <a href="../modifier/lazy_row.md" target="_blank" rel="noopener">9.5.5 LazyRow</a>, <a href="../side_effects/launched_effect.md" target="_blank" rel="noopener">9.3.1 LaunchedEffect</a> (<code>rememberCoroutineScope</code>), <a href="../theming/custom_theme.md" target="_blank" rel="noopener">9.4.2 Custom Theme</a> (CompositionLocal, <code>LocalDensity</code>).</li>
   <li><strong>Học tiếp trong 9.8</strong>: <a href="dragging.md" target="_blank" rel="noopener">9.8.2 Dragging</a> (kéo theo ngón tay), <a href="swipping.md" target="_blank" rel="noopener">9.8.3 Swiping</a> (kéo rồi settle về vị trí cố định), <a href="zooming.md" target="_blank" rel="noopener">9.8.4 Zooming</a> (pinch-zoom, xung đột với pager).</li>
-  <li><strong>Session sau</strong>: <a href="../../coding_analyst_and_testing/unit_testing.md" target="_blank" rel="noopener">10.2 Unit Testing</a> cho test tự động, gồm Compose UI test với action gesture như <code>performTouchInput { swipeUp() }</code> và <code>performScrollToNode</code>.</li>
+  <li><strong>Session sau</strong>: <a href="../../coding_analyst_and_testing/ui_automated_testing.md" target="_blank" rel="noopener">10.2.2 UI &amp; Automated Testing</a> cho test tự động giao diện, gồm Compose UI test với action gesture như <code>performTouchInput { swipeUp() }</code> và <code>performScrollToNode</code>.</li>
 </ul>
 
 <h2>Tham khảo</h2>
@@ -65925,7 +66812,7 @@ val dismissState = rememberSwipeToDismissBoxState()</code></pre>
       'Xử lý được xung đột giữa zoom và HorizontalPager hoặc container cuộn bằng canPan và vị trí đặt modifier.'
     ],
     knowledgeGap: 'Developer thường đổi Modifier.size theo scale (đẩy cả layout xung quanh và recompose mỗi frame), dùng graphicsLayer dạng tham số thay vì lambda, cộng zoomChange thay vì nhân, không giới hạn pan nên ảnh trôi mất khỏi khung, hoặc đặt detectTransformGestures trong HorizontalPager rồi không vuốt sang ảnh khác được nữa.',
-    updatedAt: '2026-11-09',
+    updatedAt: '2026-12-04',
     readTime: '13 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -66306,7 +67193,7 @@ scale = (scale * zoomChange).coerceIn(MIN_SCALE, MAX_SCALE)</code></pre>
 <ul>
   <li><strong>Prerequisites</strong>: <a href="dragging.md" target="_blank" rel="noopener">9.8.2 Dragging</a> (đọc state ở phase muộn, consume), <a href="scrolling.md" target="_blank" rel="noopener">9.8.1 Scrolling</a> (ba pass, vì sao con consume thì cha không cuộn).</li>
   <li><strong>Related</strong>: <a href="../graphics_animations/surface_and_canvas.md" target="_blank" rel="noopener">9.7.1 Surface and Canvas</a> (draw phase, <code>graphicsLayer</code> trong bối cảnh vẽ), <a href="swipping.md" target="_blank" rel="noopener">9.8.3 Swiping</a> (<code>HorizontalPager</code> so với <code>anchoredDraggable</code>), <a href="../modifier/lazy_row.md" target="_blank" rel="noopener">9.5.5 LazyRow</a> (<code>HorizontalPager</code> được nhắc cùng <code>LazyRow</code>).</li>
-  <li><strong>Liên quan khác</strong>: ảnh mạng trong trình xem ảnh thường nạp bằng Coil (<a href="../../session_08/loading_image/coil.md" target="_blank" rel="noopener">8.2.4 Coil</a>, <code>AsyncImage</code>); test tự động ở <a href="../../coding_analyst_and_testing/unit_testing.md" target="_blank" rel="noopener">10.2 Unit Testing</a>, gồm Compose UI test; gesture pinch trong test dùng <code>performTouchInput { pinch(...) }</code>. Coroutine trong <code>scope.launch</code> ở <a href="../../session_08/async_threads/coroutines.md" target="_blank" rel="noopener">8.4.3 Coroutines</a>.</li>
+  <li><strong>Liên quan khác</strong>: ảnh mạng trong trình xem ảnh thường nạp bằng Coil (<a href="../../session_08/loading_image/coil.md" target="_blank" rel="noopener">8.2.4 Coil</a>, <code>AsyncImage</code>); test tự động giao diện ở <a href="../../coding_analyst_and_testing/ui_automated_testing.md" target="_blank" rel="noopener">10.2.2 UI &amp; Automated Testing</a>, gồm Compose UI test; gesture pinch trong test dùng <code>performTouchInput { pinch(...) }</code>. Coroutine trong <code>scope.launch</code> ở <a href="../../session_08/async_threads/coroutines.md" target="_blank" rel="noopener">8.4.3 Coroutines</a>.</li>
 </ul>
 
 <h2>Tham khảo</h2>
@@ -67718,6 +68605,7 @@ ANDROID_CONTENT['android.networks.okhttp'] = ANDROID_CONTENT['okhttp'];
 ANDROID_CONTENT['android.networks.okio'] = ANDROID_CONTENT['okio'];
 ANDROID_CONTENT['android.networks.ktor_apollo'] = ANDROID_CONTENT['ktor-apollo'];
 ANDROID_CONTENT['android.testing.unit_testing'] = ANDROID_CONTENT['unit-testing'];
+ANDROID_CONTENT['android.testing.ui_automated_testing'] = ANDROID_CONTENT['ui-automated-testing'];
 ANDROID_CONTENT['android.coding_analyst.overview'] = ANDROID_CONTENT['session-10-overview'];
 ANDROID_CONTENT['android.testing.debugging'] = ANDROID_CONTENT['android-debugging'];
 ANDROID_CONTENT['android.testing.lint'] = ANDROID_CONTENT['android-lint'];

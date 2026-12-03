@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ba cây trong Flutter: Widget, Element và RenderObject</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #060913; color: #F8FAFC; font-family: 'Geist', sans-serif; }
+  .page { max-width: 860px; margin: 0 auto; padding: 40px 24px 24px; }
+  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.18em; color: #94A3B8; margin: 0 0 8px; }
+  h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.75rem; font-weight: 800; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .sub { color: #94A3B8; font-size: 14px; margin: 0 0 24px; }
+  .colophon { border-top: 1px solid rgba(248,250,252,0.12); margin-top: 24px; padding-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.1em; color: #64748B; }
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="eyebrow">SƠ ĐỒ KIẾN TRÚC · FLUTTER WIDGET SYSTEM</p>
+  <h1>Ba cây trong Flutter: Widget, Element và RenderObject</h1>
+  <p class="sub">Widget là bản vẽ bất biến tạo lại mỗi build; Element sống lâu theo vị trí; chỉ RenderObjectWidget mới tạo RenderObject để đo và vẽ.</p>
+<svg viewBox="0 0 800 484" role="img" aria-labelledby="flutter-three-trees-overview-dark-title flutter-three-trees-overview-dark-desc" font-family="'Geist', sans-serif">
+<title id="flutter-three-trees-overview-dark-title">Ba cây trong Flutter: Widget, Element và RenderObject</title>
+<desc id="flutter-three-trees-overview-dark-desc">Ba cột song song thể hiện Widget tree (SectionTitle → Padding → Text → RichText), Element tree (StatelessElement → SingleChildRenderObjectElement → StatelessElement → MultiChildRenderObjectElement) và RenderObject tree (RenderPadding → RenderParagraph). Mọi Widget đều tạo Element tương ứng, nhưng chỉ Padding và RichText tạo RenderObject.</desc>
+<defs>
+<marker id="flutter-three-trees-overview-dark-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+<polygon points="0 0, 8 3, 0 6" fill="#94A3B8"/>
+</marker>
+<marker id="flutter-three-trees-overview-dark-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+<polygon points="0 0, 8 3, 0 6" fill="#38BDF8"/>
+</marker>
+</defs>
+<rect width="800" height="484" fill="#060913"/>
+
+<!-- 3 parallel tree zones -->
+<rect x="24" y="20" width="216" height="408" rx="8" fill="rgba(248,250,252,0.02)" stroke="rgba(248,250,252,0.10)" stroke-width="0.8"/>
+<text x="40" y="38" fill="#94A3B8" font-size="8" font-family="'JetBrains Mono', monospace" font-weight="600" letter-spacing="0.14em">WIDGET TREE</text>
+<text x="40" y="52" fill="#64748B" font-size="8" font-family="'JetBrains Mono', monospace">tạo lại mỗi build · bất biến</text>
+
+<rect x="276" y="20" width="248" height="408" rx="8" fill="rgba(248,250,252,0.02)" stroke="rgba(248,250,252,0.10)" stroke-width="0.8"/>
+<text x="292" y="38" fill="#94A3B8" font-size="8" font-family="'JetBrains Mono', monospace" font-weight="600" letter-spacing="0.14em">ELEMENT TREE · BUILDCONTEXT</text>
+<text x="292" y="52" fill="#64748B" font-size="8" font-family="'JetBrains Mono', monospace">sống lâu theo vị trí · giữ State</text>
+
+<rect x="560" y="20" width="216" height="408" rx="8" fill="rgba(248,250,252,0.02)" stroke="rgba(56,189,248,0.40)" stroke-width="0.8"/>
+<text x="576" y="38" fill="#38BDF8" font-size="8" font-family="'JetBrains Mono', monospace" font-weight="600" letter-spacing="0.14em">RENDEROBJECT TREE</text>
+<text x="576" y="52" fill="#64748B" font-size="8" font-family="'JetBrains Mono', monospace">đo, đặt vị trí, vẽ lên màn hình</text>
+
+<!-- Vertical parent -> child arrows -->
+<!-- Widget tree vertical -->
+<line x1="132" y1="128" x2="132" y2="160" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#flutter-three-trees-overview-dark-arrow)"/>
+<line x1="132" y1="216" x2="132" y2="248" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#flutter-three-trees-overview-dark-arrow)"/>
+<line x1="132" y1="304" x2="132" y2="336" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#flutter-three-trees-overview-dark-arrow)"/>
+
+<!-- Element tree vertical -->
+<line x1="400" y1="128" x2="400" y2="160" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#flutter-three-trees-overview-dark-arrow)"/>
+<line x1="400" y1="216" x2="400" y2="248" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#flutter-three-trees-overview-dark-arrow)"/>
+<line x1="400" y1="304" x2="400" y2="336" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#flutter-three-trees-overview-dark-arrow)"/>
+
+<!-- RenderObject tree vertical (RenderPadding -> RenderParagraph, skipping Text) -->
+<line x1="668" y1="216" x2="668" y2="336" stroke="#38BDF8" stroke-width="1.2" marker-end="url(#flutter-three-trees-overview-dark-arrow-accent)"/>
+
+<!-- Horizontal correspondence arrows (dashed) -->
+<line x1="224" y1="100" x2="292" y2="100" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#flutter-three-trees-overview-dark-arrow)"/>
+<line x1="224" y1="188" x2="292" y2="188" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#flutter-three-trees-overview-dark-arrow)"/>
+<line x1="224" y1="276" x2="292" y2="276" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#flutter-three-trees-overview-dark-arrow)"/>
+<line x1="224" y1="364" x2="292" y2="364" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#flutter-three-trees-overview-dark-arrow)"/>
+
+<line x1="508" y1="188" x2="576" y2="188" stroke="#38BDF8" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#flutter-three-trees-overview-dark-arrow-accent)"/>
+<line x1="508" y1="364" x2="576" y2="364" stroke="#38BDF8" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#flutter-three-trees-overview-dark-arrow-accent)"/>
+
+<!-- Row 1: SectionTitle -> StatelessElement -->
+<rect x="40" y="72" width="184" height="56" rx="6" fill="#060913"/>
+<rect x="40" y="72" width="184" height="56" rx="6" fill="#0B132B" stroke="#F8FAFC" stroke-width="1"/>
+<text x="132" y="96" fill="#F8FAFC" font-size="12" font-weight="600" text-anchor="middle">SectionTitle</text>
+<text x="132" y="113" fill="#94A3B8" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">StatelessWidget</text>
+
+<rect x="292" y="72" width="216" height="56" rx="6" fill="#060913"/>
+<rect x="292" y="72" width="216" height="56" rx="6" fill="#0B132B" stroke="#F8FAFC" stroke-width="1"/>
+<text x="400" y="96" fill="#F8FAFC" font-size="12" font-weight="600" text-anchor="middle">StatelessElement</text>
+<text x="400" y="113" fill="#94A3B8" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">gọi build() → Padding</text>
+
+<!-- Row 2: Padding -> SingleChildRenderObjectElement -> RenderPadding -->
+<rect x="40" y="160" width="184" height="56" rx="6" fill="#060913"/>
+<rect x="40" y="160" width="184" height="56" rx="6" fill="#0B132B" stroke="#F8FAFC" stroke-width="1"/>
+<text x="132" y="184" fill="#F8FAFC" font-size="12" font-weight="600" text-anchor="middle">Padding</text>
+<text x="132" y="201" fill="#94A3B8" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">RenderObjectWidget</text>
+
+<rect x="292" y="160" width="216" height="56" rx="6" fill="#060913"/>
+<rect x="292" y="160" width="216" height="56" rx="6" fill="#0B132B" stroke="#F8FAFC" stroke-width="1"/>
+<text x="400" y="184" fill="#F8FAFC" font-size="11" font-weight="600" text-anchor="middle">SingleChildRenderObjectElement</text>
+<text x="400" y="201" fill="#94A3B8" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">tạo &amp; giữ RenderPadding</text>
+
+<rect x="576" y="160" width="184" height="56" rx="6" fill="#060913"/>
+<rect x="576" y="160" width="184" height="56" rx="6" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="668" y="184" fill="#F8FAFC" font-size="12" font-weight="600" text-anchor="middle">RenderPadding</text>
+<text x="668" y="201" fill="#94A3B8" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">đặt lề cho con</text>
+
+<!-- Row 3: Text -> StatelessElement -->
+<rect x="40" y="248" width="184" height="56" rx="6" fill="#060913"/>
+<rect x="40" y="248" width="184" height="56" rx="6" fill="#0B132B" stroke="#F8FAFC" stroke-width="1"/>
+<text x="132" y="272" fill="#F8FAFC" font-size="12" font-weight="600" text-anchor="middle">Text</text>
+<text x="132" y="289" fill="#94A3B8" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">StatelessWidget</text>
+
+<rect x="292" y="248" width="216" height="56" rx="6" fill="#060913"/>
+<rect x="292" y="248" width="216" height="56" rx="6" fill="#0B132B" stroke="#F8FAFC" stroke-width="1"/>
+<text x="400" y="272" fill="#F8FAFC" font-size="12" font-weight="600" text-anchor="middle">StatelessElement</text>
+<text x="400" y="289" fill="#94A3B8" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">gọi build() → RichText</text>
+
+<!-- Row 4: RichText -> MultiChildRenderObjectElement -> RenderParagraph -->
+<rect x="40" y="336" width="184" height="56" rx="6" fill="#060913"/>
+<rect x="40" y="336" width="184" height="56" rx="6" fill="#0B132B" stroke="#F8FAFC" stroke-width="1"/>
+<text x="132" y="360" fill="#F8FAFC" font-size="12" font-weight="600" text-anchor="middle">RichText</text>
+<text x="132" y="377" fill="#94A3B8" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">RenderObjectWidget</text>
+
+<rect x="292" y="336" width="216" height="56" rx="6" fill="#060913"/>
+<rect x="292" y="336" width="216" height="56" rx="6" fill="#0B132B" stroke="#F8FAFC" stroke-width="1"/>
+<text x="400" y="360" fill="#F8FAFC" font-size="11" font-weight="600" text-anchor="middle">MultiChildRenderObjectElement</text>
+<text x="400" y="377" fill="#94A3B8" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">tạo &amp; giữ RenderParagraph</text>
+
+<rect x="576" y="336" width="184" height="56" rx="6" fill="#060913"/>
+<rect x="576" y="336" width="184" height="56" rx="6" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" stroke-width="1.2"/>
+<text x="668" y="360" fill="#F8FAFC" font-size="12" font-weight="600" text-anchor="middle">RenderParagraph</text>
+<text x="668" y="377" fill="#94A3B8" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">đo &amp; vẽ chữ</text>
+
+<!-- Legend -->
+<line x1="24" y1="448" x2="776" y2="448" stroke="rgba(248,250,252,0.12)" stroke-width="0.8"/>
+<text x="24" y="468" fill="#94A3B8" font-size="8" font-family="'JetBrains Mono', monospace" letter-spacing="0.14em">CHÚ GIẢI</text>
+<line x1="112" y1="464" x2="144" y2="464" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#flutter-three-trees-overview-dark-arrow)"/>
+<text x="152" y="468" fill="#94A3B8" font-size="8" font-family="'JetBrains Mono', monospace">CHA → CON TRONG CÂY</text>
+<line x1="308" y1="464" x2="340" y2="464" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#flutter-three-trees-overview-dark-arrow)"/>
+<text x="348" y="468" fill="#94A3B8" font-size="8" font-family="'JetBrains Mono', monospace">ÁNH XẠ GIỮA CÁC CÂY</text>
+<circle cx="516" cy="464" r="4" fill="#38BDF8"/>
+<text x="528" y="468" fill="#94A3B8" font-size="8" font-family="'JetBrains Mono', monospace">RENDEROBJECT (CHỈ WIDGET VẼ TRỰC TIẾP)</text>
+</svg>
+  <p class="colophon">DIAGRAM-DESIGN · ARCHITECTURE · DOC-INLINE · ENGINEER · KNOWLEDGE OS SKIN</p>
+</div>
+</body>
+</html>

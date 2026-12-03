@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Vì sao .gitignore không chặn file đã track và cách gỡ bằng git rm --cached",
+    "output": "website/archify/git/git-gitignore-tracked.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "default": { "label": "Git quét thay đổi trên đĩa" },
+        "emphasis": { "label": "gỡ file khỏi .git/index nhưng giữ nguyên trên đĩa" },
+        "dashed": { "label": "tra luật loại trừ trong .gitignore" },
+        "security": { "label": "bị lọt qua .gitignore vì đã nằm trong Index" }
+      }
+    }
+  },
+  "participants": [
+    { "id": "dev", "type": "frontend", "label": "Bạn (Terminal)", "sublabel": "chạy lệnh git" },
+    { "id": "wd", "type": "external", "label": "Working Directory", "sublabel": "cache.log & .env trên đĩa" },
+    { "id": "idx", "type": "messagebus", "label": ".git/index (Tracked)", "sublabel": "danh sách Git đang theo dõi" },
+    { "id": "ign", "type": "backend", "label": ".gitignore", "sublabel": "bộ lọc file chưa track" }
+  ],
+  "segments": [
+    { "from": 160, "to": 395, "label": "(1)–(3) Bẫy: cache.log đã vào .git/index nên .gitignore vô tác dụng" },
+    { "from": 410, "to": 690, "label": "(4)–(7) git rm --cached gỡ khỏi index, giữ file trên đĩa để .gitignore chặn" }
+  ],
+  "messages": [
+    { "id": "m1", "from": "dev", "to": "wd", "y": 190, "label": "(1) thêm *.log vào .gitignore rồi sửa cache.log", "note": "Tưởng .gitignore sẽ ẩn cache.log khỏi git status" },
+    { "id": "m2", "from": "wd", "to": "idx", "y": 260, "label": "(2) git status kiểm tra .git/index trước", "variant": "security", "note": "Thấy cache.log đang có mặt trong .git/index (đã commit trước đó)" },
+    { "id": "m3", "from": "idx", "to": "dev", "y": 330, "label": "(3) vẫn báo modified: cache.log (bỏ qua .gitignore)", "variant": "security", "note": "Git KHÔNG nhìn .gitignore nếu file đã nằm trong Index" },
+    { "id": "m4", "from": "dev", "to": "idx", "y": 440, "label": "(4) git rm --cached cache.log", "variant": "emphasis", "note": "Xóa tên cache.log khỏi .git/index; KHÔNG xóa file ngoài đĩa" },
+    { "id": "m5", "from": "idx", "to": "wd", "y": 510, "label": "(5) cache.log trên đĩa trở thành Untracked", "variant": "dashed", "note": "Bản file thật vẫn nguyên vẹn để app của bạn dùng tiếp" },
+    { "id": "m6", "from": "wd", "to": "ign", "y": 580, "label": "(6) git status giờ mới tra luật *.log trong .gitignore", "variant": "dashed", "note": "File chưa track khớp pattern nên được ẩn vĩnh viễn" },
+    { "id": "m7", "from": "dev", "to": "idx", "y": 645, "label": "(7) commit lần gỡ tracking + file .gitignore", "variant": "emphasis" }
+  ],
+  "activations": [
+    { "participant": "wd", "from": 185, "to": 595, "type": "external" },
+    { "participant": "idx", "from": 255, "to": 660, "type": "messagebus" },
+    { "participant": "ign", "from": 575, "to": 605, "type": "backend" }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Bẫy kinh điển với .env / *.log",
+      "items": [
+        ".gitignore chỉ chặn file Untracked, hoàn toàn bất lực với file đã vào lịch sử",
+        "Nếu thiếu --cached, lệnh git rm sẽ xóa luôn file thật trên ổ cứng"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Thứ tự ưu tiên của Git",
+      "items": [
+        "Bước 1: kiểm tra file có trong .git/index không -> có thì theo dõi tiếp",
+        "Bước 2: nếu chưa có trong index mới đối chiếu các dòng trong .gitignore"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Combo chuẩn cho secret",
+      "items": [
+        "Đưa .env vào .gitignore ngay sau git init",
+        "Dùng !.env.example để chia sẻ khung tên biến an toàn cho đồng đội"
+      ]
+    }
+  ]
+}

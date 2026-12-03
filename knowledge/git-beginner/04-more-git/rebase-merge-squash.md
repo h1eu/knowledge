@@ -46,6 +46,7 @@ graph LR
     B --> M["Merge commit"]
     B --> F1["F1"] --> F2["F2"] --> M
 ```
+<!-- dd: git-merge-commit -->
 
 - **Ưu điểm:** trung thực, không sửa gì, an toàn tuyệt đối trên branch chung.
 - **Nhược điểm:** lưới lịch sử rối khi nhiều branch song song; mỗi pull mặc định thêm một merge commit nhiễu.
@@ -64,6 +65,7 @@ graph LR
     A["A"] --> B["B"] --> F1n["F1'"] --> F2n["F2'"]
     B -.->|"commit cũ bị bỏ lại"| X["F1"]
 ```
+<!-- dd: git-rebase-rewrite -->
 
 Git chép lại từng commit với **hash mới**. Lịch sử thẳng hàng như một truyện tuần tự — nhưng đây chính là điểm nguy hiểm: hash đổi nghĩa là lịch sử bị viết lại.
 
@@ -106,6 +108,13 @@ Filter dropdown on board header; state persisted in URL query.
 ```
 
 Kết quả trên `feature/filter`: một commit duy nhất, sạch sẽ. Trên GitHub, nút **Squash and merge** làm y hệt tự động lúc merge PR — cách team task-board đang dùng.
+
+```mermaid
+graph LR
+    B["B (main)"] --> C1["d4c3b2a (pick)"] --> C2["wip, wip2 (squash)"] --> C3["fix typo (squash)"]
+    C2 -->|"rebase -i / Squash & merge"| S["S1 (1 commit sạch duy nhất)"]
+```
+<!-- archify: git-squash-commits | Cơ chế git rebase -i / Squash gộp chuỗi commit WIP thành một commit sạch -->
 
 ## Chọn công cụ nào — bảng quyết định
 

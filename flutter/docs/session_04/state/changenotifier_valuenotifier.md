@@ -87,9 +87,9 @@ Từ Flutter 3.50, bốn class `Listenable`, `ValueListenable`, `ChangeNotifier`
 | `ValueNotifier<T>` | `ChangeNotifier` + `value` |
 | `TextEditingController` | `ValueNotifier<TextEditingValue>` |
 | `ScrollController`, `FocusNode` | `ChangeNotifier` |
-| `Animation<T>`, `AnimationController` | `Listenable` (học ở 9.1.1 Animation Controller, Curves and Ticker, chưa có bài) |
+| `Animation<T>`, `AnimationController` | `Listenable` (học ở [9.1.1 Animation Controller, Curves and Ticker](../../session_09/animations/controller_curves_ticker.md)) |
 
-Nhiều thứ **nhận** một `Listenable` bất kỳ: `ListenableBuilder` (phần 5), `InheritedNotifier` ([3.1.2 InheritedWidget](../../session_03/widgets/inherited_widget.md)), `GoRouter(refreshListenable: ...)` (8.1.1 GoRouter and Navigator 2.0, chưa có bài), `CustomPainter(repaint: ...)`. Nguồn và người nghe không cần biết kiểu cụ thể của nhau.
+Nhiều thứ **nhận** một `Listenable` bất kỳ: `ListenableBuilder` (phần 5), `InheritedNotifier` ([3.1.2 InheritedWidget](../../session_03/widgets/inherited_widget.md)), `GoRouter(refreshListenable: ...)` ([8.1.1 GoRouter and Navigator 2.0](../../session_08/navigation/go_router_navigator2.md)), `CustomPainter(repaint: ...)`. Nguồn và người nghe không cần biết kiểu cụ thể của nhau.
 
 #### Ví dụ: một trạng thái đăng nhập, hai người nghe
 
@@ -443,7 +443,7 @@ Cả ba đều là `StatefulWidget` mà `State` làm đúng bốn việc (đọc
 3. `didUpdateWidget`: nếu `oldWidget.listenable != widget.listenable` thì gỡ khỏi cái cũ, đăng ký cái mới.
 4. `dispose`: `removeListener`.
 
-Phạm vi rebuild là **chỉ hàm `builder`**: widget cha và anh em không build lại. Tham số **`child`** là phần cây tạo **một lần** ở ngoài và chuyển nguyên vào `builder`; vì là cùng một instance qua các lần build, framework bỏ qua build lại nhánh đó (cơ chế học ở 10.1.1 Three Trees, chưa có bài). Quy tắc: phần nào **không đọc** notifier thì đưa vào `child`.
+Phạm vi rebuild là **chỉ hàm `builder`**: widget cha và anh em không build lại. Tham số **`child`** là phần cây tạo **một lần** ở ngoài và chuyển nguyên vào `builder`; vì là cùng một instance qua các lần build, framework bỏ qua build lại nhánh đó (cơ chế học ở [10.1.1 Three Trees: Widget, Element, RenderObject](../../session_10/internals/three_trees_rendering.md)). Quy tắc: phần nào **không đọc** notifier thì đưa vào `child`.
 
 So với Android: `ListenableBuilder` giống `collectAsStateWithLifecycle()` trong Compose hay `LiveData.observe(viewLifecycleOwner)`: gắn việc nghe vào vòng đời phần UI. Flutter không có `LifecycleOwner`; vòng đời là thời gian widget nằm trên cây.
 
@@ -603,7 +603,7 @@ Chuyển thể từ `form_app/lib/src/sign_in_http.dart` của flutter/samples: 
 
 ### 7. ViewModel kiểu MVVM và Command
 
-Hướng dẫn kiến trúc chính thức ([Guide to app architecture](https://docs.flutter.dev/app-architecture/guide)) chia mỗi tính năng thành **View** (widget) và **ViewModel** (class Dart giữ UI state và logic UI), quan hệ một-một, phía dưới là repository và service (tổ chức tầng học ở 8.2.1 App Architecture and Layers, chưa có bài). Trong `compass_app`, ViewModel `extends ChangeNotifier`: cập nhật state rồi `notifyListeners()`, View bọc trong `ListenableBuilder` build lại.
+Hướng dẫn kiến trúc chính thức ([Guide to app architecture](https://docs.flutter.dev/app-architecture/guide)) chia mỗi tính năng thành **View** (widget) và **ViewModel** (class Dart giữ UI state và logic UI), quan hệ một-một, phía dưới là repository và service (tổ chức tầng học ở [8.2.1 App Architecture and Layers](../../session_08/architecture/app_architecture_layers.md)). Trong `compass_app`, ViewModel `extends ChangeNotifier`: cập nhật state rồi `notifyListeners()`, View bọc trong `ListenableBuilder` build lại.
 
 Một ViewModel thường có nhiều **hành động** (tải, xoá, sửa), mỗi hành động có trạng thái riêng, dễ thành một đống `runningLoad`, `errorLoad`, `runningDelete`… Hướng dẫn [The command pattern](https://docs.flutter.dev/app-architecture/design-patterns/command) tách mỗi hành động thành một **Command**: một `ChangeNotifier` nhỏ bọc một hàm async, lộ ra `running`, `error`, `completed`, và tự chặn chạy chồng (bấm nút hai lần). Vì Command cũng là `Listenable`, View nghe riêng được từng Command.
 
@@ -702,7 +702,7 @@ Source `listen` 1.0.1 (`lib/src/listen.dart`, cùng mã nguồn với `change_no
 
 **Lỗi trong listener.** Mỗi lời gọi listener nằm trong `try/catch`; lỗi được chuyển cho `Listenable.onError(error, stack, ErrorContext.listener)`. Package `listen` là Dart thuần nên mặc định `onError` **ném lại** lỗi. Flutter thay hàm này trong `BindingBase.initInstances` (`_initListenable` ở `foundation/binding.dart`): lỗi listener được `FlutterError.reportError` với ngữ cảnh *"while dispatching notifications for Listenable"* rồi vòng duyệt **tiếp tục**; lỗi assert (dùng sau dispose, vốn là `StateError`) được ném lại dưới dạng `FlutterError`. Vì vậy trong app đang chạy, hành vi giống trước 3.50. Khác biệt lộ ra khi **chưa có binding** (code Dart thuần, hay `test()` thường chưa gọi `TestWidgetsFlutterBinding.ensureInitialized()`). Chạy thử với `listen` 1.0.1 trên Dart 3.13 cho thấy: lỗi của listener đầu tiên bay ra khỏi `notifyListeners()`, các listener sau **không chạy**, và vì `_notificationCallStackDepth--` không nằm trong `finally`, bộ đếm kẹt ở 1, nên `dispose()` sau đó (khi bật assert) báo nhầm "called during the call to notifyListeners()". Ở tầng Dart thuần, listener không nên ném lỗi.
 
-**Theo dõi rò rỉ.** `addListener` (và constructor của `ValueNotifier`) gọi `maybeDispatchObjectCreation`, còn `dispose` báo đã huỷ, qua hai hook `Listenable.debugMaybeDispatchCreated`/`debugMaybeDispatchDisposed`. Constructor của `FlutterMemoryAllocations` (`foundation/memory_allocations.dart`, khi `kFlutterMemoryAllocationsEnabled`) nối hai hook này vào luồng sự kiện mà `leak_tracker` và DevTools đọc để phát hiện notifier không bao giờ được `dispose` (DevTools học ở 2.2.2 DevTools and Debugging, chưa có bài). Các lời gọi nằm trong `assert`, không tốn gì ở release.
+**Theo dõi rò rỉ.** `addListener` (và constructor của `ValueNotifier`) gọi `maybeDispatchObjectCreation`, còn `dispose` báo đã huỷ, qua hai hook `Listenable.debugMaybeDispatchCreated`/`debugMaybeDispatchDisposed`. Constructor của `FlutterMemoryAllocations` (`foundation/memory_allocations.dart`, khi `kFlutterMemoryAllocationsEnabled`) nối hai hook này vào luồng sự kiện mà `leak_tracker` và DevTools đọc để phát hiện notifier không bao giờ được `dispose` (DevTools học ở [2.2.2 DevTools and Debugging](../../session_02/tooling/devtools_debugging.md)). Các lời gọi nằm trong `assert`, không tốn gì ở release.
 
 **Vì sao không dùng Stream?** Sự kiện của `Stream` ([1.3.2 Streams](../../session_01/async/streams.md)) đi qua microtask, có subscription object, có lỗi và done riêng. Với hàng nghìn listener nhỏ trong framework (mỗi `FocusNode`, `ScrollController`, animation tick mỗi frame), một mảng callback gọi đồng bộ rẻ hơn và dễ đoán thứ tự hơn; đổi lại là O(N) mỗi lần notify và gỡ (phần 2), nên `ChangeNotifier` hợp với số ít listener.
 
@@ -1017,10 +1017,10 @@ Sửa: tạo trong `initState` hoặc field `late final` của `State`, huỷ tr
 
 - [4.2.1 Provider](provider.md): `ChangeNotifierProvider` tạo, phân phối và tự `dispose` ViewModel; `context.watch`/`select`.
 - [4.2.2 Riverpod](riverpod.md), [4.2.3 BLoC and Cubit](bloc_cubit.md): mô hình state khác, có kênh event và đồ thị phụ thuộc.
-- 8.2.1 App Architecture and Layers (chưa có bài): View, ViewModel, repository, service theo hướng dẫn chính thức.
-- 8.1.1 GoRouter and Navigator 2.0 (chưa có bài): `refreshListenable`.
-- 9.1.1 Animation Controller, Curves and Ticker (chưa có bài): `Animation` là `Listenable`, `AnimatedBuilder`.
-- 11.1.1 Unit Testing and Mocking (chưa có bài): test ViewModel với repository giả.
+- [8.2.1 App Architecture and Layers](../../session_08/architecture/app_architecture_layers.md): View, ViewModel, repository, service theo hướng dẫn chính thức.
+- [8.1.1 GoRouter and Navigator 2.0](../../session_08/navigation/go_router_navigator2.md): `refreshListenable`.
+- [9.1.1 Animation Controller, Curves and Ticker](../../session_09/animations/controller_curves_ticker.md): `Animation` là `Listenable`, `AnimatedBuilder`.
+- [11.1.1 Unit Testing and Mocking](../../session_11/testing/unit_testing_mocking.md): test ViewModel với repository giả.
 
 ## Developer Curiosity Checklist
 

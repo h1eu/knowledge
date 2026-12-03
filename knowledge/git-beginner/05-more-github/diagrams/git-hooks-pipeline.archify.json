@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Chuỗi cổng chặn Git Hooks cục bộ trước tầng CI GitHub Actions",
+    "output": "website/archify/git/git-hooks-pipeline.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "default": { "label": "kích hoạt thao tác git commit hoặc git push" },
+        "emphasis": { "label": "hook trả mã 0 -> cho phép đi tiếp sang bước sau" },
+        "dashed": { "label": "cấu hình chia sẻ hook qua .husky/ hoặc bỏ qua khẩn cấp" },
+        "security": { "label": "hook trả mã khác 0 -> chặn cửa và hủy thao tác ngay" }
+      }
+    }
+  },
+  "participants": [
+    { "id": "dev", "type": "frontend", "label": "Bạn (Terminal)", "sublabel": "commit & push" },
+    { "id": "hooks", "type": "security", "label": "Hooks (.git/hooks · .husky)", "sublabel": "chạy script cục bộ" },
+    { "id": "repo", "type": "database", "label": "Local Repo (.git)", "sublabel": "ghi commit & nhánh" },
+    { "id": "ci", "type": "cloud", "label": "GitHub Actions (CI)", "sublabel": "cổng bắt buộc server" }
+  ],
+  "segments": [
+    { "from": 160, "to": 445, "label": "(1)–(4) git commit: pre-commit -> soạn message -> commit-msg -> ghi .git" },
+    { "from": 460, "to": 575, "label": "(5) Bị chặn ngay nếu exit != 0 (và chia sẻ hook qua husky)" },
+    { "from": 590, "to": 745, "label": "(6)–(7) git push: qua pre-push cục bộ rồi vào cổng CI tập trung" }
+  ],
+  "messages": [
+    { "id": "m1", "from": "dev", "to": "hooks", "y": 190, "label": "(1) git commit (kích hoạt pre-commit)", "note": "Kiểm tra file staged: chặn .env và chạy eslint trước khi ghi" },
+    { "id": "m2", "from": "hooks", "to": "dev", "y": 260, "label": "(2) pre-commit exit 0 -> cho nhập commit message", "variant": "emphasis", "note": "Mở editor hoặc nhận tham số -m; nếu bỏ qua dùng --no-verify" },
+    { "id": "m3", "from": "dev", "to": "hooks", "y": 330, "label": "(3) gửi message qua hook commit-msg", "note": "Kiểm tra quy ước tiêu đề (vd Conventional Commits)" },
+    { "id": "m4", "from": "hooks", "to": "repo", "y": 395, "label": "(4) commit-msg exit 0 -> ghi commit vào .git", "variant": "emphasis" },
+    { "id": "m5", "from": "hooks", "to": "dev", "y": 495, "label": "(5) hook exit != 0 -> HỦY commit ngay (chưa ghi gì)", "variant": "security", "note": ".git/hooks chỉ nằm local; dùng husky trỏ .husky/ để chia sẻ cả team" },
+    { "id": "m6", "from": "dev", "to": "hooks", "y": 625, "label": "(6) git push -> chạy pre-push (test nhanh cục bộ)", "variant": "dashed" },
+    { "id": "m7", "from": "hooks", "to": "ci", "y": 675, "label": "(7) pre-push exit 0 -> đẩy lên GitHub Actions kiểm tra bắt buộc", "variant": "emphasis", "note": "CI trên server là lớp bảo vệ cuối cùng không ai tắt được" }
+  ],
+  "activations": [
+    { "participant": "hooks", "from": 185, "to": 690, "type": "security" },
+    { "participant": "repo", "from": 390, "to": 420, "type": "database" },
+    { "participant": "ci", "from": 670, "to": 700, "type": "cloud" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Hai tầng phòng thủ bổ sung nhau",
+      "items": [
+        "Git Hooks chặn nhanh trên máy trong vài giây, đỡ chờ CI 3 phút mới báo lỗi lint",
+        "GitHub Actions là cổng bắt buộc tập trung vì hooks có thể bị bỏ qua bằng --no-verify"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Giới hạn số một của .git/hooks/",
+      "items": [
+        "Thư mục .git/ không được Git quản lý nên hook bạn viết không tự sang máy đồng nghiệp",
+        "Giải pháp Node: cài husky đưa script vào .husky/ (trong repo) qua core.hooksPath"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Thiết kế hook để team chịu dùng",
+      "items": [
+        "pre-commit chỉ lint/format các file đang staged cho thật nhanh",
+        "Đưa bộ test chạy lâu xuống pre-push hoặc để GitHub Actions xử lý"
+      ]
+    }
+  ]
+}

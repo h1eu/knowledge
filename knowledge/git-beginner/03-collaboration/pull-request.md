@@ -106,6 +106,7 @@ sequenceDiagram
     G->>G: 6. Squash & merge
     Note over D,G: Pull main về, xóa nhánh
 ```
+<!-- dd: git-pr-sequence -->
 
 ## Chuẩn mực cho PR dễ sống còn
 

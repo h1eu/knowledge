@@ -188,7 +188,9 @@ nav:
       - 9.8.4 Zooming: jetpack_compose_ui/gesture/zooming.md
   - Session 10: 
     - 10.1 Debugging: coding_analyst_and_testing/debugging.md
-    - 10.2 Unit Testing: coding_analyst_and_testing/unit_testing.md
+    - 10.2 Testing:
+      - 10.2.1 Unit Testing: coding_analyst_and_testing/unit_testing.md
+      - 10.2.2 UI & Automated Testing: coding_analyst_and_testing/ui_automated_testing.md
     - 10.3 Lint: coding_analyst_and_testing/lint.md
     - 10.4 Fit / Bug Optimization: coding_analyst_and_testing/fit_bug_optimization.md
   - Session 11:

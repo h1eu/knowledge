@@ -378,7 +378,7 @@ Reconnect chỉ khôi phục **kênh**, không khôi phục **dữ liệu**. M�
 
 Không có mốc thứ tự thì không resync chính xác được, nên đây là yêu cầu thiết kế với backend: mọi sự kiện realtime cần một khoá tăng dần hoặc ít nhất một `id` duy nhất kèm thời điểm. Ý tưởng giống `Last-Event-ID` của SSE (xem So sánh).
 
-**Vòng đời app.** Trên iOS, app ở background bị treo sau thời gian ngắn và kết nối mạng của nó không được đảm bảo; Android có Doze và giới hạn mạng nền. Giữ WebSocket mở trong background vừa không đáng tin vừa tốn pin, và thông báo khi app không mở là việc của push notification (FCM/APNs, xem 7.1.1 Firebase Setup and Authentication (chưa có bài)). Cách thông dụng:
+**Vòng đời app.** Trên iOS, app ở background bị treo sau thời gian ngắn và kết nối mạng của nó không được đảm bảo; Android có Doze và giới hạn mạng nền. Giữ WebSocket mở trong background vừa không đáng tin vừa tốn pin, và thông báo khi app không mở là việc của push notification (FCM/APNs, xem [7.1.1 Firebase Setup and Authentication](../../session_07/firebase/firebase_auth_setup.md)). Cách thông dụng:
 
 - App rời foreground: đóng kết nối chủ động với `1000 normalClosure` (client không gửi được `1001`, xem phần 1), dừng reconnect.
 - App quay lại foreground: mở lại, và **resync** như trên.
@@ -652,7 +652,7 @@ flowchart LR
 | `noCache` | Luôn gọi mạng, không ghi cache | |
 | `cacheOnly` | Chỉ đọc cache, không có thì lỗi | |
 
-`cacheAndNetwork` cho màn hình hiển thị ngay dữ liệu cũ rồi cập nhật, thường là lựa chọn đúng cho màn danh sách. Cache mặc định chỉ trong bộ nhớ (`InMemoryStore`); `HiveStore` lưu xuống đĩa để mở app offline vẫn có dữ liệu (lưu trữ cục bộ là 6.1.2 SQLite, Drift and Hive (chưa có bài)).
+`cacheAndNetwork` cho màn hình hiển thị ngay dữ liệu cũ rồi cập nhật, thường là lựa chọn đúng cho màn danh sách. Cache mặc định chỉ trong bộ nhớ (`InMemoryStore`); `HiveStore` lưu xuống đĩa để mở app offline vẫn có dữ liệu (lưu trữ cục bộ là [6.1.2 SQLite, Drift and Hive](../../session_06/storage/sqlite_drift_hive.md)).
 
 #### Ví dụ: gắn sao một repository, danh sách tự cập nhật
 
@@ -1313,7 +1313,7 @@ Ví dụ này tự viết dựa trên API của `web_socket_channel` (`IOWebSock
 - Bật chế độ máy bay 20 giây rồi tắt: banner "Đang kết nối lại..." hiện; tắt máy bay, banner mất trong vài giây và tin được gửi trong lúc mất mạng xuất hiện đúng thứ tự (do resync).
 - Cho server khởi động lại khi có nhiều client: log server cho thấy các lần nối lại rải ra trong vài giây chứ không dồn vào một thời điểm.
 - Đưa app vào background: log server ghi close `1000`; mở lại: kết nối mới và một request resync.
-- Unit test không cần server: truyền `ChannelFactory` trả về một `WebSocketChannel` giả (ví dụ dựng bằng `StreamChannelController` của package `stream_channel` rồi bọc lại) và `Random(0)` cố định để kiểm khoảng chờ (xem 11.1.1 Unit Testing and Mocking (chưa có bài)).
+- Unit test không cần server: truyền `ChannelFactory` trả về một `WebSocketChannel` giả (ví dụ dựng bằng `StreamChannelController` của package `stream_channel` rồi bọc lại) và `Random(0)` cố định để kiểm khoảng chờ (xem [11.1.1 Unit Testing and Mocking](../../session_11/testing/unit_testing_mocking.md)).
 
 ## So sánh với các cách tiếp cận khác
 
@@ -1465,10 +1465,10 @@ Mutation thành công nhưng danh sách vẫn hiện trạng thái cũ, và `ref
 
 **Học tiếp:**
 
-- 6.1.2 SQLite, Drift and Hive (chưa có bài): lưu message và cache GraphQL xuống đĩa để mở app offline.
-- 7.1.1 Firebase Setup and Authentication (chưa có bài): push notification khi app không mở.
-- 8.2.1 App Architecture and Layers (chưa có bài), 8.2.2 Dependency Injection (chưa có bài): vị trí và vòng đời của service giữ kết nối dài.
-- 11.1.1 Unit Testing and Mocking (chưa có bài): test service bằng channel giả, test `updateQuery` và mapping `QueryResult`.
+- [6.1.2 SQLite, Drift and Hive](../../session_06/storage/sqlite_drift_hive.md): lưu message và cache GraphQL xuống đĩa để mở app offline.
+- [7.1.1 Firebase Setup and Authentication](../../session_07/firebase/firebase_auth_setup.md): push notification khi app không mở.
+- [8.2.1 App Architecture and Layers](../../session_08/architecture/app_architecture_layers.md), [8.2.2 Dependency Injection](../../session_08/architecture/dependency_injection.md): vị trí và vòng đời của service giữ kết nối dài.
+- [11.1.1 Unit Testing and Mocking](../../session_11/testing/unit_testing_mocking.md): test service bằng channel giả, test `updateQuery` và mapping `QueryResult`.
 
 ## Developer Curiosity Checklist
 

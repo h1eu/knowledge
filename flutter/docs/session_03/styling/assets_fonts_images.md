@@ -62,14 +62,14 @@ Image.network(photo.urls.full, width: 180, height: 180, fit: BoxFit.cover)
 
 ### 1. Khai báo asset trong pubspec.yaml
 
-Asset chỉ vào app khi được liệt kê trong `flutter: assets:` của `pubspec.yaml` (cấu trúc file ở 2.2.1 pub.dev and Package Management (chưa có bài)). Đường dẫn tính từ thư mục chứa `pubspec.yaml` và chính là **key** lúc chạy. Hai cách khai báo:
+Asset chỉ vào app khi được liệt kê trong `flutter: assets:` của `pubspec.yaml` (cấu trúc file ở [2.2.1 pub.dev and Package Management](../../session_02/tooling/pub_package_management.md)). Đường dẫn tính từ thư mục chứa `pubspec.yaml` và chính là **key** lúc chạy. Hai cách khai báo:
 
 - **Một file**: `- assets/images/logo.png`.
 - **Một thư mục** (kết thúc bằng `/`): chỉ lấy file nằm **trực tiếp** trong đó, **không đệ quy**; mỗi thư mục con cần một dòng riêng. Ngoại lệ là thư mục biến thể mật độ (`2.0x/`, `3.0x/`, mục 3), được đóng gói tự động theo file chính.
 
 Khi build, `flutter` tool chép file vào bundle của từng nền tảng (`flutter_assets` trong APK/IPA) và sinh **`AssetManifest.bin`** liệt kê mọi key cùng biến thể (Deep Dive).
 
-Một asset cũng có thể khai báo dạng map với `path` và điều kiện: `flavors` (chỉ đóng gói cho flavor đó, từ Flutter 3.19; flavor ở 12.1.1 Flavors and Environments (chưa có bài)), `platforms` (chỉ đóng gói cho một số nền tảng, từ 3.41), `transformers` (chạy một Dart package biến đổi file lúc build, từ 3.22, ví dụ ở mục 10).
+Một asset cũng có thể khai báo dạng map với `path` và điều kiện: `flavors` (chỉ đóng gói cho flavor đó, từ Flutter 3.19; flavor ở [12.1.1 Flavors and Environments](../../session_12/release/flavors_environments.md)), `platforms` (chỉ đóng gói cho một số nền tảng, từ 3.41), `transformers` (chạy một Dart package biến đổi file lúc build, từ 3.22, ví dụ ở mục 10).
 
 #### Ví dụ: tài nguyên của app lên lịch trình du lịch
 
@@ -117,7 +117,7 @@ Chuyển thể từ `compass_app/app/pubspec.yaml` và `compass_app/app/lib/conf
 
 `rootBundle` là bundle toàn cục của app; trên thiết bị nó là `PlatformAssetBundle`, kế thừa `CachingAssetBundle` nên chuỗi và dữ liệu đã parse nằm trong một map **không tự xoá**. File lớn chỉ đọc một lần thì truyền `cache: false`.
 
-Trong widget, docs khuyên dùng `DefaultAssetBundle.of(context)`, một InheritedWidget ([3.1.2 InheritedWidget](../widgets/inherited_widget.md)): cây không có nó thì trả về `rootBundle`, còn widget cha có thể thay bundle giả cho widget test (11.1.2 Widget Testing and Golden Tests (chưa có bài)). Vì `of` đăng ký phụ thuộc, gọi nó trong `didChangeDependencies` hoặc `build`, không trong `initState` ([3.1.1 Stateless and Stateful Widgets](../widgets/stateless_stateful.md)).
+Trong widget, docs khuyên dùng `DefaultAssetBundle.of(context)`, một InheritedWidget ([3.1.2 InheritedWidget](../widgets/inherited_widget.md)): cây không có nó thì trả về `rootBundle`, còn widget cha có thể thay bundle giả cho widget test ([11.1.2 Widget Testing and Golden Tests](../../session_11/testing/widget_golden_testing.md)). Vì `of` đăng ký phụ thuộc, gọi nó trong `didChangeDependencies` hoặc `build`, không trong `initState` ([3.1.1 Stateless and Stateful Widgets](../widgets/stateless_stateful.md)).
 
 `loadString` chỉ đẩy phần **giải mã UTF-8** sang isolate khác; `jsonDecode` vẫn chạy trên UI isolate, nên JSON vài MB cần `Isolate.run` ([1.3.3 Isolates](../../session_01/async/isolates.md)).
 
@@ -569,7 +569,7 @@ Dùng `ResizeImage` trực tiếp khi cần `policy` hoặc truyền provider v�
 > [!WARNING]
 > Với `BoxFit.cover`, ảnh phải phủ kín ô theo **cả hai** chiều. Ô vuông 540×540 px chứa ảnh ngang 4:3 mà chỉ đặt `cacheWidth: 540` thì ảnh giải mã còn 540×405, bị phóng lên để phủ chiều cao và trông mờ. Khi ảnh và ô khác tỉ lệ, giới hạn theo **chiều ngắn** của ảnh, hoặc xin CDN cắt sẵn đúng tỉ lệ ô.
 
-`debugInvertOversizedImages = true` (chỉ có tác dụng khi bật assert) đảo màu và lật ngang ảnh giải mã to hơn mức cần vẽ từ 128 KB trở lên, kèm log gợi ý `cacheWidth`; nút **Highlight Oversized Images** của DevTools bật đúng cờ này (2.2.2 DevTools and Debugging (chưa có bài)).
+`debugInvertOversizedImages = true` (chỉ có tác dụng khi bật assert) đảo màu và lật ngang ảnh giải mã to hơn mức cần vẽ từ 128 KB trở lên, kèm log gợi ý `cacheWidth`; nút **Highlight Oversized Images** của DevTools bật đúng cờ này ([2.2.2 DevTools and Debugging](../../session_02/tooling/devtools_debugging.md)).
 
 #### Ví dụ: ảnh đại diện 40 dp từ ảnh gốc 1024 px
 
@@ -934,7 +934,7 @@ class PhotoThumbnail extends StatelessWidget {
 }
 ```
 
-Chuyển thể từ `desktop_photo_search/material/lib/src/unsplash/photo.dart`, `urls.dart` và `widgets/photo_details.dart` (flutter/samples): model và URL ảnh lấy từ sample, lưới thumbnail là phần mở rộng; cách thêm `w`, `h`, `fit` vào `urls.raw` theo mục "Dynamically resizable images" trong docs Unsplash API. `AnimatedOpacity` chỉ dùng để làm mờ dần; animation học ở 9.1.2 Implicit and Explicit Animated Widgets (chưa có bài).
+Chuyển thể từ `desktop_photo_search/material/lib/src/unsplash/photo.dart`, `urls.dart` và `widgets/photo_details.dart` (flutter/samples): model và URL ảnh lấy từ sample, lưới thumbnail là phần mở rộng; cách thêm `w`, `h`, `fit` vào `urls.raw` theo mục "Dynamically resizable images" trong docs Unsplash API. `AnimatedOpacity` chỉ dùng để làm mờ dần; animation học ở [9.1.2 Implicit and Explicit Animated Widgets](../../session_09/animations/animated_widgets.md).
 
 **Kết quả:** máy rộng 411 dp, dpr 2,625: lưới 2 cột, ô rộng (411 − 24 − 12) / 2 = 187,5 dp, tức 492 pixel thật, làm tròn lên 512. Mỗi ảnh giải mã 512 × 512 × 4 = 1 MiB thay vì 45,8 MiB, ảnh tải về chỉ vài chục KB. Cuộn mượt, quay lại đầu danh sách thì ảnh hiện ngay (trúng keepAlive, không nháy).
 
@@ -1060,11 +1060,11 @@ Image.memory(_avatarBytes, cacheWidth: avatarPx)
 
 **Học tiếp:**
 
-- 2.2.1 pub.dev and Package Management (chưa có bài): cấu trúc `pubspec.yaml`, thêm `flutter_svg`, `cached_network_image`, `google_fonts`.
-- 2.2.2 DevTools and Debugging (chưa có bài): Flutter Inspector, Highlight Oversized Images.
-- 6.1.3 File System and Path Provider (chưa có bài): nguồn file cho `Image.file`.
-- 10.2.1 Memory Management and Profiling (chưa có bài): đo bộ nhớ native của ảnh, phân biệt Dart heap và RAM của process.
-- 12.1.1 Flavors and Environments (chưa có bài): asset theo flavor.
+- [2.2.1 pub.dev and Package Management](../../session_02/tooling/pub_package_management.md): cấu trúc `pubspec.yaml`, thêm `flutter_svg`, `cached_network_image`, `google_fonts`.
+- [2.2.2 DevTools and Debugging](../../session_02/tooling/devtools_debugging.md): Flutter Inspector, Highlight Oversized Images.
+- [6.1.3 File System and Path Provider](../../session_06/storage/files_path_provider.md): nguồn file cho `Image.file`.
+- [10.2.1 Memory Management and Profiling](../../session_10/performance/memory_profiling.md): đo bộ nhớ native của ảnh, phân biệt Dart heap và RAM của process.
+- [12.1.1 Flavors and Environments](../../session_12/release/flavors_environments.md): asset theo flavor.
 
 ## Tham khảo
 

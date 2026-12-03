@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Những gì git init tạo trong .git và cách git status quét file Untracked",
+    "output": "website/archify/git/git-init-structure.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "default": { "label": "lệnh khởi tạo hoặc kiểm tra trạng thái" },
+        "emphasis": { "label": "tạo cấu trúc quản lý bên trong .git/" },
+        "dashed": { "label": "đối chiếu file ngoài đĩa với .git/index" }
+      }
+    }
+  },
+  "participants": [
+    { "id": "dev", "type": "frontend", "label": "Bạn (Terminal)", "sublabel": "trong task-board-sandbox/" },
+    { "id": "wd", "type": "external", "label": "Working Directory", "sublabel": "index.html, styles.css" },
+    { "id": "dotgit", "type": "database", "label": "Kho ẩn .git/", "sublabel": "objects/ & index (rỗng)" },
+    { "id": "refs", "type": "backend", "label": "HEAD & refs/", "sublabel": "con trỏ nhánh mặc định" }
+  ],
+  "segments": [
+    { "from": 160, "to": 385, "label": "(1)–(3) git init dựng .git/ độc lập, không chạm vào file code" },
+    { "from": 400, "to": 610, "label": "(4)–(6) git status quét Working Dir đối chiếu với .git/index rỗng" }
+  ],
+  "messages": [
+    { "id": "m1", "from": "dev", "to": "dotgit", "y": 190, "label": "(1) git init", "variant": "emphasis", "note": "Tạo thư mục ẩn .git/ với objects/ (trống) và index chưa có file" },
+    { "id": "m2", "from": "dotgit", "to": "refs", "y": 260, "label": "(2) ghi HEAD -> ref: refs/heads/main", "variant": "emphasis", "note": "Đặt nhánh đầu tiên là main (chưa trỏ tới commit nào)" },
+    { "id": "m3", "from": "dev", "to": "wd", "y": 330, "label": "(3) index.html, styles.css giữ nguyên 100%", "variant": "dashed", "note": "init không copy, không đổi tên và chưa lưu snapshot nào cả" },
+    { "id": "m4", "from": "dev", "to": "dotgit", "y": 430, "label": "(4) git status", "note": "Đọc HEAD (No commits yet) và kiểm tra danh sách trong .git/index" },
+    { "id": "m5", "from": "dotgit", "to": "wd", "y": 500, "label": "(5) so .git/index (rỗng) với file ngoài đĩa", "variant": "dashed", "note": "Thấy index.html và styles.css chưa từng được track" },
+    { "id": "m6", "from": "wd", "to": "dev", "y": 565, "label": "(6) báo Untracked files (gợi ý git add)" }
+  ],
+  "activations": [
+    { "participant": "dotgit", "from": 185, "to": 515, "type": "database" },
+    { "participant": "refs", "from": 255, "to": 285, "type": "backend" },
+    { "participant": "wd", "from": 325, "to": 575, "type": "external" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Xóa .git mất gì, còn gì?",
+      "items": [
+        "Xóa .git chỉ mất toàn bộ lịch sử commit, branch và cấu hình repo",
+        "Code trong Working Directory (index.html, styles.css) vẫn còn nguyên"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Init xong chưa phải đã an toàn",
+      "items": [
+        "Sau git init, objects/ hoàn toàn trống — chưa có mốc quay về nào",
+        "Phải qua git add và git commit thì snapshot đầu tiên mới được ghi"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "git init vs git clone",
+      "items": [
+        "git init dùng cho thư mục có sẵn hoặc tạo mới hoàn toàn trên máy",
+        "git clone tự chạy init + nối remote origin + tải toàn bộ lịch sử về"
+      ]
+    }
+  ]
+}

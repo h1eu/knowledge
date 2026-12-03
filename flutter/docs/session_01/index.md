@@ -61,7 +61,7 @@ flowchart LR
 
 ### Hệ thống kiểu và null safety
 
-Dart là ngôn ngữ kiểu tĩnh với **sound type system** và **sound null safety**: nếu chương trình biên dịch được thì một biến kiểu `String` không bao giờ chứa `null` lúc chạy. Cùng với đó là ba cách "khoá" giá trị khác nhau (`final`, `const`, `late`) mà Kotlin developer dễ hiểu nhầm. Học ở [1.2.1 Variables and Types](dart/variables_and_types.md); `const` còn là nền tảng tối ưu rebuild Widget ở 10.2.2 Build Cost Optimization and Const (chưa có bài).
+Dart là ngôn ngữ kiểu tĩnh với **sound type system** và **sound null safety**: nếu chương trình biên dịch được thì một biến kiểu `String` không bao giờ chứa `null` lúc chạy. Cùng với đó là ba cách "khoá" giá trị khác nhau (`final`, `const`, `late`) mà Kotlin developer dễ hiểu nhầm. Học ở [1.2.1 Variables and Types](dart/variables_and_types.md); `const` còn là nền tảng tối ưu rebuild Widget ở [10.2.2 Build Cost Optimization and Const](../session_10/performance/build_optimization_const.md).
 
 ### Mô hình dữ liệu: sealed type và pattern matching
 
@@ -93,4 +93,4 @@ Bạn sẵn sàng sang Session 02 khi làm được các việc sau mà không c
 
 ## Học tiếp
 
-Session 02 dựng môi trường làm việc: 2.1.1 Flutter CLI and FVM (chưa có bài), 2.1.2 IDEs and Editor Setup (chưa có bài), 2.2.1 pub.dev and Package Management (chưa có bài) và 2.2.2 DevTools and Debugging (chưa có bài). Sau đó Session 03 bắt đầu với [3.1.1 Stateless and Stateful Widgets](../session_03/widgets/stateless_stateful.md), nơi mọi kiến thức Dart của Session 01 được dùng hằng ngày.
+Session 02 dựng môi trường làm việc: [2.1.1 Flutter CLI and FVM](../session_02/setup/flutter_cli_fvm.md), [2.1.2 IDEs and Editor Setup](../session_02/setup/ides_setup.md), [2.2.1 pub.dev and Package Management](../session_02/tooling/pub_package_management.md) và [2.2.2 DevTools and Debugging](../session_02/tooling/devtools_debugging.md). Sau đó Session 03 bắt đầu với [3.1.1 Stateless and Stateful Widgets](../session_03/widgets/stateless_stateful.md), nơi mọi kiến thức Dart của Session 01 được dùng hằng ngày.

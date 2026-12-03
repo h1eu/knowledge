@@ -61,6 +61,7 @@ graph LR
     L -->|"3. branch + commit + push"| Y
     Y -->|"4. Pull Request"| U
 ```
+<!-- dd: git-fork-flow -->
 
 Bốn bước, nhớ theo câu: **fork trước — clone sau**.
 

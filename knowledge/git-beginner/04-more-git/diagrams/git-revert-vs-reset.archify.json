@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "So sánh git revert trên nhánh chung và git reset --hard trên nhánh cá nhân",
+    "output": "website/archify/git/git-revert-vs-reset.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "default": { "label": "lệnh hoàn tác commit từ terminal" },
+        "emphasis": { "label": "tạo commit mới đảo ngược thay đổi (an toàn khi đã push)" },
+        "dashed": { "label": "đẩy commit revert lên remote cho đồng đội kéo về" },
+        "security": { "label": "giật lùi con trỏ và ghi đè đĩa (cấm trên nhánh chung)" }
+      }
+    }
+  },
+  "participants": [
+    { "id": "dev", "type": "frontend", "label": "Bạn (Terminal)", "sublabel": "hủy commit lỗi 9a8b7c6" },
+    { "id": "head", "type": "backend", "label": "HEAD -> main", "sublabel": "con trỏ nhánh" },
+    { "id": "store", "type": "database", "label": ".git/objects & Working", "sublabel": "commit & file trên đĩa" },
+    { "id": "remote", "type": "cloud", "label": "GitHub (origin/main)", "sublabel": "lịch sử chia sẻ cả team" }
+  ],
+  "segments": [
+    { "from": 160, "to": 415, "label": "(1)–(4) git revert 9a8b7c6: thêm commit ngược 1f2e3d4, push an toàn" },
+    { "from": 430, "to": 690, "label": "(5)–(7) git reset --hard HEAD~1: kéo lùi HEAD, chỉ dùng khi chưa push" }
+  ],
+  "messages": [
+    { "id": "m1", "from": "dev", "to": "store", "y": 190, "label": "(1) git revert 9a8b7c6", "note": "Đọc diff của 9a8b7c6 và tự tính bản vá đảo ngược thay đổi" },
+    { "id": "m2", "from": "store", "to": "head", "y": 260, "label": "(2) tạo commit mới 1f2e3d4 (Revert \"...\")", "variant": "emphasis", "note": "9a8b7c6 vẫn còn nguyên trong lịch sử để sau này truy vết" },
+    { "id": "m3", "from": "head", "to": "remote", "y": 330, "label": "(3) git push (fast-forward bình thường)", "variant": "emphasis", "note": "Lịch sử chỉ thêm mới; đồng đội pull về không gặp conflict ma" },
+    { "id": "m4", "from": "remote", "to": "dev", "y": 390, "label": "(4) trang chạy lại bình thường, team đồng bộ êm", "variant": "dashed" },
+    { "id": "m5", "from": "dev", "to": "head", "y": 465, "label": "(5) git reset --hard HEAD~1 (nhánh riêng chưa push)", "variant": "security", "note": "Kéo lùi con trỏ về 7d6e5f4 như thể 9a8b7c6 chưa từng tồn tại" },
+    { "id": "m6", "from": "head", "to": "store", "y": 535, "label": "(6) ghi đè Index & Working Dir theo 7d6e5f4", "variant": "security", "note": "Xóa sạch thay đổi chưa commit trên đĩa; commit cũ thành dangling" },
+    { "id": "m7", "from": "head", "to": "remote", "y": 605, "label": "(7) CẤM dùng trên branch đã push chung", "variant": "security", "note": "Nếu ép force push, toàn bộ đồng đội pull về sẽ vỡ lịch sử" }
+  ],
+  "activations": [
+    { "participant": "head", "from": 255, "to": 620, "type": "backend" },
+    { "participant": "store", "from": 185, "to": 550, "type": "database" },
+    { "participant": "remote", "from": 325, "to": 405, "type": "cloud" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Quy tắc vàng toàn Module 04",
+      "items": [
+        "Lịch sử đã chia sẻ (đã push lên nhánh chung) chỉ được THÊM VÀO bằng revert",
+        "Lịch sử riêng tư (local chưa push) mới được VIẾT LẠI bằng reset / rebase"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Hủy một merge commit đã push",
+      "items": [
+        "Dùng git revert -m 1 <merge-hash> để giữ nhánh chính làm cha tham chiếu",
+        "Nên kèm số issue trong message revert để truy vết nguyên nhân"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Nếu lỡ tay reset --hard nhầm",
+      "items": [
+        "Đừng re-clone! Commit đã từng được commit vẫn nằm trong .git/objects",
+        "Mở git reflog để tìm hash cũ và kéo nhánh quay lại"
+      ]
+    }
+  ]
+}

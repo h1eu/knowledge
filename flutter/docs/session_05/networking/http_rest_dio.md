@@ -511,7 +511,7 @@ void main() {
 
 Chuyển thể từ cách dùng `MockClient` trong `form_app/lib/src/http/mock_client.dart`; dữ liệu `alaska` lấy từ ví dụ trong model `Destination` của compass_app.
 
-**Kết quả:** ba test chạy trong vài mili giây, không cần mạng. So với mock bốn class `dart:io` bằng `mocktail` như compass_app, `MockClient` gọn hơn hẳn: lý do chọn `http` ngay cả khi không cần web. Tổ chức test đầy đủ thuộc 11.1.1 Unit Testing and Mocking (chưa có bài).
+**Kết quả:** ba test chạy trong vài mili giây, không cần mạng. So với mock bốn class `dart:io` bằng `mocktail` như compass_app, `MockClient` gọn hơn hẳn: lý do chọn `http` ngay cả khi không cần web. Tổ chức test đầy đủ thuộc [11.1.1 Unit Testing and Mocking](../../session_11/testing/unit_testing_mocking.md).
 
 ### 6. Dio: cùng ba tầng, tầng giữa dày hơn
 
@@ -1067,7 +1067,7 @@ String messageFor(Exception error) => switch (error) {                        //
 };
 ```
 
-Chuyển thể từ `compass_app/app/lib/data/services/api/api_client.dart` và `compass_app/app/lib/config/dependencies.dart`. Phần thêm: Dio, `_guard`, `ApiException`, `dispose`, và **đảo chiều phụ thuộc auth**: trong sample, `AuthRepositoryRemote` nhận `apiClient` (tham số bắt buộc) rồi gán `_apiClient.authHeaderProvider = _authHeaderProvider`; ở đây `AuthRepositoryRemote` được sửa để bỏ tham số `apiClient` và có getter `authHeader` (không có trong sample, minh hoạ; lưu và refresh token thuộc 5.1.3), còn `ApiClient` đọc header qua callback truyền vào `createApiDio`. Repository, ViewModel và `Command` giữ nguyên như ở [4.1.1](../../session_04/state/changenotifier_valuenotifier.md); tổ chức tầng và DI thuộc 8.2.1 App Architecture and Layers và 8.2.2 Dependency Injection (chưa có bài).
+Chuyển thể từ `compass_app/app/lib/data/services/api/api_client.dart` và `compass_app/app/lib/config/dependencies.dart`. Phần thêm: Dio, `_guard`, `ApiException`, `dispose`, và **đảo chiều phụ thuộc auth**: trong sample, `AuthRepositoryRemote` nhận `apiClient` (tham số bắt buộc) rồi gán `_apiClient.authHeaderProvider = _authHeaderProvider`; ở đây `AuthRepositoryRemote` được sửa để bỏ tham số `apiClient` và có getter `authHeader` (không có trong sample, minh hoạ; lưu và refresh token thuộc 5.1.3), còn `ApiClient` đọc header qua callback truyền vào `createApiDio`. Repository, ViewModel và `Command` giữ nguyên như ở [4.1.1](../../session_04/state/changenotifier_valuenotifier.md); tổ chức tầng và DI thuộc 8.2.1 App Architecture and Layers và [8.2.2 Dependency Injection](../../session_08/architecture/dependency_injection.md).
 
 **Kết quả:** tắt Wi-Fi rồi mở Home: thấy "Không có kết nối mạng" sau hai lần retry; server trả 404: thấy "Không tìm thấy dữ liệu" ngay, không retry. Test ViewModel cũ vẫn chạy (fake repository); test `ApiClient` viết lại bằng `HttpClientAdapter` giả (hoặc `http_mock_adapter`).
 
@@ -1193,9 +1193,9 @@ Xu hướng: `http` giữ interface tối giản, đẩy năng lực xuống ada
 - [5.1.2 JSON Serialization and Codegen](json_serialization_codegen.md): `fromJson`/`toJson` của các model trong bài.
 - [5.1.3 Authentication and Token Handling](authentication_tokens.md): token, refresh khi 401 bằng `QueuedInterceptor`, OAuth với PKCE.
 - [5.1.4 WebSockets and GraphQL](websockets_graphql.md): khi REST không đủ.
-- 6.1.1 SharedPreferences and Secure Storage (chưa có bài), 6.1.2 SQLite, Drift and Hive (chưa có bài): lưu token và cache offline.
-- 2.2.2 DevTools and Debugging (chưa có bài): tab Network để xem request thật.
-- 8.2.1 App Architecture and Layers (chưa có bài), 8.2.2 Dependency Injection (chưa có bài), 11.1.1 Unit Testing and Mocking (chưa có bài).
+- [6.1.1 SharedPreferences and Secure Storage](../../session_06/storage/preferences_secure_storage.md), [6.1.2 SQLite, Drift and Hive](../../session_06/storage/sqlite_drift_hive.md): lưu token và cache offline.
+- [2.2.2 DevTools and Debugging](../../session_02/tooling/devtools_debugging.md): tab Network để xem request thật.
+- [8.2.1 App Architecture and Layers](../../session_08/architecture/app_architecture_layers.md), [8.2.2 Dependency Injection](../../session_08/architecture/dependency_injection.md), [11.1.1 Unit Testing and Mocking](../../session_11/testing/unit_testing_mocking.md).
 
 ## Tham khảo
 

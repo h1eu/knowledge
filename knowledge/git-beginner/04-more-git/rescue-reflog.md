@@ -61,6 +61,13 @@ HEAD is now at f9e8d7c Add export to CSV button
 
 Xong. Kiểm tra `git log --oneline -4` — cả ba commit trở về như chưa có chuyện gì.
 
+```mermaid
+graph LR
+    A["1a2b3c4 (sau reset)"] -.-> B["a3b4c5d -> c5d6e7f (dangling)"] -.-> C["f9e8d7c (đỉnh cũ)"]
+    RF["Reflog: HEAD@{1} = f9e8d7c"] -->|"git reset --hard f9e8d7c"| C
+```
+<!-- archify: git-reflog-rescue | Cách git reflog tìm lại commit mồ côi sau cú gõ nhầm reset --hard -->
+
 > [!NOTE]
 > `reset --hard` để khôi phục an toàn vì working directory hiện không có thay đổi quý giá nào cần giữ. Nếu đang có sửa đổi dở dang khác, dùng `git branch rescue f9e8d7c` — tạo nhánh neo lấy commit trước đã, xử lý phần còn lại sau.
 

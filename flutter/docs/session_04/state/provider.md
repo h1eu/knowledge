@@ -324,7 +324,7 @@ class FavoritesPage extends StatelessWidget {
 
 Chuyển thể từ `testing_app/lib/screens/home.dart` và `favorites.dart`. Sample gốc dùng `context.watch<Favorites>()` trong `ItemTile` và hiện `SnackBar` sau khi bấm. Bản dùng `select` là phần thêm để minh hoạ. `FavoritesPage` giữ nguyên cách dùng `Consumer` của sample, chỉ lược bớt padding.
 
-**Kết quả**: bật "Track widget rebuilds" trong DevTools (2.2.2 DevTools and Debugging, chưa có bài). Bản `watch` build lại mọi `ItemTile` đang hiển thị mỗi lần thả tim; bản `select` chỉ build lại mục vừa bấm. Ở `FavoritesPage`, `AppBar` không build lại vì chỉ `builder` của `Consumer` là dependent. Hàm chọn phải trả về giá trị như `bool`; trả về chính `f.items` thì widget **không bao giờ** rebuild (lỗi 6).
+**Kết quả**: bật "Track widget rebuilds" trong DevTools ([2.2.2 DevTools and Debugging](../../session_02/tooling/devtools_debugging.md)). Bản `watch` build lại mọi `ItemTile` đang hiển thị mỗi lần thả tim; bản `select` chỉ build lại mục vừa bấm. Ở `FavoritesPage`, `AppBar` không build lại vì chỉ `builder` của `Consumer` là dependent. Hàm chọn phải trả về giá trị như `bool`; trả về chính `f.items` thì widget **không bao giờ** rebuild (lỗi 6).
 
 ### 4. MultiProvider và ProxyProvider: nối các object phụ thuộc nhau
 
@@ -841,7 +841,7 @@ Lỗi thứ hai lộ ra muộn: ở màn trước, lần dùng tiếp theo (vd `
 
 ### 5. Provider đặt sai tầng
 
-- **Quá thấp**: đặt provider trong `builder` của route A rồi đọc ở route B push sau đó. B là anh em của A dưới `Navigator`, nên không thấy provider. State dùng cho nhiều route phải đặt **phía trên** `MaterialApp`/`Navigator`, hoặc phía trên một `ShellRoute` nếu chỉ một nhóm route dùng (8.1.1 GoRouter and Navigator 2.0, chưa có bài).
+- **Quá thấp**: đặt provider trong `builder` của route A rồi đọc ở route B push sau đó. B là anh em của A dưới `Navigator`, nên không thấy provider. State dùng cho nhiều route phải đặt **phía trên** `MaterialApp`/`Navigator`, hoặc phía trên một `ShellRoute` nếu chỉ một nhóm route dùng ([8.1.1 GoRouter and Navigator 2.0](../../session_08/navigation/go_router_navigator2.md)).
 - **Quá cao**: đặt state của một form ở gốc app: mở lại màn vẫn thấy dữ liệu cũ, object không bao giờ được dispose. State của một màn đặt ở đầu màn đó.
 
 ### 6. select trả về object bị sửa tại chỗ
@@ -887,10 +887,10 @@ Widget **không bao giờ rebuild**: `select` lưu tham chiếu tới list rồi
 
 **Học tiếp:**
 
-- 8.1.1 GoRouter and Navigator 2.0 (chưa có bài): `refreshListenable`, `redirect`, `ShellRoute` để đặt provider cho một nhóm route.
-- 8.2.1 App Architecture and Layers (chưa có bài) và 8.2.2 Dependency Injection (chưa có bài): tầng UI/domain/data và các cách DI khác (get_it, injectable).
-- 11.1.1 Unit Testing and Mocking (chưa có bài) và 11.1.2 Widget Testing (chưa có bài): fake, mock và `pumpWidget` với provider.
-- 10.2.2 Build Cost Optimization (chưa có bài): đo rebuild để chọn giữa `watch`, `select` và `Consumer`.
+- [8.1.1 GoRouter and Navigator 2.0](../../session_08/navigation/go_router_navigator2.md): `refreshListenable`, `redirect`, `ShellRoute` để đặt provider cho một nhóm route.
+- [8.2.1 App Architecture and Layers](../../session_08/architecture/app_architecture_layers.md) và [8.2.2 Dependency Injection](../../session_08/architecture/dependency_injection.md): tầng UI/domain/data và các cách DI khác (get_it, injectable).
+- [11.1.1 Unit Testing and Mocking](../../session_11/testing/unit_testing_mocking.md) và [11.1.2 Widget Testing and Golden Tests](../../session_11/testing/widget_golden_testing.md): fake, mock và `pumpWidget` với provider.
+- [10.2.2 Build Cost Optimization and Const](../../session_10/performance/build_optimization_const.md): đo rebuild để chọn giữa `watch`, `select` và `Consumer`.
 
 ## Developer Curiosity Checklist
 

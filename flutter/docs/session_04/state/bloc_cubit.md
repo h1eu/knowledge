@@ -715,7 +715,7 @@ BlocListener<LoginBloc, LoginState>(
 
 Chuyển thể từ `felangel/bloc/examples/flutter_timer/lib/timer/view/timer_page.dart` (bỏ nền gradient, tính phút bằng `~/`) và `felangel/bloc/examples/flutter_login/lib/login/view/login_form.dart` (`_LoginFields` là tên thêm vào để thay cột ba ô nhập của bản gốc).
 
-**Kết quả:** trong DevTools, bật theo dõi số lần rebuild của widget (2.2.2 DevTools and Debugging (chưa có bài)): `TimerText` rebuild mỗi giây, `Actions` chỉ rebuild khi bấm Play/Pause/Reset hoặc khi về 0. Nhập sai mật khẩu, SnackBar hiện một lần; xoay màn hình hay parent rebuild cũng không làm nó hiện lại.
+**Kết quả:** trong DevTools, bật theo dõi số lần rebuild của widget ([2.2.2 DevTools and Debugging](../../session_02/tooling/devtools_debugging.md)): `TimerText` rebuild mỗi giây, `Actions` chỉ rebuild khi bấm Play/Pause/Reset hoặc khi về 0. Nhập sai mật khẩu, SnackBar hiện một lần; xoay màn hình hay parent rebuild cũng không làm nó hiện lại.
 
 ### 8. BlocObserver: quan sát mọi bloc trong app
 
@@ -774,7 +774,7 @@ Vì Cubit/Bloc là Dart thuần, không phụ thuộc `BuildContext`, nên test 
 6. `expect`: danh sách state **phát ra sau** `act`, không gồm state ban đầu, so khớp đúng thứ tự và không được thừa state.
 7. `verify` / `errors` (tuỳ chọn): kiểm tra mock đã được gọi, kiểm tra lỗi.
 
-`blocTest` tự `close` bloc sau mỗi test. Với widget test, `MockBloc`/`MockCubit` và `whenListen` (cũng trong `bloc_test`) cho phép giả lập một chuỗi state mà không cần bloc thật (11.1.2 Widget Testing (chưa có bài)).
+`blocTest` tự `close` bloc sau mỗi test. Với widget test, `MockBloc`/`MockCubit` và `whenListen` (cũng trong `bloc_test`) cho phép giả lập một chuỗi state mà không cần bloc thật ([11.1.2 Widget Testing and Golden Tests](../../session_11/testing/widget_golden_testing.md)).
 
 ```dart
 // test/counter/cubit/counter_cubit_test.dart
@@ -806,11 +806,11 @@ blocTest<TodosOverviewBloc, TodosOverviewState>(
 );
 ```
 
-Trích từ `felangel/bloc/examples/flutter_counter/test/counter/cubit/counter_cubit_test.dart` và `felangel/bloc/examples/flutter_todos/test/todos_overview/bloc/todos_overview_bloc_test.dart` (bản gốc khởi tạo `todosRepository` trong `setUp` của `group`). Mock dùng package `mocktail`; kỹ thuật mock học ở 11.1.1 Unit Testing and Mocking (chưa có bài).
+Trích từ `felangel/bloc/examples/flutter_counter/test/counter/cubit/counter_cubit_test.dart` và `felangel/bloc/examples/flutter_todos/test/todos_overview/bloc/todos_overview_bloc_test.dart` (bản gốc khởi tạo `todosRepository` trong `setUp` của `group`). Mock dùng package `mocktail`; kỹ thuật mock học ở [11.1.1 Unit Testing and Mocking](../../session_11/testing/unit_testing_mocking.md).
 
 `expect` so sánh bằng `==`, nên test chỉ chạy đúng khi state so sánh theo giá trị (phần 3). Đây cũng là cách phát hiện sớm việc thiếu field trong `props`.
 
-`hydrated_bloc` (11.0.0) cung cấp `HydratedCubit`/`HydratedBloc`: bạn viết `toJson`/`fromJson`, thư viện tự lưu state mỗi lần đổi và khôi phục khi mở lại app (`flutter_weather` dùng nó để nhớ thành phố gần nhất). Lưu trữ cục bộ học ở 6.1.x (chưa có bài).
+`hydrated_bloc` (11.0.0) cung cấp `HydratedCubit`/`HydratedBloc`: bạn viết `toJson`/`fromJson`, thư viện tự lưu state mỗi lần đổi và khôi phục khi mở lại app (`flutter_weather` dùng nó để nhớ thành phố gần nhất). Lưu trữ cục bộ học ở [Session 06: Storage & Persistence](../../session_06/index.md).
 
 ## Deep Dive: bên trong Bloc.on, Emitter và BlocBuilder
 
@@ -1175,7 +1175,7 @@ Tương tự, `emit.forEach(...)` không `await`/`return` sẽ gây assertion "A
 
 **Đối chiếu Android:** [MVI](../../../../knowledge/android/docs/session_07/architecture/mvi.md), [ViewModel](../../../../knowledge/android/docs/session_06/viewmodel.md), [Flow](../../../../knowledge/android/docs/session_07/design_pattern/observer/flow.md).
 
-**Học tiếp:** 8.2.1 App Architecture and Layers (chưa có bài) cho cách tách repository/data layer mà bloc phụ thuộc; 8.2.2 Dependency Injection (chưa có bài); 11.1.1 Unit Testing and Mocking và 11.1.2 Widget Testing (chưa có bài) cho `bloc_test`, `MockBloc`, `whenListen`; 6.1.x (chưa có bài) cho lưu trữ mà `hydrated_bloc` dùng.
+**Học tiếp:** [8.2.1 App Architecture and Layers](../../session_08/architecture/app_architecture_layers.md) cho cách tách repository/data layer mà bloc phụ thuộc; [8.2.2 Dependency Injection](../../session_08/architecture/dependency_injection.md); [11.1.1 Unit Testing and Mocking](../../session_11/testing/unit_testing_mocking.md) và [11.1.2 Widget Testing and Golden Tests](../../session_11/testing/widget_golden_testing.md) cho `bloc_test`, `MockBloc`, `whenListen`; [Session 06: Storage & Persistence](../../session_06/index.md) cho lưu trữ mà `hydrated_bloc` dùng.
 
 ## Developer Curiosity Checklist
 

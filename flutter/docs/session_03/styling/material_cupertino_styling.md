@@ -757,7 +757,7 @@ class AppearanceSettings extends StatelessWidget {
 
 Chuyển thể từ `material_3_demo/lib/main.dart` và `material_3_demo/lib/src/constants.dart`. Sample gốc đảo sáng tối bằng một nút hai trạng thái (`_handleBrightnessChange(bool useLightMode)`), chọn seed qua menu trên thanh tiêu đề bằng chỉ số (`_handleColorSelect(int value)`), và có thêm lựa chọn màu từ ảnh (`ColorScheme.fromImageProvider`).
 
-**Kết quả:** chọn "Tối" thì cả màn chuyển tối trong khoảng 200 ms; chọn "Theo hệ thống" thì app theo cài đặt máy, kể cả khi đổi lúc app đang mở; chọn Teal thì `primary`, các container và nền ngả xanh ngọc ở cả hai chế độ. `ThemeData` được tạo lại mỗi lần `App` build, chấp nhận được vì widget gốc chỉ build lại khi người dùng đổi lựa chọn. Sample `dynamic_theme` làm cùng việc bằng `ValueNotifier` và `AnimatedBuilder` thay cho `setState`. Lựa chọn mất khi tắt app: lưu xuống máy là việc của 6.1.1 SharedPreferences and Secure Storage (chưa có bài), đưa `ThemeMode` vào lớp state riêng là của [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md).
+**Kết quả:** chọn "Tối" thì cả màn chuyển tối trong khoảng 200 ms; chọn "Theo hệ thống" thì app theo cài đặt máy, kể cả khi đổi lúc app đang mở; chọn Teal thì `primary`, các container và nền ngả xanh ngọc ở cả hai chế độ. `ThemeData` được tạo lại mỗi lần `App` build, chấp nhận được vì widget gốc chỉ build lại khi người dùng đổi lựa chọn. Sample `dynamic_theme` làm cùng việc bằng `ValueNotifier` và `AnimatedBuilder` thay cho `setState`. Lựa chọn mất khi tắt app: lưu xuống máy là việc của [6.1.1 SharedPreferences and Secure Storage](../../session_06/storage/preferences_secure_storage.md), đưa `ThemeMode` vào lớp state riêng là của [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md).
 
 ### 8. Override cục bộ: Theme với copyWith
 
@@ -1137,7 +1137,7 @@ Chuyển thể từ `compass_app/app/lib/ui/core/themes/theme.dart`, `dimens.dar
 
 ### Các bài toán thường gặp khác
 
-- **White-label nhiều brand.** Đổi `AppColors` thành một `BrandConfig` (hai `ColorScheme` hoặc seed, font, `TagChipTheme` riêng) và `AppTheme.forBrand(config, brightness)`; brand do flavor quyết định (`compass_app` đã tách entrypoint `main_development.dart`, `main_staging.dart` cho môi trường; flavor học ở 12.1.1 Flavors and Environments, chưa có bài). Widget không đổi vì chỉ đọc vai trò.
+- **White-label nhiều brand.** Đổi `AppColors` thành một `BrandConfig` (hai `ColorScheme` hoặc seed, font, `TagChipTheme` riêng) và `AppTheme.forBrand(config, brightness)`; brand do flavor quyết định (`compass_app` đã tách entrypoint `main_development.dart`, `main_staging.dart` cho môi trường; flavor học ở [12.1.1 Flavors and Environments](../../session_12/release/flavors_environments.md)). Widget không đổi vì chỉ đọc vai trò.
 - **Dynamic color có fallback.** Bọc `MaterialApp` bằng `DynamicColorBuilder`: có scheme động (Android 12+) thì dùng `lightDynamic.harmonized()`, không thì scheme từ seed. Màu riêng trong `ThemeExtension` (màu biểu đồ, màu trạng thái) nên `harmonizeWith(colorScheme.primary)` để không lạc tông mà vẫn giữ nghĩa.
 - **App lớn chuyển sang material_ui.** Chạy `dart fix` (mục 11) trong PR riêng, không trộn thay đổi giao diện; liệt kê dependency còn import `package:flutter/material.dart`, dùng bridge cho package chỉ đọc theme lúc chạy, thay hoặc chờ package có API công khai nhận `ThemeData`.
 
@@ -1172,7 +1172,7 @@ Chuyển thể từ `compass_app/app/lib/ui/core/themes/theme.dart`, `dimens.dar
 
 **Không nên:**
 
-- Đưa dữ liệu hay state nghiệp vụ (người dùng hiện tại, danh sách chuyến đi, cờ tính năng) vào `ThemeExtension`; đó là việc của state management (4.2.x, chưa có bài).
+- Đưa dữ liệu hay state nghiệp vụ (người dùng hiện tại, danh sách chuyến đi, cờ tính năng) vào `ThemeExtension`; đó là việc của state management ([Session 04: State Management](../../session_04/index.md)).
 - Tạo token cho giá trị chỉ một widget dùng: để nó là hằng cục bộ.
 - Bọc `Theme` quanh một nút đơn lẻ để đổi một màu: dùng tham số `style:` của chính nút đó.
 - Tạo `ThemeData` hay gọi `ColorScheme.fromSeed` trong `build` của widget build thường xuyên.
@@ -1191,7 +1191,7 @@ Text(activity.name, style: TextStyle(color: Colors.black87, fontSize: 16));
 Text(activity.name, style: Theme.of(context).textTheme.bodyMedium);
 ```
 
-Phát hiện sớm: tìm `Colors.` và `Color(0x` ngoài thư mục design system khi review, hoặc golden test cả hai chế độ (11.1.2 Widget Testing and Golden Tests, chưa có bài).
+Phát hiện sớm: tìm `Colors.` và `Color(0x` ngoài thư mục design system khi review, hoặc golden test cả hai chế độ ([11.1.2 Widget Testing and Golden Tests](../../session_11/testing/widget_golden_testing.md)).
 
 **2. Ghép sai cặp nền và nội dung.** Chữ `onSurface` trên nền `primary`, hay `onPrimary` trên `primaryContainer`: seed hiện tại có thể vẫn đọc được, đổi seed hoặc dynamic color là mất tương phản. Quy tắc: nền `X` thì chữ `onX`.
 
@@ -1264,12 +1264,12 @@ Cùng tên nhưng là hai class ở hai thư viện (đường dẫn trong thôn
 
 **Học tiếp:**
 
-- 2.2.1 pub.dev and Package Management (chưa có bài): thêm `material_ui`, `dynamic_color` và quản lý version.
+- [2.2.1 pub.dev and Package Management](../../session_02/tooling/pub_package_management.md): thêm `material_ui`, `dynamic_color` và quản lý version.
 - [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md): đưa `ThemeMode` ra khỏi widget gốc.
-- 6.1.1 SharedPreferences and Secure Storage (chưa có bài): lưu lựa chọn giao diện.
-- 9.1.2 Implicit and Explicit Animated Widgets (chưa có bài): `AnimatedTheme` là một implicit animated widget.
-- 11.1.2 Widget Testing and Golden Tests (chưa có bài): golden test cho cả sáng và tối.
-- 12.1.1 Flavors and Environments (chưa có bài): theme theo brand khi build white-label.
+- [6.1.1 SharedPreferences and Secure Storage](../../session_06/storage/preferences_secure_storage.md): lưu lựa chọn giao diện.
+- [9.1.2 Implicit and Explicit Animated Widgets](../../session_09/animations/animated_widgets.md): `AnimatedTheme` là một implicit animated widget.
+- [11.1.2 Widget Testing and Golden Tests](../../session_11/testing/widget_golden_testing.md): golden test cho cả sáng và tối.
+- [12.1.1 Flavors and Environments](../../session_12/release/flavors_environments.md): theme theo brand khi build white-label.
 
 ## Developer Curiosity Checklist
 

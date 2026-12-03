@@ -40,6 +40,7 @@ graph LR
     S -->|"git commit"| R["Repository (.git)<br/>lịch sử vĩnh viễn"]
     R -->|"restore / checkout"| W
 ```
+<!-- dd: git-three-areas -->
 
 Đặt vào tình huống thật: bạn sửa `board.js` (Working Directory), chạy `git add board.js` để chốt nội dung (Staging), rồi `git commit` ghi vào lịch sử (Repository). Ba lệnh quen thuộc nhất của ngày mai chính là ba mũi tên này.
 

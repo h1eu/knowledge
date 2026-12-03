@@ -34,6 +34,14 @@ Ba hook dùng nhiều nhất:
 
 Nếu hook thoát với mã lỗi (non-zero), **toàn bộ thao tác bị hủy** — đây chính là cơ chế "chặn cửa".
 
+```mermaid
+graph LR
+    C["git commit"] --> PC["pre-commit"] -->|"exit 0"| CM["commit-msg"] -->|"exit 0"| OK["Ghi vào .git"]
+    PC -.->|"exit != 0"| AB["Hủy commit"]
+    CM -.->|"exit != 0"| AB
+```
+<!-- archify: git-hooks-pipeline | Chuỗi cổng chặn Git Hooks cục bộ trước tầng CI GitHub Actions -->
+
 ## Bước từng bước: pre-commit cho task-board
 
 **Bước 1** — tạo file `.git/hooks/pre-commit`:

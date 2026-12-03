@@ -59,6 +59,13 @@ Chỉ một việc: **tạo thư mục ẩn `.git`** bên trong dự án. Toàn 
 | HEAD | Vị trí bạn đang đứng |
 | index | Staging area |
 
+```mermaid
+graph LR
+    WD["Working Directory<br/>index.html, styles.css (untracked)"] -->|"git init"| DOTGIT[".git/ (HEAD, index, objects, refs)"]
+    HEAD["HEAD -> refs/heads/main"] --> REFS["refs/ (rỗng)"]
+```
+<!-- archify: git-init-structure | Những gì git init tạo trong .git và cách git status quét file Untracked -->
+
 Ngược lại, các file code (`index.html`, `styles.css`...) vẫn nguyên như cũ. Hai hệ quả quan trọng:
 
 - **Xóa `.git`** = xóa toàn bộ lịch sử, nhưng file làm việc vẫn còn.

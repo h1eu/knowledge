@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Vì sao git push bị rejected và cách pull --rebase xếp lại lịch sử",
+    "output": "website/archify/git/git-push-rejected.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "default": { "label": "lệnh push / pull từ terminal" },
+        "emphasis": { "label": "kéo C2 về, xếp lại C3' và cập nhật remote thành công" },
+        "dashed": { "label": "kéo lịch sử mới nhất từ GitHub" },
+        "security": { "label": "GitHub từ chối vì không fast-forward được" }
+      }
+    }
+  },
+  "participants": [
+    { "id": "dev", "type": "frontend", "label": "Bạn (Terminal)", "sublabel": "có commit C3 mới" },
+    { "id": "local", "type": "backend", "label": "main (Local)", "sublabel": "đang trỏ C3" },
+    { "id": "track", "type": "messagebus", "label": "origin/main (.git)", "sublabel": "mốc remote đã biết" },
+    { "id": "remote", "type": "cloud", "label": "GitHub (Remote)", "sublabel": "đã tiến lên C2" }
+  ],
+  "segments": [
+    { "from": 160, "to": 370, "label": "(1)–(3) git push bị chặn vì remote đã tiến lên C2" },
+    { "from": 385, "to": 710, "label": "(4)–(8) git pull --rebase kéo C2, đặt C3' lên trên rồi push OK" }
+  ],
+  "messages": [
+    { "id": "m1", "from": "dev", "to": "local", "y": 190, "label": "(1) git push", "note": "Đẩy chuỗi C1 -> C3 lên nhánh main trên GitHub" },
+    { "id": "m2", "from": "local", "to": "remote", "y": 255, "label": "(2) gửi yêu cầu cập nhật main lên C3", "note": "GitHub kiểm tra: C2 trên server có phải tổ tiên của C3 không?" },
+    { "id": "m3", "from": "remote", "to": "dev", "y": 325, "label": "(3) ! [rejected] (fetch first)", "variant": "security", "note": "Không phải! Cho ghi đè sẽ xóa mất C2 nên GitHub từ chối" },
+    { "id": "m4", "from": "dev", "to": "remote", "y": 415, "label": "(4) git pull --rebase", "note": "Bước 1: chạy fetch tải commit C2 từ GitHub về máy" },
+    { "id": "m5", "from": "remote", "to": "track", "y": 480, "label": "(5) cập nhật origin/main lên C2", "variant": "dashed" },
+    { "id": "m6", "from": "track", "to": "local", "y": 530, "label": "(6) nhấc C3 đặt lên đỉnh C2 thành C3'", "variant": "emphasis", "note": "Lịch sử local giờ là C1 -> C2 -> C3' (thẳng hàng, hash mới)" },
+    { "id": "m7", "from": "dev", "to": "remote", "y": 600, "label": "(7) git push", "note": "Giờ C2 là tổ tiên trực tiếp của C3' — fast-forward hợp lệ" },
+    { "id": "m8", "from": "remote", "to": "track", "y": 665, "label": "(8) cập nhật main trên GitHub & origin/main lên C3'", "variant": "emphasis" }
+  ],
+  "activations": [
+    { "participant": "local", "from": 185, "to": 545, "type": "backend" },
+    { "participant": "track", "from": 475, "to": 680, "type": "messagebus" },
+    { "participant": "remote", "from": 250, "to": 680, "type": "cloud" }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Vì sao không dùng --force lúc này?",
+      "items": [
+        "git push --force ép server trỏ sang C3 và xóa sạch commit C2 của đồng đội",
+        "Chỉ được phép force push trên nhánh cá nhân khi vừa rebase local"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Điều kiện để push thành công",
+      "items": [
+        "Commit hiện tại trên remote phải nằm trong lịch sử tổ tiên của commit bạn đẩy lên",
+        "Nếu đồng đội đã đẩy trước, bạn bắt buộc phải kéo về trước khi đẩy"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Lợi ích của pull --rebase",
+      "items": [
+        "Đặt commit chưa push của bạn lên trên cùng thay vì tạo merge commit nhiễu",
+        "Giữ log thẳng hàng và sạch sẽ trước khi mở Pull Request"
+      ]
+    }
+  ]
+}

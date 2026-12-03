@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Vòng đời xử lý Merge Conflict từ trạng thái MERGING đến commit hoặc --abort",
+    "output": "website/archify/git/git-conflict-lifecycle.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "entries": {
+        "default": { "label": "lệnh hợp nhất hoặc thao tác chỉnh sửa" },
+        "emphasis": { "label": "đánh dấu đã giải quyết và hoàn tất merge" },
+        "dashed": { "label": "đường lùi --abort khôi phục nguyên trạng" },
+        "security": { "label": "xung đột tại cùng dòng -> dừng ở trạng thái MERGING" }
+      }
+    }
+  },
+  "participants": [
+    { "id": "dev", "type": "frontend", "label": "Bạn (Terminal / IDE)", "sublabel": "chọn code hợp lệ" },
+    { "id": "engine", "type": "backend", "label": "Git Merge Engine", "sublabel": "đối chiếu Base/HEAD/Incoming" },
+    { "id": "file", "type": "external", "label": "js/board.js (Working)", "sublabel": "chứa conflict markers" },
+    { "id": "repo", "type": "database", "label": ".git/index & Repo", "sublabel": "MERGING / MERGE_HEAD" }
+  ],
+  "segments": [
+    { "from": 160, "to": 375, "label": "(1)–(3) Đụng cùng dòng -> dừng ở MERGING và chèn markers" },
+    { "from": 390, "to": 615, "label": "(4)–(6) Sửa tay, xóa markers -> git add báo resolved -> commit" },
+    { "from": 630, "to": 745, "label": "(7) Hoặc thoát hiểm khi hoảng: git merge --abort" }
+  ],
+  "messages": [
+    { "id": "m1", "from": "dev", "to": "engine", "y": 190, "label": "(1) git pull / git merge", "note": "Gộp code bạn (HEAD) và code Chi (origin/main) từ cùng gốc Base" },
+    { "id": "m2", "from": "engine", "to": "file", "y": 260, "label": "(2) chèn <<<< HEAD ... ==== ... >>>> origin/main", "variant": "security", "note": "Hai nhánh sửa cùng dòng trong renderBoard() — Git không tự chọn" },
+    { "id": "m3", "from": "engine", "to": "repo", "y": 330, "label": "(3) đánh dấu Unmerged paths (both modified)", "variant": "security" },
+    { "id": "m4", "from": "dev", "to": "file", "y": 420, "label": "(4) sửa file: giữ badge + filter, xóa sạch 3 dòng marker", "note": "Quên xóa <<<< ==== >>>> là lỗi build vỡ phổ biến nhất" },
+    { "id": "m5", "from": "dev", "to": "repo", "y": 490, "label": "(5) git add js/board.js", "variant": "emphasis", "note": "Trong trạng thái MERGING, git add báo với Index rằng conflict đã xong" },
+    { "id": "m6", "from": "repo", "to": "dev", "y": 560, "label": "(6) git commit -> chốt merge commit 2 cha", "variant": "emphasis", "note": "Git tự soạn sẵn message Merge branch và kết thúc MERGING" },
+    { "id": "m7", "from": "dev", "to": "repo", "y": 665, "label": "(7) git merge --abort (nếu muốn làm lại từ đầu)", "variant": "dashed", "note": "Hủy phiên MERGING, trả file về nguyên trạng trước khi pull" }
+  ],
+  "activations": [
+    { "participant": "engine", "from": 185, "to": 345, "type": "backend" },
+    { "participant": "file", "from": 255, "to": 435, "type": "external" },
+    { "participant": "repo", "from": 325, "to": 680, "type": "database" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Đọc 3 dòng markers như bảng đối chất",
+      "items": [
+        "Giữa <<<<<<< HEAD và ======= là phiên bản trên nhánh của bạn",
+        "Giữa ======= và >>>>>>> là phiên bản từ nhánh đang merge vào"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Vì sao không được gõ git add . bừa bãi?",
+      "items": [
+        "git add đánh dấu file là đã giải quyết dù bạn chưa xóa markers",
+        "Nếu vội commit tiếp, các dòng <<<< ==== >>>> sẽ bay thẳng lên remote"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Luôn có đường lùi --abort",
+      "items": [
+        "Bất kỳ lúc nào thấy rối, chạy git merge --abort để quay lại trạng thái sạch",
+        "Pull mỗi sáng và giữ PR nhỏ giúp giảm mạnh tần suất đụng conflict"
+      ]
+    }
+  ]
+}

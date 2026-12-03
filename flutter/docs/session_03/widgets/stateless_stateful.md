@@ -82,11 +82,11 @@ Mọi thứ trên màn hình đều là widget: chữ (`Text`), khoảng cách (
 Widget bị bỏ sau mỗi lần build, nên cần thứ sống lâu hơn để giữ cấu trúc UI: **Element**. Widget xuất hiện lần đầu ở một vị trí thì framework gọi `widget.createElement()` và `mount` Element đó; Element sống tới khi vị trí ấy bị gỡ khỏi cây và giữ `State`. Chỉ widget vẽ trực tiếp (`RenderObjectWidget` như `Padding`, `RichText`) mới tạo **RenderObject** (đối tượng đo, đặt vị trí, vẽ); `StatelessWidget` và `StatefulWidget` chỉ có Element, và Element đó gọi `build()` để lấy widget con.
 
 ```mermaid
-flowchart LR
-    subgraph W["Widget tree (tạo lại mỗi build)"]
+flowchart TB
+    subgraph W["Widget tree"]
         W1["SectionTitle"] --> W2["Padding"] --> W3["Text"] --> W4["RichText"]
     end
-    subgraph E["Element tree (sống lâu)"]
+    subgraph E["Element tree"]
         E1["StatelessElement"] --> E2["SingleChildRenderObjectElement"] --> E3["StatelessElement"] --> E4["MultiChildRenderObjectElement"]
     end
     subgraph R["RenderObject tree"]
@@ -99,6 +99,7 @@ flowchart LR
     E2 -.-> R2
     E4 -.-> R4
 ```
+<!-- dd: flutter-three-trees-overview -->
 
 `Text` là `StatelessWidget` build ra `RichText`, và `RichText` mới tạo `RenderParagraph`.
 
@@ -108,7 +109,7 @@ flowchart LR
 - `context` của một widget nằm **trên** những widget nó vừa tạo trong `build()`, nên không tìm thấy chúng khi tra ngược lên (cách lấy context nằm dưới, `Builder`, cũng ở 3.1.2).
 - Element bị gỡ thì context hết hiệu lực; `context.mounted` (từ Flutter 3.7) cho biết điều đó.
 
-Chi tiết ba cây thuộc 10.1.1 Three Trees: Widget, Element, RenderObject (chưa có bài).
+Chi tiết ba cây thuộc [10.1.1 Three Trees: Widget, Element, RenderObject](../../session_10/internals/three_trees_rendering.md).
 
 ### 3. StatelessWidget: UI là hàm của cấu hình
 
@@ -202,12 +203,12 @@ sequenceDiagram
     participant Page as _ColorPageState
     participant El as StatefulElement
     participant St as ColoredWidgetsListState
-    Page->>El: (1) ColoredWidgetsList(color: red) lần đầu
-    El->>St: (1) createState(), _count = 0
-    Note over St: (2) bấm ô thì setState, _count = 1
+    Page->>El: (1) ColoredWidgetsList(color: red)
+    El->>St: (1) createState() → _count = 0
+    Note over St: (2) Bấm ô → setState() → _count = 1
     Page->>El: (3) ColoredWidgetsList(color: pink) mới
-    El->>St: (3) cùng type và key nên giữ State, gán widget mới
-    El->>St: (4) build() đọc widget.color = pink, _count = 1
+    El->>St: (3) Cùng type & key → giữ State, gán widget mới
+    El->>St: (4) build() → widget.color = pink, _count = 1
 ```
 
 **Code:**
@@ -304,11 +305,11 @@ Các quy tắc lấy từ `framework.dart`:
 stateDiagram-v2
     [*] --> created: (1) createState()
     created --> initialized: (2) initState()
-    initialized --> ready: (3) didChangeDependencies() rồi build()
-    ready --> ready: (4) setState, didUpdateWidget, didChangeDependencies rồi build()
+    initialized --> ready: (3) didChangeDependencies()<br/>→ build()
+    ready --> ready: (4) setState / didUpdateWidget /<br/>didChangeDependencies → build()
     ready --> inactive: (5) deactivate()
-    inactive --> ready: (6) activate() trong cùng frame
-    inactive --> defunct: (7) dispose() ở cuối frame
+    inactive --> ready: (6) activate()<br/>(trong cùng frame)
+    inactive --> defunct: (7) dispose()<br/>(ở cuối frame)
     defunct --> [*]
 ```
 
@@ -333,14 +334,14 @@ sequenceDiagram
     participant St as _LatestValueBuilderState
     participant S as Stream
     Parent->>St: (1) createState()
-    St->>S: (2) initState() gọi streamA.listen
-    St->>St: (3) build() hiện No Data Available
-    S-->>St: (4) AccelerometerReadings thì setState rồi build()
+    St->>S: (2) initState() → streamA.listen()
+    St->>St: (3) build() → "No Data Available"
+    S-->>St: (4) Sự kiện mới → setState() → build()
     Parent->>St: (5) didUpdateWidget(old) với streamB
-    St->>S: (5) cancel subscription A, listen B
-    St->>St: (5) framework gọi build()
-    Parent->>St: (6) widget bị gỡ, cuối frame dispose()
-    St->>S: (6) cancel subscription B
+    St->>S: (5) cancel A, listen B
+    St->>St: (5) framework tự gọi build()
+    Parent->>St: (6) Gỡ khỏi cây → cuối frame dispose()
+    St->>S: (6) cancel B
 ```
 
 **Code:**
@@ -498,11 +499,15 @@ sequenceDiagram
     participant U as Người dùng
     participant St as _LikeButtonState
     participant Api as PostApi
-    U->>St: (1) bấm, setState đổi _liked và _count
+    U->>St: (1) Bấm Thích → setState đổi _liked & _count ngay
     St->>Api: (2) await setLiked(postId)
-    Note over U,St: (3) người dùng có thể rời màn hình, State bị dispose
-    Api-->>St: (4) xong, kiểm tra mounted
-    St->>St: (5) lỗi thì setState hoàn tác và hiện SnackBar
+    Note over U,St: (3) Người dùng có thể rời màn hình → State bị dispose
+    Api-->>St: (4) Request xong → kiểm tra if (!mounted) return
+    alt Thành công
+        St->>St: (4) setState(() => _sending = false)
+    else Lỗi Exception
+        St->>St: (5) setState hoàn tác & hiện SnackBar
+    end
 ```
 
 **Code:**
@@ -626,12 +631,12 @@ Có `key: ValueKey(itemNo)` thì ở bước 4 key `3` khác `7`, `canUpdate` sa
 
 ```mermaid
 flowchart TD
-    A["(3) cha build lại với 2 widget"] --> B{"(4) canUpdate(E0, Item 7)?"}
-    B -->|"không key: cùng type, null == null"| C["(5) E0 nhận widget Item 7, giữ State _selected = true"]
-    C --> D["(6) Item 7 hiện đã chọn"]
-    B -->|"ValueKey: 3 khác 7"| E["ghép từ cuối danh sách, so theo key"]
-    E --> F["E1 nhận 7, E2 nhận 12, giữ đúng State"]
-    E --> G["E0 không khớp key nào: gỡ và dispose"]
+    A["(3) Cha build lại với [Item 7, Item 12]"] --> B{"(4) canUpdate(E0, Item 7)?"}
+    B -->|"Không có Key<br/>(cùng type, null == null)"| C["(5) E0 nhận Item 7,<br/>giữ State _selected = true"]
+    C --> D["(6) Lỗi: Item 7 hiện đã chọn"]
+    B -->|"Có ValueKey(itemNo)<br/>(key 3 ≠ key 7)"| E["Ghép từ cuối danh sách,<br/>khớp theo Key"]
+    E --> F["E1 nhận Item 7, E2 nhận Item 12<br/>(giữ đúng State từng dòng)"]
+    E --> G["E0 không khớp key nào<br/>→ gỡ & dispose State cũ"]
 ```
 
 **Code (phiên bản lỗi, dòng sửa được đánh dấu):**
@@ -707,7 +712,7 @@ Danh sách lazy (`ListView.builder`) có cơ chế ghép riêng nhưng cùng ngu
 
 `updateChild` kiểm tra **trước tiên** `child.widget == newWidget`, tức `identical`. Cùng instance với lần trước thì framework bỏ qua hoàn toàn subtree đó. Instance mới (dù field giống hệt) luôn qua `update`, và `StatelessElement.update` gọi `rebuild(force: true)`: con build lại, rồi cháu, cho tới khi gặp widget cùng instance hoặc khác kiểu.
 
-`const` là cách đơn giản nhất để có cùng instance: lời gọi `const` với cùng đối số được Dart **canonicalize** thành một instance lúc biên dịch ([1.2.5 Classes, Mixins and Sealed Types](../../session_01/dart/classes_mixins_sealed.md)). Vì vậy nên tách phần tĩnh thành `StatelessWidget` có `const` constructor thay vì hàm helper `Widget _buildHelp()` (tạo cây mới mỗi lần gọi, không có Element riêng). Widget phụ thuộc dữ liệu runtime thì không `const` được; khi đó cắt rebuild bằng cách đẩy state xuống thấp hơn. Đo và tối ưu sâu hơn thuộc 10.2.2 Build Cost Optimization and Const (chưa có bài).
+`const` là cách đơn giản nhất để có cùng instance: lời gọi `const` với cùng đối số được Dart **canonicalize** thành một instance lúc biên dịch ([1.2.5 Classes, Mixins and Sealed Types](../../session_01/dart/classes_mixins_sealed.md)). Vì vậy nên tách phần tĩnh thành `StatelessWidget` có `const` constructor thay vì hàm helper `Widget _buildHelp()` (tạo cây mới mỗi lần gọi, không có Element riêng). Widget phụ thuộc dữ liệu runtime thì không `const` được; khi đó cắt rebuild bằng cách đẩy state xuống thấp hơn. Đo và tối ưu sâu hơn thuộc [10.2.2 Build Cost Optimization and Const](../../session_10/performance/build_optimization_const.md).
 
 #### Ví dụ: đồng hồ đếm ngược gửi lại mã xác thực
 
@@ -721,10 +726,10 @@ Danh sách lazy (`ListView.builder`) có cơ chế ghép riêng nhưng cùng ngu
 
 ```mermaid
 flowchart TD
-    A["(1) Timer mỗi giây gọi setState"] --> B["(2) build() trả về cây widget mới"]
+    A["(1) Timer mỗi giây gọi setState()"] --> B["(2) build() trả về cây widget mới"]
     B --> C{"(3) child.widget == newWidget?"}
-    C -->|"Text mới: khác instance"| D["update, RenderParagraph vẽ lại số giây"]
-    C -->|"const VerificationHelp: cùng instance"| E["bỏ qua cả subtree hướng dẫn"]
+    C -->|"Text mới<br/>(khác instance)"| D["update → RenderParagraph<br/>vẽ lại số giây mới"]
+    C -->|"const VerificationHelp<br/>(cùng instance)"| E["Bỏ qua hoàn toàn<br/>cả subtree hướng dẫn"]
 ```
 
 **Code:**
@@ -752,9 +757,17 @@ class _ResendCodeCountdownState extends State<ResendCodeCountdown> {
   void initState() {
     super.initState();
     _remaining = widget.availableAt.difference(DateTime.now());
-    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
-      setState(() => _remaining = widget.availableAt.difference(DateTime.now())); // (1)
-    });
+    if (!_remaining.isNegative) {
+      _ticker = Timer.periodic(const Duration(seconds: 1), (timer) {
+        final next = widget.availableAt.difference(DateTime.now());
+        if (next <= Duration.zero) {
+          timer.cancel(); // Dừng timer khi hết giờ để không gọi setState thừa mãi mãi
+        }
+        setState(() => _remaining = next); // (1)
+      });
+    } else {
+      _ticker = Timer(Duration.zero, () {});
+    }
   }
 
   @override
@@ -799,7 +812,7 @@ class VerificationHelp extends StatelessWidget {
 
 Câu hỏi thiết kế quan trọng nhất là **state nên nằm ở đâu**. Quy tắc (chung với Compose): đặt state ở **widget cha chung thấp nhất** của mọi widget cần đọc hoặc ghi nó. Chuyển state từ con lên cha gọi là **lifting state up (nâng state lên)**: cha giữ state; con thành `StatelessWidget` nhận **giá trị** và **callback** (`ValueChanged<T>`, `VoidCallback`); con gọi callback, cha `setState` và truyền giá trị mới xuống.
 
-Tài liệu Flutter phân biệt **ephemeral state** (của một widget: tab đang chọn, text đang gõ), hợp với `setState`, với **app state** (nhiều màn hình cần: danh sách yêu thích, phiên đăng nhập), thường cần công cụ khác (`testing_app` giữ `Favorites` trong một `ChangeNotifier` vì cả `HomePage` lẫn `FavoritesPage` đều đọc nó): [3.1.2 InheritedWidget](inherited_widget.md), rồi 4.1.1 ChangeNotifier and ValueNotifier, [4.2.1 Provider](../../session_04/state/provider.md).
+Tài liệu Flutter phân biệt **ephemeral state** (của một widget: tab đang chọn, text đang gõ), hợp với `setState`, với **app state** (nhiều màn hình cần: danh sách yêu thích, phiên đăng nhập), thường cần công cụ khác (`testing_app` giữ `Favorites` trong một `ChangeNotifier` vì cả `HomePage` lẫn `FavoritesPage` đều đọc nó): [3.1.2 InheritedWidget](inherited_widget.md), rồi [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md), [4.2.1 Provider](../../session_04/state/provider.md).
 
 | Tình huống | Chọn |
 |---|---|
@@ -825,11 +838,11 @@ sequenceDiagram
     participant U as Người dùng
     participant Tile as FavoriteItemTile
     participant Parent as _FavoritesPageState
-    U->>Tile: (2) chọn "Item 3"
+    U->>Tile: (2) Chọn "Item 3"
     Tile->>Parent: (2) onSelectedChanged(true)
-    Parent->>Parent: (3) setState, _selected.add(3)
-    Parent->>Tile: (4) build lại, truyền selected = true
-    Parent->>Parent: (4) tiêu đề "Đã chọn 1/3"
+    Parent->>Parent: (3) setState() → _selected.add(3)
+    Parent->>Tile: (4) Build lại → truyền selected = true
+    Parent->>Parent: (4) Cập nhật tiêu đề "Đã chọn 1/3"
 ```
 
 **Code:**
@@ -950,14 +963,14 @@ sequenceDiagram
     participant Form as _InviteFormState
     participant List as SliverList
     participant Tile as _InviteEmailTileState
-    Form->>List: (1)(2) build ListView.builder, key = ValueKey(entry.id)
-    U->>Tile: (3) gõ email, bấm Enter
-    Tile->>Form: (3) onEmailChanged(email), setState
-    Form->>Tile: (4) entry mới, didUpdateWidget đồng bộ controller
-    U->>Form: (5) vuốt xoá dòng đầu, setState
-    Form->>List: (6) build lại, findChildIndexCallback(key)
-    List->>Tile: (6) dòng còn lại giữ State ở index mới
-    List->>Tile: (7) dòng bị xoá, cuối frame dispose() controller
+    Form->>List: (1)(2) Build ListView.builder (ValueKey(entry.id))
+    U->>Tile: (3) Gõ email & bấm Enter
+    Tile->>Form: (3) onEmailChanged(email) → setState()
+    Form->>Tile: (4) Entry mới → didUpdateWidget đồng bộ controller
+    U->>Form: (5) Vuốt xoá dòng đầu → setState()
+    Form->>List: (6) Build lại → findChildIndexCallback(key)
+    List->>Tile: (6) Dòng còn lại giữ nguyên State ở index mới
+    List->>Tile: (7) Dòng bị xoá → cuối frame dispose() controller
 ```
 
 **Code:**
@@ -1097,11 +1110,16 @@ class _InviteEmailTileState extends State<InviteEmailTile> {
   }
 
   void _submit(String value) { // (3)
-    if (!_emailPattern.hasMatch(value.trim())) {
+    final normalized = value.trim().toLowerCase();
+    if (!_emailPattern.hasMatch(normalized)) {
       setState(() => _errorText = 'Email không hợp lệ'); // lỗi hiện tại dòng, cha không biết
       return;
     }
     setState(() => _errorText = null);
+    // Nếu email chuẩn hoá trùng giá trị cha đang lưu, didUpdateWidget sẽ không thấy thay đổi
+    if (normalized == widget.entry.email && _emailController.text != normalized) {
+      _emailController.text = normalized;
+    }
     widget.onEmailChanged(value);
   }
 
@@ -1154,7 +1172,7 @@ Khi chuyển từ Compose, nhớ rằng Flutter **không tự biết** dữ li�
 `StatelessWidget` là mặc định; `StatefulWidget` + `setState` khi có ephemeral state hoặc sở hữu object có vòng đời (bảng ở mục 9). **Không nên, hoặc không đủ, khi:**
 
 - **Dữ liệu cần ở nhiều màn hình hoặc nhiều tầng** (danh sách yêu thích, phiên đăng nhập): nâng `setState` lên gốc làm cả cây build lại và phải truyền callback qua nhiều tầng. Dùng [3.1.2 InheritedWidget](inherited_widget.md) và Session 04.
-- **Logic nghiệp vụ phức tạp** (gọi API, cache, retry) nằm trong `State`: khó test và tái sử dụng; tách ra lớp riêng (8.2.1 App Architecture and Layers, chưa có bài).
+- **Logic nghiệp vụ phức tạp** (gọi API, cache, retry) nằm trong `State`: khó test và tái sử dụng; tách ra lớp riêng ([8.2.1 App Architecture and Layers](../../session_08/architecture/app_architecture_layers.md)).
 - **Dùng `GlobalKey` để với vào state của widget khác** thay vì truyền dữ liệu: tạo phụ thuộc ẩn. Chỉ dùng cho `Form`, `Navigator`, `ScaffoldMessenger` hoặc khi thật sự cần dời subtree.
 
 ## Sai lầm thường gặp
@@ -1200,7 +1218,7 @@ setState(() => _books = books);
 
 `setState` đánh dấu dirty ngay sau khi callback trả về; phần sau `await` chạy ở một event sau đó, khi frame có thể đã build với dữ liệu cũ.
 
-**7. Hot reload không chạy lại `initState`.** Element và `State` được giữ qua hot reload (chỉ `reassemble` và `build` chạy lại), nên sửa code trong `initState` rồi hot reload sẽ không thấy gì đổi. Dùng hot restart; hai lệnh này được học ở 2.1.1 Flutter CLI and FVM (chưa có bài).
+**7. Hot reload không chạy lại `initState`.** Element và `State` được giữ qua hot reload (chỉ `reassemble` và `build` chạy lại), nên sửa code trong `initState` rồi hot reload sẽ không thấy gì đổi. Dùng hot restart; hai lệnh này được học ở [2.1.1 Flutter CLI and FVM](../../session_02/setup/flutter_cli_fvm.md).
 
 ## Lịch sử phát triển
 
@@ -1211,7 +1229,7 @@ setState(() => _books = books);
 - **5/2022, Dart 2.17 (Flutter 3.0)**: super parameters cho phép viết `{super.key}` thay vì `{Key? key} : super(key: key)`.
 - **1/2023, Flutter 3.7**: thêm `BuildContext.mounted` (PR #111619). Trước đó chỉ có `State.mounted`, nên code dùng `context` sau `await` bên ngoài `State` không kiểm tra an toàn được.
 - **8/2024, Flutter 3.24**: dirty list chuyển vào `BuildScope` (PR #147856, reland #149303) để `LayoutBuilder` không build hai lần; hành vi `setState` nhìn từ app không đổi.
-- **`flutter_lints` 5.0.0**: bỏ `prefer_const_constructors` và hai lint `prefer_const_*` khác khỏi bộ mặc định (dart-lang/lints#205), vì cảnh báo tràn lan trong khi lợi ích của từng `const` lẻ thường nhỏ. `const` vẫn cắt rebuild (mục 8), chỉ không còn bị ép (11.2.1 Lints, Analysis and Code Style, chưa có bài).
+- **`flutter_lints` 5.0.0**: bỏ `prefer_const_constructors` và hai lint `prefer_const_*` khác khỏi bộ mặc định (dart-lang/lints#205), vì cảnh báo tràn lan trong khi lợi ích của từng `const` lẻ thường nhỏ. `const` vẫn cắt rebuild (mục 8), chỉ không còn bị ép ([11.2.1 Lints, Analysis and Code Style](../../session_11/quality/lints_analysis_style.md)).
 
 ## Kết nối hệ thống
 
@@ -1231,10 +1249,19 @@ setState(() => _books = books);
 - [3.1.2 InheritedWidget](inherited_widget.md): `context` tra cứu dữ liệu từ tổ tiên, `didChangeDependencies`, `Builder`.
 - [3.1.3 Responsive and Adaptive Layout](responsive_adaptive_layout.md): RenderObject đo và đặt widget ra sao.
 - [4.1.1 ChangeNotifier and ValueNotifier](../../session_04/state/changenotifier_valuenotifier.md): khi `setState` không còn đủ để chia sẻ state.
-- 9.1.1 Animation Controller, Curves and Ticker (chưa có bài): `AnimationController` trong `State`.
-- 10.1.1 Three Trees: Widget, Element, RenderObject và 10.1.2 Build, Layout and Paint Pipeline (chưa có bài).
-- 10.2.2 Build Cost Optimization and Const (chưa có bài): đo và giảm chi phí build.
-- 11.1.2 Widget Testing and Golden Tests (chưa có bài): `pump` frame để kiểm chứng `setState` và Key.
+- [9.1.1 Animation Controller, Curves and Ticker](../../session_09/animations/controller_curves_ticker.md): `AnimationController` trong `State`.
+- [10.1.1 Three Trees: Widget, Element, RenderObject](../../session_10/internals/three_trees_rendering.md) và [10.1.2 Build, Layout and Paint Pipeline](../../session_10/internals/render_pipeline.md).
+- [10.2.2 Build Cost Optimization and Const](../../session_10/performance/build_optimization_const.md): đo và giảm chi phí build.
+- [11.1.2 Widget Testing and Golden Tests](../../session_11/testing/widget_golden_testing.md): `pump` frame để kiểm chứng `setState` và Key.
+
+## Developer Curiosity Checklist
+
+- Tại sao gọi `setState` 3 lần liên tiếp trong cùng một hàm xử lý sự kiện chỉ khiến `build()` chạy 1 lần ở frame kế tiếp?
+- Khác biệt giữa `Widget`, `Element` (`BuildContext`) và `State` là gì, và vì sao `State` không bị mất khi cha build lại với instance `StatefulWidget` mới?
+- Vì sao `ValueKey(index)` không sửa được lỗi checkbox nhảy dòng khi xoá phần tử đầu tiên khỏi danh sách, còn `ValueKey(item.id)` thì sửa được?
+- Khi dùng `ListView.builder` có `ValueKey(item.id)` nhưng thiếu `findChildIndexCallback`, điều gì xảy ra với text đang gõ dở trong các dòng còn lại khi xoá dòng đầu?
+- Tại sao `const VerificationHelp()` cắt được rebuild, còn hàm helper `Widget _buildHelp()` thì không?
+- Điều gì xảy ra nếu gọi `setState` hoặc dùng `context` sau một lệnh `await` mà không kiểm tra `mounted`?
 
 ## Tham khảo
 

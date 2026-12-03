@@ -55,6 +55,14 @@ git filter-repo --path .env --invert-paths
 
 **Bước 4 — Rà soát thiệt hại:** kiểm tra log sử dụng key trên dashboard xem có request lạ giữa thời điểm lộ và revoke không.
 
+```mermaid
+graph LR
+    S1["1. Revoke & Rotate key ngay"] --> S2["2. git rm --cached + .gitignore"]
+    S2 --> S3["3. git filter-repo dọn lịch sử"]
+    S3 --> S4["4. Rà soát access log"]
+```
+<!-- archify: git-secret-incident | Bẫy lịch sử khi lộ secret và quy trình xử lý 4 bước đúng thứ tự -->
+
 ## Phòng ngừa — để sự cố không lặp lại
 
 **1. Secret scanning của GitHub**: Settings → Code security → bật Secret scanning. GitHub tự phát hiện pattern key của AWS/Stripe... và cảnh báo.

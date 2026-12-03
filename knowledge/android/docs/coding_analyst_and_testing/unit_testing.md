@@ -1,20 +1,19 @@
 ---
 id: android.testing.unit_testing
 title: Unit Testing
-summary: Unit test là test tự động kiểm tra một đơn vị code (hàm, class) trong cô lập, thay dependency chậm hoặc không kiểm soát được bằng test double, nên chạy nhanh trên JVM và cho cùng kết quả mỗi lần chạy. Bài đi từ đáy lên đỉnh kim tự tháp test: JUnit 4, fake/mock, coroutine và StateFlow, MockWebServer, DAO Room, Robolectric, Espresso, Compose UI test.
+summary: Unit test là test tự động kiểm tra một đơn vị code (hàm, class) trong cô lập, thay dependency chậm hoặc không kiểm soát được bằng test double, nên chạy nhanh trên JVM và cho cùng kết quả mỗi lần chạy. Bài đi từ nền tảng kim tự tháp test trên JVM: JUnit 4, fake/mock, coroutine và StateFlow, MockWebServer, DAO Room in-memory và đo coverage.
 status: published
 difficulty: intermediate
 depth: standard
-estimated_reading_time: 26 phút
-tags: [android, session-10, testing, unit-test, coroutines-test, mockwebserver, robolectric, compose-ui-test]
+estimated_reading_time: 20 phút
+tags: [android, session-10, testing, unit-test, coroutines-test, mockwebserver]
 prerequisites: [android.jetpack.viewmodel, android.async.coroutines, android.design_pattern.observer.flow, android.design_pattern.di.overview]
-related: [android.networking.basics, android.networks.retrofit, android.networks.okhttp, android.data_store.room_architecture, android.data_store.room_transactions, android.architecture.mvvm, android.design_pattern.di.hilt, android.jetpack_compose.side_effects.launched_effect, android.jetpack_compose.state.remember_saveable, android.testing.debugging, android.testing.lint, android.testing.fit_bug_optimization, android.coding_analyst.overview]
+related: [android.networking.basics, android.networks.retrofit, android.networks.okhttp, android.data_store.room_architecture, android.data_store.room_transactions, android.architecture.mvvm, android.design_pattern.di.hilt, android.testing.debugging, android.testing.ui_automated_testing, android.testing.lint, android.testing.fit_bug_optimization, android.coding_analyst.overview]
 learning_outcomes:
   - Phân biệt được local test với instrumented test và chọn được tầng test thấp nhất đủ thông tin.
   - Triển khai được unit test JUnit 4 theo Arrange-Act-Assert, ưu tiên fake và chỉ dùng mock để kiểm tra tương tác.
   - Áp dụng được runTest, TestDispatcher, MainDispatcherRule, backgroundScope và Turbine để test coroutine và StateFlow của ViewModel một cách tất định.
-  - Triển khai được test tầng mạng bằng MockWebServer cho response thành công, lỗi HTTP và timeout.
-  - Triển khai được Compose UI test bằng finder, action, assertion, mainClock và Espresso test cơ bản cho View.
+  - Triển khai được test tầng mạng bằng MockWebServer cho response thành công, lỗi HTTP và timeout, cùng test DAO Room in-memory.
 knowledge_gap: >
   Nhiều developer có test nhưng test không bắt được bug: mock thẳng interface Retrofit nên không chạm tới parse JSON hay mã lỗi HTTP, chờ bằng Thread.sleep với Dispatchers thật nên test lúc xanh lúc đỏ, quên collector khiến StateFlow của stateIn không đổi giá trị, hoặc dồn mọi thứ lên UI test trên emulator nên không ai chạy trước khi merge.
 ---
@@ -50,14 +49,13 @@ Vấn đề cần giải quyết: **kiểm chứng tự động rằng code làm
 - Phân biệt được local test với instrumented test và chọn được tầng test thấp nhất đủ thông tin.
 - Triển khai được unit test JUnit 4 theo Arrange-Act-Assert, ưu tiên fake và chỉ dùng mock để kiểm tra tương tác.
 - Áp dụng được runTest, TestDispatcher, MainDispatcherRule, backgroundScope và Turbine để test coroutine và StateFlow của ViewModel một cách tất định.
-- Triển khai được test tầng mạng bằng MockWebServer cho response thành công, lỗi HTTP và timeout.
-- Triển khai được Compose UI test bằng finder, action, assertion, mainClock và Espresso test cơ bản cho View.
+- Triển khai được test tầng mạng bằng MockWebServer cho response thành công, lỗi HTTP và timeout, cùng test DAO Room in-memory.
 
 ## Unit Testing là gì?
 
 **Unit test** là test tự động kiểm tra một đơn vị code (hàm, class) trong cô lập: dependency chậm hoặc không kiểm soát được (mạng, database, thời gian, thread) được thay bằng **test double**, nên test chạy nhanh trên JVM của máy dev và cho cùng kết quả mỗi lần chạy.
 
-Mental model: mỗi test là **một thí nghiệm có kiểm soát**: cố định mọi biến số (dependency bằng fake, thời gian bằng đồng hồ ảo, server bằng MockWebServer, khung hình UI bằng `mainClock`), chỉ để lại đúng thứ đang xét. Càng ít biến số, test càng nhanh và chỉ rõ chỗ sai; càng giống môi trường thật, test càng bắt được lỗi tích hợp nhưng càng chậm. Test trên thiết bị và UI test dùng cùng ý tưởng, nên bài dạy cả chúng.
+Mental model: mỗi test là **một thí nghiệm có kiểm soát**: cố định mọi biến số (dependency bằng fake, thời gian bằng đồng hồ ảo, server bằng MockWebServer), chỉ để lại đúng thứ đang xét. Càng ít biến số, test càng nhanh và chỉ rõ chỗ sai; càng giống môi trường thật, test càng bắt được lỗi tích hợp nhưng càng chậm. Các lớp kiểm thử giao diện, ảnh chụp màn hình và luồng E2E tự động phía trên được trình bày riêng ở [10.2.2 UI & Automated Testing](ui_automated_testing.md).
 
 ## Cách hoạt động
 
@@ -85,13 +83,12 @@ flowchart TD
     A -->|"Cần thiết bị thật"| I["Instrumented test (src/androidTest): ít, chậm"]
 ```
 
-Dependency khai báo theo source set (`testImplementation`, `androidTestImplementation`). Thư viện dùng trong bài (stable mới nhất lúc viết, 11/2026; dự án thật gom vào version catalog):
+Dependency khai báo theo source set (`testImplementation` cho local test, `androidTestImplementation` cho test DAO trên thiết bị). Thư viện cho Unit Testing (stable mới nhất lúc viết, 11/2026; dự án thật gom vào version catalog):
 
 ```kotlin
 // app/build.gradle.kts
 android {
     defaultConfig { testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
-    testOptions { unitTests.isIncludeAndroidResources = true }   // Robolectric cần resource của app
 }
 dependencies {
     testImplementation("junit:junit:4.13.2")
@@ -100,16 +97,12 @@ dependencies {
     testImplementation("app.cash.turbine:turbine:1.2.1")
     testImplementation("io.mockk:mockk:1.14.12")
     testImplementation("com.squareup.okhttp3:mockwebserver3:5.5.1")
-    testImplementation("org.robolectric:robolectric:4.17")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
-    androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
-    androidTestImplementation(platform("androidx.compose:compose-bom:2026.09.00"))
-    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
-    debugImplementation("androidx.compose.ui:ui-test-manifest")   // Activity rỗng cho createComposeRule()
+    androidTestImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
 }
 ```
 
-Chạy Compose UI test bằng Robolectric (`src/test`) thì khai báo BOM và `ui-test-junit4` cho cả `testImplementation`; dùng `runTest` trong `src/androidTest` thì thêm `kotlinx-coroutines-test` cho `androidTestImplementation`.
+Các thư viện cho tầng UI và tự động hóa (Robolectric, Espresso, Compose UI Test, Roborazzi, UI Automator, Test Orchestrator) xem cấu hình đầy đủ ở [10.2.2 UI & Automated Testing](ui_automated_testing.md).
 
 ### JUnit 4: cấu trúc một test
 
@@ -507,156 +500,22 @@ class CartDaoTest {
 }
 ```
 
-### Robolectric: khi nào cần
-
-Local test chạy với bản `android.jar` chỉ có chữ ký hàm: gọi `Intent.putExtra` trong `src/test` ném `RuntimeException: Method ... not mocked`. **Robolectric** (do Google duy trì) giả lập framework Android trong JVM, với fake cho class hệ thống gọi là **shadow**. Test viết bằng API AndroidX Test (`@RunWith(AndroidJUnit4::class)`, `ApplicationProvider`, `ActivityScenario`) chạy được cả trên Robolectric lẫn thiết bị.
-
-- **Với unit test, Robolectric là phương án cuối**: code legacy, hoặc class buộc phải dùng API Android (như hàm dựng `Intent` chia sẻ sản phẩm). Kiến trúc tốt đưa logic ra khỏi framework nên không cần nó.
-- **Với UI behavior test, Robolectric rất hợp**: Espresso và Compose test đặt trong `src/test` chạy bằng Robolectric, nhanh và ổn định hơn emulator; phần lớn app của Google dựa nhiều vào nó.
-- **Không thay được thiết bị** với system UI (edge-to-edge, picture-in-picture), `WebView`, hay khi cần pixel chính xác.
-
-### Instrumented test và Espresso cho View
-
-Instrumented test chạy trên thiết bị qua `AndroidJUnitRunner` (`testInstrumentationRunner`); class test gắn `@RunWith(AndroidJUnit4::class)`, Activity mở bằng `ActivityScenarioRule` (khởi động trước mỗi test, đóng sau test). **Espresso** là API test UI cho View theo mẫu `onView(matcher).perform(action).check(assertion)`:
-
-- Matcher: `withId(R.id.x)`, `withText("...")`, `isDisplayed()`, kết hợp bằng `allOf(...)`.
-- Action: `click()`, `typeText("...")`, `replaceText("...")`, `closeSoftKeyboard()`, `scrollTo()`.
-- Assertion: `matches(...)` với một matcher (`isDisplayed()`, `withText("...")`, `hasErrorText("...")`), `doesNotExist()`.
-
-Espresso tự **đồng bộ** với main thread: trước mỗi action và assertion, nó chờ hàng đợi message của main looper rỗng. Việc ở thread khác (coroutine trên `Dispatchers.IO`, thread của OkHttp) thì Espresso không biết: đăng ký bằng `IdlingResource`, hoặc tốt hơn, thay bằng fake trả kết quả ngay. Tắt animation trên máy test (`testOptions { animationsDisabled = true }`) để tránh đỏ ngẫu nhiên.
-
-#### Ví dụ: form đổi mật khẩu báo lỗi khi hai ô không khớp
-
-**Bài toán:** màn đổi mật khẩu (View/XML) phải hiện lỗi "Mật khẩu không khớp" ở ô xác nhận khi bấm "Lưu" với hai ô khác nhau. Lỗi hiện qua `EditText.error`, phụ thuộc View thật, nên đây là việc của UI test.
-
-**Luồng chạy:** (1) `ActivityScenarioRule` mở `ChangePasswordActivity`; (2) Espresso gõ hai mật khẩu khác nhau, đóng bàn phím; (3) bấm "Lưu", Activity gán `error` cho ô xác nhận; (4) Espresso chờ main thread rảnh rồi kiểm tra lỗi.
-
-**Code:**
-
-```kotlin
-// ChangePasswordActivityTest.kt (src/androidTest)
-// import androidx.test.espresso.Espresso.onView, androidx.test.espresso.action.ViewActions.*,
-//        androidx.test.espresso.assertion.ViewAssertions.matches, androidx.test.espresso.matcher.ViewMatchers.*,
-//        androidx.test.ext.junit.rules.ActivityScenarioRule, androidx.test.ext.junit.runners.AndroidJUnit4
-@RunWith(AndroidJUnit4::class)
-class ChangePasswordActivityTest {
-
-    @get:Rule val activityRule = ActivityScenarioRule(ChangePasswordActivity::class.java)   // (1)
-
-    @Test
-    fun mismatchedPasswords_showErrorOnConfirmField() {
-        onView(withId(R.id.new_password)).perform(typeText("Matkhau@2026"))                  // (2)
-        onView(withId(R.id.confirm_password)).perform(typeText("Matkhau@2025"), closeSoftKeyboard())
-
-        onView(withId(R.id.save_button)).perform(click())                                     // (3)
-
-        onView(withId(R.id.confirm_password)).check(matches(hasErrorText("Mật khẩu không khớp"))) // (4)
-    }
-}
-```
-
-**Kết quả:** `./gradlew connectedDebugAndroidTest` cài app và APK test lên emulator, test xanh; chuyển sang `src/test` thì chạy bằng Robolectric. Màn hình có dependency do Hilt tạo thì thay binding theo [Hilt](../session_07/design_pattern/di/hilt.md), mục "Test UI đăng nhập với `AuthRepository` giả".
-
-### Compose UI test
-
-Compose không có cây View cho `onView` tìm. Test làm việc với **semantics tree**: cây song song với UI, mô tả ý nghĩa từng phần (text, vai trò button, trạng thái enabled, action như click). TalkBack cũng đọc cây này.
-
-**Rule.** `createComposeRule()` cho `setContent { ... }` với một composable bất kỳ và state giả; `createAndroidComposeRule<MainActivity>()` mở Activity thật khi cần cả màn hình. Từ Compose UI 1.11 có bản **v2** trong package `androidx.compose.ui.test.junit4.v2`, bản v1 cùng tên trong `androidx.compose.ui.test.junit4` bị deprecated: v2 chạy composition trên `StandardTestDispatcher` (coroutine trong effect xếp hàng, giống `runTest`), v1 dùng `UnconfinedTestDispatcher`. Assertion và `waitForIdle()` đã chạy việc đang chờ, nên đa số test không phải sửa; test đọc state ngay sau hành động thì thêm `waitForIdle()` hoặc `runOnIdle { ... }`.
-
-- **Finder**: `onNodeWithText`, `onNodeWithContentDescription`, `onNodeWithTag`, `onNode(matcher)`, `onAllNodes...`. Tag gắn bằng `Modifier.testTag("...")` (hằng số dùng chung giữa UI và test) cho node không có text ổn định như ô nhập, item danh sách; dùng text cho thứ người dùng thật sự thấy.
-- **Action**: `performClick()`, `performTextInput("...")`, `performScrollTo()` (trong `Column` có `verticalScroll`), `performScrollToNode(matcher)` (gọi trên `LazyColumn`), `performTouchInput { swipeLeft() }`.
-- **Assertion**: `assertIsDisplayed()`, `assertExists()`, `assertDoesNotExist()`, `assertTextEquals(...)`, `assertTextContains(...)`, `assertIsEnabled()`, `assertIsNotEnabled()`, `assertCountEquals(n)`.
-
-**Merged và unmerged tree.** `Button`, hoặc `Row` có `Modifier.clickable`, gộp semantics của các `Text` con thành một node; finder mặc định tìm trên cây đã gộp, nên không thấy `Text` con có `testTag` riêng. Truyền `useUnmergedTree = true`; xem cây bằng `composeTestRule.onRoot().printToLog("CartTest")`:
-
-```kotlin
-// Row(Modifier.clickable { onOpen(item) }) { Text(item.name); Text(price, Modifier.testTag("cart_item_price")) }
-composeTestRule.onNodeWithTag("cart_item_price", useUnmergedTree = true).assertTextEquals("250.000 đ")
-```
-
-**Đồng bộ và thời gian.** Mỗi action và assertion chờ UI **idle** trước (hết recomposition, layout, animation). Compose test chạy theo **`mainClock`** ảo, cùng ý tưởng với scheduler của `runTest`:
-
-- Mặc định `mainClock.autoAdvance = true`: khi chờ idle, đồng hồ tự tiến từng frame tới khi hết animation và recomposition, nhưng **không** tự nhảy qua `delay` đang chờ trong effect.
-- `mainClock.advanceTimeBy(ms)` tiến đồng hồ, chạy các `delay` và frame trong khoảng đó; `advanceTimeByFrame()` tiến một frame. Đặt `autoAdvance = false` để assert trạng thái giữa chừng của animation.
-- Việc ngoài Compose (dữ liệu tải ở thread khác) thì chờ bằng `waitUntil(timeoutMillis) { điều kiện }` (mặc định 1.000 ms) hoặc họ hàm `waitUntilExactlyOneExists(matcher)`; `Thread.sleep` không tiến `mainClock`.
-
-#### Ví dụ: đếm ngược "Gửi lại mã" bằng `mainClock`
-
-**Bài toán:** `ResendCodeButton` ở [LaunchedEffect](../jetpack_compose_ui/side_effects/launched_effect.md), mục "Ví dụ: đếm ngược Gửi lại mã OTP", dùng `LaunchedEffect(attempt)` với vòng lặp `delay(1_000)` để khoá nút 60 giây; bấm gửi lại thì đếm lại. Test không chờ 60 giây thật mà tiến `mainClock` ảo.
-
-**Luồng chạy:**
-
-1. `setContent` dựng nút; `LaunchedEffect` bắt đầu đếm từ 60.
-2. Nút hiện "Gửi lại mã sau 60 giây" và tắt.
-3. `advanceTimeBy(30_000)`: 30 vòng `delay` xong, nút vẫn tắt.
-4. `advanceTimeBy(30_100)`: đủ 60 giây (dư 100 ms vì effect bắt đầu sau frame đầu, và cần một frame để recompose), nút hiện "Gửi lại mã" và bật; bấm thì `onResend` được gọi.
-5. Key `attempt` đổi nên effect chạy lại: nút lại hiện "sau 60 giây" và tắt.
-
-```mermaid
-sequenceDiagram
-    participant T as ResendCodeButtonTest
-    participant C as mainClock
-    participant UI as ResendCodeButton
-    T->>UI: (1) setContent, đếm từ 60
-    T->>UI: (2) assertIsNotEnabled
-    T->>C: (3) advanceTimeBy(30_000)
-    C->>UI: 30 lần delay xong, vẫn tắt
-    T->>C: (4) advanceTimeBy(30_100)
-    T->>UI: assertIsEnabled, performClick
-    UI->>UI: (5) attempt tăng, effect chạy lại
-    T->>UI: assertIsNotEnabled
-```
-
-**Code:**
-
-```kotlin
-// ResendCodeButtonTest.kt (src/androidTest, hoặc src/test để chạy bằng Robolectric)
-import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.assertIsNotEnabled
-import androidx.compose.ui.test.junit4.v2.createComposeRule   // v2, không phải androidx.compose.ui.test.junit4
-import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
-import com.google.common.truth.Truth.assertThat
-import org.junit.Rule
-import org.junit.Test
-
-class ResendCodeButtonTest {
-    @get:Rule val composeTestRule = createComposeRule()
-
-    @Test
-    fun button_unlocksAfterSixtySeconds_andRestartsAfterResend() {
-        var resendCount = 0
-        composeTestRule.setContent { ResendCodeButton(onResend = { resendCount++ }) }        // (1)
-
-        composeTestRule.onNodeWithText("Gửi lại mã sau 60 giây").assertIsNotEnabled()       // (2)
-
-        composeTestRule.mainClock.advanceTimeBy(30_000)                                      // (3)
-        composeTestRule.onNodeWithText("Gửi lại mã sau", substring = true).assertIsNotEnabled()
-
-        composeTestRule.mainClock.advanceTimeBy(30_100)                                      // (4)
-        composeTestRule.onNodeWithText("Gửi lại mã").assertIsEnabled().performClick()
-        assertThat(resendCount).isEqualTo(1)
-
-        composeTestRule.onNodeWithText("Gửi lại mã sau 60 giây").assertIsNotEnabled()       // (5)
-    }
-}
-```
-
-**Kết quả:** test mô phỏng hơn một phút nhưng chạy khoảng một giây. `onNodeWithText` mặc định so khớp **cả chuỗi**, nên `"Gửi lại mã"` không khớp nhầm `"Gửi lại mã sau 1 giây"`. Đổi key của `LaunchedEffect` thành `Unit` thì bước (5) đỏ vì đếm ngược không chạy lại.
+> [!NOTE]
+> Phần kiểm thử giao diện người dùng (Compose UI Test với semantics tree và `mainClock`, Espresso cho View, chạy nhanh trên JVM bằng Robolectric, Robot Pattern, Screenshot Testing và E2E Automation) đã được tách riêng thành bài [10.2.2 UI & Automated Testing](ui_automated_testing.md).
 
 ### Chạy test bằng Gradle và đo coverage
 
 | Lệnh | Chạy gì |
 |---|---|
-| `./gradlew testDebugUnitTest` | Mọi local test của variant debug, gồm test Robolectric |
+| `./gradlew testDebugUnitTest` | Mọi local test của variant debug trên JVM |
 | `./gradlew :app:testDebugUnitTest --tests "*.InboxViewModelTest"` | Một class hoặc nhóm test |
-| `./gradlew connectedDebugAndroidTest` | Instrumented test trên mọi thiết bị/emulator đang kết nối |
+| `./gradlew connectedDebugAndroidTest` | Instrumented test (như test DAO Room) trên thiết bị/emulator đang kết nối |
 
-Report HTML ở `app/build/reports/tests/testDebugUnitTest/` (local) và `app/build/reports/androidTests/connected/` (instrumented). Coverage bật bằng `enableUnitTestCoverage = true` / `enableAndroidTestCoverage = true` trong `buildTypes { debug { ... } }`; report JaCoCo sinh bằng `createDebugUnitTestCoverageReport` / `createDebugAndroidTestCoverageReport`. Coverage chỉ cho biết **đoạn nào chưa được test chạm tới**: test không có assertion vẫn tăng coverage.
+Report HTML ở `app/build/reports/tests/testDebugUnitTest/` (local) và `app/build/reports/androidTests/connected/` (instrumented). Coverage bật bằng `enableUnitTestCoverage = true` trong `buildTypes { debug { ... } }`; report JaCoCo sinh bằng `./gradlew createDebugUnitTestCoverageReport`. Coverage chỉ cho biết **đoạn nào chưa được test chạm tới**: test không có assertion vẫn tăng coverage.
 
 ## Ví dụ thực tế
 
-Áp vào một tính năng mới như đăng nhập, bộ test xếp theo kim tự tháp: validator là unit test thuần; `LoginViewModel` dùng fake và `MainDispatcherRule` ([MVVM](../session_07/architecture/mvvm.md), mục "Ví dụ thực tế"); `AuthApi` là test MockWebServer cho 200, 401, timeout; hành vi form là Compose UI test chạy bằng Robolectric; chỉ luồng trọn vẹn với server staging chạy end-to-end trên thiết bị. Mỗi bug sửa xong (tìm ra bằng [10.1 Debugging](debugging.md) hoặc từ crash report ở [10.4](fit_bug_optimization.md)) thêm một test chống lặp. Phần dưới là bài toán MockWebServer đầy đủ.
+Áp vào một tính năng mới như đăng nhập, bộ test xếp theo kim tự tháp: validator là unit test thuần; `LoginViewModel` dùng fake và `MainDispatcherRule` ([MVVM](../session_07/architecture/mvvm.md), mục "Ví dụ thực tế"); `AuthApi` là test MockWebServer cho 200, 401, timeout; còn hành vi form và luồng E2E thuộc về [10.2.2 UI & Automated Testing](ui_automated_testing.md). Mỗi bug sửa xong (tìm ra bằng [10.1 Debugging](debugging.md) hoặc từ crash report ở [10.4](fit_bug_optimization.md)) thêm một test chống lặp. Phần dưới là bài toán MockWebServer đầy đủ.
 
 ### Test `safeApiCall` với MockWebServer
 
@@ -751,10 +610,9 @@ class ProductApiTest {
 - **Unit test local** cho mọi logic có nhánh (tính tiền, kiểm tra input, reducer, ViewModel, Repository với fake): phần lớn bộ test.
 - **MockWebServer** cho tầng mạng (Retrofit service, interceptor, `Authenticator`, phân loại lỗi); test ViewModel thì fake Repository là đủ.
 - **Database in-memory** cho DAO; không dùng Room thật trong test ViewModel.
-- **Robolectric** cho UI behavior test và code legacy buộc chạm class Android; không dùng để né việc tách logic khỏi framework.
-- **Instrumented test** cho thứ cần thiết bị thật: SQLite của máy, quyền, system UI, `WebView`, luồng end-to-end quan trọng.
 - **Mock** chỉ cho tương tác không để lại state quan sát được; không mock `data class` hay `List`.
 - **Không cần test** code chỉ chuyển tiếp lời gọi, getter/setter, code sinh tự động.
+- Với **UI behavior test, Screenshot và E2E Automation**, chuyển sang [10.2.2 UI & Automated Testing](ui_automated_testing.md).
 
 ## Sai lầm thường gặp
 
@@ -788,28 +646,19 @@ class ProductApiTest {
 
 **Cách sửa:** dùng fake và assert trên kết quả quan sát được (`uiState`, giá trị trả về, dữ liệu trong fake); chỉ `verify` tương tác không có kết quả quan sát được.
 
-### 6. Tìm node trên cây đã gộp, hoặc dồn mọi thứ lên UI test
-
-**Lỗi lộ ra thế nào:** `onNodeWithTag("cart_item_price")` báo `Expected exactly '1' node but could not find any` dù tag có trong code; hoặc quy tắc giảm giá được kiểm tra bằng cách bấm UI trên emulator, bộ test chậm hàng chục phút và đỏ ngẫu nhiên.
-
-**Cách sửa:** `useUnmergedTree = true` (xem cây bằng `printToLog`); logic thì test ở tầng thấp nhất đủ thông tin, UI behavior test chuyển sang Robolectric.
-
 ## Lịch sử phát triển
 
 - **2006, JUnit 4:** chuyển từ kế thừa `TestCase` sang annotation (`@Test`, `@Before`, `@After`).
-- **2013, Espresso:** test UI tự đồng bộ với main thread, thay cho chờ bằng `sleep`.
-- **2018, AndroidX Test:** Testing Support Library thành `androidx.test`; Robolectric 4.0 hỗ trợ cùng API, một test chạy được cả trên JVM lẫn thiết bị.
-- **07/2021, Compose 1.0:** ra mắt cùng `ui-test-junit4` (`createComposeRule`, semantics tree, `mainClock`).
+- **2018, AndroidX Test:** Testing Support Library thành `androidx.test`, thống nhất runner và rule cho local lẫn instrumented test.
 - **12/2021, kotlinx-coroutines-test 1.6.0:** `runTest`, `StandardTestDispatcher`, `UnconfinedTestDispatcher` thay `runBlockingTest` và `TestCoroutineDispatcher`.
 - **02/07/2025, OkHttp 5.0.0 stable:** `mockwebserver3` (package mới, không phụ thuộc JUnit 4, có từ các bản alpha 5.x) thành lựa chọn chính; `okhttp3.mockwebserver` vẫn phát hành.
-- **14/01/2026, Compose UI 1.11.0-alpha03:** thêm API test v2 dùng `StandardTestDispatcher`; v1 bị deprecated nhưng giữ `UnconfinedTestDispatcher` để không vỡ test cũ. Stable 1.11.0 ra 22/04/2026.
 
 ## Kết nối hệ thống
 
 - **Tiên quyết:** [ViewModel](../session_06/viewmodel.md), [Coroutines](../session_08/async_threads/coroutines.md), [Flow](../session_07/design_pattern/observer/flow.md), [Dependency Injection Overview](../session_07/design_pattern/di/overview.md).
-- **Liên quan:** [5.3 Networking](../session_05/networking.md), [8.1.1 Retrofit](../session_08/networks/retrofit.md), [8.1.3 OkHttp](../session_08/networks/okhttp.md); [Room Architecture](../session_05/data_store/room_architecture.md), [Async Transactions & Flow](../session_05/data_store/room_transactions.md) (test DAO, Flow của Room); [MVVM](../session_07/architecture/mvvm.md), [Hilt](../session_07/design_pattern/di/hilt.md) (thay binding trong instrumented test); [LaunchedEffect](../jetpack_compose_ui/side_effects/launched_effect.md), [Remember and rememberSaveable](../jetpack_compose_ui/state/remember_saveable.md).
+- **Liên quan:** [5.3 Networking](../session_05/networking.md), [8.1.1 Retrofit](../session_08/networks/retrofit.md), [8.1.3 OkHttp](../session_08/networks/okhttp.md); [Room Architecture](../session_05/data_store/room_architecture.md), [Async Transactions & Flow](../session_05/data_store/room_transactions.md) (test DAO, Flow của Room); [MVVM](../session_07/architecture/mvvm.md), [Hilt](../session_07/design_pattern/di/hilt.md).
 - **Trong Session 10:** [Tổng quan](index.md); [10.1 Debugging](debugging.md) tìm ra bug, bài này khoá nó bằng test chống lặp; [10.3 Lint](lint.md) bắt lỗi không cần chạy code; [10.4 Fit / Bug Optimization](fit_bug_optimization.md) đưa bug từ production về và đo hiệu năng.
-- **Học tiếp:** [11.4 Github CI](../cicd_and_publish_store/github_ci.md): chạy `testDebugUnitTest` và instrumented test tự động trước mỗi lần merge.
+- **Học tiếp:** [10.2.2 UI & Automated Testing](ui_automated_testing.md) cho Compose UI Test, Espresso, Robolectric, Screenshot Testing và E2E Automation; [11.4 Github CI](../cicd_and_publish_store/github_ci.md) chạy `testDebugUnitTest` tự động trước mỗi lần merge.
 
 ## Tham khảo
 
@@ -822,12 +671,5 @@ class ProductApiTest {
 - [MockWebServer README](https://github.com/square/okhttp/blob/master/mockwebserver/README.md)
 - [OkHttp CHANGELOG (5.0.0, mockwebserver3)](https://github.com/square/okhttp/blob/master/CHANGELOG.md)
 - [Test and debug your Room database](https://developer.android.com/training/data-storage/room/testing-db)
-- [Robolectric strategies](https://developer.android.com/training/testing/local-tests/robolectric)
-- [Espresso](https://developer.android.com/training/testing/espresso)
-- [Test your Compose layout](https://developer.android.com/develop/ui/compose/testing)
-- [Compose testing APIs](https://developer.android.com/develop/ui/compose/testing/apis)
-- [Compose testing synchronization](https://developer.android.com/develop/ui/compose/testing/synchronization)
-- [Migrate to v2 testing APIs (Compose)](https://developer.android.com/develop/ui/compose/testing/migrate-v2)
-- [Compose UI release notes](https://developer.android.com/jetpack/androidx/releases/compose-ui)
 - [View code coverage reports](https://developer.android.com/studio/test/coverage-report)
 - [Kotlin coding conventions: tên hàm test](https://kotlinlang.org/docs/coding-conventions.html#names-for-test-methods)

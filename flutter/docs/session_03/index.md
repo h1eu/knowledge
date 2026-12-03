@@ -9,6 +9,7 @@ estimated_reading_time: 5 phút
 tags: [flutter, overview, session-03, widget, layout, theming, localization]
 prerequisites: [flutter.session01.overview]
 related: [flutter.widgets.stateless_stateful, flutter.widgets.inherited_widget, flutter.widgets.responsive_adaptive_layout, flutter.styling.material_cupertino, flutter.styling.assets_fonts_images, flutter.styling.localization_i18n]
+downstream: [flutter.widgets.stateless_stateful]
 learning_outcomes:
   - Giải thích được vì sao trong Flutter "mọi thứ là widget", và vì sao Session 03 học hệ thống widget trước styling và tài nguyên.
   - Nhận diện được hai trụ cột của Session 03 và Topic nào sở hữu từng kiến thức (State, InheritedWidget, layout, theme, asset, localization).
@@ -117,4 +118,4 @@ Bạn sẵn sàng sang Session 04 khi làm được các việc sau mà không c
 
 ## Học tiếp
 
-Session 04 bắt đầu với [4.1.1 ChangeNotifier and ValueNotifier](../session_04/state/changenotifier_valuenotifier.md), rồi tới các giải pháp như [4.2.1 Provider](../session_04/state/provider.md) và [4.2.2 Riverpod](../session_04/state/riverpod.md). Chúng giải quyết bài toán state dùng chung trên nền `setState` (3.1.1) và `InheritedWidget` (3.1.2): Provider xây trực tiếp trên `InheritedWidget`, còn Riverpod chỉ dùng nó để đưa container xuống cây và tự lo việc báo thay đổi. Cơ chế bên trong của ba cây Widget, Element, RenderObject được học sâu ở 10.1.1 Three Trees (chưa có bài).
+Session 04 bắt đầu với [4.1.1 ChangeNotifier and ValueNotifier](../session_04/state/changenotifier_valuenotifier.md), rồi tới các giải pháp như [4.2.1 Provider](../session_04/state/provider.md) và [4.2.2 Riverpod](../session_04/state/riverpod.md). Chúng giải quyết bài toán state dùng chung trên nền `setState` (3.1.1) và `InheritedWidget` (3.1.2): Provider xây trực tiếp trên `InheritedWidget`, còn Riverpod chỉ dùng nó để đưa container xuống cây và tự lo việc báo thay đổi. Cơ chế bên trong của ba cây Widget, Element, RenderObject được học sâu ở [10.1.1 Three Trees: Widget, Element, RenderObject](../session_10/internals/three_trees_rendering.md).
