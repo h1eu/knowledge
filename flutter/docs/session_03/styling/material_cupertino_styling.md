@@ -4,7 +4,7 @@ title: Material 3 and Cupertino Styling
 summary: Theme là một object cấu hình bất biến (ThemeData cho Material, CupertinoThemeData cho Cupertino) chứa các quyết định thị giác của app theo vai trò, gồm vai trò màu, thang chữ, style mặc định của component và token riêng, được đặt vào cây widget để mọi widget bên dưới tra cứu bằng Theme.of(context) thay vì tự giữ giá trị. Bài giải thích ColorScheme Material 3 sinh từ seed, TextTheme, component theme, ThemeExtension, dark mode, override cục bộ, Cupertino và phong cách adaptive, cùng việc Material và Cupertino tách thành package material_ui và cupertino_ui từ Flutter 3.47.
 status: published
 difficulty: intermediate
-depth: standard
+depth: deep-dive
 estimated_reading_time: 29 phút
 tags: [flutter, session-03, theming, material3, cupertino, color-scheme, theme-extension, dark-mode, design-system, material-ui]
 prerequisites: [flutter.widgets.stateless_stateful, flutter.widgets.inherited_widget]
@@ -238,18 +238,18 @@ Luồng trung tâm của bài: từ lúc `MaterialApp` chọn theme đến lúc 
 sequenceDiagram
     participant OS as Hệ điều hành
     participant App as MaterialApp
-    participant T as AnimatedTheme và Theme
+    participant T as AnimatedTheme
     participant Card as BookingSummaryCard
     participant Btn as FilledButton
-    App->>T: (1) chọn ThemeData theo themeMode, bọc cây con
-    Card->>T: (2) Theme.of(context), đăng ký dependent
+    App->>T: (1) Chọn ThemeData theo themeMode
+    Card->>T: (2) Theme.of(context) → đăng ký dependent
     T-->>Card: (3) ThemeData đã localize TextTheme
-    Note over Card: (4) đọc surfaceContainerLow, titleLarge, bodyLarge, onSurfaceVariant
-    Btn->>T: (5) style widget, rồi FilledButtonTheme, rồi mặc định M3
-    OS->>App: (6) bật dark mode, platformBrightness đổi
-    App->>T: (7) chọn darkTheme, lerp trong 200 ms
-    T->>Card: (8) updateShouldNotify true, build lại
-    T->>Btn: (8) build lại với primary mới
+    Note over Card: (4) Đọc surfaceContainerLow,<br/>titleLarge, bodyLarge, onSurfaceVariant
+    Btn->>T: (5) style widget → FilledButtonTheme → mặc định M3
+    OS->>App: (6) Bật dark mode → platformBrightness đổi
+    App->>T: (7) Chọn darkTheme → lerp trong 200 ms
+    T->>Card: (8) updateShouldNotify = true → build lại
+    T->>Btn: (8) Build lại với primary mới
 ```
 
 **Code:**
@@ -292,6 +292,9 @@ abstract final class AppColors {
   );
 }
 ```
+
+> [!NOTE]
+> `compass_app` cố ý đặt `error` là trắng/đen và `onError` là đỏ (dùng cho chữ lỗi trên nền trang), **ngược** với quy ước chuẩn của Material 3 (`error` là nền đỏ, `onError` là chữ trắng). Trong app thật, nếu bạn tô nền nút phá huỷ bằng `colors.error` (như nút "Huỷ lịch" ở mục 5), hãy giữ `error` là màu đỏ và `onError` là màu tương phản đặt lên trên.
 
 ```dart
 // lib/main.dart
@@ -403,7 +406,19 @@ flowchart TD
 Hai điểm dễ hiểu sai:
 
 - Bước 2 và 3 **thay thế nhau, không merge**: `FilledButtonTheme.of` trả style của widget `FilledButtonTheme` gần nhất, không có mới lấy `ThemeData.filledButtonTheme`. Một `FilledButtonTheme` cục bộ chỉ đặt `minimumSize` sẽ làm mất `shape` cấp app trong nhánh đó, trừ khi tự `merge`.
-- Style là `WidgetStateProperty` (tên cũ `MaterialStateProperty`, đổi ở 3.22): giá trị có thể khác theo trạng thái `pressed`, `hovered`, `disabled`…; `FilledButton.styleFrom(...)` tạo sẵn property cho các trạng thái đó.
+- Style là `WidgetStateProperty` (tên cũ `MaterialStateProperty`, đổi ở 3.22): giá trị có thể khác theo trạng thái `pressed`, `hovered`, `disabled`…; `FilledButton.styleFrom(...)` tạo sẵn property cho các trạng thái đó. Khi cần logic tinh hơn `styleFrom`, viết trực tiếp `WidgetStateProperty.resolveWith`:
+
+```dart
+final borderSide = WidgetStateProperty.resolveWith<BorderSide?>((states) {
+  if (states.contains(WidgetState.disabled)) {
+    return BorderSide(color: colors.outlineVariant);
+  }
+  if (states.contains(WidgetState.pressed)) {
+    return BorderSide(color: colors.primary, width: 2);
+  }
+  return BorderSide(color: colors.outline);
+});
+```
 
 `ThemeData.cardTheme`, `dialogTheme`, `tabBarTheme` nhận `CardThemeData`, `DialogThemeData`, `TabBarThemeData` (chuẩn hoá trong khoảng 3.27–3.35).
 
@@ -614,6 +629,113 @@ class TagChip extends StatelessWidget {
 Chuyển thể từ `compass_app/app/lib/ui/core/ui/tag_chip.dart` và `compass_app/app/lib/ui/core/themes/theme.dart`. Sample gốc khai báo `lerp(covariant ThemeExtension<TagChipTheme> other, double t)` với `if (other is! TagChipTheme) return this;`, constructor không `const`, và chip còn có icon theo nhãn cùng `BackdropFilter` làm mờ ảnh phía sau.
 
 **Kết quả:** chế độ sáng, chip trên ảnh điểm đến nền trắng mờ chữ trắng; bật dark mode, nền chip chuyển dần sang đen mờ cùng lúc với nền màn hình. Màn chi tiết chuyến đi (`BookingHeader`) đặt chip trên nền `surface` chứ không trên ảnh, nên truyền thẳng `chipColor` (đảo: sáng dùng đen mờ, tối dùng trắng mờ) và `onChipColor: colorScheme.onSurface`; tham số thắng extension như bước 3. `TagChip` dùng `?.` kèm màu dự phòng nên quên đăng ký extension vào `darkTheme` không crash nhưng âm thầm ra màu dự phòng; viết `extension<TagChipTheme>()!` thì lỗi cấu hình lộ ra ngay lần đầu chuyển tối. Chọn cách nào là đánh đổi giữa an toàn lúc chạy và phát hiện lỗi sớm.
+
+#### Custom Theme toàn app: `ThemeExtension` đa kiểu token vs `InheritedWidget` độc lập
+
+Khi dựng **Custom Theme** cho cả sản phẩm, có hai con đường chính tùy mức độ phụ thuộc vào Material:
+
+| Cách dựng Custom Theme | Khi nào chọn | Ưu / Nhược điểm |
+|---|---|---|
+| **Mở rộng `ThemeData` bằng `ThemeExtension`** *(90% dự án)* | App vẫn dùng `Scaffold`, `TextField`, `Dialog`, `NavigationBar` của Material, chỉ thêm màu ngữ nghĩa (`success`, `warning`), bo góc, khoảng cách riêng | Tận dụng sẵn `AnimatedTheme` (`lerp` mượt 200 ms), `themeMode`, component Material & trợ năng |
+| **Tự dựng `AppTheme` bằng `InheritedWidget`** *(độc lập Material)* | Design system hoàn toàn riêng (game UI, brand siêu đặc thù, hệ widget tự viết trên `package:flutter/widgets.dart`) | Tách khỏi `material_ui`, kiểm soát 100% token; đổi lại phải tự viết component và tự animate nếu muốn chuyển mượt |
+
+**1. Custom Design Tokens dùng chung bằng `ThemeExtension` (cả màu lẫn số đo `lerpDouble`):**
+
+```dart
+// lib/design_system/app_tokens.dart
+import 'dart:ui' show lerpDouble;
+import 'package:material_ui/material_ui.dart';
+
+@immutable
+class AppTokens extends ThemeExtension<AppTokens> {
+  const AppTokens({
+    required this.success,
+    required this.warning,
+    required this.cardRadius,
+  });
+
+  final Color success;
+  final Color warning;
+  final double cardRadius;
+
+  static const light = AppTokens(
+    success: Color(0xFF15803D),
+    warning: Color(0xFFB45309),
+    cardRadius: 12,
+  );
+
+  static const dark = AppTokens(
+    success: Color(0xFF4ADE80),
+    warning: Color(0xFFFBBF24),
+    cardRadius: 12,
+  );
+
+  @override
+  AppTokens copyWith({Color? success, Color? warning, double? cardRadius}) => AppTokens(
+        success: success ?? this.success,
+        warning: warning ?? this.warning,
+        cardRadius: cardRadius ?? this.cardRadius,
+      );
+
+  @override
+  AppTokens lerp(AppTokens? other, double t) {
+    if (other == null) return this;
+    return AppTokens(
+      success: Color.lerp(success, other.success, t)!,
+      warning: Color.lerp(warning, other.warning, t)!,
+      cardRadius: lerpDouble(cardRadius, other.cardRadius, t)!, // Nội suy token kiểu double
+    );
+  }
+}
+
+// Đọc gọn ở bất kỳ widget nào:
+extension AppTokensX on BuildContext {
+  AppTokens get tokens => Theme.of(this).extension<AppTokens>()!;
+}
+// Dùng trong build: DecoratedBox(decoration: BoxDecoration(color: context.tokens.success, borderRadius: BorderRadius.circular(context.tokens.cardRadius)))
+```
+
+**2. Custom Theme độc lập không dùng `material_ui` (xây thẳng trên `InheritedWidget`):**
+
+```dart
+// lib/design_system/brand_theme.dart — Chỉ cần package:flutter/widgets.dart
+import 'package:flutter/widgets.dart';
+
+@immutable
+class BrandThemeData {
+  const BrandThemeData({required this.surface, required this.accent, required this.titleStyle});
+  final Color surface;
+  final Color accent;
+  final TextStyle titleStyle;
+
+  @override
+  bool operator ==(Object other) =>
+      other is BrandThemeData &&
+      surface == other.surface &&
+      accent == other.accent &&
+      titleStyle == other.titleStyle;
+
+  @override
+  int get hashCode => Object.hash(surface, accent, titleStyle);
+}
+
+class BrandTheme extends InheritedWidget {
+  const BrandTheme({super.key, required this.data, required super.child});
+  final BrandThemeData data;
+
+  static BrandThemeData of(BuildContext context) {
+    final theme = context.dependOnInheritedWidgetOfExactType<BrandTheme>();
+    assert(theme != null, 'Thiếu BrandTheme phía trên context này.');
+    return theme!.data;
+  }
+
+  @override
+  bool updateShouldNotify(BrandTheme oldWidget) => data != oldWidget.data;
+}
+
+// Bọc gốc app: BrandTheme(data: darkBrandTheme, child: WidgetsApp(...))
+// Đọc trong widget con: final brand = BrandTheme.of(context);
+```
 
 ### 7. Dark mode: theme, darkTheme và themeMode
 
@@ -843,7 +965,19 @@ Cupertino là bộ widget theo Human Interface Guidelines của Apple. Theme c�
 | `barBackgroundColor`, `scaffoldBackgroundColor` | Nền thanh điều hướng và nền trang |
 | `applyThemeToAll` | Áp `primaryColor` cho cả những chỗ mặc định dùng màu hệ thống |
 
-Không có `ColorScheme`, thang chữ 15 kiểu, component theme hay `ThemeExtension`. Đổi lại có **màu động**: `CupertinoColors.label`, `CupertinoColors.systemBlue`… là `CupertinoDynamicColor`, chứa sẵn biến thể sáng, tối, tương phản cao và nền nâng (elevated). `CupertinoTheme.of(context)` trả theme đã `resolveFrom(context)`; màu tự lấy từ `CupertinoColors` thì gọi `CupertinoDynamicColor.resolve(color, context)`. Vì vậy `CupertinoApp` không có `darkTheme`.
+Không có `ColorScheme`, thang chữ 15 kiểu, component theme hay `ThemeExtension`. Đổi lại có **màu động**: `CupertinoColors.label`, `CupertinoColors.systemBlue`… là `CupertinoDynamicColor`, chứa sẵn biến thể sáng, tối, tương phản cao và nền nâng (elevated). `CupertinoTheme.of(context)` trả theme đã `resolveFrom(context)`; màu tự khai báo hoặc lấy từ `CupertinoColors` thì gọi `CupertinoDynamicColor.resolve(color, context)` trong `build` để tự chọn đúng biến thể theo brightness hiện tại:
+
+```dart
+const cardBg = CupertinoDynamicColor.withBrightness(
+  color: Color(0xFFFFFFFF),     // sáng
+  darkColor: Color(0xFF1C1C1E), // tối
+);
+
+// Trong build(BuildContext context):
+Container(color: CupertinoDynamicColor.resolve(cardBg, context));
+```
+
+Vì vậy `CupertinoApp` không có `darkTheme`.
 
 Hai hệ theme nối nhau: trong `MaterialApp`, `Theme` đặt sẵn `CupertinoTheme` dựng từ theme Material, nên `CupertinoSwitch`, `CupertinoDatePicker` lấy primary của Material (muốn khác thì dùng `ThemeData.cupertinoOverrideTheme`); ngược lại, `Theme.of` trong `CupertinoApp` trả `ThemeData` dựng từ theme Cupertino, nên widget Material lẻ không mang màu tím mặc định.
 
@@ -1015,13 +1149,13 @@ MaterialApp(
 7. Widget đọc vai trò qua `Theme.of(context)` và khoảng cách qua `Dimens.of(context)`.
 
 ```mermaid
-flowchart LR
-    C["(1) AppColors: ColorScheme sáng và tối"] --> TT["(2) TextTheme dùng chung"]
+flowchart TD
+    C["(1) AppColors<br/>ColorScheme sáng & tối"] --> TT["(2) TextTheme dùng chung"]
     TT --> CT["(3) inputDecorationTheme"]
-    CT --> EX["(4) ThemeExtension: TagChipTheme"]
-    EX --> APP["(5) MaterialApp.router: light, dark, system"]
-    D["(6) Dimens.of: mobile hoặc desktop"] --> W
-    APP --> W["(7) Widget đọc Theme.of và Dimens.of"]
+    CT --> EX["(4) ThemeExtension<br/>TagChipTheme"]
+    EX --> APP["(5) MaterialApp.router<br/>light, dark, system"]
+    APP --> W["(7) Widget đọc Theme.of & Dimens.of"]
+    D["(6) Dimens.of<br/>mobile hoặc desktop"] --> W
 ```
 
 **Code:**
@@ -1129,7 +1263,17 @@ class _Headline extends StatelessWidget {
 
 Chuyển thể từ `compass_app/app/lib/ui/core/themes/theme.dart`, `dimens.dart` và `compass_app/app/lib/ui/booking/widgets/booking_header.dart`. Sample viết `const InputDecorationTheme(...)`; `ThemeData` vẫn nhận kiểu này (tham số có kiểu `Object?`) nhưng lưu thành `InputDecorationThemeData`, nên code mới nên dùng thẳng `InputDecorationThemeData` như mục 5. Lớp con `_DimensMobile`, `_DimensDesktop` chỉ khai báo con số (lề ngang, lề dọc, cỡ ảnh đại diện) nên lược bỏ; sample còn có getter `edgeInsetsScreenSymmetric`, và `_Headline` gốc dùng getter này.
 
-**Kết quả:** màn chủ và màn chuyến đi theo đúng đen trắng của bản Figma; bật dark mode thì nền chuyển `#101010`, chữ trắng, chip nhãn chuyển nền đen mờ, tất cả chuyển mượt cùng nhau. Đổi thiết kế chỉ phải sửa trong `ui/core/themes/`; luật code review: ngoài thư mục này không có `Color(0x` hay số pixel khoảng cách viết tay. `compass_app` gọi thẳng `Theme.of(context)`; nhiều design system thêm extension trên `BuildContext` (`context.colors`, `context.tagChipTheme`) làm điểm truy cập ngắn, getter bên trong vẫn gọi `Theme.of` nên vẫn đăng ký phụ thuộc. Ba đánh đổi đáng chú ý của cách sample làm:
+**Kết quả:** màn chủ và màn chuyến đi theo đúng đen trắng của bản Figma; bật dark mode thì nền chuyển `#101010`, chữ trắng, chip nhãn chuyển nền đen mờ, tất cả chuyển mượt cùng nhau. Đổi thiết kế chỉ phải sửa trong `ui/core/themes/`; luật code review: ngoài thư mục này không có `Color(0x` hay số pixel khoảng cách viết tay. `compass_app` gọi thẳng `Theme.of(context)`; nhiều design system thêm extension trên `BuildContext` làm điểm truy cập ngắn (getter bên trong vẫn gọi `Theme.of` nên vẫn đăng ký phụ thuộc):
+
+```dart
+extension ThemeContextX on BuildContext {
+  ColorScheme get colors => Theme.of(this).colorScheme;
+  TextTheme get textTheme => Theme.of(this).textTheme;
+  TagChipTheme? get tagChipTheme => Theme.of(this).extension<TagChipTheme>();
+}
+```
+
+Ba đánh đổi đáng chú ý của cách sample làm:
 
 - **`ColorScheme` viết tay** giữ đúng từng màu thiết kế, nhưng vai trò không khai báo (`surfaceContainer*`, `outlineVariant`, `primaryContainer`…) lấy bằng `surface`, `onSurface`, `primary`, nên component M3 dùng các vai trò đó (`Card`, `NavigationBar`, ô nhập `filled`) gần như cùng màu nền. Cần nhiều tầng nền thì khai báo thêm vai trò, hoặc sinh bằng `fromSeed` rồi ghi đè `primary`, `surface` (mục 2).
 - **Khoảng cách là class thường chọn theo `MediaQuery`**, không phải `ThemeExtension`, vì nó đổi theo kích thước màn hình chứ không theo sáng tối hay brand; `ThemeExtension` chỉ đáng khi token đổi theo theme. Lưu ý điều kiện của sample chỉ chọn `desktop` khi chiều rộng trong khoảng 600 đến 840, màn rộng hơn lại dùng `mobile`; muốn mọi màn rộng hơn 600 dùng `desktop` thì viết `> 600 => desktop`. Breakpoint học ở [3.1.3 Responsive and Adaptive Layout](../widgets/responsive_adaptive_layout.md).

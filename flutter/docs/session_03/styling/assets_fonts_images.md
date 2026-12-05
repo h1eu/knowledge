@@ -516,17 +516,17 @@ Giới hạn mặc định **1000 ảnh** và **100 MiB** chỉ áp dụng cho k
 ```mermaid
 stateDiagram-v2
     state "Pending" as Pending
-    state "Live và keepAlive" as LiveKeep
+    state "Live & keepAlive" as LiveKeep
     state "Chỉ keepAlive" as KeepOnly
     state "Chỉ live" as LiveOnly
     [*] --> Pending: (1) putIfAbsent miss
-    Pending --> LiveKeep: (2) giải mã xong, vừa giới hạn
-    Pending --> LiveOnly: (2) ảnh lớn hơn maximumSizeBytes
-    LiveKeep --> KeepOnly: (3) gỡ listener cuối
-    KeepOnly --> LiveKeep: (4) resolve lại cùng key
-    LiveKeep --> LiveOnly: (5) bị đẩy khỏi LRU khi đang hiển thị
-    KeepOnly --> [*]: (5) LRU, evict hoặc memory pressure
-    LiveOnly --> [*]: (3) gỡ listener cuối, giải phóng bitmap
+    Pending --> LiveKeep: (2) Giải mã xong,<br/>vừa giới hạn
+    Pending --> LiveOnly: (2) Ảnh lớn hơn<br/>maximumSizeBytes
+    LiveKeep --> KeepOnly: (3) Gỡ listener cuối
+    KeepOnly --> LiveKeep: (4) Resolve lại cùng key
+    LiveKeep --> LiveOnly: (5) Bị đẩy khỏi LRU<br/>khi đang hiển thị
+    KeepOnly --> [*]: (5) LRU, evict hoặc<br/>memory pressure
+    LiveOnly --> [*]: (3) Gỡ listener cuối<br/>→ giải phóng bitmap
 ```
 
 ```dart
@@ -612,7 +612,19 @@ class CommentAvatar extends StatelessWidget {
 | `frameBuilder(context, child, int? frame, bool wasSynchronouslyLoaded)` | mọi constructor | Placeholder, hiệu ứng hiện dần; `frame == null` là chưa có frame nào |
 | `errorBuilder(context, error, stackTrace)` | mọi constructor | Widget thay thế khi tải hoặc giải mã lỗi; có nó thì lỗi không bị báo lên `FlutterError` như lỗi chưa xử lý |
 
-`wasSynchronouslyLoaded` là `true` khi ảnh trúng cache ngay lúc resolve: khi đó đừng chạy hiệu ứng hiện dần, kẻo ảnh "nháy". `gaplessPlayback: true` giữ ảnh cũ trong lúc provider mới đang tải.
+`wasSynchronouslyLoaded` là `true` khi ảnh trúng cache ngay lúc resolve: khi đó đừng chạy hiệu ứng hiện dần, kẻo ảnh "nháy". `gaplessPlayback: true` giữ ảnh cũ trong lúc provider mới đang tải. Khi hiện tiến độ tải với `loadingBuilder`, luôn kiểm tra `expectedTotalBytes != null` vì server không phải lúc nào cũng gửi header `Content-Length`:
+
+```dart
+Image.network(
+  photoUrl,
+  loadingBuilder: (context, child, progress) {
+    if (progress == null) return child; // Đã tải xong
+    final total = progress.expectedTotalBytes;
+    final ratio = total != null ? progress.cumulativeBytesLoaded / total : null;
+    return Center(child: Text(ratio != null ? '${(ratio * 100).round()}%' : 'Đang tải...'));
+  },
+)
+```
 
 **`precacheImage(provider, context)`** resolve provider với cấu hình của context, trả về `Future` hoàn thành khi ảnh đã giải mã (hoặc lỗi), giữ listener tới hết frame rồi gỡ, nên ảnh nằm lại trong keepAlive. Widget hiển thị sau đó phải dùng **cùng key** (cùng provider, URL/tên, `cacheWidth`).
 
@@ -1065,6 +1077,14 @@ Image.memory(_avatarBytes, cacheWidth: avatarPx)
 - [6.1.3 File System and Path Provider](../../session_06/storage/files_path_provider.md): nguồn file cho `Image.file`.
 - [10.2.1 Memory Management and Profiling](../../session_10/performance/memory_profiling.md): đo bộ nhớ native của ảnh, phân biệt Dart heap và RAM của process.
 - [12.1.1 Flavors and Environments](../../session_12/release/flavors_environments.md): asset theo flavor.
+
+## Developer Curiosity Checklist
+
+- Tại sao một ảnh JPEG nặng 1,5 MB trên đĩa lại có thể chiếm tới ~46 MiB RAM khi hiển thị trong ô `width: 180, height: 180`, và vì sao Dart heap trong DevTools vẫn trông bình thường?
+- Giới hạn mặc định 100 MiB của `ImageCache` có ngăn được OOM khi màn hình đang hiển thị 20 ảnh lớn cùng lúc không? Vì sao?
+- Khác biệt giữa `cacheWidth: 180` mặc định và `cacheWidth: 180, useLogicalCacheSize: true` (Flutter 3.50+) trên máy có `devicePixelRatio == 3.0` là gì?
+- Vì sao gọi `precacheImage(NetworkImage(url), context)` rồi hiển thị bằng `Image.network(url, cacheWidth: 512)` lại khiến ảnh bị tải và giải mã hai lần?
+- Khi ghi đè ảnh đại diện mới vào cùng một URL hoặc cùng đường dẫn file, vì sao `Image` vẫn hiện ảnh cũ và hai cách khắc phục là gì?
 
 ## Tham khảo
 

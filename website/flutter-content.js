@@ -14442,7 +14442,7 @@ setState(() =&gt; _event.tasks.add(EventTask(text: 'Mang theo áo mưa')));
       'Thiết kế được màn hình chuyển từ danh sách sang master-detail khi cửa sổ rộng, có xử lý SafeArea, text scaling, input chuột và bàn phím, foldable.'
     ],
     knowledgeGap: 'Không hiểu constraints khiến developer đặt width: 100 rồi ngạc nhiên khi widget phủ cả màn hình, rải SizedBox và shrinkWrap khắp nơi để "chữa" lỗi overflow, và để chữ tràn khỏi màn hình mà bản release không báo gì khi người dùng phóng cỡ chữ. Không phân biệt responsive và adaptive dẫn tới logic "isTablet" theo loại thiết bị, vỡ giao diện khi chia đôi màn hình hoặc mở foldable, khoá dọc màn hình làm app bị letterbox trên tablet, và màn master-detail mất mục đang chọn khi xoay máy.',
-    updatedAt: '2026-11-30',
+    updatedAt: '2026-12-05',
     readTime: '34 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -14474,7 +14474,7 @@ Row(
   <li>Thiết kế được màn hình chuyển từ danh sách sang master-detail khi cửa sổ rộng, có xử lý SafeArea, text scaling, input chuột và bàn phím, foldable.</li>
 </ul>
 
-<h2>Responsive và adaptive layout là gì?</h2>
+<h2>Responsive and Adaptive Layout là gì?</h2>
 
 <p><strong>Layout</strong> trong Flutter là một lượt đi qua cây render, trong đó mỗi node nhận <strong>constraints</strong> (giới hạn kích thước) từ cha, tự chọn kích thước trong giới hạn đó và báo lên, còn <strong>cha đặt vị trí</strong> cho con. Trên nền đó, <strong>responsive layout</strong> là điều chỉnh kích thước và cách xếp phần tử theo constraints được cấp, còn <strong>adaptive layout</strong> là chọn cấu trúc UI và cách tương tác hợp với không gian cửa sổ, thiết bị nhập và platform.</p>
 
@@ -14686,12 +14686,12 @@ void main() {
 
 <div class="mermaid">
 flowchart TD
-    A["(1) Align: khung lỏng 0-W"] --&gt; B["(2) ConstrainedBox: rộng 0-min(W, 720)"]
-    B --&gt; C["(3) AspectRatio 16/9: khung chặt rộng x rộng/1.78"]
+    A["(1) Align&lt;br/&gt;khung lỏng 0–W"] --&gt; B["(2) ConstrainedBox&lt;br/&gt;rộng 0–min(W, 720)"]
+    B --&gt; C["(3) AspectRatio 16/9&lt;br/&gt;khung chặt rộng × rộng/1.78"]
     C --&gt; D["(4) Stack"]
-    D --&gt; E["Positioned.fill: Image chặt bằng Stack"]
-    D --&gt; F["Positioned top-left: nhãn Video, khung không giới hạn"]
-    D -.-&gt;|"(5) kích thước đi lên, Align đặt vị trí"| A
+    D --&gt; E["Positioned.fill&lt;br/&gt;Image chặt bằng Stack"]
+    D --&gt; F["Positioned top-left&lt;br/&gt;nhãn Video, khung vô hạn"]
+    D -.-&gt;|"(5) kích thước đi lên,&lt;br/&gt;Align đặt vị trí"| A
 </div>
 
 <p><strong>Code</strong> (<code>Colors</code> và widget Material đến từ package <code>material_ui</code>, xem <a href="../styling/material_cupertino_styling.md" target="_blank" rel="noopener">3.2.1 Material 3 and Cupertino Styling</a>; widget layout nằm trong <code>package:flutter/widgets.dart</code>):</p>
@@ -14772,22 +14772,21 @@ class ArticleCover extends StatelessWidget {
 
 <div class="mermaid">
 sequenceDiagram
-    participant P as "SliverPadding + SizedBox"
-    participant R as "Row (RenderFlex)"
-    participant I as Ảnh 80x80
+    participant P as Cha (350×80)
+    participant R as Row
+    participant I as Ảnh
     participant A as Ô chọn
-    participant E as Expanded Column
-    P-&gt;&gt;R: (1) rộng chặt 350, cao chặt 80
-    R-&gt;&gt;I: (2) lượt 1, rộng 0-vô hạn, cao 0-80
-    I--&gt;&gt;R: 80x80
-    R-&gt;&gt;A: (2) lượt 1, rộng 0-vô hạn, cao 0-80
-    A--&gt;&gt;R: 24x24
-    Note over R: (3) 80 + 24 + 2x20 = 144, còn 206 cho flex
-    R-&gt;&gt;E: (4) lượt 2, rộng chặt 206
-    E--&gt;&gt;R: 206x80
-    Note over R: (5) Row chọn 350x80
-    Note over R: (6) đặt con theo start và center
-    Note over R,E: (7) không có Expanded thì chỗ trống âm, báo overflow
+    participant E as Expanded
+    P-&gt;&gt;R: (1) Khung chặt 350×80
+    R-&gt;&gt;I: (2) Lượt 1: rộng 0–∞, cao 0–80
+    I--&gt;&gt;R: 80×80
+    R-&gt;&gt;A: (2) Lượt 1: rộng 0–∞, cao 0–80
+    A--&gt;&gt;R: 24×24
+    Note over R: (3) 80 + 24 + 2×20 = 144 → còn 206 cho flex
+    R-&gt;&gt;E: (4) Lượt 2: rộng chặt 206
+    E--&gt;&gt;R: 206×80
+    Note over R: (5)(6) Row chọn 350×80, đặt con theo start &amp; center
+    Note over R,E: (7) Bỏ Expanded → chỗ trống âm → overflow
 </div>
 
 <p><strong>Code</strong> (<code>Activity</code> là model của sample, có <code>name</code>, <code>timeOfDay</code>, <code>imageUrl</code>, <code>ref</code>; <code>CustomCheckbox</code> là ô chọn tròn 24×24 của sample):</p>
@@ -14860,6 +14859,21 @@ class ActivityEntry extends StatelessWidget {
 <p>Chuyển thể từ <code>compass_app/app/lib/ui/activities/widgets/activity_entry.dart</code>: sample dùng <code>CachedNetworkImage</code> và <code>SizedBox(width: 20)</code> giữa các con; ở đây đổi thành <code>Image.network</code> và <code>spacing: 20</code> cho gọn, cách chia chỗ không đổi.</p>
 
 <div class="callout callout-tip"><span class="callout-icon">💡</span><div class="callout-body">Quy tắc nhanh khi viết <code>Row</code>: phần tử có nội dung <strong>thay đổi độ dài</strong> (tên, địa chỉ, mô tả) thì bọc <code>Expanded</code>/<code>Flexible</code>; phần tử <strong>cố định</strong> (icon, avatar, ô chọn, nút) để trần. Số phần tử thay đổi và phải xuống dòng thì dùng <code>Wrap</code>.</div></div>
+
+<p><strong>Khi nào chọn <code>Flexible</code> thay vì <code>Expanded</code>?</strong> Khi muốn phần tử đứng sau <strong>bám sát</strong> nội dung ngắn, nhưng vẫn cắt gọn nội dung dài để không overflow. Ví dụ tên tác giả kèm huy hiệu xác minh ngay sát sau tên:</p>
+
+<pre data-lang="dart"><code>// author_badge_row.dart
+Row(
+  spacing: 6,
+  children: [
+    // Dùng Expanded: icon bị đẩy ra tít mép phải khi tên ngắn.
+    // Dùng Flexible (FlexFit.loose): tên ngắn → co vừa chữ, icon bám sát; tên dài → cắt "…".
+    Flexible(
+      child: Text(authorName, maxLines: 1, overflow: TextOverflow.ellipsis),
+    ),
+    const Icon(Icons.verified, size: 16),
+  ],
+)</code></pre>
 
 <h3>5. Lỗi layout hay gặp và cách đọc</h3>
 
@@ -14956,6 +14970,8 @@ class ActivityEntry extends StatelessWidget {
 </table>
 
 <p><code>shrinkWrap: true</code> là cách "chữa cháy" phổ biến và đắt nhất: biến danh sách lazy thành danh sách dựng hết. Trộn header, lưới, danh sách trong một vùng cuộn thì dùng <code>CustomScrollView</code> với sliver; <code>SingleChildScrollView</code> hợp với nội dung ít (form), <code>ListView.builder</code> hợp với danh sách dài vì chỉ dựng item đang thấy.</p>
+
+<p><strong><code>IntrinsicHeight</code> và <code>IntrinsicWidth</code>:</strong> Khi một <code>Row</code> nằm trong vùng cuộn dọc (<code>ListView</code> hay <code>SingleChildScrollView</code>), chiều cao nhận vào là vô hạn nên <code>crossAxisAlignment: CrossAxisAlignment.stretch</code> sẽ báo lỗi <code>BoxConstraints forces an infinite height</code>. Bọc <code>Row</code> bằng <code>IntrinsicHeight</code> buộc Flutter chạy thêm một lượt đo chiều cao tự nhiên của từng con rồi giao chiều cao chặt bằng con cao nhất (giúp hai cột/thẻ cạnh nhau hoặc <code>VerticalDivider</code> cao bằng nhau). Vì phá vỡ quy tắc một lượt layout (lồng sâu có thể tốn <code>O(N²)</code>), chỉ dùng cho một khối đơn lẻ nhỏ (như form hoặc cặp thẻ tổng quan), tránh đặt bên trong item của danh sách dài.</p>
 
 <h3>7. Responsive: đo không gian bằng MediaQuery và LayoutBuilder</h3>
 
@@ -15097,11 +15113,88 @@ class DestinationGrid extends StatelessWidget {
 
 <p><strong>Text scaling.</strong> Cỡ chữ hệ thống đến qua <code>MediaQuery.textScalerOf(context)</code>, kiểu <code>TextScaler</code> (từ Flutter 3.16, thay <code>textScaleFactor</code> để hỗ trợ phóng chữ phi tuyến của Android 14). Với layout: để chiều cao đi lên từ chữ thay vì cố định, mọi <code>Row</code> có chữ cần phương án khi chữ to gấp đôi (<code>Expanded</code> + <code>maxLines</code>, hoặc <code>Wrap</code>), và chỉ dùng <code>MediaQuery.withClampedTextScaling(maxScaleFactor: ...)</code> khi thật sự không còn cách, vì nó giảm khả năng tiếp cận.</p>
 
+<div class="callout callout-tip"><span class="callout-icon">💡</span><div class="callout-body"><strong>Kiểm thử nhanh mà không cần mở nhiều máy ảo:</strong> Chạy app trên desktop/web rồi kéo cửa sổ liên tục từ 360 tới 1600px để soi lỗi ở giữa các breakpoint. Để kiểm thử phóng chữ 200% ngay trong Widget Test (<a href="../../session_11/testing/widget_golden_testing.md" target="_blank" rel="noopener">11.1.2 Widget Testing and Golden Tests</a>), đặt <code>tester.view.physicalSize = const Size(360, 640); tester.view.devicePixelRatio = 1.0;</code> và bọc widget bằng <code>MediaQuery(data: const MediaQueryData(textScaler: TextScaler.linear(2.0)), child: ...)</code> — mọi lỗi <code>RenderFlex overflowed</code> sẽ làm bài test đỏ ngay lập tức.</div></div>
+
 <h3>9. Adaptive: cấu trúc UI theo không gian, input và platform</h3>
 
 <p>Responsive trả lời "xếp các phần tử thế nào cho vừa"; adaptive trả lời "với không gian và cách tương tác này, <strong>bố cục nào</strong> tốt nhất". Docs Flutter đề xuất ba bước: <strong>Abstract</strong> (tách dữ liệu dùng chung khỏi widget cụ thể), <strong>Measure</strong> (<code>MediaQuery.sizeOf</code> hoặc <code>LayoutBuilder</code>, mục 7), <strong>Branch</strong> (chọn breakpoint, dựng phiên bản UI tương ứng). Rẽ nhánh theo <strong>kích thước cửa sổ</strong>, không theo <strong>loại thiết bị</strong>: tablet chia đôi màn hình có cửa sổ hẹp hơn điện thoại, foldable mở ra khi app đang chạy, cửa sổ desktop bị kéo về 400 pixel.</p>
 
-<p>Ví dụ thường gặp nhất là <strong>thanh điều hướng</strong>: khai báo danh sách đích một lần; đọc <code>MediaQuery.sizeOf(context).width</code>; dưới 600 dựng <code>Scaffold(bottomNavigationBar: NavigationBar(...))</code>, từ 600 dựng <code>Row</code> gồm <code>NavigationRail</code>, <code>VerticalDivider(width: 1)</code> và <code>Expanded</code> chứa trang. Tab đang chọn nằm trong <code>State</code> <strong>trên</strong> chỗ rẽ nhánh nên không mất khi mở foldable hay kéo cửa sổ qua mốc. Sample <code>material_3_demo</code> (<code>lib/src/home.dart</code>) làm đúng như vậy với mốc riêng: <code>screenIndex</code> nằm trong <code>_HomeState</code>, cửa sổ rộng hơn <code>mediumWidthBreakpoint</code> (1000) thì <code>NavigationBar</code> chuyển thành <code>NavigationRail</code> qua một animation, rộng hơn <code>largeWidthBreakpoint</code> (1500) thì rail mở rộng (<code>extended: true</code>) và nhóm nút cài đặt ở cuối rail chuyển sang dạng đầy đủ (<code>ExpandedTrailingActions</code>). Sample đọc <code>MediaQuery.of(context).size</code>; code mới nên dùng <code>sizeOf</code>.</p>
+<p>Ví dụ thường gặp nhất là <strong>thanh điều hướng</strong>: khai báo danh sách đích một lần; đọc <code>MediaQuery.widthOf(context)</code>; dưới 600 dựng <code>Scaffold(bottomNavigationBar: NavigationBar(...))</code>, từ 600 dựng <code>Row</code> gồm <code>NavigationRail</code>, <code>VerticalDivider(width: 1)</code> và <code>Expanded</code> chứa trang. Tab đang chọn nằm trong <code>State</code> <strong>trên</strong> chỗ rẽ nhánh nên không mất khi mở foldable hay kéo cửa sổ qua mốc. Sample <code>material_3_demo</code> (<code>lib/src/home.dart</code>) làm đúng như vậy với mốc riêng: <code>screenIndex</code> nằm trong <code>_HomeState</code>, cửa sổ rộng hơn <code>mediumWidthBreakpoint</code> (1000) thì <code>NavigationBar</code> chuyển thành <code>NavigationRail</code> qua một animation, rộng hơn <code>largeWidthBreakpoint</code> (1500) thì rail mở rộng (<code>extended: true</code>) và nhóm nút cài đặt ở cuối rail chuyển sang dạng đầy đủ (<code>ExpandedTrailingActions</code>). Sample đọc <code>MediaQuery.of(context).size</code>; code mới nên dùng <code>widthOf</code> hoặc <code>sizeOf</code>.</p>
+
+<h4>Ví dụ: thanh điều hướng thích ứng theo 3 bước Abstract → Measure → Branch</h4>
+
+<p><strong>Bài toán:</strong> App có 3 mục chính (<em>Khám phá</em>, <em>Đã lưu</em>, <em>Hồ sơ</em>). Cửa sổ hẹp (&lt; 600) dùng <code>NavigationBar</code> ở đáy; từ 600 dùng <code>NavigationRail</code> bên trái; từ 1200 mở rộng <code>NavigationRail</code> (<code>extended: true</code>). Chuyển kích thước cửa sổ không được làm mất tab đang chọn.</p>
+
+<pre data-lang="dart"><code>// adaptive_nav_scaffold.dart
+import 'package:material_ui/material_ui.dart';
+
+class _NavDest {
+  const _NavDest(this.label, this.icon);
+  final String label;
+  final IconData icon;
+}
+
+class AdaptiveNavScaffold extends StatefulWidget {
+  const AdaptiveNavScaffold({super.key, required this.pages});
+  final List&lt;Widget&gt; pages;
+
+  @override
+  State&lt;AdaptiveNavScaffold&gt; createState() =&gt; _AdaptiveNavScaffoldState();
+}
+
+class _AdaptiveNavScaffoldState extends State&lt;AdaptiveNavScaffold&gt; {
+  // Abstract: khai báo đích một lần, state đặt TRÊN chỗ rẽ nhánh.
+  static const _destinations = [
+    _NavDest('Khám phá', Icons.explore_outlined),
+    _NavDest('Đã lưu', Icons.bookmark_outline),
+    _NavDest('Hồ sơ', Icons.person_outline),
+  ];
+
+  int _selectedIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final width = MediaQuery.widthOf(context); // Measure: đo chiều rộng cửa sổ
+    final body = IndexedStack(index: _selectedIndex, children: widget.pages);
+
+    if (width &lt; 600) { // Branch 1: Compact → NavigationBar ở đáy
+      return Scaffold(
+        body: body,
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: _selectedIndex,
+          onDestinationSelected: (i) =&gt; setState(() =&gt; _selectedIndex = i),
+          destinations: [
+            for (final d in _destinations)
+              NavigationDestination(icon: Icon(d.icon), label: d.label),
+          ],
+        ),
+      );
+    }
+
+    // Branch 2: Medium / Expanded / Large → NavigationRail bên trái
+    return Scaffold(
+      body: SafeArea(
+        child: Row(
+          children: [
+            NavigationRail(
+              extended: width &gt;= 1200, // Large trở lên hiện nhãn ngay cạnh icon
+              selectedIndex: _selectedIndex,
+              onDestinationSelected: (i) =&gt; setState(() =&gt; _selectedIndex = i),
+              destinations: [
+                for (final d in _destinations)
+                  NavigationRailDestination(icon: Icon(d.icon), label: Text(d.label)),
+              ],
+            ),
+            const VerticalDivider(width: 1),
+            Expanded(child: body),
+          ],
+        ),
+      ),
+    );
+  }
+}</code></pre>
+
+<p><strong>Kết quả:</strong> Kéo cửa sổ từ 400 → 900 → 1300px: thanh điều hướng chuyển mượt từ đáy sang rail thu gọn rồi rail mở rộng, tab đang chọn và trạng thái bên trong <code>IndexedStack</code> được giữ nguyên.</p>
 
 <p><strong>Input.</strong> Widget Material đã hỗ trợ hover, focus, con trỏ chuột, điều hướng bằng Tab; widget tự vẽ thì tự thêm <code>MouseRegion</code> (con trỏ, hover), <code>FocusableActionDetector</code> (gộp focus, hover, phím tắt), <code>Shortcuts</code> + <code>Actions</code> + <code>Intent</code> cho phím tắt của một nhánh cây (vd <code>SingleActivator(LogicalKeyboardKey.keyN, control: true)</code>, chỉ chạy khi nhánh có focus); <code>VisualDensity</code> trong <code>ThemeData</code> làm control gọn hơn khi dùng chuột. Docs khuyên <strong>làm tốt cảm ứng trước</strong>, rồi thêm chuột và bàn phím như phần tăng tốc.</p>
 
@@ -15131,7 +15224,33 @@ class DestinationGrid extends StatelessWidget {
 
 <ol>
   <li><strong>Danh sách chuyển sang master-detail trên cửa sổ rộng</strong> (bài toán chính, code bên dưới).</li>
-  <li><strong>Form đăng nhập cuộn được khi bàn phím mở:</strong> <code>LayoutBuilder</code> → <code>SingleChildScrollView</code> → <code>ConstrainedBox(constraints: BoxConstraints(minHeight: constraints.maxHeight))</code>. Đủ chỗ thì form cao bằng màn, nút ở đáy; bàn phím mở thì cuộn thay vì overflow (pattern trong API docs của <code>SingleChildScrollView</code>).</li>
+  <li><strong>Form đăng nhập cuộn được khi bàn phím mở (nút neo đáy khi đủ chỗ):</strong> <code>LayoutBuilder</code> lấy chiều cao khả dụng của viewport, <code>ConstrainedBox(minHeight: constraints.maxHeight)</code> ép form cao ít nhất bằng màn hình, và <code>IntrinsicHeight</code> cho phép <code>Spacer()</code> đẩy nút "Đăng nhập" xuống đáy mà vẫn cuộn gọn khi bàn phím trượt lên (pattern chính thức trong API docs của <code>SingleChildScrollView</code>):</li>
+</ol>
+
+<pre data-lang="dart"><code>// scrollable_bottom_cta_form.dart
+LayoutBuilder(
+  builder: (context, constraints) =&gt; SingleChildScrollView(
+    padding: const EdgeInsets.all(24),
+    child: ConstrainedBox(
+      constraints: BoxConstraints(minHeight: constraints.maxHeight - 48),
+      child: IntrinsicHeight(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const EmailField(),
+            const SizedBox(height: 16),
+            const PasswordField(),
+            const Spacer(), // Đủ chỗ → đẩy nút xuống đáy; bàn phím mở → co về 0 và cuộn được
+            const SizedBox(height: 24),
+            FilledButton(onPressed: _submit, child: const Text('Đăng nhập')),
+          ],
+        ),
+      ),
+    ),
+  ),
+)</code></pre>
+
+<ol>
   <li><strong>Split view kéo được trên desktop:</strong> sample <code>desktop_photo_search</code> đặt cây kết quả tìm kiếm ảnh bên trái, chi tiết ảnh bên phải, trong widget <code>Split</code> tự viết (<code>lib/src/widgets/split.dart</code>). <code>Split</code> dùng <code>LayoutBuilder</code> lấy bề rộng, nhân với <code>firstFraction</code> (khởi đầu 0.4) để ra bề rộng từng pane, giao mỗi pane một <code>SizedBox</code> chặt; vạch chia rộng 10 bắt <code>onHorizontalDragUpdate</code> và cập nhật <code>firstFraction</code> trong <code>setState</code>. Sample chưa đổi con trỏ chuột trên vạch chia; app thật nên bọc nó bằng <code>MouseRegion(cursor: SystemMouseCursors.resizeColumn)</code> (mục 9, Input).</li>
   <li><strong>Foldable mở dạng sách:</strong> có <code>hinge</code>/<code>fold</code> dọc trong <code>MediaQuery.displayFeaturesOf</code> thì đặt hai pane hai bên <code>bounds</code> của nó thay vì chia đôi theo tỉ lệ.</li>
 </ol>
@@ -15145,7 +15264,7 @@ class DestinationGrid extends StatelessWidget {
 <p><strong>Luồng chạy:</strong></p>
 
 <ol>
-  <li><code>BookBrowserScreen.build</code> đọc <code>MediaQuery.sizeOf(context).width</code> và phân loại thành <code>WindowWidthClass</code>.</li>
+  <li><code>BookBrowserScreen.build</code> đọc <code>MediaQuery.widthOf(context)</code> và phân loại thành <code>WindowWidthClass</code>.</li>
   <li>Rẽ nhánh: <code>expanded</code> trở lên → hai pane; còn lại → một pane.</li>
   <li>Hai pane: <code>Row</code> gồm <code>SizedBox(width: 360)</code> chứa danh sách (con không flex), đường kẻ dọc, <code>Expanded</code> chứa chi tiết. <code>crossAxisAlignment: stretch</code> cho hai pane chiều cao chặt bằng <code>Row</code>; thiếu nó, chi tiết ngắn trong <code>SingleChildScrollView</code> co theo nội dung và bị căn giữa theo chiều dọc.</li>
   <li>Chạm một cuốn → <code>setState</code> gán <code>_selectedBookId</code>; danh sách tô sáng cuốn đó, pane phải hiện chi tiết.</li>
@@ -15160,7 +15279,7 @@ sequenceDiagram
     participant S as BookBrowserScreen State
     participant L as BookList
     participant D as BookDetailsPane
-    W-&gt;&gt;S: (1) sizeOf, width 1024
+    W-&gt;&gt;S: (1) widthOf → width 1024
     Note over S: (2) expanded, dựng hai pane
     S-&gt;&gt;L: (3) rộng chặt 360
     S-&gt;&gt;D: (3) Expanded, rộng chặt 663
@@ -15192,9 +15311,9 @@ enum WindowWidthClass {
         _ =&gt; extraLarge,
       };
 
-  /// (1) Chỉ rebuild khi kích thước cửa sổ đổi, không rebuild khi bàn phím bật.
+  /// (1) Chỉ rebuild khi chiều rộng cửa sổ đổi (Flutter 3.35+, hẹp hơn sizeOf).
   static WindowWidthClass of(BuildContext context) =&gt;
-      fromWidth(MediaQuery.sizeOf(context).width);
+      fromWidth(MediaQuery.widthOf(context));
 
   bool get showsTwoPanes =&gt; index &gt;= expanded.index;
 }</code></pre>
@@ -15594,6 +15713,7 @@ SizedBox(height: 48, child: Text(book.title));</code></pre>
   <li><code>Expanded</code> và <code>Flexible</code> khác nhau ở dòng nào trong <code>_constraintsForFlexChild</code>?</li>
   <li>Khi nào <code>LayoutBuilder</code> và <code>MediaQuery.sizeOf</code> cho hai con số khác nhau, và bạn tin con số nào cho quyết định nào?</li>
   <li>Trong ví dụ master-detail, điều gì xảy ra với sách đang chọn nếu <code>_selectedBookId</code> nằm trong <code>BookList</code>?</li>
+  <li>Vì sao nên bọc <code>SafeArea</code> quanh <code>body</code> của <code>Scaffold</code> thay vì bọc cả <code>Scaffold</code>?</li>
 </ul>
 
 <h2>Tham khảo</h2>
@@ -15624,7 +15744,7 @@ SizedBox(height: 48, child: Text(book.title));</code></pre>
     status: 'published',
     difficulty: 'intermediate',
     estimatedReadingTime: '29 phút',
-    depth: 'standard',
+    depth: 'deep-dive',
     tags: ['flutter', 'session-03', 'theming', 'material3', 'cupertino', 'color-scheme', 'theme-extension', 'dark-mode', 'design-system', 'material-ui'],
     domain: 'Flutter Development',
     module: 'Session 03: Widgets & UI Foundations',
@@ -15638,7 +15758,7 @@ SizedBox(height: 48, child: Text(book.title));</code></pre>
       'Xử lý được việc chuyển app từ package:flutter/material.dart và cupertino.dart sang package material_ui và cupertino_ui sau khi Material và Cupertino tách khỏi framework.'
     ],
     knowledgeGap: 'Không hiểu theme, developer viết Color(0xFF...) và fontSize thẳng vào từng widget nên bật dark mode thì chữ tối nằm trên nền tối, đổi màu thương hiệu phải sửa hàng trăm chỗ, nút Material vẫn mang màu tím mặc định vì ColorScheme chưa bao giờ được truyền vào MaterialApp, còn màu riêng của thiết kế (nền chip nhãn trên ảnh, màu biểu đồ) bị nhét vào một vai trò Material không liên quan nên sai khi chuyển sáng tối. Không theo dõi việc tách Material khỏi framework thì nâng Flutter lên 3.50 sẽ gặp hàng loạt cảnh báo deprecated, và trộn hai import cũ mới làm lỗi kiểu khó hiểu như ColorScheme không gán được cho ColorScheme.',
-    updatedAt: '2026-11-30',
+    updatedAt: '2026-12-05',
     readTime: '29 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -15947,18 +16067,18 @@ abstract final class AppTheme {
 sequenceDiagram
     participant OS as Hệ điều hành
     participant App as MaterialApp
-    participant T as AnimatedTheme và Theme
+    participant T as AnimatedTheme
     participant Card as BookingSummaryCard
     participant Btn as FilledButton
-    App-&gt;&gt;T: (1) chọn ThemeData theo themeMode, bọc cây con
-    Card-&gt;&gt;T: (2) Theme.of(context), đăng ký dependent
+    App-&gt;&gt;T: (1) Chọn ThemeData theo themeMode
+    Card-&gt;&gt;T: (2) Theme.of(context) → đăng ký dependent
     T--&gt;&gt;Card: (3) ThemeData đã localize TextTheme
-    Note over Card: (4) đọc surfaceContainerLow, titleLarge, bodyLarge, onSurfaceVariant
-    Btn-&gt;&gt;T: (5) style widget, rồi FilledButtonTheme, rồi mặc định M3
-    OS-&gt;&gt;App: (6) bật dark mode, platformBrightness đổi
-    App-&gt;&gt;T: (7) chọn darkTheme, lerp trong 200 ms
-    T-&gt;&gt;Card: (8) updateShouldNotify true, build lại
-    T-&gt;&gt;Btn: (8) build lại với primary mới
+    Note over Card: (4) Đọc surfaceContainerLow,&lt;br/&gt;titleLarge, bodyLarge, onSurfaceVariant
+    Btn-&gt;&gt;T: (5) style widget → FilledButtonTheme → mặc định M3
+    OS-&gt;&gt;App: (6) Bật dark mode → platformBrightness đổi
+    App-&gt;&gt;T: (7) Chọn darkTheme → lerp trong 200 ms
+    T-&gt;&gt;Card: (8) updateShouldNotify = true → build lại
+    T-&gt;&gt;Btn: (8) Build lại với primary mới
 </div>
 
 <p><strong>Code:</strong></p>
@@ -15999,6 +16119,8 @@ abstract final class AppColors {
     onError: AppColors.red1,
   );
 }</code></pre>
+
+<div class="callout callout-note"><span class="callout-icon">ℹ️</span><div class="callout-body"><code>compass_app</code> cố ý đặt <code>error</code> là trắng/đen và <code>onError</code> là đỏ (dùng cho chữ lỗi trên nền trang), <strong>ngược</strong> với quy ước chuẩn của Material 3 (<code>error</code> là nền đỏ, <code>onError</code> là chữ trắng). Trong app thật, nếu bạn tô nền nút phá huỷ bằng <code>colors.error</code> (như nút "Huỷ lịch" ở mục 5), hãy giữ <code>error</code> là màu đỏ và <code>onError</code> là màu tương phản đặt lên trên.</div></div>
 
 <pre data-lang="dart"><code>// lib/main.dart
 import 'package:material_ui/material_ui.dart';
@@ -16109,8 +16231,18 @@ flowchart TD
 
 <ul>
   <li>Bước 2 và 3 <strong>thay thế nhau, không merge</strong>: <code>FilledButtonTheme.of</code> trả style của widget <code>FilledButtonTheme</code> gần nhất, không có mới lấy <code>ThemeData.filledButtonTheme</code>. Một <code>FilledButtonTheme</code> cục bộ chỉ đặt <code>minimumSize</code> sẽ làm mất <code>shape</code> cấp app trong nhánh đó, trừ khi tự <code>merge</code>.</li>
-  <li>Style là <code>WidgetStateProperty</code> (tên cũ <code>MaterialStateProperty</code>, đổi ở 3.22): giá trị có thể khác theo trạng thái <code>pressed</code>, <code>hovered</code>, <code>disabled</code>…; <code>FilledButton.styleFrom(...)</code> tạo sẵn property cho các trạng thái đó.</li>
+  <li>Style là <code>WidgetStateProperty</code> (tên cũ <code>MaterialStateProperty</code>, đổi ở 3.22): giá trị có thể khác theo trạng thái <code>pressed</code>, <code>hovered</code>, <code>disabled</code>…; <code>FilledButton.styleFrom(...)</code> tạo sẵn property cho các trạng thái đó. Khi cần logic tinh hơn <code>styleFrom</code>, viết trực tiếp <code>WidgetStateProperty.resolveWith</code>:</li>
 </ul>
+
+<pre data-lang="dart"><code>final borderSide = WidgetStateProperty.resolveWith&lt;BorderSide?&gt;((states) {
+  if (states.contains(WidgetState.disabled)) {
+    return BorderSide(color: colors.outlineVariant);
+  }
+  if (states.contains(WidgetState.pressed)) {
+    return BorderSide(color: colors.primary, width: 2);
+  }
+  return BorderSide(color: colors.outline);
+});</code></pre>
 
 <p><code>ThemeData.cardTheme</code>, <code>dialogTheme</code>, <code>tabBarTheme</code> nhận <code>CardThemeData</code>, <code>DialogThemeData</code>, <code>TabBarThemeData</code> (chuẩn hoá trong khoảng 3.27–3.35).</p>
 
@@ -16313,6 +16445,126 @@ class TagChip extends StatelessWidget {
 <p>Chuyển thể từ <code>compass_app/app/lib/ui/core/ui/tag_chip.dart</code> và <code>compass_app/app/lib/ui/core/themes/theme.dart</code>. Sample gốc khai báo <code>lerp(covariant ThemeExtension&lt;TagChipTheme&gt; other, double t)</code> với <code>if (other is! TagChipTheme) return this;</code>, constructor không <code>const</code>, và chip còn có icon theo nhãn cùng <code>BackdropFilter</code> làm mờ ảnh phía sau.</p>
 
 <p><strong>Kết quả:</strong> chế độ sáng, chip trên ảnh điểm đến nền trắng mờ chữ trắng; bật dark mode, nền chip chuyển dần sang đen mờ cùng lúc với nền màn hình. Màn chi tiết chuyến đi (<code>BookingHeader</code>) đặt chip trên nền <code>surface</code> chứ không trên ảnh, nên truyền thẳng <code>chipColor</code> (đảo: sáng dùng đen mờ, tối dùng trắng mờ) và <code>onChipColor: colorScheme.onSurface</code>; tham số thắng extension như bước 3. <code>TagChip</code> dùng <code>?.</code> kèm màu dự phòng nên quên đăng ký extension vào <code>darkTheme</code> không crash nhưng âm thầm ra màu dự phòng; viết <code>extension&lt;TagChipTheme&gt;()!</code> thì lỗi cấu hình lộ ra ngay lần đầu chuyển tối. Chọn cách nào là đánh đổi giữa an toàn lúc chạy và phát hiện lỗi sớm.</p>
+
+<h4>Custom Theme toàn app: <code>ThemeExtension</code> đa kiểu token vs <code>InheritedWidget</code> độc lập</h4>
+
+<p>Khi dựng <strong>Custom Theme</strong> cho cả sản phẩm, có hai con đường chính tùy mức độ phụ thuộc vào Material:</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:1em;">
+  <thead>
+    <tr style="border-bottom:2px solid #30363d;background:var(--bg-card,#161b22);">
+      <th style="padding:8px 12px;text-align:left;">Cách dựng Custom Theme</th>
+      <th style="padding:8px 12px;text-align:left;">Khi nào chọn</th>
+      <th style="padding:8px 12px;text-align:left;">Ưu / Nhược điểm</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><strong>Mở rộng <code>ThemeData</code> bằng <code>ThemeExtension</code></strong> <em>(90% dự án)</em></td>
+      <td style="padding:8px 12px;">App vẫn dùng <code>Scaffold</code>, <code>TextField</code>, <code>Dialog</code>, <code>NavigationBar</code> của Material, chỉ thêm màu ngữ nghĩa (<code>success</code>, <code>warning</code>), bo góc, khoảng cách riêng</td>
+      <td style="padding:8px 12px;">Tận dụng sẵn <code>AnimatedTheme</code> (<code>lerp</code> mượt 200 ms), <code>themeMode</code>, component Material &amp; trợ năng</td>
+    </tr>
+    <tr style="border-bottom:1px solid #21262d;">
+      <td style="padding:8px 12px;font-weight:600;"><strong>Tự dựng <code>AppTheme</code> bằng <code>InheritedWidget</code></strong> <em>(độc lập Material)</em></td>
+      <td style="padding:8px 12px;">Design system hoàn toàn riêng (game UI, brand siêu đặc thù, hệ widget tự viết trên <code>package:flutter/widgets.dart</code>)</td>
+      <td style="padding:8px 12px;">Tách khỏi <code>material_ui</code>, kiểm soát 100% token; đổi lại phải tự viết component và tự animate nếu muốn chuyển mượt</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>1. Custom Design Tokens dùng chung bằng <code>ThemeExtension</code> (cả màu lẫn số đo <code>lerpDouble</code>):</strong></p>
+
+<pre data-lang="dart"><code>// lib/design_system/app_tokens.dart
+import 'dart:ui' show lerpDouble;
+import 'package:material_ui/material_ui.dart';
+
+@immutable
+class AppTokens extends ThemeExtension&lt;AppTokens&gt; {
+  const AppTokens({
+    required this.success,
+    required this.warning,
+    required this.cardRadius,
+  });
+
+  final Color success;
+  final Color warning;
+  final double cardRadius;
+
+  static const light = AppTokens(
+    success: Color(0xFF15803D),
+    warning: Color(0xFFB45309),
+    cardRadius: 12,
+  );
+
+  static const dark = AppTokens(
+    success: Color(0xFF4ADE80),
+    warning: Color(0xFFFBBF24),
+    cardRadius: 12,
+  );
+
+  @override
+  AppTokens copyWith({Color? success, Color? warning, double? cardRadius}) =&gt; AppTokens(
+        success: success ?? this.success,
+        warning: warning ?? this.warning,
+        cardRadius: cardRadius ?? this.cardRadius,
+      );
+
+  @override
+  AppTokens lerp(AppTokens? other, double t) {
+    if (other == null) return this;
+    return AppTokens(
+      success: Color.lerp(success, other.success, t)!,
+      warning: Color.lerp(warning, other.warning, t)!,
+      cardRadius: lerpDouble(cardRadius, other.cardRadius, t)!, // Nội suy token kiểu double
+    );
+  }
+}
+
+// Đọc gọn ở bất kỳ widget nào:
+extension AppTokensX on BuildContext {
+  AppTokens get tokens =&gt; Theme.of(this).extension&lt;AppTokens&gt;()!;
+}
+// Dùng trong build: DecoratedBox(decoration: BoxDecoration(color: context.tokens.success, borderRadius: BorderRadius.circular(context.tokens.cardRadius)))</code></pre>
+
+<p><strong>2. Custom Theme độc lập không dùng <code>material_ui</code> (xây thẳng trên <code>InheritedWidget</code>):</strong></p>
+
+<pre data-lang="dart"><code>// lib/design_system/brand_theme.dart — Chỉ cần package:flutter/widgets.dart
+import 'package:flutter/widgets.dart';
+
+@immutable
+class BrandThemeData {
+  const BrandThemeData({required this.surface, required this.accent, required this.titleStyle});
+  final Color surface;
+  final Color accent;
+  final TextStyle titleStyle;
+
+  @override
+  bool operator ==(Object other) =&gt;
+      other is BrandThemeData &amp;&amp;
+      surface == other.surface &amp;&amp;
+      accent == other.accent &amp;&amp;
+      titleStyle == other.titleStyle;
+
+  @override
+  int get hashCode =&gt; Object.hash(surface, accent, titleStyle);
+}
+
+class BrandTheme extends InheritedWidget {
+  const BrandTheme({super.key, required this.data, required super.child});
+  final BrandThemeData data;
+
+  static BrandThemeData of(BuildContext context) {
+    final theme = context.dependOnInheritedWidgetOfExactType&lt;BrandTheme&gt;();
+    assert(theme != null, 'Thiếu BrandTheme phía trên context này.');
+    return theme!.data;
+  }
+
+  @override
+  bool updateShouldNotify(BrandTheme oldWidget) =&gt; data != oldWidget.data;
+}
+
+// Bọc gốc app: BrandTheme(data: darkBrandTheme, child: WidgetsApp(...))
+// Đọc trong widget con: final brand = BrandTheme.of(context);</code></pre>
 
 <h3>7. Dark mode: theme, darkTheme và themeMode</h3>
 
@@ -16563,7 +16815,17 @@ SchemePreview(label: 'Dark ColorScheme', scheme: darkScheme);</code></pre>
   </tbody>
 </table>
 
-<p>Không có <code>ColorScheme</code>, thang chữ 15 kiểu, component theme hay <code>ThemeExtension</code>. Đổi lại có <strong>màu động</strong>: <code>CupertinoColors.label</code>, <code>CupertinoColors.systemBlue</code>… là <code>CupertinoDynamicColor</code>, chứa sẵn biến thể sáng, tối, tương phản cao và nền nâng (elevated). <code>CupertinoTheme.of(context)</code> trả theme đã <code>resolveFrom(context)</code>; màu tự lấy từ <code>CupertinoColors</code> thì gọi <code>CupertinoDynamicColor.resolve(color, context)</code>. Vì vậy <code>CupertinoApp</code> không có <code>darkTheme</code>.</p>
+<p>Không có <code>ColorScheme</code>, thang chữ 15 kiểu, component theme hay <code>ThemeExtension</code>. Đổi lại có <strong>màu động</strong>: <code>CupertinoColors.label</code>, <code>CupertinoColors.systemBlue</code>… là <code>CupertinoDynamicColor</code>, chứa sẵn biến thể sáng, tối, tương phản cao và nền nâng (elevated). <code>CupertinoTheme.of(context)</code> trả theme đã <code>resolveFrom(context)</code>; màu tự khai báo hoặc lấy từ <code>CupertinoColors</code> thì gọi <code>CupertinoDynamicColor.resolve(color, context)</code> trong <code>build</code> để tự chọn đúng biến thể theo brightness hiện tại:</p>
+
+<pre data-lang="dart"><code>const cardBg = CupertinoDynamicColor.withBrightness(
+  color: Color(0xFFFFFFFF),     // sáng
+  darkColor: Color(0xFF1C1C1E), // tối
+);
+
+// Trong build(BuildContext context):
+Container(color: CupertinoDynamicColor.resolve(cardBg, context));</code></pre>
+
+<p>Vì vậy <code>CupertinoApp</code> không có <code>darkTheme</code>.</p>
 
 <p>Hai hệ theme nối nhau: trong <code>MaterialApp</code>, <code>Theme</code> đặt sẵn <code>CupertinoTheme</code> dựng từ theme Material, nên <code>CupertinoSwitch</code>, <code>CupertinoDatePicker</code> lấy primary của Material (muốn khác thì dùng <code>ThemeData.cupertinoOverrideTheme</code>); ngược lại, <code>Theme.of</code> trong <code>CupertinoApp</code> trả <code>ThemeData</code> dựng từ theme Cupertino, nên widget Material lẻ không mang màu tím mặc định.</p>
 
@@ -16753,13 +17015,13 @@ MaterialApp(
 </ol>
 
 <div class="mermaid">
-flowchart LR
-    C["(1) AppColors: ColorScheme sáng và tối"] --&gt; TT["(2) TextTheme dùng chung"]
+flowchart TD
+    C["(1) AppColors&lt;br/&gt;ColorScheme sáng &amp; tối"] --&gt; TT["(2) TextTheme dùng chung"]
     TT --&gt; CT["(3) inputDecorationTheme"]
-    CT --&gt; EX["(4) ThemeExtension: TagChipTheme"]
-    EX --&gt; APP["(5) MaterialApp.router: light, dark, system"]
-    D["(6) Dimens.of: mobile hoặc desktop"] --&gt; W
-    APP --&gt; W["(7) Widget đọc Theme.of và Dimens.of"]
+    CT --&gt; EX["(4) ThemeExtension&lt;br/&gt;TagChipTheme"]
+    EX --&gt; APP["(5) MaterialApp.router&lt;br/&gt;light, dark, system"]
+    APP --&gt; W["(7) Widget đọc Theme.of &amp; Dimens.of"]
+    D["(6) Dimens.of&lt;br/&gt;mobile hoặc desktop"] --&gt; W
 </div>
 
 <p><strong>Code:</strong></p>
@@ -16861,7 +17123,15 @@ class _Headline extends StatelessWidget {
 
 <p>Chuyển thể từ <code>compass_app/app/lib/ui/core/themes/theme.dart</code>, <code>dimens.dart</code> và <code>compass_app/app/lib/ui/booking/widgets/booking_header.dart</code>. Sample viết <code>const InputDecorationTheme(...)</code>; <code>ThemeData</code> vẫn nhận kiểu này (tham số có kiểu <code>Object?</code>) nhưng lưu thành <code>InputDecorationThemeData</code>, nên code mới nên dùng thẳng <code>InputDecorationThemeData</code> như mục 5. Lớp con <code>_DimensMobile</code>, <code>_DimensDesktop</code> chỉ khai báo con số (lề ngang, lề dọc, cỡ ảnh đại diện) nên lược bỏ; sample còn có getter <code>edgeInsetsScreenSymmetric</code>, và <code>_Headline</code> gốc dùng getter này.</p>
 
-<p><strong>Kết quả:</strong> màn chủ và màn chuyến đi theo đúng đen trắng của bản Figma; bật dark mode thì nền chuyển <code>#101010</code>, chữ trắng, chip nhãn chuyển nền đen mờ, tất cả chuyển mượt cùng nhau. Đổi thiết kế chỉ phải sửa trong <code>ui/core/themes/</code>; luật code review: ngoài thư mục này không có <code>Color(0x</code> hay số pixel khoảng cách viết tay. <code>compass_app</code> gọi thẳng <code>Theme.of(context)</code>; nhiều design system thêm extension trên <code>BuildContext</code> (<code>context.colors</code>, <code>context.tagChipTheme</code>) làm điểm truy cập ngắn, getter bên trong vẫn gọi <code>Theme.of</code> nên vẫn đăng ký phụ thuộc. Ba đánh đổi đáng chú ý của cách sample làm:</p>
+<p><strong>Kết quả:</strong> màn chủ và màn chuyến đi theo đúng đen trắng của bản Figma; bật dark mode thì nền chuyển <code>#101010</code>, chữ trắng, chip nhãn chuyển nền đen mờ, tất cả chuyển mượt cùng nhau. Đổi thiết kế chỉ phải sửa trong <code>ui/core/themes/</code>; luật code review: ngoài thư mục này không có <code>Color(0x</code> hay số pixel khoảng cách viết tay. <code>compass_app</code> gọi thẳng <code>Theme.of(context)</code>; nhiều design system thêm extension trên <code>BuildContext</code> làm điểm truy cập ngắn (getter bên trong vẫn gọi <code>Theme.of</code> nên vẫn đăng ký phụ thuộc):</p>
+
+<pre data-lang="dart"><code>extension ThemeContextX on BuildContext {
+  ColorScheme get colors =&gt; Theme.of(this).colorScheme;
+  TextTheme get textTheme =&gt; Theme.of(this).textTheme;
+  TagChipTheme? get tagChipTheme =&gt; Theme.of(this).extension&lt;TagChipTheme&gt;();
+}</code></pre>
+
+<p>Ba đánh đổi đáng chú ý của cách sample làm:</p>
 
 <ul>
   <li><strong><code>ColorScheme</code> viết tay</strong> giữ đúng từng màu thiết kế, nhưng vai trò không khai báo (<code>surfaceContainer*</code>, <code>outlineVariant</code>, <code>primaryContainer</code>…) lấy bằng <code>surface</code>, <code>onSurface</code>, <code>primary</code>, nên component M3 dùng các vai trò đó (<code>Card</code>, <code>NavigationBar</code>, ô nhập <code>filled</code>) gần như cùng màu nền. Cần nhiều tầng nền thì khai báo thêm vai trò, hoặc sinh bằng <code>fromSeed</code> rồi ghi đè <code>primary</code>, <code>surface</code> (mục 2).</li>
@@ -17097,7 +17367,7 @@ can't be assigned to the parameter type 'ColorScheme (where ColorScheme is defin
       'Xử lý được trạng thái tải, lỗi và tải trước của ảnh bằng loadingBuilder, frameBuilder, errorBuilder và precacheImage, và biết khi nào cần flutter_svg hoặc cached_network_image.'
     ],
     knowledgeGap: 'Không hiểu bộ nhớ giải mã khiến lập trình viên hiển thị ảnh gốc 4000×3000 trong ô 180 dp: mỗi ảnh tốn khoảng 46 MiB RAM, lưới ảnh cuộn giật rồi app bị hệ điều hành kill trên máy RAM thấp mà Dart heap trong DevTools vẫn trông bình thường. Không hiểu cache key khiến ảnh đại diện vừa đổi vẫn hiện ảnh cũ, hoặc precacheImage không có tác dụng vì widget hiển thị dùng key khác.',
-    updatedAt: '2026-11-30',
+    updatedAt: '2026-12-05',
     readTime: '28 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -17635,17 +17905,17 @@ class _CoverImageState extends State&lt;CoverImage&gt; {
 <div class="mermaid">
 stateDiagram-v2
     state "Pending" as Pending
-    state "Live và keepAlive" as LiveKeep
+    state "Live &amp; keepAlive" as LiveKeep
     state "Chỉ keepAlive" as KeepOnly
     state "Chỉ live" as LiveOnly
     [*] --&gt; Pending: (1) putIfAbsent miss
-    Pending --&gt; LiveKeep: (2) giải mã xong, vừa giới hạn
-    Pending --&gt; LiveOnly: (2) ảnh lớn hơn maximumSizeBytes
-    LiveKeep --&gt; KeepOnly: (3) gỡ listener cuối
-    KeepOnly --&gt; LiveKeep: (4) resolve lại cùng key
-    LiveKeep --&gt; LiveOnly: (5) bị đẩy khỏi LRU khi đang hiển thị
-    KeepOnly --&gt; [*]: (5) LRU, evict hoặc memory pressure
-    LiveOnly --&gt; [*]: (3) gỡ listener cuối, giải phóng bitmap
+    Pending --&gt; LiveKeep: (2) Giải mã xong,&lt;br/&gt;vừa giới hạn
+    Pending --&gt; LiveOnly: (2) Ảnh lớn hơn&lt;br/&gt;maximumSizeBytes
+    LiveKeep --&gt; KeepOnly: (3) Gỡ listener cuối
+    KeepOnly --&gt; LiveKeep: (4) Resolve lại cùng key
+    LiveKeep --&gt; LiveOnly: (5) Bị đẩy khỏi LRU&lt;br/&gt;khi đang hiển thị
+    KeepOnly --&gt; [*]: (5) LRU, evict hoặc&lt;br/&gt;memory pressure
+    LiveOnly --&gt; [*]: (3) Gỡ listener cuối&lt;br/&gt;→ giải phóng bitmap
 </div>
 
 <pre data-lang="dart"><code>// lib/main.dart — chỉnh giới hạn trước runApp (chỉ khi đã đo và có lý do)
@@ -17747,7 +18017,17 @@ class CommentAvatar extends StatelessWidget {
   </tbody>
 </table>
 
-<p><code>wasSynchronouslyLoaded</code> là <code>true</code> khi ảnh trúng cache ngay lúc resolve: khi đó đừng chạy hiệu ứng hiện dần, kẻo ảnh "nháy". <code>gaplessPlayback: true</code> giữ ảnh cũ trong lúc provider mới đang tải.</p>
+<p><code>wasSynchronouslyLoaded</code> là <code>true</code> khi ảnh trúng cache ngay lúc resolve: khi đó đừng chạy hiệu ứng hiện dần, kẻo ảnh "nháy". <code>gaplessPlayback: true</code> giữ ảnh cũ trong lúc provider mới đang tải. Khi hiện tiến độ tải với <code>loadingBuilder</code>, luôn kiểm tra <code>expectedTotalBytes != null</code> vì server không phải lúc nào cũng gửi header <code>Content-Length</code>:</p>
+
+<pre data-lang="dart"><code>Image.network(
+  photoUrl,
+  loadingBuilder: (context, child, progress) {
+    if (progress == null) return child; // Đã tải xong
+    final total = progress.expectedTotalBytes;
+    final ratio = total != null ? progress.cumulativeBytesLoaded / total : null;
+    return Center(child: Text(ratio != null ? '\${(ratio * 100).round()}%' : 'Đang tải...'));
+  },
+)</code></pre>
 
 <p><strong><code>precacheImage(provider, context)</code></strong> resolve provider với cấu hình của context, trả về <code>Future</code> hoàn thành khi ảnh đã giải mã (hoặc lỗi), giữ listener tới hết frame rồi gỡ, nên ảnh nằm lại trong keepAlive. Widget hiển thị sau đó phải dùng <strong>cùng key</strong> (cùng provider, URL/tên, <code>cacheWidth</code>).</p>
 
@@ -18220,6 +18500,16 @@ Image.memory(_avatarBytes, cacheWidth: avatarPx)</code></pre>
   <li><a href="../../session_12/release/flavors_environments.md" target="_blank" rel="noopener">12.1.1 Flavors and Environments</a>: asset theo flavor.</li>
 </ul>
 
+<h2>Developer Curiosity Checklist</h2>
+
+<ul>
+  <li>Tại sao một ảnh JPEG nặng 1,5 MB trên đĩa lại có thể chiếm tới ~46 MiB RAM khi hiển thị trong ô <code>width: 180, height: 180</code>, và vì sao Dart heap trong DevTools vẫn trông bình thường?</li>
+  <li>Giới hạn mặc định 100 MiB của <code>ImageCache</code> có ngăn được OOM khi màn hình đang hiển thị 20 ảnh lớn cùng lúc không? Vì sao?</li>
+  <li>Khác biệt giữa <code>cacheWidth: 180</code> mặc định và <code>cacheWidth: 180, useLogicalCacheSize: true</code> (Flutter 3.50+) trên máy có <code>devicePixelRatio == 3.0</code> là gì?</li>
+  <li>Vì sao gọi <code>precacheImage(NetworkImage(url), context)</code> rồi hiển thị bằng <code>Image.network(url, cacheWidth: 512)</code> lại khiến ảnh bị tải và giải mã hai lần?</li>
+  <li>Khi ghi đè ảnh đại diện mới vào cùng một URL hoặc cùng đường dẫn file, vì sao <code>Image</code> vẫn hiện ảnh cũ và hai cách khắc phục là gì?</li>
+</ul>
+
 <h2>Tham khảo</h2>
 
 <ul>
@@ -18261,7 +18551,7 @@ Image.memory(_avatarBytes, cacheWidth: avatarPx)</code></pre>
       'Nhận diện được các lỗi localization hay gặp ở production (ghép chuỗi, suy tiền tệ từ locale, thiếu key, quên cấu hình iOS, layout không theo hướng chữ) và kiểm tra chúng trong quy trình làm việc với translator.'
     ],
     knowledgeGap: 'Không hiểu cơ chế localization khiến app ghép chuỗi bằng tay và sai số nhiều ở ngôn ngữ thứ ba, hiển thị số tiền VND kèm hai chữ số thập phân hoặc đổi ký hiệu tiền theo ngôn ngữ giao diện, để lọt key chưa dịch ra production mà không ai biết, date picker vẫn hiện tiếng Anh dù app đã dịch, và kẹt ở import package:flutter_gen không còn tồn tại khi nâng Flutter.',
-    updatedAt: '2026-11-29',
+    updatedAt: '2026-12-05',
     readTime: '28 phút',
     content: `
 <h2>Vấn đề cần giải quyết</h2>
@@ -18294,7 +18584,7 @@ Text('$count hoạt động - Chi phí: \${cost.toStringAsFixed(2)} đ - \${date
   <li>Nhận diện được các lỗi localization hay gặp ở production (ghép chuỗi, suy tiền tệ từ locale, thiếu key, quên cấu hình iOS, layout không theo hướng chữ) và kiểm tra chúng trong quy trình làm việc với translator.</li>
 </ul>
 
-<h2>Localization và Internationalization là gì?</h2>
+<h2>Localization and Internationalization là gì?</h2>
 
 <p><strong>Internationalization (i18n, quốc tế hoá)</strong> là thiết kế app sao cho mọi thứ phụ thuộc ngôn ngữ và vùng (chuỗi, số nhiều, số, tiền, ngày giờ, hướng chữ) không nằm cứng trong code mà được <strong>tra theo locale</strong>. <strong>Localization (l10n, bản địa hoá)</strong> là cung cấp dữ liệu cho từng locale cụ thể: bản dịch, quy tắc số nhiều, mẫu định dạng. i18n làm một lần trong code; l10n lặp lại cho mỗi ngôn ngữ thêm vào.</p>
 
@@ -18828,19 +19118,19 @@ Text(l10n.activityCost(formatMoney(const Money(49.99, 'USD'), l10n.localeName)))
 
 <div class="mermaid">
 sequenceDiagram
-    actor User as Người dùng
-    participant Sheet as LanguageSettingsSheet
-    participant Ctrl as LocaleController
+    actor User as User
+    participant Sheet as SettingsSheet
+    participant Ctrl as LocaleCtrl
     participant App as MaterialApp
     participant Loc as Localizations
-    participant Dep as Widget gọi of(context)
-    User-&gt;&gt;Sheet: (1) chọn English
-    Sheet-&gt;&gt;Ctrl: (2) select(Locale en), notifyListeners
-    Ctrl-&gt;&gt;App: (3) ValueListenableBuilder build MaterialApp(locale en)
-    App-&gt;&gt;Loc: (4) resolve [en], Localizations(locale en)
-    Loc-&gt;&gt;Loc: (5) didUpdateWidget, load(en), map tài nguyên mới
-    Loc-&gt;&gt;Dep: (6) updateShouldNotify true, đánh dấu dependent
-    Dep--&gt;&gt;User: (7) frame kế tiếp hiện tiếng Anh, state giữ nguyên
+    participant Dep as Dependent
+    User-&gt;&gt;Sheet: (1) Chọn English
+    Sheet-&gt;&gt;Ctrl: (2) select(en) → notifyListeners()
+    Ctrl-&gt;&gt;App: (3) Rebuild MaterialApp(locale: en)
+    App-&gt;&gt;Loc: (4) Resolve [en] → Localizations(en)
+    Loc-&gt;&gt;Loc: (5) didUpdateWidget → load(en)
+    Loc-&gt;&gt;Dep: (6) updateShouldNotify = true
+    Dep--&gt;&gt;User: (7) Frame sau hiện tiếng Anh, giữ nguyên state
 </div>
 
 <p>Code đầy đủ nằm trong phần Ví dụ thực tế (<code>locale_controller.dart</code>, <code>main.dart</code>, <code>language_settings_sheet.dart</code>, comment <code>// (1)</code> tới <code>// (4)</code>).</p>
@@ -18889,10 +19179,10 @@ sequenceDiagram
 
 <div class="mermaid">
 flowchart LR
-    A["(1) l10n.yaml có untranslated-messages-file"] --&gt; B["(2) CI chạy flutter gen-l10n"]
-    B --&gt; C{"(3) File JSON có key thiếu?"}
-    C -- có --&gt; D["In danh sách, CI thất bại"]
-    C -- không --&gt; E["Tiếp tục analyze và test"]
+    A["(1) l10n.yaml khai báo&lt;br/&gt;untranslated-messages-file"] --&gt; B["(2) CI chạy&lt;br/&gt;flutter gen-l10n"]
+    B --&gt; C{"(3) JSON có&lt;br/&gt;key thiếu?"}
+    C --&gt;|"Có"| D["In danh sách,&lt;br/&gt;CI thất bại"]
+    C --&gt;|"Không"| E["Tiếp tục&lt;br/&gt;analyze &amp; test"]
 </div>
 
 <pre data-lang="yaml"><code># l10n.yaml
@@ -19596,6 +19886,16 @@ String buildBookingShareText({
   <li><a href="../../session_04/state/provider.md" target="_blank" rel="noopener">4.2.1 Provider</a>, <a href="../../session_04/state/riverpod.md" target="_blank" rel="noopener">4.2.2 Riverpod</a>: đặt state ngôn ngữ trong giải pháp state management.</li>
   <li><a href="../../session_06/storage/preferences_secure_storage.md" target="_blank" rel="noopener">6.1.1 SharedPreferences and Secure Storage</a>: lưu lựa chọn ngôn ngữ giữa các lần mở app.</li>
   <li><a href="../../session_11/testing/widget_golden_testing.md" target="_blank" rel="noopener">11.1.2 Widget Testing and Golden Tests</a>: test màn hình với nhiều locale, giả lập <code>PlatformDispatcher.locales</code>.</li>
+</ul>
+
+<h2>Developer Curiosity Checklist</h2>
+
+<ul>
+  <li>Tại sao app đã chuyển sang <code>material_ui</code> nhưng truyền <code>AppLocalizations.localizationsDelegates</code> (do <code>gen-l10n</code> 3.50 sinh ra) vẫn khiến <code>showDateRangePicker</code> hiện tiếng Anh?</li>
+  <li>Vì sao không được suy mã tiền tệ từ <code>Locale</code> (bỏ trống <code>name</code> trong <code>NumberFormat.simpleCurrency</code>), và cần truyền hai thông tin nào để format số tiền đúng?</li>
+  <li>Trong cú pháp ICU <code>plural</code>, tại sao viết cứng số <code>1</code> trong nhánh <code>one</code> lại sai với một số ngôn ngữ như tiếng Nga?</li>
+  <li>Làm thế nào để lấy chuỗi bản dịch ở tầng domain/use case nơi không có <code>BuildContext</code>, và cần lưu ý gì nếu dùng <code>DateFormat</code> ngoài cây widget?</li>
+  <li>Vì sao thêm file <code>app_vi.arb</code> đã đủ để app hiển thị tiếng Việt, nhưng trên iOS vẫn phải khai báo thêm <code>CFBundleLocalizations</code> / Xcode Localizations?</li>
 </ul>
 
 <h2>Tham khảo</h2>

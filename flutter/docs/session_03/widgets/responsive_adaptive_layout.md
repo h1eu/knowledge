@@ -52,7 +52,7 @@ Tầng thứ hai là **thích ứng**: trên tablet, một cột danh sách rộ
 - Phân biệt được responsive và adaptive, và biết khi nào dùng MediaQuery.sizeOf (quyết định cấp cửa sổ) hay LayoutBuilder (quyết định cấp component) với breakpoint theo window size class của Material.
 - Thiết kế được màn hình chuyển từ danh sách sang master-detail khi cửa sổ rộng, có xử lý SafeArea, text scaling, input chuột và bàn phím, foldable.
 
-## Responsive và adaptive layout là gì?
+## Responsive and Adaptive Layout là gì?
 
 **Layout** trong Flutter là một lượt đi qua cây render, trong đó mỗi node nhận **constraints** (giới hạn kích thước) từ cha, tự chọn kích thước trong giới hạn đó và báo lên, còn **cha đặt vị trí** cho con. Trên nền đó, **responsive layout** là điều chỉnh kích thước và cách xếp phần tử theo constraints được cấp, còn **adaptive layout** là chọn cấu trúc UI và cách tương tác hợp với không gian cửa sổ, thiết bị nhập và platform.
 
@@ -186,12 +186,12 @@ Bảng dưới tóm từng widget theo mental model: giao khung gì cho con, ch�
 
 ```mermaid
 flowchart TD
-    A["(1) Align: khung lỏng 0-W"] --> B["(2) ConstrainedBox: rộng 0-min(W, 720)"]
-    B --> C["(3) AspectRatio 16/9: khung chặt rộng x rộng/1.78"]
+    A["(1) Align<br/>khung lỏng 0–W"] --> B["(2) ConstrainedBox<br/>rộng 0–min(W, 720)"]
+    B --> C["(3) AspectRatio 16/9<br/>khung chặt rộng × rộng/1.78"]
     C --> D["(4) Stack"]
-    D --> E["Positioned.fill: Image chặt bằng Stack"]
-    D --> F["Positioned top-left: nhãn Video, khung không giới hạn"]
-    D -.->|"(5) kích thước đi lên, Align đặt vị trí"| A
+    D --> E["Positioned.fill<br/>Image chặt bằng Stack"]
+    D --> F["Positioned top-left<br/>nhãn Video, khung vô hạn"]
+    D -.->|"(5) kích thước đi lên,<br/>Align đặt vị trí"| A
 ```
 
 **Code** (`Colors` và widget Material đến từ package `material_ui`, xem [3.2.1 Material 3 and Cupertino Styling](../styling/material_cupertino_styling.md); widget layout nằm trong `package:flutter/widgets.dart`):
@@ -270,22 +270,21 @@ Theo trục phụ, con nhận `0..max` của `Row`, trừ khi `crossAxisAlignmen
 
 ```mermaid
 sequenceDiagram
-    participant P as "SliverPadding + SizedBox"
-    participant R as "Row (RenderFlex)"
-    participant I as Ảnh 80x80
+    participant P as Cha (350×80)
+    participant R as Row
+    participant I as Ảnh
     participant A as Ô chọn
-    participant E as Expanded Column
-    P->>R: (1) rộng chặt 350, cao chặt 80
-    R->>I: (2) lượt 1, rộng 0-vô hạn, cao 0-80
-    I-->>R: 80x80
-    R->>A: (2) lượt 1, rộng 0-vô hạn, cao 0-80
-    A-->>R: 24x24
-    Note over R: (3) 80 + 24 + 2x20 = 144, còn 206 cho flex
-    R->>E: (4) lượt 2, rộng chặt 206
-    E-->>R: 206x80
-    Note over R: (5) Row chọn 350x80
-    Note over R: (6) đặt con theo start và center
-    Note over R,E: (7) không có Expanded thì chỗ trống âm, báo overflow
+    participant E as Expanded
+    P->>R: (1) Khung chặt 350×80
+    R->>I: (2) Lượt 1: rộng 0–∞, cao 0–80
+    I-->>R: 80×80
+    R->>A: (2) Lượt 1: rộng 0–∞, cao 0–80
+    A-->>R: 24×24
+    Note over R: (3) 80 + 24 + 2×20 = 144 → còn 206 cho flex
+    R->>E: (4) Lượt 2: rộng chặt 206
+    E-->>R: 206×80
+    Note over R: (5)(6) Row chọn 350×80, đặt con theo start & center
+    Note over R,E: (7) Bỏ Expanded → chỗ trống âm → overflow
 ```
 
 **Code** (`Activity` là model của sample, có `name`, `timeOfDay`, `imageUrl`, `ref`; `CustomCheckbox` là ô chọn tròn 24×24 của sample):
@@ -362,6 +361,23 @@ Chuyển thể từ `compass_app/app/lib/ui/activities/widgets/activity_entry.da
 > [!TIP]
 > Quy tắc nhanh khi viết `Row`: phần tử có nội dung **thay đổi độ dài** (tên, địa chỉ, mô tả) thì bọc `Expanded`/`Flexible`; phần tử **cố định** (icon, avatar, ô chọn, nút) để trần. Số phần tử thay đổi và phải xuống dòng thì dùng `Wrap`.
 
+**Khi nào chọn `Flexible` thay vì `Expanded`?** Khi muốn phần tử đứng sau **bám sát** nội dung ngắn, nhưng vẫn cắt gọn nội dung dài để không overflow. Ví dụ tên tác giả kèm huy hiệu xác minh ngay sát sau tên:
+
+```dart
+// author_badge_row.dart
+Row(
+  spacing: 6,
+  children: [
+    // Dùng Expanded: icon bị đẩy ra tít mép phải khi tên ngắn.
+    // Dùng Flexible (FlexFit.loose): tên ngắn → co vừa chữ, icon bám sát; tên dài → cắt "…".
+    Flexible(
+      child: Text(authorName, maxLines: 1, overflow: TextOverflow.ellipsis),
+    ),
+    const Icon(Icons.verified, size: 16),
+  ],
+)
+```
+
 ### 5. Lỗi layout hay gặp và cách đọc
 
 Lỗi layout của Flutter dài nhưng có cấu trúc: dòng tóm tắt, gợi ý sửa, dòng `The relevant error-causing widget was:` trỏ tới file và dòng code, rồi thông tin RenderObject (constraints, size). Đọc theo thứ tự tóm tắt → widget gây lỗi → constraints nó nhận; mọi lỗi dưới đây đều quy về "khung không như mình nghĩ".
@@ -391,6 +407,8 @@ Vùng cuộn (`ListView`, `SingleChildScrollView`, `GridView`) giao cho nội du
 | `ListView(shrinkWrap: true)` trong `Column` | Chạy nhưng tốn | `ListView` phải layout **mọi** item để biết tổng chiều cao, mất lợi ích lazy |
 
 `shrinkWrap: true` là cách "chữa cháy" phổ biến và đắt nhất: biến danh sách lazy thành danh sách dựng hết. Trộn header, lưới, danh sách trong một vùng cuộn thì dùng `CustomScrollView` với sliver; `SingleChildScrollView` hợp với nội dung ít (form), `ListView.builder` hợp với danh sách dài vì chỉ dựng item đang thấy.
+
+**`IntrinsicHeight` và `IntrinsicWidth`:** Khi một `Row` nằm trong vùng cuộn dọc (`ListView` hay `SingleChildScrollView`), chiều cao nhận vào là vô hạn nên `crossAxisAlignment: CrossAxisAlignment.stretch` sẽ báo lỗi `BoxConstraints forces an infinite height`. Bọc `Row` bằng `IntrinsicHeight` buộc Flutter chạy thêm một lượt đo chiều cao tự nhiên của từng con rồi giao chiều cao chặt bằng con cao nhất (giúp hai cột/thẻ cạnh nhau hoặc `VerticalDivider` cao bằng nhau). Vì phá vỡ quy tắc một lượt layout (lồng sâu có thể tốn `O(N²)`), chỉ dùng cho một khối đơn lẻ nhỏ (như form hoặc cặp thẻ tổng quan), tránh đặt bên trong item của danh sách dài.
 
 ### 7. Responsive: đo không gian bằng MediaQuery và LayoutBuilder
 
@@ -499,11 +517,91 @@ Không gian của cửa sổ không phải lúc nào cũng dùng được hết.
 
 **Text scaling.** Cỡ chữ hệ thống đến qua `MediaQuery.textScalerOf(context)`, kiểu `TextScaler` (từ Flutter 3.16, thay `textScaleFactor` để hỗ trợ phóng chữ phi tuyến của Android 14). Với layout: để chiều cao đi lên từ chữ thay vì cố định, mọi `Row` có chữ cần phương án khi chữ to gấp đôi (`Expanded` + `maxLines`, hoặc `Wrap`), và chỉ dùng `MediaQuery.withClampedTextScaling(maxScaleFactor: ...)` khi thật sự không còn cách, vì nó giảm khả năng tiếp cận.
 
+> [!TIP]
+> **Kiểm thử nhanh mà không cần mở nhiều máy ảo:** Chạy app trên desktop/web rồi kéo cửa sổ liên tục từ 360 tới 1600px để soi lỗi ở giữa các breakpoint. Để kiểm thử phóng chữ 200% ngay trong Widget Test ([11.1.2 Widget Testing and Golden Tests](../../session_11/testing/widget_golden_testing.md)), đặt `tester.view.physicalSize = const Size(360, 640); tester.view.devicePixelRatio = 1.0;` và bọc widget bằng `MediaQuery(data: const MediaQueryData(textScaler: TextScaler.linear(2.0)), child: ...)` — mọi lỗi `RenderFlex overflowed` sẽ làm bài test đỏ ngay lập tức.
+
 ### 9. Adaptive: cấu trúc UI theo không gian, input và platform
 
 Responsive trả lời "xếp các phần tử thế nào cho vừa"; adaptive trả lời "với không gian và cách tương tác này, **bố cục nào** tốt nhất". Docs Flutter đề xuất ba bước: **Abstract** (tách dữ liệu dùng chung khỏi widget cụ thể), **Measure** (`MediaQuery.sizeOf` hoặc `LayoutBuilder`, mục 7), **Branch** (chọn breakpoint, dựng phiên bản UI tương ứng). Rẽ nhánh theo **kích thước cửa sổ**, không theo **loại thiết bị**: tablet chia đôi màn hình có cửa sổ hẹp hơn điện thoại, foldable mở ra khi app đang chạy, cửa sổ desktop bị kéo về 400 pixel.
 
-Ví dụ thường gặp nhất là **thanh điều hướng**: khai báo danh sách đích một lần; đọc `MediaQuery.sizeOf(context).width`; dưới 600 dựng `Scaffold(bottomNavigationBar: NavigationBar(...))`, từ 600 dựng `Row` gồm `NavigationRail`, `VerticalDivider(width: 1)` và `Expanded` chứa trang. Tab đang chọn nằm trong `State` **trên** chỗ rẽ nhánh nên không mất khi mở foldable hay kéo cửa sổ qua mốc. Sample `material_3_demo` (`lib/src/home.dart`) làm đúng như vậy với mốc riêng: `screenIndex` nằm trong `_HomeState`, cửa sổ rộng hơn `mediumWidthBreakpoint` (1000) thì `NavigationBar` chuyển thành `NavigationRail` qua một animation, rộng hơn `largeWidthBreakpoint` (1500) thì rail mở rộng (`extended: true`) và nhóm nút cài đặt ở cuối rail chuyển sang dạng đầy đủ (`ExpandedTrailingActions`). Sample đọc `MediaQuery.of(context).size`; code mới nên dùng `sizeOf`.
+Ví dụ thường gặp nhất là **thanh điều hướng**: khai báo danh sách đích một lần; đọc `MediaQuery.widthOf(context)`; dưới 600 dựng `Scaffold(bottomNavigationBar: NavigationBar(...))`, từ 600 dựng `Row` gồm `NavigationRail`, `VerticalDivider(width: 1)` và `Expanded` chứa trang. Tab đang chọn nằm trong `State` **trên** chỗ rẽ nhánh nên không mất khi mở foldable hay kéo cửa sổ qua mốc. Sample `material_3_demo` (`lib/src/home.dart`) làm đúng như vậy với mốc riêng: `screenIndex` nằm trong `_HomeState`, cửa sổ rộng hơn `mediumWidthBreakpoint` (1000) thì `NavigationBar` chuyển thành `NavigationRail` qua một animation, rộng hơn `largeWidthBreakpoint` (1500) thì rail mở rộng (`extended: true`) và nhóm nút cài đặt ở cuối rail chuyển sang dạng đầy đủ (`ExpandedTrailingActions`). Sample đọc `MediaQuery.of(context).size`; code mới nên dùng `widthOf` hoặc `sizeOf`.
+
+#### Ví dụ: thanh điều hướng thích ứng theo 3 bước Abstract → Measure → Branch
+
+**Bài toán:** App có 3 mục chính (*Khám phá*, *Đã lưu*, *Hồ sơ*). Cửa sổ hẹp (< 600) dùng `NavigationBar` ở đáy; từ 600 dùng `NavigationRail` bên trái; từ 1200 mở rộng `NavigationRail` (`extended: true`). Chuyển kích thước cửa sổ không được làm mất tab đang chọn.
+
+```dart
+// adaptive_nav_scaffold.dart
+import 'package:material_ui/material_ui.dart';
+
+class _NavDest {
+  const _NavDest(this.label, this.icon);
+  final String label;
+  final IconData icon;
+}
+
+class AdaptiveNavScaffold extends StatefulWidget {
+  const AdaptiveNavScaffold({super.key, required this.pages});
+  final List<Widget> pages;
+
+  @override
+  State<AdaptiveNavScaffold> createState() => _AdaptiveNavScaffoldState();
+}
+
+class _AdaptiveNavScaffoldState extends State<AdaptiveNavScaffold> {
+  // Abstract: khai báo đích một lần, state đặt TRÊN chỗ rẽ nhánh.
+  static const _destinations = [
+    _NavDest('Khám phá', Icons.explore_outlined),
+    _NavDest('Đã lưu', Icons.bookmark_outline),
+    _NavDest('Hồ sơ', Icons.person_outline),
+  ];
+
+  int _selectedIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final width = MediaQuery.widthOf(context); // Measure: đo chiều rộng cửa sổ
+    final body = IndexedStack(index: _selectedIndex, children: widget.pages);
+
+    if (width < 600) { // Branch 1: Compact → NavigationBar ở đáy
+      return Scaffold(
+        body: body,
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: _selectedIndex,
+          onDestinationSelected: (i) => setState(() => _selectedIndex = i),
+          destinations: [
+            for (final d in _destinations)
+              NavigationDestination(icon: Icon(d.icon), label: d.label),
+          ],
+        ),
+      );
+    }
+
+    // Branch 2: Medium / Expanded / Large → NavigationRail bên trái
+    return Scaffold(
+      body: SafeArea(
+        child: Row(
+          children: [
+            NavigationRail(
+              extended: width >= 1200, // Large trở lên hiện nhãn ngay cạnh icon
+              selectedIndex: _selectedIndex,
+              onDestinationSelected: (i) => setState(() => _selectedIndex = i),
+              destinations: [
+                for (final d in _destinations)
+                  NavigationRailDestination(icon: Icon(d.icon), label: Text(d.label)),
+              ],
+            ),
+            const VerticalDivider(width: 1),
+            Expanded(child: body),
+          ],
+        ),
+      ),
+    );
+  }
+}
+```
+
+**Kết quả:** Kéo cửa sổ từ 400 → 900 → 1300px: thanh điều hướng chuyển mượt từ đáy sang rail thu gọn rồi rail mở rộng, tab đang chọn và trạng thái bên trong `IndexedStack` được giữ nguyên.
 
 **Input.** Widget Material đã hỗ trợ hover, focus, con trỏ chuột, điều hướng bằng Tab; widget tự vẽ thì tự thêm `MouseRegion` (con trỏ, hover), `FocusableActionDetector` (gộp focus, hover, phím tắt), `Shortcuts` + `Actions` + `Intent` cho phím tắt của một nhánh cây (vd `SingleActivator(LogicalKeyboardKey.keyN, control: true)`, chỉ chạy khi nhánh có focus); `VisualDensity` trong `ThemeData` làm control gọn hơn khi dùng chuột. Docs khuyên **làm tốt cảm ứng trước**, rồi thêm chuột và bàn phím như phần tăng tốc.
 
@@ -532,7 +630,32 @@ Muốn biết chính xác một widget layout thế nào thì đọc `performLay
 Bốn bài toán production hay gặp:
 
 1. **Danh sách chuyển sang master-detail trên cửa sổ rộng** (bài toán chính, code bên dưới).
-2. **Form đăng nhập cuộn được khi bàn phím mở:** `LayoutBuilder` → `SingleChildScrollView` → `ConstrainedBox(constraints: BoxConstraints(minHeight: constraints.maxHeight))`. Đủ chỗ thì form cao bằng màn, nút ở đáy; bàn phím mở thì cuộn thay vì overflow (pattern trong API docs của `SingleChildScrollView`).
+2. **Form đăng nhập cuộn được khi bàn phím mở (nút neo đáy khi đủ chỗ):** `LayoutBuilder` lấy chiều cao khả dụng của viewport, `ConstrainedBox(minHeight: constraints.maxHeight)` ép form cao ít nhất bằng màn hình, và `IntrinsicHeight` cho phép `Spacer()` đẩy nút "Đăng nhập" xuống đáy mà vẫn cuộn gọn khi bàn phím trượt lên (pattern chính thức trong API docs của `SingleChildScrollView`):
+
+```dart
+// scrollable_bottom_cta_form.dart
+LayoutBuilder(
+  builder: (context, constraints) => SingleChildScrollView(
+    padding: const EdgeInsets.all(24),
+    child: ConstrainedBox(
+      constraints: BoxConstraints(minHeight: constraints.maxHeight - 48),
+      child: IntrinsicHeight(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const EmailField(),
+            const SizedBox(height: 16),
+            const PasswordField(),
+            const Spacer(), // Đủ chỗ → đẩy nút xuống đáy; bàn phím mở → co về 0 và cuộn được
+            const SizedBox(height: 24),
+            FilledButton(onPressed: _submit, child: const Text('Đăng nhập')),
+          ],
+        ),
+      ),
+    ),
+  ),
+)
+```
 3. **Split view kéo được trên desktop:** sample `desktop_photo_search` đặt cây kết quả tìm kiếm ảnh bên trái, chi tiết ảnh bên phải, trong widget `Split` tự viết (`lib/src/widgets/split.dart`). `Split` dùng `LayoutBuilder` lấy bề rộng, nhân với `firstFraction` (khởi đầu 0.4) để ra bề rộng từng pane, giao mỗi pane một `SizedBox` chặt; vạch chia rộng 10 bắt `onHorizontalDragUpdate` và cập nhật `firstFraction` trong `setState`. Sample chưa đổi con trỏ chuột trên vạch chia; app thật nên bọc nó bằng `MouseRegion(cursor: SystemMouseCursors.resizeColumn)` (mục 9, Input).
 4. **Foldable mở dạng sách:** có `hinge`/`fold` dọc trong `MediaQuery.displayFeaturesOf` thì đặt hai pane hai bên `bounds` của nó thay vì chia đôi theo tỉ lệ.
 
@@ -544,7 +667,7 @@ Bốn bài toán production hay gặp:
 
 **Luồng chạy:**
 
-1. `BookBrowserScreen.build` đọc `MediaQuery.sizeOf(context).width` và phân loại thành `WindowWidthClass`.
+1. `BookBrowserScreen.build` đọc `MediaQuery.widthOf(context)` và phân loại thành `WindowWidthClass`.
 2. Rẽ nhánh: `expanded` trở lên → hai pane; còn lại → một pane.
 3. Hai pane: `Row` gồm `SizedBox(width: 360)` chứa danh sách (con không flex), đường kẻ dọc, `Expanded` chứa chi tiết. `crossAxisAlignment: stretch` cho hai pane chiều cao chặt bằng `Row`; thiếu nó, chi tiết ngắn trong `SingleChildScrollView` co theo nội dung và bị căn giữa theo chiều dọc.
 4. Chạm một cuốn → `setState` gán `_selectedBookId`; danh sách tô sáng cuốn đó, pane phải hiện chi tiết.
@@ -558,7 +681,7 @@ sequenceDiagram
     participant S as BookBrowserScreen State
     participant L as BookList
     participant D as BookDetailsPane
-    W->>S: (1) sizeOf, width 1024
+    W->>S: (1) widthOf → width 1024
     Note over S: (2) expanded, dựng hai pane
     S->>L: (3) rộng chặt 360
     S->>D: (3) Expanded, rộng chặt 663
@@ -591,9 +714,9 @@ enum WindowWidthClass {
         _ => extraLarge,
       };
 
-  /// (1) Chỉ rebuild khi kích thước cửa sổ đổi, không rebuild khi bàn phím bật.
+  /// (1) Chỉ rebuild khi chiều rộng cửa sổ đổi (Flutter 3.35+, hẹp hơn sizeOf).
   static WindowWidthClass of(BuildContext context) =>
-      fromWidth(MediaQuery.sizeOf(context).width);
+      fromWidth(MediaQuery.widthOf(context));
 
   bool get showsTwoPanes => index >= expanded.index;
 }
@@ -952,6 +1075,7 @@ Sửa: bỏ chiều cao cố định, dùng `ConstrainedBox(constraints: BoxCons
 - `Expanded` và `Flexible` khác nhau ở dòng nào trong `_constraintsForFlexChild`?
 - Khi nào `LayoutBuilder` và `MediaQuery.sizeOf` cho hai con số khác nhau, và bạn tin con số nào cho quyết định nào?
 - Trong ví dụ master-detail, điều gì xảy ra với sách đang chọn nếu `_selectedBookId` nằm trong `BookList`?
+- Vì sao nên bọc `SafeArea` quanh `body` của `Scaffold` thay vì bọc cả `Scaffold`?
 
 ## Tham khảo
 

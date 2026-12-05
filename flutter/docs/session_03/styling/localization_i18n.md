@@ -52,7 +52,7 @@ Text('$count hoạt động - Chi phí: ${cost.toStringAsFixed(2)} đ - ${date.d
 - Áp dụng được NumberFormat và DateFormat theo locale cho tiền tệ, số và ngày giờ, và đổi ngôn ngữ trong app lúc đang chạy mà không mất state.
 - Nhận diện được các lỗi localization hay gặp ở production (ghép chuỗi, suy tiền tệ từ locale, thiếu key, quên cấu hình iOS, layout không theo hướng chữ) và kiểm tra chúng trong quy trình làm việc với translator.
 
-## Localization và Internationalization là gì?
+## Localization and Internationalization là gì?
 
 **Internationalization (i18n, quốc tế hoá)** là thiết kế app sao cho mọi thứ phụ thuộc ngôn ngữ và vùng (chuỗi, số nhiều, số, tiền, ngày giờ, hướng chữ) không nằm cứng trong code mà được **tra theo locale**. **Localization (l10n, bản địa hoá)** là cung cấp dữ liệu cho từng locale cụ thể: bản dịch, quy tắc số nhiều, mẫu định dạng. i18n làm một lần trong code; l10n lặp lại cho mỗi ngôn ngữ thêm vào.
 
@@ -462,19 +462,19 @@ Mặc định app theo ngôn ngữ thiết bị. Cho người dùng chọn ngôn
 
 ```mermaid
 sequenceDiagram
-    actor User as Người dùng
-    participant Sheet as LanguageSettingsSheet
-    participant Ctrl as LocaleController
+    actor User as User
+    participant Sheet as SettingsSheet
+    participant Ctrl as LocaleCtrl
     participant App as MaterialApp
     participant Loc as Localizations
-    participant Dep as Widget gọi of(context)
-    User->>Sheet: (1) chọn English
-    Sheet->>Ctrl: (2) select(Locale en), notifyListeners
-    Ctrl->>App: (3) ValueListenableBuilder build MaterialApp(locale en)
-    App->>Loc: (4) resolve [en], Localizations(locale en)
-    Loc->>Loc: (5) didUpdateWidget, load(en), map tài nguyên mới
-    Loc->>Dep: (6) updateShouldNotify true, đánh dấu dependent
-    Dep-->>User: (7) frame kế tiếp hiện tiếng Anh, state giữ nguyên
+    participant Dep as Dependent
+    User->>Sheet: (1) Chọn English
+    Sheet->>Ctrl: (2) select(en) → notifyListeners()
+    Ctrl->>App: (3) Rebuild MaterialApp(locale: en)
+    App->>Loc: (4) Resolve [en] → Localizations(en)
+    Loc->>Loc: (5) didUpdateWidget → load(en)
+    Loc->>Dep: (6) updateShouldNotify = true
+    Dep-->>User: (7) Frame sau hiện tiếng Anh, giữ nguyên state
 ```
 
 Code đầy đủ nằm trong phần Ví dụ thực tế (`locale_controller.dart`, `main.dart`, `language_settings_sheet.dart`, comment `// (1)` tới `// (4)`).
@@ -521,10 +521,10 @@ Nhiều hệ thống quản lý bản dịch (TMS) đọc và ghi ARB trực ti�
 
 ```mermaid
 flowchart LR
-    A["(1) l10n.yaml có untranslated-messages-file"] --> B["(2) CI chạy flutter gen-l10n"]
-    B --> C{"(3) File JSON có key thiếu?"}
-    C -- có --> D["In danh sách, CI thất bại"]
-    C -- không --> E["Tiếp tục analyze và test"]
+    A["(1) l10n.yaml khai báo<br/>untranslated-messages-file"] --> B["(2) CI chạy<br/>flutter gen-l10n"]
+    B --> C{"(3) JSON có<br/>key thiếu?"}
+    C -->|"Có"| D["In danh sách,<br/>CI thất bại"]
+    C -->|"Không"| E["Tiếp tục<br/>analyze & test"]
 ```
 
 ```yaml
@@ -1144,6 +1144,14 @@ Khác biệt bản chất: Android giao việc chọn tài nguyên cho **hệ đ
 - [4.2.1 Provider](../../session_04/state/provider.md), [4.2.2 Riverpod](../../session_04/state/riverpod.md): đặt state ngôn ngữ trong giải pháp state management.
 - [6.1.1 SharedPreferences and Secure Storage](../../session_06/storage/preferences_secure_storage.md): lưu lựa chọn ngôn ngữ giữa các lần mở app.
 - [11.1.2 Widget Testing and Golden Tests](../../session_11/testing/widget_golden_testing.md): test màn hình với nhiều locale, giả lập `PlatformDispatcher.locales`.
+
+## Developer Curiosity Checklist
+
+- Tại sao app đã chuyển sang `material_ui` nhưng truyền `AppLocalizations.localizationsDelegates` (do `gen-l10n` 3.50 sinh ra) vẫn khiến `showDateRangePicker` hiện tiếng Anh?
+- Vì sao không được suy mã tiền tệ từ `Locale` (bỏ trống `name` trong `NumberFormat.simpleCurrency`), và cần truyền hai thông tin nào để format số tiền đúng?
+- Trong cú pháp ICU `plural`, tại sao viết cứng số `1` trong nhánh `one` lại sai với một số ngôn ngữ như tiếng Nga?
+- Làm thế nào để lấy chuỗi bản dịch ở tầng domain/use case nơi không có `BuildContext`, và cần lưu ý gì nếu dùng `DateFormat` ngoài cây widget?
+- Vì sao thêm file `app_vi.arb` đã đủ để app hiển thị tiếng Việt, nhưng trên iOS vẫn phải khai báo thêm `CFBundleLocalizations` / Xcode Localizations?
 
 ## Tham khảo
 
